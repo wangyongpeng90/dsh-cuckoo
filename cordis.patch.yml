@@ -1,0 +1,4 @@
+# dsh-cuckoo: mount the Cuckoo plugin into the profile stack
+- insert:
+    - id: cuckoo
+      name: 'dsh-cuckoo'

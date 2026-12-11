@@ -1,5 +1,7 @@
 # dsh-cuckoo
 
+![dsh-cuckoo](docs/assets/banner.png)
+
 [中文](README.md) | [English](README.en.md)
 
 把 capy 的免费模型接进 DSH（DeepSeek Harness），并在 DSH 里提供一整套管理页：账号登录、出口检测、模型目录、Cuko API 网关。

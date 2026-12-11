@@ -1,5 +1,7 @@
 # dsh-cuckoo
 
+![dsh-cuckoo](docs/assets/banner.png)
+
 [中文](README.md) | [English](README.en.md)
 
 Brings capy free models into DSH (DeepSeek Harness) and ships a management page for accounts, login, egress and models.

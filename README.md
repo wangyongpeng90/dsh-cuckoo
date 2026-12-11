@@ -68,4 +68,4 @@ DSH 通过 LlmAdapter 认识 provider。这个插件注册了两类 provider：
 
 | 微信群 | QQ 群：250383183 |
 | --- | --- |
-| <img src="docs/assets/wechat-group.jpg" width="220" alt="微信群" /> | <img src="docs/assets/qq-group.jpg" width="220" alt="QQ 群" /> |
+| <img src="docs/assets/wechat-group.jpg" width="320" alt="微信群" /> | <img src="docs/assets/qq-group.jpg" width="320" alt="QQ 群" /> |

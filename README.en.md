@@ -1,6 +1,6 @@
 # dsh-cuckoo
 
-![dsh-cuckoo](docs/assets/banner.png)
+![dsh-cuckoo](docs/assets/banner.jpg)
 
 [中文](README.md) | [English](README.en.md)
 

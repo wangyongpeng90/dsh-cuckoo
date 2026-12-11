@@ -1,6 +1,6 @@
 {
   "name": "dsh-cuckoo",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Cuckoo for DSH: use capy free models in DSH, with a Cuckoo management page.",
   "type": "module",
   "main": "lib/index.js",
@@ -15,7 +15,9 @@
     "client",
     "cordis.patch.yml",
     "README.md",
-    "docs"
+    "docs",
+    "LICENSE",
+    "README.en.md"
   ],
   "keywords": [
     "dsh",
@@ -24,7 +26,7 @@
     "capy",
     "cuckoo"
   ],
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -51,5 +53,17 @@
   },
   "scripts": {
     "build:client": "node scripts/build-client.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangyongpeng90/dsh-cuckoo.git"
+  },
+  "homepage": "https://github.com/wangyongpeng90/dsh-cuckoo#readme",
+  "bugs": {
+    "url": "https://github.com/wangyongpeng90/dsh-cuckoo/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

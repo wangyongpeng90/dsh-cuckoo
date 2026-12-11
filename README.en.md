@@ -76,4 +76,4 @@ In short: you may use, modify and distribute it freely; but if you offer it to o
 
 | WeChat group | QQ group: 250383183 |
 | --- | --- |
-| <img src="docs/assets/wechat-group.jpg" width="320" alt="WeChat group" /> | <img src="docs/assets/qq-group.jpg" width="320" alt="QQ group" /> |
+| ![WeChat group](docs/assets/wechat-group.jpg) | ![QQ group](docs/assets/qq-group.jpg) |

@@ -40,5 +40,16 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/core": "^0.7.20",
+    "@astryxdesign/theme-neutral": "^0.7.20",
+    "@heroicons/react": "^2.2.0",
+    "esbuild": "^0.28.2",
+    "react-dom19": "npm:react-dom@^19.3.1",
+    "react19": "npm:react@^19.3.1"
+  },
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs"
   }
 }

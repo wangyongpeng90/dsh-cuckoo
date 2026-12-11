@@ -18,6 +18,7 @@ temp/
 .cache/
 *.tsbuildinfo
 .idea/
+.openidea/
 .vscode/
 .DS_Store
 Thumbs.db

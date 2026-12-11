@@ -30,13 +30,19 @@ DSH 通过 LlmAdapter 认识 provider。这个插件注册了两类 provider：
 
 ## 安装
 
-    npm install -g dsh-cuckoo
+插件装在 DSH 的 profile 里，不走全局安装。先启动一次 DSH 让它生成 profile（桌面板默认是 ~/.dsh/profiles/desktop），然后：
 
-然后在 DSH profile 的 patch 里插入插件，见仓库中的 `cordis.patch.yml`：
+    pnpm add dsh-cuckoo@0.0.3 --dir "$env:USERPROFILE\.dsh\profiles\desktop"
 
-    - insert:
-        - id: cuckoo
-          name: 'dsh-cuckoo'
+再把 dsh-cuckoo 加进该 profile 的 package.json 里的 dsh.profile.bundles 数组：
+
+    "bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-cuckoo"]
+
+重启 DSH，新建会话那一行就会出现入口按钮。
+
+也可以直接在 DSH 的 Plugins 页面里搜索安装，它内部做的就是这两步。
+
+注意：npm install -g dsh-cuckoo 不生效，DSH 只从 profile 的 node_modules 解析插件。
 
 ## 配置与数据
 

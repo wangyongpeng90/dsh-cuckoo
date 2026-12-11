@@ -24,3 +24,5 @@ temp/
 Thumbs.db
 desktop.ini
 .npm-cache*/
+.dsh-fresh/
+.dsh-home/

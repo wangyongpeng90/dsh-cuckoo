@@ -30,13 +30,19 @@ Model ids keep the shape `cukoo/<alias>/<model>`, for example:
 
 ## Install
 
-    npm install -g dsh-cuckoo
+The plugin installs into a DSH profile, not globally. Start DSH once so the profile exists (the desktop app uses ~/.dsh/profiles/desktop), then:
 
-Then insert the plugin into the DSH profile patch; see `cordis.patch.yml`:
+    pnpm add dsh-cuckoo@0.0.3 --dir "$env:USERPROFILE\.dsh\profiles\desktop"
 
-    - insert:
-        - id: cuckoo
-          name: 'dsh-cuckoo'
+Then add dsh-cuckoo to the dsh.profile.bundles array in that profile's package.json:
+
+    "bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-cuckoo"]
+
+Restart DSH and the entry button appears on the new-session row.
+
+The Plugins page inside DSH does the same two steps for you.
+
+Note: npm install -g dsh-cuckoo does not work; DSH resolves plugins from the profile's node_modules only.
 
 ## Data
 

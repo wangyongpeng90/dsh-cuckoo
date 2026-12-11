@@ -1,6 +1,6 @@
 {
   "name": "dsh-cuckoo",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Cuckoo for DSH: use capy free models in DSH, with a Cuckoo management page.",
   "type": "module",
   "main": "lib/index.js",

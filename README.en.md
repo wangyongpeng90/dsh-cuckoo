@@ -57,14 +57,15 @@ Edits under `lib/` are handled by the plugin's own watcher: it rebuilds into the
 
 ## License
 
-AGPL-3.0. See LICENSE in the repository root.
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+
+- Full license text: [LICENSE](LICENSE)
+- Official page: https://www.gnu.org/licenses/agpl-3.0.html
+
+In short: you may use, modify and distribute it freely; but if you offer it to others as a network service, you must give those users the corresponding source, and derivative works stay under AGPL-3.0.
 
 ## Community
 
-**WeChat group**
-
-![group QR](docs/assets/wechat-group.jpg)
-
-**QQ group**
-
-![group QR](docs/assets/qq-group.jpg)
+| WeChat group | QQ group: 250383183 |
+| --- | --- |
+| <img src="docs/assets/wechat-group.jpg" width="220" alt="WeChat group" /> | <img src="docs/assets/qq-group.jpg" width="220" alt="QQ group" /> |

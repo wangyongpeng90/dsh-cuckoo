@@ -57,14 +57,15 @@ DSH 通过 LlmAdapter 认识 provider。这个插件注册了两类 provider：
 
 ## 许可证
 
-AGPL-3.0。完整文本见仓库根目录的 LICENSE。
+本项目使用 GNU Affero General Public License v3.0（AGPL-3.0）。
+
+- 完整协议全文：[LICENSE](LICENSE)
+- 官方说明：https://www.gnu.org/licenses/agpl-3.0.html
+
+要点：你可以自由使用、修改、分发；但如果你把它作为网络服务提供给他人使用，必须向使用者提供对应源码，且衍生作品同样以 AGPL-3.0 发布。
 
 ## 交流
 
-**微信群**
-
-![群二维码](docs/assets/wechat-group.jpg)
-
-**QQ 群**
-
-![群二维码](docs/assets/qq-group.jpg)
+| 微信群 | QQ 群：250383183 |
+| --- | --- |
+| <img src="docs/assets/wechat-group.jpg" width="220" alt="微信群" /> | <img src="docs/assets/qq-group.jpg" width="220" alt="QQ 群" /> |

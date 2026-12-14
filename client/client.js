@@ -83535,15 +83535,9 @@ function CuckooPage() {
       variant: "section",
       sideNav: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => setView(item.id) }, item.id)) }) }),
       children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "between", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 1, children: "cuckoo \u7BA1\u7406" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B \xB7 \u8D26\u53F7\u4E0E\u51FA\u53E3" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(StatusDot, { variant: flowVariant, label: flow.message || "\u5C31\u7EEA" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u5237\u65B0", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: () => run("refresh", refresh) })
-          ] })
+        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "end", wrap: "wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(StatusDot, { variant: flowVariant, label: flow.message || "\u5C31\u7EEA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u5237\u65B0", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: () => run("refresh", refresh) })
         ] }),
         error ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Badge, { variant: "error", label: error }) : null,
         view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, children: [

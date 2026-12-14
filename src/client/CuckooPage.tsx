@@ -234,15 +234,9 @@ export default function CuckooPage() {
         </SideNav>
       }>
       <VStack gap={6}>
-        <HStack gap={3} vAlign="center" hAlign="between" wrap="wrap">
-          <VStack gap={1}>
-            <Heading level={1}>cuckoo 管理</Heading>
-            <Text type="supporting" color="secondary">capy 免费模型 · 账号与出口</Text>
-          </VStack>
-          <HStack gap={3} vAlign="center" wrap="wrap">
-            <StatusDot variant={flowVariant} label={flow.message || '就绪'} />
-            <Button label="刷新" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={() => run('refresh', refresh)} />
-          </HStack>
+        <HStack gap={3} vAlign="center" hAlign="end" wrap="wrap">
+          <StatusDot variant={flowVariant} label={flow.message || '就绪'} />
+          <Button label="刷新" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={() => run('refresh', refresh)} />
         </HStack>
         {error ? <Badge variant="error" label={error} /> : null}
         {view === 'prompts' ? (

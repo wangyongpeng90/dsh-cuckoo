@@ -21,7 +21,7 @@ const FIXED_SECTIONS = [
   { name: 'agent:loop', order: 3, chars: 0, dynamic: false, description: 'agent 通用指引' },
 ];
 
-type ViewId = 'prompts' | 'free' | 'api' | 'about';
+type ViewId = 'prompts' | 'free' | 'free-capy' | 'free-opencode' | 'api' | 'about';
 
 const VIEWS: Array<{ id: ViewId; label: string }> = [
   { id: 'prompts', label: '系统提示词设置' },
@@ -52,6 +52,7 @@ export default function CuckooPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
   const [egress, setEgress] = useState<any>(null);
+  const [ocModels, setOcModels] = useState<any[]>([]);
   const [proxy, setProxy] = useState('');
   const [proxyMsg, setProxyMsg] = useState('');
   const [gwName, setGwName] = useState('');
@@ -96,6 +97,9 @@ export default function CuckooPage() {
     refresh();
     loadSections();
     loadScenario();
+    api('/cuckoo/opencode/status')
+      .then((out) => { setOcModels(Array.isArray(out && out.models) ? out.models : []); })
+      .catch(() => { /* host without the route */ });
     const timer = setInterval(refresh, 4000);
     return () => clearInterval(timer);
   }, [refresh, loadSections, loadScenario]);
@@ -117,6 +121,12 @@ export default function CuckooPage() {
 
   const login = () => run('login', async () => { await post('/cuckoo/login'); await refresh(); });
   const reconnect = () => run('reconnect', async () => { await post('/cuckoo/accounts/reconnect'); await refresh(); });
+  const loadOpencode = (refresh: boolean) => run('oc-models', async () => {
+    const out = refresh ? await post('/cuckoo/opencode/models') : await api('/cuckoo/opencode/status');
+    setOcModels(Array.isArray(out && out.models) ? out.models : []);
+    if (out && out.ok === false) setError(out.error || '刷新失败');
+  });
+
   const checkEgress = () => run('egress', async () => { setEgress(await api('/cuckoo/egress')); });
   const saveProxy = () => run('proxy', async () => {
     const value = proxy.trim();
@@ -214,7 +224,7 @@ export default function CuckooPage() {
         <SideNav collapsible resizable={{ defaultWidth: 192, minWidth: 160, maxWidth: 320 }} header={<SideNavHeading heading="cuckoo 管理" />}>
           <SideNavSection title="设置" isHeaderHidden>
             {VIEWS.map(item => (
-              <SideNavItem key={item.id} label={item.label} isSelected={view === item.id} onClick={() => setView(item.id)} />
+              <SideNavItem key={item.id} label={item.label} isSelected={view === item.id || (item.id === 'free' && (view === 'free-capy' || view === 'free-opencode'))} onClick={() => setView(item.id)} />
             ))}
           </SideNavSection>
         </SideNav>
@@ -309,10 +319,44 @@ export default function CuckooPage() {
           </VStack>
         ) : null}
         {view === 'free' ? (
+          <Section padding={3}>
+            <VStack gap={4}>
+              <Heading level={2}>客户端免费模型</Heading>
+              <Text type="supporting" color="secondary">两个渠道各自独立：点进去分别管理账号、额度与模型。</Text>
+              <List hasDividers edge="flush">
+                <ListItem
+                  label="capy 免费模型"
+                  description={accounts.length > 0 ? String(accounts.length) + ' 个账号 · provider capy-<别名> · 只在美国等 6 个地区可用' : '还没有账号，需要先登录 capy'}
+                  endContent={(
+                    <HStack gap={2} vAlign="center">
+                      <StatusDot variant={accounts.length > 0 ? 'success' : 'neutral'} label={accounts.length > 0 ? '已登录' : '未登录'} />
+                      <Button label="进入" variant="secondary" size="sm" onClick={() => setView('free-capy')} />
+                    </HStack>
+                  )}
+                />
+                <ListItem
+                  label="OpenCode 免费模型"
+                  description={'匿名通道 · provider opencode · 清单里 ' + String(ocModels.length) + ' 个免费模型 · 额度按 IP 滚动窗口'}
+                  endContent={(
+                    <HStack gap={2} vAlign="center">
+                      <StatusDot variant={ocModels.length > 0 ? 'success' : 'neutral'} label={ocModels.length > 0 ? '可用' : '未取清单'} />
+                      <Button label="进入" variant="secondary" size="sm" onClick={() => setView('free-opencode')} />
+                    </HStack>
+                  )}
+                />
+              </List>
+            </VStack>
+          </Section>
+        ) : null}
+        {view === 'free-capy' ? (
           <VStack gap={6}>
+            <HStack gap={2} vAlign="center">
+              <Button label="返回" variant="ghost" size="sm" onClick={() => setView('free')} />
+              <Heading level={2}>capy 免费模型</Heading>
+            </HStack>
             <Section padding={3} dividers={['bottom']}>
               <VStack gap={4}>
-                <Heading level={2}>capy 账号</Heading>
+                <Heading level={2}>账号</Heading>
                 <HStack gap={2} wrap="wrap">
                   <Button label="登录 capy / 添加账号" variant="primary" isLoading={busy === 'login'} onClick={login} />
                   <Button label="刷新设备状态" variant="secondary" isLoading={busy === 'reconnect'} onClick={reconnect} />
@@ -368,6 +412,38 @@ export default function CuckooPage() {
                 ) : (
                   <List hasDividers edge="flush">
                     {models.map((m: any) => (
+                      <ListItem key={m.id} label={<Text type="code">{m.id}</Text>} description={m.name} />
+                    ))}
+                  </List>
+                )}
+              </VStack>
+            </Section>
+          </VStack>
+        ) : null}
+        {view === 'free-opencode' ? (
+          <VStack gap={6}>
+            <HStack gap={2} vAlign="center">
+              <Button label="返回" variant="ghost" size="sm" onClick={() => setView('free')} />
+              <Heading level={2}>OpenCode 免费模型</Heading>
+            </HStack>
+            <Section padding={3} dividers={['bottom']}>
+              <VStack gap={4}>
+                <HStack gap={2} vAlign="center" wrap="wrap">
+                  <Button label="刷新模型清单" variant="secondary" isLoading={busy === 'oc-models'} onClick={() => loadOpencode(true)} />
+                  <Badge variant="neutral" label="provider opencode" />
+                </HStack>
+                <Text type="supporting" color="secondary">不需要账号、也不需要 OpenCode 客户端：插件按官方客户端的请求形状走 opencode.ai 的匿名免费通道。</Text>
+                <Text type="supporting" color="secondary">额度按 IP 滚动窗口计算，用尽时上游返回 429 与冷却时间；插件会把冷却时间翻成中文提示，不会当成普通错误。</Text>
+              </VStack>
+            </Section>
+            <Section padding={3}>
+              <VStack gap={4}>
+                <Heading level={2}>可用的免费模型</Heading>
+                {ocModels.length === 0 ? (
+                  <Text type="supporting" color="secondary">还没有清单，点上面的「刷新模型清单」从上游取一次。</Text>
+                ) : (
+                  <List hasDividers edge="flush">
+                    {ocModels.map((m: any) => (
                       <ListItem key={m.id} label={<Text type="code">{m.id}</Text>} description={m.name} />
                     ))}
                   </List>

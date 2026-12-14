@@ -79658,6 +79658,7 @@ function CuckooPage() {
   const [error, setError] = (0, import_react122.useState)("");
   const [busy, setBusy] = (0, import_react122.useState)("");
   const [egress, setEgress] = (0, import_react122.useState)(null);
+  const [ocModels, setOcModels] = (0, import_react122.useState)([]);
   const [proxy, setProxy] = (0, import_react122.useState)("");
   const [proxyMsg, setProxyMsg] = (0, import_react122.useState)("");
   const [gwName, setGwName] = (0, import_react122.useState)("");
@@ -79713,6 +79714,10 @@ function CuckooPage() {
     refresh();
     loadSections();
     loadScenario();
+    api("/cuckoo/opencode/status").then((out) => {
+      setOcModels(Array.isArray(out && out.models) ? out.models : []);
+    }).catch(() => {
+    });
     const timer = setInterval(refresh, 4e3);
     return () => clearInterval(timer);
   }, [refresh, loadSections, loadScenario]);
@@ -79742,6 +79747,11 @@ function CuckooPage() {
   const reconnect = () => run("reconnect", async () => {
     await post("/cuckoo/accounts/reconnect");
     await refresh();
+  });
+  const loadOpencode = (refresh2) => run("oc-models", async () => {
+    const out = refresh2 ? await post("/cuckoo/opencode/models") : await api("/cuckoo/opencode/status");
+    setOcModels(Array.isArray(out && out.models) ? out.models : []);
+    if (out && out.ok === false) setError(out.error || "\u5237\u65B0\u5931\u8D25");
   });
   const checkEgress = () => run("egress", async () => {
     setEgress(await api("/cuckoo/egress"));
@@ -79842,7 +79852,7 @@ function CuckooPage() {
     {
       contentPadding: 3,
       variant: "section",
-      sideNav: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => setView(item.id) }, item.id)) }) }),
+      sideNav: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id || item.id === "free" && (view2 === "free-capy" || view2 === "free-opencode"), onClick: () => setView(item.id) }, item.id)) }) }),
       children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 6, children: [
         /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "between", wrap: "wrap", children: [
           /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 1, children: [
@@ -79922,9 +79932,41 @@ function CuckooPage() {
             /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(List, { hasDividers: true, edge: "flush", children: (sections && sections.contexts ? sections.contexts : []).map((c) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ListItem, { label: c.name, description: c.description, startContent: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "code", children: String(c.order) }), endContent: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" }) }, "ctx:" + c.name)) })
           ] }) })
         ] }) : null,
-        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 6, children: [
+        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 4, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4E24\u4E2A\u6E20\u9053\u5404\u81EA\u72EC\u7ACB\uFF1A\u70B9\u8FDB\u53BB\u5206\u522B\u7BA1\u7406\u8D26\u53F7\u3001\u989D\u5EA6\u4E0E\u6A21\u578B\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(List, { hasDividers: true, edge: "flush", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+              ListItem,
+              {
+                label: "capy \u514D\u8D39\u6A21\u578B",
+                description: accounts.length > 0 ? String(accounts.length) + " \u4E2A\u8D26\u53F7 \xB7 provider capy-<\u522B\u540D> \xB7 \u53EA\u5728\u7F8E\u56FD\u7B49 6 \u4E2A\u5730\u533A\u53EF\u7528" : "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u9700\u8981\u5148\u767B\u5F55 capy",
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(StatusDot, { variant: accounts.length > 0 ? "success" : "neutral", label: accounts.length > 0 ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u8FDB\u5165", variant: "secondary", size: "sm", onClick: () => setView("free-capy") })
+                ] })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(
+              ListItem,
+              {
+                label: "OpenCode \u514D\u8D39\u6A21\u578B",
+                description: "\u533F\u540D\u901A\u9053 \xB7 provider opencode \xB7 \u6E05\u5355\u91CC " + String(ocModels.length) + " \u4E2A\u514D\u8D39\u6A21\u578B \xB7 \u989D\u5EA6\u6309 IP \u6EDA\u52A8\u7A97\u53E3",
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(StatusDot, { variant: ocModels.length > 0 ? "success" : "neutral", label: ocModels.length > 0 ? "\u53EF\u7528" : "\u672A\u53D6\u6E05\u5355" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u8FDB\u5165", variant: "secondary", size: "sm", onClick: () => setView("free-opencode") })
+                ] })
+              }
+            )
+          ] })
+        ] }) }) : null,
+        view2 === "free-capy" ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u8FD4\u56DE", variant: "ghost", size: "sm", onClick: () => setView("free") }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "capy \u514D\u8D39\u6A21\u578B" })
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "capy \u8D26\u53F7" }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "\u8D26\u53F7" }),
             /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
               /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", isLoading: busy === "login", onClick: login }),
               /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", isLoading: busy === "reconnect", onClick: reconnect })
@@ -79966,6 +80008,24 @@ function CuckooPage() {
             /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "\u6A21\u578B" }),
             /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002" }),
             models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(List, { hasDividers: true, edge: "flush", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
+          ] }) })
+        ] }) : null,
+        view2 === "free-opencode" ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u8FD4\u56DE", variant: "ghost", size: "sm", onClick: () => setView("free") }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "OpenCode \u514D\u8D39\u6A21\u578B" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u5237\u65B0\u6A21\u578B\u6E05\u5355", variant: "secondary", isLoading: busy === "oc-models", onClick: () => loadOpencode(true) }),
+              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Badge, { variant: "neutral", label: "provider opencode" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4E0D\u9700\u8981\u8D26\u53F7\u3001\u4E5F\u4E0D\u9700\u8981 OpenCode \u5BA2\u6237\u7AEF\uFF1A\u63D2\u4EF6\u6309\u5B98\u65B9\u5BA2\u6237\u7AEF\u7684\u8BF7\u6C42\u5F62\u72B6\u8D70 opencode.ai \u7684\u533F\u540D\u514D\u8D39\u901A\u9053\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: "\u989D\u5EA6\u6309 IP \u6EDA\u52A8\u7A97\u53E3\u8BA1\u7B97\uFF0C\u7528\u5C3D\u65F6\u4E0A\u6E38\u8FD4\u56DE 429 \u4E0E\u51B7\u5374\u65F6\u95F4\uFF1B\u63D2\u4EF6\u4F1A\u628A\u51B7\u5374\u65F6\u95F4\u7FFB\u6210\u4E2D\u6587\u63D0\u793A\uFF0C\u4E0D\u4F1A\u5F53\u6210\u666E\u901A\u9519\u8BEF\u3002" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "\u53EF\u7528\u7684\u514D\u8D39\u6A21\u578B" }),
+            ocModels.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u6E05\u5355\uFF0C\u70B9\u4E0A\u9762\u7684\u300C\u5237\u65B0\u6A21\u578B\u6E05\u5355\u300D\u4ECE\u4E0A\u6E38\u53D6\u4E00\u6B21\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(List, { hasDividers: true, edge: "flush", children: ocModels.map((m) => /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
           ] }) })
         ] }) : null,
         view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 4, children: [

@@ -60,7 +60,7 @@ export default function CuckooPage() {
   const [scenarioText, setScenarioText] = useState('');
   const [sectionDraft, setSectionDraft] = useState<{ name: string; text: string }>({ name: '', text: '' });
   const [policy, setPolicy] = useState<Record<string, boolean>>({});
-  const [updateClosed, setUpdateClosed] = useState(false);
+  const [updateClosed, setUpdateClosed] = useState<string>(() => { try { return localStorage.getItem('cuckoo-update-dismissed') || ''; } catch (e) { return ''; } });
   const [updateMsg, setUpdateMsg] = useState('');
   const scenarioLoaded = useRef(false);
   const proxyDirty = useRef(false);
@@ -111,6 +111,8 @@ export default function CuckooPage() {
   const gateways: any[] = (data && data.gateways) || [];
   const update = (data && data.update) || null;
   const pendingUpdate = update && update.pending;
+  const updateKey = String((pendingUpdate && pendingUpdate.version) || (update && update.latest) || '');
+  const showUpdate = Boolean(update && (update.available || pendingUpdate)) && updateKey !== updateClosed;
 
   const login = () => run('login', async () => { await post('/cuckoo/login'); await refresh(); });
   const reconnect = () => run('reconnect', async () => { await post('/cuckoo/accounts/reconnect'); await refresh(); });
@@ -160,21 +162,27 @@ export default function CuckooPage() {
   });
 
   const applyUpdateNow = () => run('update', async () => {
-    setUpdateMsg('正在检查并下载…');
-    const out = await post('/cuckoo/update/tick');
+    setUpdateMsg('正在安装最新版…');
+    const out = await post('/cuckoo/update/apply');
     if (out && out.ok === false) { setUpdateMsg(out.error || '更新失败'); return; }
-    if (out && out.applied === 'live') setUpdateMsg('已更新到 v' + out.version + '，已生效');
-    else if (out && out.staged) setUpdateMsg('已下载 v' + out.version + '，重启 DSH 后生效');
-    else setUpdateMsg('已是最新版本');
+    setUpdateMsg('已安装 ' + String(out.version || '最新版') + '，重启 DSH 后生效');
+    dismissUpdate();
+
     await refresh();
   });
 
   const dropUpdate = () => run('update-discard', async () => {
     await post('/cuckoo/update/discard');
     setUpdateMsg('');
-    setUpdateClosed(true);
+    dismissUpdate();
     await refresh();
   });
+  const dismissUpdate = () => {
+    const key = String((pendingUpdate && pendingUpdate.version) || (update && update.latest) || '');
+    try { localStorage.setItem('cuckoo-update-dismissed', key); } catch (e) { /* ignore */ }
+    setUpdateClosed(key);
+  };
+
   const toggleSection = (name: string) => {
     const next = { ...policy };
     if (next[name] === true) delete next[name]; else next[name] = true;
@@ -393,17 +401,17 @@ export default function CuckooPage() {
             </VStack>
           </Section>
         ) : null}
-        {(update && (update.available || pendingUpdate)) && !updateClosed ? (
+        {showUpdate ? (
           <Dialog
             isOpen
-            onOpenChange={(open: boolean) => { if (!open) setUpdateClosed(true); }}
+            onOpenChange={(open: boolean) => { if (!open) dismissUpdate(); }}
             purpose="form"
             width={560}
           >
             <DialogHeader
               title={pendingUpdate ? ('新版本 v' + pendingUpdate.version + ' 已下载') : ('发现新版本 v' + String(update.latest || ''))}
               subtitle={pendingUpdate ? '重启 DSH 后自动生效。' : ('当前 v' + String(update.current || '') + '，更新后重启 DSH 生效。')}
-              onOpenChange={() => setUpdateClosed(true)}
+              onOpenChange={() => dismissUpdate()}
             />
             <VStack gap={4}>
               <Text type="supporting" color="secondary">
@@ -415,7 +423,7 @@ export default function CuckooPage() {
                 ) : (
                   <Button label="立即更新" variant="primary" isLoading={busy === 'update'} onClick={applyUpdateNow} />
                 )}
-                <Button label="稍后" variant="ghost" onClick={() => setUpdateClosed(true)} />
+                <Button label="稍后" variant="ghost" onClick={dismissUpdate} />
               </HStack>
               {updateMsg ? <Text type="supporting" color="secondary">{updateMsg}</Text> : null}
             </VStack>

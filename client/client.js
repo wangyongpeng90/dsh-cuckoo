@@ -83690,7 +83690,7 @@ function CuckooPage() {
               /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8D26\u53F7\u4E0E API Key \u7684\u81EA\u52A8\u83B7\u53D6\u5728\u4E0B\u4E00\u6B65\u5B9E\u73B0" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Grid, { columns: { minWidth: 240 }, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
             /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
               "iframe",
               {

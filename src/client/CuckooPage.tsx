@@ -436,7 +436,7 @@ export default function CuckooPage() {
               </VStack>
             </Section>
             <Section padding={3}>
-              <Grid columns={{ minWidth: 240 }}>
+              <Grid columns={2} gap={5}>
                 {JIFEN_MODELS.map((m) => (
                   <ClickableCard key={m.id} label={m.id} onClick={() => setPelicanModel(m.id)}>
                     <VStack gap={3}>

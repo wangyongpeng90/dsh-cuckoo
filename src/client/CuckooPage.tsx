@@ -60,6 +60,8 @@ export default function CuckooPage() {
   const [scenarioText, setScenarioText] = useState('');
   const [sectionDraft, setSectionDraft] = useState<{ name: string; text: string }>({ name: '', text: '' });
   const [policy, setPolicy] = useState<Record<string, boolean>>({});
+  const [updateClosed, setUpdateClosed] = useState(false);
+  const [updateMsg, setUpdateMsg] = useState('');
   const scenarioLoaded = useRef(false);
   const proxyDirty = useRef(false);
 
@@ -107,6 +109,8 @@ export default function CuckooPage() {
   const flow = (data && data.flow) || { step: 'idle', message: '' };
   const models: any[] = (data && data.models) || [];
   const gateways: any[] = (data && data.gateways) || [];
+  const update = (data && data.update) || null;
+  const pendingUpdate = update && update.pending;
 
   const login = () => run('login', async () => { await post('/cuckoo/login'); await refresh(); });
   const reconnect = () => run('reconnect', async () => { await post('/cuckoo/accounts/reconnect'); await refresh(); });
@@ -155,6 +159,22 @@ export default function CuckooPage() {
     await refresh();
   });
 
+  const applyUpdateNow = () => run('update', async () => {
+    setUpdateMsg('正在检查并下载…');
+    const out = await post('/cuckoo/update/tick');
+    if (out && out.ok === false) { setUpdateMsg(out.error || '更新失败'); return; }
+    if (out && out.applied === 'live') setUpdateMsg('已更新到 v' + out.version + '，已生效');
+    else if (out && out.staged) setUpdateMsg('已下载 v' + out.version + '，重启 DSH 后生效');
+    else setUpdateMsg('已是最新版本');
+    await refresh();
+  });
+
+  const dropUpdate = () => run('update-discard', async () => {
+    await post('/cuckoo/update/discard');
+    setUpdateMsg('');
+    setUpdateClosed(true);
+    await refresh();
+  });
   const toggleSection = (name: string) => {
     const next = { ...policy };
     if (next[name] === true) delete next[name]; else next[name] = true;
@@ -372,6 +392,34 @@ export default function CuckooPage() {
               </HStack>
             </VStack>
           </Section>
+        ) : null}
+        {(update && (update.available || pendingUpdate)) && !updateClosed ? (
+          <Dialog
+            isOpen
+            onOpenChange={(open: boolean) => { if (!open) setUpdateClosed(true); }}
+            purpose="form"
+            width={560}
+          >
+            <DialogHeader
+              title={pendingUpdate ? ('新版本 v' + pendingUpdate.version + ' 已下载') : ('发现新版本 v' + String(update.latest || ''))}
+              subtitle={pendingUpdate ? '重启 DSH 后自动生效。' : ('当前 v' + String(update.current || '') + '，更新后重启 DSH 生效。')}
+              onOpenChange={() => setUpdateClosed(true)}
+            />
+            <VStack gap={4}>
+              <Text type="supporting" color="secondary">
+                {pendingUpdate ? '安装包已下载并通过校验，重启一次就会换成新版本。' : 'dsh-cuckoo 有新版本可用，点一下就能更新。'}
+              </Text>
+              <HStack gap={2} wrap="wrap">
+                {pendingUpdate ? (
+                  <Button label="丢弃这次更新" variant="secondary" isLoading={busy === 'update-discard'} onClick={dropUpdate} />
+                ) : (
+                  <Button label="立即更新" variant="primary" isLoading={busy === 'update'} onClick={applyUpdateNow} />
+                )}
+                <Button label="稍后" variant="ghost" onClick={() => setUpdateClosed(true)} />
+              </HStack>
+              {updateMsg ? <Text type="supporting" color="secondary">{updateMsg}</Text> : null}
+            </VStack>
+          </Dialog>
         ) : null}
       </VStack>
     </AppShell>

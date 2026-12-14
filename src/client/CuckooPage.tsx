@@ -233,7 +233,7 @@ export default function CuckooPage() {
           </SideNavSection>
         </SideNav>
       }>
-      <VStack gap={6} style={{ paddingBottom: 'var(--spacing-12)' }}>
+      <VStack gap={6} style={{ paddingBottom: 'var(--spacing-16)' }}>
         <HStack gap={3} vAlign="center" hAlign="end" wrap="wrap">
           <StatusDot variant={flowVariant} label={flow.message || '就绪'} />
           <Button label="刷新" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={() => run('refresh', refresh)} />
@@ -518,6 +518,7 @@ export default function CuckooPage() {
             </VStack>
           </Dialog>
         ) : null}
+        <Section padding={8} />
       </VStack>
     </AppShell>
   );

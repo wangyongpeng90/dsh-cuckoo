@@ -13,6 +13,7 @@ import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
+import { PELICAN } from './pelicanAssets';
 
 /** DSH sections this adapter always ships, kept visible even before the host lists them. */
 const FIXED_SECTIONS = [
@@ -21,12 +22,22 @@ const FIXED_SECTIONS = [
   { name: 'agent:loop', order: 3, chars: 0, dynamic: false, description: 'agent 通用指引' },
 ];
 
-type ViewId = 'prompts' | 'free' | 'api' | 'about';
+const JIFEN_MODELS: Array<{ id: string; note: string }> = [
+  { id: 'sensenova-6.8-flash-lite', note: '商汤轻量档，上下文 262K，适合日常对话与轻量工具调用' },
+  { id: 'sensenova-6.8-flash', note: '商汤主力档，速度与质量折中' },
+  { id: 'sensenova-6.9-flash', note: '商汤较新一档，多模态理解更强' },
+  { id: 'kimi-k3', note: '超长上下文，适合整仓阅读与大段材料' },
+  { id: 'deepseek-flash', note: '深度推理档，复杂逻辑与代码分析优先' },
+  { id: 'glm-5.3', note: '通用对话档，中文表达自然' },
+];
+
+type ViewId = 'prompts' | 'free' | 'api' | 'jifen' | 'about';
 
 const VIEWS: Array<{ id: ViewId; label: string }> = [
   { id: 'prompts', label: '系统提示词设置' },
   { id: 'free', label: '客户端免费模型' },
   { id: 'api', label: 'cuko api' },
+  { id: 'jifen', label: '积分模型' },
   { id: 'about', label: '关于 / 更新' },
 ];
 
@@ -63,6 +74,7 @@ export default function CuckooPage() {
   const [policy, setPolicy] = useState<Record<string, boolean>>({});
   const [updateClosed, setUpdateClosed] = useState<string>(() => { try { return localStorage.getItem('cuckoo-update-dismissed') || ''; } catch (e) { return ''; } });
   const [updateMsg, setUpdateMsg] = useState('');
+  const [pelicanModel, setPelicanModel] = useState('');
   const scenarioLoaded = useRef(false);
   const proxyDirty = useRef(false);
 
@@ -408,6 +420,57 @@ export default function CuckooPage() {
               </HStack>
             </VStack>
           </Section>
+        ) : null}
+        {view === 'jifen' ? (
+          <VStack gap={6}>
+            <Section padding={3} dividers={['bottom']}>
+              <VStack gap={4}>
+                <Heading level={2}>积分模型 · 商汤日日新</Heading>
+                <Text type="supporting" color="secondary">额度按积分计：每 5 小时一段滚动额度，另有周额度，所有免费模型共用同一份额度。下面是各模型自己画的「骑自行车的鹈鹕」，可以据此判断它的实际能力，再针对性使用。</Text>
+                <HStack gap={2} wrap="wrap">
+                  <Button label="添加商汤账号" variant="primary" isDisabled />
+                  <Text type="supporting" color="secondary">账号与 API Key 的自动获取在下一步实现</Text>
+                </HStack>
+              </VStack>
+            </Section>
+            <Section padding={3}>
+              <VStack gap={3}>
+                <List hasDividers edge="flush">
+                  {JIFEN_MODELS.map((m) => (
+                    <ListItem
+                      key={m.id}
+                      label={<Text type="code">{m.id}</Text>}
+                      description={m.note}
+                      endContent={(
+                        <img
+                          src={PELICAN[m.id]}
+                          alt={m.id + ' 的鹈鹕样图'}
+                          width={96}
+                          height={72}
+                          onClick={() => setPelicanModel(m.id)}
+                        />
+                      )}
+                    />
+                  ))}
+                </List>
+              </VStack>
+            </Section>
+            {pelicanModel !== '' ? (
+              <Dialog
+                isOpen
+                onOpenChange={(open: boolean) => { if (!open) setPelicanModel(''); }}
+                purpose="form"
+                width={760}
+              >
+                <DialogHeader
+                  title={pelicanModel}
+                  subtitle="该模型自己画的「骑自行车的鹈鹕」"
+                  onOpenChange={() => setPelicanModel('')}
+                />
+                <img src={PELICAN[pelicanModel]} alt={pelicanModel} width={700} height={525} />
+              </Dialog>
+            ) : null}
+          </VStack>
         ) : null}
         {view === 'about' ? (
           <VStack gap={6}>

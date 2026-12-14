@@ -79666,7 +79666,13 @@ function CuckooPage() {
   const [scenarioText, setScenarioText] = (0, import_react122.useState)("");
   const [sectionDraft, setSectionDraft] = (0, import_react122.useState)({ name: "", text: "" });
   const [policy, setPolicy] = (0, import_react122.useState)({});
-  const [updateClosed, setUpdateClosed] = (0, import_react122.useState)(false);
+  const [updateClosed, setUpdateClosed] = (0, import_react122.useState)(() => {
+    try {
+      return localStorage.getItem("cuckoo-update-dismissed") || "";
+    } catch (e) {
+      return "";
+    }
+  });
   const [updateMsg, setUpdateMsg] = (0, import_react122.useState)("");
   const scenarioLoaded = (0, import_react122.useRef)(false);
   const proxyDirty = (0, import_react122.useRef)(false);
@@ -79726,6 +79732,8 @@ function CuckooPage() {
   const gateways = data && data.gateways || [];
   const update = data && data.update || null;
   const pendingUpdate = update && update.pending;
+  const updateKey = String(pendingUpdate && pendingUpdate.version || update && update.latest || "");
+  const showUpdate = Boolean(update && (update.available || pendingUpdate)) && updateKey !== updateClosed;
   const login = () => run("login", async () => {
     await post("/cuckoo/login");
     await refresh();
@@ -79787,23 +79795,30 @@ function CuckooPage() {
     await refresh();
   });
   const applyUpdateNow = () => run("update", async () => {
-    setUpdateMsg("\u6B63\u5728\u68C0\u67E5\u5E76\u4E0B\u8F7D\u2026");
-    const out = await post("/cuckoo/update/tick");
+    setUpdateMsg("\u6B63\u5728\u5B89\u88C5\u6700\u65B0\u7248\u2026");
+    const out = await post("/cuckoo/update/apply");
     if (out && out.ok === false) {
       setUpdateMsg(out.error || "\u66F4\u65B0\u5931\u8D25");
       return;
     }
-    if (out && out.applied === "live") setUpdateMsg("\u5DF2\u66F4\u65B0\u5230 v" + out.version + "\uFF0C\u5DF2\u751F\u6548");
-    else if (out && out.staged) setUpdateMsg("\u5DF2\u4E0B\u8F7D v" + out.version + "\uFF0C\u91CD\u542F DSH \u540E\u751F\u6548");
-    else setUpdateMsg("\u5DF2\u662F\u6700\u65B0\u7248\u672C");
+    setUpdateMsg("\u5DF2\u5B89\u88C5 " + String(out.version || "\u6700\u65B0\u7248") + "\uFF0C\u91CD\u542F DSH \u540E\u751F\u6548");
+    dismissUpdate();
     await refresh();
   });
   const dropUpdate = () => run("update-discard", async () => {
     await post("/cuckoo/update/discard");
     setUpdateMsg("");
-    setUpdateClosed(true);
+    dismissUpdate();
     await refresh();
   });
+  const dismissUpdate = () => {
+    const key = String(pendingUpdate && pendingUpdate.version || update && update.latest || "");
+    try {
+      localStorage.setItem("cuckoo-update-dismissed", key);
+    } catch (e) {
+    }
+    setUpdateClosed(key);
+  };
   const toggleSection = (name2) => {
     const next = { ...policy };
     if (next[name2] === true) delete next[name2];
@@ -79967,12 +79982,12 @@ function CuckooPage() {
             /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", isLoading: busy === "gateway", onClick: addGateway })
           ] })
         ] }) }) : null,
-        update && (update.available || pendingUpdate) && !updateClosed ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(
+        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(
           Dialog,
           {
             isOpen: true,
             onOpenChange: (open) => {
-              if (!open) setUpdateClosed(true);
+              if (!open) dismissUpdate();
             },
             purpose: "form",
             width: 560,
@@ -79982,14 +79997,14 @@ function CuckooPage() {
                 {
                   title: pendingUpdate ? "\u65B0\u7248\u672C v" + pendingUpdate.version + " \u5DF2\u4E0B\u8F7D" : "\u53D1\u73B0\u65B0\u7248\u672C v" + String(update.latest || ""),
                   subtitle: pendingUpdate ? "\u91CD\u542F DSH \u540E\u81EA\u52A8\u751F\u6548\u3002" : "\u5F53\u524D v" + String(update.current || "") + "\uFF0C\u66F4\u65B0\u540E\u91CD\u542F DSH \u751F\u6548\u3002",
-                  onOpenChange: () => setUpdateClosed(true)
+                  onOpenChange: () => dismissUpdate()
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 4, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
                 /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
                   pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
-                  /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: () => setUpdateClosed(true) })
+                  /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
                 ] }),
                 updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
               ] })

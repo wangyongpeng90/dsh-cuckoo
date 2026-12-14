@@ -21,12 +21,13 @@ const FIXED_SECTIONS = [
   { name: 'agent:loop', order: 3, chars: 0, dynamic: false, description: 'agent 通用指引' },
 ];
 
-type ViewId = 'prompts' | 'free' | 'api';
+type ViewId = 'prompts' | 'free' | 'api' | 'about';
 
 const VIEWS: Array<{ id: ViewId; label: string }> = [
   { id: 'prompts', label: '系统提示词设置' },
   { id: 'free', label: '客户端免费模型' },
   { id: 'api', label: 'cuko api' },
+  { id: 'about', label: '关于 / 更新' },
 ];
 
 async function api(path: string, init?: RequestInit) {
@@ -175,6 +176,13 @@ export default function CuckooPage() {
     await post('/cuckoo/update/discard');
     setUpdateMsg('');
     dismissUpdate();
+    await refresh();
+  });
+  const checkUpdateNow = () => run('update-check', async () => {
+    setUpdateMsg('正在检查…');
+    const out = await post('/cuckoo/update/check');
+    if (out && out.error) setUpdateMsg('检查失败：' + out.error);
+    else setUpdateMsg(out && out.available ? ('发现新版本 v' + out.latest) : '已是最新版本');
     await refresh();
   });
   const dismissUpdate = () => {
@@ -400,6 +408,31 @@ export default function CuckooPage() {
               </HStack>
             </VStack>
           </Section>
+        ) : null}
+        {view === 'about' ? (
+          <VStack gap={6}>
+            <Section padding={3} dividers={['bottom']}>
+              <VStack gap={4}>
+                <Heading level={2}>版本与更新</Heading>
+                <List hasDividers edge="flush">
+                  <ListItem label="当前版本" description={update && update.current ? 'v' + update.current : '未知'} />
+                  <ListItem label="npm 最新版" description={update && update.latest ? 'v' + update.latest : '还没检查过'} />
+                  <ListItem label="状态" description={update && update.available ? ('有新版本 v' + update.latest + ' 可以更新') : '已是最新'} />
+                </List>
+                <HStack gap={2} wrap="wrap">
+                  <Button label="检查更新" variant="secondary" isLoading={busy === 'update-check'} onClick={checkUpdateNow} />
+                  <Button label="立即更新" variant="primary" isLoading={busy === 'update'} isDisabled={!update || !update.available} onClick={applyUpdateNow} />
+                </HStack>
+                {updateMsg ? <Text type="supporting" color="secondary">{updateMsg}</Text> : null}
+              </VStack>
+            </Section>
+            <Section padding={3}>
+              <VStack gap={3}>
+                <Heading level={2}>说明</Heading>
+                <Text type="supporting" color="secondary">插件只做版本检查，发现新版本时在管理页弹出提示。点「立即更新」会调用当前 profile 的包管理器安装 dsh-cuckoo 最新版，装完重启 DSH 生效。</Text>
+              </VStack>
+            </Section>
+          </VStack>
         ) : null}
         {showUpdate ? (
           <Dialog

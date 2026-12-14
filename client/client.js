@@ -79632,7 +79632,8 @@ var FIXED_SECTIONS = [
 var VIEWS = [
   { id: "prompts", label: "\u7CFB\u7EDF\u63D0\u793A\u8BCD\u8BBE\u7F6E" },
   { id: "free", label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B" },
-  { id: "api", label: "cuko api" }
+  { id: "api", label: "cuko api" },
+  { id: "about", label: "\u5173\u4E8E / \u66F4\u65B0" }
 ];
 async function api(path, init) {
   const res = await fetch(path, init);
@@ -79811,6 +79812,13 @@ function CuckooPage() {
     dismissUpdate();
     await refresh();
   });
+  const checkUpdateNow = () => run("update-check", async () => {
+    setUpdateMsg("\u6B63\u5728\u68C0\u67E5\u2026");
+    const out = await post("/cuckoo/update/check");
+    if (out && out.error) setUpdateMsg("\u68C0\u67E5\u5931\u8D25\uFF1A" + out.error);
+    else setUpdateMsg(out && out.available ? "\u53D1\u73B0\u65B0\u7248\u672C v" + out.latest : "\u5DF2\u662F\u6700\u65B0\u7248\u672C");
+    await refresh();
+  });
   const dismissUpdate = () => {
     const key = String(pendingUpdate && pendingUpdate.version || update && update.latest || "");
     try {
@@ -79982,6 +79990,25 @@ function CuckooPage() {
             /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", isLoading: busy === "gateway", onClick: addGateway })
           ] })
         ] }) }) : null,
+        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "\u7248\u672C\u4E0E\u66F4\u65B0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(List, { hasDividers: true, edge: "flush", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ListItem, { label: "\u5F53\u524D\u7248\u672C", description: update && update.current ? "v" + update.current : "\u672A\u77E5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ListItem, { label: "npm \u6700\u65B0\u7248", description: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" }),
+              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(ListItem, { label: "\u72B6\u6001", description: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-check", onClick: checkUpdateNow }),
+              /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
+            ] }),
+            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, { level: 2, children: "\u8BF4\u660E" }),
+            /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, { type: "supporting", color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
+          ] }) })
+        ] }) : null,
         showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)(
           Dialog,
           {

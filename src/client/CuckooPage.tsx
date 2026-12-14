@@ -13,7 +13,9 @@ import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
-import { PELICAN } from './pelicanAssets';
+import { Grid } from '@astryxdesign/core/Grid';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { PELICAN, PELICAN_HTML } from './pelicanAssets';
 
 /** DSH sections this adapter always ships, kept visible even before the host lists them. */
 const FIXED_SECTIONS = [
@@ -426,34 +428,31 @@ export default function CuckooPage() {
             <Section padding={3} dividers={['bottom']}>
               <VStack gap={4}>
                 <Heading level={2}>积分模型 · 商汤日日新</Heading>
-                <Text type="supporting" color="secondary">额度按积分计：每 5 小时一段滚动额度，另有周额度，所有免费模型共用同一份额度。下面是各模型自己画的「骑自行车的鹈鹕」，可以据此判断它的实际能力，再针对性使用。</Text>
-                <HStack gap={2} wrap="wrap">
+                <Text type="supporting" color="secondary">额度按积分计：每 5 小时一段滚动额度，另有周额度，所有免费模型共用同一份额度。下面是各模型自己画的「骑自行车的鹈鹕」，可据此判断它的实际能力，再针对性使用。</Text>
+                <HStack gap={2} wrap="wrap" vAlign="center">
                   <Button label="添加商汤账号" variant="primary" isDisabled />
                   <Text type="supporting" color="secondary">账号与 API Key 的自动获取在下一步实现</Text>
                 </HStack>
               </VStack>
             </Section>
             <Section padding={3}>
-              <VStack gap={3}>
-                <List hasDividers edge="flush">
-                  {JIFEN_MODELS.map((m) => (
-                    <ListItem
-                      key={m.id}
-                      label={<Text type="code">{m.id}</Text>}
-                      description={m.note}
-                      endContent={(
-                        <img
-                          src={PELICAN[m.id]}
-                          alt={m.id + ' 的鹈鹕样图'}
-                          width={96}
-                          height={72}
-                          onClick={() => setPelicanModel(m.id)}
-                        />
-                      )}
-                    />
-                  ))}
-                </List>
-              </VStack>
+              <Grid columns={{ minWidth: 240 }}>
+                {JIFEN_MODELS.map((m) => (
+                  <ClickableCard key={m.id} label={m.id} onClick={() => setPelicanModel(m.id)}>
+                    <VStack gap={3}>
+                      <iframe
+                        srcDoc={PELICAN_HTML[m.id]}
+                        title={m.id}
+                        width={260}
+                        height={180}
+                        style={{ pointerEvents: 'none' }}
+                      />
+                      <Text type="code">{m.id}</Text>
+                      <Text type="supporting" color="secondary">{m.note}</Text>
+                    </VStack>
+                  </ClickableCard>
+                ))}
+              </Grid>
             </Section>
             {pelicanModel !== '' ? (
               <Dialog
@@ -467,7 +466,7 @@ export default function CuckooPage() {
                   subtitle="该模型自己画的「骑自行车的鹈鹕」"
                   onOpenChange={() => setPelicanModel('')}
                 />
-                <img src={PELICAN[pelicanModel]} alt={pelicanModel} width={700} height={525} />
+                <iframe srcDoc={PELICAN_HTML[pelicanModel]} title={pelicanModel} width={720} height={540} />
               </Dialog>
             ) : null}
           </VStack>

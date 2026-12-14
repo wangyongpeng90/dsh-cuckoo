@@ -80335,7 +80335,7 @@ var PELICAN_HTML = {
       }\r
       .frame svg { display: block; width: 100%; height: auto; }\r
     </style>\r
-  </head>\r
+  <style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center;height:100%}.frame{width:100%!important;height:auto!important;display:flex;align-items:center;justify-content:center}svg{width:100%!important;height:auto!important;max-height:100%}</style></head>\r
   <body>\r
     <div class="frame">\r
       <svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"\r
@@ -80938,7 +80938,7 @@ var PELICAN_HTML = {
 \r
       @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }\r
     </style>\r
-  </head>\r
+  <style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center;height:100%}.frame{width:100%!important;height:auto!important;display:flex;align-items:center;justify-content:center}svg{width:100%!important;height:auto!important;max-height:100%}</style></head>\r
   <body>\r
     <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"\r
       xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"\r
@@ -81332,7 +81332,7 @@ var PELICAN_HTML = {
       }\r
       svg{ display:block; width:100%; height:auto; border-radius:14px; }\r
     </style>\r
-  </head>\r
+  <style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center;height:100%}.frame{width:100%!important;height:auto!important;display:flex;align-items:center;justify-content:center}svg{width:100%!important;height:auto!important;max-height:100%}</style></head>\r
   <body>\r
     <div class="frame">\r
       <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated pelican wearing a crown riding a bicycle">\r
@@ -81638,7 +81638,7 @@ var PELICAN_HTML = {
   svg { display:block; width:100%; height:auto; }
   .caption { color:#8a5a2b; font-size:.95rem; text-align:center; }
 </style>
-</head>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center;height:100%}.frame{width:100%!important;height:auto!important;display:flex;align-items:center;justify-content:center}svg{width:100%!important;height:auto!important;max-height:100%}</style></head>
 <body>
 <h1>&#128690; Pelly's Morning Ride</h1>
 <div class="card">
@@ -82010,7 +82010,7 @@ var PELICAN_HTML = {
       }\r
       }\r
     </style>\r
-  </head>\r
+  <style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center;height:100%}.frame{width:100%!important;height:auto!important;display:flex;align-items:center;justify-content:center}svg{width:100%!important;height:auto!important;max-height:100%}</style></head>\r
   <body>\r
     <div class="stage">\r
       <svg viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg"\r
@@ -82730,7 +82730,7 @@ var PELICAN_HTML = {
         .wind path { animation: none; }\r
         }\r
         </style>\r
-  </head>\r
+  <style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center;height:100%}.frame{width:100%!important;height:auto!important;display:flex;align-items:center;justify-content:center}svg{width:100%!important;height:auto!important;max-height:100%}</style></head>\r
   <body>\r
     <div class="frame" id="stage">\r
       <svg id="scene" viewBox="0 0 900 560" role="img" aria-labelledby="sceneTitle sceneDesc">\r
@@ -83696,8 +83696,8 @@ function CuckooPage() {
               {
                 srcDoc: PELICAN_HTML[m.id],
                 title: m.id,
-                width: 260,
-                height: 180,
+                width: "100%",
+                height: 240,
                 style: { pointerEvents: "none" }
               }
             ),
@@ -83722,7 +83722,7 @@ function CuckooPage() {
                     onOpenChange: () => setPelicanModel("")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("iframe", { srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel, width: 720, height: 540 })
+                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("iframe", { srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel, width: "100%", height: 480 })
               ]
             }
           ) : null
@@ -83787,7 +83787,7 @@ function ensureStyles() {
   if (document.getElementById(STYLE_ID)) return;
   const style = document.createElement("style");
   style.id = STYLE_ID;
-  style.textContent = astryx_default + theme_default + [".cuckoo-root{width:100%;height:100%;display:block;}", ".cuckoo-root>.astryx-app-shell{width:100%;height:100%;max-width:none;}", ".cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}"].join("");
+  style.textContent = astryx_default + theme_default + [".cuckoo-root{width:100%;height:100%;display:block;}", ".cuckoo-root>.astryx-app-shell{width:100%;height:100%;max-width:none;}", ".cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}"].join("");
   document.head.appendChild(style);
 }
 function CuckooHost() {

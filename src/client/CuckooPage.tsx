@@ -15,7 +15,7 @@ import { Badge } from '@astryxdesign/core/Badge';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
 import { Grid } from '@astryxdesign/core/Grid';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
-import { PELICAN, PELICAN_HTML } from './pelicanAssets';
+import { PELICAN_HTML } from './pelicanAssets';
 
 /** DSH sections this adapter always ships, kept visible even before the host lists them. */
 const FIXED_SECTIONS = [
@@ -443,8 +443,8 @@ export default function CuckooPage() {
                       <iframe
                         srcDoc={PELICAN_HTML[m.id]}
                         title={m.id}
-                        width={260}
-                        height={180}
+                        width="100%"
+                        height={240}
                         style={{ pointerEvents: 'none' }}
                       />
                       <Text type="code">{m.id}</Text>
@@ -466,7 +466,7 @@ export default function CuckooPage() {
                   subtitle="该模型自己画的「骑自行车的鹈鹕」"
                   onOpenChange={() => setPelicanModel('')}
                 />
-                <iframe srcDoc={PELICAN_HTML[pelicanModel]} title={pelicanModel} width={720} height={540} />
+                <iframe srcDoc={PELICAN_HTML[pelicanModel]} title={pelicanModel} width="100%" height={480} />
               </Dialog>
             ) : null}
           </VStack>

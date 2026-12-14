@@ -77,6 +77,7 @@ export default function CuckooPage() {
   const [updateClosed, setUpdateClosed] = useState<string>(() => { try { return localStorage.getItem('cuckoo-update-dismissed') || ''; } catch (e) { return ''; } });
   const [updateMsg, setUpdateMsg] = useState('');
   const [pelicanModel, setPelicanModel] = useState('');
+  const [senseMsg, setSenseMsg] = useState('');
   const scenarioLoaded = useRef(false);
   const proxyDirty = useRef(false);
 
@@ -198,6 +199,11 @@ export default function CuckooPage() {
     if (out && out.error) setUpdateMsg('检查失败：' + out.error);
     else setUpdateMsg(out && out.available ? ('发现新版本 v' + out.latest) : '已是最新版本');
     await refresh();
+  });
+  const startSensenova = () => run('sensenova', async () => {
+    setSenseMsg('正在打开浏览器…');
+    const out = await post('/cuckoo/sensenova/login');
+    setSenseMsg(out && out.ok ? '浏览器已打开，请在页面里登录或注册，登录完回到这里点「读取页面」' : ((out && out.error) || '打开失败'));
   });
   const dismissUpdate = () => {
     const key = String((pendingUpdate && pendingUpdate.version) || (update && update.latest) || '');
@@ -424,8 +430,8 @@ export default function CuckooPage() {
                 <Heading level={2}>积分模型 · 商汤日日新</Heading>
                 <Text type="supporting" color="secondary">额度按积分计：每 5 小时一段滚动额度，另有周额度，所有免费模型共用同一份额度。下面是各模型自己画的「骑自行车的鹈鹕」，可据此判断它的实际能力，再针对性使用。</Text>
                 <HStack gap={2} wrap="wrap" vAlign="center">
-                  <Button label="添加商汤账号" variant="primary" isDisabled />
-                  <Text type="supporting" color="secondary">账号与 API Key 的自动获取在下一步实现</Text>
+                  <Button label="添加商汤账号" variant="primary" isLoading={busy === 'sensenova'} onClick={startSensenova} />
+                  <Text type="supporting" color="secondary">{senseMsg || '登录后自动创建 API Key 并写入 DSH 凭据'}</Text>
                 </HStack>
               </VStack>
             </Section>

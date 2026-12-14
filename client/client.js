@@ -83366,6 +83366,7 @@ function CuckooPage() {
   });
   const [updateMsg, setUpdateMsg] = (0, import_react123.useState)("");
   const [pelicanModel, setPelicanModel] = (0, import_react123.useState)("");
+  const [senseMsg, setSenseMsg] = (0, import_react123.useState)("");
   const scenarioLoaded = (0, import_react123.useRef)(false);
   const proxyDirty = (0, import_react123.useRef)(false);
   const refresh = (0, import_react123.useCallback)(async () => {
@@ -83509,6 +83510,11 @@ function CuckooPage() {
     if (out && out.error) setUpdateMsg("\u68C0\u67E5\u5931\u8D25\uFF1A" + out.error);
     else setUpdateMsg(out && out.available ? "\u53D1\u73B0\u65B0\u7248\u672C v" + out.latest : "\u5DF2\u662F\u6700\u65B0\u7248\u672C");
     await refresh();
+  });
+  const startSensenova = () => run("sensenova", async () => {
+    setSenseMsg("\u6B63\u5728\u6253\u5F00\u6D4F\u89C8\u5668\u2026");
+    const out = await post("/cuckoo/sensenova/login");
+    setSenseMsg(out && out.ok ? "\u6D4F\u89C8\u5668\u5DF2\u6253\u5F00\uFF0C\u8BF7\u5728\u9875\u9762\u91CC\u767B\u5F55\u6216\u6CE8\u518C\uFF0C\u767B\u5F55\u5B8C\u56DE\u5230\u8FD9\u91CC\u70B9\u300C\u8BFB\u53D6\u9875\u9762\u300D" : out && out.error || "\u6253\u5F00\u5931\u8D25");
   });
   const dismissUpdate = () => {
     const key = String(pendingUpdate && pendingUpdate.version || update && update.latest || "");
@@ -83680,8 +83686,8 @@ function CuckooPage() {
             /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u79EF\u5206\u6A21\u578B \xB7 \u5546\u6C64\u65E5\u65E5\u65B0" }),
             /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u989D\u5EA6\u6309\u79EF\u5206\u8BA1\uFF1A\u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6\uFF0C\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" }),
             /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", isDisabled: true }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8D26\u53F7\u4E0E API Key \u7684\u81EA\u52A8\u83B7\u53D6\u5728\u4E0B\u4E00\u6B65\u5B9E\u73B0" })
+              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", isLoading: busy === "sensenova", onClick: startSensenova }),
+              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
             ] })
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [

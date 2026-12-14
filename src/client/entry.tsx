@@ -14,7 +14,7 @@ function ensureStyles() {
   if (document.getElementById(STYLE_ID)) return;
   const style = document.createElement('style');
   style.id = STYLE_ID;
-  style.textContent = astryxCss + themeCss + ['.cuckoo-root{width:100%;height:100%;display:block;}', '.cuckoo-root>.astryx-app-shell{width:100%;height:100%;max-width:none;}', '.cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}'].join('');
+  style.textContent = astryxCss + themeCss + ['.cuckoo-root{width:100%;height:100%;display:block;}', '.cuckoo-root>.astryx-app-shell{width:100%;height:100%!important;max-height:100%!important;max-width:none;overflow:hidden;}', '.cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}'].join('');
   document.head.appendChild(style);
 }
 

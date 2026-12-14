@@ -223,7 +223,6 @@ export default function CuckooPage() {
   return (
     <AppShell
       contentPadding={3}
-      height="auto"
       variant="section"
       sideNav={
         <SideNav collapsible resizable={{ defaultWidth: 192, minWidth: 160, maxWidth: 320 }} header={<SideNavHeading heading="cuckoo 管理" />}>

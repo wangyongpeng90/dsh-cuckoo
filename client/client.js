@@ -83532,7 +83532,6 @@ function CuckooPage() {
     AppShell,
     {
       contentPadding: 3,
-      height: "auto",
       variant: "section",
       sideNav: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => setView(item.id) }, item.id)) }) }),
       children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, style: { paddingBottom: "var(--spacing-12)" }, children: [
@@ -83782,7 +83781,7 @@ function ensureStyles() {
   if (document.getElementById(STYLE_ID)) return;
   const style = document.createElement("style");
   style.id = STYLE_ID;
-  style.textContent = astryx_default + theme_default + [".cuckoo-root{width:100%;height:100%;display:block;}", ".cuckoo-root>.astryx-app-shell{width:100%;height:100%;max-width:none;}", ".cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}"].join("");
+  style.textContent = astryx_default + theme_default + [".cuckoo-root{width:100%;height:100%;display:block;}", ".cuckoo-root>.astryx-app-shell{width:100%;height:100%!important;max-height:100%!important;max-width:none;overflow:hidden;}", ".cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}"].join("");
   document.head.appendChild(style);
 }
 function CuckooHost() {

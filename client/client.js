@@ -79631,7 +79631,7 @@ var FIXED_SECTIONS = [
 ];
 var VIEWS = [
   { id: "prompts", label: "\u7CFB\u7EDF\u63D0\u793A\u8BCD\u8BBE\u7F6E" },
-  { id: "free", label: "\u767D\u5AD6\u6A21\u578B" },
+  { id: "free", label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B" },
   { id: "api", label: "cuko api" }
 ];
 async function api(path, init) {

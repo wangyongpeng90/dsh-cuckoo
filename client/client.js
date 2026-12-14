@@ -83684,20 +83684,23 @@ function CuckooPage() {
               /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8D26\u53F7\u4E0E API Key \u7684\u81EA\u52A8\u83B7\u53D6\u5728\u4E0B\u4E00\u6B65\u5B9E\u73B0" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
-              "iframe",
-              {
-                srcDoc: PELICAN_HTML[m.id],
-                title: m.id,
-                width: "100%",
-                height: 240,
-                style: { pointerEvents: "none" }
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "code", children: m.id }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
-          ] }) }, m.id)) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6D4B\u8BD5\u63D0\u793A\u8BCD\uFF1ACreate a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
+            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+                "iframe",
+                {
+                  srcDoc: PELICAN_HTML[m.id],
+                  title: m.id,
+                  width: "100%",
+                  height: 240,
+                  style: { pointerEvents: "none" }
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "code", children: m.id }),
+              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
+            ] }) }, m.id)) })
+          ] }) }),
           pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(
             Dialog,
             {

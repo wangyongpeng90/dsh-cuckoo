@@ -430,7 +430,9 @@ export default function CuckooPage() {
               </VStack>
             </Section>
             <Section padding={3}>
-              <Grid columns={2} gap={5}>
+              <VStack gap={4}>
+                <Text type="supporting" color="secondary">测试提示词：Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools.</Text>
+                <Grid columns={2} gap={5}>
                 {JIFEN_MODELS.map((m) => (
                   <ClickableCard key={m.id} label={m.id} onClick={() => setPelicanModel(m.id)}>
                     <VStack gap={3}>
@@ -446,7 +448,8 @@ export default function CuckooPage() {
                     </VStack>
                   </ClickableCard>
                 ))}
-              </Grid>
+                </Grid>
+              </VStack>
             </Section>
             {pelicanModel !== '' ? (
               <Dialog

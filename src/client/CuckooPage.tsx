@@ -25,7 +25,7 @@ type ViewId = 'prompts' | 'free' | 'api';
 
 const VIEWS: Array<{ id: ViewId; label: string }> = [
   { id: 'prompts', label: '系统提示词设置' },
-  { id: 'free', label: '白嫖模型' },
+  { id: 'free', label: '客户端免费模型' },
   { id: 'api', label: 'cuko api' },
 ];
 

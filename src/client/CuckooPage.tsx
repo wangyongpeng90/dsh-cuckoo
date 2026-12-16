@@ -15,6 +15,8 @@ import { Badge } from '@astryxdesign/core/Badge';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
 import { Grid } from '@astryxdesign/core/Grid';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { Avatar } from '@astryxdesign/core/Avatar';
+import { Icon } from '@astryxdesign/core/Icon';
 import { PELICAN_HTML } from './pelicanAssets';
 
 /** DSH sections this adapter always ships, kept visible even before the host lists them. */
@@ -33,13 +35,35 @@ const JIFEN_MODELS: Array<{ id: string; note: string }> = [
   { id: 'glm-5.3', note: '通用对话档，中文表达自然' },
 ];
 
+type JifenProviderId = 'sensenova' | 'bohrium';
+
+const JIFEN_PROVIDERS: Array<{ id: JifenProviderId; name: string; description: string; warning?: string }> = [
+  {
+    id: 'bohrium',
+    name: '玻尔科学空间',
+    description: '按积分（光子）计 · 注册、获取 apikey、每日领积分',
+  },
+  {
+    id: 'sensenova',
+    name: '商汤日日新',
+    description: 'Token Plan · 每 5 小时滚动额度 · 另有周额度 · ' + JIFEN_MODELS.length + ' 个模型',
+    warning: '开发中功能不完善',
+  },
+];
+
+const BOHRIUM_LINKS = {
+  register: 'https://l.dp-lib.com/t9kiZjXx',
+  apiKey: 'https://coding-plan.dp.tech/#access',
+  daily: 'https://club.bohrium.com/#/daily',
+};
+
 type ViewId = 'prompts' | 'free' | 'api' | 'jifen' | 'about';
 
 const VIEWS: Array<{ id: ViewId; label: string }> = [
+  { id: 'jifen', label: '积分模型' },
   { id: 'prompts', label: '系统提示词设置' },
   { id: 'free', label: '客户端免费模型' },
   { id: 'api', label: 'cuko api' },
-  { id: 'jifen', label: '积分模型' },
   { id: 'about', label: '关于 / 更新' },
 ];
 
@@ -60,7 +84,7 @@ function message(error: unknown) {
 }
 
 export default function CuckooPage() {
-  const [view, setView] = useState<ViewId>('free');
+  const [view, setView] = useState<ViewId>('jifen');
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
@@ -78,6 +102,7 @@ export default function CuckooPage() {
   const [updateMsg, setUpdateMsg] = useState('');
   const [pelicanModel, setPelicanModel] = useState('');
   const [senseMsg, setSenseMsg] = useState('');
+  const [jifenProvider, setJifenProvider] = useState<JifenProviderId | ''>('');
   const scenarioLoaded = useRef(false);
   const proxyDirty = useRef(false);
 
@@ -234,7 +259,7 @@ export default function CuckooPage() {
         <SideNav collapsible resizable={{ defaultWidth: 192, minWidth: 160, maxWidth: 320 }} header={<SideNavHeading heading="cuckoo 管理" />}>
           <SideNavSection title="设置" isHeaderHidden>
             {VIEWS.map(item => (
-              <SideNavItem key={item.id} label={item.label} isSelected={view === item.id} onClick={() => setView(item.id)} />
+              <SideNavItem key={item.id} label={item.label} isSelected={view === item.id} onClick={() => { setView(item.id); setJifenProvider(''); }} />
             ))}
           </SideNavSection>
         </SideNav>
@@ -424,55 +449,110 @@ export default function CuckooPage() {
           </Section>
         ) : null}
         {view === 'jifen' ? (
-          <VStack gap={6}>
-            <Section padding={3} dividers={['bottom']}>
-              <VStack gap={4}>
-                <Heading level={2}>积分模型 · 商汤日日新</Heading>
-                <Text type="supporting" color="secondary">额度按积分计：每 5 小时一段滚动额度，另有周额度，所有免费模型共用同一份额度。下面是各模型自己画的「骑自行车的鹈鹕」，可据此判断它的实际能力，再针对性使用。</Text>
-                <HStack gap={2} wrap="wrap" vAlign="center">
-                  <Button label="添加商汤账号" variant="primary" isLoading={busy === 'sensenova'} onClick={startSensenova} />
-                  <Text type="supporting" color="secondary">{senseMsg || '登录后自动创建 API Key 并写入 DSH 凭据'}</Text>
-                </HStack>
-              </VStack>
-            </Section>
-            <Section padding={3}>
-              <VStack gap={4}>
-                <Text type="supporting" color="secondary">测试提示词：Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools.</Text>
-                <Grid columns={2} gap={5}>
-                {JIFEN_MODELS.map((m) => (
-                  <ClickableCard key={m.id} label={m.id} onClick={() => setPelicanModel(m.id)}>
-                    <VStack gap={3}>
-                      <iframe
-                        srcDoc={PELICAN_HTML[m.id]}
-                        title={m.id}
-                        width="100%"
-                        height={240}
-                        style={{ pointerEvents: 'none' }}
-                      />
-                      <Text type="code">{m.id}</Text>
-                      <Text type="supporting" color="secondary">{m.note}</Text>
-                    </VStack>
-                  </ClickableCard>
-                ))}
-                </Grid>
-              </VStack>
-            </Section>
-            {pelicanModel !== '' ? (
-              <Dialog
-                isOpen
-                onOpenChange={(open: boolean) => { if (!open) setPelicanModel(''); }}
-                purpose="form"
-                width={760}
-              >
-                <DialogHeader
-                  title={pelicanModel}
-                  subtitle="该模型自己画的「骑自行车的鹈鹕」"
-                  onOpenChange={() => setPelicanModel('')}
-                />
-                <iframe srcDoc={PELICAN_HTML[pelicanModel]} title={pelicanModel} width="100%" height={480} />
-              </Dialog>
-            ) : null}
-          </VStack>
+          jifenProvider === '' ? (
+            <VStack gap={6}>
+              <Section padding={3} dividers={['bottom']}>
+                <VStack gap={2}>
+                  <Heading level={2}>积分模型</Heading>
+                  <Text color="secondary">按积分换额度：选择一个服务，查看可用模型、额度说明和测试样图。</Text>
+                </VStack>
+              </Section>
+              <Section padding={3} variant="muted">
+                <List
+                  hasDividers
+                  density="spacious"
+                  header={<HStack gap={2} vAlign="center"><Heading level={3}>服务商</Heading><Text type="supporting" color="secondary">{JIFEN_PROVIDERS.length + ' 个'}</Text></HStack>}
+                >
+                  {JIFEN_PROVIDERS.map((p) => (
+                    <ListItem
+                      key={p.id}
+                      label={(
+                        <HStack gap={2} vAlign="center" wrap="wrap">
+                          <Text weight="semibold">{p.name}</Text>
+                          {p.warning ? <Text type="supporting" color="secondary">{p.warning}</Text> : null}
+                        </HStack>
+                      )}
+                      description={<Text type="supporting" color="secondary">{p.description}</Text>}
+                      startContent={<Avatar name={p.name} size="lg" shape="rounded" />}
+                      endContent={<HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">查看</Text><Icon icon="chevronRight" size="sm" color="secondary" /></HStack>}
+                      onClick={() => setJifenProvider(p.id)}
+                    />
+                  ))}
+                </List>
+              </Section>
+            </VStack>
+          ) : jifenProvider === 'bohrium' ? (
+            <VStack gap={6}>
+              <HStack gap={2} vAlign="center">
+                <Button label="← 返回积分模型" variant="ghost" size="sm" onClick={() => setJifenProvider('')} />
+              </HStack>
+              <Section padding={3}>
+                <VStack gap={4}>
+                  <Heading level={2}>玻尔科学空间</Heading>
+                  <Text type="supporting" color="secondary">按积分（光子）计费的模型服务。先注册账号，再获取 API Key，每天还能领取积分。</Text>
+                  <HStack gap={2} wrap="wrap" vAlign="center">
+                    <Button label="注册" variant="primary" href={BOHRIUM_LINKS.register} target="_blank" rel="noreferrer" />
+                    <Button label="获取 apikey" variant="secondary" href={BOHRIUM_LINKS.apiKey} target="_blank" rel="noreferrer" />
+                    <Button label="每日领积分" variant="secondary" href={BOHRIUM_LINKS.daily} target="_blank" rel="noreferrer" />
+                  </HStack>
+                  <Text type="supporting" color="secondary">自动领积分 开发中</Text>
+                </VStack>
+              </Section>
+            </VStack>
+          ) : (
+            <VStack gap={6}>
+              <HStack gap={2} vAlign="center">
+                <Button label="← 返回积分模型" variant="ghost" size="sm" onClick={() => setJifenProvider('')} />
+              </HStack>
+              <Section padding={3} dividers={['bottom']}>
+                <VStack gap={4}>
+                  <Heading level={2}>商汤日日新</Heading>
+                  <Text type="supporting" color="secondary">额度按积分计：每 5 小时一段滚动额度，另有周额度，所有免费模型共用同一份额度。下面是各模型自己画的「骑自行车的鹈鹕」，可据此判断它的实际能力，再针对性使用。</Text>
+                  <HStack gap={2} wrap="wrap" vAlign="center">
+                    <Button label="添加商汤账号" variant="primary" isLoading={busy === 'sensenova'} onClick={startSensenova} />
+                    <Text type="supporting" color="secondary">{senseMsg || '登录后自动创建 API Key 并写入 DSH 凭据'}</Text>
+                  </HStack>
+                </VStack>
+              </Section>
+              <Section padding={3}>
+                <VStack gap={4}>
+                  <Text type="supporting" color="secondary">测试提示词：Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools.</Text>
+                  <Grid columns={2} gap={5}>
+                  {JIFEN_MODELS.map((m) => (
+                    <ClickableCard key={m.id} label={m.id} onClick={() => setPelicanModel(m.id)}>
+                      <VStack gap={3}>
+                        <iframe
+                          srcDoc={PELICAN_HTML[m.id]}
+                          title={m.id}
+                          width="100%"
+                          height={240}
+                          style={{ pointerEvents: 'none' }}
+                        />
+                        <Text type="code">{m.id}</Text>
+                        <Text type="supporting" color="secondary">{m.note}</Text>
+                      </VStack>
+                    </ClickableCard>
+                  ))}
+                  </Grid>
+                </VStack>
+              </Section>
+              {pelicanModel !== '' ? (
+                <Dialog
+                  isOpen
+                  onOpenChange={(open: boolean) => { if (!open) setPelicanModel(''); }}
+                  purpose="form"
+                  width={760}
+                >
+                  <DialogHeader
+                    title={pelicanModel}
+                    subtitle="该模型自己画的「骑自行车的鹈鹕」"
+                    onOpenChange={() => setPelicanModel('')}
+                  />
+                  <iframe srcDoc={PELICAN_HTML[pelicanModel]} title={pelicanModel} width="100%" height={480} />
+                </Dialog>
+              ) : null}
+            </VStack>
+          )
         ) : null}
         {view === 'about' ? (
           <VStack gap={6}>

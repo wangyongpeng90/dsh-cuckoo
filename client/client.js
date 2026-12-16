@@ -126,7 +126,7 @@ var require_react_production = __commonJS({
     function cloneAndReplaceKey(oldElement, newKey) {
       return ReactElement(oldElement.type, newKey, oldElement.props);
     }
-    function isValidElement5(object) {
+    function isValidElement6(object) {
       return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
     }
     function escape(key) {
@@ -193,7 +193,7 @@ var require_react_production = __commonJS({
       if (invokeCallback)
         return callback = callback(children), invokeCallback = "" === nameSoFar ? "." + getElementKey(children, 0) : nameSoFar, isArrayImpl(callback) ? (escapedPrefix = "", null != invokeCallback && (escapedPrefix = invokeCallback.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c) {
           return c;
-        })) : null != callback && (isValidElement5(callback) && (callback = cloneAndReplaceKey(
+        })) : null != callback && (isValidElement6(callback) && (callback = cloneAndReplaceKey(
           callback,
           escapedPrefix + (null == callback.key || children && children.key === callback.key ? "" : ("" + callback.key).replace(
             userProvidedKeyEscapeRegex,
@@ -322,7 +322,7 @@ var require_react_production = __commonJS({
         }) || [];
       },
       only: function(children) {
-        if (!isValidElement5(children))
+        if (!isValidElement6(children))
           throw Error(
             "React.Children.only expected to receive a single React element child."
           );
@@ -411,7 +411,7 @@ var require_react_production = __commonJS({
     exports.forwardRef = function(render) {
       return { $$typeof: REACT_FORWARD_REF_TYPE, render };
     };
-    exports.isValidElement = isValidElement5;
+    exports.isValidElement = isValidElement6;
     exports.lazy = function(ctor) {
       return {
         $$typeof: REACT_LAZY_TYPE,
@@ -2089,18 +2089,18 @@ var require_react_dom_client_production = __commonJS({
       var isCustomProperty = 0 === styleName.indexOf("--");
       null == value || "boolean" === typeof value || "" === value ? isCustomProperty ? style2.setProperty(styleName, "") : "float" === styleName ? style2.cssFloat = "" : style2[styleName] = "" : isCustomProperty ? style2.setProperty(styleName, value) : "number" !== typeof value || 0 === value || unitlessNumbers.has(styleName) ? "float" === styleName ? style2.cssFloat = value : style2[styleName] = ("" + value).trim() : style2[styleName] = value + "px";
     }
-    function setValueForStyles(node, styles45, prevStyles) {
-      if (null != styles45 && "object" !== typeof styles45)
+    function setValueForStyles(node, styles46, prevStyles) {
+      if (null != styles46 && "object" !== typeof styles46)
         throw Error(formatProdErrorMessage(62));
       node = node.style;
       if (null != prevStyles) {
         for (var styleName in prevStyles)
-          !prevStyles.hasOwnProperty(styleName) || null != styles45 && styles45.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
-        for (var styleName$16 in styles45)
-          styleName = styles45[styleName$16], styles45.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
+          !prevStyles.hasOwnProperty(styleName) || null != styles46 && styles46.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
+        for (var styleName$16 in styles46)
+          styleName = styles46[styleName$16], styles46.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
       } else
-        for (var styleName$17 in styles45)
-          styles45.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles45[styleName$17]);
+        for (var styleName$17 in styles46)
+          styles46.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles46[styleName$17]);
     }
     function isCustomElement(tagName) {
       if (-1 === tagName.indexOf("-")) return false;
@@ -4550,7 +4550,7 @@ var require_react_dom_client_production = __commonJS({
       null === (null === workInProgressHook ? index2.memoizedState : workInProgressHook.next) && (index2 = index2.alternate, ReactSharedInternals.H = null === index2 || null === index2.memoizedState ? HooksDispatcherOnMount : HooksDispatcherOnUpdate);
       return thenable;
     }
-    function use44(usable) {
+    function use45(usable) {
       if (null !== usable && "object" === typeof usable) {
         if ("function" === typeof usable.then) return useThenable(usable);
         if (usable.$$typeof === REACT_RECOVERABLE_TYPE) return;
@@ -5317,7 +5317,7 @@ var require_react_dom_client_production = __commonJS({
     }
     var ContextOnlyDispatcher = {
       readContext,
-      use: use44,
+      use: use45,
       useCallback: throwInvalidHookError,
       useContext: throwInvalidHookError,
       useEffect: throwInvalidHookError,
@@ -5343,7 +5343,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnMount = {
       readContext,
-      use: use44,
+      use: use45,
       useCallback: function(callback, deps) {
         mountWorkInProgressHook().memoizedState = [
           callback,
@@ -5529,7 +5529,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnUpdate = {
       readContext,
-      use: use44,
+      use: use45,
       useCallback: updateCallback,
       useContext: readContext,
       useEffect: updateEffect,
@@ -5574,7 +5574,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnRerender = {
       readContext,
-      use: use44,
+      use: use45,
       useCallback: updateCallback,
       useContext: readContext,
       useEffect: updateEffect,
@@ -13365,9 +13365,9 @@ var require_react_dom_client_production = __commonJS({
       previousDispatcher.S(href, precedence, options2);
       var ownerDocument = globalDocument2;
       if (ownerDocument && href) {
-        var styles45 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
+        var styles46 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
         precedence = precedence || "default";
-        var resource = styles45.get(key);
+        var resource = styles46.get(key);
         if (!resource) {
           var state3 = { loading: 0, preload: null };
           if (resource = ownerDocument.querySelector(
@@ -13402,7 +13402,7 @@ var require_react_dom_client_production = __commonJS({
             count: 1,
             state: state3
           };
-          styles45.set(key, resource);
+          styles46.set(key, resource);
         }
       }
     }
@@ -14579,18 +14579,18 @@ function requireStyleq() {
       var inlineStyle = null;
       var debugString = "";
       var nextCache = disableCache ? null : cache;
-      var styles45 = new Array(arguments.length);
+      var styles46 = new Array(arguments.length);
       for (var i = 0; i < arguments.length; i++) {
-        styles45[i] = arguments[i];
+        styles46[i] = arguments[i];
       }
-      while (styles45.length > 0) {
-        var possibleStyle = styles45.pop();
+      while (styles46.length > 0) {
+        var possibleStyle = styles46.pop();
         if (possibleStyle == null || possibleStyle === false) {
           continue;
         }
         if (Array.isArray(possibleStyle)) {
           for (var _i = 0; _i < possibleStyle.length; _i++) {
-            styles45.push(possibleStyle[_i]);
+            styles46.push(possibleStyle[_i]);
           }
           continue;
         }
@@ -14679,8 +14679,8 @@ function requireStyleq() {
   styleq$1.factory = createStyleq;
   return styleq;
 }
-function props(...styles45) {
-  const [className, style, dataStyleSrc] = styleqExports.styleq(styles45);
+function props(...styles46) {
+  const [className, style, dataStyleSrc] = styleqExports.styleq(styles46);
   const result = {};
   if (className != null && className !== "") {
     result.className = className;
@@ -20376,10 +20376,10 @@ function getLookup(locale, messages, overrides) {
   }
   return lookup;
 }
-function getResolve(locale, messages, overrides, english23 = englishFallback) {
+function getResolve(locale, messages, overrides, english24 = englishFallback) {
   const lookup = getLookup(locale, messages, overrides);
   return (key, values) => {
-    const result = lookup[key] ?? english23[key];
+    const result = lookup[key] ?? english24[key];
     if (result === void 0) {
       warnOnce(`astryx-i18n:${locale}::${key}`, "astryx-i18n", `missing key: ${key} (locale: ${locale})`);
       return key;
@@ -20554,7 +20554,7 @@ var init_composeEventHandlers = __esm({
 
 // node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
 function makeFocusOutlineProps(style) {
-  return (...styles45) => (
+  return (...styles46) => (
     // Caller styles LAST, so a component can deliberately re-color its ring —
     // destructive buttons ring in error red, not accent. StyleX is last-wins,
     // and reversing this to protect the ring silently ate that override.
@@ -20565,7 +20565,7 @@ function makeFocusOutlineProps(style) {
     // guard it — this file states the rule, and the ring is written as
     // LONGHANDS, so an override has to name `outlineStyle`/`outlineWidth`
     // explicitly rather than erasing them through the `outline` shorthand.
-    props(style, ...styles45)
+    props(style, ...styles46)
   );
 }
 var FOCUS_OUTLINE_WIDTH, FOCUS_OUTLINE_STYLE, FOCUS_OUTLINE_COLOR, FOCUS_OUTLINE_OFFSET, FOCUS_OUTLINE, FOCUS_OUTLINE_PARTS, FOCUS_OUTLINE_PARTS_NONE, focusOutlineStyles, focusOutlineProps;
@@ -50183,6 +50183,419 @@ var HostReact = __toESM(require("react"), 1);
 var React19 = __toESM(require_react19(), 1);
 var import_client = __toESM(require_client(), 1);
 
+// node_modules/@astryxdesign/core/src/reset.css
+var reset_default = `/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+
+/**
+ * Astryx Reset Stylesheet
+ *
+ * An opinionated CSS reset that provides a clean, predictable base for
+ * Astryx applications. Built on the same principles as Tailwind Preflight
+ * and modern-normalize, adapted for the Astryx design system.
+ *
+ * This reset:
+ * - Normalizes cross-browser inconsistencies
+ * - Sets box-sizing: border-box universally
+ * - Removes default margins, padding, and list styles
+ * - Makes images block-level and responsive
+ * - Resets form elements to inherit font styles
+ * - Uses :where() for zero specificity (pseudo-elements go outside it)
+ *
+ * Usage:
+ *
+ * 1. Import directly (global reset):
+ *    import '@astryxdesign/core/reset.css';
+ *
+ * 2. Combine with base styles and theme:
+ *    import '@astryxdesign/core/reset.css';        // @layer reset  \u2014 clean slate
+ *    import '@astryxdesign/core/astryx.css';        // @layer astryx-base \u2014 component styles
+ *    import '@astryxdesign/theme-neutral/theme.css'; // @layer astryx-theme \u2014 theme overrides
+ *
+ * Layer order: reset \u2192 astryx-base \u2192 astryx-theme. This file registers that
+ * order itself, like every Astryx stylesheet, so it holds in any load order.
+ * Consumer styles (unlayered) always override all Astryx layers.
+ * The reset has the lowest priority and can be overridden by any other layer.
+ *
+ * Similar to:
+ * - Tailwind CSS Preflight
+ * - Chakra UI's preflight (v3)
+ * - Bootstrap Reboot
+ * - modern-normalize
+ */
+
+@layer reset, astryx-base, astryx-theme;
+
+@layer reset {
+
+  /* ===========================================================================
+     Box Model
+     =========================================================================== */
+
+  /*
+   * Use border-box globally. Prevents padding/border from affecting
+   * element dimensions \u2014 the single most impactful reset.
+   */
+  :where(*), :where(*)::before, :where(*)::after {
+    box-sizing: border-box;
+  }
+
+  /*
+   * Reset borders to 0-width solid. This lets you add a border by just
+   * setting border-width \u2014 no need to also specify border-style.
+   */
+  :where(*), :where(*)::before, :where(*)::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: currentColor;
+  }
+
+  /* ===========================================================================
+     Document
+     =========================================================================== */
+
+  /*
+   * Consistent line-height, prevent text size adjustment on orientation
+   * change in iOS, and set a readable tab size.
+   *
+   * color-scheme: light dark \u2014 declares that this page supports both modes,
+   * enabling CSS light-dark() to resolve correctly. Also ensures that CSS
+   * tools (e.g. LightningCSS) which polyfill light-dark() for older browsers
+   * inject their toggle-variable initialization in the same CSS bundle.
+   * XDSTheme overrides color-scheme per-wrapper as needed.
+   *
+   * html takes the --font-family-body token, and body inherits it. Libraries
+   * add text to the body outside a Theme wrapper, such as a span that
+   * measures a label. That text gets the token's font at the page root. Where
+   * no stylesheet defines the token, the declaration has no value and html
+   * keeps the browser's default font. An app's own html or body font wins.
+   */
+  :where(html) {
+    font-family: var(--font-family-body);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    color-scheme: light dark;
+  }
+
+  /*
+   * Remove default body margin and set font smoothing for sharper text
+   * rendering on macOS/iOS.
+   */
+  :where(body) {
+    margin: 0;
+    line-height: inherit;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===========================================================================
+     Typography
+     =========================================================================== */
+
+  /*
+   * Reset headings to inherit size and weight. Headings should be styled
+   * intentionally \u2014 not rely on browser defaults that vary across browsers.
+   */
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  /*
+   * Remove default margins on all block-level text elements.
+   */
+  :where(h1, h2, h3, h4, h5, h6, p, blockquote, figure, pre, dl, dd) {
+    margin: 0;
+  }
+
+  /*
+   * Links inherit color and text-decoration. Style them intentionally
+   * rather than relying on browser-default blue/purple.
+   */
+  :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  /*
+   * Correct font-weight rendering in Chrome and Safari.
+   */
+  :where(b, strong) {
+    font-weight: bolder;
+  }
+
+  /*
+   * Use the configured monospace font stack and fix the odd em sizing
+   * that browsers apply to code elements.
+   */
+  :where(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      'Liberation Mono', 'Courier New', monospace;
+    font-size: 1em;
+  }
+
+  /*
+   * Correct font-size for small elements.
+   */
+  :where(small) {
+    font-size: 80%;
+  }
+
+  /*
+   * Prevent sub and sup from affecting line-height.
+   */
+  :where(sub, sup) {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  :where(sub) {
+    bottom: -0.25em;
+  }
+
+  :where(sup) {
+    top: -0.5em;
+  }
+
+  /* ===========================================================================
+     Lists
+     =========================================================================== */
+
+  /*
+   * Remove default list styles, margin, and padding. Lists used for
+   * navigation or layout shouldn't carry prose styling by default.
+   * Use explicit styles for prose lists.
+   */
+  :where(ol, ul, menu) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ===========================================================================
+     Media
+     =========================================================================== */
+
+  /*
+   * Make replaced elements block-level. Eliminates the "mystery gap"
+   * below inline images and aligns with how these elements are
+   * actually used in modern layouts.
+   */
+  :where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  /*
+   * Constrain images and video to their container. Responsive by default.
+   */
+  :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ===========================================================================
+     Forms
+     =========================================================================== */
+
+  /*
+   * Form elements should inherit font styles from their parent rather
+   * than using the browser's default font stack.
+   */
+  :where(button, input, optgroup, select, textarea) {
+    font: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  /*
+   * Remove default button styling. Buttons should be styled intentionally.
+   */
+  :where(button, [type='button'], [type='reset'], [type='submit']) {
+    -webkit-appearance: button;
+    appearance: button;
+    background-color: transparent;
+    background-image: none;
+  }
+
+  /*
+   * Pointer cursor for interactive elements.
+   */
+  :where(button, [role='button']) {
+    cursor: pointer;
+  }
+
+  /*
+   * Disabled elements take back any interactive cursor: a control that will
+   * not respond must not answer the pointer as though it will. \`default\`
+   * rather than \`not-allowed\` \u2014 a disabled control sealed behind
+   * \`pointer-events: none\` shows whatever its ancestor shows, and one cursor
+   * everywhere beats a stronger one we can only paint on half of them.
+   * Covers [aria-disabled] too: astryx keeps a disabled control focusable
+   * that way wherever its reason must stay discoverable (Button with a
+   * tooltip, Selector's trigger, SideNavItem).
+   */
+  :where(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  /*
+   * Only allow vertical resizing of textareas to prevent layout breakage.
+   */
+  :where(textarea) {
+    resize: vertical;
+  }
+
+  /*
+   * Normalize placeholder opacity (Firefox renders at reduced opacity)
+   * and color it with the --color-text-secondary token, or its default.
+   */
+  :where(input, textarea)::placeholder {
+    opacity: 1;
+    color: var(--color-text-secondary, light-dark(#445564, #B0B5BB));
+  }
+
+  /*
+   * Chromium draws the dropdown marker of a field with a \`list\` as a glyph
+   * set on the line-height the field inherits, so with any line-height above
+   * 1 the marker sits below the middle of the field.
+   */
+  :where([list])::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+
+  /*
+   * Remove the inner padding and cancel buttons in search inputs
+   * for Chrome and Safari.
+   */
+  :where([type='search'])::-webkit-search-decoration,
+  :where([type='search'])::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  /*
+   * Remove default fieldset styles.
+   */
+  :where(fieldset) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(legend) {
+    padding: 0;
+  }
+
+  /* ===========================================================================
+     Tables
+     =========================================================================== */
+
+  /*
+   * Collapse table borders and fix text-indent/border-color inheritance.
+   */
+  :where(table) {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+
+  /* ===========================================================================
+     Misc
+     =========================================================================== */
+
+  /*
+   * Simplify hr to a single border-top line.
+   */
+  :where(hr) {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+
+  /*
+   * Correct display for summary elements.
+   */
+  :where(summary) {
+    display: list-item;
+  }
+
+  /*
+   * Reset dialog padding and outline.
+   */
+  :where(dialog) {
+    padding: 0;
+    outline: none;
+  }
+
+  /*
+   * Ensure hidden elements are actually hidden. \`hidden="until-found"\` keeps
+   * the browser's own rendering, \`content-visibility: hidden\`, so find in page
+   * and text fragment links can still find its content and reveal it.
+   */
+  :where([hidden]:not([hidden='until-found' i])) {
+    display: none;
+  }
+
+  /*
+   * Remove tap highlight on iOS.
+   */
+  :where(html) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ===========================================================================
+     Color Scheme
+     =========================================================================== */
+
+  /*
+   * Map data-theme attribute to CSS color-scheme.
+   *
+   * Setting data-theme on <html> tells the browser which color scheme
+   * to use for native UI elements (scrollbars, form controls, date
+   * pickers) and enables CSS light-dark() to resolve correctly.
+   *
+   * XDSTheme auto-detects when it's the root provider and syncs this
+   * attribute on the client. For RSC / SSR, set it on <html> in your
+   * root layout to avoid a flash of wrong theme:
+   *
+   *   <html lang="en" data-theme="dark">
+   *
+   * Values: "light" | "dark" | omitted (defaults to light dark = system)
+   */
+  :where(html[data-theme="light"]) {
+    color-scheme: light;
+  }
+
+  :where(html[data-theme="dark"]) {
+    color-scheme: dark;
+  }
+
+  :where(html:not([data-theme])) {
+    color-scheme: light dark;
+  }
+
+  /* ===========================================================================
+     Media Theme Baseline
+     =========================================================================== */
+
+  /*
+   * color-scheme flip for [data-*-media] \u2014 makes light-dark() base
+   * tokens resolve correctly on inverted surfaces without a theme.
+   * Token overrides (text/icon/accent) are theme-level (generateOnMediaCSS).
+   * Dual-prefix (astryx + legacy xds) during the compat window.
+   */
+  :where([data-astryx-media="dark"]) {
+    color-scheme: dark;
+  }
+
+  :where([data-astryx-media="light"]) {
+    color-scheme: light;
+  }
+}
+`;
+
 // node_modules/@astryxdesign/core/dist/astryx.css
 var astryx_default = `/* Astryx Pre-compiled StyleX CSS \u2014 all components */
 /* Auto-generated. Do not edit manually. */
@@ -53380,7 +53793,7 @@ function withoutUndefined(value, key) {
   return set === void 0 && !COLOR_MODE_KEYS.includes(key) ? {} : set;
 }
 function withoutUnsetComponents(map) {
-  return readEntries(map, (rules) => readEntries(rules, (styles45) => readEntries(styles45, withoutUndefined)));
+  return readEntries(map, (rules) => readEntries(rules, (styles46) => readEntries(styles46, withoutUndefined)));
 }
 function deepMergeComponents(inheritedMap, ownMap) {
   const base = withoutUnsetComponents(inheritedMap);
@@ -53406,14 +53819,14 @@ function deepMergeComponents(inheritedMap, ownMap) {
         ...rules
       };
     } else {
-      for (const [key, styles45] of Object.entries(rules)) {
+      for (const [key, styles46] of Object.entries(rules)) {
         const merged = {
           ...result[component][key],
-          ...styles45
+          ...styles46
         };
         for (const mode of COLOR_MODE_KEYS) {
           const inherited = result[component][key]?.[mode];
-          const own = styles45[mode];
+          const own = styles46[mode];
           if (typeof inherited === "object" && typeof own === "object") {
             merged[mode] = {
               ...inherited,
@@ -54769,8 +55182,8 @@ function omitRootTypeScaleDefaults(resolved, root, authored) {
   }
   const components = {};
   for (const [component, rules] of Object.entries(resolved)) {
-    for (const [key, styles45] of Object.entries(rules)) {
-      const writes = Object.fromEntries(Object.entries(styles45).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
+    for (const [key, styles46] of Object.entries(rules)) {
+      const writes = Object.fromEntries(Object.entries(styles46).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
       if (Object.keys(writes).length > 0) {
         (components[component] ??= {})[key] = writes;
       }
@@ -55901,7 +56314,7 @@ function generateComponentRules(components, parts, {
   darkPageSides: darkPageSides2 = /* @__PURE__ */ new Set()
 } = {}) {
   for (const [component, rules] of Object.entries(components)) {
-    for (const [key, styles45] of Object.entries(rules)) {
+    for (const [key, styles46] of Object.entries(rules)) {
       const emit = (block, selector, location, wrap, withModes) => {
         const props2 = [];
         const nested = [];
@@ -55995,7 +56408,7 @@ ${rule2}
           }
         }
       };
-      emit(styles45, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
+      emit(styles46, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
     }
   }
 }
@@ -57029,7 +57442,7 @@ function writeThemeStyles(theme, id) {
     prose,
     component
   } = generateThemeCSS(theme);
-  const styles45 = [];
+  const styles46 = [];
   if (prose) {
     const proseStyle = document.createElement("style");
     proseStyle.setAttribute(dataAttr("theme-prose"), theme.name);
@@ -57039,7 +57452,7 @@ function writeThemeStyles(theme, id) {
 ${prose}
 }`;
     document.head.appendChild(proseStyle);
-    styles45.push(proseStyle);
+    styles46.push(proseStyle);
   }
   if (component) {
     const compStyle = document.createElement("style");
@@ -57050,9 +57463,9 @@ ${prose}
 ${component}
 }`;
     document.head.appendChild(compStyle);
-    styles45.push(compStyle);
+    styles46.push(compStyle);
   }
-  return styles45;
+  return styles46;
 }
 function rewriteThemeStyles(entry, theme, id) {
   for (const style of entry.styles) {
@@ -58449,7 +58862,7 @@ var neutralTheme = {
 };
 
 // src/client/CuckooPage.tsx
-var import_react123 = __toESM(require_react19(), 1);
+var import_react125 = __toESM(require_react19(), 1);
 
 // node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 var import_react71 = __toESM(require_react19(), 1);
@@ -60029,6 +60442,18 @@ function characterCount(str) {
   }
   return splitCharacters(str).length;
 }
+function firstCharacter(str) {
+  if (characterSegmenter) {
+    const unit = str.charCodeAt(0);
+    if (unit < 768 && unit !== 13 && (str.length === 1 || str.charCodeAt(1) < 768)) {
+      return str[0];
+    }
+    const first = characterSegmenter.segment(str)[Symbol.iterator]().next();
+    return first.done ? "" : first.value.segment;
+  }
+  const codePoint = str.codePointAt(0);
+  return codePoint == null ? "" : String.fromCodePoint(codePoint);
+}
 
 // node_modules/@astryxdesign/core/dist/utils/index.js
 init_mergeProps();
@@ -61021,11 +61446,11 @@ function settledOffset(keyframes) {
   if (last == null) {
     return null;
   }
-  const styles45 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
+  const styles46 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
   let from = null;
   for (let index = keyframes.length - 2; index >= 0; index -= 1) {
     const frame2 = keyframes[index];
-    if (!styles45.every((key) => isNearEnd(frame2[key], last[key]))) {
+    if (!styles46.every((key) => isNearEnd(frame2[key], last[key]))) {
       break;
     }
     from = frame2.offset ?? index / (keyframes.length - 1);
@@ -67251,8 +67676,8 @@ function focusFirstContentControl(container2) {
   }
   return false;
 }
-function surfaceEdgeProps(...styles45) {
-  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles45);
+function surfaceEdgeProps(...styles46) {
+  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles46);
 }
 var PRESS_SCALE_PROPERTY = "--_astryx-press-scale";
 var anchorHolds = sharedWeakMap("popover/use-popover/anchor-holds", 1);
@@ -80304,6 +80729,453 @@ function ClickableCard({
 }
 ClickableCard.displayName = "ClickableCard";
 
+// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+var import_react124 = __toESM(require_react19(), 1);
+init_stylex();
+init_tokens_stylex();
+init_tokens_stylex();
+
+// node_modules/@astryxdesign/core/dist/Avatar/AvatarSizeContext.js
+init_layerScopedContext();
+var AvatarSizeContext = createLayerScopedContext("AvatarSizeContext", 1, 36);
+AvatarSizeContext.displayName = "AvatarSizeContext";
+
+// node_modules/@astryxdesign/core/dist/Avatar/AvatarStatusLabelContext.js
+init_sharedContext();
+var AvatarStatusLabelContext = createSharedContext("AvatarStatusLabelContext", 1, null);
+AvatarStatusLabelContext.displayName = "AvatarStatusLabelContext";
+
+// node_modules/@astryxdesign/core/dist/AvatarGroup/AvatarGroupContext.js
+var import_react123 = __toESM(require_react19(), 1);
+init_layerScopedContext();
+var AvatarGroupContext = createLayerScopedContext("AvatarGroupContext", 1, null);
+AvatarGroupContext.displayName = "AvatarGroupContext";
+function useAvatarGroup() {
+  return (0, import_react123.use)(AvatarGroupContext);
+}
+
+// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+init_useMergedRefs();
+init_themeProps();
+init_focusOutline_stylex();
+init_useTooltip();
+init_useDevWarning();
+init_useLinkComponent();
+init_useComponentTranslator();
+
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Avatar/Avatar.generated.js
+var english23 = {
+  "@astryx.avatar.nameWithStatus": "{name}, {status}"
+};
+var Avatar_generated_default = english23;
+
+// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+var import_jsx_runtime60 = __toESM(require_jsx_runtime(), 1);
+registerEnglishFallback(Avatar_generated_default);
+var CIRCLE_EDGE_OFFSET_RATIO = (1 - 1 / Math.SQRT2) / 2;
+var INITIALS_FONT_SIZE_RATIO = 0.4;
+function resolveSize(size) {
+  if (typeof size === "number") {
+    return size;
+  }
+  switch (size) {
+    case "xsm":
+      return 20;
+    case "sm":
+      return 24;
+    case "md":
+      return 36;
+    case "lg":
+      return 48;
+    case "xl":
+      return 128;
+  }
+}
+var shapeStyles = {
+  circle: {
+    "--_avatar-radius": "xeincmr",
+    $$css: true
+  },
+  rounded: {
+    "--_avatar-radius": "xdarwi0",
+    $$css: true
+  },
+  square: {
+    "--_avatar-radius": "x877142",
+    $$css: true
+  }
+};
+var styles45 = {
+  wrapper: {
+    kVAEAm: "x1n2onr6",
+    k1xSpc: "x3nfvp2",
+    kmuXW: "x2lah0s",
+    kaIpWk: "xbc78cj",
+    $$css: true
+  },
+  fallback: {
+    k1xSpc: "x78zum5",
+    kGNEyG: "x6s0dn4",
+    kjj79g: "xl56j7k",
+    kzqmXN: "xh8yej3",
+    kZKoxP: "x5yr21d",
+    kWkggS: "x17x4s8c",
+    kMwMTN: "x1tgivj0",
+    kMv6JI: "x9ynric",
+    k63SB2: "x1e4wzip",
+    kP9fke: "xtvhhri",
+    $$css: true
+  },
+  loneFallback: {
+    kMwMTN: "x1tgivj0 x1xt8qih",
+    $$css: true
+  },
+  status: {
+    kVAEAm: "x10l6tqk",
+    $$css: true
+  },
+  interactive: {
+    kysU6D: "xjyslct",
+    kmVPX3: "x1717udv",
+    kogj98: "x1ghz6dp",
+    kMzoRj: "xc342km",
+    ksu8eU: "xng3xce",
+    kWkggS: "xjbqb8w",
+    kMwMTN: "x1heor9g",
+    kVVagm: "xln7xf2",
+    kybGjl: "x1hl2dhg",
+    kkrTdU: "x1ypdohk x16khyan",
+    kaIpWk: "xbc78cj",
+    $$css: true
+  }
+};
+var _temp11 = {
+  kgeoSG: "x1536ba8 x1q91k8u",
+  "$$css": true
+};
+var _temp25 = {
+  kGuDYH: "xdmh292",
+  "$$css": true
+};
+var _temp35 = {
+  krVfgx: "x1nqzi6q",
+  kt4wiu: "xqxgn94",
+  k3aq6I: "x4v1no5 xqgnvz5",
+  "$$css": true
+};
+var dynamicStyles14 = {
+  initials: (quoted) => [_temp11, {
+    "--x-16m2d0h": quoted != null ? quoted : void 0,
+    "--x-flj70p": `${quoted} / ""` != null ? `${quoted} / ""` : void 0
+  }],
+  size: (size) => [{
+    kzqmXN: size != null ? "x5lhr3w" : size,
+    kZKoxP: size != null ? "x16ye13r" : size,
+    $$css: true
+  }, {
+    "--x-width": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size),
+    "--x-height": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size)
+  }],
+  fontSize: (size) => [_temp25, {
+    "--x-fontSize": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(`${size * INITIALS_FONT_SIZE_RATIO}px`)
+  }],
+  statusPositionCircle: (size) => [_temp35, {
+    "--x-bottom": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size * CIRCLE_EDGE_OFFSET_RATIO),
+    "--x-insetInlineEnd": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size * CIRCLE_EDGE_OFFSET_RATIO)
+  }],
+  statusPositionCorner: {
+    krVfgx: "x1ey2m1c",
+    kt4wiu: "xtijo5x",
+    k3aq6I: "xv8yid9 x10fxb7p",
+    $$css: true
+  }
+};
+var groupStyles3 = {
+  ring: {
+    kMzoRj: "x1p7asqb",
+    ksu8eU: "x1y0btm7",
+    kVAM5u: "x1touxvs",
+    kWkggS: "x10xzikg",
+    kB7OPa: "x1afcbsf",
+    $$css: true
+  },
+  overlap: {
+    keTefX: "x13hpdyo",
+    $$css: true
+  }
+};
+var _temp44 = {
+  "--_avatar-group-overlap": "xlz5hwt",
+  "$$css": true
+};
+var groupDynamicStyles = {
+  overlap: (offset) => [_temp44, {
+    "--x---_avatar-group-overlap": `${offset}px` != null ? `${offset}px` : void 0
+  }]
+};
+var INITIAL_CHARACTER = new RegExp("[\\p{L}\\p{N}\\p{Extended_Pictographic}\\p{Regional_Indicator}]", "u");
+function initialCharacter(word) {
+  const index = word.search(INITIAL_CHARACTER);
+  return index === -1 ? "" : firstCharacter(word.slice(index));
+}
+function cssString(text) {
+  return `"${text.replace(/[\\"]/g, (char) => `\\${char}`).replace(/\n/g, "\\a ")}"`;
+}
+function getInitials(name2) {
+  const initials = name2.trim().split(/\s+/).map(initialCharacter).filter((initial) => initial !== "");
+  if (initials.length === 0) {
+    return "";
+  }
+  if (initials.length === 1) {
+    return initials[0].toUpperCase();
+  }
+  return (initials[0] + initials[initials.length - 1]).toUpperCase();
+}
+function getStatusLabel(status) {
+  if (!/* @__PURE__ */ (0, import_react124.isValidElement)(status)) {
+    return void 0;
+  }
+  const {
+    label
+  } = status.props;
+  return typeof label === "string" && label !== "" ? label : void 0;
+}
+function meaningful(value) {
+  return typeof value === "string" && value.trim() !== "" ? value : void 0;
+}
+function getAvatarA11yProps(accessibleName) {
+  return accessibleName != null && accessibleName !== "" ? {
+    role: "img",
+    "aria-label": accessibleName
+  } : {
+    role: "presentation",
+    "aria-hidden": "true"
+  };
+}
+function composeAccessibleName(t, nameLabel, statusLabel) {
+  if (nameLabel && statusLabel) {
+    return t("@astryx.avatar.nameWithStatus", {
+      name: nameLabel,
+      status: statusLabel
+    });
+  }
+  return nameLabel || statusLabel;
+}
+function setAttributeOrRemove(element, name2, value) {
+  if (value == null) {
+    element.removeAttribute(name2);
+  } else {
+    element.setAttribute(name2, value);
+  }
+}
+function DefaultIcon({
+  size
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("svg", {
+    width: size * 0.6,
+    height: size * 0.6,
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("path", {
+      d: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+    })
+  });
+}
+function Avatar({
+  alt,
+  "data-testid": testId,
+  fallbackSrc,
+  name: name2,
+  size = "md",
+  shape = "circle",
+  src,
+  status,
+  tooltip = true,
+  href,
+  as,
+  target,
+  rel,
+  onClick,
+  xstyle,
+  className,
+  style,
+  ref,
+  ...props2
+}) {
+  const [erroredSrc, setErroredSrc] = (0, import_react124.useState)(void 0);
+  const [erroredFallbackSrc, setErroredFallbackSrc] = (0, import_react124.useState)(void 0);
+  const showImage = src && erroredSrc !== src;
+  const showFallbackImage = !showImage && fallbackSrc && erroredFallbackSrc !== fallbackSrc;
+  const meaningfulName = meaningful(name2);
+  const meaningfulAlt = meaningful(alt);
+  const initials = meaningfulName ? getInitials(meaningfulName) : "";
+  const showInitials = !showImage && !showFallbackImage && initials !== "";
+  const showIcon = !showImage && !showFallbackImage && initials === "";
+  const t = useComponentTranslator();
+  const nameLabel = meaningfulAlt || meaningfulName;
+  const accessibleName = composeAccessibleName(t, nameLabel, getStatusLabel(status));
+  const a11yProps = getAvatarA11yProps(accessibleName);
+  const a11yLabelProps = accessibleName ? {
+    "aria-label": accessibleName
+  } : void 0;
+  const avatarGroup = useAvatarGroup();
+  const resolvedSize = avatarGroup?.size ?? size;
+  const resolvedShape = avatarGroup?.shape ?? shape;
+  const numericSize = (0, import_react124.useMemo)(() => resolveSize(resolvedSize), [resolvedSize]);
+  const tooltipContent = tooltip === false ? void 0 : typeof tooltip === "string" ? tooltip : meaningfulName;
+  const trimmedTooltip = tooltipContent?.trim();
+  const showTooltip = trimmedTooltip != null && trimmedTooltip !== "";
+  const isCustomTooltip = typeof tooltip === "string";
+  const tooltipHook = useTooltip({
+    placement: "above",
+    isEnabled: showTooltip
+  });
+  const describedByProp = showTooltip && isCustomTooltip ? {
+    "aria-describedby": [props2["aria-describedby"], tooltipHook.describedBy].filter(Boolean).join(" ") || void 0
+  } : null;
+  const renderAsLink = href != null;
+  const renderAsButton = !renderAsLink && onClick != null;
+  const isInteractive = renderAsLink || renderAsButton;
+  const LinkComponent = useLinkComponent(as);
+  const consumerName = meaningful(props2["aria-label"]) ?? meaningful(props2["aria-labelledby"]);
+  useDevWarning("Avatar", "an interactive avatar (with `href` or `onClick`) needs a meaningful accessible name. Pass `alt` or `name`.", isInteractive && !nameLabel && consumerName == null);
+  const statusLabelRef = (0, import_react124.useRef)({
+    label: void 0,
+    update: null
+  });
+  const {
+    "aria-hidden": consumerAriaHidden,
+    "aria-label": consumerAriaLabel,
+    role: consumerRole
+  } = props2;
+  const nameRef = (0, import_react124.useCallback)((element) => {
+    if (element == null) {
+      return;
+    }
+    const target2 = statusLabelRef.current;
+    target2.update = () => {
+      const composed = composeAccessibleName(t, nameLabel, meaningful(target2.label) ?? getStatusLabel(status));
+      if (consumerAriaLabel == null) {
+        setAttributeOrRemove(element, "aria-label", composed);
+      }
+      if (!isInteractive) {
+        if (consumerRole == null) {
+          element.setAttribute("role", composed ? "img" : "presentation");
+        }
+        if (consumerAriaHidden == null) {
+          setAttributeOrRemove(element, "aria-hidden", composed ? void 0 : "true");
+        }
+      }
+    };
+    target2.update();
+    return () => {
+      target2.update = null;
+    };
+  }, [consumerAriaHidden, consumerAriaLabel, consumerRole, isInteractive, nameLabel, status, t]);
+  const rootRef = useMergedRefs(ref, showTooltip ? tooltipHook.ref : void 0, nameRef);
+  const visualContent = /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime60.jsxs)("div", {
+      ...{
+        className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d xb3r6kr x87ps6o xbc78cj"
+      },
+      children: [showImage && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("img", {
+        src,
+        alt: "",
+        onError: () => setErroredSrc(src),
+        ...{
+          className: "xh8yej3 x5yr21d xl1xv1r"
+        }
+      }), showFallbackImage && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("img", {
+        src: fallbackSrc,
+        alt: "",
+        onError: () => setErroredFallbackSrc(fallbackSrc),
+        ...{
+          className: "xh8yej3 x5yr21d xl1xv1r"
+        }
+      }), showInitials && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
+        ...mergeProps(themeProps("avatar-fallback", {
+          size: resolvedSize
+        }), props(styles45.fallback, avatarGroup == null && styles45.loneFallback, dynamicStyles14.fontSize(numericSize), dynamicStyles14.initials(cssString(initials))))
+      }), showIcon && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
+        ...mergeProps(themeProps("avatar-fallback", {
+          size: resolvedSize
+        }), {
+          0: {
+            className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d x17x4s8c x1tgivj0 x9ynric x1e4wzip xtvhhri"
+          },
+          1: {
+            className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d x17x4s8c x9ynric x1e4wzip xtvhhri x1tgivj0 x1xt8qih"
+          }
+        }[!!(avatarGroup == null) << 0]),
+        children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(DefaultIcon, {
+          size: numericSize
+        })
+      })]
+    }), Boolean(status) && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
+      ...props(styles45.status, resolvedShape === "circle" ? dynamicStyles14.statusPositionCircle(numericSize) : dynamicStyles14.statusPositionCorner),
+      children: status
+    })]
+  });
+  const rootStylexProps = mergeProps(themeProps("avatar", {
+    size: resolvedSize,
+    shape: resolvedShape
+  }), focusOutlineProps.focusVisible(styles45.wrapper, dynamicStyles14.size(numericSize), isInteractive && styles45.interactive, avatarGroup && groupStyles3.ring, avatarGroup && groupStyles3.overlap, avatarGroup && groupDynamicStyles.overlap(-avatarGroup.overlap), shapeStyles[resolvedShape], xstyle), className, style);
+  let rootElement;
+  const interactivePassthrough = props2;
+  if (renderAsLink) {
+    rootElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(LinkComponent, {
+      ...a11yLabelProps,
+      ...interactivePassthrough,
+      ...describedByProp,
+      ref: rootRef,
+      href,
+      target,
+      rel,
+      "data-avatar-item": "",
+      "data-testid": testId,
+      onClick,
+      ...rootStylexProps,
+      children: visualContent
+    });
+  } else if (renderAsButton) {
+    rootElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("button", {
+      ...a11yLabelProps,
+      ...interactivePassthrough,
+      ...describedByProp,
+      ref: rootRef,
+      type: "button",
+      "data-avatar-item": "",
+      "data-testid": testId,
+      onClick,
+      ...rootStylexProps,
+      children: visualContent
+    });
+  } else {
+    rootElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
+      ...a11yProps,
+      ...props2,
+      ref: rootRef,
+      tabIndex: showTooltip && !avatarGroup ? 0 : void 0,
+      "data-testid": testId,
+      ...describedByProp,
+      ...rootStylexProps,
+      children: visualContent
+    });
+  }
+  const avatarElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(AvatarSizeContext, {
+    value: numericSize,
+    children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(AvatarStatusLabelContext, {
+      value: statusLabelRef,
+      children: rootElement
+    })
+  });
+  return /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, {
+    children: [avatarElement, showTooltip ? tooltipHook.renderTooltip(trimmedTooltip) : null]
+  });
+}
+Avatar.displayName = "Avatar";
+
 // src/client/pelicanAssets.ts
 var PELICAN_HTML = {
   "deepseek-flash": `<!DOCTYPE html>\r
@@ -83304,7 +84176,7 @@ var PELICAN_HTML = {
 };
 
 // src/client/CuckooPage.tsx
-var import_jsx_runtime60 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime61 = __toESM(require_jsx_runtime(), 1);
 var FIXED_SECTIONS = [
   { name: "tools:sdk", order: 1, chars: 0, dynamic: false, description: "run_code \u7528\u6CD5\u4E0E SDK \u58F0\u660E" },
   { name: "tools:ptc-only", order: 2, chars: 0, dynamic: false, description: "\u53EA\u80FD\u7528 run_code \u7684\u786C\u89C4\u5219" },
@@ -83318,11 +84190,29 @@ var JIFEN_MODELS = [
   { id: "deepseek-flash", note: "\u6DF1\u5EA6\u63A8\u7406\u6863\uFF0C\u590D\u6742\u903B\u8F91\u4E0E\u4EE3\u7801\u5206\u6790\u4F18\u5148" },
   { id: "glm-5.3", note: "\u901A\u7528\u5BF9\u8BDD\u6863\uFF0C\u4E2D\u6587\u8868\u8FBE\u81EA\u7136" }
 ];
+var JIFEN_PROVIDERS = [
+  {
+    id: "bohrium",
+    name: "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4",
+    description: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1 \xB7 \u6CE8\u518C\u3001\u83B7\u53D6 apikey\u3001\u6BCF\u65E5\u9886\u79EF\u5206"
+  },
+  {
+    id: "sensenova",
+    name: "\u5546\u6C64\u65E5\u65E5\u65B0",
+    description: "Token Plan \xB7 \u6BCF 5 \u5C0F\u65F6\u6EDA\u52A8\u989D\u5EA6 \xB7 \u53E6\u6709\u5468\u989D\u5EA6 \xB7 " + JIFEN_MODELS.length + " \u4E2A\u6A21\u578B",
+    warning: "\u5F00\u53D1\u4E2D\u529F\u80FD\u4E0D\u5B8C\u5584"
+  }
+];
+var BOHRIUM_LINKS = {
+  register: "https://l.dp-lib.com/t9kiZjXx",
+  apiKey: "https://coding-plan.dp.tech/#access",
+  daily: "https://club.bohrium.com/#/daily"
+};
 var VIEWS = [
+  { id: "jifen", label: "\u79EF\u5206\u6A21\u578B" },
   { id: "prompts", label: "\u7CFB\u7EDF\u63D0\u793A\u8BCD\u8BBE\u7F6E" },
   { id: "free", label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B" },
   { id: "api", label: "cuko api" },
-  { id: "jifen", label: "\u79EF\u5206\u6A21\u578B" },
   { id: "about", label: "\u5173\u4E8E / \u66F4\u65B0" }
 ];
 async function api(path, init) {
@@ -83343,33 +84233,34 @@ function message(error) {
   return error && error.message ? error.message : String(error);
 }
 function CuckooPage() {
-  const [view2, setView] = (0, import_react123.useState)("free");
-  const [data, setData] = (0, import_react123.useState)(null);
-  const [error, setError] = (0, import_react123.useState)("");
-  const [busy, setBusy] = (0, import_react123.useState)("");
-  const [egress, setEgress] = (0, import_react123.useState)(null);
-  const [proxy, setProxy] = (0, import_react123.useState)("");
-  const [proxyMsg, setProxyMsg] = (0, import_react123.useState)("");
-  const [gwName, setGwName] = (0, import_react123.useState)("");
-  const [gwUrl, setGwUrl] = (0, import_react123.useState)("");
-  const [gwToken, setGwToken] = (0, import_react123.useState)("");
-  const [sections, setSections] = (0, import_react123.useState)(null);
-  const [scenarioText, setScenarioText] = (0, import_react123.useState)("");
-  const [sectionDraft, setSectionDraft] = (0, import_react123.useState)({ name: "", text: "" });
-  const [policy, setPolicy] = (0, import_react123.useState)({});
-  const [updateClosed, setUpdateClosed] = (0, import_react123.useState)(() => {
+  const [view2, setView] = (0, import_react125.useState)("jifen");
+  const [data, setData] = (0, import_react125.useState)(null);
+  const [error, setError] = (0, import_react125.useState)("");
+  const [busy, setBusy] = (0, import_react125.useState)("");
+  const [egress, setEgress] = (0, import_react125.useState)(null);
+  const [proxy, setProxy] = (0, import_react125.useState)("");
+  const [proxyMsg, setProxyMsg] = (0, import_react125.useState)("");
+  const [gwName, setGwName] = (0, import_react125.useState)("");
+  const [gwUrl, setGwUrl] = (0, import_react125.useState)("");
+  const [gwToken, setGwToken] = (0, import_react125.useState)("");
+  const [sections, setSections] = (0, import_react125.useState)(null);
+  const [scenarioText, setScenarioText] = (0, import_react125.useState)("");
+  const [sectionDraft, setSectionDraft] = (0, import_react125.useState)({ name: "", text: "" });
+  const [policy, setPolicy] = (0, import_react125.useState)({});
+  const [updateClosed, setUpdateClosed] = (0, import_react125.useState)(() => {
     try {
       return localStorage.getItem("cuckoo-update-dismissed") || "";
     } catch (e) {
       return "";
     }
   });
-  const [updateMsg, setUpdateMsg] = (0, import_react123.useState)("");
-  const [pelicanModel, setPelicanModel] = (0, import_react123.useState)("");
-  const [senseMsg, setSenseMsg] = (0, import_react123.useState)("");
-  const scenarioLoaded = (0, import_react123.useRef)(false);
-  const proxyDirty = (0, import_react123.useRef)(false);
-  const refresh = (0, import_react123.useCallback)(async () => {
+  const [updateMsg, setUpdateMsg] = (0, import_react125.useState)("");
+  const [pelicanModel, setPelicanModel] = (0, import_react125.useState)("");
+  const [senseMsg, setSenseMsg] = (0, import_react125.useState)("");
+  const [jifenProvider, setJifenProvider] = (0, import_react125.useState)("");
+  const scenarioLoaded = (0, import_react125.useRef)(false);
+  const proxyDirty = (0, import_react125.useRef)(false);
+  const refresh = (0, import_react125.useCallback)(async () => {
     try {
       const next = await api("/cuckoo/status");
       setData(next);
@@ -83379,7 +84270,7 @@ function CuckooPage() {
       setError(message(e));
     }
   }, []);
-  const loadSections = (0, import_react123.useCallback)(async () => {
+  const loadSections = (0, import_react125.useCallback)(async () => {
     try {
       setSections(await api("/cuckoo/prompt-sections"));
     } catch (e) {
@@ -83391,7 +84282,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  const loadScenario = (0, import_react123.useCallback)(async () => {
+  const loadScenario = (0, import_react125.useCallback)(async () => {
     try {
       const out = await api("/cuckoo/scenario");
       if (!scenarioLoaded.current) {
@@ -83401,7 +84292,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  (0, import_react123.useEffect)(() => {
+  (0, import_react125.useEffect)(() => {
     refresh();
     loadSections();
     loadScenario();
@@ -83534,52 +84425,55 @@ function CuckooPage() {
   const fixedRows = FIXED_SECTIONS.map((row) => reportedSections.find((s) => s.name === row.name) || row);
   const sectionRows = fixedRows.concat(reportedSections.filter((s) => !FIXED_SECTIONS.some((f) => f.name === s.name))).concat((sections && sections.contexts ? sections.contexts : []).map((c) => ({ ...c, context: true })));
   const flowVariant = flow.step === "ready" ? "success" : flow.step === "error" ? "error" : "neutral";
-  return /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
     AppShell,
     {
       contentPadding: 3,
       variant: "section",
-      sideNav: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => setView(item.id) }, item.id)) }) }),
-      children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, style: { paddingBottom: "var(--spacing-16)" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "end", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(StatusDot, { variant: flowVariant, label: flow.message || "\u5C31\u7EEA" }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u5237\u65B0", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: () => run("refresh", refresh) })
+      sideNav: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => {
+        setView(item.id);
+        setJifenProvider("");
+      } }, item.id)) }) }),
+      children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, style: { paddingBottom: "var(--spacing-16)" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "end", wrap: "wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StatusDot, { variant: flowVariant, label: flow.message || "\u5C31\u7EEA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: () => run("refresh", refresh) })
         ] }),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Badge, { variant: "error", label: error }) : null,
-        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "cuck api \u63D0\u793A\u8BCD" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, onChange: (value) => setScenarioText(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
+        error ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "error", label: error }) : null,
+        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "cuck api \u63D0\u793A\u8BCD" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, onChange: (value) => setScenarioText(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
                 await post("/cuckoo/scenario", { text: "" });
                 scenarioLoaded.current = false;
                 await loadScenario();
               }) })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(List, { hasDividers: true, edge: "flush", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "code", children: String(s.order) + " " + s.name }),
+                label: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: String(s.order) + " " + s.name }),
                 description: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 "),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Badge, { variant: "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
-                  s.edited ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Badge, { variant: "success", label: "\u5DF2\u8986\u76D6" }) : null,
-                  /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
-                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
+                  s.edited ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "success", label: "\u5DF2\u8986\u76D6" }) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
+                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
                 ] })
               },
               s.name
             )) }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
           ] }) }),
-          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(
+          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -83589,7 +84483,7 @@ function CuckooPage() {
               purpose: "form",
               width: 720,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
                   DialogHeader,
                   {
                     title: sectionDraft.name,
@@ -83597,103 +84491,149 @@ function CuckooPage() {
                     onOpenChange: () => setSectionDraft({ name: "", text: "" })
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
                   ] })
                 ] })
               ]
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(List, { hasDividers: true, edge: "flush", children: (sections && sections.contexts ? sections.contexts : []).map((c) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ListItem, { label: c.name, description: c.description, startContent: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "code", children: String(c.order) }), endContent: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" }) }, "ctx:" + c.name)) })
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: (sections && sections.contexts ? sections.contexts : []).map((c) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: c.name, description: c.description, startContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: String(c.order) }), endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" }) }, "ctx:" + c.name)) })
           ] }) })
         ] }) : null,
-        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "capy \u8D26\u53F7" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", isLoading: busy === "login", onClick: login }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", isLoading: busy === "reconnect", onClick: reconnect })
+        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "capy \u8D26\u53F7" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", isLoading: busy === "login", onClick: login }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", isLoading: busy === "reconnect", onClick: reconnect })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002" }),
-            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(List, { hasDividers: true, edge: "flush", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002" }),
+            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
               ListItem,
               {
                 label: a.alias || a.userId,
                 description: [a.email || "\u65E0\u90AE\u7BB1", a.orgId ? "org " + String(a.orgId).slice(0, 10) : "", a.device ? "\u8BBE\u5907 " + String(a.device.deviceId).slice(0, 12) : "\u672A\u6CE8\u518C\u8BBE\u5907"].filter(Boolean).join(" \xB7 "),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(StatusDot, { variant: a.tunnel === "ready" ? "success" : a.tunnel === "error" ? "error" : "neutral", label: a.tunnel }),
-                  /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StatusDot, { variant: a.tunnel === "ready" ? "success" : a.tunnel === "error" ? "error" : "neutral", label: a.tunnel }),
+                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
                 ] })
               },
               a.userId
             )) }),
-            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
+            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u51FA\u53E3\u4E0E\u4EE3\u7406" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDCIP", variant: "secondary", isLoading: busy === "egress", onClick: checkEgress }),
-              egress ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Badge, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u51FA\u53E3\u4E0E\u4EE3\u7406" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDCIP", variant: "secondary", isLoading: busy === "egress", onClick: checkEgress }),
+              egress ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", onChange: (value) => {
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", onChange: (value) => {
                 proxyDirty.current = true;
                 setProxy(value);
               } }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
             ] }),
-            proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
+            proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u6A21\u578B" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002" }),
-            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(List, { hasDividers: true, edge: "flush", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u6A21\u578B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002" }),
+            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
           ] }) })
         ] }) : null,
-        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "Cuko API \u7F51\u5173" }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002" }),
-          gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(List, { hasDividers: true, edge: "flush", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "Cuko API \u7F51\u5173" }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002" }),
+          gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
             ListItem,
             {
               label: g.name + (g.enabled === false ? "\uFF08\u5DF2\u505C\u7528\uFF09" : ""),
               description: g.baseUrl + " \xB7 \u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id,
-              endContent: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
+              endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
               ] })
             },
             g.id
           )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", onChange: (value) => setGwName(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", onChange: (value) => setGwUrl(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", onChange: (value) => setGwToken(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", isLoading: busy === "gateway", onClick: addGateway })
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", onChange: (value) => setGwName(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", onChange: (value) => setGwUrl(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", onChange: (value) => setGwToken(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", isLoading: busy === "gateway", onClick: addGateway })
           ] })
         ] }) }) : null,
-        view2 === "jifen" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u79EF\u5206\u6A21\u578B \xB7 \u5546\u6C64\u65E5\u65E5\u65B0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u989D\u5EA6\u6309\u79EF\u5206\u8BA1\uFF1A\u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6\uFF0C\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", isLoading: busy === "sensenova", onClick: startSensenova }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
+        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 2, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u79EF\u5206\u6A21\u578B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: "secondary", children: "\u6309\u79EF\u5206\u6362\u989D\u5EA6\uFF1A\u9009\u62E9\u4E00\u4E2A\u670D\u52A1\uFF0C\u67E5\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u6D4B\u8BD5\u6837\u56FE\u3002" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+            List,
+            {
+              hasDividers: true,
+              density: "spacious",
+              header: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u670D\u52A1\u5546" }),
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: JIFEN_PROVIDERS.length + " \u4E2A" })
+              ] }),
+              children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+                ListItem,
+                {
+                  label: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { weight: "semibold", children: p.name }),
+                    p.warning ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning }) : null
+                  ] }),
+                  description: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: p.description }),
+                  startContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Avatar, { name: p.name, size: "lg", shape: "rounded" }),
+                  endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u67E5\u770B" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Icon2, { icon: "chevronRight", size: "sm", color: "secondary" })
+                  ] }),
+                  onClick: () => setJifenProvider(p.id)
+                },
+                p.id
+              ))
+            }
+          ) })
+        ] }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1\u3002\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF0C\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
+          ] }) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u5546\u6C64\u65E5\u65E5\u65B0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u989D\u5EA6\u6309\u79EF\u5206\u8BA1\uFF1A\u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6\uFF0C\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", isLoading: busy === "sensenova", onClick: startSensenova }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6D4B\u8BD5\u63D0\u793A\u8BCD\uFF1ACreate a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6D4B\u8BD5\u63D0\u793A\u8BCD\uFF1ACreate a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
                 "iframe",
                 {
                   srcDoc: PELICAN_HTML[m.id],
@@ -83703,11 +84643,11 @@ function CuckooPage() {
                   style: { pointerEvents: "none" }
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "code", children: m.id }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: m.id }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
             ] }) }, m.id)) })
           ] }) }),
-          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(
+          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -83717,7 +84657,7 @@ function CuckooPage() {
               purpose: "form",
               width: 760,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
                   DialogHeader,
                   {
                     title: pelicanModel,
@@ -83725,31 +84665,31 @@ function CuckooPage() {
                     onOpenChange: () => setPelicanModel("")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("iframe", { srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel, width: "100%", height: 480 })
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("iframe", { srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel, width: "100%", height: 480 })
               ]
             }
           ) : null
         ] }) : null,
-        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u7248\u672C\u4E0E\u66F4\u65B0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(List, { hasDividers: true, edge: "flush", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ListItem, { label: "\u5F53\u524D\u7248\u672C", description: update && update.current ? "v" + update.current : "\u672A\u77E5" }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ListItem, { label: "npm \u6700\u65B0\u7248", description: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(ListItem, { label: "\u72B6\u6001", description: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
+        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u7248\u672C\u4E0E\u66F4\u65B0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(List, { hasDividers: true, edge: "flush", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: "\u5F53\u524D\u7248\u672C", description: update && update.current ? "v" + update.current : "\u672A\u77E5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: "npm \u6700\u65B0\u7248", description: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: "\u72B6\u6001", description: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-check", onClick: checkUpdateNow }),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-check", onClick: checkUpdateNow }),
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
             ] }),
-            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Heading, { level: 2, children: "\u8BF4\u660E" }),
-            /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u8BF4\u660E" }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
           ] }) })
         ] }) : null,
-        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(
+        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(
           Dialog,
           {
             isOpen: true,
@@ -83759,7 +84699,7 @@ function CuckooPage() {
             purpose: "form",
             width: 560,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
                 DialogHeader,
                 {
                   title: pendingUpdate ? "\u65B0\u7248\u672C v" + pendingUpdate.version + " \u5DF2\u4E0B\u8F7D" : "\u53D1\u73B0\u65B0\u7248\u672C v" + String(update.latest || ""),
@@ -83767,18 +84707,18 @@ function CuckooPage() {
                   onOpenChange: () => dismissUpdate()
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(VStack, { gap: 4, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
-                /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
-                  /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
+              /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
+                /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
+                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
                 ] }),
-                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
               ] })
             ]
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Section, { padding: 8 })
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 8 })
       ] })
     }
   );
@@ -83791,7 +84731,7 @@ function ensureStyles() {
   if (document.getElementById(STYLE_ID)) return;
   const style = document.createElement("style");
   style.id = STYLE_ID;
-  style.textContent = astryx_default + theme_default + [".cuckoo-root{width:100%;height:100%;display:block;}", ".cuckoo-root>.astryx-app-shell{width:100%;height:100%!important;max-height:100%!important;max-width:none;overflow:hidden;}", ".cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}"].join("");
+  style.textContent = reset_default + astryx_default + theme_default + [".cuckoo-root{width:100%;height:100%;display:block;}", ".cuckoo-root>.astryx-app-shell{width:100%;height:100%!important;max-height:100%!important;max-width:none;overflow:hidden;}", ".cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}"].join("");
   document.head.appendChild(style);
 }
 function CuckooHost() {

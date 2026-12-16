@@ -1,0 +1,11 @@
+# 需求索引
+
+| id | 标题 | 状态 | 分支 |
+| --- | --- | --- | --- |
+| 261214-alya95 | 按账号注册 provider，移除老的 cuckoo 路由 | done | feat/hide-legacy-provider |
+| 261214-qiqzrd | 插件图标与描述 | done | feat/plugin-icon |
+| 261214-5pntr1 | 发现新版本时在管理页弹出更新对话框 | done | feat/update-dialog |
+| 261214-arvyso | 取消静默下载，更新只保留提示 | done | feat/popup-only |
+| 261214-9sx88n | 管理页增加「关于 / 更新」标签 | done | feat/about-tab |
+| 261214-07jqi1 | 上下文被 capy 压缩后重新注入完整系统提示词 | done | main |
+| 261214-wf5j6r | 引入需求建档与注释规范 | active | main |

@@ -2,7 +2,7 @@
 id: 261214-cleyon
 type: feature
 title: 积分模型：商汤账号接入与模型列表
-status: active
+status: done
 branch: feat/261214-cleyon-jifen-models
 created: 2026-12-14
 updated: 2026-12-16
@@ -43,4 +43,4 @@ capy 免费模型之外，商汤日日新 Token Plan 是另一种「按积分换
 - [ ] key 写入后模型选择器出现对应 provider
 - [ ] 多账号并存，provider 名互不冲突
 
-发布：尚未发布
+发布：0.0.13

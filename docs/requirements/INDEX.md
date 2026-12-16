@@ -9,3 +9,4 @@
 | 261214-9sx88n | 管理页增加「关于 / 更新」标签 | done | feat/about-tab |
 | 261214-07jqi1 | 上下文被 capy 压缩后重新注入完整系统提示词 | done | main |
 | 261214-wf5j6r | 引入需求建档与注释规范 | active | main |
+| 261214-cleyon | 积分模型：商汤账号接入与模型列表 | done | feat/261214-cleyon-jifen-models |

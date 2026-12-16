@@ -1,0 +1,133 @@
+---
+id: 261216-rpzf61
+type: feat
+title: 兼容 magpie 社区反代 provider 插件（Magpie 插件页）
+status: active
+branch: feat/261216-rpzf61-magpie-provider-plugins
+created: 2026-12-16
+updated: 2026-12-16
+---
+
+## 背景
+
+magpie（yetone/magpie）的插件生态里有一类「订阅」插件：magpie 插件页「发现 → 订阅」分类里的条目（社区仓库 `magpie-community/plugins` 的 `registry.json` 中带 `providers` 字段的包）。它们是 npm 包，以 OpenCode 1.x 插件格式导出插件函数，返回 `auth` / `provider` / `config` / `chat.*` 等 hook：负责账号登录（API Key 或 OAuth）、列出模型，并在 `auth.loader(getAuth)` 返回的自定义 `fetch` 里把请求发往上游——也就是用户说的「反代」插件。
+
+dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`cuko-<id>`）两类 provider。本需求是在 dsh-cuckoo 里也能安装并使用这些 magpie 社区反代插件，让它们提供的模型直接出现在 DSH 的模型选择器里并可用。
+
+可行性已验证：magpie 的 `host.js` 在 Electron 自带 Node 24 下只补 `Bun.inspect` / `Bun.gc` / `Bun.$` 三个 shim 即可运行；原型里 `init` 成功加载 npm 上的 `@magpie-community/opencode-zen-free-auth`，`providers` 返回 provider `opencode-zen-free` 及免费模型清单，`fetch` 发出的真实请求到达了 OpenCode Zen 上游（当日免费额度已用尽，返回 429）。说明「加载插件 → 读模型 → 发请求」链路可行。本实现不复用 magpie 的 host.js，只按同样的 hook 约定自研加载器。
+
+## 目标
+
+1. 管理页新增顶级视图「Magpie 插件」：浏览/搜索「订阅」市场、安装/卸载/启停插件，并支持直接填 npm 包名安装。
+2. 自研精简 Node 加载器（独立子进程），加载已安装插件的 OpenCode provider hook，支持多账号登录（API Key 与 OAuth）与凭据持久化。
+3. 插件提供的每个账号注册成一条 DSH provider 路由 `cuckoo-magpie-<providerId>`（多账号加后缀），模型 id 沿用插件返回的原生 id。
+4. 支持三种上游线协议：Anthropic Messages、OpenAI Chat Completions、OpenAI Responses，按模型的 `npm` 分派；支持原生工具调用、推理内容、用量上报、推理档位、图片输入。
+5. 只做「反代 / provider」能力；magpie 的 middleware、tools、page、agent 等其他类型插件不在范围内；usage / checkin / options 记入后续待办。
+
+## 方案
+
+### 范围与边界
+
+- 仅支持社区 OpenCode provider 插件（magpie 插件页「订阅」分类，即 `registry.json` 中带 `providers` 的条目）；不加载 middleware / agent / tools / page / privacy 插件。
+- 不复制 magpie 的 `host.js` 或任何插件源码；按公开 hook 约定自研加载器。dsh-cuckoo 保持 AGPL-3.0，不分发他人代码，因此无需新增第三方许可文件；安装/升级时不改写插件目录自带的 LICENSE 与版权头；市场列表运行时拉取，不把 `registry.json` 打进发布包；不以 magpie 名称/Logo 暗示官方背书。
+- 不读写 magpie 自己的数据目录（不碰 `plugin-auth.json`、`plugins.json`），也不做从 magpie 导入登录态。
+
+### 数据目录（默认 `~/.dsh/cuckoo/magpie/`）
+
+- `plugins/`：pnpm 安装的插件（含 `package.json`、`node_modules`）。
+- `plugins.json`：已安装清单（包名、版本、启停、安装时间）。
+- `auth.json`：登录态，OpenCode `auth.json` 形状，按 provider id 存；主账号键为 `<providerId>`，额外账号为 `<providerId>#<slot>`（与 magpie / OpenCode 约定一致）。
+- pnpm store 也放在数据目录下（如 `magpie/pnpm-store`），避免污染当前工作目录或全局 store。
+
+### 已确认决策
+
+| # | 议题 | 决定 |
+| --- | --- | --- |
+| 1 | 兼容哪类插件 | magpie 社区 OpenCode provider 插件（订阅 / 反代）；不做内置 Go 插件、middleware、tools、page、agent |
+| 2 | 第一版范围 | 反代闭环：安装 → 登录（API Key + OAuth）→ 模型 → 对话；usage / checkin / options 记录到后续待办 |
+| 3 | 加载器 | 自研精简 Node 加载器（不复用、不复制 magpie `host.js`），按公开 hook 约定实现 |
+| 4 | 进程形态 | 独立常驻子进程，用 DSH 自带 Node 启动；父子 stdin/stdout 一行一条 JSON |
+| 5 | 路由命名 | `cuckoo-magpie-<providerId>`；显示名沿用插件名；模型 id 用插件原生 id |
+| 6 | 上游协议 | Anthropic Messages + OpenAI Chat Completions + OpenAI Responses，按模型 `npm` 分派 |
+| 7 | 登录态存放 | 独立放在 `~/.dsh/cuckoo/magpie/`，与 magpie 完全隔离 |
+| 8 | 登录交互 | 管理页内完整向导，按插件声明的 `methods` / `prompts` 渲染；支持多账号 |
+| 9 | 页面入口 | 管理页新增顶级菜单「Magpie 插件」，页内三段：搜索 + 订阅市场、已安装列表、兜底 npm 包名安装框 |
+| 10 | 安装工具 | 用 DSH 自带运行时的 pnpm + Node（DSH 桌面版不带 npm） |
+| 11 | 多账号路由 | 一个账号一条路由：主账号 `cuckoo-magpie-<providerId>`，额外账号加后缀，显示名带账号提示 |
+| 12 | 工具调用 | 第一版支持原生工具调用（三种协议都做） |
+| 13 | reasoning / usage | 都处理：reasoning 块 + usage 归一化上报 token-meter |
+| 14 | 推理档位 | 第一版就做：模型 variants 映射为 DSH `reasoning.efforts`，选中值通过 `x-magpie-effort` header 传给插件，并保留 `chat.params` 能力 |
+| 15 | 图片输入 | 第一版支持；adapter 的 `imageRequestTarget` 给通用上限：长边 2048px、`maxImageBytes` 5MB、`imageTargetBytes` 4MB |
+| 16 | 实现路线 | 扩展现有 adapter（`llm.registerAdapter`），不走本地中转 + DSH 原生自定义供应商 |
+
+### 加载器（子进程）
+
+- 用 DSH 自带 Node 启动常驻子进程：Electron 下设置 `ELECTRON_RUN_AS_NODE=1` 并用 `process.execPath`；普通 Node 环境直接用 `process.execPath`。
+- 父子通过 stdin/stdout 一行一条 JSON 通信；fetch 流式回传（head / chunk / end），支持 abort。
+- 加载器读取 `plugins.json`，对每个启用的插件按 `package.json` 的 OpenCode 1.x 入口（`main` / `opencode.mjs`，导出插件函数）动态 import，调用插件函数得到 hooks；不加载 `opencode2.mjs`（OpenCode 2.x 外壳）。
+- 只实现反代所需的最小 RPC：加载/重载、列出 provider 与模型、登录相关（`authorize` / `callback` 等）、发起 fetch 并流式回传。不实现 usage、checkin、options、gateway hooks、tools、pages 等。
+- 模型来源：调用插件的 `config(cfg)` 取 provider 元信息（显示名、npm、baseURL、默认模型），调用 `provider.models(provider, { auth })` 取账号的实时模型列表；模型的 `npm` 字段决定线协议。
+- OAuth 类插件的 `callback()` 可能长时间挂起（例如 Kiro 在插件内自起本地回调服务器等待浏览器），加载器要允许挂起中的调用不阻塞其他 RPC，并处理超时与取消。
+- 插件代码只运行在子进程；崩溃或卡死不影响 DSH 主进程，可重启子进程并重新加载。
+
+### 安装与卸载（DSH 自带 pnpm）
+
+- DSH 桌面版自带运行时位于 `<安装目录>/resources/runtime/primary-runtime/dependencies/`：`node/bin/node.exe`（24.22.3）与 `pnpm/bin/pnpm.cjs`（11.28.5），没有 npm；DSH 自己的插件管理器也用 pnpm。
+- 安装：用自带 node 执行 pnpm：`pnpm --dir <magpie/plugins> --store-dir <magpie/pnpm-store> add --save-exact <pkg>@<version>`；卸载：`pnpm remove <pkg>`。显式指定 `--dir` 与 `--store-dir`，避免污染当前工作目录或全局 store（已实测：默认 store 会落到进程当前目录）。
+- 定位方式：从 `process.execPath` / `DSH_INSTALL_DIR` 推导自带运行时目录；找不到时回退 PATH 上的 pnpm；都没有则返回明确错误提示。
+- 安装/卸载是慢操作，接口异步返回结果与错误输出；安装成功后重启加载器子进程使插件生效。
+
+### 市场列表
+
+- 运行时从 `https://raw.githubusercontent.com/magpie-community/plugins/main/registry.json` 拉取并本地缓存；过滤出带 `providers` 的条目（magpie 的「订阅」分类）。
+- 列表展示：名字、简介、provider id、版本、安装/已安装状态；顶部搜索框。
+- 底部兜底安装框：可直接填 npm 包名安装 registry 里没有的包。
+
+### 登录向导
+
+- 管理页按插件 `auth.methods` 渲染：
+  - `type: "api"`：弹输入框（`keyless: true` 时一键提交，如 zen-free 的 `public` 凭证）；
+  - `type: "oauth"`：按 `prompts`（`select` / `text`）渲染表单，提交后调用 `authorize(inputs)`；返回 `{ url, instructions, callback }` 时打开系统默认浏览器并显示说明；`method: "code"` 时显示粘贴框；等待 `callback` 结果；也有直接返回结果、无需浏览器的 `oauth` 方式（如沿用 Kiro CLI/IDE 登录）。
+- 成功后保存到 `auth.json` 并刷新模型列表；失败显示错误；支持一个 provider 多账号。
+
+### DSH 路由与适配
+
+- 在现有 `lib/provider.js` 的 adapter 上扩展（与 capy、cuko 网关同一条 `llm.registerAdapter` 通道）：每个插件每个账号一条路由。
+- 主账号：`cuckoo-magpie-<providerId>`；额外账号：带后缀（如 `cuckoo-magpie-<providerId>-2`）。显示名沿用插件给的 provider 名，多账号时加账号提示（如 `Kiro · user@example.com`）。
+- 不走 DSH「自定义模型 API / `llm-pi-ai`」路线：插件不是标准 HTTP 端点，而是带自定义 `fetch` 的 JS hook，只有执行插件代码才能跑；且 pi-ai 一个 provider 只能一种协议、一份 key，无法表达多账号和每模型不同协议。
+- 装/卸插件、新增账号后即时注册或释放路由，无需重启 DSH。
+
+### 线协议
+
+- 按模型自带的 `npm` 字段分派：`@ai-sdk/anthropic` → Anthropic Messages；`@ai-sdk/openai-compatible` → OpenAI Chat Completions；`@ai-sdk/openai` → OpenAI Responses。
+- 三种协议都支持：文本、原生工具调用（tools 定义 / `tool_use` / `tool_calls` / `function_call` 及结果回流）、推理内容（reasoning 块）、usage 归一化上报 token-meter（如 Anthropic `cache_read_input_tokens`、OpenAI `prompt_tokens_details.cached_tokens`）、图片输入。
+- 推理档位：把模型自带的 `variants` / reasoning 档位映射成 DSH 的 `reasoning.efforts`；选中档位在调用插件 `fetch` 时放进 `x-magpie-effort` header（对齐 magpie 约定），同时保留插件 `chat.params` 修改参数的能力。
+- 图片输入：adapter 的 `imageRequestTarget` 返回通用上限（长边 2048px、`maxImageBytes` 5MB、`imageTargetBytes` 4MB）；由 DSH 的 `ctx.attachments.readImageRequest(ref, target)` 实际缩放/重编码。注意 DSH 默认不压缩：`LlmAdapter.imageRequestTarget` 的默认实现返回原图尺寸与字节数，只有 adapter 给了更小目标，附件服务才会用 sharp 缩放（有 alpha 用 WebP，不透明用 JPEG）压到限制内。结果 base64 后按协议编码为 Anthropic `image` source / OpenAI Chat `image_url` / Responses `input_image`。
+
+### 备选与取舍
+
+- 加载器：复用 magpie 的 `host.js`（需保留 MIT 声明）被否，改为自研（B）：不复制他人代码、无额外许可义务、代码更小可控；代价是要自行维护 hook 兼容性。
+- 进程形态：在主进程内直接 import 插件（B）被否，选独立子进程（A）以隔离第三方代码。
+- 实现路线：本地中转服务 + DSH 原生自定义供应商（B）被否，选 adapter（A）。
+- 安装工具：原定用 npm 被否，因为 DSH 桌面版实际只自带 pnpm。
+
+## 验收标准
+
+- [ ] 管理页出现「Magpie 插件」顶级菜单，可浏览/搜索订阅插件列表并看到已安装状态。
+- [ ] 能从列表安装一个插件，或通过底部输入框按 npm 包名安装；安装使用 DSH 自带 pnpm，产物落在 `~/.dsh/cuckoo/magpie/plugins`。
+- [ ] 已安装列表可启停、卸载；展开可见该插件提供的 provider 与账号。
+- [ ] 管理页可完成 API Key（含 keyless）与 OAuth（打开浏览器、显示说明、code 粘贴、等待 callback）登录；可添加多个账号。
+- [ ] 登录后 DSH 模型选择器出现 `cuckoo-magpie-<providerId>` 路由及其模型，模型 id 与插件返回一致；多账号时出现带后缀的独立路由与显示名。
+- [ ] 安装/卸载/新增账号后路由即时注册或释放，无需重启 DSH。
+- [ ] 至少一种 Anthropic Messages 插件（如 kiro）与一种混合协议插件（如 zen-free）能完成真实对话。
+- [ ] 三种协议下原生工具调用可用：模型返回工具调用块，工具结果随下一轮发回。
+- [ ] reasoning 内容以 DSH reasoning 块呈现，usage 上报到 token-meter。
+- [ ] 可选推理档位出现在模型能力里，选中档位通过 `x-magpie-effort` 发出并被插件识别。
+- [ ] 图片输入经 DSH 附件服务读取并按上限缩放后发送到支持图片的模型。
+- [ ] 不实现 usage / checkin / options；加载器不执行 middleware / tools / page / agent 类插件。
+
+### 后续待办（本次不做，另开档案）
+
+- usage：额度 / 用量窗口读取与展示（`auth.usage`）。
+- checkin：每日签到（`auth.checkin`）。
+- options：插件选项（magpie 的 provider options / manifest options）。

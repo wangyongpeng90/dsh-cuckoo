@@ -140,3 +140,14 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - usage：额度 / 用量窗口读取与展示（`auth.usage`）。
 - checkin：每日签到（`auth.checkin`）。
 - options：插件选项（magpie 的 provider options / manifest options）。
+
+## UI 信息架构迭代（2026-12-17，参考 magpie 插件交互）
+
+参照 magpie 的「已安装 / 插件详情 / 供应商 / 选登录方式」交互后，把「Magpie 插件」从一个长页拆成两个子菜单（Astryx `SideNavItem` 的 `children` + `collapsible`，父项只展开/收起）：
+
+- **已安装**（默认，带数量 Badge）：按插件分块——展示名（registry 的 name，回退 provider 名）、版本、启用状态、包名；行内操作 详情 / 停用 / 卸载；每个 provider 一行：已登录 · N 个账号 · M 个模型 / 未登录 + 「添加账号」「管理账号」；账号列表可折叠（OAuth · 47 个模型 + 路由 id），「移除」需确认。
+- **订阅市场**：搜索、全部 / 已安装筛选、名称 A→Z / Z→A 排序、市场数据时间；行内显示「已安装 · 已登录 / 未登录」与 provider 标签；「直接安装 npm 包…」改为弹窗；安装成功 Banner 提供「去已安装」。
+- **弹窗**：选登录方式（点「添加账号」打开，列出全部 method + 类型）、登录向导（文本题 label 用 prompt.message；失败可重试；OAuth 链接可复制）、插件详情（版本 / 许可证 / npm·源码·主页链接 / provider 列表 / README 摘要）、确认框（卸载插件、移除账号）。
+- **后端**：`GET /cuckoo/magpie/detail?name=`（已安装插件的 package.json + README 前 4000 字）；账号显示名去重（同名账号加 ` (2)` 后缀，路由显示名同步）；刷新强制更新市场。
+- **CSS**：`cuckoo.css` 新增 `.cuckoo-plugin-title` / `.cuckoo-plugin-actions` / `.cuckoo-magpie-provider` / `.cuckoo-readme`。
+- 实测：子菜单展开/选中、账号折叠与去重显示、详情弹窗、登录方式选择弹窗、卸载确认、移除账号确认（均取消不执行）、市场已安装筛选、无结果空状态与清空搜索、直接安装弹窗，均在实时 DSH 面板通过。

@@ -795,7 +795,7 @@ var require_scheduler = __commonJS({
 var require_react_dom_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
     "use strict";
-    var React44 = require_react19();
+    var React49 = require_react19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
       if (1 < arguments.length) {
@@ -837,7 +837,7 @@ var require_react_dom_production = __commonJS({
         implementation
       };
     }
-    var ReactSharedInternals = React44.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React49.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     function getCrossOriginStringAs(as, input) {
       if ("font" === as) return "";
       if ("string" === typeof input)
@@ -979,7 +979,7 @@ var require_react_dom_client_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
     "use strict";
     var Scheduler = require_scheduler();
-    var React44 = require_react19();
+    var React49 = require_react19();
     var ReactDOM = require_react_dom19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
@@ -1270,7 +1270,7 @@ var require_react_dom_client_production = __commonJS({
       return null;
     }
     var isArrayImpl = Array.isArray;
-    var ReactSharedInternals = React44.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React49.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var sharedNotPendingObject = {
       pending: false,
@@ -2089,18 +2089,18 @@ var require_react_dom_client_production = __commonJS({
       var isCustomProperty = 0 === styleName.indexOf("--");
       null == value || "boolean" === typeof value || "" === value ? isCustomProperty ? style2.setProperty(styleName, "") : "float" === styleName ? style2.cssFloat = "" : style2[styleName] = "" : isCustomProperty ? style2.setProperty(styleName, value) : "number" !== typeof value || 0 === value || unitlessNumbers.has(styleName) ? "float" === styleName ? style2.cssFloat = value : style2[styleName] = ("" + value).trim() : style2[styleName] = value + "px";
     }
-    function setValueForStyles(node, styles48, prevStyles) {
-      if (null != styles48 && "object" !== typeof styles48)
+    function setValueForStyles(node, styles52, prevStyles) {
+      if (null != styles52 && "object" !== typeof styles52)
         throw Error(formatProdErrorMessage(62));
       node = node.style;
       if (null != prevStyles) {
         for (var styleName in prevStyles)
-          !prevStyles.hasOwnProperty(styleName) || null != styles48 && styles48.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
-        for (var styleName$16 in styles48)
-          styleName = styles48[styleName$16], styles48.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
+          !prevStyles.hasOwnProperty(styleName) || null != styles52 && styles52.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
+        for (var styleName$16 in styles52)
+          styleName = styles52[styleName$16], styles52.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
       } else
-        for (var styleName$17 in styles48)
-          styles48.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles48[styleName$17]);
+        for (var styleName$17 in styles52)
+          styles52.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles52[styleName$17]);
     }
     function isCustomElement(tagName) {
       if (-1 === tagName.indexOf("-")) return false;
@@ -4550,7 +4550,7 @@ var require_react_dom_client_production = __commonJS({
       null === (null === workInProgressHook ? index2.memoizedState : workInProgressHook.next) && (index2 = index2.alternate, ReactSharedInternals.H = null === index2 || null === index2.memoizedState ? HooksDispatcherOnMount : HooksDispatcherOnUpdate);
       return thenable;
     }
-    function use45(usable) {
+    function use46(usable) {
       if (null !== usable && "object" === typeof usable) {
         if ("function" === typeof usable.then) return useThenable(usable);
         if (usable.$$typeof === REACT_RECOVERABLE_TYPE) return;
@@ -5317,7 +5317,7 @@ var require_react_dom_client_production = __commonJS({
     }
     var ContextOnlyDispatcher = {
       readContext,
-      use: use45,
+      use: use46,
       useCallback: throwInvalidHookError,
       useContext: throwInvalidHookError,
       useEffect: throwInvalidHookError,
@@ -5343,7 +5343,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnMount = {
       readContext,
-      use: use45,
+      use: use46,
       useCallback: function(callback, deps) {
         mountWorkInProgressHook().memoizedState = [
           callback,
@@ -5529,7 +5529,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnUpdate = {
       readContext,
-      use: use45,
+      use: use46,
       useCallback: updateCallback,
       useContext: readContext,
       useEffect: updateEffect,
@@ -5574,7 +5574,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnRerender = {
       readContext,
-      use: use45,
+      use: use46,
       useCallback: updateCallback,
       useContext: readContext,
       useEffect: updateEffect,
@@ -13365,9 +13365,9 @@ var require_react_dom_client_production = __commonJS({
       previousDispatcher.S(href, precedence, options2);
       var ownerDocument = globalDocument2;
       if (ownerDocument && href) {
-        var styles48 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
+        var styles52 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
         precedence = precedence || "default";
-        var resource = styles48.get(key);
+        var resource = styles52.get(key);
         if (!resource) {
           var state3 = { loading: 0, preload: null };
           if (resource = ownerDocument.querySelector(
@@ -13402,7 +13402,7 @@ var require_react_dom_client_production = __commonJS({
             count: 1,
             state: state3
           };
-          styles48.set(key, resource);
+          styles52.set(key, resource);
         }
       }
     }
@@ -14419,7 +14419,7 @@ var require_react_dom_client_production = __commonJS({
         0 === i && attemptExplicitHydrationTarget(target);
       }
     };
-    var isomorphicReactPackageVersion$jscomp$inline_2043 = React44.version;
+    var isomorphicReactPackageVersion$jscomp$inline_2043 = React49.version;
     if ("19.3.1" !== isomorphicReactPackageVersion$jscomp$inline_2043)
       throw Error(
         formatProdErrorMessage(
@@ -14579,18 +14579,18 @@ function requireStyleq() {
       var inlineStyle = null;
       var debugString = "";
       var nextCache = disableCache ? null : cache;
-      var styles48 = new Array(arguments.length);
+      var styles52 = new Array(arguments.length);
       for (var i = 0; i < arguments.length; i++) {
-        styles48[i] = arguments[i];
+        styles52[i] = arguments[i];
       }
-      while (styles48.length > 0) {
-        var possibleStyle = styles48.pop();
+      while (styles52.length > 0) {
+        var possibleStyle = styles52.pop();
         if (possibleStyle == null || possibleStyle === false) {
           continue;
         }
         if (Array.isArray(possibleStyle)) {
           for (var _i = 0; _i < possibleStyle.length; _i++) {
-            styles48.push(possibleStyle[_i]);
+            styles52.push(possibleStyle[_i]);
           }
           continue;
         }
@@ -14679,8 +14679,8 @@ function requireStyleq() {
   styleq$1.factory = createStyleq;
   return styleq;
 }
-function props(...styles48) {
-  const [className, style, dataStyleSrc] = styleqExports.styleq(styles48);
+function props(...styles52) {
+  const [className, style, dataStyleSrc] = styleqExports.styleq(styles52);
   const result = {};
   if (className != null && className !== "") {
     result.className = className;
@@ -14703,7 +14703,7 @@ var init_stylex = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js
-var colorDefaults, colorVars, spacingVars, sizeVars, borderVars, focusVars, durationDefaults, durationVars, easeDefaults, easeVars, textSizeDefaults, typeScaleDefaults, typeScaleVars;
+var colorDefaults, colorVars, spacingVars, sizeVars, borderVars, focusVars, shadowVars, durationDefaults, durationVars, easeDefaults, easeVars, textSizeDefaults, typeScaleDefaults, typeScaleVars;
 var init_tokens_stylex = __esm({
   "node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js"() {
     colorDefaults = {
@@ -14988,6 +14988,17 @@ var init_tokens_stylex = __esm({
       "--focus-outline-color": "var(--focus-outline-color)",
       "--focus-outline-offset": "var(--focus-outline-offset)",
       __varGroupHash__: "xzxs3qz"
+    };
+    shadowVars = {
+      "--shadow-low": "var(--shadow-low)",
+      "--shadow-med": "var(--shadow-med)",
+      "--shadow-high": "var(--shadow-high)",
+      "--shadow-inset-hover": "var(--shadow-inset-hover)",
+      "--shadow-inset-selected": "var(--shadow-inset-selected)",
+      "--shadow-inset-success": "var(--shadow-inset-success)",
+      "--shadow-inset-warning": "var(--shadow-inset-warning)",
+      "--shadow-inset-error": "var(--shadow-inset-error)",
+      __varGroupHash__: "xua8qm3"
     };
     durationDefaults = {
       "--duration-fast-min": "130ms",
@@ -20376,10 +20387,10 @@ function getLookup(locale, messages, overrides) {
   }
   return lookup;
 }
-function getResolve(locale, messages, overrides, english24 = englishFallback) {
+function getResolve(locale, messages, overrides, english26 = englishFallback) {
   const lookup = getLookup(locale, messages, overrides);
   return (key, values) => {
-    const result = lookup[key] ?? english24[key];
+    const result = lookup[key] ?? english26[key];
     if (result === void 0) {
       warnOnce(`astryx-i18n:${locale}::${key}`, "astryx-i18n", `missing key: ${key} (locale: ${locale})`);
       return key;
@@ -20554,7 +20565,7 @@ var init_composeEventHandlers = __esm({
 
 // node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
 function makeFocusOutlineProps(style) {
-  return (...styles48) => (
+  return (...styles52) => (
     // Caller styles LAST, so a component can deliberately re-color its ring —
     // destructive buttons ring in error red, not accent. StyleX is last-wins,
     // and reversing this to protect the ring silently ate that override.
@@ -20565,7 +20576,7 @@ function makeFocusOutlineProps(style) {
     // guard it — this file states the rule, and the ring is written as
     // LONGHANDS, so an override has to name `outlineStyle`/`outlineWidth`
     // explicitly rather than erasing them through the `outline` shorthand.
-    props(style, ...styles48)
+    props(style, ...styles52)
   );
 }
 var FOCUS_OUTLINE_WIDTH, FOCUS_OUTLINE_STYLE, FOCUS_OUTLINE_COLOR, FOCUS_OUTLINE_OFFSET, FOCUS_OUTLINE, FOCUS_OUTLINE_PARTS, FOCUS_OUTLINE_PARTS_NONE, focusOutlineStyles, focusOutlineProps;
@@ -21294,7 +21305,7 @@ var init_longPress = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js
-var UIKIT_TAP, UIKIT_LONG_PRESS, UIKIT_PAN, UIKIT_PRESS, UIKIT_VELOCITY;
+var UIKIT_TAP, UIKIT_LONG_PRESS, UIKIT_PAN, UIKIT_CONTROL, UIKIT_PRESS, UIKIT_VELOCITY;
 var init_gestures = __esm({
   "node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js"() {
     init_scroll();
@@ -21382,6 +21393,20 @@ var init_gestures = __esm({
        */
       hysteresis: {
         value: 10,
+        unit: "px"
+      }
+    };
+    UIKIT_CONTROL = {
+      /**
+       * How far outside its bounds a UIControl keeps a press inside: a finger
+       * dragged out is still "inside" until it passes this margin.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: UIButton (.system) stays inside up to 70
+       *   pt out, touchDragExit at 71, touchDragEnter at 69 coming back;
+       *   touchUpInside up to 70, touchUpOutside from 71
+       */
+      trackingExpansion: {
+        value: 70,
         unit: "px"
       }
     };
@@ -31688,12 +31713,27 @@ var init_inputAge = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/utils/touchPresentation.js
+function useCompactDefinition() {
+  const points = useThemeDefinition()?.__adaptations?.widthBreakpoints;
+  return (0, import_react30.useMemo)(() => points == null ? DEFAULT_COMPACT_DEFINITION : compactDefinition(points), [points]);
+}
+function useTouchPresentation(serverDefault = {}) {
+  const compact = useCompactDefinition();
+  const isTouch = useMediaQuery(TOUCH_QUERY, serverDefault.isTouch ?? false);
+  const isCompact = useMediaQuery(compact.query, serverDefault.isCompact ?? false);
+  return (0, import_react30.useMemo)(() => ({
+    isTouch,
+    isCompact
+  }), [isTouch, isCompact]);
+}
 var import_react30, COMPACT_QUERY, COMPACT_TOUCH_QUERY, IOS_TOUCH_STYLE_KEYS, IOS_PLATFORM_STYLE_KEY;
 var init_touchPresentation = __esm({
   "node_modules/@astryxdesign/core/dist/utils/touchPresentation.js"() {
     "use client";
     import_react30 = __toESM(require_react19(), 1);
+    init_useMediaQuery();
     init_breakpoints();
+    init_useTheme();
     init_touchQueries();
     COMPACT_QUERY = DEFAULT_COMPACT_DEFINITION.query;
     COMPACT_TOUCH_QUERY = DEFAULT_COMPACT_DEFINITION.coarsePointerQuery;
@@ -38035,8 +38075,8 @@ function disabledInteractionProps(onKeyDown2) {
     }
   };
 }
-function withholdCallerHandlers(props2, isDisabled) {
-  if (!isDisabled) {
+function withholdCallerHandlers(props2, isDisabled2) {
+  if (!isDisabled2) {
     return props2;
   }
   return Object.fromEntries(Object.entries(props2).filter(([key]) => !/^on[A-Z]/.test(key) || /^on(Focus|Blur)/.test(key)));
@@ -38370,7 +38410,7 @@ function Button({
   variant = "secondary",
   size: sizeProp,
   type = "button",
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   isLoading = false,
   isInterruptible = false,
   clickAction,
@@ -38414,7 +38454,7 @@ function Button({
   const delaySpinner = isPending || isInterruptible;
   const groupDisabled = buttonGroup?.isDisabled ?? false;
   const inputGroupState = (0, import_react57.use)(InputGroupInternalContext);
-  const isTrueDisabled = isDisabled || groupDisabled || inputGroupState.isDisabled;
+  const isTrueDisabled = isDisabled2 || groupDisabled || inputGroupState.isDisabled;
   const isBusyOnlyDisabled = !isTrueDisabled && isLoadingState && !isInterruptible;
   const buttonDisabled = isTrueDisabled || isBusyOnlyDisabled;
   const isHydrating = useIsHydrating();
@@ -53804,7 +53844,7 @@ function withoutUndefined(value, key) {
   return set === void 0 && !COLOR_MODE_KEYS.includes(key) ? {} : set;
 }
 function withoutUnsetComponents(map) {
-  return readEntries(map, (rules) => readEntries(rules, (styles48) => readEntries(styles48, withoutUndefined)));
+  return readEntries(map, (rules) => readEntries(rules, (styles52) => readEntries(styles52, withoutUndefined)));
 }
 function deepMergeComponents(inheritedMap, ownMap) {
   const base = withoutUnsetComponents(inheritedMap);
@@ -53830,14 +53870,14 @@ function deepMergeComponents(inheritedMap, ownMap) {
         ...rules
       };
     } else {
-      for (const [key, styles48] of Object.entries(rules)) {
+      for (const [key, styles52] of Object.entries(rules)) {
         const merged = {
           ...result[component][key],
-          ...styles48
+          ...styles52
         };
         for (const mode of COLOR_MODE_KEYS) {
           const inherited = result[component][key]?.[mode];
-          const own = styles48[mode];
+          const own = styles52[mode];
           if (typeof inherited === "object" && typeof own === "object") {
             merged[mode] = {
               ...inherited,
@@ -55193,8 +55233,8 @@ function omitRootTypeScaleDefaults(resolved, root, authored) {
   }
   const components = {};
   for (const [component, rules] of Object.entries(resolved)) {
-    for (const [key, styles48] of Object.entries(rules)) {
-      const writes = Object.fromEntries(Object.entries(styles48).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
+    for (const [key, styles52] of Object.entries(rules)) {
+      const writes = Object.fromEntries(Object.entries(styles52).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
       if (Object.keys(writes).length > 0) {
         (components[component] ??= {})[key] = writes;
       }
@@ -55584,7 +55624,7 @@ var PREFERRED_TEXT_SCALE = "env(preferred-text-scale, 1)";
 function preferredTextScaleRule() {
   return scaleRule(() => PREFERRED_TEXT_SCALE);
 }
-function scaleRule(scaleOf2) {
+function scaleRule(scaleOf3) {
   const declarations = (entries) => entries.map(([name2, value]) => `  ${name2}: ${value};`).join("\n");
   return `@layer astryx-base {
 :root {
@@ -55592,7 +55632,7 @@ ${declarations(scaledFontSizeEntries(textSizeDefaults))}
 }
 }
 :root {
-${declarations(SCALED_STYLES.map((style) => [dynamicTypeScaleProperty(style), scaleOf2(style)]))}
+${declarations(SCALED_STYLES.map((style) => [dynamicTypeScaleProperty(style), scaleOf3(style)]))}
 }`;
 }
 function scaledStepProperty(step3) {
@@ -56325,7 +56365,7 @@ function generateComponentRules(components, parts, {
   darkPageSides: darkPageSides2 = /* @__PURE__ */ new Set()
 } = {}) {
   for (const [component, rules] of Object.entries(components)) {
-    for (const [key, styles48] of Object.entries(rules)) {
+    for (const [key, styles52] of Object.entries(rules)) {
       const emit = (block, selector, location, wrap, withModes) => {
         const props2 = [];
         const nested = [];
@@ -56419,7 +56459,7 @@ ${rule2}
           }
         }
       };
-      emit(styles48, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
+      emit(styles52, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
     }
   }
 }
@@ -57453,7 +57493,7 @@ function writeThemeStyles(theme, id) {
     prose,
     component
   } = generateThemeCSS(theme);
-  const styles48 = [];
+  const styles52 = [];
   if (prose) {
     const proseStyle = document.createElement("style");
     proseStyle.setAttribute(dataAttr("theme-prose"), theme.name);
@@ -57463,7 +57503,7 @@ function writeThemeStyles(theme, id) {
 ${prose}
 }`;
     document.head.appendChild(proseStyle);
-    styles48.push(proseStyle);
+    styles52.push(proseStyle);
   }
   if (component) {
     const compStyle = document.createElement("style");
@@ -57474,9 +57514,9 @@ ${prose}
 ${component}
 }`;
     document.head.appendChild(compStyle);
-    styles48.push(compStyle);
+    styles52.push(compStyle);
   }
-  return styles48;
+  return styles52;
 }
 function rewriteThemeStyles(entry, theme, id) {
   for (const style of entry.styles) {
@@ -59600,13 +59640,13 @@ var cuckooTheme = {
 };
 
 // src/themes/cuckoo/cuckoo.css
-var cuckoo_default = '/*\n * @generated by `astryx theme build` \u2014 do not edit manually.\n * Source: src/themes/cuckoo/cuckooTheme.ts\n * Command: astryx theme build src/themes/cuckoo/cuckooTheme.ts\n * CLI: @astryxdesign/cli@0.7.20\n * Core: @astryxdesign/core@0.7.20\n */\n\n@layer reset, astryx-base, astryx-theme;\n\n@layer reset {\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n  :where(h1, h2, h3, h4, h5, h6) {\n    font-family: var(--font-family-heading);\n    color: var(--color-text-primary);\n  }\n\n  :where(h1) {\n    font-size: var(--text-heading-1-size);\n    font-weight: var(--text-heading-1-weight);\n    line-height: var(--text-heading-1-leading);\n  }\n\n  :where(h2) {\n    font-size: var(--text-heading-2-size);\n    font-weight: var(--text-heading-2-weight);\n    line-height: var(--text-heading-2-leading);\n  }\n\n  :where(h3) {\n    font-size: var(--text-heading-3-size);\n    font-weight: var(--text-heading-3-weight);\n    line-height: var(--text-heading-3-leading);\n  }\n\n  :where(h4) {\n    font-size: var(--text-heading-4-size);\n    font-weight: var(--text-heading-4-weight);\n    line-height: var(--text-heading-4-leading);\n  }\n\n  :where(h5) {\n    font-size: var(--text-heading-5-size);\n    font-weight: var(--text-heading-5-weight);\n    line-height: var(--text-heading-5-leading);\n  }\n\n  :where(h6) {\n    font-size: var(--text-heading-6-size);\n    font-weight: var(--text-heading-6-weight);\n    line-height: var(--text-heading-6-leading);\n  }\n\n  :where(p) {\n    font-family: var(--font-family-body);\n    font-size: var(--text-body-size);\n    font-weight: var(--text-body-weight);\n    line-height: var(--text-body-leading);\n    color: var(--color-text-primary);\n  }\n\n  :where(small) {\n    font-size: var(--text-supporting-size);\n    font-weight: var(--text-supporting-weight);\n    line-height: var(--text-supporting-leading);\n    color: var(--color-text-secondary);\n  }\n\n  :where(code, pre) {\n    font-family: var(--font-family-code);\n    font-size: var(--text-code-size);\n    line-height: var(--text-code-leading);\n  }\n\n  :where(hr) {\n    border: none;\n    border-top: 1px solid var(--color-border);\n  }\n}\n}\n\n@layer astryx-theme {\n  html[data-theme="light"] { color-scheme: light; }\n  html[data-theme="dark"] { color-scheme: dark; }\n\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n  :scope {\n    --_scaled-font-size-4xs: min(calc(0.375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.5625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.625rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.8125rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(0.9375rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.125rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.375rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.9375rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.3125rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.8125rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.25;\n    --text-heading-2-size: var(--font-size-lg);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.4;\n    --text-heading-3-size: var(--font-size-base);\n    --text-heading-3-weight: var(--font-weight-semibold);\n    --text-heading-3-leading: 1.45;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-semibold);\n    --text-heading-4-leading: 1.6;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.5385;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.6;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.55;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.5556;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.6;\n    --text-code-size: var(--font-size-sm);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.6;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.6;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.2444;\n    --text-display-2-size: var(--font-size-3xl);\n    --text-display-2-weight: var(--font-weight-semibold);\n    --text-display-2-leading: 1.16;\n    --text-display-3-size: var(--font-size-2xl);\n    --text-display-3-weight: var(--font-weight-semibold);\n    --text-display-3-leading: 1.25;\n    --duration-fast-min: 95ms;\n    --duration-fast: 125ms;\n    --duration-fast-max: 165ms;\n    --duration-medium-min: 180ms;\n    --duration-medium: 240ms;\n    --duration-medium-max: 320ms;\n    --duration-slow-min: 360ms;\n    --duration-slow: 480ms;\n    --duration-slow-max: 640ms;\n    --_astryx-pre-tempo-duration-fast-min: 95ms;\n    --_astryx-pre-tempo-duration-fast: 125ms;\n    --_astryx-pre-tempo-duration-fast-max: 165ms;\n    --_astryx-pre-tempo-duration-medium-min: 180ms;\n    --_astryx-pre-tempo-duration-medium: 240ms;\n    --_astryx-pre-tempo-duration-medium-max: 320ms;\n    --_astryx-pre-tempo-duration-slow-min: 360ms;\n    --_astryx-pre-tempo-duration-slow: 480ms;\n    --_astryx-pre-tempo-duration-slow-max: 640ms;\n    --_astryx-motion-tempo: 1;\n    --font-family-body: Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-heading: Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-diff-header: transparent;\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent: light-dark(#74395B, #D5A3C1);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-primary: light-dark(#201926, #F5F0F7);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-dark: #ffffff;\n    --color-on-light: #111111;\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-on-warning: #111111;\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-primary: light-dark(#201926, #F5F0F7);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-warning: #ffce2f;\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --radius-none: 0px;\n    --radius-inner: 0.375rem;\n    --radius-element: 0.625rem;\n    --radius-container: 1rem;\n    --radius-page: 1.5rem;\n    --radius-chat: 28px;\n    --radius-full: 9999px;\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --shadow-inset-hover: inset 0px 0px 0px 2px #0074e24D;\n    --shadow-inset-selected: inset 0px 0px 0px 2px #0074e280;\n    --shadow-inset-success: inset 0px 0px 0px 2px #2f7d334D;\n    --shadow-inset-warning: inset 0px 0px 0px 2px #f8d36a4D;\n    --shadow-inset-error: inset 0px 0px 0px 2px #de47454D;\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --size-element-sm: 1.875rem;\n    --size-element-md: 2.25rem;\n    --size-element-lg: 2.5rem;\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --duration-exit: var(--duration-fast);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-motion-press: 140ms;\n    --cuckoo-motion-hover: 160ms;\n    --cuckoo-ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n    --cuckoo-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);\n    --cuckoo-content-max: 74rem;\n    --cuckoo-field-max: 24rem;\n    --cuckoo-mark-size: 3rem;\n    --cuckoo-mark-size-sm: 2.5rem;\n    --cuckoo-preview-height: 14rem;\n    --cuckoo-preview-height-lg: 30rem;\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n  }\n\n  :scope {\n    font-family: var(--font-family-body);\n  }\n\n  .astryx-heading[data-level="1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-1-size);\n    font-weight: var(--text-heading-1-weight);\n    line-height: var(--text-heading-1-leading);\n  }\n\n  .astryx-heading[data-level="2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-2-size);\n    font-weight: var(--text-heading-2-weight);\n    line-height: var(--text-heading-2-leading);\n  }\n\n  .astryx-heading[data-level="3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-3-size);\n    font-weight: var(--text-heading-3-weight);\n    line-height: var(--text-heading-3-leading);\n  }\n\n  .astryx-heading[data-level="4"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-4-size);\n    font-weight: var(--text-heading-4-weight);\n    line-height: var(--text-heading-4-leading);\n  }\n\n  .astryx-heading[data-level="5"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-5-size);\n    font-weight: var(--text-heading-5-weight);\n    line-height: var(--text-heading-5-leading);\n  }\n\n  .astryx-heading[data-level="6"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-6-size);\n    font-weight: var(--text-heading-6-weight);\n    line-height: var(--text-heading-6-leading);\n  }\n\n  .astryx-heading[data-type="display-1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-1-size);\n    line-height: var(--text-display-1-leading);\n  }\n\n  .astryx-heading[data-type="display-2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-2-size);\n    line-height: var(--text-display-2-leading);\n  }\n\n  .astryx-heading[data-type="display-3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-3-size);\n    line-height: var(--text-display-3-leading);\n  }\n\n  .astryx-text[data-type="body"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-body-size);\n    line-height: var(--text-body-leading);\n  }\n\n  .astryx-text[data-type="large"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-large-size);\n    line-height: var(--text-large-leading);\n  }\n\n  .astryx-text[data-type="label"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-label-size);\n    line-height: var(--text-label-leading);\n  }\n\n  .astryx-text[data-type="code"] {\n    font-family: var(--font-family-code);\n    font-size: var(--text-code-size);\n    line-height: var(--text-code-leading);\n  }\n\n  .astryx-text[data-type="supporting"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-supporting-size);\n    line-height: var(--text-supporting-leading);\n  }\n\n  .astryx-text[data-type="display-1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-1-size);\n    line-height: var(--text-display-1-leading);\n  }\n\n  .astryx-text[data-type="display-2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-2-size);\n    line-height: var(--text-display-2-leading);\n  }\n\n  .astryx-text[data-type="display-3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-3-size);\n    line-height: var(--text-display-3-leading);\n  }\n\n  .astryx-item[data-selected="selected"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-item {\n    border-radius: var(--radius-element);\n  }\n\n  .astryx-tree-list-item[data-selected="selected"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-file-input[data-mode="dropzone"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-citation[data-variant="number"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-button[data-variant="destructive"] {\n    background-color: var(--color-error-muted);\n    color: var(--color-on-error-muted);\n  }\n\n  .astryx-button {\n    border-radius: var(--radius-element);\n    font-weight: var(--font-weight-medium);\n    transition-property: transform, background-color, color, border-color, box-shadow;\n    transition-duration: var(--cuckoo-motion-press);\n    transition-timing-function: var(--cuckoo-ease-out);\n    --_button-radius: var(--radius-element);\n  }\n\n  @media not all and (pointer: coarse) {\n  .astryx-button:active {\n    transform: scale(0.97);\n  }\n  }\n\n  @media (pointer: coarse) {\n  .astryx-button:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: scale(0.97);\n  }\n  }\n\n  .astryx-button[data-variant="primary"] {\n    box-shadow: 0 1px 2px var(--color-shadow);\n  }\n\n  .astryx-button[data-variant="secondary"] {\n    border-color: var(--color-border-emphasized);\n    border-style: solid;\n    border-width: var(--border-width);\n    background-color: var(--color-background-surface);\n  }\n\n  .astryx-badge[data-variant="neutral"] {\n    background-color: var(--color-background-gray);\n    color: var(--color-text-gray);\n  }\n\n  .astryx-badge[data-variant="red"] {\n    background-color: var(--color-background-red);\n    color: var(--color-text-red);\n  }\n\n  .astryx-badge[data-variant="orange"] {\n    background-color: var(--color-background-orange);\n    color: var(--color-text-orange);\n  }\n\n  .astryx-badge[data-variant="yellow"] {\n    background-color: var(--color-background-yellow);\n    color: var(--color-text-yellow);\n  }\n\n  .astryx-badge[data-variant="green"] {\n    background-color: var(--color-background-green);\n    color: var(--color-text-green);\n  }\n\n  .astryx-badge[data-variant="teal"] {\n    background-color: var(--color-background-teal);\n    color: var(--color-text-teal);\n  }\n\n  .astryx-badge[data-variant="cyan"] {\n    background-color: var(--color-background-cyan);\n    color: var(--color-text-cyan);\n  }\n\n  .astryx-badge[data-variant="blue"] {\n    background-color: var(--color-background-blue);\n    color: var(--color-text-blue);\n  }\n\n  .astryx-badge[data-variant="purple"] {\n    background-color: var(--color-background-purple);\n    color: var(--color-text-purple);\n  }\n\n  .astryx-badge[data-variant="pink"] {\n    background-color: var(--color-background-pink);\n    color: var(--color-text-pink);\n  }\n\n  .astryx-badge[data-variant="gray"] {\n    background-color: var(--color-background-gray);\n    color: var(--color-text-gray);\n  }\n\n  .astryx-segmented-control {\n    padding: var(--spacing-1);\n    --_segmented-control-padding: var(--spacing-1);\n  }\n\n  .astryx-segmented-control-item {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-segmented-control-item[data-size="sm"] {\n    height: max(calc(var(--size-element-sm) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-size="md"] {\n    height: max(calc(var(--size-element-md) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-size="lg"] {\n    height: max(calc(var(--size-element-lg) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-selected="selected"] {\n    box-shadow: none;\n  }\n\n  .astryx-switch {\n    --color-background-gray: var(--color-border-emphasized);\n  }\n\n  .astryx-progress-bar {\n    --color-background-muted: var(--color-border-emphasized);\n  }\n\n  .astryx-progress-bar-fill[data-variant="neutral"] {\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\n  }\n\n  .astryx-progress-bar-fill[data-variant="disabled"] {\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\n  }\n\n  .astryx-card {\n    --astryx-card-padding: var(--spacing-3);\n  }\n\n  .astryx-card[data-variant="blue"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="cyan"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="green"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="orange"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="pink"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="purple"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="red"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="teal"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="yellow"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-section {\n    border-color: var(--color-border);\n    border-style: solid;\n    border-width: var(--border-width);\n    border-radius: var(--radius-container);\n    --astryx-section-padding: var(--spacing-3);\n  }\n\n  .astryx-section[data-variant="muted"] {\n    background-color: var(--color-background-muted);\n  }\n\n  .astryx-app-shell {\n    background-color: var(--color-background-body);\n  }\n\n  .astryx-layout-content {\n    background-color: var(--color-background-body);\n  }\n\n  .astryx-side-nav {\n    background-color: var(--cuckoo-wash);\n    border-inline-end-color: var(--color-border);\n    border-inline-end-style: solid;\n    border-inline-end-width: var(--border-width);\n  }\n\n  .astryx-side-nav-item {\n    border-radius: var(--radius-element);\n    color: var(--color-text-secondary);\n    transition-property: background-color, color, transform;\n    transition-duration: var(--cuckoo-motion-hover);\n    transition-timing-function: var(--cuckoo-ease-out);\n  }\n\n  .astryx-side-nav-item[data-selected="selected"] {\n    background-color: var(--color-accent-muted);\n    color: var(--color-text-accent);\n    font-weight: var(--font-weight-semibold);\n  }\n\n  .astryx-clickable-card {\n    border-color: var(--color-border);\n    border-style: solid;\n    border-width: var(--border-width);\n    border-radius: var(--radius-container);\n    transition-property: transform, box-shadow, border-color, background-color;\n    transition-duration: var(--cuckoo-motion-hover);\n    transition-timing-function: var(--cuckoo-ease-out);\n  }\n\n  .astryx-clickable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {\n    transform: translateY(-2px);\n    box-shadow: var(--shadow-med);\n    border-color: var(--color-border-emphasized);\n  }\n\n  @media not all and (pointer: coarse) {\n  .astryx-clickable-card:active {\n    transform: scale(0.985);\n  }\n  }\n\n  @media (pointer: coarse) {\n  .astryx-clickable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: scale(0.985);\n  }\n  }\n\n  .astryx-checkbox-input {\n    accent-color: var(--color-accent);\n  }\n\n  .astryx-text-input {\n    border-radius: var(--radius-element);\n  }\n\n  .astryx-text-area {\n    border-radius: var(--radius-element);\n  }\n\n  .astryx-text[data-color="primary"] { color: var(--color-text-primary); }\n\n  .astryx-heading[data-color="primary"] { color: var(--color-text-primary); }\n\n  .astryx-text[data-color="secondary"] { color: var(--color-text-secondary); }\n\n  .astryx-heading[data-color="secondary"] { color: var(--color-text-secondary); }\n\n  .astryx-text[data-color="disabled"] { color: var(--color-text-disabled); }\n\n  .astryx-heading[data-color="disabled"] { color: var(--color-text-disabled); }\n\n  .astryx-text[data-color="placeholder"] { color: var(--color-text-secondary); }\n\n  .astryx-heading[data-color="placeholder"] { color: var(--color-text-secondary); }\n\n  .astryx-text[data-color="accent"] { color: var(--color-text-accent); }\n\n  .astryx-heading[data-color="accent"] { color: var(--color-text-accent); }\n\n  .astryx-text[data-color="inherit"] { color: inherit; }\n\n  .astryx-heading[data-color="inherit"] { color: inherit; }\n\n  .astryx-text[data-size="4xs"] { font-size: var(--font-size-4xs); }\n\n  .astryx-text[data-size="3xs"] { font-size: var(--font-size-3xs); }\n\n  .astryx-text[data-size="2xs"] { font-size: var(--font-size-2xs); }\n\n  .astryx-text[data-size="xsm"] { font-size: var(--font-size-xs); }\n\n  .astryx-text[data-size="sm"] { font-size: var(--font-size-sm); }\n\n  .astryx-text[data-size="base"] { font-size: var(--font-size-base); }\n\n  .astryx-text[data-size="lg"] { font-size: var(--font-size-lg); }\n\n  .astryx-text[data-size="xl"] { font-size: var(--font-size-xl); }\n\n  .astryx-text[data-size="2xl"] { font-size: var(--font-size-2xl); }\n\n  .astryx-text[data-size="3xl"] { font-size: var(--font-size-3xl); }\n\n  .astryx-text[data-size="4xl"] { font-size: var(--font-size-4xl); }\n\n  .astryx-heading[data-weight="normal"] { font-weight: var(--font-weight-normal); }\n\n  .astryx-heading[data-weight="medium"] { font-weight: var(--font-weight-medium); }\n\n  .astryx-heading[data-weight="semibold"] { font-weight: var(--font-weight-semibold); }\n\n  .astryx-heading[data-weight="bold"] { font-weight: var(--font-weight-bold); }\n}\n}\n\n@layer astryx-theme {\n@media (width < 1024px) and (pointer: coarse) {\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n    :scope:where([data-astryx-theme]) {\n    --_scaled-font-size-4xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.75rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.875rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(1rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.1875rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.375rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.875rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.25rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.3846;\n    --text-heading-2-size: var(--font-size-xl);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.4545;\n    --text-heading-3-size: var(--font-size-lg);\n    --text-heading-3-weight: var(--font-weight-semibold);\n    --text-heading-3-leading: 1.4737;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-semibold);\n    --text-heading-4-leading: 1.5;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.4286;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.6667;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.5;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.4737;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.5;\n    --text-code-size: var(--font-size-base);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.5;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.4286;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.2381;\n    --text-display-2-size: var(--font-size-4xl);\n    --text-display-2-weight: var(--font-weight-normal);\n    --text-display-2-leading: 1.2222;\n    --text-display-3-size: var(--font-size-3xl);\n    --text-display-3-weight: var(--font-weight-normal);\n    --text-display-3-leading: 1.4667;\n    --font-family-body: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-heading: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n  }\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n    :scope:where([data-astryx-theme]) {\n    --cuckoo-motion-press: 1ms;\n    --cuckoo-motion-hover: 1ms;\n  }\n\n    .astryx-button {\n    transition-duration: 1ms;\n  }\n\n    @media not all and (pointer: coarse) {\n  .astryx-button:active {\n    transform: none;\n  }\n  }\n\n    @media (pointer: coarse) {\n  .astryx-button:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: none;\n  }\n  }\n\n    .astryx-clickable-card {\n    transition-duration: 1ms;\n  }\n\n    .astryx-clickable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {\n    transform: none;\n    box-shadow: none;\n  }\n\n    @media not all and (pointer: coarse) {\n  .astryx-clickable-card:active {\n    transform: none;\n  }\n  }\n\n    @media (pointer: coarse) {\n  .astryx-clickable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: none;\n  }\n  }\n  }\n}\n\n@media (width < 768px) {\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n    :scope:where([data-astryx-theme]) {\n    --_scaled-font-size-4xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.5625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.6875rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.8125rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(0.9375rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.125rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.3125rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.5625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.8125rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.125rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.5rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.44;\n    --text-heading-2-size: var(--font-size-xl);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.3333;\n    --text-heading-3-size: var(--font-size-lg);\n    --text-heading-3-weight: var(--font-weight-semibold);\n    --text-heading-3-leading: 1.5556;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-semibold);\n    --text-heading-4-leading: 1.6;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.5385;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.4545;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.6;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.5556;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.6;\n    --text-code-size: var(--font-size-base);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.6;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.5385;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.3;\n    --text-display-2-size: var(--font-size-2xl);\n    --text-display-2-weight: var(--font-weight-normal);\n    --text-display-2-leading: 1.2941;\n    --text-display-3-size: var(--font-size-3xl);\n    --text-display-3-weight: var(--font-weight-normal);\n    --text-display-3-leading: 1.3793;\n    --font-family-body: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-heading: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n  }\n  }\n}\n}\n\n@layer astryx-theme {\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n  [data-astryx-media="dark"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: dark;\n    --color-text-primary: var(--color-on-dark);\n    --color-icon-primary: var(--color-on-dark);\n    --color-accent: var(--color-on-dark);\n  }\n\n  [data-astryx-media="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n\n  :where(:scope[data-theme="dark"]) [data-astryx-media-dark-page="light"], :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html[data-astryx-scheme="dark"] *)) [data-astryx-media-dark-page="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n\n  @media (prefers-color-scheme: dark) {\n  :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *)) [data-astryx-media-dark-page="light"], :where(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"])) [data-astryx-media-dark-page="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n  }\n}\n}\n';
+var cuckoo_default = '/*\r\n * @generated by `astryx theme build` \u2014 do not edit manually.\r\n * Source: src/themes/cuckoo/cuckooTheme.ts\r\n * Command: astryx theme build src/themes/cuckoo/cuckooTheme.ts\r\n * CLI: @astryxdesign/cli@0.7.20\r\n * Core: @astryxdesign/core@0.7.20\r\n */\r\n\r\n@layer reset, astryx-base, astryx-theme;\r\n\r\n@layer reset {\r\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\r\n  :where(h1, h2, h3, h4, h5, h6) {\r\n    font-family: var(--font-family-heading);\r\n    color: var(--color-text-primary);\r\n  }\r\n\r\n  :where(h1) {\r\n    font-size: var(--text-heading-1-size);\r\n    font-weight: var(--text-heading-1-weight);\r\n    line-height: var(--text-heading-1-leading);\r\n  }\r\n\r\n  :where(h2) {\r\n    font-size: var(--text-heading-2-size);\r\n    font-weight: var(--text-heading-2-weight);\r\n    line-height: var(--text-heading-2-leading);\r\n  }\r\n\r\n  :where(h3) {\r\n    font-size: var(--text-heading-3-size);\r\n    font-weight: var(--text-heading-3-weight);\r\n    line-height: var(--text-heading-3-leading);\r\n  }\r\n\r\n  :where(h4) {\r\n    font-size: var(--text-heading-4-size);\r\n    font-weight: var(--text-heading-4-weight);\r\n    line-height: var(--text-heading-4-leading);\r\n  }\r\n\r\n  :where(h5) {\r\n    font-size: var(--text-heading-5-size);\r\n    font-weight: var(--text-heading-5-weight);\r\n    line-height: var(--text-heading-5-leading);\r\n  }\r\n\r\n  :where(h6) {\r\n    font-size: var(--text-heading-6-size);\r\n    font-weight: var(--text-heading-6-weight);\r\n    line-height: var(--text-heading-6-leading);\r\n  }\r\n\r\n  :where(p) {\r\n    font-family: var(--font-family-body);\r\n    font-size: var(--text-body-size);\r\n    font-weight: var(--text-body-weight);\r\n    line-height: var(--text-body-leading);\r\n    color: var(--color-text-primary);\r\n  }\r\n\r\n  :where(small) {\r\n    font-size: var(--text-supporting-size);\r\n    font-weight: var(--text-supporting-weight);\r\n    line-height: var(--text-supporting-leading);\r\n    color: var(--color-text-secondary);\r\n  }\r\n\r\n  :where(code, pre) {\r\n    font-family: var(--font-family-code);\r\n    font-size: var(--text-code-size);\r\n    line-height: var(--text-code-leading);\r\n  }\r\n\r\n  :where(hr) {\r\n    border: none;\r\n    border-top: 1px solid var(--color-border);\r\n  }\r\n}\r\n}\r\n\r\n@layer astryx-theme {\r\n  html[data-theme="light"] { color-scheme: light; }\r\n  html[data-theme="dark"] { color-scheme: dark; }\r\n\r\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\r\n  :scope {\r\n    --_scaled-font-size-4xs: min(calc(0.375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\r\n    --font-size-4xs: var(--_scaled-font-size-4xs);\r\n    --_scaled-font-size-3xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\r\n    --font-size-3xs: var(--_scaled-font-size-3xs);\r\n    --_scaled-font-size-2xs: min(calc(0.5625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\r\n    --font-size-2xs: var(--_scaled-font-size-2xs);\r\n    --_scaled-font-size-xs: min(calc(0.625rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\r\n    --font-size-xs: var(--_scaled-font-size-xs);\r\n    --_scaled-font-size-sm: min(calc(0.8125rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\r\n    --font-size-sm: var(--_scaled-font-size-sm);\r\n    --_scaled-font-size-base: min(calc(0.9375rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\r\n    --font-size-base: var(--_scaled-font-size-base);\r\n    --_scaled-font-size-lg: min(calc(1.125rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\r\n    --font-size-lg: var(--_scaled-font-size-lg);\r\n    --_scaled-font-size-xl: min(calc(1.375rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\r\n    --font-size-xl: var(--_scaled-font-size-xl);\r\n    --_scaled-font-size-2xl: min(calc(1.625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\r\n    --font-size-2xl: var(--_scaled-font-size-2xl);\r\n    --_scaled-font-size-3xl: min(calc(1.9375rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\r\n    --font-size-3xl: var(--_scaled-font-size-3xl);\r\n    --_scaled-font-size-4xl: min(calc(2.3125rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\r\n    --font-size-4xl: var(--_scaled-font-size-4xl);\r\n    --_scaled-font-size-5xl: calc(2.8125rem * var(--_dynamic-type-large-title, 1));\r\n    --font-size-5xl: var(--_scaled-font-size-5xl);\r\n    --text-heading-1-size: var(--font-size-2xl);\r\n    --text-heading-1-weight: var(--font-weight-semibold);\r\n    --text-heading-1-leading: 1.25;\r\n    --text-heading-2-size: var(--font-size-lg);\r\n    --text-heading-2-weight: var(--font-weight-semibold);\r\n    --text-heading-2-leading: 1.4;\r\n    --text-heading-3-size: var(--font-size-base);\r\n    --text-heading-3-weight: var(--font-weight-semibold);\r\n    --text-heading-3-leading: 1.45;\r\n    --text-heading-4-size: var(--font-size-base);\r\n    --text-heading-4-weight: var(--font-weight-semibold);\r\n    --text-heading-4-leading: 1.6;\r\n    --text-heading-5-size: var(--font-size-sm);\r\n    --text-heading-5-weight: var(--font-weight-semibold);\r\n    --text-heading-5-leading: 1.5385;\r\n    --text-heading-6-size: var(--font-size-xs);\r\n    --text-heading-6-weight: var(--font-weight-semibold);\r\n    --text-heading-6-leading: 1.6;\r\n    --text-body-size: var(--font-size-base);\r\n    --text-body-weight: var(--font-weight-normal);\r\n    --text-body-leading: 1.55;\r\n    --text-large-size: var(--font-size-lg);\r\n    --text-large-weight: var(--font-weight-semibold);\r\n    --text-large-leading: 1.5556;\r\n    --text-label-size: var(--font-size-base);\r\n    --text-label-weight: var(--font-weight-medium);\r\n    --text-label-leading: 1.6;\r\n    --text-code-size: var(--font-size-sm);\r\n    --text-code-weight: var(--font-weight-normal);\r\n    --text-code-leading: 1.6;\r\n    --text-supporting-size: var(--font-size-sm);\r\n    --text-supporting-weight: var(--font-weight-normal);\r\n    --text-supporting-leading: 1.6;\r\n    --text-display-1-size: var(--font-size-5xl);\r\n    --text-display-1-weight: var(--font-weight-normal);\r\n    --text-display-1-leading: 1.2444;\r\n    --text-display-2-size: var(--font-size-3xl);\r\n    --text-display-2-weight: var(--font-weight-semibold);\r\n    --text-display-2-leading: 1.16;\r\n    --text-display-3-size: var(--font-size-2xl);\r\n    --text-display-3-weight: var(--font-weight-semibold);\r\n    --text-display-3-leading: 1.25;\r\n    --duration-fast-min: 95ms;\r\n    --duration-fast: 125ms;\r\n    --duration-fast-max: 165ms;\r\n    --duration-medium-min: 180ms;\r\n    --duration-medium: 240ms;\r\n    --duration-medium-max: 320ms;\r\n    --duration-slow-min: 360ms;\r\n    --duration-slow: 480ms;\r\n    --duration-slow-max: 640ms;\r\n    --_astryx-pre-tempo-duration-fast-min: 95ms;\r\n    --_astryx-pre-tempo-duration-fast: 125ms;\r\n    --_astryx-pre-tempo-duration-fast-max: 165ms;\r\n    --_astryx-pre-tempo-duration-medium-min: 180ms;\r\n    --_astryx-pre-tempo-duration-medium: 240ms;\r\n    --_astryx-pre-tempo-duration-medium-max: 320ms;\r\n    --_astryx-pre-tempo-duration-slow-min: 360ms;\r\n    --_astryx-pre-tempo-duration-slow: 480ms;\r\n    --_astryx-pre-tempo-duration-slow-max: 640ms;\r\n    --_astryx-motion-tempo: 1;\r\n    --font-family-body: Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\r\n    --font-family-heading: Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\r\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\r\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\r\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-number: light-dark(#733100, #ffb37e);\r\n    --color-syntax-function: light-dark(#00458c, #a1caff);\r\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\r\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\r\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\r\n    --color-syntax-attribute: light-dark(#584400, #eec448);\r\n    --color-syntax-property: light-dark(#005348, #90d7c8);\r\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-background: light-dark(#ffffff, #111111);\r\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\r\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\r\n    --color-syntax-diff-header: transparent;\r\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\r\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\r\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\r\n    --color-background-body: light-dark(#F5F2F8, #151217);\r\n    --color-background-card: light-dark(#FFFFFF, #211B29);\r\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\r\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\r\n    --color-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\r\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\r\n    --color-overlay: light-dark(#20192666, #0B0810B3);\r\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\r\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\r\n    --color-text-primary: light-dark(#201926, #F5F0F7);\r\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-text-disabled: light-dark(#919191, #525252);\r\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-on-dark: #ffffff;\r\n    --color-on-light: #111111;\r\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\r\n    --color-on-success: light-dark(#ffffff, #111111);\r\n    --color-on-error: light-dark(#ffffff, #111111);\r\n    --color-on-warning: #111111;\r\n    --color-info: light-dark(#0074e2, #6d9cfe);\r\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\r\n    --color-on-info: light-dark(#ffffff, #111111);\r\n    --color-text-info: light-dark(#0067ce, #a1caff);\r\n    --color-text-success: light-dark(#2f7d33, #90ca90);\r\n    --color-text-warning: light-dark(#836700, #eec448);\r\n    --color-text-error: light-dark(#c0262c, #ffaea7);\r\n    --color-on-info-muted: light-dark(#003978, #a1caff);\r\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\r\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\r\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\r\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-primary: light-dark(#201926, #F5F0F7);\r\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-icon-disabled: light-dark(#919191, #525252);\r\n    --color-success: light-dark(#198100, #64af4c);\r\n    --color-warning: #ffce2f;\r\n    --color-error: light-dark(#c9303a, #ff705d);\r\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\r\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\r\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\r\n    --color-border: light-dark(#E2D9E8, #392F45);\r\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\r\n    --color-border-control: light-dark(#86758F, #9786A6);\r\n    --color-skeleton: light-dark(#d4d4d4, #525252);\r\n    --color-shadow: light-dark(#0000001A, #0000004D);\r\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\r\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\r\n    --color-border-red: light-dark(#ffaea7, #fa6762);\r\n    --color-icon-red: light-dark(#76000c, #ff9890);\r\n    --color-text-red: light-dark(#76000c, #ffaea7);\r\n    --color-background-orange: light-dark(#ffc7a1, #503424);\r\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\r\n    --color-icon-orange: light-dark(#622700, #ff9e55);\r\n    --color-text-orange: light-dark(#622700, #ffb37e);\r\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\r\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\r\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\r\n    --color-text-yellow: light-dark(#4b3900, #eec448);\r\n    --color-background-green: light-dark(#bce0bb, #2b422b);\r\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\r\n    --color-icon-green: light-dark(#00490b, #90ca90);\r\n    --color-text-green: light-dark(#00490b, #90ca90);\r\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\r\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\r\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\r\n    --color-text-teal: light-dark(#00463d, #90d7c8);\r\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\r\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\r\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\r\n    --color-text-cyan: light-dark(#004351, #85d5e9);\r\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\r\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\r\n    --color-icon-blue: light-dark(#003978, #88bcff);\r\n    --color-text-blue: light-dark(#003978, #a1caff);\r\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\r\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\r\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\r\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\r\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\r\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\r\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\r\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\r\n    --color-background-gray: light-dark(#e2e2e2, #303030);\r\n    --color-border-gray: light-dark(#d4d4d4, #262626);\r\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\r\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\r\n    --radius-none: 0px;\r\n    --radius-inner: 0.375rem;\r\n    --radius-element: 0.625rem;\r\n    --radius-container: 1rem;\r\n    --radius-page: 1.5rem;\r\n    --radius-chat: 28px;\r\n    --radius-full: 9999px;\r\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\r\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\r\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\r\n    --shadow-inset-hover: inset 0px 0px 0px 2px #0074e24D;\r\n    --shadow-inset-selected: inset 0px 0px 0px 2px #0074e280;\r\n    --shadow-inset-success: inset 0px 0px 0px 2px #2f7d334D;\r\n    --shadow-inset-warning: inset 0px 0px 0px 2px #f8d36a4D;\r\n    --shadow-inset-error: inset 0px 0px 0px 2px #de47454D;\r\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\r\n    --size-element-sm: 1.875rem;\r\n    --size-element-md: 2.25rem;\r\n    --size-element-lg: 2.5rem;\r\n    --color-icon-info: var(--color-text-info);\r\n    --color-icon-success: var(--color-text-success);\r\n    --color-icon-warning: var(--color-text-warning);\r\n    --color-icon-error: var(--color-text-error);\r\n    --color-border-info: var(--color-text-info);\r\n    --color-border-success: var(--color-text-success);\r\n    --color-border-warning: var(--color-text-warning);\r\n    --color-border-error: var(--color-text-error);\r\n    --duration-exit: var(--duration-fast);\r\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\r\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\r\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\r\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\r\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\r\n    --cuckoo-motion-press: 140ms;\r\n    --cuckoo-motion-hover: 160ms;\r\n    --cuckoo-ease-out: cubic-bezier(0.23, 1, 0.32, 1);\r\n    --cuckoo-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);\r\n    --cuckoo-content-max: 74rem;\r\n    --cuckoo-field-max: 24rem;\r\n    --cuckoo-mark-size: 3rem;\r\n    --cuckoo-mark-size-sm: 2.5rem;\r\n    --cuckoo-preview-height: 14rem;\r\n    --cuckoo-preview-height-lg: 30rem;\r\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\r\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\r\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\r\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\r\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\r\n  }\r\n\r\n  :scope {\r\n    font-family: var(--font-family-body);\r\n  }\r\n\r\n  .astryx-heading[data-level="1"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-heading-1-size);\r\n    font-weight: var(--text-heading-1-weight);\r\n    line-height: var(--text-heading-1-leading);\r\n  }\r\n\r\n  .astryx-heading[data-level="2"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-heading-2-size);\r\n    font-weight: var(--text-heading-2-weight);\r\n    line-height: var(--text-heading-2-leading);\r\n  }\r\n\r\n  .astryx-heading[data-level="3"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-heading-3-size);\r\n    font-weight: var(--text-heading-3-weight);\r\n    line-height: var(--text-heading-3-leading);\r\n  }\r\n\r\n  .astryx-heading[data-level="4"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-heading-4-size);\r\n    font-weight: var(--text-heading-4-weight);\r\n    line-height: var(--text-heading-4-leading);\r\n  }\r\n\r\n  .astryx-heading[data-level="5"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-heading-5-size);\r\n    font-weight: var(--text-heading-5-weight);\r\n    line-height: var(--text-heading-5-leading);\r\n  }\r\n\r\n  .astryx-heading[data-level="6"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-heading-6-size);\r\n    font-weight: var(--text-heading-6-weight);\r\n    line-height: var(--text-heading-6-leading);\r\n  }\r\n\r\n  .astryx-heading[data-type="display-1"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-display-1-size);\r\n    line-height: var(--text-display-1-leading);\r\n  }\r\n\r\n  .astryx-heading[data-type="display-2"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-display-2-size);\r\n    line-height: var(--text-display-2-leading);\r\n  }\r\n\r\n  .astryx-heading[data-type="display-3"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-display-3-size);\r\n    line-height: var(--text-display-3-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="body"] {\r\n    font-family: var(--font-family-body);\r\n    font-size: var(--text-body-size);\r\n    line-height: var(--text-body-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="large"] {\r\n    font-family: var(--font-family-body);\r\n    font-size: var(--text-large-size);\r\n    line-height: var(--text-large-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="label"] {\r\n    font-family: var(--font-family-body);\r\n    font-size: var(--text-label-size);\r\n    line-height: var(--text-label-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="code"] {\r\n    font-family: var(--font-family-code);\r\n    font-size: var(--text-code-size);\r\n    line-height: var(--text-code-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="supporting"] {\r\n    font-family: var(--font-family-body);\r\n    font-size: var(--text-supporting-size);\r\n    line-height: var(--text-supporting-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="display-1"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-display-1-size);\r\n    line-height: var(--text-display-1-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="display-2"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-display-2-size);\r\n    line-height: var(--text-display-2-leading);\r\n  }\r\n\r\n  .astryx-text[data-type="display-3"] {\r\n    font-family: var(--font-family-heading);\r\n    font-size: var(--text-display-3-size);\r\n    line-height: var(--text-display-3-leading);\r\n  }\r\n\r\n  .astryx-item[data-selected="selected"] {\r\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\r\n  }\r\n\r\n  .astryx-item {\r\n    border-radius: var(--radius-element);\r\n  }\r\n\r\n  .astryx-tree-list-item[data-selected="selected"] {\r\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\r\n  }\r\n\r\n  .astryx-file-input[data-mode="dropzone"] {\r\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\r\n  }\r\n\r\n  .astryx-citation[data-variant="number"] {\r\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\r\n  }\r\n\r\n  .astryx-button[data-variant="destructive"] {\r\n    background-color: var(--color-error-muted);\r\n    color: var(--color-on-error-muted);\r\n  }\r\n\r\n  .astryx-button {\r\n    border-radius: var(--radius-element);\r\n    font-weight: var(--font-weight-medium);\r\n    transition-property: transform, background-color, color, border-color, box-shadow;\r\n    transition-duration: var(--cuckoo-motion-press);\r\n    transition-timing-function: var(--cuckoo-ease-out);\r\n    --_button-radius: var(--radius-element);\r\n  }\r\n\r\n  @media not all and (pointer: coarse) {\r\n  .astryx-button:active {\r\n    transform: scale(0.97);\r\n  }\r\n  }\r\n\r\n  @media (pointer: coarse) {\r\n  .astryx-button:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\r\n    transform: scale(0.97);\r\n  }\r\n  }\r\n\r\n  .astryx-button[data-variant="primary"] {\r\n    box-shadow: 0 1px 2px var(--color-shadow);\r\n  }\r\n\r\n  .astryx-button[data-variant="secondary"] {\r\n    border-color: var(--color-border-emphasized);\r\n    border-style: solid;\r\n    border-width: var(--border-width);\r\n    background-color: var(--color-background-surface);\r\n  }\r\n\r\n  .astryx-badge[data-variant="neutral"] {\r\n    background-color: var(--color-background-gray);\r\n    color: var(--color-text-gray);\r\n  }\r\n\r\n  .astryx-badge[data-variant="red"] {\r\n    background-color: var(--color-background-red);\r\n    color: var(--color-text-red);\r\n  }\r\n\r\n  .astryx-badge[data-variant="orange"] {\r\n    background-color: var(--color-background-orange);\r\n    color: var(--color-text-orange);\r\n  }\r\n\r\n  .astryx-badge[data-variant="yellow"] {\r\n    background-color: var(--color-background-yellow);\r\n    color: var(--color-text-yellow);\r\n  }\r\n\r\n  .astryx-badge[data-variant="green"] {\r\n    background-color: var(--color-background-green);\r\n    color: var(--color-text-green);\r\n  }\r\n\r\n  .astryx-badge[data-variant="teal"] {\r\n    background-color: var(--color-background-teal);\r\n    color: var(--color-text-teal);\r\n  }\r\n\r\n  .astryx-badge[data-variant="cyan"] {\r\n    background-color: var(--color-background-cyan);\r\n    color: var(--color-text-cyan);\r\n  }\r\n\r\n  .astryx-badge[data-variant="blue"] {\r\n    background-color: var(--color-background-blue);\r\n    color: var(--color-text-blue);\r\n  }\r\n\r\n  .astryx-badge[data-variant="purple"] {\r\n    background-color: var(--color-background-purple);\r\n    color: var(--color-text-purple);\r\n  }\r\n\r\n  .astryx-badge[data-variant="pink"] {\r\n    background-color: var(--color-background-pink);\r\n    color: var(--color-text-pink);\r\n  }\r\n\r\n  .astryx-badge[data-variant="gray"] {\r\n    background-color: var(--color-background-gray);\r\n    color: var(--color-text-gray);\r\n  }\r\n\r\n  .astryx-segmented-control {\r\n    padding: var(--spacing-1);\r\n    --_segmented-control-padding: var(--spacing-1);\r\n  }\r\n\r\n  .astryx-segmented-control-item {\r\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\r\n  }\r\n\r\n  .astryx-segmented-control-item[data-size="sm"] {\r\n    height: max(calc(var(--size-element-sm) - 8px), 1lh);\r\n  }\r\n\r\n  .astryx-segmented-control-item[data-size="md"] {\r\n    height: max(calc(var(--size-element-md) - 8px), 1lh);\r\n  }\r\n\r\n  .astryx-segmented-control-item[data-size="lg"] {\r\n    height: max(calc(var(--size-element-lg) - 8px), 1lh);\r\n  }\r\n\r\n  .astryx-segmented-control-item[data-selected="selected"] {\r\n    box-shadow: none;\r\n  }\r\n\r\n  .astryx-switch {\r\n    --color-background-gray: var(--color-border-emphasized);\r\n  }\r\n\r\n  .astryx-progress-bar {\r\n    --color-background-muted: var(--color-border-emphasized);\r\n  }\r\n\r\n  .astryx-progress-bar-fill[data-variant="neutral"] {\r\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\r\n  }\r\n\r\n  .astryx-progress-bar-fill[data-variant="disabled"] {\r\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\r\n  }\r\n\r\n  .astryx-card {\r\n    --astryx-card-padding: var(--spacing-3);\r\n  }\r\n\r\n  .astryx-card[data-variant="blue"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="cyan"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="green"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="orange"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="pink"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="purple"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="red"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="teal"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-card[data-variant="yellow"] {\r\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\r\n  }\r\n\r\n  .astryx-section {\r\n    border-color: var(--color-border);\r\n    border-style: solid;\r\n    border-width: var(--border-width);\r\n    border-radius: var(--radius-container);\r\n    --astryx-section-padding: var(--spacing-3);\r\n  }\r\n\r\n  .astryx-section[data-variant="muted"] {\r\n    background-color: var(--color-background-muted);\r\n  }\r\n\r\n  .astryx-app-shell {\r\n    background-color: var(--color-background-body);\r\n  }\r\n\r\n  .astryx-layout-content {\r\n    background-color: var(--color-background-body);\r\n  }\r\n\r\n  .astryx-side-nav {\r\n    background-color: var(--cuckoo-wash);\r\n    border-inline-end-color: var(--color-border);\r\n    border-inline-end-style: solid;\r\n    border-inline-end-width: var(--border-width);\r\n  }\r\n\r\n  .astryx-side-nav-item {\r\n    border-radius: var(--radius-element);\r\n    color: var(--color-text-secondary);\r\n    transition-property: background-color, color, transform;\r\n    transition-duration: var(--cuckoo-motion-hover);\r\n    transition-timing-function: var(--cuckoo-ease-out);\r\n  }\r\n\r\n  .astryx-side-nav-item[data-selected="selected"] {\r\n    background-color: var(--color-accent-muted);\r\n    color: var(--color-text-accent);\r\n    font-weight: var(--font-weight-semibold);\r\n  }\r\n\r\n  .astryx-clickable-card {\r\n    border-color: var(--color-border);\r\n    border-style: solid;\r\n    border-width: var(--border-width);\r\n    border-radius: var(--radius-container);\r\n    transition-property: transform, box-shadow, border-color, background-color;\r\n    transition-duration: var(--cuckoo-motion-hover);\r\n    transition-timing-function: var(--cuckoo-ease-out);\r\n  }\r\n\r\n  .astryx-clickable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {\r\n    transform: translateY(-2px);\r\n    box-shadow: var(--shadow-med);\r\n    border-color: var(--color-border-emphasized);\r\n  }\r\n\r\n  @media not all and (pointer: coarse) {\r\n  .astryx-clickable-card:active {\r\n    transform: scale(0.985);\r\n  }\r\n  }\r\n\r\n  @media (pointer: coarse) {\r\n  .astryx-clickable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\r\n    transform: scale(0.985);\r\n  }\r\n  }\r\n\r\n  .astryx-checkbox-input {\r\n    accent-color: var(--color-accent);\r\n  }\r\n\r\n  .astryx-text-input {\r\n    border-radius: var(--radius-element);\r\n  }\r\n\r\n  .astryx-text-area {\r\n    border-radius: var(--radius-element);\r\n  }\r\n\r\n  .astryx-text[data-color="primary"] { color: var(--color-text-primary); }\r\n\r\n  .astryx-heading[data-color="primary"] { color: var(--color-text-primary); }\r\n\r\n  .astryx-text[data-color="secondary"] { color: var(--color-text-secondary); }\r\n\r\n  .astryx-heading[data-color="secondary"] { color: var(--color-text-secondary); }\r\n\r\n  .astryx-text[data-color="disabled"] { color: var(--color-text-disabled); }\r\n\r\n  .astryx-heading[data-color="disabled"] { color: var(--color-text-disabled); }\r\n\r\n  .astryx-text[data-color="placeholder"] { color: var(--color-text-secondary); }\r\n\r\n  .astryx-heading[data-color="placeholder"] { color: var(--color-text-secondary); }\r\n\r\n  .astryx-text[data-color="accent"] { color: var(--color-text-accent); }\r\n\r\n  .astryx-heading[data-color="accent"] { color: var(--color-text-accent); }\r\n\r\n  .astryx-text[data-color="inherit"] { color: inherit; }\r\n\r\n  .astryx-heading[data-color="inherit"] { color: inherit; }\r\n\r\n  .astryx-text[data-size="4xs"] { font-size: var(--font-size-4xs); }\r\n\r\n  .astryx-text[data-size="3xs"] { font-size: var(--font-size-3xs); }\r\n\r\n  .astryx-text[data-size="2xs"] { font-size: var(--font-size-2xs); }\r\n\r\n  .astryx-text[data-size="xsm"] { font-size: var(--font-size-xs); }\r\n\r\n  .astryx-text[data-size="sm"] { font-size: var(--font-size-sm); }\r\n\r\n  .astryx-text[data-size="base"] { font-size: var(--font-size-base); }\r\n\r\n  .astryx-text[data-size="lg"] { font-size: var(--font-size-lg); }\r\n\r\n  .astryx-text[data-size="xl"] { font-size: var(--font-size-xl); }\r\n\r\n  .astryx-text[data-size="2xl"] { font-size: var(--font-size-2xl); }\r\n\r\n  .astryx-text[data-size="3xl"] { font-size: var(--font-size-3xl); }\r\n\r\n  .astryx-text[data-size="4xl"] { font-size: var(--font-size-4xl); }\r\n\r\n  .astryx-heading[data-weight="normal"] { font-weight: var(--font-weight-normal); }\r\n\r\n  .astryx-heading[data-weight="medium"] { font-weight: var(--font-weight-medium); }\r\n\r\n  .astryx-heading[data-weight="semibold"] { font-weight: var(--font-weight-semibold); }\r\n\r\n  .astryx-heading[data-weight="bold"] { font-weight: var(--font-weight-bold); }\r\n}\r\n}\r\n\r\n@layer astryx-theme {\r\n@media (width < 1024px) and (pointer: coarse) {\r\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\r\n    :scope:where([data-astryx-theme]) {\r\n    --_scaled-font-size-4xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\r\n    --font-size-4xs: var(--_scaled-font-size-4xs);\r\n    --_scaled-font-size-3xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\r\n    --font-size-3xs: var(--_scaled-font-size-3xs);\r\n    --_scaled-font-size-2xs: min(calc(0.625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\r\n    --font-size-2xs: var(--_scaled-font-size-2xs);\r\n    --_scaled-font-size-xs: min(calc(0.75rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\r\n    --font-size-xs: var(--_scaled-font-size-xs);\r\n    --_scaled-font-size-sm: min(calc(0.875rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\r\n    --font-size-sm: var(--_scaled-font-size-sm);\r\n    --_scaled-font-size-base: min(calc(1rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\r\n    --font-size-base: var(--_scaled-font-size-base);\r\n    --_scaled-font-size-lg: min(calc(1.1875rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\r\n    --font-size-lg: var(--_scaled-font-size-lg);\r\n    --_scaled-font-size-xl: min(calc(1.375rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\r\n    --font-size-xl: var(--_scaled-font-size-xl);\r\n    --_scaled-font-size-2xl: min(calc(1.625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\r\n    --font-size-2xl: var(--_scaled-font-size-2xl);\r\n    --_scaled-font-size-3xl: min(calc(1.875rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\r\n    --font-size-3xl: var(--_scaled-font-size-3xl);\r\n    --_scaled-font-size-4xl: min(calc(2.25rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\r\n    --font-size-4xl: var(--_scaled-font-size-4xl);\r\n    --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));\r\n    --font-size-5xl: var(--_scaled-font-size-5xl);\r\n    --text-heading-1-size: var(--font-size-2xl);\r\n    --text-heading-1-weight: var(--font-weight-semibold);\r\n    --text-heading-1-leading: 1.3846;\r\n    --text-heading-2-size: var(--font-size-xl);\r\n    --text-heading-2-weight: var(--font-weight-semibold);\r\n    --text-heading-2-leading: 1.4545;\r\n    --text-heading-3-size: var(--font-size-lg);\r\n    --text-heading-3-weight: var(--font-weight-semibold);\r\n    --text-heading-3-leading: 1.4737;\r\n    --text-heading-4-size: var(--font-size-base);\r\n    --text-heading-4-weight: var(--font-weight-semibold);\r\n    --text-heading-4-leading: 1.5;\r\n    --text-heading-5-size: var(--font-size-sm);\r\n    --text-heading-5-weight: var(--font-weight-semibold);\r\n    --text-heading-5-leading: 1.4286;\r\n    --text-heading-6-size: var(--font-size-xs);\r\n    --text-heading-6-weight: var(--font-weight-semibold);\r\n    --text-heading-6-leading: 1.6667;\r\n    --text-body-size: var(--font-size-base);\r\n    --text-body-weight: var(--font-weight-normal);\r\n    --text-body-leading: 1.5;\r\n    --text-large-size: var(--font-size-lg);\r\n    --text-large-weight: var(--font-weight-semibold);\r\n    --text-large-leading: 1.4737;\r\n    --text-label-size: var(--font-size-base);\r\n    --text-label-weight: var(--font-weight-medium);\r\n    --text-label-leading: 1.5;\r\n    --text-code-size: var(--font-size-base);\r\n    --text-code-weight: var(--font-weight-normal);\r\n    --text-code-leading: 1.5;\r\n    --text-supporting-size: var(--font-size-sm);\r\n    --text-supporting-weight: var(--font-weight-normal);\r\n    --text-supporting-leading: 1.4286;\r\n    --text-display-1-size: var(--font-size-5xl);\r\n    --text-display-1-weight: var(--font-weight-normal);\r\n    --text-display-1-leading: 1.2381;\r\n    --text-display-2-size: var(--font-size-4xl);\r\n    --text-display-2-weight: var(--font-weight-normal);\r\n    --text-display-2-leading: 1.2222;\r\n    --text-display-3-size: var(--font-size-3xl);\r\n    --text-display-3-weight: var(--font-weight-normal);\r\n    --text-display-3-leading: 1.4667;\r\n    --font-family-body: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\r\n    --font-family-heading: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\r\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\r\n  }\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\r\n    :scope:where([data-astryx-theme]) {\r\n    --cuckoo-motion-press: 1ms;\r\n    --cuckoo-motion-hover: 1ms;\r\n  }\r\n\r\n    .astryx-button {\r\n    transition-duration: 1ms;\r\n  }\r\n\r\n    @media not all and (pointer: coarse) {\r\n  .astryx-button:active {\r\n    transform: none;\r\n  }\r\n  }\r\n\r\n    @media (pointer: coarse) {\r\n  .astryx-button:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\r\n    transform: none;\r\n  }\r\n  }\r\n\r\n    .astryx-clickable-card {\r\n    transition-duration: 1ms;\r\n  }\r\n\r\n    .astryx-clickable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {\r\n    transform: none;\r\n    box-shadow: none;\r\n  }\r\n\r\n    @media not all and (pointer: coarse) {\r\n  .astryx-clickable-card:active {\r\n    transform: none;\r\n  }\r\n  }\r\n\r\n    @media (pointer: coarse) {\r\n  .astryx-clickable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\r\n    transform: none;\r\n  }\r\n  }\r\n  }\r\n}\r\n\r\n@media (width < 768px) {\r\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\r\n    :scope:where([data-astryx-theme]) {\r\n    --_scaled-font-size-4xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\r\n    --font-size-4xs: var(--_scaled-font-size-4xs);\r\n    --_scaled-font-size-3xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\r\n    --font-size-3xs: var(--_scaled-font-size-3xs);\r\n    --_scaled-font-size-2xs: min(calc(0.5625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\r\n    --font-size-2xs: var(--_scaled-font-size-2xs);\r\n    --_scaled-font-size-xs: min(calc(0.6875rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\r\n    --font-size-xs: var(--_scaled-font-size-xs);\r\n    --_scaled-font-size-sm: min(calc(0.8125rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\r\n    --font-size-sm: var(--_scaled-font-size-sm);\r\n    --_scaled-font-size-base: min(calc(0.9375rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\r\n    --font-size-base: var(--_scaled-font-size-base);\r\n    --_scaled-font-size-lg: min(calc(1.125rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\r\n    --font-size-lg: var(--_scaled-font-size-lg);\r\n    --_scaled-font-size-xl: min(calc(1.3125rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\r\n    --font-size-xl: var(--_scaled-font-size-xl);\r\n    --_scaled-font-size-2xl: min(calc(1.5625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\r\n    --font-size-2xl: var(--_scaled-font-size-2xl);\r\n    --_scaled-font-size-3xl: min(calc(1.8125rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\r\n    --font-size-3xl: var(--_scaled-font-size-3xl);\r\n    --_scaled-font-size-4xl: min(calc(2.125rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\r\n    --font-size-4xl: var(--_scaled-font-size-4xl);\r\n    --_scaled-font-size-5xl: calc(2.5rem * var(--_dynamic-type-large-title, 1));\r\n    --font-size-5xl: var(--_scaled-font-size-5xl);\r\n    --text-heading-1-size: var(--font-size-2xl);\r\n    --text-heading-1-weight: var(--font-weight-semibold);\r\n    --text-heading-1-leading: 1.44;\r\n    --text-heading-2-size: var(--font-size-xl);\r\n    --text-heading-2-weight: var(--font-weight-semibold);\r\n    --text-heading-2-leading: 1.3333;\r\n    --text-heading-3-size: var(--font-size-lg);\r\n    --text-heading-3-weight: var(--font-weight-semibold);\r\n    --text-heading-3-leading: 1.5556;\r\n    --text-heading-4-size: var(--font-size-base);\r\n    --text-heading-4-weight: var(--font-weight-semibold);\r\n    --text-heading-4-leading: 1.6;\r\n    --text-heading-5-size: var(--font-size-sm);\r\n    --text-heading-5-weight: var(--font-weight-semibold);\r\n    --text-heading-5-leading: 1.5385;\r\n    --text-heading-6-size: var(--font-size-xs);\r\n    --text-heading-6-weight: var(--font-weight-semibold);\r\n    --text-heading-6-leading: 1.4545;\r\n    --text-body-size: var(--font-size-base);\r\n    --text-body-weight: var(--font-weight-normal);\r\n    --text-body-leading: 1.6;\r\n    --text-large-size: var(--font-size-lg);\r\n    --text-large-weight: var(--font-weight-semibold);\r\n    --text-large-leading: 1.5556;\r\n    --text-label-size: var(--font-size-base);\r\n    --text-label-weight: var(--font-weight-medium);\r\n    --text-label-leading: 1.6;\r\n    --text-code-size: var(--font-size-base);\r\n    --text-code-weight: var(--font-weight-normal);\r\n    --text-code-leading: 1.6;\r\n    --text-supporting-size: var(--font-size-sm);\r\n    --text-supporting-weight: var(--font-weight-normal);\r\n    --text-supporting-leading: 1.5385;\r\n    --text-display-1-size: var(--font-size-5xl);\r\n    --text-display-1-weight: var(--font-weight-normal);\r\n    --text-display-1-leading: 1.3;\r\n    --text-display-2-size: var(--font-size-2xl);\r\n    --text-display-2-weight: var(--font-weight-normal);\r\n    --text-display-2-leading: 1.2941;\r\n    --text-display-3-size: var(--font-size-3xl);\r\n    --text-display-3-weight: var(--font-weight-normal);\r\n    --text-display-3-leading: 1.3793;\r\n    --font-family-body: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\r\n    --font-family-heading: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\r\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\r\n  }\r\n  }\r\n}\r\n}\r\n\r\n@layer astryx-theme {\r\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\r\n  [data-astryx-media="dark"] {\r\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\r\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-number: light-dark(#733100, #ffb37e);\r\n    --color-syntax-function: light-dark(#00458c, #a1caff);\r\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\r\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\r\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\r\n    --color-syntax-attribute: light-dark(#584400, #eec448);\r\n    --color-syntax-property: light-dark(#005348, #90d7c8);\r\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-background: light-dark(#ffffff, #111111);\r\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\r\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\r\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\r\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\r\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\r\n    --color-background-body: light-dark(#F5F2F8, #151217);\r\n    --color-background-card: light-dark(#FFFFFF, #211B29);\r\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\r\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\r\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\r\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\r\n    --color-overlay: light-dark(#20192666, #0B0810B3);\r\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\r\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\r\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-text-disabled: light-dark(#919191, #525252);\r\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\r\n    --color-on-success: light-dark(#ffffff, #111111);\r\n    --color-on-error: light-dark(#ffffff, #111111);\r\n    --color-info: light-dark(#0074e2, #6d9cfe);\r\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\r\n    --color-on-info: light-dark(#ffffff, #111111);\r\n    --color-text-info: light-dark(#0067ce, #a1caff);\r\n    --color-text-success: light-dark(#2f7d33, #90ca90);\r\n    --color-text-warning: light-dark(#836700, #eec448);\r\n    --color-text-error: light-dark(#c0262c, #ffaea7);\r\n    --color-on-info-muted: light-dark(#003978, #a1caff);\r\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\r\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\r\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\r\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-icon-disabled: light-dark(#919191, #525252);\r\n    --color-success: light-dark(#198100, #64af4c);\r\n    --color-error: light-dark(#c9303a, #ff705d);\r\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\r\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\r\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\r\n    --color-border: light-dark(#E2D9E8, #392F45);\r\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\r\n    --color-border-control: light-dark(#86758F, #9786A6);\r\n    --color-skeleton: light-dark(#d4d4d4, #525252);\r\n    --color-shadow: light-dark(#0000001A, #0000004D);\r\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\r\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\r\n    --color-border-red: light-dark(#ffaea7, #fa6762);\r\n    --color-icon-red: light-dark(#76000c, #ff9890);\r\n    --color-text-red: light-dark(#76000c, #ffaea7);\r\n    --color-background-orange: light-dark(#ffc7a1, #503424);\r\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\r\n    --color-icon-orange: light-dark(#622700, #ff9e55);\r\n    --color-text-orange: light-dark(#622700, #ffb37e);\r\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\r\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\r\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\r\n    --color-text-yellow: light-dark(#4b3900, #eec448);\r\n    --color-background-green: light-dark(#bce0bb, #2b422b);\r\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\r\n    --color-icon-green: light-dark(#00490b, #90ca90);\r\n    --color-text-green: light-dark(#00490b, #90ca90);\r\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\r\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\r\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\r\n    --color-text-teal: light-dark(#00463d, #90d7c8);\r\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\r\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\r\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\r\n    --color-text-cyan: light-dark(#004351, #85d5e9);\r\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\r\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\r\n    --color-icon-blue: light-dark(#003978, #88bcff);\r\n    --color-text-blue: light-dark(#003978, #a1caff);\r\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\r\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\r\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\r\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\r\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\r\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\r\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\r\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\r\n    --color-background-gray: light-dark(#e2e2e2, #303030);\r\n    --color-border-gray: light-dark(#d4d4d4, #262626);\r\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\r\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\r\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\r\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\r\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\r\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-info: var(--color-text-info);\r\n    --color-icon-success: var(--color-text-success);\r\n    --color-icon-warning: var(--color-text-warning);\r\n    --color-icon-error: var(--color-text-error);\r\n    --color-border-info: var(--color-text-info);\r\n    --color-border-success: var(--color-text-success);\r\n    --color-border-warning: var(--color-text-warning);\r\n    --color-border-error: var(--color-text-error);\r\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\r\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\r\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\r\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\r\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\r\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\r\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\r\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\r\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\r\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\r\n    color-scheme: dark;\r\n    --color-text-primary: var(--color-on-dark);\r\n    --color-icon-primary: var(--color-on-dark);\r\n    --color-accent: var(--color-on-dark);\r\n  }\r\n\r\n  [data-astryx-media="light"] {\r\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\r\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-number: light-dark(#733100, #ffb37e);\r\n    --color-syntax-function: light-dark(#00458c, #a1caff);\r\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\r\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\r\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\r\n    --color-syntax-attribute: light-dark(#584400, #eec448);\r\n    --color-syntax-property: light-dark(#005348, #90d7c8);\r\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-background: light-dark(#ffffff, #111111);\r\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\r\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\r\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\r\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\r\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\r\n    --color-background-body: light-dark(#F5F2F8, #151217);\r\n    --color-background-card: light-dark(#FFFFFF, #211B29);\r\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\r\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\r\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\r\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\r\n    --color-overlay: light-dark(#20192666, #0B0810B3);\r\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\r\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\r\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-text-disabled: light-dark(#919191, #525252);\r\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\r\n    --color-on-success: light-dark(#ffffff, #111111);\r\n    --color-on-error: light-dark(#ffffff, #111111);\r\n    --color-info: light-dark(#0074e2, #6d9cfe);\r\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\r\n    --color-on-info: light-dark(#ffffff, #111111);\r\n    --color-text-info: light-dark(#0067ce, #a1caff);\r\n    --color-text-success: light-dark(#2f7d33, #90ca90);\r\n    --color-text-warning: light-dark(#836700, #eec448);\r\n    --color-text-error: light-dark(#c0262c, #ffaea7);\r\n    --color-on-info-muted: light-dark(#003978, #a1caff);\r\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\r\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\r\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\r\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-icon-disabled: light-dark(#919191, #525252);\r\n    --color-success: light-dark(#198100, #64af4c);\r\n    --color-error: light-dark(#c9303a, #ff705d);\r\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\r\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\r\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\r\n    --color-border: light-dark(#E2D9E8, #392F45);\r\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\r\n    --color-border-control: light-dark(#86758F, #9786A6);\r\n    --color-skeleton: light-dark(#d4d4d4, #525252);\r\n    --color-shadow: light-dark(#0000001A, #0000004D);\r\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\r\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\r\n    --color-border-red: light-dark(#ffaea7, #fa6762);\r\n    --color-icon-red: light-dark(#76000c, #ff9890);\r\n    --color-text-red: light-dark(#76000c, #ffaea7);\r\n    --color-background-orange: light-dark(#ffc7a1, #503424);\r\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\r\n    --color-icon-orange: light-dark(#622700, #ff9e55);\r\n    --color-text-orange: light-dark(#622700, #ffb37e);\r\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\r\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\r\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\r\n    --color-text-yellow: light-dark(#4b3900, #eec448);\r\n    --color-background-green: light-dark(#bce0bb, #2b422b);\r\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\r\n    --color-icon-green: light-dark(#00490b, #90ca90);\r\n    --color-text-green: light-dark(#00490b, #90ca90);\r\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\r\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\r\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\r\n    --color-text-teal: light-dark(#00463d, #90d7c8);\r\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\r\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\r\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\r\n    --color-text-cyan: light-dark(#004351, #85d5e9);\r\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\r\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\r\n    --color-icon-blue: light-dark(#003978, #88bcff);\r\n    --color-text-blue: light-dark(#003978, #a1caff);\r\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\r\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\r\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\r\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\r\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\r\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\r\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\r\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\r\n    --color-background-gray: light-dark(#e2e2e2, #303030);\r\n    --color-border-gray: light-dark(#d4d4d4, #262626);\r\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\r\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\r\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\r\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\r\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\r\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-info: var(--color-text-info);\r\n    --color-icon-success: var(--color-text-success);\r\n    --color-icon-warning: var(--color-text-warning);\r\n    --color-icon-error: var(--color-text-error);\r\n    --color-border-info: var(--color-text-info);\r\n    --color-border-success: var(--color-text-success);\r\n    --color-border-warning: var(--color-text-warning);\r\n    --color-border-error: var(--color-text-error);\r\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\r\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\r\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\r\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\r\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\r\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\r\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\r\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\r\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\r\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\r\n    color-scheme: light;\r\n    --color-text-primary: var(--color-on-light);\r\n    --color-icon-primary: var(--color-on-light);\r\n    --color-accent: var(--color-on-light);\r\n  }\r\n\r\n  :where(:scope[data-theme="dark"]) [data-astryx-media-dark-page="light"], :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html[data-astryx-scheme="dark"] *)) [data-astryx-media-dark-page="light"] {\r\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\r\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-number: light-dark(#733100, #ffb37e);\r\n    --color-syntax-function: light-dark(#00458c, #a1caff);\r\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\r\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\r\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\r\n    --color-syntax-attribute: light-dark(#584400, #eec448);\r\n    --color-syntax-property: light-dark(#005348, #90d7c8);\r\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-background: light-dark(#ffffff, #111111);\r\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\r\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\r\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\r\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\r\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\r\n    --color-background-body: light-dark(#F5F2F8, #151217);\r\n    --color-background-card: light-dark(#FFFFFF, #211B29);\r\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\r\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\r\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\r\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\r\n    --color-overlay: light-dark(#20192666, #0B0810B3);\r\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\r\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\r\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-text-disabled: light-dark(#919191, #525252);\r\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\r\n    --color-on-success: light-dark(#ffffff, #111111);\r\n    --color-on-error: light-dark(#ffffff, #111111);\r\n    --color-info: light-dark(#0074e2, #6d9cfe);\r\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\r\n    --color-on-info: light-dark(#ffffff, #111111);\r\n    --color-text-info: light-dark(#0067ce, #a1caff);\r\n    --color-text-success: light-dark(#2f7d33, #90ca90);\r\n    --color-text-warning: light-dark(#836700, #eec448);\r\n    --color-text-error: light-dark(#c0262c, #ffaea7);\r\n    --color-on-info-muted: light-dark(#003978, #a1caff);\r\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\r\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\r\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\r\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-icon-disabled: light-dark(#919191, #525252);\r\n    --color-success: light-dark(#198100, #64af4c);\r\n    --color-error: light-dark(#c9303a, #ff705d);\r\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\r\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\r\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\r\n    --color-border: light-dark(#E2D9E8, #392F45);\r\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\r\n    --color-border-control: light-dark(#86758F, #9786A6);\r\n    --color-skeleton: light-dark(#d4d4d4, #525252);\r\n    --color-shadow: light-dark(#0000001A, #0000004D);\r\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\r\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\r\n    --color-border-red: light-dark(#ffaea7, #fa6762);\r\n    --color-icon-red: light-dark(#76000c, #ff9890);\r\n    --color-text-red: light-dark(#76000c, #ffaea7);\r\n    --color-background-orange: light-dark(#ffc7a1, #503424);\r\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\r\n    --color-icon-orange: light-dark(#622700, #ff9e55);\r\n    --color-text-orange: light-dark(#622700, #ffb37e);\r\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\r\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\r\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\r\n    --color-text-yellow: light-dark(#4b3900, #eec448);\r\n    --color-background-green: light-dark(#bce0bb, #2b422b);\r\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\r\n    --color-icon-green: light-dark(#00490b, #90ca90);\r\n    --color-text-green: light-dark(#00490b, #90ca90);\r\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\r\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\r\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\r\n    --color-text-teal: light-dark(#00463d, #90d7c8);\r\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\r\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\r\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\r\n    --color-text-cyan: light-dark(#004351, #85d5e9);\r\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\r\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\r\n    --color-icon-blue: light-dark(#003978, #88bcff);\r\n    --color-text-blue: light-dark(#003978, #a1caff);\r\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\r\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\r\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\r\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\r\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\r\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\r\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\r\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\r\n    --color-background-gray: light-dark(#e2e2e2, #303030);\r\n    --color-border-gray: light-dark(#d4d4d4, #262626);\r\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\r\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\r\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\r\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\r\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\r\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-info: var(--color-text-info);\r\n    --color-icon-success: var(--color-text-success);\r\n    --color-icon-warning: var(--color-text-warning);\r\n    --color-icon-error: var(--color-text-error);\r\n    --color-border-info: var(--color-text-info);\r\n    --color-border-success: var(--color-text-success);\r\n    --color-border-warning: var(--color-text-warning);\r\n    --color-border-error: var(--color-text-error);\r\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\r\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\r\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\r\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\r\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\r\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\r\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\r\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\r\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\r\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\r\n    color-scheme: light;\r\n    --color-text-primary: var(--color-on-light);\r\n    --color-icon-primary: var(--color-on-light);\r\n    --color-accent: var(--color-on-light);\r\n  }\r\n\r\n  @media (prefers-color-scheme: dark) {\r\n  :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *)) [data-astryx-media-dark-page="light"], :where(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"])) [data-astryx-media-dark-page="light"] {\r\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\r\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-number: light-dark(#733100, #ffb37e);\r\n    --color-syntax-function: light-dark(#00458c, #a1caff);\r\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\r\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\r\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\r\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\r\n    --color-syntax-attribute: light-dark(#584400, #eec448);\r\n    --color-syntax-property: light-dark(#005348, #90d7c8);\r\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\r\n    --color-syntax-background: light-dark(#ffffff, #111111);\r\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\r\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\r\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\r\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\r\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\r\n    --color-background-body: light-dark(#F5F2F8, #151217);\r\n    --color-background-card: light-dark(#FFFFFF, #211B29);\r\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\r\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\r\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\r\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\r\n    --color-overlay: light-dark(#20192666, #0B0810B3);\r\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\r\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\r\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-text-disabled: light-dark(#919191, #525252);\r\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\r\n    --color-on-success: light-dark(#ffffff, #111111);\r\n    --color-on-error: light-dark(#ffffff, #111111);\r\n    --color-info: light-dark(#0074e2, #6d9cfe);\r\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\r\n    --color-on-info: light-dark(#ffffff, #111111);\r\n    --color-text-info: light-dark(#0067ce, #a1caff);\r\n    --color-text-success: light-dark(#2f7d33, #90ca90);\r\n    --color-text-warning: light-dark(#836700, #eec448);\r\n    --color-text-error: light-dark(#c0262c, #ffaea7);\r\n    --color-on-info-muted: light-dark(#003978, #a1caff);\r\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\r\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\r\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\r\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\r\n    --color-icon-disabled: light-dark(#919191, #525252);\r\n    --color-success: light-dark(#198100, #64af4c);\r\n    --color-error: light-dark(#c9303a, #ff705d);\r\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\r\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\r\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\r\n    --color-border: light-dark(#E2D9E8, #392F45);\r\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\r\n    --color-border-control: light-dark(#86758F, #9786A6);\r\n    --color-skeleton: light-dark(#d4d4d4, #525252);\r\n    --color-shadow: light-dark(#0000001A, #0000004D);\r\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\r\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\r\n    --color-border-red: light-dark(#ffaea7, #fa6762);\r\n    --color-icon-red: light-dark(#76000c, #ff9890);\r\n    --color-text-red: light-dark(#76000c, #ffaea7);\r\n    --color-background-orange: light-dark(#ffc7a1, #503424);\r\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\r\n    --color-icon-orange: light-dark(#622700, #ff9e55);\r\n    --color-text-orange: light-dark(#622700, #ffb37e);\r\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\r\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\r\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\r\n    --color-text-yellow: light-dark(#4b3900, #eec448);\r\n    --color-background-green: light-dark(#bce0bb, #2b422b);\r\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\r\n    --color-icon-green: light-dark(#00490b, #90ca90);\r\n    --color-text-green: light-dark(#00490b, #90ca90);\r\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\r\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\r\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\r\n    --color-text-teal: light-dark(#00463d, #90d7c8);\r\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\r\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\r\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\r\n    --color-text-cyan: light-dark(#004351, #85d5e9);\r\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\r\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\r\n    --color-icon-blue: light-dark(#003978, #88bcff);\r\n    --color-text-blue: light-dark(#003978, #a1caff);\r\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\r\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\r\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\r\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\r\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\r\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\r\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\r\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\r\n    --color-background-gray: light-dark(#e2e2e2, #303030);\r\n    --color-border-gray: light-dark(#d4d4d4, #262626);\r\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\r\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\r\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\r\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\r\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\r\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\r\n    --color-icon-info: var(--color-text-info);\r\n    --color-icon-success: var(--color-text-success);\r\n    --color-icon-warning: var(--color-text-warning);\r\n    --color-icon-error: var(--color-text-error);\r\n    --color-border-info: var(--color-text-info);\r\n    --color-border-success: var(--color-text-success);\r\n    --color-border-warning: var(--color-text-warning);\r\n    --color-border-error: var(--color-text-error);\r\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\r\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\r\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\r\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\r\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\r\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\r\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\r\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\r\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\r\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\r\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\r\n    color-scheme: light;\r\n    --color-text-primary: var(--color-on-light);\r\n    --color-icon-primary: var(--color-on-light);\r\n    --color-accent: var(--color-on-light);\r\n  }\r\n  }\r\n}\r\n}\r\n';
 
 // src/themes/cuckoo/fonts.generated.ts
 var cuckooFontCss = "@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAC0YABAAAAAAYEwAACy1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoEsG5woHIYGBmA/U1RBVEQAhQQRCAr4eN85C4QUAAE2AiQDiCQEIAWFFgeIaAwHG2VQFezYEB4HCGWb7EiEjHEGIGabUVRxMrL/vyY3hgi2gVrVfiiyHZnEdipRjSxV01zdzW3B2FiV4VQohUePSQNHbBhOiEowTlfG9zWiLxAqzNd4ZIc9F47y0j3FLg9kYJ40d4737x9sPhszDUWCBjcrEPTQERr7JJegWovKqtlDlgBEikCiPYuOJAp3cQ74gSRBH9CcNZugCeJRIEaMkISIAREFkkBIgniwJAQJhQB1qJmf9nolPbHaeevnPavdXYXqtw////8H/zrXPi8fJAlqxAsdpYpHtGB1qfbyT/09O3efBNr8rCAwiQPCZpJdqq2q0LCS0GeyYsKJWQS6xpAR+50Z3+K7qsICFLGtEhOhMpeJdjTTBV5l3/2wNE0/NOkHGgALPw/Mz//ZTXggt7uzFwDXr+2H1kmJRsmkRojiX85M9u0N5mU76Sk/oddpSFNwdsG4KoD/vuen/V/Y9mF/Zaq2dzg9/aTjK0VAEXIK01uV1XnUqbaLMh1uH3jcH0A/AQX8PznEgAqAI4MCo0IE6ZQoOeT0IGUJVIqUQ8plDk3h3kVRhlzlouszQbVMqbpWGWmkjFQHoACMSJCslLdWj5WLp4Bks5ABsRE08yHXYyEHwgyIADQ2gcwc2aTpLN/7MPLsKEDhHDLOskZYusJUsYRDVTKWszgcECaq8gFqeSxEQlOax/BkdA1LUTVHJp2it5YNgSVYhnkQD/W91K1Oj7mI5w6y9ZRC59emgJIAwC0oGRAxEFipEOnSIXCyIai4EHxSCDk5hJIBwsQCUcIOUa4BookPoks3RK8BiEGDEMOmQ/zqV4innkJ77gW01/4PHYAkIBGJRAICgQD1ISI99dwLP9h3rSE2B9SUXzY3JOz5I9QLCSIAZeI+k5Xb/Wd/L1A+CXEg/t11j0KaM+CzQdJkrlUHb4geRpQkMCYVlRttjVHEMZCkKzzZspBAUOchPp+rEBF8CiOAVJ2rrIXq5F1xeqZ1LBpys2oO+pTOODVXYIvGA2fCKdQgLm0JqBjUYxR5pdDTGsiDuNsf/az4dczv+xLPF33UafEOUsc72G48W1vfSr6YA+Y2s8kQ/RDd2KE3T3W5K+PFND83fYXJEsaNAZ6FiS+FVYtDohCAv4371223/AhxWAKlvHGxVOl35IgHc6108faEyXb9oUeODAZYiI0QBAsTbMQZkOeuQ3l5s1tQdt51FYDxPtiii6E5oqDRFLFVWTPmqvJ7cFhkRQhaNKEJqhZXtGCmcXXIXoFyXQWISAhNArNg2yF/t225ZeASmSAqwmy38EZdywDW6A1D3u6oZZYQqE+sryPKg9UbwnIx1yVy40iu8EGIcjJLNFGTJtwkUJ3TjgHopiSGJJMUQiI5JI/wiZIUEh0pJ7WknrSQVuHvlKTT6AZr4gDgY6MhlwwqntfLVZGcagzxwOcv6MAV1aXXphud9igxoruj7LYP2tp9ad1+ar2fI/btb8G/iq7/UcfFQZkuAsQU58SKAlCeYH3R889webxXHtjv3vHtPsJ2s3OrfPelevf+wuPkJMWJHU0kPJaOA0NILpmSCkEhM5K0B0yOe+Sqn8vTqFOe3naVkCkKoKQRpvsoMnKoWKhLNYT2S+rGF1PlyVMCOhcRMghtqERyOgXaO0SEkxHhdET4PCKcjQjn8xpf+iouu3KEktiGFJlQUFku0fJJ+ST0NZqB+Uv7WksimichNYpJikgxTQRE+98K+n4t/cJEQeSib8Jv3M/z2s0P+/69wn2wpGHG08jONq8wzCyytuU/t9C/zvkEIg8iTbos2ehy8QkZUzQGRqa2EqWsbOzKJk2PadGqTbsOXj5+nbrZ53OZPP0v+VSfuegbiO59OxYCBwUHDScCTqQK40ThROPE4MTiMBV22lkXgZRgWnpGZlZ2Tm5eV33sc1/77qff/vrPLygsWlK6bGh4ZHRs7WQPfaOEdH+fb5ntazFcY7eeKuxaNvJ15gKggDQ6g8lic7g8V83H/NNX+a7LD379+ecLhCXal5TUSyYQjKBYww9Cpda0teMNg+1pcuYCoIA0OoPJYnO4PFe+/fj1558vEEoaHqFSa9r2yKNBnyZnLgAKSKMzmCw2h8tz1Xx8fNav1cTMzMzhqCQiLZlAMIJiDf8XKrWmtL37c+Ta2XxdsvgSSWUQjKCYdq2dQso4cwFQQBqdwWSxOVyeqxdsFkRERNSn5Uij0Wg0+/W4zBhxhBMqteb2jI+/T/ElksogGEExbTdZ9zph5/FoUH20IF3vPAAAAAAAAPDx8QEAAPCBT1YIRlDspZtuaXvdh8gPC2+bBl+n4swFQAFpdAaTxeZwea7q85dDLy+vjH++QChp+K9QqTVtZqDCltvS3y/o/q8ifD+TvY/I3wXK99eXwN8XLwKoF+oUvtauSQ0uRLQ0dLlk6nl8A6sRWAesB3YAu4H9wAHgIHAIOAycAsKEZzJza1/QISstHT0DEzOLYiVKWdnYlfNo0apNuw5ePoG1JCoAAJA5T+WgSwGg00eceC+rb+ZXHyF6Yp22CXUGcL+G0XA7U2cFryNlrnrIZ50V7ltnvTfZV//LhscXChyLU7/e7pP21dsyT7eb23IsTW4vUC7137jQc5K/G/1lUmueGh5U9YqcSo6+4VmptL+khWQMLaqapiY6QYpTmPxE9P3DhGuy3xclhXp7W9/szEinGe7f/OQdL/5sDZTSBkQYECDEQOyFyZ4eVZ5CQSywErio26KAxISBHqV0+P7aNDxW2bzmRp6fElvsFe/vS1Tv2MJ98FmaNO+MLKhPZ5jP5VsoZCiZ6kQFVUwfQ8qap9YIdIBwASr416z5eCDGxTRmiG40yhBFCkokcLRPQbkVRLaaC2iSBtJQrw53yBojKmzBd6lKQYMwRcq5g/xtyHlRKtSQEWbmWyIyfTUiQV719mD2pcc6onhGOz0NtgO7sPtqeFDgI/GdfqJPvihQvfYzcB0Qv2YY6AANkdkGrXPUpcbxv/whBMDhRqJIxooSEUEeVOBAOKa2aMpHiBJVPAthpRKRfc+3USgiEMUTUJrpqAlkSH6ufbGb+/EQdAQ6hvKDQqRkUWgUJkVFMVKOUmnUVdQ1tBRa+sQETVAIqex0PE5yKoCu+nyn4CnkQSu/VP8B5gIoyKOC/8f+z/2f89/z3/u3fzoO+PT9tOzTpk8tlfyX0x/bytbi6s/fAQKMAJb40TggrhntjrjYYi/XB95x2ZhbHrvmis987rS/veEjJ4S96S3/uOe+k65CYGDFS5QmXQYcsizZKKjocuXhExDK7xEtqsA5Z5z30KchUNg/wpbtlinnUKHGbtDYR7L9Ar8PoKMSFOJD43fXVF/42VkPHPOuX/3hN3/6xY0A3pjmW//5oSj4yb8OOxIKHrnuVNFwyHTfOWC/g94TBSVCjEjRYsVJlSRZChI8AqIENCwMOTiY7mCTEhGTUOHpoVVETU9Dx8DM3sNrvpqLW6Vizdp7edw74buZBvSZpN9kneLh8vlaXOgP84vYSJn4Apon1lS2BDEENLsN2vwLUKsB5L8bKkKllxFrjoCUw6EcojHovAvYUGvx4OaHOsbItAF1fVS69h8opjWHVH6k4J1WUnil+aYGmGmmhcXUzPxTHU2zi80gtLaF0Qq4T+1VR6HIpgiGxI0jRfDQxgE+WiB4NRtnIyISkgg1WERZjDCMGIEuJQSjeCSB1xIyDWnC08kPk0tToO/ZKaE0DLvZETsRsn1GZ9+nMqV4YhNoxfJWiwvjsCozOxZUFflOQtsqadUY5kl7nnYlmmjsSapneUsUCfVVvizyccqNjjRWr5cqbVrG0nGQvinW3Z2J3xoKds5UDWPaMiboME1Nnwt62y9cbj7PFdJphzZvuh9FQi0ly/L2QUDYS9H00+9waXp4pOhMiiQKJUjkSbD9C7FsNkrduEdrMdER3z/I1BaPPUMvqz1BklnBKiVBE1VJMMqnuTQ09vbjocIX1IuaZU/JMa5G/Cye/mSBlQ73mo4sG34hT1wNr9+czLeOSrUVqoioBp33AjYiWxOr9HzetzQwZMPVT95U2x7PlQPAQaOlId4888Z0YTYghvxjmU2gIFOdeN8vqbXqpfIdajbvGio2J6JyUB9URaeZrBYsOq0cto34rxBANZRz++60h03++17lpYD3Lo2wvX0ev21CxFhz2d4JVTox+d7pbmOs+SVhzWrCUz/K4YjH6RJBraJa62sFmykUa1yS9Bv9LCLqF9WnqdhEiCYwW3Clkw69HIhd6YlaFax1XuPbUqq1U9VktwSNa6nPC5gsOSvGke1luyh3aYStJZ+ITCyf6jV+0LVG8zp6qoX9Ysm7ImWsigEVB8oGAwaAn4EHTElV4z5qbaceatvYYDlasK2FfEJilC9gko+jIhd88ylSJ1mIoRI7CUWYB30uGKppun6t3yqu4oRf0Np4GMA+d672y7oJzz3XL7eLHDBVCMYMqlPb/xCbIO5kIzlnGufKHqgntC649aWv9kwx4BzGDOM/M7lGdM/Vpd81oxBY8jsXNsbKcUqEPtu9ost7qE9wLLx2HI7rkhn84Xf31Ei+YR98fXY7WJY3U0XejyKr2FTJejJv+8vlOIccBlyFWy/ZUvuqEYLwejoWTYBWGkrySaOKf2gQ9RPewmvgkDTjTgA21PLY6/dwsK2/l73LMNUgF0xwjRXiAiq74LY1L+UUmX94I1gePpXuDoAx7eL4AZkhE10JT6ibKoLOaUQkI9SPYMDMbU5qQxWyDJ2Z50dRjECdwyjdzx21VokYSrsADxxKzP1ojK3sJ3Ch6uRyfoYeyqsaZFWwJ39y9eHBjog4qkmdnAwkc7GMIu3+QzRMYAhwAZ3NDhY/0f/LsqMSb7Rv0tU2c8gQhRlsYWBgsoz2SqKbEgnNFK3Z7siF6GBLXNzxSuzm67yueuzC8POC7vc2NJCRZkRvFsLUDbwfetoxqsHpLHnutB8Pm6bMf8jBT3t/JhFj1XjLtof7oSpYe/Erup6uxtd8InolhqJC7aX8ybjIk0GoA8MeTDsR+vztWD4GUSeUUpNVoqgso+fYXhJVFxCqV9THLsvbS8eQWoq13uBdrTlkxmHLQpdzk3voQiK+S/1qCvdUMvrVKbZpvKDzVRLDHn7TX7C68/4I64C9WW/azjIV6/QDLpYvEvwSz03gIAuX44p2SwUsdpzR6mA2gNZyKeWjsYzrF5odfjgDXqvi+ZnfQYkzGKgxb3WaxdXR618voXYwGDmPLwdpQeyGl2MF5OKuXVdwZj+VHN7mde8OTHX03/of8vBZ7Dgaw7gRmnsjbKVNjsDcp7KRQyXOLf8CvvgnaVYDncR03mbAvNmU1aPcX5zahVLeWz65yOxVH4KnOW7EthNysJU+G02j+zYzPtqqq3SzySs6PGjgTM3/3NhPPRLdmH+k+8v0/GnqR77IeSyhPKNOXUBv8XOUqV03Q6PuFXWjI33MFMlu4St1Zyn/CCPF/Ef+zITEQnMo66rC0UEn6Ua3fies9s0iKy2vK/G0Bb7duJ1aSvY0d+CkJfmLfi/in2QQA0CMOweBOHRJeOFHdCEQi0Twa6/wQ7pYPLeHmru52na5Se6IV792FwJeapR8TiHUoYScXdxdThPP5Rp+Uau8T1IFjofNL/JlJVgbnC7UZSgBphkE9mEBEYhnzdPOaHG6v6xoaEoiEyq+D0LSD3o5Eg/6pz9Zz+UKTojNtlIqOrEJpBq1w4IrOVVOQLJZE+FTG+JC6leZJnr8lm1399vDdU2XAqruS/YFVK2veQu1x52ev4w5Nfkmsyzh6lDy2OxtoDj16kfYyn5xbYRqkNNr0R8NLk9II6SviRNh3yQ81En+wRTrzWi1Ku//6uKIVY6/s4h+uV5eemUPcMQ9uDJ7Qz+iDY36zc2u5iYJKjqIAdUYxAdNodaab6t1G6FygKkAhuTR4MXUX1mGkrcREW4afOcf8uVPKlyeCuYJ+UeTr2qpoFisWvOCYWVk+WM+Y4cecnpMVVegcTo8lLxfol2tW261HS+PTXVBDCUzCE4TiQBWcTlCyy9e9W17q/sYutVTT0S4j19XEypQP/WUb7FVL3dZZ8eP3WIxywhMRiyiI1QSwsI96dzfluggbdIUiq7bsbgSPMCVRCkibC2egaAcmnMjdjEYuFH4pWdjpb+uijiW3qHenVAh6ylfDGhfvfzBKqt0ZAgLXNH/OyvYtN/DTKkowdEh7Xr86ffntbsVM7zEiZW5y3wazVFFfX/aSs+edtbuoCTtRtyvMKOs5bg9F50+WUToOZ3bQ7NPF6MZ2hvnbmitYh8W1inkFnC6ql578Zgdb4/F3j90KOduIUWakC+A5EmmeN2+UT/wWXUjVVfi3z0Do9/ymXV2kkCw0KTqbIc+evXRx8qFtoUQmzE2Dfd4A4xHcg1HAik/9eBu/mrZz/SPzB4dgdgNY9EB1el0f/oXRYG3j0a3H9ma8o0mA1zhv4v9ucoqXR7X4mNLXSq1vLojz7zat1j+hC8yy7VTPSOiuQKhVqQKwixsx9aGmt2BQM3uLQ0dxmFhQ+XCTm76BXt2rt6rU/VbraoBv87As9G+wndyF9fXTckHV/hH3/aaum0+b9227bU+X5c/v5Kh0dGrxWJ6tUZXycj3gzq/2lT9v/zwD36iDH5vl0/kZmh1tESNOi3vVeQDV/hEoOB0hj/jC3WgY7NuD9SRtsvxdkDzWXIgmQFrsIG9DY27O7uM+iMQKArkVGoPNxbwzpjxOcW9Ok2/rVQ90KcrVdbmSSrSDjThypAGx4JlxeAKhygeSmi0RB7RmQgPh82/DWLZBHQq3oAnnJJiAl78zsIGcLLg7VTM+/ZGHN9MKoqc0sTGr+BQj+cYFJ+F7siYToOylgyucD8rg7mOo5KOrngkqH3KN+Isqkap6T8YbhhmVGUif3fcKkMvd2TywIuXPBwanliE9e+or9sTCNTt3tbg829Xf/k9W+u9nUafyuXSgpjWZDReKJTjOqDDX3zc4qGReXNHgN481usZe4H1sSq1u7e329ZQO4Rt9R3FndoCeSgeNRhdXerjjjStrHbs6pvk2LO8pqFL11oon1ThUExqL9IZ/E7i4yiyG3V5bzwr7lEWeY16pc+rMq5+1LhSpDHI5BaDchZUQXho0pzi3j3FYFBt37Bm1v0VIrVBPo8R2MSucHZ6SLIa13KI5zR6RiX2XquKOVMbrbaaomxtb21dqaWxuTnDLrAW9Pt1JqNpcEHe/xuSF7XqTFb/9X34OetQjvhoD6pnIc2OpoosGuUIKLDyOoIx79zySbTPrPI+nVXKYz9qrEyPK8vnWSWtI93Dhna2zvwqSP+7RCxXaqVCFvd0ZVpjhi9oLFTW94nhD+e1AC1wzQmN8a7peuOUinAonM8uLmEL80vZrOL8cChcYZwyU4/KsvN5/5zZo3OAQRyb9rP4HpzurYWb344Nbo5dGzuwJmJzxNClsWkr0KvQgPlf5XnVkuMvWI7Fz6peti89EflGJCDM5+vmHaOkZuc9X8sCTvea31d1M8df8fAztq61vKTMX9E0UkXIZzQKWugPih1UZUmLgt9pRSX7eCJzDr0xZ/RvGqbR4KZl/gq9h6OqxKnmK3k59qxWOs5bZOnwT+v3/X2yurW8xNpaXn3EtkghZ1Iec5Vah6Euum/yLHxJn147aLfrBvv1pYYuo3pW3ZQyp0XJPwWtHIu2oCb7lPYFXS3PJM8fAStWWp53CG0NhPtSNpbzJMZ2rSLkKFcMtmubO9jXGRaBgGa5xmG+R3mn5nQQWFj7oF4/aLen+yikt5UOm8k6H+uBjsXlPKeb+XyGWcvmcHXccR+LbBiyAhorzD1Y7lCEXiFGSTlvY0owHEBbFzny8B056ylGcgKZYlzHZP9NswgEdMttIGFL+tSaYHFJQW+Xxmxfuzp3QbEwuW2WOzmtWY/x5S63CJADS4WT0maDxaru79NZ2tnvUrW5uVTdZTbrHZpOrmY07edAxkKQ7NtY1VC1PKPK3A7izmNsJ/ssNusLXs6chjkbIe2y1J284SW39uofE+xcAy3HohBtcvKlxvYiRW9JmWJSu8YodQq2VvR9VKkZGihUFzEXZBvz+Lat9Uz2FzQjP+/BuQaacF/cfCtbWFAp4LVXEPugkKSNpYwWWi2RYBoPjsOF+rSH6C66TBQZNGKJoOufOWxxkH0kspdMGnp8Todj9rDzu3kN+OsYRTEpSHW6q4F39Wbh6nDf6tPnF4x9/SVj3orLRYZV2T0UBvV4Z4Tea2HxC11SprtcLqtu7IX+rCAUErTvZwoVVktkn+bggXRC87CNKyp0lxoR21L7ihZJx1pDet2g3a4dHNBbrQNgc41GSry2IAsE5Z5zuc/olnFpLRvSTzz2Pwr2YENER7/SLrWGGHStjiwv93aD02NjuJxnjNEC9GfDnRHWTY48qW2CJV1g3oaUWVQLLS46O9eWZ5r0snadTVngyJPY6TylDv4mtC0QfkhlHsSpdIDFvkazJCTY1+htUI/31f/cnCfu4jvwOH4cPMaKXJknxz3ce/sYrLt4nCL6vjm5vExs9VTU823Evp0NnI1TabQGYiL+2THs9z9T8kSGagaonxiUTT6hUd/BV9Rq8pk2xTOhu6hI5m7jmSR+rmKcKxyXcXtihBuXUflP88WvxU8gAlvuLCuNdnlcW4NbF3gWPKKjKZjhu2z3KhE8wBa4BXkdDmIfFJB0sZRRA4WDxmsNXPv68cCagdUDoa8ewzuHHk/qr++v751U1V816ekVHhzwhryAeR919MHcjnXt6+YefngSmRc80HcAll7C7zrGqWO/xOBjNpz46b+pG4Jrg1P/ZpdzLU8hxxWrxzRtcMYa4xrh5grUesy8ucTUmceteIOWmWcqKdXv3xMl3cHLOy5pluoUzARPGjk16y+N0gInFwosLJaZz2eZPZVnrq42Tc2YWbyyrC4abVr22AF0WOdIQ/HuQMBONbPB5To5Of35Nh13wGrlhtwUiawgGxr4Ewa+ZKts2S2dnqMnqjvCIKvNztarDDOmVAc7Z+Iyv7EyaaWkzqH0HVqnN19f2i1VNRWp9a3hoDN6/UyrD1Kxykbq66s+5ow3rzOUeq2IYbCRVBQPxV4uFpAOE2gZ24rea2fc0amqs4TadoHKLZcV2pibjTVqjba+Uwgd640NivNTP57dMXu9/OV5FtCx/CZyucrmzVlrouQUlJgLlJYSFe3YuD+DOWVOZ3bqmRP6lJzCZrncozGrO3sKgIO1tEoK6kiTTW7aMlOnX2mW+SlLC1x/FqdnVzetQ2+b5G8zmgy+QqXfoCvs6FUWt+bsIjKZpJ05zJ0kJpO4C2p5Fa2BW7W8VsjHVgwIi6pUGm3job8kDqlCUdkpKC7uFCgrFVKJ4+lBXbNapa4aEDpa1OVFQnG5Rs15JaZRdPfYOqlRwRMaC6RSQ4GQZ1BA6tniFklhPXHY5KYtN/r9SovMl72tUK5m1+QteAtVfr2+c1vOTowXdlcOaxe2KcxOWO7d6o1gl1qNo2w94bunhj52CWTnTdrpfzToY/7t+HfdFIx+ShguJknKZLwWrS7XUy4TS+wS8+i0NfVfikQOltBaWJRvYzH5tqJCgRWm4QaX2/YeJTgc+urB2hIeTLZWYVP801YdJKelZrzKIrxy1SU0zdFmcywVxSrO6bqFN8ZUNWqtLv7PMng3SeUQb3Wm924hkf9PSLyjppBVBEF55jMWK6QlN30pJ7NK8GkX8SmPhirSRg7vo7DvG2hMlA3PhaolD0/FC+8zitF5ts320I6mvXA6KetS9BFnxi5IyxSTyTlZyR8sLUsm/PWg4vc4ew3t/rluRkAoNpvlOrcD3k9SmMTZNXJBaiVbr8/hU7Ups7ha3pHkXJEdcRF/mc9kXxGwVS6boZRkJJNNJLKJnGkADW5vbXPsrrZFzgqetj4JPkqyOzUSRYW5zO40KyROja04qxdP8mRlO0j4pqz3iJk4XBaRlIDDxZ8w24ryRTaN2WzViPJtRbAtifpo1YncscRckRUqib8Ms9hXaFq2ymkzK4yS7Gq5IMXN0WuZ2b+TzSSykUyWkMkmeOPXsYbHtmAgPnNhZuYitKnZjUDpL7g1VHsLlvqaZiZ544fDiJ1TwGoMizsuYrOuq6KoJtl6I+q3aY+I7LYQvND3JTZ8k3EHSenLnLwYi8jck3DgU9QbWvSskkKFyKiRs9Yd8WYW9VodRr+swKOVCSqrxPOQDul3WQszH3lZmSYo885dUauKizrL2Ou25OUFkbyzRi5wy+sg/H2fUTnAP4cp/FuU7Ft51uqiW9mUW2oo6GnemDaw5KrEKBpYnMo9wSNWHDDMwL5TmZ1s3IM6ggNKesbcyb36NMYucn99umes0r12b1yZqAVIcCUbND3JdA2scAW3pnpA/ryF1wIvWphdZMue7GlZ2QLX2360Ls/dUVWdu92X98e+X6yrcre6nLnbrCvztLCxrY+vLV1ZGU5Xp1Tpqv/67pfGYturq6LUnysgd0qZcx4Lq5KCI2aCogGE8S67KdvqJp89KbcQRpKCVcLHc5jScjeZUmq2xbspAGXOskoyxWqyx7mE0CA3E1YkEjxga5gZ9xqAEu+ym7NLq8hlUuaax8KqxOAKMwGcbXM/8NaeqvXCq7bRPD6AcH/BrcGaWxijx8Phgt/U+i1W1bXhw+sPRCyyEMJjveTJ5lmrzt8rz1p/3nB+9urzqxf3uvPweTMFzkfCqafLCebLmKf9mKcO9b3/uGHmNNOhDq/poNPSar9nhyE0TX3QWyYarjWqKAZZ18lKnlTjKZR2mczSTr5qNSInew/oWnsJw6nZ/xHccpdoUUPHTJm9cpnM165Y7HIpFvnal8krc9xp3+QZNvRkmrRSi76S31aik7Lf4XM5dN0lmIhPGwVSl4ydpZdH9pcV7bhDov7JoJzNIhG6Rzc/5c77/P6cHStFCQS+sLiCI1ZUcfJL8tkck00nsQh5E3Iyu5XHd2fqFTkVkq6G2hVbK+DZQ+hVqXx6o8rrVRrEF6impOokoT03F+8LaAKQVquopvpHasjHNq4ULqBlPp2iT9puLSmwtrnqxSXZUW9VEI/9xeTcpmcGnxuSLMn2SomptbppXFTGiPXocS3lKHxeFSXrySJ98nJrcSFNixJbFvPjGvKxDi4vmkHue0aVuiTZq6RZYCXGNkfW2iKbbbfL5ggtps0+u5alc2TpbDS70m6FS5hXU1ho97RTqBBWigLnS0hvf3YXz5drpRKFjk/47/aIjXiyt1oudFVMt5hHnC7LyDRLhUOoGy4nFEeQ7FK2cUtLuW1KpVGoNqRsPpOXaxolUo9aK21qlGrUTVJJk1Yt8TRJOBZGr2Avl/zjEn3QqGzndmwTpc5LSVmXJoS2ydPfI9TubRk8FjrWsreW2EBwTa+oqJjhgtPH2DomS8dmjegZLJbGRljs0/rpmUw7gUUi0gl4CYEkB+cPj+ofQVvjqfpTdcrj1Q8mzsAwoeXnmuyMPbLK/HyXRJzvrBRK5W6hx8USoav96vyeMtHh1RfJWL9x2BMs5gSb87BkSXenRtvTdbbU06JVezy+7/XqznatFrIy9B1sjW6fL/sNvSBJqeezaMvu2VIumvgso6Cmv7WrqJZRoL3mpX6s4wtFyzn0z0vsKe60ho4imcTZJhieMeAZgAXYmgUN1t2BgHX3/IZqlZdvc1e3c/+I/oYmqdDl9Vut/IEKrYz+8d2/2rnF9poO4VtY3Ue6D6fqowv8QEb6JUKopKlkukHa1CLUqpsEsnrTJAx/MDdvhnj6haYLPo7DEYAqujf7s5mzHZ84Qg7kHdNy07Ke5Pgaftk+59OZQPltzDUuP2CNFxovpL7beLERprxsGm2CT5tdTo3WNVbSTDhdWi1M6jS3qunc/vSJjIyJ9Iw8pk6Hdz3xbYb0BzCpqXFl44qzb4uChVW+8e7xgM+/sxXuvl68jP3+XS3g1tRcrLkgqrhYkbp8V+MumEVq7m5u7P266WvY/RlVWvE76/9p5KvaehTLYRDkCi2M4TcYacQ/dfUpLIdeAAtDu8ydW827Npv928yAxRZXBmFS0ffK9xV32DWHMxbu2zFKfnQ2sn5jcBwaH4yFHo8tTBRYctn2fBHLWpwrQMwqyq+pZ+WXUdewWWup1L0s9p6AnL+TzgrALIVlL8a0zmto1DWtWgNbAi+jzbpEGv9sy8yWH38wa19gJPWwxZHf0NKe8ax1Ts4s2oXNESoJMNTjfwtG8BxXZKJIFhFrgM5J8pJIHZPWeOFPyawFs0ML4J5kYP7s0fkQrV0wGjVl6vy+ZEyJOtxD8DZPUkHP03E6Sauo1FUkP4enc9BhMyWT9HNm1s/YrCzsz1mZnso00Bk58mQzoCI3u7JemhifWFkuevt/VIppmikh6TK1vEKmgxhZi7oFor9Lv3eC/fReXMrWlIw0OtliiL5YGEfitsOPLzk4KRPTZ+/6ntrn2eeRuv7u2+I/qG4QoJ7/Oey9hn5ph35qk36uV7/yqbzW6LBJXRNuxRLJ0E2J8FIiCoD7fFm+UfK8bAe5/UKdw0ZNVBtx3OjkOE90fEL09EYlry2w/BjspnxspXxMMmViIK5wV9eLlxaVl2OVp8Mrzxsrrzby639g4okXKOl48UN4uXnI6KKRk58PmjtVeDZ6wO2jGKgHXj4NkOdlmdWGowVN/LodPBcvvluElxuHPFDvPakBaLxuD/qQkk4hePHiI8LLVUMauH0w6onhixfvsH26MOcZPx558uiLZ995zsVz3zzv9m3+Bah6sAX8/6O7re4H2mbbXbTDdjZtF2g37Yn2bjEpfuhuXwSgnm09CZx3yI5O0Xbfmh/UJqNi0/YV2zLbuxGckBN+jE/0nmmKj/TWXij61JRclDey5I39Z7avqH3v5rSu9ATHlfiKtWItuqxk27p6F+miz+tidlfP/++cTax49oPa/ncfs7Rk1q3Ceuo0ePA8gu/Xe9D8HFB/A+APQAOQD2+glEakpVJIOtTSZKzH38md4wJZJ6pCWlo29C6BmNxDyCL8VYXElMcrPC9XLA6a4/t7T9XSUilUdrKSfbTJqGizlFF0AbkvSIuM7sbCSjonXZHOSI/wxx7+olHQb3yJqLB0TrqS7YwC4NlcJQDRBa/3CYhBAZf8Hhp+oIX3+eNkWJgaZHxvFhumUUo0iYZpUKohXnd2AIMLeqqqks5JV3Z6RlThjbWweUU2vFJTRSD7SNiVAlu5SLgBXlB77CD7Yzku4krB+StOfi+b2lEM4FV7pYCY2RHUHjZ5cCCOcjq2s32h2IUIckwF4Jb909+LrBQl1biFS9wXU52P71OMpvvuUKSkDJUcC7XBTOn5x3+P1m9EQdFwrrXvmefmNu8NxAHxBPUtu6RPYtzw0YQJeYbWuMKuVLgv8dfQvl0BOdSzPAN52G4YJnVN3bkXGq+uffyeTZ50G2EK3w1RECDN+X9LX3Ni4X8xaPRtwLvPUD8A3zwSC57jMT62OwTUhQIIsGuLUdu4k/t/Fr495ehNHA1Qn2mfMbFTuXq8g2znmktY/L1y+e/TrIwLmKn8i9XOFRFpy7xLMcSwH5IEMXDP5ZqU3FMpRQ05EVhWKjrkT0vBnPFUneqTDJ7xerfirVB8fqxEu8+Krb7ZQS6DySExe8Q0nMUBbTEF143bQT0KAJdjHWYNglOmUcS5KSul8VIB2IQEueWT0GO7VnkY8X1eIrwWCWr35fNsPMmQTWiWQTpy7ze7koEPKh2oLuq+53q//IskTUKst5slphLAJHTkibrX43c5lcPXBb95WO0hWQHiWAQLoU5PNDX2GBjrICiprA3Kpmy5Ii50VgZ2ciVfnChbjxwBox4ptaK2GK4gen7k6hCajZpfeoiXH9dxrQWnhy9lyvCEh0BlyBXAD/iecF8TmcvG3A78xFxxuXqN2CXYQEFBP5ren5QbgokdEkGb9dhnoAy0hWJMUJsD4pGU+onpw2kBheLgSmncQ+3Z2JgBT6IvYT2JWUPokTVK6K1oskK/34/3C9bmE0wldVnMh4a1ANp5xcYQTgi4omsf0upeMcvw8XZY0mz404jJQRRwJZ6K+6R+vAjPFpVl+RDFlGyrvdrR8PatOtUFaIjhLfgXXMNwP7SRtT2Du13C9wxgIzFXGrOvQec8rN9hOGWEgGgAlaIY7UiIN6JqWk0drwtqsaXDnbT9ELzS+qEkRFQ/NK0v0iP8/SIRHe0XhWt2vwQyNpwkiXjyOUTDeAhAYxk6PcGFMySMwMmReZGgHi16lQj5drt1alOtw/Txt9xVeM9k6gV37HZmJx1xP6WYwhbEpnckpM8AFQGBoD4denkF9QrRgsUH1svDF9TPRzXlq4bzkvIq9us3oFO/WgoRPiEhUZ0qUKbcuIlZRIqdps/g+cS26G9dw5QoYWhh4yn6/WERH6rc3eCOaZJxh5pBgSLagm2dQelEsG1zp2DLaPt0eisOasXXtsJsgY6U+3Vp1yUp7jXbTenW92YlHCij3SpbRZ7maACgi/Oh4KxWx7Q5bqUcTO1Y7mDrcM4FF3Fw5eL50le+9o280LsdrrmXyLe+43PJKie8QewfEtIdEjNfdoXfVUoqBaN5T9FZdGoemBbdYycTsyCLu4r1SbHPpIO6tHRNyJDhImCQvUgJ7Mj49E7mNMU00021ywxvcvmXW6Uqi1SrMdOoWUbUqlOvwX2nNdpmu9TdKdWdEX8ek5CLRmKQWASDYJE4JB5JQBKRpJJLKbW00ssIFz5CxEiRyyyr7ChRo0WPIWzcE08jJ2Ys6GDHkSxRpixHRNiDZrdPLRAvSgpN3HIlecvb9LDiNPFQ0/rM597xrpPec8hhH/hQJAy6WAvNt8RiS83R7La5zogOnnnWlyfBfx44hYIq2xp7tdDFFxOChOUnSpwkabLkKVKmspzBMtf95Iabfm6MBV8ftFK/9KdFb3wklOiEYmF+bC+/O/iX3d86445CkVjuITI9+hL9yoW8Y6jXLxQ+jMTEYe98kz5+NDwoo52lry3rrOGof0zBIfzY+7ZFZyEmqdge8/qEgYoZBjFlwIhJAzUYCGEGAEadg1E/ihmAath+9wxQMQBUgAFADQAwwDs/wAAAAKhBpiKhXllKojbicXRC1EfO+eP/hf8O+wgCnwkI7lc+xG77Rx85Ty17/ugTUb705ajvoNhPUSXwJDvUHziLxEIFjiyPvU2j+v49A9F9u01w44ckCsv0ZehieWf2n7WRFIrkuBtFrqx3Auho9wdDpUmQ8aP8U03Mk2gZAAAA) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}";
 
 // src/client/cuckoo.css
-var cuckoo_default2 = '/*\n * cuckoo \u7BA1\u7406\u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\n * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\n * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\n */\n\n.cuckoo-root {\n  width: 100%;\n  height: 100%;\n  display: block;\n  overflow: hidden;\n}\n\n/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\n.cuckoo-root > .astryx-app-shell {\n  width: 100%;\n  height: 100% !important;\n  max-height: 100% !important;\n  max-width: none;\n  overflow: hidden;\n}\n\n.cuckoo-root .astryx-layout {\n  width: 100%;\n  max-width: none;\n}\n\n/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\n.cuckoo-root .astryx-layout-content {\n  padding-bottom: var(--spacing-10);\n}\n\n.cuckoo-root .cuckoo-column {\n  width: 100%;\n  max-width: var(--cuckoo-content-max);\n  margin-inline: auto;\n  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\n     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\n  padding-inline: var(--spacing-3);\n  box-sizing: border-box;\n}\n\n/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\n  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\n.cuckoo-root .cuckoo-column .astryx-section {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 100%;\n}\n\n/* \u54C1\u724C\u5757 */\n.cuckoo-root .cuckoo-brand {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--cuckoo-mark-size);\n  height: var(--cuckoo-mark-size);\n  flex: none;\n  border-radius: var(--radius-element);\n  background: var(--color-accent);\n  color: var(--color-on-accent);\n}\n\n.cuckoo-root .cuckoo-brand svg {\n  width: 60%;\n  height: 60%;\n}\n\n/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\n.cuckoo-root .cuckoo-aside {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  padding: var(--spacing-3);\n  margin: 0 var(--spacing-2) var(--spacing-3);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-element);\n  background: var(--cuckoo-surface-raised);\n}\n\n/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\n.cuckoo-root .cuckoo-page-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: var(--spacing-4);\n  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\n}\n\n.cuckoo-root .cuckoo-page-head-text {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  min-width: 0;\n  max-width: 62ch;\n}\n\n.cuckoo-root .cuckoo-page-head-actions {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n}\n\n/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\n.cuckoo-root .cuckoo-live {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  padding: var(--spacing-1) var(--spacing-3);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-full);\n  background: var(--cuckoo-surface-raised);\n  color: var(--color-text-secondary);\n  max-width: 100%;\n}\n\n.cuckoo-root .cuckoo-live .astryx-status-dot {\n  flex: none;\n}\n\n/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\n.cuckoo-root .cuckoo-rows .astryx-item {\n  padding-inline: var(--spacing-2);\n}\n\n.cuckoo-root .cuckoo-rows .astryx-item:hover {\n  background: var(--color-background-muted);\n}\n\n/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\n.cuckoo-root .cuckoo-section-head {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--spacing-3);\n}\n\n.cuckoo-root .cuckoo-section-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  width: var(--cuckoo-mark-size-sm);\n  height: var(--cuckoo-mark-size-sm);\n  border-radius: var(--radius-element);\n  background: var(--color-accent-muted);\n  color: var(--cuckoo-on-plum-soft);\n}\n\n.cuckoo-root .cuckoo-section-head-text {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  flex: 1 1 16rem;\n  min-width: 0;\n}\n\n/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\n.cuckoo-root .astryx-clickable-card.cuckoo-provider {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--cuckoo-surface-raised);\n}\n\n/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\n.cuckoo-root .astryx-clickable-card.cuckoo-sample {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--cuckoo-surface-raised);\n}\n\n/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\n.cuckoo-root .cuckoo-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--cuckoo-mark-size);\n  height: var(--cuckoo-mark-size);\n  flex: none;\n  border-radius: var(--radius-container);\n  background: var(--cuckoo-mark-plum-bg);\n  color: var(--cuckoo-mark-plum-fg);\n}\n\n.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\n  background: var(--cuckoo-mark-bohrium-bg);\n  color: var(--cuckoo-mark-bohrium-fg);\n}\n\n.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\n  background: var(--cuckoo-mark-sensenova-bg);\n  color: var(--cuckoo-mark-sensenova-fg);\n}\n\n.cuckoo-root .cuckoo-mark[data-size="sm"] {\n  width: var(--cuckoo-mark-size-sm);\n  height: var(--cuckoo-mark-size-sm);\n  border-radius: var(--radius-element);\n}\n\n.cuckoo-root .cuckoo-mark svg {\n  width: 50%;\n  height: 50%;\n}\n\n/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\n.cuckoo-root .cuckoo-provider-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--spacing-3);\n  padding-top: var(--spacing-4);\n  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\n}\n\n/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\n.cuckoo-root .cuckoo-arrow {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--spacing-8);\n  height: var(--spacing-8);\n  flex: none;\n  border-radius: var(--radius-full);\n  background: var(--color-accent-muted);\n  color: var(--cuckoo-on-plum-soft);\n  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\n}\n\n.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\n  transform: translateX(var(--spacing-1));\n}\n\n/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\n.cuckoo-root .cuckoo-back {\n  display: flex;\n  align-items: center;\n  padding-top: var(--spacing-1);\n}\n\n/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\n.cuckoo-root .cuckoo-hero {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--spacing-4);\n  flex-wrap: wrap;\n}\n\n.cuckoo-root .cuckoo-hero-text {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-2);\n  flex: 1 1 20rem;\n  min-width: 0;\n  max-width: 68ch;\n}\n\n/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\n.cuckoo-root .cuckoo-actions {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n}\n\n/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\n.cuckoo-root .cuckoo-form-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\n  gap: var(--spacing-4);\n  align-items: end;\n}\n\n.cuckoo-root .cuckoo-form-grid .astryx-text-input,\n.cuckoo-root .cuckoo-form-grid > * {\n  min-width: 0;\n}\n\n.cuckoo-root .cuckoo-field {\n  width: 100%;\n  max-width: var(--cuckoo-field-max);\n}\n\n.cuckoo-root .cuckoo-stat {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  padding: var(--spacing-4);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-container);\n  background: var(--color-background-muted);\n}\n\n.cuckoo-root .cuckoo-stat-value {\n  font-variant-numeric: tabular-nums;\n  overflow-wrap: anywhere;\n}\n\n.cuckoo-root .cuckoo-preview {\n  width: 100%;\n  height: var(--cuckoo-preview-height);\n  display: block;\n  border-radius: var(--radius-element);\n  border: var(--border-width) solid var(--cuckoo-line-subtle);\n  background: var(--color-background-surface);\n  pointer-events: none;\n}\n\n.cuckoo-root .cuckoo-preview-lg {\n  width: 100%;\n  height: var(--cuckoo-preview-height-lg);\n  display: block;\n  border-radius: var(--radius-element);\n  border: var(--border-width) solid var(--color-border);\n  background: var(--color-background-surface);\n}\n\n/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\n.cuckoo-root .cuckoo-prompt-area {\n  width: 100%;\n  max-width: 56rem;\n}\n\n/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\n.cuckoo-root .cuckoo-row-controls {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n  justify-content: flex-end;\n}\n\n/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\n.cuckoo-root .cuckoo-choice-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-2);\n  align-items: stretch;\n}\n\n/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\n.cuckoo-root .cuckoo-provider-block {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-3);\n  padding: var(--spacing-4);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-container);\n  background: var(--cuckoo-wash);\n}\n\n/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\n.cuckoo-root .cuckoo-dialog-actions {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n}\n\n/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\n.cuckoo-root button:focus-visible,\n.cuckoo-root a:focus-visible,\n.cuckoo-root input:focus-visible,\n.cuckoo-root textarea:focus-visible,\n.cuckoo-root [tabindex]:focus-visible {\n  outline: 2px solid var(--focus-outline-color);\n  outline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\n    transform: none;\n  }\n  .cuckoo-root .astryx-clickable-card {\n    transition-duration: 1ms;\n  }\n}\n';
+var cuckoo_default2 = '/*\r\n * cuckoo \u7BA1\u7406\u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\r\n * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\r\n * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\r\n */\r\n\r\n.cuckoo-root {\r\n  width: 100%;\r\n  height: 100%;\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\r\n.cuckoo-root > .astryx-app-shell {\r\n  width: 100%;\r\n  height: 100% !important;\r\n  max-height: 100% !important;\r\n  max-width: none;\r\n  overflow: hidden;\r\n}\r\n\r\n.cuckoo-root .astryx-layout {\r\n  width: 100%;\r\n  max-width: none;\r\n}\r\n\r\n/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\r\n.cuckoo-root .astryx-layout-content {\r\n  padding-bottom: var(--spacing-10);\r\n}\r\n\r\n.cuckoo-root .cuckoo-column {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-content-max);\r\n  margin-inline: auto;\r\n  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\r\n     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\r\n  padding-inline: var(--spacing-3);\r\n  box-sizing: border-box;\r\n}\r\n\r\n/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\r\n  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\r\n.cuckoo-root .cuckoo-column .astryx-section {\r\n  box-sizing: border-box;\r\n  width: 100%;\r\n  max-width: 100%;\r\n}\r\n\r\n/* \u54C1\u724C\u5757 */\r\n.cuckoo-root .cuckoo-brand {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent);\r\n  color: var(--color-on-accent);\r\n}\r\n\r\n.cuckoo-root .cuckoo-brand svg {\r\n  width: 60%;\r\n  height: 60%;\r\n}\r\n\r\n/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\r\n.cuckoo-root .cuckoo-aside {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-3);\r\n  margin: 0 var(--spacing-2) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\r\n.cuckoo-root .cuckoo-page-head {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  justify-content: space-between;\r\n  flex-wrap: wrap;\r\n  gap: var(--spacing-4);\r\n  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  min-width: 0;\r\n  max-width: 62ch;\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\r\n.cuckoo-root .cuckoo-live {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  padding: var(--spacing-1) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-full);\r\n  background: var(--cuckoo-surface-raised);\r\n  color: var(--color-text-secondary);\r\n  max-width: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-live .astryx-status-dot {\r\n  flex: none;\r\n}\r\n\r\n/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\r\n.cuckoo-root .cuckoo-rows .astryx-item {\r\n  padding-inline: var(--spacing-2);\r\n}\r\n\r\n.cuckoo-root .cuckoo-rows .astryx-item:hover {\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\r\n.cuckoo-root .cuckoo-section-head {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-3);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  flex: none;\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-provider {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-sample {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\r\n.cuckoo-root .cuckoo-mark {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-mark-plum-bg);\r\n  color: var(--cuckoo-mark-plum-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\r\n  background: var(--cuckoo-mark-bohrium-bg);\r\n  color: var(--cuckoo-mark-bohrium-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\r\n  background: var(--cuckoo-mark-sensenova-bg);\r\n  color: var(--cuckoo-mark-sensenova-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-size="sm"] {\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark svg {\r\n  width: 50%;\r\n  height: 50%;\r\n}\r\n\r\n/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\r\n.cuckoo-root .cuckoo-provider-foot {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--spacing-3);\r\n  padding-top: var(--spacing-4);\r\n  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\r\n}\r\n\r\n/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\r\n.cuckoo-root .cuckoo-arrow {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--spacing-8);\r\n  height: var(--spacing-8);\r\n  flex: none;\r\n  border-radius: var(--radius-full);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r\n}\r\n\r\n.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n  transform: translateX(var(--spacing-1));\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\r\n.cuckoo-root .cuckoo-back {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-top: var(--spacing-1);\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\r\n.cuckoo-root .cuckoo-hero {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-4);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.cuckoo-root .cuckoo-hero-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  flex: 1 1 20rem;\r\n  min-width: 0;\r\n  max-width: 68ch;\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\r\n.cuckoo-root .cuckoo-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\r\n.cuckoo-root .cuckoo-form-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\r\n  gap: var(--spacing-4);\r\n  align-items: end;\r\n}\r\n\r\n.cuckoo-root .cuckoo-form-grid .astryx-text-input,\r\n.cuckoo-root .cuckoo-form-grid > * {\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-field {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-field-max);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat-value {\r\n  font-variant-numeric: tabular-nums;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--cuckoo-line-subtle);\r\n  background: var(--color-background-surface);\r\n  pointer-events: none;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview-lg {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height-lg);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--color-border);\r\n  background: var(--color-background-surface);\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\r\n.cuckoo-root .cuckoo-prompt-area {\r\n  width: 100%;\r\n  max-width: 56rem;\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\r\n.cuckoo-root .cuckoo-row-controls {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n  justify-content: flex-end;\r\n}\r\n\r\n/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\r\n.cuckoo-root .cuckoo-choice-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  align-items: stretch;\r\n}\r\n\r\n/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\r\n.cuckoo-root .cuckoo-provider-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-3);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-wash);\r\n}\r\n\r\n/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\r\n.cuckoo-root .cuckoo-dialog-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\r\n.cuckoo-root button:focus-visible,\r\n.cuckoo-root a:focus-visible,\r\n.cuckoo-root input:focus-visible,\r\n.cuckoo-root textarea:focus-visible,\r\n.cuckoo-root [tabindex]:focus-visible {\r\n  outline: 2px solid var(--focus-outline-color);\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Magpie \u5DF2\u5B89\u88C5\u9875\uFF1A\u63D2\u4EF6\u5757\u5185\u6BCF\u4E2A provider \u4E00\u884C\uFF0C\u8D26\u53F7\u5217\u8868\u53EF\u6298\u53E0\u5C55\u5F00 */\r\n.cuckoo-root .cuckoo-plugin-title {\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-plugin-actions {\r\n  margin-inline-start: auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-magpie-provider {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u63D2\u4EF6\u8BE6\u60C5\u5F39\u7A97\u91CC\u7684 README \u539F\u6587\uFF08\u4FDD\u7559\u6362\u884C\uFF0C\u9650\u9AD8\u6EDA\u52A8\uFF09 */\r\n.cuckoo-root .cuckoo-readme {\r\n  white-space: pre-wrap;\r\n  overflow-wrap: anywhere;\r\n  max-height: 36vh;\r\n  overflow: auto;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n    transform: none;\r\n  }\r\n  .cuckoo-root .astryx-clickable-card {\r\n    transition-duration: 1ms;\r\n  }\r\n}\r\n';
 
 // src/client/icons.tsx
 var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
@@ -59634,7 +59674,7 @@ function CuckooBirdIcon(props2) {
 }
 
 // src/client/CuckooPage.tsx
-var import_react128 = __toESM(require_react19(), 1);
+var import_react136 = __toESM(require_react19(), 1);
 
 // node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 var import_react71 = __toESM(require_react19(), 1);
@@ -61086,7 +61126,7 @@ function observeMainOverflow(main, onChange) {
   let isActive2 = true;
   let frame2 = null;
   let overflows3 = null;
-  let isLaidOut = false;
+  let isLaidOut2 = false;
   const measure2 = () => {
     frame2 = null;
     if (!isActive2) {
@@ -61106,12 +61146,12 @@ function observeMainOverflow(main, onChange) {
     }
   };
   const scheduleMeasure = () => {
-    if (isActive2 && isLaidOut && frame2 == null) {
+    if (isActive2 && isLaidOut2 && frame2 == null) {
       frame2 = window.requestAnimationFrame(measure2);
     }
   };
   const onResize = splitFirstResizeDelivery(() => {
-    isLaidOut = true;
+    isLaidOut2 = true;
     measure2();
   }, scheduleMeasure);
   const childObservers = /* @__PURE__ */ new Map();
@@ -62206,11 +62246,11 @@ function settledOffset(keyframes) {
   if (last == null) {
     return null;
   }
-  const styles48 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
+  const styles52 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
   let from = null;
   for (let index = keyframes.length - 2; index >= 0; index -= 1) {
     const frame2 = keyframes[index];
-    if (!styles48.every((key) => isNearEnd(frame2[key], last[key]))) {
+    if (!styles52.every((key) => isNearEnd(frame2[key], last[key]))) {
       break;
     }
     from = frame2.offset ?? index / (keyframes.length - 1);
@@ -64327,7 +64367,7 @@ function createResizableAs(source, handle, options = {}) {
   let isSuspended = false;
   const listeners = /* @__PURE__ */ new Set();
   const isReversed = () => opts.isReversed ?? false;
-  const isDisabled = () => opts.isDisabled ?? false;
+  const isDisabled2 = () => opts.isDisabled ?? false;
   const warn = createDevWarnings();
   let persistedKey = opts.autoSaveId;
   let persisted = persistedKey ? loadPersistedState(persistedKey) : null;
@@ -64646,7 +64686,7 @@ function createResizableAs(source, handle, options = {}) {
     } = derived;
     const aria = separatorAttributes({
       direction: direction(),
-      isDisabled: isDisabled(),
+      isDisabled: isDisabled2(),
       value: {
         size: isCollapsed ? 0 : size,
         minPx: min,
@@ -65065,7 +65105,7 @@ function createResizableAs(source, handle, options = {}) {
   const gesture = createResizeGesture(() => handle, model, () => ({
     direction: direction(),
     isReversed: isReversed(),
-    isDisabled: isDisabled()
+    isDisabled: isDisabled2()
   }), (dragging) => {
     setAttribute("data-resizing", dragging ? "" : null);
   });
@@ -67592,7 +67632,7 @@ function ResizeHandle({
   direction = "horizontal",
   position: positionMode = "inline",
   isReversed = false,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   hasDivider = false,
   isAlwaysVisible = true,
   pillPlacement = "auto",
@@ -67620,7 +67660,7 @@ function ResizeHandle({
   const configRef = useCommittedRef({
     direction,
     isReversed,
-    isDisabled
+    isDisabled: isDisabled2
   });
   const [isDragging, setIsDragging] = (0, import_react75.useState)(false);
   const [regionGesture] = (0, import_react75.useState)(() => {
@@ -67722,7 +67762,7 @@ function ResizeHandle({
   const effectiveMax = resizable ? getEffectiveMaxPx(resizable) ?? (resizable._maxSizePx !== Infinity ? resizable._maxSizePx : void 0) : void 0;
   const aria = separatorAttributes({
     direction,
-    isDisabled,
+    isDisabled: isDisabled2,
     value: sizeNow == null || minNow == null ? void 0 : {
       size: sizeNow,
       minPx: minNow,
@@ -67733,7 +67773,7 @@ function ResizeHandle({
   });
   const grabHandlers = {
     onPointerDown: (e) => {
-      if (!isDisabled) {
+      if (!isDisabled2) {
         gesture?.pointerDown(e);
       }
     },
@@ -67754,7 +67794,7 @@ function ResizeHandle({
     ...aria,
     "aria-label": label,
     onDoubleClick: composeEventHandlers(() => {
-      if (!isDisabled) {
+      if (!isDisabled2) {
         gesture?.doubleClick();
       }
     }, onDoubleClickProp),
@@ -67763,7 +67803,7 @@ function ResizeHandle({
     "data-resizing": isDragging || void 0,
     ...mergeProps(themeProps("resize-handle", {
       direction
-    }), focusOutlineProps.focusVisible(styles14.handle, isOverlay && styles14.overlay, isOverlay && (isHorizontal ? styles14.overlayHorizontal : styles14.overlayVertical), isOverlay && paneLength != null && (isHorizontal ? styles14.overlayHorizontalOnShortPane : styles14.overlayVerticalOnShortPane), !isOverlay && (isHorizontal ? styles14.horizontal : styles14.vertical), !isOverlay && !hasDivider && (isHorizontal ? styles14.noDividerHorizontal : styles14.noDividerVertical), !isOverlay && hasDivider && isInteracting && !isDragging && styles14.handleHover, !isOverlay && hasDivider && isDragging && styles14.handleActive, isDisabled && styles14.disabled, xstyle), className),
+    }), focusOutlineProps.focusVisible(styles14.handle, isOverlay && styles14.overlay, isOverlay && (isHorizontal ? styles14.overlayHorizontal : styles14.overlayVertical), isOverlay && paneLength != null && (isHorizontal ? styles14.overlayHorizontalOnShortPane : styles14.overlayVerticalOnShortPane), !isOverlay && (isHorizontal ? styles14.horizontal : styles14.vertical), !isOverlay && !hasDivider && (isHorizontal ? styles14.noDividerHorizontal : styles14.noDividerVertical), !isOverlay && hasDivider && isInteracting && !isDragging && styles14.handleHover, !isOverlay && hasDivider && isDragging && styles14.handleActive, isDisabled2 && styles14.disabled, xstyle), className),
     ...props2,
     // Keyboard resizing must fire from the focusable separator, not a child:
     // keydown fires on the focused element and bubbles up, so a handler on a
@@ -67772,15 +67812,15 @@ function ResizeHandle({
     // this accessibility-critical handler can't be clobbered by a passed prop.
     onKeyDown: (e) => {
       props2.onKeyDown?.(e);
-      if (!isDisabled) {
+      if (!isDisabled2) {
         gesture?.keyDown(e);
       }
     },
     children: [/* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
-      ...props(styles14.hitArea, isHorizontal ? styles14.hitAreaHorizontal : styles14.hitAreaVertical, isHorizontal ? rtlStyles.centerInline("0px") : styles14.hitAreaCenteredY, isOverlay && (isHorizontal ? styles14.hitAreaWithinHandleX : styles14.hitAreaWithinHandleY), !isOverlay && paneLength != null && (isHorizontal ? dynamicStyles6.hitAreaLengthX(paneLength) : dynamicStyles6.hitAreaLengthY(paneLength)), isDisabled && styles14.disabled),
+      ...props(styles14.hitArea, isHorizontal ? styles14.hitAreaHorizontal : styles14.hitAreaVertical, isHorizontal ? rtlStyles.centerInline("0px") : styles14.hitAreaCenteredY, isOverlay && (isHorizontal ? styles14.hitAreaWithinHandleX : styles14.hitAreaWithinHandleY), !isOverlay && paneLength != null && (isHorizontal ? dynamicStyles6.hitAreaLengthX(paneLength) : dynamicStyles6.hitAreaLengthY(paneLength)), isDisabled2 && styles14.disabled),
       ...grabHandlers
     }), children ?? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
-      ...mergeProps(themeProps("resize-handle-pill"), props(styles14.pill, isHorizontal ? styles14.pillHorizontal : styles14.pillVertical, effectiveSide === "center" ? rtlStyles.centerInline("-50%") : isHorizontal ? dynamicStyles6.pillOffsetX(effectiveSide === "start" ? -1 : 1) : dynamicStyles6.pillOffsetY(effectiveSide === "start" ? -1 : 1), isHorizontal ? styles14.pillGrabHorizontal : styles14.pillGrabVertical, isAlwaysVisible ? styles14.pillVisible : styles14.pillHidden, !isAlwaysVisible && effectiveSide !== "center" && (isHorizontal ? effectiveSide === "start" ? styles14.pillBridgeRight : styles14.pillBridgeLeft : effectiveSide === "start" ? styles14.pillBridgeDown : styles14.pillBridgeUp), isInteracting && !isDragging && styles14.pillHover, isDragging && styles14.pillActive, isDisabled && styles14.disabled)),
+      ...mergeProps(themeProps("resize-handle-pill"), props(styles14.pill, isHorizontal ? styles14.pillHorizontal : styles14.pillVertical, effectiveSide === "center" ? rtlStyles.centerInline("-50%") : isHorizontal ? dynamicStyles6.pillOffsetX(effectiveSide === "start" ? -1 : 1) : dynamicStyles6.pillOffsetY(effectiveSide === "start" ? -1 : 1), isHorizontal ? styles14.pillGrabHorizontal : styles14.pillGrabVertical, isAlwaysVisible ? styles14.pillVisible : styles14.pillHidden, !isAlwaysVisible && effectiveSide !== "center" && (isHorizontal ? effectiveSide === "start" ? styles14.pillBridgeRight : styles14.pillBridgeLeft : effectiveSide === "start" ? styles14.pillBridgeDown : styles14.pillBridgeUp), isInteracting && !isDragging && styles14.pillHover, isDragging && styles14.pillActive, isDisabled2 && styles14.disabled)),
       ...grabHandlers
     })]
   });
@@ -68436,8 +68476,8 @@ function focusFirstContentControl(container2) {
   }
   return false;
 }
-function surfaceEdgeProps(...styles48) {
-  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles48);
+function surfaceEdgeProps(...styles52) {
+  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles52);
 }
 var PRESS_SCALE_PROPERTY = "--_astryx-press-scale";
 var anchorHolds = sharedWeakMap("popover/use-popover/anchor-holds", 1);
@@ -68878,10 +68918,10 @@ function useInteractiveRoleContext() {
 function useInteractiveRole({
   href,
   onClick,
-  isDisabled = false
+  isDisabled: isDisabled2 = false
 }) {
   const contextRole = useInteractiveRoleContext();
-  if (href != null && !isDisabled) {
+  if (href != null && !isDisabled2) {
     return "link";
   }
   if (onClick != null) {
@@ -69016,7 +69056,7 @@ function Link({
   label,
   href,
   hasUnderline = false,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   isExternalLink = false,
   newTabLabel: newTabLabelFromProps,
   target: targetFromProps,
@@ -69044,7 +69084,7 @@ function Link({
   const role = useInteractiveRole({
     href,
     onClick,
-    isDisabled
+    isDisabled: isDisabled2
   });
   const contentRef = useFocusAcrossSwap(void 0, {
     getFocusTarget: getLinkFocusTarget
@@ -69088,7 +69128,7 @@ function Link({
       ref,
       type: "button",
       onClick,
-      ...isDisabled ? void 0 : pressable,
+      ...isDisabled2 ? void 0 : pressable,
       "aria-label": label || void 0,
       ...mergeProps(themeProps("link", {
         color
@@ -69098,19 +69138,19 @@ function Link({
         linkColorStyles[color],
         // The system's pressed overlay behind the text; the hover stays the
         // colour change above, so a press is the one background it paints.
-        !isDisabled && interactionOverlayStyles.pressedBackgroundColor,
+        !isDisabled2 && interactionOverlayStyles.pressedBackgroundColor,
         hasUnderline && styles17.hasUnderline,
         isStandalone && styles17.standalone,
-        isDisabled && styles17.disabled,
+        isDisabled2 && styles17.disabled,
         maxLines > 0 && styles17.truncating,
         xstyle
       ), className, style),
       ...props2,
       ...reflectedAttributes,
-      ...isDisabled ? disabledButtonProps(props2.onKeyDown) : null,
+      ...isDisabled2 ? disabledButtonProps(props2.onKeyDown) : null,
       children: sharedContent
     });
-  } else if (isDisabled) {
+  } else if (isDisabled2) {
     linkElement = /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("a", {
       ref,
       "aria-label": label || void 0,
@@ -69130,13 +69170,13 @@ function Link({
       target,
       rel,
       onClick,
-      ...isDisabled ? void 0 : pressable,
+      ...isDisabled2 ? void 0 : pressable,
       "aria-label": label || void 0,
-      "aria-disabled": isDisabled || void 0,
-      tabIndex: isDisabled ? -1 : void 0,
+      "aria-disabled": isDisabled2 || void 0,
+      tabIndex: isDisabled2 ? -1 : void 0,
       ...mergeProps(themeProps("link", {
         color
-      }), focusOutlineProps.focusVisible(styles17.base, isInClampedText && styles17.inClampedText, linkColorStyles[color], !isDisabled && interactionOverlayStyles.pressedBackgroundColor, hasUnderline && styles17.hasUnderline, isStandalone && styles17.standalone, isDisabled && styles17.disabled, maxLines > 0 && styles17.truncating, xstyle), className, style),
+      }), focusOutlineProps.focusVisible(styles17.base, isInClampedText && styles17.inClampedText, linkColorStyles[color], !isDisabled2 && interactionOverlayStyles.pressedBackgroundColor, hasUnderline && styles17.hasUnderline, isStandalone && styles17.standalone, isDisabled2 && styles17.disabled, maxLines > 0 && styles17.truncating, xstyle), className, style),
       ...props2,
       ...reflectedAttributes,
       children: sharedContent
@@ -72391,14 +72431,14 @@ var EXPANDED_COLLAPSE_STATE = {
 function NavItemElement({
   href,
   as,
-  isDisabled,
+  isDisabled: isDisabled2,
   onClick,
   ref,
   children,
   ...rest
 }) {
   const LinkComponent = useLinkComponent(as);
-  if (href && !isDisabled) {
+  if (href && !isDisabled2) {
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(LinkComponent, {
       ref,
       href,
@@ -72411,8 +72451,8 @@ function NavItemElement({
     ref,
     type: "button",
     onClick,
-    ...withholdCallerHandlers(rest, !!isDisabled),
-    ...isDisabled ? {
+    ...withholdCallerHandlers(rest, !!isDisabled2),
+    ...isDisabled2 ? {
       "aria-disabled": true,
       ...disabledInteractionProps()
     } : null,
@@ -72429,7 +72469,7 @@ function SideNavItem({
   icon,
   selectedIcon,
   isSelected = false,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   href,
   onClick,
   endContent,
@@ -72505,7 +72545,7 @@ function SideNavItem({
   const hasIndependentToggle = isItemCollapsible && hasPrimaryAction && !isCollapsed;
   const hasActions = !!actions;
   const isRowExpandToggle = isItemCollapsible && !hasIndependentToggle && !isCollapsed;
-  const isRowActionDisabled = isDisabled && !isRowExpandToggle;
+  const isRowActionDisabled = isDisabled2 && !isRowExpandToggle;
   const handleClick = (e) => {
     if (isRowActionDisabled) {
       e.preventDefault();
@@ -72547,16 +72587,16 @@ function SideNavItem({
       // under forced colors. Identical to `primary` otherwise: both token
       // families are emitted from one expression. A disabled parent's icon
       // is its operable flyout trigger's only cue, so it keeps 3:1.
-      color: isSelected ? "inherit" : isDisabled && !hasChildren ? "disabled" : "secondary"
+      color: isSelected ? "inherit" : isDisabled2 && !hasChildren ? "disabled" : "secondary"
     });
     const collapsedItemStyles = {
       ...mergeProps(
         themeProps("side-nav-item", {
           size,
           selected: isSelected ? "selected" : null,
-          disabled: isDisabled ? "disabled" : null
+          disabled: isDisabled2 ? "disabled" : null
         }),
-        focusOutlineProps.focusVisible(navItemStyles.item, interactionOverlayStyles.backgroundColor, navItemStyles[size], styles20.itemCollapsed, size === "sm" && styles20.itemCollapsedSm, size === "lg" && styles20.itemCollapsedLg, isSelected && navItemStyles.selected, isDisabled && navItemStyles.disabled, isDisabled && hasChildren && styles20.operableWhenDisabled),
+        focusOutlineProps.focusVisible(navItemStyles.item, interactionOverlayStyles.backgroundColor, navItemStyles[size], styles20.itemCollapsed, size === "sm" && styles20.itemCollapsedSm, size === "lg" && styles20.itemCollapsedLg, isSelected && navItemStyles.selected, isDisabled2 && navItemStyles.disabled, isDisabled2 && hasChildren && styles20.operableWhenDisabled),
         // Spread after `rest`, so keep the caller's class beside these.
         rest.className
       ),
@@ -72610,11 +72650,11 @@ function SideNavItem({
         })]
       });
     }
-    const isRowTrigger = isDisabled;
+    const isRowTrigger = isDisabled2;
     const collapsedAriaProps = {
       "aria-current": isSelected ? "page" : void 0,
       "aria-describedby": joinIds(rest["aria-describedby"], railTooltip.describedBy),
-      "aria-disabled": isDisabled || void 0,
+      "aria-disabled": isDisabled2 || void 0,
       "aria-label": collapsedAccessibleLabel,
       "data-testid": testId
     };
@@ -72622,7 +72662,7 @@ function SideNavItem({
       ref: isRowTrigger ? ref : railLeafRef,
       href,
       as,
-      isDisabled,
+      isDisabled: isDisabled2,
       onClick: handleClick,
       ...rest,
       ...collapsedAriaProps,
@@ -72639,7 +72679,7 @@ function SideNavItem({
     children: [displayIcon && renderIconSlot(displayIcon, {
       size: "sm",
       // `inherit` — see the collapsed path above.
-      color: isSelected ? "inherit" : isDisabled ? "disabled" : "secondary"
+      color: isSelected ? "inherit" : isDisabled2 ? "disabled" : "secondary"
     }), !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
       ...{
         className: "x98rzlu xeuugli xb3r6kr xlyipyv xuxw1ft"
@@ -72654,13 +72694,13 @@ function SideNavItem({
       icon: "chevronDown",
       size: "lg",
       color: "inherit",
-      xstyle: [styles20.expandChevron, styles20.expandChevronInRow, !isItemCollapsed && styles20.expandChevronExpanded, isDisabled && styles20.enabledChevron]
+      xstyle: [styles20.expandChevron, styles20.expandChevronInRow, !isItemCollapsed && styles20.expandChevronExpanded, isDisabled2 && styles20.enabledChevron]
     })]
   });
   const itemThemeProps = themeProps("side-nav-item", {
     size,
     selected: isSelected ? "selected" : null,
-    disabled: isDisabled ? "disabled" : null
+    disabled: isDisabled2 ? "disabled" : null
   });
   const itemStyleArgs = [
     navItemStyles.item,
@@ -72669,9 +72709,9 @@ function SideNavItem({
     !isRowActionDisabled && interactionOverlayStyles.backgroundColor,
     navItemStyles[size],
     isSelected && navItemStyles.selected,
-    isDisabled && navItemStyles.disabled,
-    isDisabled && isRowExpandToggle && styles20.operableWhenDisabled,
-    isDisabled && isRowExpandToggle && styles20.operableParentLabel
+    isDisabled2 && navItemStyles.disabled,
+    isDisabled2 && isRowExpandToggle && styles20.operableWhenDisabled,
+    isDisabled2 && isRowExpandToggle && styles20.operableParentLabel
   ];
   const rowIndent = depth > 0 && indentStyles[size === "sm" ? "sm" : "md"](depth);
   const primaryIndent = depth > 0 && indentStyles.primary(depth);
@@ -72734,7 +72774,7 @@ function SideNavItem({
         "aria-expanded": !isItemCollapsed,
         "aria-controls": `${id}-children`,
         ...pressable,
-        ...focusOutlineProps.focusVisible(styles20.expandToggle, interactionOverlayStyles.backgroundColor, isDisabled && styles20.operableWhenDisabled, isDisabled && styles20.enabledChevron),
+        ...focusOutlineProps.focusVisible(styles20.expandToggle, interactionOverlayStyles.backgroundColor, isDisabled2 && styles20.operableWhenDisabled, isDisabled2 && styles20.enabledChevron),
         children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Icon2, {
           icon: "chevronDown",
           size: "lg",
@@ -74753,7 +74793,7 @@ function FieldLabel({
   labelID,
   isGroupLabel = false,
   isLabelHidden = false,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   isOptional = false,
   isRequired = false,
   labelIcon,
@@ -74820,7 +74860,7 @@ function FieldLabel({
       // caller that arranges labels differently (Field's
       // `horizontal-labels`).
       themeProps("field-label"),
-      props(styles24.label, isDisabled && styles24.labelDisabled, isLabelHidden && styles24.srOnly, xstyle),
+      props(styles24.label, isDisabled2 && styles24.labelDisabled, isLabelHidden && styles24.srOnly, xstyle),
       className,
       style
     ),
@@ -75064,7 +75104,7 @@ init_interactionOverlay_stylex();
 // node_modules/@astryxdesign/core/dist/hooks/useIndicatorFocusRing.js
 var import_react101 = __toESM(require_react19(), 1);
 init_focusOutline_stylex();
-function useIndicatorFocusRing(containerRef, isDisabled = false) {
+function useIndicatorFocusRing(containerRef, isDisabled2 = false) {
   const paint = (0, import_react101.useCallback)((on) => {
     const indicator = containerRef.current?.firstElementChild;
     if (indicator instanceof HTMLElement) {
@@ -75072,7 +75112,7 @@ function useIndicatorFocusRing(containerRef, isDisabled = false) {
     }
   }, [containerRef]);
   const onFocus = (0, import_react101.useCallback)((event) => {
-    if (isDisabled) {
+    if (isDisabled2) {
       return;
     }
     const target = event.target;
@@ -75080,7 +75120,7 @@ function useIndicatorFocusRing(containerRef, isDisabled = false) {
       return;
     }
     paint(true);
-  }, [isDisabled, paint]);
+  }, [isDisabled2, paint]);
   const onBlur2 = (0, import_react101.useCallback)(() => paint(false), [paint]);
   return (0, import_react101.useMemo)(() => ({
     focusProps: {
@@ -75255,7 +75295,7 @@ var indeterminateSizeStyles = {
 function CheckboxIndicator({
   state: state3,
   size = "md",
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   children,
   ref,
   className,
@@ -75273,8 +75313,8 @@ function CheckboxIndicator({
     ...mergeProps(themeProps("checkbox-indicator", {
       size,
       checked: isChecked ? "checked" : isIndeterminate ? "indeterminate" : null,
-      disabled: isDisabled ? "disabled" : null
-    }), props(styles27.box, boxSizeStyles[size], isCheckedOrIndeterminate ? styles27.checked : styles27.unchecked, isDisabled && styles27.disabled, isDisabled && !isCheckedOrIndeterminate && styles27.disabledUnchecked, xstyle), className, style),
+      disabled: isDisabled2 ? "disabled" : null
+    }), props(styles27.box, boxSizeStyles[size], isCheckedOrIndeterminate ? styles27.checked : styles27.unchecked, isDisabled2 && styles27.disabled, isDisabled2 && !isCheckedOrIndeterminate && styles27.disabledUnchecked, xstyle), className, style),
     children: isRenderable(children) ? children : /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, {
       children: [/* @__PURE__ */ (0, import_jsx_runtime39.jsx)("svg", {
         viewBox: "0 0 10 10",
@@ -75333,7 +75373,7 @@ var styles28 = {
 function CheckIndicator({
   state: state3,
   size = "md",
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   children,
   ref,
   className,
@@ -75347,7 +75387,7 @@ function CheckIndicator({
       ...rest,
       ref,
       "aria-hidden": "true",
-      ...mergeProps(props(styles28.slot, isDisabled ? styles28.disabled : styles28.enabled, xstyle), className, style),
+      ...mergeProps(props(styles28.slot, isDisabled2 ? styles28.disabled : styles28.enabled, xstyle), className, style),
       children
     });
   }
@@ -75365,7 +75405,7 @@ function CheckIndicator({
       "aria-hidden": "true",
       icon: "check",
       size: iconSizeForIndicator[size],
-      color: isDisabled ? "disabled" : "accent",
+      color: isDisabled2 ? "disabled" : "accent",
       xstyle,
       className,
       style
@@ -75451,7 +75491,7 @@ var dotSizeStyles = {
 function RadioIndicator({
   state: state3,
   size = "md",
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   children,
   ref,
   className,
@@ -75467,8 +75507,8 @@ function RadioIndicator({
     ...mergeProps(themeProps("radio-indicator", {
       size,
       checked: isChecked ? "checked" : null,
-      disabled: isDisabled ? "disabled" : null
-    }), props(styles29.circle, circleSizeStyles[size], isChecked ? styles29.checked : styles29.unchecked, isDisabled && styles29.disabled, isDisabled && !isChecked && styles29.disabledUnchecked, xstyle), className, style),
+      disabled: isDisabled2 ? "disabled" : null
+    }), props(styles29.circle, circleSizeStyles[size], isChecked ? styles29.checked : styles29.unchecked, isDisabled2 && styles29.disabled, isDisabled2 && !isChecked && styles29.disabledUnchecked, xstyle), className, style),
     children: isRenderable(children) ? children : isChecked && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", {
       ...mergeProps(themeProps("radio-indicator-dot", {
         size
@@ -75718,7 +75758,7 @@ function CheckboxInput({
   changeAction,
   isLoading = false,
   value,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   htmlName,
   disabledMessage,
   isReadOnly = false,
@@ -75739,7 +75779,7 @@ function CheckboxInput({
 }) {
   const pressable = usePressFeedback();
   const isRowPressSurface = (0, import_react103.use)(CheckboxRowPressContext);
-  const ownsPress = !isDisabled && !isRowPressSurface;
+  const ownsPress = !isDisabled2 && !isRowPressSurface;
   const generatedId = (0, import_react103.useId)();
   const id = idProp || generatedId;
   const descriptionID = (0, import_react103.useId)();
@@ -75747,7 +75787,7 @@ function CheckboxInput({
   const [, startTransition2] = (0, import_react103.useTransition)();
   const [optimisticValue, setOptimisticValue] = (0, import_react103.useOptimistic)(value);
   const isBusy = isLoading || optimisticValue !== value;
-  const showsDisabledMessage = isDisabled && !!disabledMessage;
+  const showsDisabledMessage = isDisabled2 && !!disabledMessage;
   const disabledMessageID = (0, import_react103.useId)();
   const CheckboxControl = useIndicator("checkbox");
   const indicatorRef = (0, import_react103.useRef)(null);
@@ -75756,7 +75796,7 @@ function CheckboxInput({
   const {
     focusProps
   } = useIndicatorFocusRing(indicatorRef);
-  const hasHitArea = !isLabelHidden && !isDisabled && !isReadOnly;
+  const hasHitArea = !isLabelHidden && !isDisabled2 && !isReadOnly;
   const inputRef = (0, import_react103.useRef)(null);
   const watchRowHitArea = useTouchHitArea(hasHitArea);
   const rowElementRef = (0, import_react103.useRef)(null);
@@ -75817,11 +75857,11 @@ function CheckboxInput({
         hasHitArea && touchHitAreaStyles.layer,
         // Hover and focus reach the checkbox visual through this ancestor
         // marker rather than props, so the whole row drives it.
-        !isDisabled && indicatorScope,
+        !isDisabled2 && indicatorScope,
         // An indicator in another package may not name the private press
         // attribute. So the row hands its press image down to an indicator
         // that paints its own press (`indicatorPressPaintStyles.handDown`).
-        !isDisabled && (isRowPressSurface ? styles30.indicatorRowPressImage : indicatorPressPaintStyles.handDown),
+        !isDisabled2 && (isRowPressSurface ? styles30.indicatorRowPressImage : indicatorPressPaintStyles.handDown),
         // The touch press's strength and release live on the row the
         // controller writes to; the layer over the checkbox box inherits
         // and paints it. Under a row that owns the press, the box inherits
@@ -75829,30 +75869,30 @@ function CheckboxInput({
         ownsPress && interactionOverlayStyles.pressedAlpha
       ),
       children: [/* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", {
-        ...isDisabled ? void 0 : pressBoxProps,
+        ...isDisabled2 ? void 0 : pressBoxProps,
         ...props(
           styles30.checkboxWrapper,
-          !isDisabled && styles30.indicatorPressOverlay,
+          !isDisabled2 && styles30.indicatorPressOverlay,
           // Under a row that owns the press, the row's own overlay paints
           // instead of the owner's press paint.
-          !isDisabled && (isRowPressSurface ? styles30.indicatorRowPressOverlay : [indicatorPressPaintStyles.activeFill, indicatorPressPaintStyles.image])
+          !isDisabled2 && (isRowPressSurface ? styles30.indicatorRowPressOverlay : [indicatorPressPaintStyles.activeFill, indicatorPressPaintStyles.image])
         ),
         ...focusProps,
         children: [/* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", {
-          ...withholdCallerHandlers(rest, isDisabled),
+          ...withholdCallerHandlers(rest, isDisabled2),
           ref: useMergedRefs(ref, indeterminateRef, inputRef),
           id,
           type: "checkbox",
-          name: isDisabled ? void 0 : htmlName,
+          name: isDisabled2 ? void 0 : htmlName,
           checked: isChecked,
-          "aria-disabled": isDisabled ? "true" : void 0,
-          form: isDisabled ? "" : void 0,
-          onClick: isDisabled ? void 0 : rest.onClick,
+          "aria-disabled": isDisabled2 ? "true" : void 0,
+          form: isDisabled2 ? "" : void 0,
+          onClick: isDisabled2 ? void 0 : rest.onClick,
           readOnly: isReadOnly,
           required: isRequired,
           "aria-required": isRequired ? "true" : void 0,
           onChange: (e) => {
-            if (isDisabled || isBusy || isReadOnly) {
+            if (isDisabled2 || isBusy || isReadOnly) {
               e.target.indeterminate = isIndeterminate;
               return;
             }
@@ -75871,7 +75911,7 @@ function CheckboxInput({
           "aria-describedby": ariaDescribedBy,
           "aria-invalid": status?.type === "error" ? true : isRequired ? false : void 0,
           "aria-busy": isBusy || void 0,
-          ...props(styles30.input, rtlStyles.centerInline("-50%"), styles30.inputCoarse, wrapperSizeStyles[size], isDisabled && styles30.inputDisabled)
+          ...props(styles30.input, rtlStyles.centerInline("-50%"), styles30.inputCoarse, wrapperSizeStyles[size], isDisabled2 && styles30.inputDisabled)
         }), /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", {
           ref: indicatorRef,
           ...{
@@ -75880,7 +75920,7 @@ function CheckboxInput({
           children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(CheckboxControl, {
             state: isIndeterminate ? "indeterminate" : isChecked ? "checked" : "unchecked",
             size,
-            isDisabled,
+            isDisabled: isDisabled2,
             children: isBusy ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Spinner, {
               size: "sm",
               shade: "inherit"
@@ -75898,7 +75938,7 @@ function CheckboxInput({
             label,
             inputID: id,
             isLabelHidden,
-            isDisabled,
+            isDisabled: isDisabled2,
             isOptional,
             isRequired,
             labelIcon,
@@ -75912,7 +75952,7 @@ function CheckboxInput({
       message: status.message,
       id: statusMessageID,
       variant: "detached"
-    }), isDisabled && disabledMessage ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(TooltipDescriptionIdContext, {
+    }), isDisabled2 && disabledMessage ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(TooltipDescriptionIdContext, {
       value: disabledMessageID,
       children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(DisabledMessageTooltip, {
         message: disabledMessage,
@@ -76080,7 +76120,7 @@ var SWIPE_ROLES = /* @__PURE__ */ new Set(["listitem"]);
 function servesSwipeActions({
   swipe,
   swipeActions: swipeActions2,
-  isDisabled,
+  isDisabled: isDisabled2,
   isDelegate,
   isLinkRoot,
   role
@@ -76088,12 +76128,12 @@ function servesSwipeActions({
   if (swipe != null) {
     return swipeHostOf(swipe)?.serves({
       role: role ?? void 0,
-      isDisabled,
+      isDisabled: isDisabled2,
       isDelegate,
       isLinkRoot
     }) ?? false;
   }
-  return swipeActions2 != null && ((swipeActions2.leading?.length ?? 0) > 0 || (swipeActions2.trailing?.length ?? 0) > 0) && !isDisabled && !isDelegate && !isLinkRoot && (role == null || SWIPE_ROLES.has(role));
+  return swipeActions2 != null && ((swipeActions2.leading?.length ?? 0) > 0 || (swipeActions2.trailing?.length ?? 0) > 0) && !isDisabled2 && !isDelegate && !isLinkRoot && (role == null || SWIPE_ROLES.has(role));
 }
 var styles33 = {
   root: {
@@ -76230,7 +76270,7 @@ function Item({
   rel: relFromProps,
   isHighlighted = false,
   isSelected = false,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   swipe,
   swipeActions: swipeActions2,
   swipeBehavior,
@@ -76245,7 +76285,7 @@ function Item({
   const columnMarker = (0, import_react108.use)(ItemMarkerColumnsContext);
   const isListRow = (0, import_react108.use)(ItemListRowContext);
   const LinkComponent = useLinkComponent();
-  const RowAnchor = isDisabled ? "a" : LinkComponent;
+  const RowAnchor = isDisabled2 ? "a" : LinkComponent;
   const actionLinkRef = (0, import_react108.useRef)(null);
   const actionButtonRef = (0, import_react108.useRef)(null);
   const anchorRef = useFocusAcrossSwap(actionLinkRef);
@@ -76257,7 +76297,7 @@ function Item({
   } = useClickableContainerProxy({
     containerRef,
     interactiveRef: interactiveRef ?? actionLinkRef,
-    disabled: isDisabled
+    disabled: isDisabled2
   });
   useDevWarning("Item", "`interactiveRef` is mutually exclusive with `onClick`/`href`. In delegation mode the row only forwards clicks to the referenced control, so `onClick`/`href` are ignored. Drop one of them.", isDelegate && (onClick != null || href != null));
   const isInteractive = onClick != null || href != null || isDelegate;
@@ -76276,7 +76316,7 @@ function Item({
   }, []);
   const swipeAttachment = swipe != null ? swipeHostOf(swipe)?.attach({
     role,
-    isDisabled,
+    isDisabled: isDisabled2,
     isDelegate,
     isLinkRoot
   }, setSwipeBridge) ?? null : null;
@@ -76286,7 +76326,7 @@ function Item({
   const hasDeprecatedSwipe = servesSwipeActions({
     swipe: void 0,
     swipeActions: deprecatedSwipe,
-    isDisabled,
+    isDisabled: isDisabled2,
     isDelegate,
     isLinkRoot,
     role
@@ -76295,9 +76335,9 @@ function Item({
   useDevWarning("Item", "`swipe` is set, so the deprecated `swipeActions` and `swipeBehavior` are ignored.", swipe != null && (swipeActions2 != null || swipeBehavior != null));
   const linkRootProps = isLinkRoot ? {
     // A disabled row keeps its place in the tree but goes nowhere.
-    href: isDisabled ? void 0 : href,
-    target: isDisabled ? void 0 : target,
-    rel: isDisabled ? void 0 : rel
+    href: isDisabled2 ? void 0 : href,
+    target: isDisabled2 ? void 0 : target,
+    rel: isDisabled2 ? void 0 : rel
   } : null;
   const allowsAriaSelected = role != null && ARIA_SELECTED_ROLES.has(role);
   const ariaCurrent = restProps["aria-current"] ?? (isSelected && !allowsAriaSelected ? true : void 0);
@@ -76318,7 +76358,7 @@ function Item({
   });
   useIsomorphicLayoutEffect(() => {
     const control = interactiveRef?.current;
-    if (!isDelegate || isDisabled || control == null) {
+    if (!isDelegate || isDisabled2 || control == null) {
       return;
     }
     return delegatePressToRow(control);
@@ -76346,7 +76386,7 @@ function Item({
   });
   const isLinkRow = isListRow && onClick == null && href != null && !isLinkRoot;
   const handleContainerClick = (e) => {
-    if (isDisabled) {
+    if (isDisabled2) {
       return;
     }
     const target2 = e.target;
@@ -76400,12 +76440,12 @@ function Item({
           3: {
             className: "x78zum5 x98rzlu xeuugli x1yc453h x1q0g3np x6s0dn4 x1lfs0n9 xbyyjgo"
           }
-        }[!!isInline << 1 | !!isDisabled << 0],
+        }[!!isInline << 1 | !!isDisabled2 << 0],
         children: labelAndDescription
       })
     ) : href != null && !isLinkRoot ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(RowAnchor, {
       ref: anchorRef,
-      ...isDisabled ? {
+      ...isDisabled2 ? {
         role: "link",
         "aria-disabled": true,
         tabIndex: 0
@@ -76429,15 +76469,15 @@ function Item({
         3: {
           className: "xmper1u x16khyan x1heor9g x78zum5 x98rzlu xeuugli x1yc453h x1hl2dhg x1a2a7pz x1q0g3np x6s0dn4 x1lfs0n9 xbyyjgo"
         }
-      }[!!isInline << 1 | !!isDisabled << 0],
+      }[!!isInline << 1 | !!isDisabled2 << 0],
       children: labelAndDescription
     }) : onClick != null ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", {
       ref: actionButtonRef,
       type: "button",
       onClick,
       "aria-current": ariaCurrent,
-      "aria-disabled": isDisabled || void 0,
-      ...isDisabled ? disabledInteractionProps() : null,
+      "aria-disabled": isDisabled2 || void 0,
+      ...isDisabled2 ? disabledInteractionProps() : null,
       ...focusOwnerProps,
       ...{
         0: {
@@ -76452,7 +76492,7 @@ function Item({
         3: {
           className: "xmper1u x16khyan x1heor9g x78zum5 x98rzlu xeuugli x1yc453h x1a2a7pz x1q0g3np x6s0dn4 x1lfs0n9 xbyyjgo"
         }
-      }[!!isInline << 1 | !!isDisabled << 0],
+      }[!!isInline << 1 | !!isDisabled2 << 0],
       children: labelAndDescription
     }) : /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
       ...{
@@ -76468,7 +76508,7 @@ function Item({
         3: {
           className: "x78zum5 x98rzlu xeuugli x1yc453h x1q0g3np x6s0dn4 x1lfs0n9 xbyyjgo"
         }
-      }[!!isInline << 1 | !!isDisabled << 0],
+      }[!!isInline << 1 | !!isDisabled2 << 0],
       children: labelAndDescription
     }), isRenderable(endContent) && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
       ...{
@@ -76484,7 +76524,7 @@ function Item({
         3: {
           className: "x3psx0u x78zum5 xvc5jky x6s0dn4 x4jt1l0 xk9ib7f x1xb3ux x1899uy6 x1xcinxp xbyyjgo"
         }
-      }[!!(align === "first-line") << 1 | !!isDisabled << 0],
+      }[!!(align === "first-line") << 1 | !!isDisabled2 << 0],
       children: endContent
     }), trailing]
   });
@@ -76501,7 +76541,7 @@ function Item({
     ...linkRootProps,
     ...isDelegate ? {
       onPointerDownCapture: chainEventHandlers(restProps.onPointerDownCapture, delegatedOnPointerDown)
-    } : hasOwnAction && !isDisabled ? {
+    } : hasOwnAction && !isDisabled2 ? {
       onPointerDownCapture: chainEventHandlers(restProps.onPointerDownCapture, pressOnRow)
     } : null,
     ...isDelegate ? {
@@ -76509,7 +76549,7 @@ function Item({
     } : void 0,
     "aria-selected": allowsAriaSelected && isSelected || void 0,
     "aria-current": currentOnFocusTarget ? void 0 : ariaCurrent,
-    "aria-disabled": isDisabled || void 0,
+    "aria-disabled": isDisabled2 || void 0,
     ...isInteractive ? pressable : void 0,
     ...mergeProps(
       themeProps("item", {
@@ -76517,7 +76557,7 @@ function Item({
         align,
         highlighted: isHighlighted ? "highlighted" : null,
         selected: isSelected ? "selected" : null,
-        disabled: isDisabled ? "disabled" : null
+        disabled: isDisabled2 ? "disabled" : null
       }),
       // The row rings only for its own button or link. In delegation mode it
       // rings for the nested control. Other controls ring themselves.
@@ -76541,7 +76581,7 @@ function Item({
         isLinkRoot && styles33.linkRoot,
         isHighlighted && styles33.highlighted,
         isSelected && styles33.selected,
-        isDisabled && !hasParentRole && styles33.disabled,
+        isDisabled2 && !hasParentRole && styles33.disabled,
         swipeAttachment?.rootStyle,
         hasDeprecatedSwipe && swipeHostStyles.root,
         xstyle
@@ -76738,7 +76778,7 @@ function ListItem({
   href,
   target,
   rel,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   isSelected = false,
   itemKey,
   align,
@@ -76775,7 +76815,7 @@ function ListItem({
   const reorderHandle = (0, import_react109.useMemo)(() => hasHandle && Handle != null && itemKey != null ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Handle, {
     label,
     itemKey,
-    isDisabled,
+    isDisabled: isDisabled2,
     rowLabel,
     rowLabelledBy,
     rowAlign,
@@ -76783,18 +76823,18 @@ function ListItem({
     isAlwaysVisible: isHandleAlwaysVisible,
     isInRow: isHandleInRow,
     isInEndSlot: isHandleInEndSlot
-  }) : null, [Handle, handlePlacement, hasHandle, isDisabled, isHandleAlwaysVisible, isHandleInEndSlot, isHandleInRow, itemKey, label, rowAlign, rowLabel, rowLabelledBy]);
+  }) : null, [Handle, handlePlacement, hasHandle, isDisabled2, isHandleAlwaysVisible, isHandleInEndSlot, isHandleInRow, itemKey, label, rowAlign, rowLabel, rowLabelledBy]);
   const edgeControl = (0, import_react109.useMemo)(() => reorderHandle == null || isHandleInEndSlot ? null : {
     control: reorderHandle,
     edge: handlePlacement
   }, [handlePlacement, isHandleInEndSlot, reorderHandle]);
-  const isTouchTarget = (onClick != null || href != null || interactiveRef != null) && !isDisabled;
+  const isTouchTarget = (onClick != null || href != null || interactiveRef != null) && !isDisabled2;
   const hitAreaRef = useTouchHitArea(isTouchTarget);
   const mergedRef = useMergedRefs(ref, rowRef, hitAreaRef, keepPresentationOnDetach);
   const isRaisedSwipeRow = isInList && isTouchTarget && servesSwipeActions({
     swipe: restProps.swipe,
     swipeActions: restProps.swipeActions,
-    isDisabled,
+    isDisabled: isDisabled2,
     isDelegate: interactiveRef != null,
     isLinkRoot: false,
     role: restProps.role
@@ -76848,7 +76888,7 @@ function ListItem({
     href,
     target,
     rel,
-    isDisabled,
+    isDisabled: isDisabled2,
     isSelected,
     align,
     density,
@@ -76958,7 +76998,7 @@ function Field({
   descriptionID,
   isOptional = false,
   isRequired = false,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   labelIcon,
   status,
   labelTooltip,
@@ -76984,7 +77024,7 @@ function Field({
     labelID,
     isGroupLabel,
     isLabelHidden,
-    isDisabled,
+    isDisabled: isDisabled2,
     isOptional,
     isRequired,
     labelIcon,
@@ -79074,7 +79114,7 @@ function TextInput({
 }) {
   const inputGroup = useInputGroup();
   const inputGroupState = (0, import_react114.use)(InputGroupInternalContext);
-  const isDisabled = isDisabledProp || inputGroupState.isDisabled;
+  const isDisabled2 = isDisabledProp || inputGroupState.isDisabled;
   const {
     rest,
     container: container2
@@ -79088,7 +79128,7 @@ function TextInput({
     isRequired,
     isOptional
   });
-  const fieldProps = withholdCallerHandlers(rest, isDisabled);
+  const fieldProps = withholdCallerHandlers(rest, isDisabled2);
   const size = useSize(sizeProp, "md");
   const generatedID = (0, import_react114.useId)();
   const id = idProp ?? generatedID;
@@ -79103,7 +79143,7 @@ function TextInput({
   const [optimisticValue, setOptimisticValue] = (0, import_react114.useOptimistic)(value);
   const isBusy = isLoading || optimisticValue !== value;
   useBusyAnnouncement(isBusy, t("@astryx.spinner.loading"), containerRef);
-  const showsDisabledMessage = isDisabled && !!disabledMessage;
+  const showsDisabledMessage = isDisabled2 && !!disabledMessage;
   const disabledMessageTooltip = useTooltip({
     placement: "above",
     // The container div is not naturally focusable; focusin bubbles up from
@@ -79136,7 +79176,7 @@ function TextInput({
   ], inputGroup);
   const inputLabelledBy = ariaLabelledByProp != null ? joinAriaIDs(ariaLabelledBy ?? fieldLabelID, ariaLabelledByProp) : ariaLabelledBy;
   const handleChange = (e) => {
-    if (isDisabled || isReadOnly) {
+    if (isDisabled2 || isReadOnly) {
       return;
     }
     const newValue = e.target.value;
@@ -79167,7 +79207,7 @@ function TextInput({
   } = useInputContainer({
     containerRef,
     inputRef,
-    disabled: isDisabled
+    disabled: isDisabled2
   });
   const inputWrapper = /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", {
     ref: (el) => {
@@ -79180,9 +79220,9 @@ function TextInput({
     ...mergeProps(themeProps("text-input", {
       size,
       status: status?.type ?? null,
-      disabled: isDisabled ? "disabled" : null,
+      disabled: isDisabled2 ? "disabled" : null,
       readonly: isReadOnly ? "readonly" : null
-    }), props(inputWrapperStyles.base, inputWrapperStyles.textField, sizeStyles5[size], isDisabled && inputWrapperStyles.disabled, isDisabled && inputDisabledFocusStyles.ring, status && inputStatusBorderStyles[status.type], status && !isDisabled && inputStatusHoverShadowStyles[status.type], status && inputStatusFocusWithinStyles[status.type], inputGroup && groupStyles.inGroup, controlXstyle), controlClassName, controlStyle),
+    }), props(inputWrapperStyles.base, inputWrapperStyles.textField, sizeStyles5[size], isDisabled2 && inputWrapperStyles.disabled, isDisabled2 && inputDisabledFocusStyles.ring, status && inputStatusBorderStyles[status.type], status && !isDisabled2 && inputStatusHoverShadowStyles[status.type], status && inputStatusFocusWithinStyles[status.type], inputGroup && groupStyles.inGroup, controlXstyle), controlClassName, controlStyle),
     children: [isRenderable(startIcon) && renderIconSlot(startIcon, {
       size: "sm",
       color: "secondary"
@@ -79193,7 +79233,7 @@ function TextInput({
       ...fieldProps,
       ref: useMergedRefs(ref, inputRef),
       id,
-      name: isDisabled ? void 0 : htmlName,
+      name: isDisabled2 ? void 0 : htmlName,
       type,
       ...textEntryTraitAttributes({
         enterKeyHint,
@@ -79206,8 +79246,8 @@ function TextInput({
       } : {},
       value: optimisticValue,
       onChange: handleChange,
-      onKeyDown: isDisabled || onEnter || onKeyDown2 ? (e) => {
-        if (isDisabled) {
+      onKeyDown: isDisabled2 || onEnter || onKeyDown2 ? (e) => {
+        if (isDisabled2) {
           if (e.key === "Enter") {
             e.preventDefault();
           }
@@ -79219,8 +79259,8 @@ function TextInput({
         onKeyDown2?.(e);
       } : void 0,
       placeholder,
-      "aria-disabled": isDisabled ? "true" : void 0,
-      readOnly: isReadOnly || isDisabled || void 0,
+      "aria-disabled": isDisabled2 ? "true" : void 0,
+      readOnly: isReadOnly || isDisabled2 || void 0,
       autoFocus: hasAutoFocus,
       "data-autofocus": hasAutoFocus || void 0,
       "aria-describedby": [ariaDescribedByProp, ariaDescribedBy].filter(Boolean).join(" ") || void 0,
@@ -79235,11 +79275,11 @@ function TextInput({
         1: {
           className: "x1lliihq x98rzlu xeuugli xc342km xng3xce x1717udv x9ynric xjm74w1 xf9zqsd xw6l6zx x1tgivj0 xjbqb8w x1a2a7pz xeyghm5 xt0e3qv"
         }
-      }[!!isDisabled << 0]
+      }[!!isDisabled2 << 0]
     }), isBusy && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Spinner, {
       size: "sm",
       "aria-hidden": "true"
-    }), hasClear && value !== "" && !isDisabled && !isReadOnly && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(InputClearButton, {
+    }), hasClear && value !== "" && !isDisabled2 && !isReadOnly && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(InputClearButton, {
       label: t("@astryx.textInput.clearLabel", {
         label
       }),
@@ -79261,7 +79301,7 @@ function TextInput({
     descriptionID: description ? descriptionID : void 0,
     isOptional,
     isRequired,
-    isDisabled,
+    isDisabled: isDisabled2,
     status: status ? {
       type: status.type,
       message: status.message,
@@ -79386,7 +79426,7 @@ function TextArea({
   value,
   placeholder,
   rows = 3,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   isReadOnly = false,
   disabledMessage,
   status,
@@ -79449,8 +79489,8 @@ function TextArea({
   const [optimisticValue, setOptimisticValue] = (0, import_react115.useOptimistic)(value);
   const isBusy = isLoading || optimisticValue !== value;
   useBusyAnnouncement(isBusy, t("@astryx.spinner.loading"), containerRef);
-  const showsDisabledMessage = isDisabled && !!disabledMessage;
-  const fieldProps = withholdCallerHandlers(rest, isDisabled);
+  const showsDisabledMessage = isDisabled2 && !!disabledMessage;
+  const fieldProps = withholdCallerHandlers(rest, isDisabled2);
   const disabledMessageTooltip = useTooltip({
     placement: "above",
     // The container div is not naturally focusable; focusin bubbles up from
@@ -79496,7 +79536,7 @@ function TextArea({
     }
   }, [announce, t, maxLength]);
   const handleChange = (e) => {
-    if (isDisabled || isReadOnly) {
+    if (isDisabled2 || isReadOnly) {
       return;
     }
     const newValue = e.target.value;
@@ -79512,7 +79552,7 @@ function TextArea({
     }
   };
   const valueLength = (0, import_react115.useMemo)(() => maxLength != null ? characterCount(optimisticValue) : 0, [maxLength, optimisticValue]);
-  const effectivelyDisabled = isDisabled || isBusy;
+  const effectivelyDisabled = isDisabled2 || isBusy;
   const {
     onClick: handleWrapperClick,
     onMouseUp: handleWrapperMouseUp
@@ -79531,7 +79571,7 @@ function TextArea({
     descriptionID: description ? descriptionID : void 0,
     isOptional,
     isRequired,
-    isDisabled,
+    isDisabled: isDisabled2,
     status: status ? {
       type: status.type,
       message: status.message,
@@ -79550,9 +79590,9 @@ function TextArea({
       ...mergeProps(themeProps("text-area", {
         size,
         status: status?.type ?? null,
-        disabled: isDisabled ? "disabled" : null,
+        disabled: isDisabled2 ? "disabled" : null,
         readonly: isReadOnly ? "readonly" : null
-      }), props(inputWrapperStyles.base, inputWrapperStyles.textField, styles38.wrapper, isDisabled && inputWrapperStyles.disabled, isDisabled && inputDisabledFocusStyles.ring, status && inputStatusBorderStyles[status.type], status && !isDisabled && inputStatusHoverShadowStyles[status.type], status && inputStatusFocusWithinStyles[status.type], controlXstyle), controlClassName, controlStyle),
+      }), props(inputWrapperStyles.base, inputWrapperStyles.textField, styles38.wrapper, isDisabled2 && inputWrapperStyles.disabled, isDisabled2 && inputDisabledFocusStyles.ring, status && inputStatusBorderStyles[status.type], status && !isDisabled2 && inputStatusHoverShadowStyles[status.type], status && inputStatusFocusWithinStyles[status.type], controlXstyle), controlClassName, controlStyle),
       children: [hasStartIcon && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", {
         ...{
           className: "x10l6tqk xctzyg x1kiyvbf x47corl x78zum5"
@@ -79565,10 +79605,10 @@ function TextArea({
         ...fieldProps,
         ref: useMergedRefs(ref, textareaRef),
         id,
-        name: isDisabled ? void 0 : htmlName,
+        name: isDisabled2 ? void 0 : htmlName,
         value: optimisticValue,
         onChange: handleChange,
-        onPaste: isDisabled ? void 0 : onPaste,
+        onPaste: isDisabled2 ? void 0 : onPaste,
         onFocus,
         onBlur: onBlur2,
         placeholder,
@@ -79584,8 +79624,8 @@ function TextArea({
         // (spec:AST-085): aria-disabled instead of the native attribute,
         // with readOnly + the handleChange guard keeping the value from
         // changing.
-        "aria-disabled": isDisabled ? "true" : void 0,
-        readOnly: isReadOnly || isDisabled || void 0,
+        "aria-disabled": isDisabled2 ? "true" : void 0,
+        readOnly: isReadOnly || isDisabled2 || void 0,
         spellCheck: hasSpellCheck,
         autoFocus: hasAutoFocus,
         "data-autofocus": hasAutoFocus || void 0,
@@ -79597,7 +79637,7 @@ function TextArea({
         ...mergeProps(themeProps("text-area-control"), props(
           styles38.textarea,
           textareaSizeStyles[size],
-          isDisabled && styles38.textareaDisabled,
+          isDisabled2 && styles38.textareaDisabled,
           hasStartIcon && styles38.textareaWithStartIcon,
           // Reserve trailing space only when the end slot actually renders
           // something (spinner or on-field status icon). The `detached`
@@ -81355,7 +81395,7 @@ function ClickableCard({
   onPointerDown: onPointerDownProp,
   href,
   target,
-  isDisabled = false,
+  isDisabled: isDisabled2 = false,
   children,
   padding,
   variant = "default",
@@ -81382,12 +81422,12 @@ function ClickableCard({
     if (node == null) {
       const previous = interactiveRef.current;
       restoreFocusRef.current = previous != null && previous === previous.ownerDocument.activeElement;
-      detachedDisabledRef.current = isDisabled;
+      detachedDisabledRef.current = isDisabled2;
       interactiveRef.current = null;
       return;
     }
     interactiveRef.current = node;
-    const isFlip = detachedDisabledRef.current != null && detachedDisabledRef.current !== isDisabled;
+    const isFlip = detachedDisabledRef.current != null && detachedDisabledRef.current !== isDisabled2;
     const active = node.ownerDocument.activeElement;
     const hasFallen = active == null || active === node.ownerDocument.body;
     if (restoreFocusRef.current && isFlip && hasFallen) {
@@ -81397,7 +81437,7 @@ function ClickableCard({
     }
     restoreFocusRef.current = false;
     detachedDisabledRef.current = null;
-  }, [isDisabled]);
+  }, [isDisabled2]);
   const LinkComponent = useLinkComponent();
   const {
     onClick,
@@ -81409,14 +81449,14 @@ function ClickableCard({
     onClick: onClickProp,
     href,
     target,
-    disabled: isDisabled
+    disabled: isDisabled2
   });
   const handleMouseUp = onMouseUpProp ? (e) => {
     onMouseUp(e);
     onMouseUpProp(e);
   } : onMouseUp;
   const isLink = href != null;
-  const LinkRoot = isDisabled ? "a" : LinkComponent;
+  const LinkRoot = isDisabled2 ? "a" : LinkComponent;
   const hasBorder = variant === "default";
   const controlAriaProps = {
     "aria-current": ariaCurrent,
@@ -81426,7 +81466,7 @@ function ClickableCard({
   };
   return /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(Card, {
     ref: useMergedRefs(ref, containerRef),
-    ...isDisabled ? void 0 : pressable,
+    ...isDisabled2 ? void 0 : pressable,
     width,
     height,
     maxWidth,
@@ -81446,27 +81486,27 @@ function ClickableCard({
     xstyle: [
       styles44.interactive,
       hasBorder ? styles44.bordered : styles44.borderless,
-      !isDisabled && styles44.overlay,
+      !isDisabled2 && styles44.overlay,
       // The touch press's strength and release, on the element the
       // controller writes to; the `::after` above paints off it.
-      !isDisabled && interactionOverlayStyles.pressedAlpha,
-      !isDisabled && hasBorder && styles44.borderedHoverOnPointer,
-      isDisabled && styles44.disabled,
+      !isDisabled2 && interactionOverlayStyles.pressedAlpha,
+      !isDisabled2 && hasBorder && styles44.borderedHoverOnPointer,
+      isDisabled2 && styles44.disabled,
       xstyleProp
     ],
-    onClick: !isDisabled ? onClick : void 0,
-    onMouseUp: !isDisabled ? handleMouseUp : void 0,
-    onPointerDown: !isDisabled ? chainEventHandlers(onPointerDown2, onPointerDownProp) : onPointerDownProp,
+    onClick: !isDisabled2 ? onClick : void 0,
+    onMouseUp: !isDisabled2 ? handleMouseUp : void 0,
+    onPointerDown: !isDisabled2 ? chainEventHandlers(onPointerDown2, onPointerDownProp) : onPointerDownProp,
     ...props2,
     children: [isLink ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(LinkRoot, {
       ref: setInteractiveRef,
       ...controlAriaProps,
-      href: isDisabled ? void 0 : href,
-      target: isDisabled ? void 0 : target,
-      role: isDisabled ? "link" : void 0,
-      ...isDisabled ? disabledInteractionProps() : null,
+      href: isDisabled2 ? void 0 : href,
+      target: isDisabled2 ? void 0 : target,
+      role: isDisabled2 ? "link" : void 0,
+      ...isDisabled2 ? disabledInteractionProps() : null,
       "aria-label": label,
-      "aria-disabled": isDisabled || void 0,
+      "aria-disabled": isDisabled2 || void 0,
       tabIndex: 0,
       ...focusOwnerProps,
       ...{
@@ -81477,9 +81517,9 @@ function ClickableCard({
       ...controlAriaProps,
       type: "button",
       "aria-label": label,
-      "aria-disabled": isDisabled || void 0,
+      "aria-disabled": isDisabled2 || void 0,
       onClick: onClickProp,
-      ...isDisabled ? disabledInteractionProps() : null,
+      ...isDisabled2 ? disabledInteractionProps() : null,
       ...focusOwnerProps,
       ...{
         className: "x10l6tqk x1i1rx1s xjm9jq1 x1717udv xkdpibf xb3r6kr xzpqnlu xuxw1ft xc342km"
@@ -82434,9 +82474,9 @@ function CircleStackIcon({
 var ForwardRef12 = /* @__PURE__ */ React22.forwardRef(CircleStackIcon);
 var CircleStackIcon_default = ForwardRef12;
 
-// node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ClipboardIcon.js
 var React23 = __toESM(require_react19(), 1);
-function DocumentTextIcon({
+function ClipboardIcon({
   title,
   titleId,
   ...props2
@@ -82456,15 +82496,15 @@ function DocumentTextIcon({
   }, title) : null, /* @__PURE__ */ React23.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
+    d: "M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"
   }));
 }
-var ForwardRef13 = /* @__PURE__ */ React23.forwardRef(DocumentTextIcon);
-var DocumentTextIcon_default = ForwardRef13;
+var ForwardRef13 = /* @__PURE__ */ React23.forwardRef(ClipboardIcon);
+var ClipboardIcon_default = ForwardRef13;
 
-// node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
+// node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
 var React24 = __toESM(require_react19(), 1);
-function GiftIcon({
+function DocumentTextIcon({
   title,
   titleId,
   ...props2
@@ -82484,15 +82524,15 @@ function GiftIcon({
   }, title) : null, /* @__PURE__ */ React24.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
+    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
   }));
 }
-var ForwardRef14 = /* @__PURE__ */ React24.forwardRef(GiftIcon);
-var GiftIcon_default = ForwardRef14;
+var ForwardRef14 = /* @__PURE__ */ React24.forwardRef(DocumentTextIcon);
+var DocumentTextIcon_default = ForwardRef14;
 
-// node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
+// node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
 var React25 = __toESM(require_react19(), 1);
-function GlobeAltIcon({
+function GiftIcon({
   title,
   titleId,
   ...props2
@@ -82512,15 +82552,15 @@ function GlobeAltIcon({
   }, title) : null, /* @__PURE__ */ React25.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"
+    d: "M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
   }));
 }
-var ForwardRef15 = /* @__PURE__ */ React25.forwardRef(GlobeAltIcon);
-var GlobeAltIcon_default = ForwardRef15;
+var ForwardRef15 = /* @__PURE__ */ React25.forwardRef(GiftIcon);
+var GiftIcon_default = ForwardRef15;
 
-// node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
+// node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
 var React26 = __toESM(require_react19(), 1);
-function InformationCircleIcon({
+function GlobeAltIcon({
   title,
   titleId,
   ...props2
@@ -82540,15 +82580,15 @@ function InformationCircleIcon({
   }, title) : null, /* @__PURE__ */ React26.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
+    d: "M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"
   }));
 }
-var ForwardRef16 = /* @__PURE__ */ React26.forwardRef(InformationCircleIcon);
-var InformationCircleIcon_default = ForwardRef16;
+var ForwardRef16 = /* @__PURE__ */ React26.forwardRef(GlobeAltIcon);
+var GlobeAltIcon_default = ForwardRef16;
 
-// node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
+// node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
 var React27 = __toESM(require_react19(), 1);
-function KeyIcon({
+function InformationCircleIcon({
   title,
   titleId,
   ...props2
@@ -82568,15 +82608,15 @@ function KeyIcon({
   }, title) : null, /* @__PURE__ */ React27.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"
+    d: "m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
   }));
 }
-var ForwardRef17 = /* @__PURE__ */ React27.forwardRef(KeyIcon);
-var KeyIcon_default = ForwardRef17;
+var ForwardRef17 = /* @__PURE__ */ React27.forwardRef(InformationCircleIcon);
+var InformationCircleIcon_default = ForwardRef17;
 
-// node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
+// node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
 var React28 = __toESM(require_react19(), 1);
-function MagnifyingGlassIcon({
+function KeyIcon({
   title,
   titleId,
   ...props2
@@ -82596,15 +82636,15 @@ function MagnifyingGlassIcon({
   }, title) : null, /* @__PURE__ */ React28.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+    d: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"
   }));
 }
-var ForwardRef18 = /* @__PURE__ */ React28.forwardRef(MagnifyingGlassIcon);
-var MagnifyingGlassIcon_default = ForwardRef18;
+var ForwardRef18 = /* @__PURE__ */ React28.forwardRef(KeyIcon);
+var KeyIcon_default = ForwardRef18;
 
-// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
 var React29 = __toESM(require_react19(), 1);
-function PlusIcon({
+function MagnifyingGlassIcon({
   title,
   titleId,
   ...props2
@@ -82624,15 +82664,15 @@ function PlusIcon({
   }, title) : null, /* @__PURE__ */ React29.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M12 4.5v15m7.5-7.5h-15"
+    d: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
   }));
 }
-var ForwardRef19 = /* @__PURE__ */ React29.forwardRef(PlusIcon);
-var PlusIcon_default = ForwardRef19;
+var ForwardRef19 = /* @__PURE__ */ React29.forwardRef(MagnifyingGlassIcon);
+var MagnifyingGlassIcon_default = ForwardRef19;
 
-// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
 var React30 = __toESM(require_react19(), 1);
-function PuzzlePieceIcon({
+function PlusIcon({
   title,
   titleId,
   ...props2
@@ -82652,15 +82692,15 @@ function PuzzlePieceIcon({
   }, title) : null, /* @__PURE__ */ React30.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"
+    d: "M12 4.5v15m7.5-7.5h-15"
   }));
 }
-var ForwardRef20 = /* @__PURE__ */ React30.forwardRef(PuzzlePieceIcon);
-var PuzzlePieceIcon_default = ForwardRef20;
+var ForwardRef20 = /* @__PURE__ */ React30.forwardRef(PlusIcon);
+var PlusIcon_default = ForwardRef20;
 
-// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
 var React31 = __toESM(require_react19(), 1);
-function ShoppingBagIcon({
+function PuzzlePieceIcon({
   title,
   titleId,
   ...props2
@@ -82680,15 +82720,15 @@ function ShoppingBagIcon({
   }, title) : null, /* @__PURE__ */ React31.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+    d: "M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"
   }));
 }
-var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(ShoppingBagIcon);
-var ShoppingBagIcon_default = ForwardRef21;
+var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(PuzzlePieceIcon);
+var PuzzlePieceIcon_default = ForwardRef21;
 
-// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
 var React32 = __toESM(require_react19(), 1);
-function SignalIcon({
+function ShoppingBagIcon({
   title,
   titleId,
   ...props2
@@ -82708,15 +82748,15 @@ function SignalIcon({
   }, title) : null, /* @__PURE__ */ React32.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+    d: "M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
   }));
 }
-var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(SignalIcon);
-var SignalIcon_default = ForwardRef22;
+var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(ShoppingBagIcon);
+var ShoppingBagIcon_default = ForwardRef22;
 
-// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
+// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
 var React33 = __toESM(require_react19(), 1);
-function SparklesIcon({
+function SignalIcon({
   title,
   titleId,
   ...props2
@@ -82736,15 +82776,15 @@ function SparklesIcon({
   }, title) : null, /* @__PURE__ */ React33.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
+    d: "M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
   }));
 }
-var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(SparklesIcon);
-var SparklesIcon_default = ForwardRef23;
+var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(SignalIcon);
+var SignalIcon_default = ForwardRef23;
 
-// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
+// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
 var React34 = __toESM(require_react19(), 1);
-function Squares2X2Icon({
+function SparklesIcon({
   title,
   titleId,
   ...props2
@@ -82764,15 +82804,15 @@ function Squares2X2Icon({
   }, title) : null, /* @__PURE__ */ React34.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
+    d: "M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
   }));
 }
-var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(Squares2X2Icon);
-var Squares2X2Icon_default = ForwardRef24;
+var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(SparklesIcon);
+var SparklesIcon_default = ForwardRef24;
 
-// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
+// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
 var React35 = __toESM(require_react19(), 1);
-function UserGroupIcon({
+function Squares2X2Icon({
   title,
   titleId,
   ...props2
@@ -82792,15 +82832,15 @@ function UserGroupIcon({
   }, title) : null, /* @__PURE__ */ React35.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+    d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
   }));
 }
-var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(UserGroupIcon);
-var UserGroupIcon_default = ForwardRef25;
+var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(Squares2X2Icon);
+var Squares2X2Icon_default = ForwardRef25;
 
-// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
 var React36 = __toESM(require_react19(), 1);
-function UserPlusIcon({
+function UserGroupIcon({
   title,
   titleId,
   ...props2
@@ -82820,15 +82860,15 @@ function UserPlusIcon({
   }, title) : null, /* @__PURE__ */ React36.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
+    d: "M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
   }));
 }
-var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(UserPlusIcon);
-var UserPlusIcon_default = ForwardRef26;
+var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(UserGroupIcon);
+var UserGroupIcon_default = ForwardRef26;
 
-// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
 var React37 = __toESM(require_react19(), 1);
-function XMarkIcon({
+function UserPlusIcon({
   title,
   titleId,
   ...props2
@@ -82848,23 +82888,25 @@ function XMarkIcon({
   }, title) : null, /* @__PURE__ */ React37.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M6 18 18 6M6 6l12 12"
+    d: "M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
   }));
 }
-var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(XMarkIcon);
-var XMarkIcon_default = ForwardRef27;
+var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(UserPlusIcon);
+var UserPlusIcon_default = ForwardRef27;
 
-// node_modules/@heroicons/react/24/solid/esm/ArrowsRightLeftIcon.js
+// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
 var React38 = __toESM(require_react19(), 1);
-function ArrowsRightLeftIcon2({
+function XMarkIcon({
   title,
   titleId,
   ...props2
 }, svgRef) {
   return /* @__PURE__ */ React38.createElement("svg", Object.assign({
     xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
     viewBox: "0 0 24 24",
-    fill: "currentColor",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
     "aria-hidden": "true",
     "data-slot": "icon",
     ref: svgRef,
@@ -82872,17 +82914,17 @@ function ArrowsRightLeftIcon2({
   }, props2), title ? /* @__PURE__ */ React38.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React38.createElement("path", {
-    fillRule: "evenodd",
-    d: "M15.97 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06l3.22-3.22H7.5a.75.75 0 0 1 0-1.5h11.69l-3.22-3.22a.75.75 0 0 1 0-1.06Zm-7.94 9a.75.75 0 0 1 0 1.06l-3.22 3.22H16.5a.75.75 0 0 1 0 1.5H4.81l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 0Z",
-    clipRule: "evenodd"
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M6 18 18 6M6 6l12 12"
   }));
 }
-var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(ArrowsRightLeftIcon2);
-var ArrowsRightLeftIcon_default2 = ForwardRef28;
+var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(XMarkIcon);
+var XMarkIcon_default = ForwardRef28;
 
-// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
+// node_modules/@heroicons/react/24/solid/esm/ArrowsRightLeftIcon.js
 var React39 = __toESM(require_react19(), 1);
-function BoltIcon2({
+function ArrowsRightLeftIcon2({
   title,
   titleId,
   ...props2
@@ -82899,16 +82941,16 @@ function BoltIcon2({
     id: titleId
   }, title) : null, /* @__PURE__ */ React39.createElement("path", {
     fillRule: "evenodd",
-    d: "M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z",
+    d: "M15.97 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06l3.22-3.22H7.5a.75.75 0 0 1 0-1.5h11.69l-3.22-3.22a.75.75 0 0 1 0-1.06Zm-7.94 9a.75.75 0 0 1 0 1.06l-3.22 3.22H16.5a.75.75 0 0 1 0 1.5H4.81l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 0Z",
     clipRule: "evenodd"
   }));
 }
-var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(BoltIcon2);
-var BoltIcon_default2 = ForwardRef29;
+var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(ArrowsRightLeftIcon2);
+var ArrowsRightLeftIcon_default2 = ForwardRef29;
 
-// node_modules/@heroicons/react/24/solid/esm/DocumentTextIcon.js
+// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
 var React40 = __toESM(require_react19(), 1);
-function DocumentTextIcon2({
+function BoltIcon2({
   title,
   titleId,
   ...props2
@@ -82925,18 +82967,16 @@ function DocumentTextIcon2({
     id: titleId
   }, title) : null, /* @__PURE__ */ React40.createElement("path", {
     fillRule: "evenodd",
-    d: "M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z",
+    d: "M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z",
     clipRule: "evenodd"
-  }), /* @__PURE__ */ React40.createElement("path", {
-    d: "M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"
   }));
 }
-var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(DocumentTextIcon2);
-var DocumentTextIcon_default2 = ForwardRef30;
+var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(BoltIcon2);
+var BoltIcon_default2 = ForwardRef30;
 
-// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+// node_modules/@heroicons/react/24/solid/esm/DocumentTextIcon.js
 var React41 = __toESM(require_react19(), 1);
-function InformationCircleIcon2({
+function DocumentTextIcon2({
   title,
   titleId,
   ...props2
@@ -82953,16 +82993,18 @@ function InformationCircleIcon2({
     id: titleId
   }, title) : null, /* @__PURE__ */ React41.createElement("path", {
     fillRule: "evenodd",
-    d: "M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
+    d: "M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z",
     clipRule: "evenodd"
+  }), /* @__PURE__ */ React41.createElement("path", {
+    d: "M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"
   }));
 }
-var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(InformationCircleIcon2);
-var InformationCircleIcon_default2 = ForwardRef31;
+var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(DocumentTextIcon2);
+var DocumentTextIcon_default2 = ForwardRef31;
 
-// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
 var React42 = __toESM(require_react19(), 1);
-function PuzzlePieceIcon2({
+function InformationCircleIcon2({
   title,
   titleId,
   ...props2
@@ -82978,15 +83020,17 @@ function PuzzlePieceIcon2({
   }, props2), title ? /* @__PURE__ */ React42.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React42.createElement("path", {
-    d: "M11.25 5.337c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.036 1.007-1.875 2.25-1.875S15 2.34 15 3.375c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959 0 .332.278.598.61.578 1.91-.114 3.79-.342 5.632-.676a.75.75 0 0 1 .878.645 49.17 49.17 0 0 1 .376 5.452.657.657 0 0 1-.66.664c-.354 0-.675-.186-.958-.401a1.647 1.647 0 0 0-1.003-.349c-1.035 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401.31 0 .557.262.534.571a48.774 48.774 0 0 1-.595 4.845.75.75 0 0 1-.61.61c-1.82.317-3.673.533-5.555.642a.58.58 0 0 1-.611-.581c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.035-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959a.641.641 0 0 1-.658.643 49.118 49.118 0 0 1-4.708-.36.75.75 0 0 1-.645-.878c.293-1.614.504-3.257.629-4.924A.53.53 0 0 0 5.337 15c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.036 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.369 0 .713.128 1.003.349.283.215.604.401.959.401a.656.656 0 0 0 .659-.663 47.703 47.703 0 0 0-.31-4.82.75.75 0 0 1 .83-.832c1.343.155 2.703.254 4.077.294a.64.64 0 0 0 .657-.642Z"
+    fillRule: "evenodd",
+    d: "M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
+    clipRule: "evenodd"
   }));
 }
-var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(PuzzlePieceIcon2);
-var PuzzlePieceIcon_default2 = ForwardRef32;
+var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(InformationCircleIcon2);
+var InformationCircleIcon_default2 = ForwardRef32;
 
-// node_modules/@heroicons/react/24/solid/esm/SparklesIcon.js
+// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
 var React43 = __toESM(require_react19(), 1);
-function SparklesIcon2({
+function PuzzlePieceIcon2({
   title,
   titleId,
   ...props2
@@ -83002,13 +83046,37 @@ function SparklesIcon2({
   }, props2), title ? /* @__PURE__ */ React43.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React43.createElement("path", {
+    d: "M11.25 5.337c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.036 1.007-1.875 2.25-1.875S15 2.34 15 3.375c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959 0 .332.278.598.61.578 1.91-.114 3.79-.342 5.632-.676a.75.75 0 0 1 .878.645 49.17 49.17 0 0 1 .376 5.452.657.657 0 0 1-.66.664c-.354 0-.675-.186-.958-.401a1.647 1.647 0 0 0-1.003-.349c-1.035 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401.31 0 .557.262.534.571a48.774 48.774 0 0 1-.595 4.845.75.75 0 0 1-.61.61c-1.82.317-3.673.533-5.555.642a.58.58 0 0 1-.611-.581c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.035-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959a.641.641 0 0 1-.658.643 49.118 49.118 0 0 1-4.708-.36.75.75 0 0 1-.645-.878c.293-1.614.504-3.257.629-4.924A.53.53 0 0 0 5.337 15c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.036 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.369 0 .713.128 1.003.349.283.215.604.401.959.401a.656.656 0 0 0 .659-.663 47.703 47.703 0 0 0-.31-4.82.75.75 0 0 1 .83-.832c1.343.155 2.703.254 4.077.294a.64.64 0 0 0 .657-.642Z"
+  }));
+}
+var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(PuzzlePieceIcon2);
+var PuzzlePieceIcon_default2 = ForwardRef33;
+
+// node_modules/@heroicons/react/24/solid/esm/SparklesIcon.js
+var React44 = __toESM(require_react19(), 1);
+function SparklesIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React44.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React44.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React44.createElement("path", {
     fillRule: "evenodd",
     d: "M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z",
     clipRule: "evenodd"
   }));
 }
-var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(SparklesIcon2);
-var SparklesIcon_default2 = ForwardRef33;
+var ForwardRef34 = /* @__PURE__ */ React44.forwardRef(SparklesIcon2);
+var SparklesIcon_default2 = ForwardRef34;
 
 // src/client/pelicanAssets.ts
 var PELICAN_HTML = {
@@ -86010,17 +86078,3042 @@ var PELICAN_HTML = {
 };
 
 // src/client/MagpieView.tsx
+var import_react135 = __toESM(require_react19(), 1);
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+var import_react133 = __toESM(require_react19(), 1);
+init_stylex();
+init_tokens_stylex();
+init_tokens_stylex();
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlContext.js
 var import_react127 = __toESM(require_react19(), 1);
+init_layerScopedContext();
+var SegmentedControlContext = createLayerScopedContext("SegmentedControlContext", 1, null);
+SegmentedControlContext.displayName = "SegmentedControlContext";
+function useSegmentedControlContext() {
+  const ctx = (0, import_react127.use)(SegmentedControlContext);
+  if (ctx == null) {
+    throw new Error("useSegmentedControlContext must be used within SegmentedControl. Wrap your SegmentedControlItem in <SegmentedControl>.");
+  }
+  return ctx;
+}
+
+// node_modules/@astryxdesign/core/dist/privateAttributes/segmentDisabled.stylex.js
+var SEGMENT_DISABLED = "data-astryx-segment-disabled";
+function segmentDisabledProps(isDisabled2) {
+  return isDisabled2 ? {
+    [SEGMENT_DISABLED]: ""
+  } : {};
+}
+function isSegmentDisabledOnItsOwn(segment) {
+  return segment.hasAttribute(SEGMENT_DISABLED);
+}
+
+// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+var import_react129 = __toESM(require_react19(), 1);
+init_stylex();
+
+// node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
+var import_react128 = __toESM(require_react19(), 1);
+init_stylex();
+init_isApplePlatform();
+init_themeProps();
+init_tokens_stylex();
+init_tokens_stylex();
+init_useComponentTranslator();
+
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Kbd/Kbd.generated.js
+var english24 = {
+  "@astryx.kbd.key.alt": "Alt",
+  "@astryx.kbd.key.altShort": "Alt",
+  "@astryx.kbd.key.backspace": "Backspace",
+  "@astryx.kbd.key.command": "Command",
+  "@astryx.kbd.key.control": "Control",
+  "@astryx.kbd.key.controlShort": "Ctrl",
+  "@astryx.kbd.key.down": "Down arrow",
+  "@astryx.kbd.key.enter": "Enter",
+  "@astryx.kbd.key.escape": "Escape",
+  "@astryx.kbd.key.escapeShort": "Esc",
+  "@astryx.kbd.key.left": "Left arrow",
+  "@astryx.kbd.key.plus": "Plus",
+  "@astryx.kbd.key.right": "Right arrow",
+  "@astryx.kbd.key.shift": "Shift",
+  "@astryx.kbd.key.shiftShort": "Shift",
+  "@astryx.kbd.key.tab": "Tab",
+  "@astryx.kbd.key.up": "Up arrow",
+  "@astryx.kbd.key.windowsShort": "Win",
+  "@astryx.kbd.shortcut": "{shortcut} + {key}"
+};
+var Kbd_generated_default = english24;
+
+// node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
+var import_jsx_runtime65 = __toESM(require_jsx_runtime(), 1);
+registerEnglishFallback(Kbd_generated_default);
+var styles48 = {
+  wrapper: {
+    k1xSpc: "x3nfvp2",
+    kGNEyG: "x6s0dn4",
+    kOIVth: "xzye2dw",
+    kmuXW: "x2lah0s",
+    $$css: true
+  }
+};
+var KEY_DISPLAY = /* @__PURE__ */ new Map([
+  ["enter", "\u21B5"],
+  // ↵
+  ["backspace", "\u232B"],
+  // ⌫
+  ["tab", "\u21E5"],
+  // ⇥
+  ["up", "\u2191"],
+  ["down", "\u2193"],
+  ["left", "\u2190"],
+  ["right", "\u2192"],
+  ["plus", "+"]
+]);
+var APPLE_MODIFIER_DISPLAY = /* @__PURE__ */ new Map([
+  ["mod", "\u2318"],
+  // ⌘
+  ["meta", "\u2318"],
+  // ⌘ — the Command key
+  ["ctrl", "\u2303"],
+  // ⌃
+  ["alt", "\u2325"],
+  // ⌥
+  ["shift", "\u21E7"]
+  // ⇧
+]);
+var MODIFIER_SHORT_TEXT = /* @__PURE__ */ new Map([["mod", "@astryx.kbd.key.controlShort"], ["ctrl", "@astryx.kbd.key.controlShort"], ["alt", "@astryx.kbd.key.altShort"], ["shift", "@astryx.kbd.key.shiftShort"], ["meta", "@astryx.kbd.key.windowsShort"]]);
+var KBD_KEY_ALIASES = /* @__PURE__ */ new Map([["esc", "escape"], ["return", "enter"]]);
+function getKeyDisplay(key, isMac, t) {
+  const appleSymbol = isMac ? APPLE_MODIFIER_DISPLAY.get(key) : void 0;
+  if (appleSymbol != null) {
+    return appleSymbol;
+  }
+  const shortText = isMac ? void 0 : MODIFIER_SHORT_TEXT.get(key);
+  if (shortText != null) {
+    return t(shortText);
+  }
+  if (key === "escape") {
+    return t("@astryx.kbd.key.escapeShort");
+  }
+  return KEY_DISPLAY.get(key) ?? key.toUpperCase();
+}
+var KEY_LABEL = /* @__PURE__ */ new Map([["ctrl", "@astryx.kbd.key.control"], ["alt", "@astryx.kbd.key.alt"], ["shift", "@astryx.kbd.key.shift"], ["enter", "@astryx.kbd.key.enter"], ["backspace", "@astryx.kbd.key.backspace"], ["escape", "@astryx.kbd.key.escape"], ["tab", "@astryx.kbd.key.tab"], ["up", "@astryx.kbd.key.up"], ["down", "@astryx.kbd.key.down"], ["left", "@astryx.kbd.key.left"], ["right", "@astryx.kbd.key.right"], ["plus", "@astryx.kbd.key.plus"]]);
+function getKeyLabel(key, isMac, t) {
+  if (key === "mod") {
+    return t(isMac ? "@astryx.kbd.key.command" : "@astryx.kbd.key.control");
+  }
+  const labelKey = KEY_LABEL.get(key);
+  return labelKey ? t(labelKey) : key.toUpperCase();
+}
+function subscribeToPlatformChanges() {
+  return () => {
+  };
+}
+function getServerPlatformSnapshot() {
+  return false;
+}
+function Kbd({
+  keys,
+  ref,
+  xstyle,
+  className,
+  style,
+  ...rest
+}) {
+  if (false) {
+    throw devPropError("Kbd", "keys", 'must be a string of keys joined by "+", for example <Kbd keys="mod+k" />. Kbd does not read children.');
+  }
+  const t = useComponentTranslator();
+  const isMac = (0, import_react128.useSyncExternalStore)(subscribeToPlatformChanges, isApplePlatform, getServerPlatformSnapshot);
+  const keyOccurrences = /* @__PURE__ */ new Map();
+  const parts = keys.split("+").map((key) => key.trim().toLowerCase()).map((sourceKey) => {
+    const occurrence = keyOccurrences.get(sourceKey) ?? 0;
+    keyOccurrences.set(sourceKey, occurrence + 1);
+    return {
+      key: KBD_KEY_ALIASES.get(sourceKey) ?? sourceKey,
+      reactKey: `${sourceKey}:${occurrence}`
+    };
+  });
+  const accessibleName = parts.map(({
+    key
+  }) => getKeyLabel(key, isMac, t)).reduce((shortcut, key, index) => index === 0 ? key : t("@astryx.kbd.shortcut", {
+    shortcut,
+    key
+  }), "");
+  return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("span", {
+    ...rest,
+    ref,
+    role: "img",
+    "aria-label": accessibleName,
+    ...mergeProps(themeProps("kbd"), props(styles48.wrapper, xstyle), className, style),
+    children: parts.map(({
+      key,
+      reactKey
+    }) => /* @__PURE__ */ (0, import_jsx_runtime65.jsx)("kbd", {
+      "aria-hidden": "true",
+      ...mergeProps(themeProps("kbd-key"), {
+        className: "x3nfvp2 x6s0dn4 xl56j7k x16asifk x1grt7ep x1tn5z8q x7a5moj xx3sua9 x17x4s8c xlxy82 x1q0q8m5 xib2hle x1tgivj0 x9ynric x141an7d x1e4wzip x1ltkj2j x87ps6o"
+      }),
+      children: getKeyDisplay(key, isMac, t)
+    }, reactKey))
+  });
+}
+Kbd.displayName = "Kbd";
+
+// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+init_useLayer();
+init_useLayerDismissal();
+init_useComponentTranslator();
+
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useKeyboardHint.generated.js
+var english25 = {
+  "@astryx.keyboardHint.toNavigate": "to navigate"
+};
+var useKeyboardHint_generated_default = english25;
+
+// node_modules/@astryxdesign/core/dist/hooks/anchoredHint.js
+init_tokens_stylex();
+init_tokens_stylex();
+init_reducedMotion_stylex2();
+init_reducedMotion_stylex2();
+init_layerViewportInset_stylex();
+init_layerViewportInset_stylex();
+var styles49 = {
+  hint: {
+    kVAEAm: "xixxii4",
+    kogj98: "x1ghz6dp",
+    kMzoRj: "xc342km",
+    ksu8eU: "xng3xce",
+    kWkggS: "x1prclbq",
+    kaIpWk: "xh6dtrn",
+    kGVxlE: "x1i5ehqx",
+    kLKAdn: "xfsso4q",
+    kGO01o: "xy143xn",
+    kZCmMZ: "x12gdq22",
+    kwRFfy: "x1djylfy",
+    kGuDYH: "x141an7d",
+    kLWn49: "x1ltkj2j",
+    kMwMTN: "xv1l7n4",
+    khDVqt: "xuxw1ft",
+    kSiTet: "xg01cxk xofkqq2",
+    k1ekBW: "xsm4mo9",
+    kIyJzY: "x1otvzu6 xffrok0 xuh6ohu",
+    kzIqYQ: "xd00j3c",
+    $$css: true
+  },
+  anchored: {
+    k87sOh: "xf7da97",
+    kLqNvP: "xjlsgp1",
+    kt4wiu: "xtijo5x",
+    kFhvOy: "x1gwycqp",
+    kzqmXN: "xezivpi",
+    keoZOQ: "xtbrsbv",
+    k71WvV: "x144kxal",
+    $$css: true
+  },
+  passive: {
+    kfzvcC: "x47corl",
+    $$css: true
+  },
+  keys: {
+    k1xSpc: "x3nfvp2",
+    kGNEyG: "x6s0dn4",
+    kOIVth: "xzye2dw",
+    $$css: true
+  },
+  label: {
+    keTefX: "x11g1kdw",
+    $$css: true
+  }
+};
+var anchoredHintStyles = {
+  keys: styles49.keys,
+  label: styles49.label
+};
+function renderAnchoredHint(layer, content, {
+  isInteractive = false
+} = {}) {
+  return layer.render(content, {
+    positioning: "custom",
+    // A popover exposes a group even when its content is aria-hidden.
+    role: isInteractive ? void 0 : "none",
+    xstyle: [styles49.hint, styles49.anchored, !isInteractive && styles49.passive]
+  });
+}
+
+// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+init_useIsomorphicLayoutEffect();
+var import_jsx_runtime66 = __toESM(require_jsx_runtime(), 1);
+registerEnglishFallback(useKeyboardHint_generated_default);
+var ARROW_KEYS = /* @__PURE__ */ new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"]);
+var ARROW_HINT_KEYS = {
+  horizontal: ["left", "right"],
+  vertical: ["up", "down"],
+  both: ["left", "right", "up", "down"]
+};
+function useKeyboardHint(options = {}) {
+  const {
+    orientation = "horizontal",
+    dismissAfterMs,
+    isEnabled = true
+  } = options;
+  const t = useComponentTranslator();
+  const timeoutRef = (0, import_react129.useRef)(null);
+  const dismissedRef = (0, import_react129.useRef)(false);
+  const isVisibleRef = (0, import_react129.useRef)(false);
+  const anchorRef = (0, import_react129.useRef)(null);
+  const layerAnchorRef = (0, import_react129.useRef)(() => {
+  });
+  const clearDismissTimeout = (0, import_react129.useCallback)(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, []);
+  const [isShowing, setIsShowing] = (0, import_react129.useState)(false);
+  const handleLayerShow = (0, import_react129.useCallback)(() => {
+    isVisibleRef.current = true;
+  }, []);
+  const handleLayerHide = (0, import_react129.useCallback)(() => {
+    isVisibleRef.current = false;
+    setIsShowing(false);
+    clearDismissTimeout();
+  }, [clearDismissTimeout]);
+  const layer = useLayerInternal({
+    mode: "context",
+    onShow: handleLayerShow,
+    onHide: handleLayerHide,
+    getInvoker: noInvoker
+  });
+  layerAnchorRef.current = layer.ref;
+  const dismiss = (0, import_react129.useCallback)(() => {
+    dismissedRef.current = true;
+    clearDismissTimeout();
+    layer.hide();
+    isVisibleRef.current = false;
+  }, [clearDismissTimeout, layer]);
+  useIsomorphicLayoutEffect(() => {
+    if (!isEnabled && layer.isOpen) {
+      dismiss();
+    }
+  }, [dismiss, isEnabled, layer.isOpen]);
+  const show = (0, import_react129.useCallback)((anchor) => {
+    if (dismissedRef.current || !isEnabled) {
+      return;
+    }
+    anchorRef.current = anchor;
+    layerAnchorRef.current(anchor);
+    setIsShowing(true);
+    layer.show();
+    clearDismissTimeout();
+    if (dismissAfterMs != null) {
+      timeoutRef.current = setTimeout(() => {
+        dismiss();
+      }, dismissAfterMs);
+    }
+  }, [clearDismissTimeout, dismiss, dismissAfterMs, isEnabled, layer]);
+  useLayerDismissal({
+    isActive: isShowing,
+    isPresent: () => isVisibleRef.current,
+    onDismiss: dismiss,
+    getContainer: () => anchorRef.current
+  });
+  (0, import_react129.useEffect)(() => () => {
+    clearDismissTimeout();
+    layerAnchorRef.current(null);
+  }, [clearDismissTimeout]);
+  const onFocus = (0, import_react129.useCallback)((e) => {
+    if (dismissedRef.current || !isEnabled) {
+      return;
+    }
+    const target = e.target;
+    if (!target.matches(":focus-visible")) {
+      return;
+    }
+    const container2 = e.currentTarget;
+    if (!container2.contains(target)) {
+      return;
+    }
+    if (e.relatedTarget instanceof Node && container2.contains(e.relatedTarget)) {
+      return;
+    }
+    show(target);
+  }, [show, isEnabled]);
+  const onBlur2 = (0, import_react129.useCallback)((e) => {
+    if (!isVisibleRef.current) {
+      return;
+    }
+    const container2 = e.currentTarget;
+    if (e.relatedTarget instanceof Node && container2.contains(e.relatedTarget)) {
+      if (!dismissedRef.current && e.relatedTarget instanceof HTMLElement) {
+        layerAnchorRef.current(e.relatedTarget);
+      }
+      return;
+    }
+    dismiss();
+  }, [dismiss]);
+  const onKeyDown2 = (0, import_react129.useCallback)((e) => {
+    if (!isVisibleRef.current) {
+      return;
+    }
+    if (ARROW_KEYS.has(e.key)) {
+      dismiss();
+    }
+  }, [dismiss]);
+  const arrowContent = /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("span", {
+    ...props(anchoredHintStyles.keys),
+    children: ARROW_HINT_KEYS[orientation].map((key) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Kbd, {
+      keys: key
+    }, key))
+  });
+  const hintElement = renderAnchoredHint(layer, /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)("span", {
+    "aria-hidden": "true",
+    children: [arrowContent, /* @__PURE__ */ (0, import_jsx_runtime66.jsx)("span", {
+      ...props(anchoredHintStyles.label),
+      children: t("@astryx.keyboardHint.toNavigate")
+    })]
+  }));
+  return {
+    hintElement,
+    onFocus,
+    onBlur: onBlur2,
+    onKeyDown: onKeyDown2
+  };
+}
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+init_disabledInteraction();
+init_SizeContext();
+init_themeProps();
+init_useMergedRefs();
+init_touchPresentation();
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+var import_react132 = __toESM(require_react19(), 1);
+init_animator();
+
+// node_modules/@astryxdesign/core/dist/motion/uikit/segmented.js
+init_roles();
+var segmentedControl = {
+  /**
+   * The selection indicator's slide from the old segment to the new one,
+   * after a tap or a programmatic change. Its response is 0.40 s and its
+   * damping ratio 0.85. That gives about 1.25 pt of overshoot on a 200 pt
+   * move, settled by about 0.6 s. The width follows the same spring when the
+   * segments differ in width.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, UIViewSpringAnimationBehavior read on the lens position
+   *   for a tap and a programmatic set (dampingRatio 0.85, response 0.40,
+   *   tracking off), Oct 23 2026
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, per-frame log of the lens's presentation position and
+   *   velocity (method C) for a tap, a programmatic set and an animated set,
+   *   least-squares spring fit (response 0.395 / 0.405 / 0.400 s, damping
+   *   ratio 0.855 / 0.845 / 0.850, rms at most 0.65 pt over 200 pt),
+   *   Oct 23 2026
+   */
+  selectionSpring: {
+    response: 0.4,
+    dampingRatio: 0.85
+  },
+  /**
+   * How far past the first or last segment's center the lens follows a
+   * dragging finger, in pt. Beyond that, the lens stays put while the finger
+   * goes on.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, a drag 60 pt past the last segment: the lens stops about
+   *   11 pt past its center (312 vs 301), Oct 23 2026
+   */
+  dragOvershoot: 11,
+  /**
+   * How much a finger's press on the selected segment grows the lens, in pt
+   * (width, height). The growth is the same at every control size.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, per-frame lens bounds of a held selected segment:
+   *   96 × 27 to 120 × 43 (three segments), 71 × 27 to 95 × 43 (four
+   *   segments), 126 × 40 to 150 × 56 (a 390 × 44 control), Oct 23 2026
+   */
+  liftGrowth: [24, 16],
+  /**
+   * The lens growing by `liftGrowth` under a finger that presses the
+   * selected segment, and shrinking back after the release. It is critically
+   * damped and reaches 99 % in about 0.27 s.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, UIViewSpringAnimationBehaviorSettings read on the lens
+   *   while it lifts and settles (dampingRatio 1.0, response 0.25),
+   *   Oct 23 2026
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, per-frame lens bounds of a 600 ms hold of the selected
+   *   segment, spring fit with (1.0, 0.25): lift rms 0.16 pt (width) and
+   *   0.13 pt (height), settle rms 0.05 pt and 0.03 pt, each starting about
+   *   16 ms after the touch event, Nov 2 2026
+   */
+  lift: {
+    response: 0.25,
+    dampingRatio: 1
+  }
+};
+function registerSegmentedTable() {
+  registerMotionTable("segmented", segmentedControl, {
+    roles: ["selectionSpring", "lift"]
+  });
+}
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+init_springs();
+init_useIsomorphicLayoutEffect();
+init_sharedResizeObserver();
+
+// node_modules/@astryxdesign/core/dist/privateAttributes/segmentTitle.stylex.js
+var SEGMENT_TITLE = "data-astryx-segment-title";
+var segmentTitleProps = {
+  [SEGMENT_TITLE]: ""
+};
+function titleOfSegment(segment) {
+  return segment.querySelector(`[${SEGMENT_TITLE}]`);
+}
+
+// node_modules/@astryxdesign/core/dist/motion/progress.js
+var STEP2 = 1e-4;
+function mapProgress(driver, f) {
+  return {
+    duration: driver.duration,
+    at: (t) => f(driver.at(t)),
+    velocity: (t) => {
+      const value = driver.at(t);
+      return (f(value + STEP2) - f(value - STEP2)) / (2 * STEP2) * driver.velocity(t);
+    }
+  };
+}
+function mapRange(input, output, {
+  clamp: clamp4 = true
+} = {}) {
+  const [a, b] = input;
+  const [c, d] = output;
+  return (x) => {
+    let t = a === b ? x < a ? 0 : 1 : (x - a) / (b - a);
+    if (clamp4) {
+      t = Math.min(1, Math.max(0, t));
+    }
+    return t === 0 ? c : t === 1 ? d : c + (d - c) * t;
+  };
+}
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+init_themeTiming();
+init_tokens_stylex();
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
+var import_react131 = __toESM(require_react19(), 1);
+init_PanGestureRecognizer();
+init_useGestureRecognizer();
+
+// node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
+var import_react130 = __toESM(require_react19(), 1);
+init_useIsomorphicLayoutEffect();
+init_gestures();
+init_GestureHost();
+
+// node_modules/@astryxdesign/core/dist/gestures/PressTracker.js
+init_gestures();
+init_timing();
+init_inputAge();
+init_geometry();
+var PRESS = UIKIT_PRESS;
+var PRESS_PROFILES = {
+  /** UIControl: same-frame highlight outside scrollers, 70 pt tracking. */
+  control: {
+    highlightDelay: "inScrollers",
+    quickTapFlash: PRESS.quickTapFlash.value,
+    // The shared press styles release every surface on the deselect clock
+    // until a control runs its own release (UIButton's 250 ms), so a
+    // painter's `fading` never outlasts the fade it shows.
+    releaseMs: press.highlightOutMs
+  },
+  /**
+   * A table or collection cell: inside a scroll view it highlights after the
+   * content-touch delay, outside one at once (AST-094 FR11: the delay applies
+   * only inside scroll views); cancelled by the scroll.
+   */
+  cell: {
+    highlightDelay: "inScrollers",
+    cancelTravel: UIKIT_PAN.hysteresis.value,
+    quickTapFlash: 0,
+    releaseMs: press.highlightOutMs
+  }
+};
+function vetoesSingleTap(recognizer) {
+  if (recognizer.kind !== "tap") {
+    return false;
+  }
+  const tap = recognizer;
+  return tap.numberOfTapsRequired === 1 && tap.numberOfTouchesRequired === 1;
+}
+function createPressTracker(options) {
+  let isKept = false;
+  let touchId = null;
+  let bounds = null;
+  let highlightTimer = null;
+  let flashTimer = null;
+  let isPendingDead = false;
+  const state3 = {
+    isHighlighted: false,
+    isTracking: false,
+    isTouchInside: false
+  };
+  const contains = (touch) => {
+    if (bounds == null) {
+      return true;
+    }
+    const margin = tracker.trackingExpansion;
+    return touch.x >= bounds.left - margin && touch.x <= bounds.right + margin && touch.y >= bounds.top - margin && touch.y <= bounds.bottom + margin;
+  };
+  const emit = (event, touch) => {
+    options.onControlEvent?.(event, touch);
+  };
+  const setHighlighted = (value) => {
+    if (value && touchId != null) {
+      isKept = true;
+    }
+    if (state3.isHighlighted === value) {
+      return;
+    }
+    state3.isHighlighted = value;
+    options.onHighlightChange?.(value);
+  };
+  const clearHighlightTimer = () => {
+    if (highlightTimer != null) {
+      clearTimeout(highlightTimer);
+      highlightTimer = null;
+    }
+  };
+  const clearFlash = () => {
+    if (flashTimer != null) {
+      clearTimeout(flashTimer);
+      flashTimer = null;
+    }
+  };
+  const finish2 = () => {
+    isKept = false;
+    touchId = null;
+    state3.isTracking = false;
+    state3.isTouchInside = false;
+    bounds = null;
+  };
+  const touchCancelled = (touch) => {
+    if (touch.id !== touchId) {
+      return;
+    }
+    isKept = false;
+    clearHighlightTimer();
+    emit("touchCancel", touch);
+    setHighlighted(false);
+    finish2();
+  };
+  const tracker = {
+    get isHighlighted() {
+      return state3.isHighlighted;
+    },
+    get isTracking() {
+      return state3.isTracking;
+    },
+    get isTouchInside() {
+      return state3.isTouchInside;
+    },
+    trackingExpansion: options.trackingExpansion ?? UIKIT_CONTROL.trackingExpansion.value,
+    isEnabled() {
+      return options.isEnabled?.() !== false;
+    },
+    holdsContextMenu(id) {
+      return options.holdsContextMenu?.(id) === true;
+    },
+    touchBegan(touch) {
+      if (touchId != null || options.isEnabled?.() === false || // The scroll brake is a finger's (`spec:AST-094` FR11, DEC-21).
+      touch.pointerType === "touch" && options.isBraking?.(touch) === true) {
+        return;
+      }
+      clearFlash();
+      touchId = touch.id;
+      bounds = options.getBounds();
+      state3.isTracking = true;
+      state3.isTouchInside = true;
+      isPendingDead = false;
+      emit("touchDown", touch);
+      const delay = options.highlightDelay ?? "inScrollers";
+      const delays = touch.pointerType === "touch" && (delay === "always" || delay === "inScrollers" && touch.scroll?.isInsideScroller === true);
+      if (delays) {
+        const wait = Math.max(0, PRESS.contentTouchDelay.value - msSinceInput(touch.time, touch.target));
+        highlightTimer = setTimeout(() => {
+          highlightTimer = null;
+          if (state3.isTouchInside) {
+            setHighlighted(true);
+          }
+        }, wait);
+      } else {
+        setHighlighted(true);
+      }
+    },
+    touchMoved(touch) {
+      if (touch.id !== touchId) {
+        return;
+      }
+      const cancelTravel = options.cancelTravel;
+      if (cancelTravel != null && travel(touch) > cancelTravel) {
+        touchCancelled(touch);
+        return;
+      }
+      if (highlightTimer != null && travel(touch) > PRESS.slop.value) {
+        clearTimeout(highlightTimer);
+        highlightTimer = null;
+        isPendingDead = true;
+      }
+      const inside = contains(touch);
+      if (inside !== state3.isTouchInside) {
+        state3.isTouchInside = inside;
+        emit(inside ? "touchDragEnter" : "touchDragExit", touch);
+        if (highlightTimer == null && !isPendingDead) {
+          setHighlighted(inside);
+        }
+      }
+      emit(inside ? "touchDragInside" : "touchDragOutside", touch);
+    },
+    touchEnded(touch) {
+      if (touch.id !== touchId) {
+        return;
+      }
+      isKept = false;
+      const inside = contains(touch);
+      const wasPending = highlightTimer != null;
+      clearHighlightTimer();
+      emit(inside ? "touchUpInside" : "touchUpOutside", touch);
+      const flash = options.quickTapFlash ?? PRESS.quickTapFlash.value;
+      if (wasPending && inside) {
+        setHighlighted(true);
+        if (flash > 0) {
+          flashTimer = setTimeout(() => {
+            flashTimer = null;
+            setHighlighted(false);
+          }, flash);
+        } else {
+          setHighlighted(false);
+        }
+      } else {
+        setHighlighted(false);
+      }
+      finish2();
+    },
+    touchCancelled,
+    allowsAncestorRecognizer(recognizer) {
+      const candidate = recognizer;
+      if (candidate.view != null && candidate.view === options.view) {
+        return true;
+      }
+      const vetoes = options.vetoesAncestorRecognizer ?? vetoesSingleTap;
+      return !vetoes(candidate);
+    },
+    dispose() {
+      clearHighlightTimer();
+      clearFlash();
+      setHighlighted(false);
+      finish2();
+    },
+    get selectionLock() {
+      return options.selectionLock;
+    }
+  };
+  if (options.keepsTouch === true) {
+    return Object.assign(tracker, {
+      keepsTouch: (id) => isKept && touchId === id
+    });
+  }
+  return tracker;
+}
+
+// node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
+init_useAttachment();
+init_gestureSync();
+function usePressTracker(ref, options = {}) {
+  const optionsRef = (0, import_react130.useRef)(options);
+  const isReleasingRef = (0, import_react130.useRef)(false);
+  const refRef = (0, import_react130.useRef)(ref);
+  useIsomorphicLayoutEffect(() => {
+    optionsRef.current = options;
+    refRef.current = ref;
+  });
+  const isUnmountedRef = useIsUnmountedRef();
+  const {
+    perEventPointer = false
+  } = options;
+  const [deliver2] = (0, import_react130.useState)(() => (call) => {
+    if (isReleasingRef.current || isUnmountedRef.current) {
+      return;
+    }
+    if (!isSyncingGestures()) {
+      call();
+      return;
+    }
+    queueMicrotask(() => {
+      if (!isUnmountedRef.current) {
+        call();
+      }
+    });
+  });
+  const [tracker] = (0, import_react130.useState)(() => createPressTracker({
+    getBounds: () => {
+      const element = refRef.current.current;
+      return element == null ? null : getGestureHost(element.ownerDocument).presentedRect(element);
+    },
+    get view() {
+      return refRef.current.current;
+    },
+    onControlEvent: (event, touch) => deliver2(() => optionsRef.current.onControlEvent?.(event, touch)),
+    onHighlightChange: (isHighlighted) => deliver2(() => optionsRef.current.onHighlightChange?.(isHighlighted)),
+    trackingExpansion: options.trackingExpansion,
+    get highlightDelay() {
+      return optionsRef.current.highlightDelay;
+    },
+    get cancelTravel() {
+      return optionsRef.current.cancelTravel;
+    },
+    get quickTapFlash() {
+      return optionsRef.current.quickTapFlash;
+    },
+    keepsTouch: options.keepsTouch,
+    get selectionLock() {
+      return optionsRef.current.selectionLock;
+    },
+    // The caller's veto, read on every touch, else the tracker's own.
+    vetoesAncestorRecognizer: (recognizer) => (optionsRef.current.vetoesAncestorRecognizer ?? vetoesSingleTap)(recognizer),
+    isEnabled: () => optionsRef.current.isEnabled?.() ?? true,
+    holdsContextMenu: (id) => optionsRef.current.holdsContextMenu?.(id) === true,
+    // The caller's brake, or the host's: a touch that stops a flick
+    // presses nothing, as a UIKit control in a decelerating scroll view.
+    isBraking: (touch) => {
+      const own = optionsRef.current.isBraking;
+      if (own != null) {
+        return own(touch);
+      }
+      const element = refRef.current.current;
+      return element != null && getGestureHost(element.ownerDocument).isScrollBraking(element);
+    }
+  }));
+  const {
+    trackingExpansion
+  } = options;
+  useIsomorphicLayoutEffect(() => {
+    tracker.trackingExpansion = trackingExpansion ?? UIKIT_CONTROL.trackingExpansion.value;
+  }, [tracker, trackingExpansion]);
+  const attachment = (0, import_react130.useMemo)(() => ({
+    tracker,
+    perEventPointer
+  }), [tracker, perEventPointer]);
+  useAttachment(ref, (element) => {
+    const detach = getGestureHost(element.ownerDocument).attachConsumer(element, attachment.tracker, {
+      perEventPointer: attachment.perEventPointer
+    });
+    return () => {
+      isReleasingRef.current = true;
+      try {
+        detach();
+        tracker.dispose();
+      } finally {
+        isReleasingRef.current = false;
+      }
+    };
+  }, attachment);
+  useIsomorphicLayoutEffect(() => {
+    const element = refRef.current.current;
+    isReleasingRef.current = true;
+    try {
+      if (tracker.isTracking && !(optionsRef.current.isEnabled?.() ?? true)) {
+        tracker.dispose();
+      }
+      if (element != null) {
+        syncingGestures(() => getGestureHost(element.ownerDocument).update(element));
+      }
+    } finally {
+      isReleasingRef.current = false;
+    }
+  });
+  return tracker;
+}
+
+// node_modules/@astryxdesign/core/dist/hooks/actionGroupTracker.js
+init_browserClickWait();
+init_clickGuard();
+init_inputStream();
+init_pressFeedback();
+var DISABLED_SELECTOR = ':disabled, [aria-disabled="true"]';
+function measureActions(roots, itemSelector, isItem) {
+  const targets2 = [];
+  for (const root of roots) {
+    if (root == null) {
+      continue;
+    }
+    for (const element of root.querySelectorAll(itemSelector)) {
+      if (element.matches(DISABLED_SELECTOR) || isItem?.(element) === false) {
+        continue;
+      }
+      const {
+        left,
+        top,
+        right,
+        bottom
+      } = element.getBoundingClientRect();
+      targets2.push({
+        element,
+        left,
+        top,
+        right,
+        bottom
+      });
+    }
+  }
+  return targets2;
+}
+function measureBand(roots) {
+  let band = null;
+  for (const root of roots) {
+    if (root == null) {
+      continue;
+    }
+    const rect = root.getBoundingClientRect();
+    if (band == null) {
+      band = {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        view: root.ownerDocument.defaultView
+      };
+    } else {
+      band.left = Math.min(band.left, rect.left);
+      band.top = Math.min(band.top, rect.top);
+      band.right = Math.max(band.right, rect.right);
+      band.bottom = Math.max(band.bottom, rect.bottom);
+    }
+  }
+  return band;
+}
+function onCenterLine(band, axis, x, y) {
+  const clamp4 = (value, low, high) => Math.min(Math.max(value, low), high);
+  return axis === "x" ? [clamp4(x, band.left, band.right), (band.top + band.bottom) / 2] : [(band.left + band.right) / 2, clamp4(y, band.top, band.bottom)];
+}
+function createActionGroupTracker(getOptions) {
+  let actions = [];
+  let highlighted = null;
+  let beganOn = null;
+  let landedOn2 = null;
+  let isTracking = false;
+  let isInert = false;
+  let lastX = 0;
+  let lastY = 0;
+  const fades = /* @__PURE__ */ new Map();
+  let band = null;
+  let stopEscape = null;
+  const paints = (element) => {
+    const option = getOptions().paintsHighlight;
+    return typeof option === "function" ? option(element) : option !== false;
+  };
+  const clearFade = (element) => {
+    const fade = fades.get(element);
+    if (fade != null) {
+      clearTimeout(fade);
+      fades.delete(element);
+    }
+  };
+  const paint = (element) => {
+    if (!paints(element)) {
+      return;
+    }
+    clearFade(element);
+    element.setAttribute(PRESSED_ATTRIBUTE, "on");
+  };
+  const cut = (element) => {
+    if (!paints(element)) {
+      return;
+    }
+    clearFade(element);
+    element.removeAttribute(PRESSED_ATTRIBUTE);
+  };
+  const release2 = (element) => {
+    if (!paints(element)) {
+      return;
+    }
+    clearFade(element);
+    element.setAttribute(PRESSED_ATTRIBUTE, "fading");
+    fades.set(element, setTimeout(() => {
+      fades.delete(element);
+      if (element.getAttribute(PRESSED_ATTRIBUTE) === "fading") {
+        element.removeAttribute(PRESSED_ATTRIBUTE);
+      }
+    }, pressFadeMs(element)));
+  };
+  const highlight = (next) => {
+    if (next === highlighted) {
+      return;
+    }
+    const previous = highlighted;
+    if (previous != null) {
+      cut(previous);
+    }
+    highlighted = next;
+    if (next != null) {
+      paint(next);
+    }
+    getOptions().onHighlightChange?.(next, previous);
+  };
+  const measure2 = () => {
+    const {
+      roots,
+      itemSelector,
+      isItem
+    } = getOptions();
+    return measureActions(roots(), itemSelector, isItem);
+  };
+  const actionAt = (fingerX, fingerY) => {
+    const {
+      resolveTarget,
+      highlightExpansion: margin,
+      tracksAlong
+    } = getOptions();
+    const [x, y] = band == null || tracksAlong == null ? [fingerX, fingerY] : onCenterLine(band, tracksAlong, fingerX, fingerY);
+    if (resolveTarget != null) {
+      return actions.length === 0 ? null : resolveTarget(x, y, actions);
+    }
+    let first = null;
+    for (const action of actions) {
+      if (x >= action.left - margin && x <= action.right + margin && y >= action.top - margin && y <= action.bottom + margin) {
+        if (landedOn2 != null && action.element.contains(landedOn2)) {
+          return action.element;
+        }
+        first ??= action.element;
+      }
+    }
+    return first;
+  };
+  const reset = () => {
+    actions = [];
+    highlighted = null;
+    beganOn = null;
+    landedOn2 = null;
+    isTracking = false;
+    isInert = false;
+    band = null;
+    stopEscape?.();
+    stopEscape = null;
+  };
+  const cancel = () => {
+    const current = highlighted;
+    const wasTracking = isTracking;
+    reset();
+    if (current != null) {
+      cut(current);
+      if (wasTracking) {
+        getOptions().onHighlightChange?.(null, current);
+      }
+    }
+  };
+  const listenForEscape = (view2) => {
+    if (view2 == null) {
+      return;
+    }
+    stopEscape = subscribeInput(view2, "keydown", (event) => {
+      if (event.key === "Escape" && isTracking) {
+        event.preventDefault();
+        cancel();
+        getOptions().onCancel?.();
+      }
+    }, {
+      cancels: true
+    });
+  };
+  return {
+    begin(x, y, {
+      inert = false,
+      landed = null
+    } = {}) {
+      const previous = highlighted;
+      if (previous != null) {
+        cut(previous);
+      }
+      stopEscape?.();
+      stopEscape = null;
+      actions = inert ? [] : measure2();
+      const {
+        roots,
+        tracksAlong
+      } = getOptions();
+      band = inert || tracksAlong == null ? null : measureBand(roots());
+      if (band != null) {
+        listenForEscape(band.view);
+      }
+      highlighted = null;
+      isTracking = true;
+      isInert = inert;
+      landedOn2 = landed;
+      lastX = x;
+      lastY = y;
+      getOptions().onMove?.(x, y);
+      const target = actionAt(x, y);
+      beganOn = target;
+      if (target != null) {
+        highlighted = target;
+        paint(target);
+      }
+      if (target !== previous) {
+        getOptions().onHighlightChange?.(target, previous);
+      }
+    },
+    move(x, y) {
+      if (!isTracking) {
+        return;
+      }
+      lastX = x;
+      lastY = y;
+      getOptions().onMove?.(x, y);
+      highlight(actionAt(x, y));
+    },
+    end() {
+      const lifted = highlighted;
+      const wasTracking = isTracking;
+      reset();
+      if (!wasTracking || lifted == null) {
+        return null;
+      }
+      release2(lifted);
+      if (lifted.matches(DISABLED_SELECTOR)) {
+        return null;
+      }
+      const {
+        onActivate,
+        onActivated,
+        swallowsNativeClick
+      } = getOptions();
+      if (onActivate != null) {
+        onActivate(lifted);
+        if (swallowsNativeClick === true) {
+          armClickGuard(lifted.ownerDocument);
+        }
+      } else {
+        const cancelled = swallowsNativeClick === true ? clickForLift(lifted) : clickAndReport(lifted);
+        onActivated?.(lifted, cancelled);
+      }
+      return lifted;
+    },
+    cancel,
+    offsetBy(dx, dy) {
+      for (const box of band == null ? actions : [...actions, band]) {
+        box.left += dx;
+        box.right += dx;
+        box.top += dy;
+        box.bottom += dy;
+      }
+    },
+    remeasure() {
+      if (!isTracking || isInert) {
+        return;
+      }
+      actions = measure2();
+      if (band != null) {
+        band = measureBand(getOptions().roots()) ?? band;
+      }
+      highlight(actionAt(lastX, lastY));
+    },
+    get highlighted() {
+      return highlighted;
+    },
+    get beganOn() {
+      return beganOn;
+    },
+    get isTracking() {
+      return isTracking;
+    },
+    dispose() {
+      for (const [element, fade] of fades) {
+        clearTimeout(fade);
+        if (element.getAttribute(PRESSED_ATTRIBUTE) === "fading") {
+          element.removeAttribute(PRESSED_ATTRIBUTE);
+        }
+      }
+      fades.clear();
+      reset();
+    }
+  };
+}
+
+// node_modules/@astryxdesign/core/dist/gestures/selectionLock.js
+init_selectionLock();
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
+init_useIsomorphicLayoutEffect();
+init_browserClickWait();
+init_hitArea();
+init_clickGuard();
+init_pressFeedback();
+var DETACHED = {
+  current: null
+};
+function measureSegments(track) {
+  return Array.from(track.querySelectorAll(SEGMENT_SELECTOR), (element) => {
+    const rect = element.getBoundingClientRect();
+    return {
+      element,
+      left: rect.left,
+      right: rect.right,
+      top: rect.top,
+      bottom: rect.bottom,
+      band: {
+        left: rect.left - hitInset(element, "left"),
+        top: rect.top - hitInset(element, "top"),
+        right: rect.right + hitInset(element, "right"),
+        bottom: rect.bottom + hitInset(element, "bottom")
+      }
+    };
+  });
+}
+function hasNoLayout(segments) {
+  return segments.every(({
+    left,
+    right
+  }) => right - left <= 0);
+}
+function isDisabled(element) {
+  return element.hasAttribute("disabled") || element.getAttribute("aria-disabled") === "true";
+}
+function segmentTargetAt(x, segments) {
+  let best = null;
+  let distance2 = Infinity;
+  for (const segment of segments) {
+    const d = Math.max(segment.left - x, 0, x - segment.right);
+    if (d < distance2) {
+      distance2 = d;
+      best = segment;
+    }
+  }
+  return best != null && !isDisabled(best.element) ? best.element : null;
+}
+function liftTargetAt(x, y, area, segments, finger2 = {
+  x,
+  y
+}) {
+  const isInside = area.some((box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom);
+  if (!isInside) {
+    return null;
+  }
+  const holds2 = (box) => finger2.x >= box.left && finger2.x <= box.right && finger2.y >= box.top && finger2.y <= box.bottom;
+  const under = segments.find(({
+    left,
+    right,
+    top,
+    bottom
+  }) => top != null && bottom != null && holds2({
+    left,
+    right,
+    top,
+    bottom
+  })) ?? segments.find(({
+    band
+  }) => band != null && holds2(band));
+  if (under != null) {
+    return isDisabled(under.element) ? null : under.element;
+  }
+  return segmentTargetAt(x, segments);
+}
+var NO_AREA = [];
+function createSegmentLiftTarget(area, segments) {
+  let finger2 = null;
+  return {
+    onMove: (x, y) => {
+      finger2 = {
+        x,
+        y
+      };
+    },
+    resolveTarget: (x, y) => liftTargetAt(x, y, area(), segments(), finger2 ?? {
+      x,
+      y
+    })
+  };
+}
+function hitInset(element, side) {
+  const value = Number.parseFloat(element.style.getPropertyValue(HIT_INSET_PROPERTIES[side]));
+  return Number.isFinite(value) ? value : 0;
+}
+function measureLiftArea(track, segments) {
+  const {
+    left,
+    top,
+    right,
+    bottom
+  } = track.getBoundingClientRect();
+  return [{
+    left,
+    top,
+    right,
+    bottom
+  }, ...segments.map(({
+    element
+  }) => {
+    const box = element.getBoundingClientRect();
+    return {
+      left: box.left - hitInset(element, "left"),
+      top: box.top - hitInset(element, "top"),
+      right: box.right + hitInset(element, "right"),
+      bottom: box.bottom + hitInset(element, "bottom")
+    };
+  })];
+}
+function useSegmentedTouchTracking(trackRef, motion, isEnabled) {
+  const isDraggingRef = (0, import_react131.useRef)(false);
+  const isLensPressRef = (0, import_react131.useRef)(false);
+  const isCancelledRef = (0, import_react131.useRef)(false);
+  const segmentsRef = (0, import_react131.useRef)([]);
+  const areaRef = (0, import_react131.useRef)(NO_AREA);
+  const trackerRef = (0, import_react131.useRef)(null);
+  const [liftTarget] = (0, import_react131.useState)(() => createSegmentLiftTarget(() => areaRef.current, () => segmentsRef.current));
+  const tracker = trackerRef.current ??= createActionGroupTracker(() => ({
+    roots: () => [trackRef.current],
+    itemSelector: SEGMENT_SELECTOR,
+    highlightExpansion: 0,
+    tracksAlong: "x",
+    // The press controller paints the touched segment, as everywhere under a
+    // finger. Once a press from another segment drags, the tracker paints the
+    // segment it would commit. A held lens shows the selected face instead.
+    paintsHighlight: (item) => isDraggingRef.current && !isLensPressRef.current && item.getAttribute("aria-checked") !== "true",
+    onCancel: () => {
+      isCancelledRef.current = true;
+      clickWait.end();
+      for (const {
+        element
+      } of segmentsRef.current) {
+        cancelPress(element);
+      }
+      motion.cancel();
+    },
+    ...liftTarget,
+    onActivated: (item, cancelled) => {
+      const track = trackRef.current;
+      const value = item.dataset.value;
+      if (track != null && value != null) {
+        motion.clicked(track, value, cancelled);
+      }
+    },
+    swallowsNativeClick: true
+  }));
+  const pendingClicksRef = (0, import_react131.useRef)(/* @__PURE__ */ new Set());
+  const clickToComeRef = (0, import_react131.useRef)(false);
+  const [clickWait] = (0, import_react131.useState)(() => ({
+    isAwaiting: () => clickToComeRef.current,
+    end: () => {
+      clickToComeRef.current = false;
+    }
+  }));
+  useIsomorphicLayoutEffect(() => {
+    const pendingClicks = pendingClicksRef.current;
+    return () => {
+      tracker.dispose();
+      clickWait.end();
+      for (const end of [...pendingClicks]) {
+        end();
+      }
+    };
+  }, [tracker, clickWait]);
+  const attachRef = isEnabled ? trackRef : DETACHED;
+  usePressTracker(attachRef, {
+    isEnabled: () => isEnabled,
+    onHighlightChange: (isHighlighted) => {
+      if (isHighlighted) {
+        motion.highlighted();
+      }
+    },
+    onControlEvent: (event, touch) => {
+      const track = trackRef.current;
+      if (track == null) {
+        return;
+      }
+      switch (event) {
+        case "touchDown": {
+          clickWait.end();
+          isDraggingRef.current = false;
+          isCancelledRef.current = false;
+          segmentsRef.current = measureSegments(track);
+          areaRef.current = measureLiftArea(track, segmentsRef.current);
+          tracker.begin(touch.x, touch.y);
+          isLensPressRef.current = tracker.beganOn?.getAttribute("aria-checked") === "true";
+          motion.begin(track, tracker.beganOn, touch.pointerType === "touch");
+          break;
+        }
+        case "touchUpInside":
+        case "touchUpOutside": {
+          if (isCancelledRef.current) {
+            armClickGuard(track.ownerDocument);
+            break;
+          }
+          if (hasNoLayout(segmentsRef.current)) {
+            tracker.cancel();
+            motion.cancel();
+            break;
+          }
+          tracker.move(touch.x, touch.y);
+          const lifted = tracker.highlighted;
+          const isTap = event === "touchUpInside" && !isDraggingRef.current && lifted != null && lifted === tracker.beganOn;
+          const value = motion.release(lifted);
+          if (value != null && isTap && lifted != null) {
+            tracker.cancel();
+            clickToComeRef.current = true;
+            const pending2 = pendingClicksRef.current;
+            const endWait = awaitBrowserClick(lifted, {
+              onClicked: (isCancelled) => {
+                pending2.delete(endWait);
+                clickWait.end();
+                motion.clicked(track, value, isCancelled);
+              },
+              onNoClick: () => {
+                pending2.delete(endWait);
+                motion.clicked(track, value, clickForLift(lifted));
+              }
+            });
+            pending2.add(endWait);
+          } else if (value != null) {
+            tracker.end();
+          } else {
+            tracker.cancel();
+          }
+          break;
+        }
+        case "touchCancel":
+          clickWait.end();
+          tracker.cancel();
+          motion.cancel();
+          break;
+        case "touchDragInside":
+        case "touchDragOutside":
+        case "touchDragEnter":
+        case "touchDragExit":
+          break;
+      }
+    }
+  });
+  useGestureRecognizer(attachRef, () => new PanGestureRecognizer({
+    name: "segmented-control-drag",
+    direction: "horizontal",
+    cancelsTouchesInView: false,
+    // No title is selectable under a held finger, as in UIKit. A hold on
+    // the track does something: a drag carries the lens and commits where
+    // it lifts. So this recognizer brings the lock, and the host turns off
+    // text selection and the callout on the track while a finger is down.
+    selectionLock: lockSelection
+  }), (recognizer) => {
+    if (isCancelledRef.current) {
+      return;
+    }
+    if (recognizer.state === "began") {
+      isDraggingRef.current = true;
+    }
+    if (recognizer.state === "began" || recognizer.state === "changed") {
+      const {
+        x,
+        y
+      } = recognizer.location();
+      motion.drag(x);
+      tracker.move(x, y);
+    }
+  }, {
+    isEnabled
+  });
+  return clickWait;
+}
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+var SEGMENT_SELECTOR = '[role="radio"][data-value]';
+var FACE_HYSTERESIS_RATIO = 0.25;
+var FACE_HYSTERESIS_MIN_PX = 8;
+var SURFACE_PROPERTIES = ["background-color", "background-image", "background-position", "background-size", "background-repeat", "background-origin", "background-clip", "box-shadow", "border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "backdrop-filter", "-webkit-backdrop-filter"];
+var LAYER_GEOMETRY = ["left", "top", "width", "height", "visibility"];
+var LIFTED_SHADOW = shadowVars["--shadow-low"];
+function layerVariable(layer, property) {
+  return `--_segmented-${layer}-${property.replace(/^-+/, "")}`;
+}
+var HIDDEN_SURFACE = [["background-color", "transparent"], ["background-image", "none"], ["box-shadow", "none"], ["border-top-color", "transparent"], ["border-right-color", "transparent"], ["border-bottom-color", "transparent"], ["border-left-color", "transparent"], ["backdrop-filter", "none"], ["-webkit-backdrop-filter", "none"]];
+function faceOf(element) {
+  const style = getComputedStyle(element);
+  return {
+    color: style.color,
+    fontWeight: style.fontWeight
+  };
+}
+var ownSurface = /* @__PURE__ */ new WeakMap();
+function hideSurface(segment) {
+  if (!ownSurface.has(segment)) {
+    ownSurface.set(segment, HIDDEN_SURFACE.map(([property]) => [property, segment.style.getPropertyValue(property), segment.style.getPropertyPriority(property)]));
+  }
+  for (const [property, value] of HIDDEN_SURFACE) {
+    segment.style.setProperty(property, value, "important");
+  }
+}
+function showSurface(segment) {
+  const own = ownSurface.get(segment);
+  if (own == null) {
+    return;
+  }
+  ownSurface.delete(segment);
+  for (const [property, value, priority] of own) {
+    if (value === "") {
+      segment.style.removeProperty(property);
+    } else {
+      segment.style.setProperty(property, value, priority);
+    }
+  }
+}
+function paintLayer(track, layer, segment) {
+  const style = getComputedStyle(segment);
+  const values = SURFACE_PROPERTIES.map((property) => style.getPropertyValue(property));
+  SURFACE_PROPERTIES.forEach((property, index) => {
+    track.style.setProperty(layerVariable(layer, property), values[index]);
+  });
+}
+function copyLensPaint(track) {
+  for (const property of SURFACE_PROPERTIES) {
+    track.style.setProperty(layerVariable("after", property), track.style.getPropertyValue(layerVariable("lens", property)));
+  }
+}
+function placeLayer(track, layer, box) {
+  track.style.setProperty(layerVariable(layer, "left"), `${box.x}px`);
+  track.style.setProperty(layerVariable(layer, "top"), `${box.y}px`);
+  track.style.setProperty(layerVariable(layer, "width"), `${box.width}px`);
+  track.style.setProperty(layerVariable(layer, "height"), `${box.height}px`);
+  track.style.setProperty(layerVariable(layer, "visibility"), "visible");
+}
+function clearLayer(track, layer) {
+  for (const property of [...LAYER_GEOMETRY, ...SURFACE_PROPERTIES]) {
+    track.style.removeProperty(layerVariable(layer, property));
+  }
+}
+function scaleOf2(track, rect) {
+  if (track.offsetWidth <= 0 || rect.width <= 0) {
+    return 1;
+  }
+  return Math.abs(rect.width - track.offsetWidth) <= 1 ? 1 : rect.width / track.offsetWidth;
+}
+function boxesIn(track) {
+  const trackRect = track.getBoundingClientRect();
+  const scale = scaleOf2(track, trackRect);
+  return (element) => {
+    const rect = element.getBoundingClientRect();
+    return {
+      x: (rect.left - trackRect.left) / scale - track.clientLeft,
+      y: (rect.top - trackRect.top) / scale - track.clientTop,
+      width: rect.width / scale,
+      height: rect.height / scale
+    };
+  };
+}
+function trackXIn(track) {
+  const rect = track.getBoundingClientRect();
+  const scale = scaleOf2(track, rect);
+  return (clientX) => (clientX - rect.left) / scale - track.clientLeft;
+}
+function segmentsOf(track) {
+  return Array.from(track.querySelectorAll(SEGMENT_SELECTOR));
+}
+function isLaidOut(box) {
+  return box.width > 0 && box.height > 0;
+}
+function center(box) {
+  return box.x + box.width / 2;
+}
+function isSameBox(a, b) {
+  return Math.abs(a.x - b.x) < 0.25 && Math.abs(a.y - b.y) < 0.25 && Math.abs(a.width - b.width) < 0.25 && Math.abs(a.height - b.height) < 0.25;
+}
+function isEnabledSegment(segment) {
+  return !segment.hasAttribute("disabled") && segment.getAttribute("aria-disabled") !== "true";
+}
+var titleOf = titleOfSegment;
+var INSTANT = easedProgress(1e-3, (progress) => progress);
+function defaultNow() {
+  return typeof performance === "undefined" ? Date.now() : performance.now();
+}
+var SegmentedSelectionMotion = class {
+  track = null;
+  carried = null;
+  /**
+   * Segments whose surface the lens carried until a change turned it
+   * elsewhere. They keep their surface hidden until the lens lands. A tap's
+   * press paint can still fade on such a segment. That paint would cover the
+   * lens, which sits under the segments' backgrounds, while the lens crosses
+   * it.
+   */
+  abandoned = /* @__PURE__ */ new Set();
+  /** The segment showing the selected face under a dragging finger. */
+  facedSegment = null;
+  /** The frame request that keeps the face on the lens while it is carried. */
+  lensFrame = null;
+  /** Titles wearing the other face's color during a drag. */
+  faceOverrides = /* @__PURE__ */ new Set();
+  /** The motions the hand-back waits for. */
+  running = /* @__PURE__ */ new Set();
+  /** A finger holds the lens: a drag from the selected segment carries it. */
+  isHeld = false;
+  /** The held lens grew by `liftGrowth`; its settle shrinks it back. */
+  isLifted = false;
+  /**
+   * The lifted lens wears the theme's elevation. The hand-back clears this
+   * shadow with the lens, so a commit's repaint keeps it until then.
+   */
+  hasLiftedEdge = false;
+  /**
+   * The touch presentation applies (a coarse primary pointer), so every
+   * change slides on UIKit's springs. When it is off, a change slides on the
+   * theme's duration and easing, as the segments' transition does. A drag from
+   * the selected segment carries the lens on the pointer itself.
+   */
+  isPresenting = true;
+  /**
+   * Segments whose own transitions are off while a fine pointer's carry is
+   * on screen, with their own inline values to give back.
+   */
+  stilled = /* @__PURE__ */ new Map();
+  /** The frame request that gives the stilled segments their transitions back. */
+  thawFrame = null;
+  touch = null;
+  /**
+   * The value a touch already moved the lens to: the selection change that
+   * follows (the controlled value coming back) re-aims the lens.
+   */
+  committed = null;
+  /**
+   * The commit's click ran without a veto: the lens waits for the value
+   * until the slide settles.
+   */
+  isAwaitingValue = false;
+  /** The motion a release starts once its commit's click has run. */
+  pending = null;
+  /** The last release was a finger's (decline and re-aim follow it). */
+  releasedByFinger = true;
+  /** The ::after shows the leaving surface (Reduced Motion). */
+  isLeavingShown = false;
+  /** Bumped by every leaving fade; a finished fade clears only its own. */
+  leaving = 0;
+  /** The ::after: the surface fading out under Reduced Motion. */
+  constructor(animator = createMotionEngine(null, {
+    pseudoElement: "::before"
+  }), options = {}) {
+    this.animator = animator;
+    registerSpringsTable();
+    registerSegmentedTable();
+    this.now = options.now ?? defaultNow;
+    this.after = options.afterAnimator ?? createMotionEngine(null, {
+      pseudoElement: "::after",
+      initial: {
+        opacity: 0
+      }
+    });
+  }
+  /** Attaches the radiogroup whose pseudo-elements are the lens (null detaches). */
+  attachTrack(element) {
+    if (element !== this.track) {
+      this.settle();
+      this.animator.attach(null);
+      this.after.attach(null);
+    }
+    this.track = element;
+  }
+  /**
+   * Attaches the animators to the track at its first selection change or
+   * press. An attach holds the ::after's resting opacity with an animation,
+   * and a new animation resolves style. So the commit that mounts the control
+   * attaches nothing.
+   */
+  engage() {
+    const track = this.track;
+    if (track == null || this.animator.element === track) {
+      return;
+    }
+    this.animator.attach(track);
+    this.after.attach(track);
+  }
+  /** True while the lens carries the selected surface. */
+  get isSliding() {
+    return this.carried != null;
+  }
+  /** A press (any pointer's) is down on the control, from landing to letting go. */
+  get isPressed() {
+    return this.touch != null;
+  }
+  /**
+   * Whether the touch presentation applies. Off, under a fine primary
+   * pointer, a change slides on the theme's timing, and a drag from the
+   * selected segment still carries the lens. A change of presentation hands
+   * anything in flight back.
+   */
+  present(isPresenting) {
+    if (this.isPresenting === isPresenting) {
+      return;
+    }
+    this.isPresenting = isPresenting;
+    this.settle();
+  }
+  /** The segment that commits `value`, if the track has one. */
+  segmentFor(track, value) {
+    return segmentsOf(track).find((segment) => segment.dataset.value === value) ?? null;
+  }
+  /** The selection moved from `from` to `to`; the DOM already shows `to`. */
+  select(track, from, to) {
+    if (this.track !== track) {
+      return;
+    }
+    this.engage();
+    const origin = this.segmentFor(track, from);
+    const destination = this.segmentFor(track, to);
+    const isTouchCommit = this.committed === to;
+    this.clearFaces();
+    this.committed = null;
+    this.isAwaitingValue = false;
+    if (isTouchCommit) {
+      if (this.pending?.destination === destination && destination != null) {
+        this.startPending(destination, boxesIn(track)(destination));
+      }
+      const carried = this.carried;
+      if (carried != null && carried.segment === destination) {
+        if (carried.hidden !== destination) {
+          showSurface(carried.hidden);
+          this.paintLens(track, destination);
+          hideSurface(destination);
+          carried.hidden = destination;
+        }
+        this.reaim(track, destination);
+      }
+      return;
+    }
+    if (!this.slidesChanges()) {
+      this.settle();
+      return;
+    }
+    if (destination == null) {
+      this.settle();
+      return;
+    }
+    if (this.carried == null && origin == null) {
+      return;
+    }
+    const boxOf = boxesIn(track);
+    const to_ = boxOf(destination);
+    if (!isLaidOut(to_)) {
+      this.settle();
+      return;
+    }
+    const from_ = this.carried == null ? boxOf(origin) : null;
+    if (this.animator.reducedMotion() !== "off") {
+      this.crossFadeTo(destination, to_, from_, destination, false);
+      return;
+    }
+    const at = this.carry(destination, to_, from_, destination);
+    this.settleLens(destination, {
+      at
+    });
+  }
+  /**
+   * Whether a change of value slides the lens. A fine pointer under Reduce
+   * Motion leaves the change to the theme's transition.
+   */
+  slidesChanges() {
+    return this.isPresenting || this.animator.reducedMotion() === "off";
+  }
+  /**
+   * A press landed on `origin`, the segment the action-group tracker resolved
+   * for it (null: none). It reads the track's geometry and title faces once.
+   * Under Reduced Motion a finger's release cross-fades.
+   */
+  begin(track, origin, isFinger2 = true) {
+    this.engage();
+    const segments = segmentsOf(track);
+    const boxOf = boxesIn(track);
+    const boxes = new Map(segments.map((segment) => [segment, boxOf(segment)]));
+    const toTrackX = trackXIn(track);
+    const selected = segments.find((segment) => segment.getAttribute("aria-checked") === "true") ?? null;
+    const carriesLens = origin != null && origin === selected;
+    const selectedTitle = selected != null ? titleOf(selected) : null;
+    const other = segments.find((segment) => segment !== selected && isEnabledSegment(segment));
+    const otherTitle = other != null ? titleOf(other) : null;
+    const faces = selectedTitle != null && otherTitle != null ? {
+      selected: faceOf(selectedTitle),
+      unselected: faceOf(otherTitle)
+    } : null;
+    this.touch = {
+      toTrackX,
+      boxes,
+      origin,
+      carriesLens,
+      isFinger: isFinger2,
+      faces
+    };
+  }
+  /**
+   * The press tracker highlighted the press, as UIControl does: at once, or
+   * after a scroller's content delay. A press on the selected segment lifts
+   * the lens then. A touch the page scrolls first lifts nothing.
+   */
+  highlighted() {
+    if (this.touch?.carriesLens === true) {
+      this.lift();
+    }
+  }
+  /**
+   * The lens binds on the selected segment and grows by `liftGrowth` on the
+   * `lift` spring. A slide still on its way goes on to that segment on the
+   * slide spring, at its own speed. Any pointer lifts it under the touch
+   * presentation, as Switch's thumb does. A fine primary pointer and Reduce
+   * Motion keep it at its resting size.
+   */
+  lift() {
+    if (this.isLifted || !this.isPresenting || this.animator.reducedMotion() !== "off") {
+      return;
+    }
+    this.hold();
+    const carried = this.carried;
+    if (!this.isHeld || carried == null) {
+      return;
+    }
+    const [width, height] = segmentedControl.liftGrowth;
+    const lifted = {
+      scaleX: (carried.box.width + width) / carried.box.width,
+      scaleY: (carried.box.height + height) / carried.box.height
+    };
+    this.isLifted = true;
+    this.hasLiftedEdge = true;
+    const position = {
+      x: 0
+    };
+    this.springLens(position, this.springFrom(position, "selection"));
+    this.springLens(lifted, this.springFrom(lifted, "lift"));
+    this.showLiftedEdge();
+  }
+  /** The lifted lens's edge: the theme's low elevation. */
+  showLiftedEdge() {
+    this.track?.style.setProperty(layerVariable("lens", "box-shadow"), LIFTED_SHADOW);
+  }
+  /** Paints the lens with `segment`'s surface; a lifted lens keeps its edge. */
+  paintLens(track, segment) {
+    paintLayer(track, "lens", segment);
+    if (this.hasLiftedEdge) {
+      this.showLiftedEdge();
+    }
+  }
+  /**
+   * The finger moved to `clientX`. A drag from the selected segment carries
+   * the lens. A touch elsewhere leaves the lens alone, and that segment shows
+   * the shared pressed overlay.
+   */
+  drag(clientX) {
+    const touch = this.touch;
+    if (touch == null || !touch.carriesLens) {
+      return;
+    }
+    this.lift();
+    this.hold();
+    if (!this.isHeld) {
+      return;
+    }
+    this.chase(clientX);
+    this.followLens();
+  }
+  /**
+   * A finger's press on the selected segment, or the first move of a drag
+   * from it, binds the lens there. Under Reduced Motion too: the lens follows
+   * the hand, and only the release cross-fades.
+   */
+  hold() {
+    const touch = this.touch;
+    if (touch == null || touch.origin == null || this.isHeld) {
+      return;
+    }
+    const box = touch.boxes.get(touch.origin);
+    if (!isLaidOut(box)) {
+      return;
+    }
+    this.carry(touch.origin, box, null, touch.origin);
+    this.isHeld = true;
+  }
+  /**
+   * The selected face follows the held lens: it goes to the segment under the
+   * lens's presented center. Hysteresis around each boundary keeps a finger
+   * that rests on a boundary from flipping it. This runs every frame while
+   * the lens is held, so the face keeps up as the lens settles under a still
+   * finger.
+   */
+  followLens() {
+    const touch = this.touch;
+    const carried = this.carried;
+    if (touch == null || !touch.carriesLens || !this.isHeld || carried == null || touch.origin == null) {
+      this.lensFrame = null;
+      return;
+    }
+    const lensCenter = this.presented(carried.box, this.now()).center;
+    const spans = [...touch.boxes.entries()].filter(([segment]) => isEnabledSegment(segment)).sort((a, b) => a[1].x - b[1].x);
+    const current = this.facedSegment ?? touch.origin;
+    const at = spans.findIndex(([segment]) => segment === current);
+    if (at >= 0) {
+      const edge = (i) => (spans[i][1].x + spans[i][1].width + spans[i + 1][1].x) / 2;
+      let next = at;
+      while (next + 1 < spans.length && lensCenter > edge(next)) {
+        next += 1;
+      }
+      while (next > 0 && lensCenter < edge(next - 1)) {
+        next -= 1;
+      }
+      if (next !== at) {
+        const boundary = next > at ? edge(at) : edge(at - 1);
+        const hysteresis = Math.max(FACE_HYSTERESIS_MIN_PX, FACE_HYSTERESIS_RATIO * spans[next][1].width);
+        if (Math.abs(lensCenter - boundary) >= hysteresis) {
+          const segment = spans[next][0];
+          this.showFaceAt(segment === touch.origin ? null : segment);
+        }
+      }
+    }
+    const view2 = this.track?.ownerDocument.defaultView;
+    if (this.lensFrame == null && view2 != null) {
+      this.lensFrame = view2.requestAnimationFrame(() => {
+        this.lensFrame = null;
+        this.followLens();
+      });
+    }
+  }
+  /** The held lens's center chases the finger at `clientX`. */
+  chase(clientX) {
+    const touch = this.touch;
+    const carried = this.carried;
+    if (touch == null || carried == null) {
+      return;
+    }
+    const centers = [...touch.boxes.values()].map(center);
+    const reach = segmentedControl.dragOvershoot;
+    const target = Math.min(Math.max(touch.toTrackX(clientX), Math.min(...centers) - reach), Math.max(...centers) + reach);
+    if (!this.isPresenting || this.animator.reducedMotion() !== "off") {
+      this.animator.set({
+        x: target - center(carried.box)
+      });
+      return;
+    }
+    const at = this.now();
+    this.springLens({
+      x: target - center(carried.box)
+    }, this.springFrom({
+      x: target - center(carried.box)
+    }, "tracking"), {
+      at
+    });
+  }
+  /**
+   * The finger let go on `target`, the segment the tracker resolved for it
+   * (null: none, or a disabled one). Moves the lens there and returns its
+   * value when it is not the selected one (the tracker's lift commits it
+   * through its click), else null.
+   */
+  release(target) {
+    const touch = this.touch;
+    this.touch = null;
+    if (touch == null) {
+      return null;
+    }
+    const selected = [...touch.boxes.keys()].find((segment) => segment.getAttribute("aria-checked") === "true") ?? null;
+    const destination = (target != null && isEnabledSegment(target) ? target : null) ?? selected;
+    if (destination == null) {
+      this.clearFaces();
+      if (this.isHeld) {
+        this.isHeld = false;
+        this.settle();
+      }
+      return null;
+    }
+    const box = touch.boxes.get(destination);
+    const value = destination !== selected ? destination.dataset.value ?? null : null;
+    if (value == null) {
+      this.clearFaces();
+    }
+    const isHeld = touch.carriesLens && this.isHeld;
+    this.committed = value;
+    this.isAwaitingValue = false;
+    this.releasedByFinger = touch.isFinger;
+    if (value == null) {
+      if (isHeld) {
+        this.moveLensTo(destination, box, selected ?? destination, touch.isFinger);
+      }
+      return null;
+    }
+    if (isHeld || selected != null && this.slidesChanges()) {
+      this.pending = {
+        destination,
+        box,
+        isHeld,
+        from: !isHeld && selected != null ? touch.boxes.get(selected) : null,
+        touchRelease: touch.isFinger
+      };
+    }
+    return value;
+  }
+  /**
+   * The commit's click for `value` has run. A click that the item's
+   * `onClick` cancels sends the lens back at once. Otherwise the lens waits
+   * for the value, which a parent can adopt later.
+   */
+  clicked(track, value, isCancelled) {
+    if (this.committed !== value) {
+      return;
+    }
+    if (isCancelled) {
+      this.pending = null;
+      this.decline(track, value);
+      return;
+    }
+    this.isAwaitingValue = true;
+    queueMicrotask(() => {
+      if (this.committed === value && this.pending != null) {
+        this.startPending(this.selectedIn(track));
+      }
+    });
+  }
+  /**
+   * The value the finger let go on was not adopted. The item's `onClick`
+   * cancelled it, or a controlled parent kept its value. The lens goes back
+   * to the selected segment. The next change to that value slides as any
+   * change does.
+   */
+  decline(track, value) {
+    if (this.committed !== value) {
+      return;
+    }
+    this.committed = null;
+    this.isAwaitingValue = false;
+    this.pending = null;
+    this.clearFaces();
+    const selected = segmentsOf(track).find((segment) => segment.getAttribute("aria-checked") === "true") ?? null;
+    if (selected == null || this.carried == null) {
+      this.settle();
+      return;
+    }
+    const box = boxesIn(track)(selected);
+    if (!isLaidOut(box)) {
+      this.settle();
+      return;
+    }
+    this.moveLensTo(selected, box, selected, this.releasedByFinger);
+  }
+  /** The touch was taken away (the page scrolled): the lens goes back. */
+  cancel() {
+    const touch = this.touch;
+    this.touch = null;
+    this.clearFaces();
+    if (touch == null || !touch.carriesLens || touch.origin == null || !this.isHeld) {
+      return;
+    }
+    const box = touch.boxes.get(touch.origin);
+    this.moveLensTo(touch.origin, box, touch.origin, touch.isFinger);
+  }
+  /** Hands the surface back to its segment now and hides the lens. */
+  settle() {
+    this.endLeaving();
+    this.isHeld = false;
+    this.isLifted = false;
+    this.hasLiftedEdge = false;
+    this.pending = null;
+    const carried = this.carried;
+    if (carried != null) {
+      this.carried = null;
+      this.running.clear();
+      this.animator.stop();
+      this.after.stop();
+      showSurface(carried.hidden);
+      for (const segment of this.abandoned) {
+        showSurface(segment);
+      }
+      this.abandoned.clear();
+      if (this.track != null) {
+        clearLayer(this.track, "lens");
+        clearLayer(this.track, "after");
+      }
+      this.isLeavingShown = false;
+    }
+    this.thawTransitions();
+  }
+  /**
+   * The control resized. The lens aims at boxes measured when its motion
+   * began, so it hands the surface back rather than land somewhere stale.
+   * Two cases keep the motion. In the first, the track keeps its measured
+   * size: a new title weight resized a content-sized control before the box
+   * was measured. In the second, a finger holds the lens.
+   */
+  resized(track) {
+    const carried = this.carried;
+    if (carried == null || this.touch != null) {
+      return;
+    }
+    if (Math.abs(track.offsetWidth - carried.trackSize.width) < 0.5 && Math.abs(track.offsetHeight - carried.trackSize.height) < 0.5) {
+      return;
+    }
+    this.settle();
+  }
+  /**
+   * Ends everything in flight (unmount). The controller stays usable, so an
+   * effect cleanup followed by a setup (StrictMode's extra mount) loses
+   * nothing.
+   */
+  stop() {
+    this.touch = null;
+    if (this.lensFrame != null) {
+      this.track?.ownerDocument.defaultView?.cancelAnimationFrame(this.lensFrame);
+      this.lensFrame = null;
+    }
+    this.committed = null;
+    this.isAwaitingValue = false;
+    this.clearFaces();
+    this.settle();
+    this.cancelThaw();
+    this.restoreTransitions();
+  }
+  /**
+   * A fine pointer's carry. The segments' own transitions go off while the
+   * lens is on screen, so the borrowed surface does not fade out and back in.
+   * Under a finger, the touch presentation already turns them off.
+   */
+  stillTransitions() {
+    const track = this.track;
+    if (track == null) {
+      return;
+    }
+    this.cancelThaw();
+    for (const segment of segmentsOf(track)) {
+      if (!this.stilled.has(segment)) {
+        this.stilled.set(segment, [segment.style.getPropertyValue("transition-property"), segment.style.getPropertyPriority("transition-property")]);
+      }
+      segment.style.setProperty("transition-property", "none", "important");
+    }
+  }
+  /**
+   * Gives the stilled segments their transitions back two frames after the
+   * hand-back, once the surfaces it gave back have been on screen.
+   */
+  thawTransitions() {
+    if (this.stilled.size === 0 || this.thawFrame != null) {
+      return;
+    }
+    const view2 = this.track?.ownerDocument.defaultView;
+    if (view2 == null) {
+      this.restoreTransitions();
+      return;
+    }
+    this.thawFrame = view2.requestAnimationFrame(() => {
+      this.thawFrame = view2.requestAnimationFrame(() => {
+        this.thawFrame = null;
+        this.restoreTransitions();
+      });
+    });
+  }
+  cancelThaw() {
+    if (this.thawFrame != null) {
+      this.track?.ownerDocument.defaultView?.cancelAnimationFrame(this.thawFrame);
+      this.thawFrame = null;
+    }
+  }
+  restoreTransitions() {
+    for (const [segment, [value, priority]] of this.stilled) {
+      if (value === "") {
+        segment.style.removeProperty("transition-property");
+      } else {
+        segment.style.setProperty("transition-property", value, priority);
+      }
+    }
+    this.stilled.clear();
+  }
+  /** The selected segment, as the DOM shows it now. */
+  selectedIn(track) {
+    return segmentsOf(track).find((segment) => segment.getAttribute("aria-checked") === "true") ?? null;
+  }
+  /**
+   * Starts the motion the release left pending: on `box` (the destination's
+   * box now) or the box measured at landing, showing `paint`'s surface (the
+   * selected segment's).
+   */
+  startPending(paint, box) {
+    const pending2 = this.pending;
+    this.pending = null;
+    if (pending2 == null) {
+      return;
+    }
+    const to = box ?? pending2.box;
+    const surface = this.carried?.hidden ?? paint ?? pending2.destination;
+    if (pending2.isHeld) {
+      this.moveLensTo(pending2.destination, to, surface, pending2.touchRelease);
+    } else if (pending2.from != null) {
+      this.slideTo(pending2.destination, to, pending2.from, surface, pending2.touchRelease);
+    }
+  }
+  /**
+   * Aims the lens at `destination`'s box as it is now: a value adopted
+   * after its click (mid-flight) moves the segments with its titles' new
+   * weights.
+   */
+  reaim(track, destination) {
+    const carried = this.carried;
+    if (carried == null) {
+      return;
+    }
+    const box = boxesIn(track)(destination);
+    if (!isLaidOut(box) || isSameBox(box, carried.box)) {
+      return;
+    }
+    this.moveLensTo(destination, box, carried.hidden, this.releasedByFinger);
+  }
+  /**
+   * Binds the lens for `segment`, with `box` as its layout box and `paint`'s
+   * surface, the selected segment's. It keeps what is on screen. With nothing
+   * carried, it starts from `from`, a segment's resting box. Otherwise it
+   * starts from the presented geometry, re-based onto the new box with its
+   * velocities.
+   */
+  carry(segment, box, from, paint) {
+    const track = this.track;
+    if (track == null) {
+      return void 0;
+    }
+    if (!this.isPresenting) {
+      this.stillTransitions();
+    }
+    const previous = this.carried;
+    let start;
+    let at;
+    this.velocity = {};
+    if (previous != null) {
+      at = this.now();
+      const presented3 = this.presented(previous.box, at);
+      start = {
+        x: presented3.center - center(box),
+        scaleX: presented3.width / box.width,
+        scaleY: presented3.height / box.height
+      };
+      this.velocity = {
+        x: this.animator.getVelocity("x", at),
+        scaleX: this.animator.getVelocity("scaleX", at) * previous.box.width / box.width,
+        scaleY: this.animator.getVelocity("scaleY", at) * previous.box.height / box.height
+      };
+    } else {
+      const origin = from ?? box;
+      start = {
+        x: center(origin) - center(box),
+        scaleX: origin.width / box.width,
+        scaleY: origin.height / box.height
+      };
+    }
+    if (previous?.hidden !== paint) {
+      if (previous != null) {
+        this.abandoned.add(previous.hidden);
+      }
+      if (this.abandoned.has(paint)) {
+        showSurface(paint);
+      }
+      this.paintLens(track, paint);
+      hideSurface(paint);
+      this.abandoned.delete(paint);
+    }
+    placeLayer(track, "lens", box);
+    this.carried = {
+      segment,
+      box,
+      hidden: paint,
+      trackSize: {
+        width: track.offsetWidth,
+        height: track.offsetHeight
+      }
+    };
+    this.animator.set({
+      ...start,
+      opacity: 1
+    });
+    return at;
+  }
+  /** Velocities captured by the last `carry`, in the new box's units. */
+  velocity = {};
+  /** A spring transition that keeps the captured velocities of `values`. */
+  springFrom(values, kind) {
+    const spring = kind === "selection" ? segmentedControl.selectionSpring : kind === "lift" ? segmentedControl.lift : springs.fingerTracking;
+    const velocity = {};
+    for (const key of Object.keys(values)) {
+      const v = this.velocity[key];
+      if (v != null && v !== 0) {
+        velocity[key] = v;
+      }
+    }
+    this.velocity = Object.fromEntries(Object.entries(this.velocity).filter(([key]) => !(key in values)));
+    return Object.keys(velocity).length > 0 ? {
+      spring,
+      velocity
+    } : {
+      spring
+    };
+  }
+  /**
+   * The lens settles at its resting place on `segment`. Under a finger it
+   * springs on the slide spring, and a lifted lens shrinks back on the lift's.
+   * Under a fine pointer it takes the theme's duration and easing, as the
+   * segments' own transition does.
+   */
+  settleLens(segment, options) {
+    const rest = {
+      x: 0,
+      scaleX: 1,
+      scaleY: 1
+    };
+    if (this.isPresenting && this.isLifted) {
+      this.isLifted = false;
+      const position = {
+        x: 0
+      };
+      const size = {
+        scaleX: 1,
+        scaleY: 1
+      };
+      this.springLens(position, this.springFrom(position, "selection"), options);
+      this.springLens(size, this.springFrom(size, "lift"), options);
+      return;
+    }
+    if (this.isPresenting) {
+      this.springLens(rest, this.springFrom(rest, "selection"), options);
+      return;
+    }
+    this.velocity = {};
+    const progress = readThemeTiming(segment) ?? INSTANT;
+    const at = options.at;
+    const toward = (from, to) => mapProgress(progress, mapRange([0, 1], [from, to], {
+      clamp: false
+    }));
+    this.trackHandle(this.animator.play({
+      x: toward(this.animator.get("x", at), 0),
+      scaleX: toward(this.animator.get("scaleX", at), 1),
+      scaleY: toward(this.animator.get("scaleY", at), 1)
+    }, options));
+  }
+  /** Springs the lens toward `values`. */
+  springLens(values, transition, options) {
+    this.trackHandle(this.animator.animate(values, transition, options));
+  }
+  /** The lens's presented center and size, from the animator. */
+  presented(box, at) {
+    return {
+      center: center(box) + this.animator.get("x", at),
+      width: box.width * this.animator.get("scaleX", at),
+      height: box.height * this.animator.get("scaleY", at)
+    };
+  }
+  /**
+   * The lens settles on `segment`, at its resting size. Under Reduced Motion
+   * a finger's release (`touchRelease`) cross-fades on any primary pointer. A
+   * mouse's or a pen's lands at once under a fine one.
+   */
+  moveLensTo(segment, box, paint, touchRelease) {
+    this.isHeld = false;
+    if (!isLaidOut(box)) {
+      this.settle();
+      return;
+    }
+    if (this.animator.reducedMotion({
+      touchRelease
+    }) !== "off") {
+      this.crossFadeTo(segment, box, null, this.carried?.hidden ?? paint, touchRelease);
+      return;
+    }
+    const at = this.carry(segment, box, null, this.carried?.hidden ?? paint);
+    this.settleLens(segment, {
+      at
+    });
+  }
+  /**
+   * A tap's slide: from `from` to `segment` on the slide spring. Under Reduced
+   * Motion there is no travel, and a finger's tap (`touchRelease`) fades.
+   */
+  slideTo(segment, box, from, paint, touchRelease) {
+    if (!isLaidOut(box)) {
+      this.settle();
+      return;
+    }
+    if (this.animator.reducedMotion({
+      touchRelease
+    }) !== "off") {
+      this.crossFadeTo(segment, box, this.carried == null ? from : null, this.carried?.hidden ?? paint, touchRelease);
+      return;
+    }
+    const at = this.carry(segment, box, this.carried == null ? from : null, this.carried?.hidden ?? paint);
+    this.settleLens(segment, {
+      at
+    });
+  }
+  /**
+   * Under Reduced Motion, the lens lands on `segment` and fades in there, as
+   * an animator entrance. The surface on screen fades out in place on the
+   * same clock. That surface is the lens when it was carried, else `from`'s
+   * resting surface. The animator decides whether anything fades. On a fine
+   * pointer, both change at once unless a touch released the change
+   * (`touchRelease`).
+   */
+  crossFadeTo(segment, box, from, paint, touchRelease) {
+    const track = this.track;
+    if (track == null) {
+      return;
+    }
+    let leaving = null;
+    let opacity = 1;
+    const previous = this.carried;
+    if (previous != null) {
+      const now3 = this.now();
+      const presented3 = this.presented(previous.box, now3);
+      leaving = {
+        x: presented3.center - presented3.width / 2,
+        y: previous.box.y,
+        width: presented3.width,
+        height: previous.box.height
+      };
+      opacity = this.animator.get("opacity", now3);
+    } else if (from != null) {
+      leaving = from;
+    }
+    this.isHeld = false;
+    this.endLeaving();
+    this.after.stop();
+    clearLayer(track, "after");
+    this.isLeavingShown = false;
+    const fades = leaving != null && opacity > 0 && this.animator.reducedMotion({
+      touchRelease
+    }) === "crossfade";
+    if (fades) {
+      this.leave(track, previous != null, paint, leaving, opacity, box);
+    }
+    const at = this.carry(segment, box, from, paint);
+    this.velocity = {};
+    this.trackHandle(this.animator.animate({
+      x: 0,
+      scaleX: 1,
+      scaleY: 1
+    }, {
+      spring: segmentedControl.selectionSpring
+    }, {
+      at,
+      crossfadeAs: "entrance",
+      touchRelease
+    }));
+    if (fades) {
+      this.fadeLeaving(box, leaving, at, touchRelease);
+    }
+  }
+  /**
+   * Paints the ::after with the surface on screen (the lens's paint, or
+   * `paint`'s resting surface) where it is (`from`, at `opacity`).
+   */
+  leave(track, fromLens, paint, from, opacity, box) {
+    if (fromLens) {
+      copyLensPaint(track);
+    } else {
+      paintLayer(track, "after", paint);
+    }
+    placeLayer(track, "after", {
+      ...from,
+      y: box.y,
+      height: box.height
+    });
+    this.isLeavingShown = true;
+    this.after.set({
+      x: 0,
+      scaleX: 1,
+      scaleY: 1,
+      opacity
+    });
+  }
+  /**
+   * The ::after fades out in place while the lens fades in on `box`. As a
+   * leaving travel, it fades on the animator's Reduce Motion clock. It lands
+   * only once it is invisible.
+   */
+  fadeLeaving(box, from, at, touchRelease) {
+    const id = ++this.leaving;
+    const handle = this.after.animate({
+      x: center(box) - center(from),
+      opacity: 0
+    }, {
+      spring: segmentedControl.selectionSpring
+    }, {
+      at,
+      touchRelease
+    });
+    void handle.finished.then(() => {
+      if (this.leaving === id) {
+        this.endLeaving();
+      }
+    });
+  }
+  endLeaving() {
+    if (!this.isLeavingShown) {
+      return;
+    }
+    this.isLeavingShown = false;
+    this.leaving++;
+    this.after.stop();
+    if (this.track != null) {
+      clearLayer(this.track, "after");
+    }
+  }
+  /**
+   * Waits for `handle`; the surface goes back when nothing is left. A
+   * touch's value still waiting to come back when the motion settles goes
+   * back instead: the settled slide bounds the wait.
+   */
+  trackHandle(handle) {
+    this.running.add(handle);
+    void handle.finished.then(() => {
+      this.running.delete(handle);
+      if (this.running.size > 0 || this.isHeld || this.touch != null) {
+        return;
+      }
+      const committed = this.committed;
+      if (this.isAwaitingValue && committed != null && this.track != null) {
+        this.decline(this.track, committed);
+        return;
+      }
+      if (this.committed == null) {
+        this.settle();
+      }
+    });
+  }
+  /**
+   * Gives `segment`'s title the selected face and the selected segment's
+   * title an unselected one (none for null or the selected segment), at once.
+   */
+  showFaceAt(segment) {
+    const touch = this.touch;
+    const selected = touch?.origin ?? null;
+    if (segment === this.facedSegment) {
+      return;
+    }
+    this.clearFaces();
+    if (touch?.faces == null || selected == null || segment == null || segment === selected) {
+      return;
+    }
+    const title = titleOf(segment);
+    const selectedTitle = titleOf(selected);
+    if (title == null || selectedTitle == null) {
+      return;
+    }
+    this.wearFace(title, touch.faces.selected);
+    this.wearFace(selectedTitle, touch.faces.unselected);
+    this.facedSegment = segment;
+  }
+  /**
+   * Mid-drag, the face is the color alone. A weight swap changes the titles'
+   * widths, which moves the segments under the finger and shakes the
+   * boundary. The commit's own styles give the new weight at the lift.
+   */
+  wearFace(title, face) {
+    title.style.color = face.color;
+    this.faceOverrides.add(title);
+  }
+  /** Every title back to its own face. */
+  clearFaces() {
+    for (const title of this.faceOverrides) {
+      title.style.removeProperty("color");
+    }
+    this.faceOverrides.clear();
+    this.facedSegment = null;
+  }
+};
+function useSegmentedSelectionMotion(trackRef, value, isPresenting, isTracking) {
+  const [motion] = (0, import_react132.useState)(() => new SegmentedSelectionMotion());
+  const previousValueRef = (0, import_react132.useRef)(value);
+  const isEnabled = isPresenting || isTracking;
+  useIsomorphicLayoutEffect(() => {
+    motion.present(isPresenting);
+  }, [isPresenting, motion]);
+  useIsomorphicLayoutEffect(() => {
+    const from = previousValueRef.current;
+    previousValueRef.current = value;
+    const track = trackRef.current;
+    if (!isEnabled || track == null || from === value) {
+      return;
+    }
+    motion.select(track, from, value);
+  }, [isEnabled, motion, trackRef, value]);
+  (0, import_react132.useEffect)(() => () => motion.stop(), [motion]);
+  const clickWait = useSegmentedTouchTracking(trackRef, motion, isTracking);
+  const attachTrack = (0, import_react132.useCallback)((track) => {
+    if (track == null || !isEnabled) {
+      return void 0;
+    }
+    motion.attachTrack(track);
+    const unobserve = observeResize(track, () => motion.resized(track));
+    return () => {
+      unobserve();
+      motion.settle();
+      motion.attachTrack(null);
+    };
+  }, [isEnabled, motion]);
+  const [selection] = (0, import_react132.useState)(() => ({
+    isPressing: () => motion.isPressed || clickWait.isAwaiting(),
+    keyPressed: clickWait.end
+  }));
+  return {
+    selection,
+    attachTrack
+  };
+}
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+var import_jsx_runtime67 = __toESM(require_jsx_runtime(), 1);
+var styles50 = {
+  container: {
+    kVAEAm: "x1n2onr6",
+    kHBbk8: "xc8icb0",
+    k1xSpc: "x3nfvp2",
+    kGNEyG: "x6s0dn4",
+    kzqmXN: "xeq5yr9",
+    ks0D6T: "x1x1rfll xzzx6db",
+    k7Eaqz: "x15x72sd xmzx3xy",
+    kOIVth: "x1lsbc85",
+    "--_segmented-control-padding": "x18jk3ff",
+    kmVPX3: "xpoxszi",
+    kWkggS: "x17x4s8c",
+    $$css: true
+  },
+  fill: {
+    k1xSpc: "x78zum5",
+    kzqmXN: "xh8yej3",
+    $$css: true
+  },
+  disabled: {
+    kSiTet: "xbyyjgo",
+    $$css: true
+  },
+  lens: {
+    kgeoSG: "x1cpjm7i",
+    kEoFBp: "x1hmns74",
+    kxmVGU: "xy5mcqj",
+    k75S9Q: "x1h6x5ug",
+    k96MEf: "x319kzk",
+    kOlAkY: "xj84cd",
+    kgzTxl: "xlxjeq7",
+    kQmYQc: "xtql2tq",
+    kEdqc7: "x1xm9zrc",
+    km8f2m: "xkk1bqk",
+    ktHQil: "x1e91tbo",
+    kSdLuy: "xwrs98t",
+    ku0W4C: "x13rwrtk",
+    kLkRvE: "x1nk0e2p",
+    k3DiCg: "x19ph129",
+    kuPSpR: "xkyjh71",
+    k836YN: "xai7mxl",
+    kTP8oX: "xzr6j9d",
+    khXQ3S: "x1mz0nwo",
+    k2irxo: "xtojb3y",
+    ktNmms: "x19rx9s5",
+    kGBI9E: "x1gz1ewn",
+    ks091d: "xirquxt",
+    k9BEaU: "x1rj83xg",
+    kLSKZI: "x1gp8cmm",
+    kg8CZY: "x267z7u",
+    kgb78d: "xu7nluz",
+    kTJRYx: "xaki043",
+    kUmSqE: "x131tjkd",
+    k2L7bE: "x10hoewy",
+    krR4Wo: "x1rimih4",
+    kjBTDo: "xjmzqq9",
+    ktumvE: "xymdich",
+    kwknyK: "x1l1ofoh",
+    kSMQRv: "x1whvb6r",
+    k1cwP5: "xg5vybf",
+    k6d8aP: "x1j47n5p",
+    klC6Y0: "x11t1reg",
+    kFbLEI: "x1icymkt",
+    k5JduY: "x1s928wv",
+    kwXMNM: "x1j6awrg",
+    kDVEDD: "xi4xitw",
+    kH8cDV: "x1ggeerv",
+    k3foIR: "x3g43gi",
+    kkgrvl: "x1l8h5kv",
+    k4zj60: "x1fv2pxm",
+    kWgvks: "xx38sju",
+    k51VwD: "x8ihlwz",
+    kloYau: "x2q1x1w",
+    kMEsQN: "x1631zco",
+    kWkaDd: "x1y8idqa",
+    kU8QeM: "xwnwc82",
+    ks3ayO: "x1wb6yj0",
+    kNctxI: "x10e6nnj",
+    kgUb28: "x1d269y",
+    kakxe6: "x1pxrrzi",
+    kIWj2l: "x19crzk3",
+    kJM1pu: "x17as9s2",
+    kM2ZXO: "x54l34w",
+    kbMawA: "x1tmynux",
+    kgFEc0: "x13ob3d2",
+    kDH5la: "xbn9yse",
+    kBNLoZ: "x1icybqf",
+    kskBYc: "xk12vn8",
+    k9Mpue: "xsbnptc",
+    k6OB6z: "x1n4cxts",
+    kHSQhd: "x11at6vl",
+    kFO5lE: "x1t5rpqk",
+    kRcv9L: "x1ff385h",
+    kHi7i2: "x1tili5q",
+    kh0EW9: "xe87dmk",
+    kjCSS1: "x3sz45y",
+    kfzc6R: "x18pjm2d",
+    kc1AQg: "xa4st9h",
+    kvRJ0G: "x1tqw9ds",
+    kcGwG1: "x1pgdhoo",
+    kR8tOf: "xc4c6yy",
+    kxzRJW: "xt64kwx",
+    $$css: true
+  }
+};
+var sizeStyles6 = {
+  sm: {
+    "--_segmented-control-radius": "x9icjy1",
+    kaIpWk: "x1hapoqb",
+    $$css: true
+  },
+  md: {
+    "--_segmented-control-radius": "x9icjy1",
+    kaIpWk: "x1hapoqb",
+    $$css: true
+  },
+  lg: {
+    "--_segmented-control-radius": "x9icjy1",
+    kaIpWk: "x1hapoqb",
+    $$css: true
+  }
+};
+function SegmentedControl({
+  ref,
+  value,
+  onChange,
+  label,
+  size: sizeProp,
+  layout = "hug",
+  isDisabled: isDisabled2 = false,
+  disabledMessage,
+  children,
+  xstyle,
+  className,
+  style,
+  onKeyDown: onKeyDownProp,
+  onFocus: onFocusProp,
+  onBlur: onBlurProp,
+  "aria-describedby": ariaDescribedByProp,
+  ...rest
+}) {
+  const size = useSize(sizeProp, "md");
+  const isTouchPresentation = useTouchPresentation().isTouch;
+  const trackRef = (0, import_react133.useRef)(null);
+  const {
+    selection,
+    attachTrack
+  } = useSegmentedSelectionMotion(trackRef, value, isTouchPresentation, !isDisabled2);
+  const showsDisabledMessage = isDisabled2 && !!disabledMessage;
+  const disabledMessageTooltip = useTooltip({
+    placement: "above",
+    // The radiogroup container is not naturally focusable; focusin bubbles up
+    // from the radios, so always attach focus listeners.
+    focusTrigger: "always",
+    isEnabled: showsDisabledMessage
+  });
+  const {
+    listRef,
+    handleKeyDown,
+    handleFocus
+  } = useInternalListFocus({
+    itemSelector: '[role="radio"]:not([aria-disabled="true"])',
+    hasRovingTabIndex: true,
+    // One Tab stop, placed by the control (FR2, FR7): the selected segment,
+    // enabled or not and in a disabled control too, else the first segment
+    // not disabled by its own isDisabled, else the first.
+    tabStopOrder: orderTabStop,
+    wrap: true,
+    orientation: "horizontal"
+  });
+  const hint = useKeyboardHint({
+    orientation: "horizontal",
+    isEnabled: !isDisabled2
+  });
+  const handleContainerKeyDown = (0, import_react133.useCallback)((e) => {
+    selection.keyPressed();
+    if (!isDisabled2) {
+      onKeyDownProp?.(e);
+    }
+    if (e.defaultPrevented) {
+      return;
+    }
+    hint.onKeyDown(e);
+    handleKeyDown(e);
+  }, [selection, isDisabled2, onKeyDownProp, hint, handleKeyDown]);
+  const handleContainerFocus = (0, import_react133.useCallback)((e) => {
+    hint.onFocus(e);
+    handleFocus(e);
+    if (isDisabled2) {
+      return;
+    }
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      return;
+    }
+    if (selection.isPressing()) {
+      return;
+    }
+    const focused = e.target?.closest('[role="radio"][data-value]');
+    if (!focused || focused.getAttribute("aria-disabled") === "true") {
+      return;
+    }
+    const nextValue = focused.dataset.value;
+    if (nextValue != null && nextValue !== value) {
+      onChange(nextValue);
+    }
+  }, [hint, handleFocus, isDisabled2, onChange, selection, value]);
+  const contextValue = (0, import_react133.useMemo)(() => ({
+    value,
+    onChange,
+    size,
+    layout,
+    isDisabled: isDisabled2,
+    disabledReasonID: showsDisabledMessage ? disabledMessageTooltip.describedBy : void 0,
+    isTouchPresentation
+  }), [value, onChange, size, layout, isDisabled2, showsDisabledMessage, disabledMessageTooltip.describedBy, isTouchPresentation]);
+  return /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(SegmentedControlContext, {
+    value: contextValue,
+    children: [/* @__PURE__ */ (0, import_jsx_runtime67.jsxs)("div", {
+      ref: useMergedRefs(ref, listRef, trackRef, attachTrack, disabledMessageTooltip.ref),
+      ...withholdCallerHandlers(rest, isDisabled2),
+      role: "radiogroup",
+      "aria-label": label,
+      "aria-disabled": isDisabled2 || void 0,
+      "aria-describedby": joinAriaIDs(ariaDescribedByProp, showsDisabledMessage ? disabledMessageTooltip.describedBy : void 0),
+      onKeyDown: handleContainerKeyDown,
+      onFocus: chainEventHandlers(onFocusProp, handleContainerFocus),
+      onBlur: chainEventHandlers(onBlurProp, hint.onBlur),
+      ...mergeProps(themeProps("segmented-control", {
+        size
+      }), props(styles50.container, sizeStyles6[size], layout === "fill" && styles50.fill, (isTouchPresentation || !isDisabled2) && styles50.lens, isDisabled2 && styles50.disabled, xstyle), className, style),
+      children: [children, hint.hintElement]
+    }), showsDisabledMessage && disabledMessageTooltip.renderTooltip(disabledMessage)]
+  });
+}
+SegmentedControl.displayName = "SegmentedControl";
+function orderTabStop(list) {
+  const segments = Array.from(list.querySelectorAll('[role="radio"]'));
+  const stop = segments.find((segment) => segment.getAttribute("aria-checked") === "true") ?? segments.find((segment) => !isSegmentDisabledOnItsOwn(segment)) ?? segments[0];
+  return stop == null ? [] : [stop, ...segments.filter((segment) => segment !== stop)];
+}
+
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlItem.js
+var import_react134 = __toESM(require_react19(), 1);
+init_stylex();
+init_tokens_stylex();
+init_tokens_stylex();
+init_themeProps();
+init_focusOutline_stylex();
+init_interactionOverlay_stylex();
+init_usePressFeedback();
+init_isRenderable();
+init_useMergedRefs();
+init_disabledInteraction();
+init_touchHitArea();
+init_touchHitArea_stylex();
+init_textDirection();
+var import_jsx_runtime68 = __toESM(require_jsx_runtime(), 1);
+var styles51 = {
+  base: {
+    kVAEAm: "x1n2onr6",
+    k1xSpc: "x3nfvp2",
+    kGNEyG: "x6s0dn4",
+    kjj79g: "xl56j7k",
+    kOIVth: "xzye2dw",
+    kg3NbH: "xrrkdod",
+    kWkggS: "xjbqb8w",
+    kMzoRj: "xc342km",
+    ksu8eU: "xng3xce",
+    kMv6JI: "xjb2p0i",
+    kGuDYH: "xcr08ib",
+    kLWn49: "x1kq96og",
+    k63SB2: "x1e4wzip",
+    kMwMTN: "xv1l7n4",
+    kkrTdU: "x1ypdohk x16khyan",
+    khDVqt: "xuxw1ft",
+    k7Eaqz: "xeuugli",
+    k1ekBW: "x1vix5yk",
+    kIyJzY: "xuedmi6",
+    kAMwcw: "xlr8y92",
+    $$css: true
+  },
+  selected: {
+    kAXs8y: "x1kzknox",
+    kMwMTN: "x1tgivj0 x1k5gbb1",
+    k63SB2: "x2mo6ok",
+    kWkggS: "x10xzikg x1jzqe4",
+    kGVxlE: "x1i5ehqx",
+    $$css: true
+  },
+  disabled: {
+    kkrTdU: "xt0e3qv",
+    kMwMTN: "xnbbluu",
+    $$css: true
+  },
+  fill: {
+    kUk6DE: "x98rzlu",
+    k7Eaqz: "xeuugli",
+    kjj79g: "xl56j7k",
+    $$css: true
+  },
+  iconOnly: {
+    kmuXW: "x2lah0s",
+    $$css: true
+  },
+  icon: {
+    k1xSpc: "x3nfvp2",
+    kGNEyG: "x6s0dn4",
+    kjj79g: "xl56j7k",
+    kmuXW: "x2lah0s",
+    $$css: true
+  },
+  labelText: {
+    kVQacm: "xb3r6kr",
+    kg5iWk: "xlyipyv",
+    k7Eaqz: "xeuugli",
+    $$css: true
+  },
+  touchPresentation: {
+    k1ekBW: "x13b0p5u",
+    $$css: true
+  }
+};
+var sizeStyles7 = {
+  sm: {
+    kZKoxP: "x1ap4juy",
+    kaIpWk: "xc910v0",
+    kg3NbH: "xf314gf",
+    kGuDYH: "x141an7d",
+    kLWn49: "x1ltkj2j",
+    $$css: true
+  },
+  md: {
+    kZKoxP: "x18zr2ei",
+    kaIpWk: "xc910v0",
+    kg3NbH: "xrrkdod",
+    $$css: true
+  },
+  lg: {
+    kZKoxP: "x1eqzvdm",
+    kaIpWk: "xc910v0",
+    kg3NbH: "xrrkdod",
+    $$css: true
+  }
+};
+var iconSizeStyles2 = {
+  sm: {
+    kzqmXN: "x6jxa94",
+    kZKoxP: "x1v9usgg",
+    $$css: true
+  },
+  md: {
+    kzqmXN: "x1kky2od",
+    kZKoxP: "xlup9mm",
+    $$css: true
+  },
+  lg: {
+    kzqmXN: "x1xp8n7a",
+    kZKoxP: "xmix8c7",
+    $$css: true
+  }
+};
+function SegmentedControlItem({
+  ref,
+  value,
+  label,
+  isLabelHidden = false,
+  icon,
+  isDisabled: isDisabled2 = false,
+  onClick: onClickProp,
+  xstyle,
+  className,
+  style,
+  "aria-describedby": ariaDescribedByProp,
+  ...rest
+}) {
+  const pressable = usePressFeedback();
+  const ctx = useSegmentedControlContext();
+  const isSelected = ctx.value === value;
+  const isItemDisabled = isDisabled2 || ctx.isDisabled;
+  const size = ctx.size;
+  const isFill = ctx.layout === "fill";
+  const handleClick = composeEventHandlers(isItemDisabled ? void 0 : onClickProp, () => {
+    if (!isItemDisabled && !isSelected) {
+      ctx.onChange(value);
+    }
+  });
+  const hasHitArea = !isItemDisabled;
+  const segmentRef = useMergedRefs(ref, useTouchHitArea(hasHitArea));
+  const iconElement = isRenderable(icon) ? /* @__PURE__ */ (0, import_jsx_runtime68.jsx)("span", {
+    ...props(styles51.icon, iconSizeStyles2[size]),
+    children: icon
+  }) : null;
+  return /* @__PURE__ */ (0, import_jsx_runtime68.jsxs)("button", {
+    ref: segmentRef,
+    ...withholdCallerHandlers(rest, isItemDisabled),
+    type: "button",
+    role: "radio",
+    "aria-checked": isSelected,
+    "aria-disabled": isItemDisabled || void 0,
+    "aria-label": isLabelHidden ? label : void 0,
+    "aria-describedby": joinAriaIDs(ariaDescribedByProp, ctx.disabledReasonID),
+    "data-value": value,
+    ...segmentDisabledProps(isDisabled2),
+    ...!isSelected && !isItemDisabled ? pressable : void 0,
+    // The selected segment holds the Tab stop, disabled or not (spec:AST-085
+    // FR1); activation stays blocked by the isItemDisabled guard. With no
+    // selected segment, the group places the stop (SegmentedControl FR2).
+    tabIndex: isSelected ? 0 : -1,
+    onClick: handleClick,
+    ...mergeProps(themeProps("segmented-control-item", {
+      size,
+      selected: isSelected ? "selected" : null,
+      disabled: isItemDisabled ? "disabled" : null
+    }), focusOutlineProps.focusVisible(
+      styles51.base,
+      sizeStyles7[size],
+      isFill && styles51.fill,
+      isLabelHidden && styles51.iconOnly,
+      isSelected && styles51.selected,
+      // The shared hover and pressed overlay, on the segments a press can
+      // change: the selected segment keeps its raised surface as it is.
+      !isSelected && !isItemDisabled && interactionOverlayStyles.backgroundColor,
+      isItemDisabled && styles51.disabled,
+      hasHitArea && touchHitAreaStyles.layer,
+      ctx.isTouchPresentation === true && styles51.touchPresentation,
+      xstyle
+    ), className, style),
+    children: [iconElement, !isLabelHidden && /* @__PURE__ */ (0, import_jsx_runtime68.jsx)("span", {
+      ...segmentTitleProps,
+      ...cutTextDirection(label),
+      ...props(styles51.labelText, truncatedTextStyles.pageAlign),
+      children: label
+    })]
+  });
+}
+SegmentedControlItem.displayName = "SegmentedControlItem";
 
 // src/client/ui.tsx
-var import_jsx_runtime65 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime69 = __toESM(require_jsx_runtime(), 1);
 function BrandMark() {
-  return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { className: "cuckoo-brand", gap: 0, vAlign: "center", hAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon: CuckooBirdIcon }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(HStack, { className: "cuckoo-brand", gap: 0, vAlign: "center", hAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Icon2, { icon: CuckooBirdIcon }) });
 }
 function StatusPill({ variant, label }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-live", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StatusDot, { variant, label }),
-    /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: label })
+  return /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-live", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(StatusDot, { variant, label }),
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: label })
   ] });
 }
 function PageHeader({
@@ -86033,21 +89126,21 @@ function PageHeader({
   backLabel,
   onBack
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { className: "cuckoo-page-head", gap: 4, vAlign: "end", wrap: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(VStack, { gap: 1, className: "cuckoo-page-head-text", children: [
-      backLabel && onBack ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-back", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Button, { label: backLabel, variant: "ghost", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon: ArrowLeftIcon_default, size: "sm" }), onClick: onBack }) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Heading, { level: 1, type: "display-2", children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { color: "secondary", children: description })
+  return /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(HStack, { className: "cuckoo-page-head", gap: 4, vAlign: "end", wrap: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(VStack, { gap: 1, className: "cuckoo-page-head-text", children: [
+      backLabel && onBack ? /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-back", children: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Button, { label: backLabel, variant: "ghost", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Icon2, { icon: ArrowLeftIcon_default, size: "sm" }), onClick: onBack }) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Heading, { level: 1, type: "display-2", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Text, { color: "secondary", children: description })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-page-head-actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StatusPill, { variant: statusVariant, label: statusLabel }),
-      onRefresh ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-page-head-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(StatusPill, { variant: statusVariant, label: statusLabel }),
+      onRefresh ? /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(
         Button,
         {
           label: "\u5237\u65B0",
           variant: "secondary",
           size: "sm",
-          icon: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
           isLoading: isRefreshing,
           onClick: onRefresh
         }
@@ -86061,23 +89154,23 @@ function SectionHead({
   description,
   meta
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", className: "cuckoo-section-head", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-section-icon", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon, size: "sm" }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(VStack, { gap: 1, className: "cuckoo-section-head-text", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Heading, { level: 2, children: title }),
-        meta ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { type: "supporting", color: "secondary", children: meta }) : null
+  return /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", className: "cuckoo-section-head", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-section-icon", children: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Icon2, { icon, size: "sm" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(VStack, { gap: 1, className: "cuckoo-section-head-text", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Heading, { level: 2, children: title }),
+        meta ? /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Text, { type: "supporting", color: "secondary", children: meta }) : null
       ] }),
-      description ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { type: "supporting", color: "secondary", children: description }) : null
+      description ? /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Text, { type: "supporting", color: "secondary", children: description }) : null
     ] })
   ] });
 }
 function ProviderMark({ tone, icon, size = "md" }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-mark", "data-tone": tone, "data-size": size, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon, size: size === "sm" ? "sm" : "lg" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-mark", "data-tone": tone, "data-size": size, children: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Icon2, { icon, size: size === "sm" ? "sm" : "lg" }) });
 }
 
 // src/client/MagpieView.tsx
-var import_jsx_runtime66 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime70 = __toESM(require_jsx_runtime(), 1);
 async function api(path, init) {
   const res = await fetch(path, init);
   let data = null;
@@ -86095,53 +89188,84 @@ function post(path, body) {
 function message(error) {
   return error && error.message ? error.message : String(error);
 }
+function typeLabel(type) {
+  if (type === "oauth") return "OAuth";
+  if (type === "api") return "API Key";
+  return type || "\u51ED\u636E";
+}
 function methodLabel(method) {
   if (method.label) return method.label;
   return method.type === "api" ? "API Key" : "OAuth \u767B\u5F55";
 }
-function MagpieView() {
-  const [status, setStatus] = (0, import_react127.useState)(null);
-  const [market, setMarket] = (0, import_react127.useState)(null);
-  const [query, setQuery] = (0, import_react127.useState)("");
-  const [spec, setSpec] = (0, import_react127.useState)("");
-  const [busy, setBusy] = (0, import_react127.useState)("");
-  const [error, setError] = (0, import_react127.useState)("");
-  const [notice, setNotice] = (0, import_react127.useState)("");
-  const [login, setLogin] = (0, import_react127.useState)(null);
-  const pollRef = (0, import_react127.useRef)(null);
-  const stopPolling = (0, import_react127.useCallback)(() => {
+function methodKind(method) {
+  if (method.keyless) return "\u514D\u5BC6\u94A5";
+  return method.type === "api" ? "API Key" : "OAuth";
+}
+function repoUrl(value) {
+  let v = String(value || "").trim();
+  if (!v) return "";
+  if (v.startsWith("git+")) v = v.slice(4);
+  if (v.startsWith("github:")) v = "https://github.com/" + v.slice(7);
+  if (v.startsWith("git@github.com:")) v = "https://github.com/" + v.slice(15);
+  if (v.endsWith(".git")) v = v.slice(0, -4);
+  return v;
+}
+function MagpieView({ sub, onNavigate, onInstalledCount }) {
+  const [status, setStatus] = (0, import_react135.useState)(null);
+  const [market, setMarket] = (0, import_react135.useState)(null);
+  const [query, setQuery] = (0, import_react135.useState)("");
+  const [filter, setFilter] = (0, import_react135.useState)("all");
+  const [asc, setAsc] = (0, import_react135.useState)(true);
+  const [spec, setSpec] = (0, import_react135.useState)("");
+  const [directOpen, setDirectOpen] = (0, import_react135.useState)(false);
+  const [directSpec, setDirectSpec] = (0, import_react135.useState)("");
+  const [busy, setBusy] = (0, import_react135.useState)("");
+  const [error, setError] = (0, import_react135.useState)("");
+  const [notice, setNotice] = (0, import_react135.useState)("");
+  const [login, setLogin] = (0, import_react135.useState)(null);
+  const [chooser, setChooser] = (0, import_react135.useState)(null);
+  const [expanded, setExpanded] = (0, import_react135.useState)({});
+  const [detail, setDetail] = (0, import_react135.useState)(null);
+  const [confirm, setConfirm] = (0, import_react135.useState)(null);
+  const [copied, setCopied] = (0, import_react135.useState)(false);
+  const pollRef = (0, import_react135.useRef)(null);
+  const sessionProviders = (0, import_react135.useRef)({});
+  const stopPolling = (0, import_react135.useCallback)(() => {
     if (pollRef.current) {
       clearInterval(pollRef.current);
       pollRef.current = null;
     }
   }, []);
-  const refreshStatus = (0, import_react127.useCallback)(async () => {
+  const refreshStatus = (0, import_react135.useCallback)(async () => {
     try {
       setStatus(await api("/cuckoo/magpie/status"));
     } catch (e) {
       setError(message(e));
     }
   }, []);
-  const loadMarket = (0, import_react127.useCallback)(async (force) => {
+  const loadMarket = (0, import_react135.useCallback)(async (force) => {
     try {
       setMarket(await api("/cuckoo/magpie/market" + (force ? "?force=1" : "")));
     } catch (e) {
       setError(message(e));
     }
   }, []);
-  (0, import_react127.useEffect)(() => {
+  (0, import_react135.useEffect)(() => {
     void refreshStatus();
     void loadMarket();
     return () => stopPolling();
   }, [refreshStatus, loadMarket, stopPolling]);
   const isReady = Boolean(status && status.ready);
-  (0, import_react127.useEffect)(() => {
+  (0, import_react135.useEffect)(() => {
     if (isReady) return void 0;
     const timer = setInterval(() => {
       void refreshStatus();
     }, 2e3);
     return () => clearInterval(timer);
   }, [isReady, refreshStatus]);
+  (0, import_react135.useEffect)(() => {
+    if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
+  }, [status, onInstalledCount]);
   const run = async (key, action) => {
     setBusy(key);
     setError("");
@@ -86154,26 +89278,28 @@ function MagpieView() {
       setBusy("");
     }
   };
-  const installSpec = (value) => run("install:" + value, async () => {
-    const out = await post("/cuckoo/magpie/install", { spec: value });
-    if (!out.ok) {
-      setError(out.error || "\u5B89\u88C5\u5931\u8D25");
-      return;
+  const installSpec = async (value) => {
+    setBusy("install:" + value);
+    setError("");
+    setNotice("");
+    try {
+      const out = await post("/cuckoo/magpie/install", { spec: value });
+      if (!out.ok) {
+        setError(out.error || "\u5B89\u88C5\u5931\u8D25");
+        return false;
+      }
+      setNotice("\u5DF2\u5B89\u88C5 " + value);
+      if (value === spec.trim()) setSpec("");
+      await refreshStatus();
+      await loadMarket();
+      return true;
+    } catch (e) {
+      setError(message(e));
+      return false;
+    } finally {
+      setBusy("");
     }
-    setNotice("\u5DF2\u5B89\u88C5 " + value);
-    if (value === spec.trim()) setSpec("");
-    await refreshStatus();
-    await loadMarket();
-  });
-  const removePlugin = (name2) => run("remove:" + name2, async () => {
-    const out = await post("/cuckoo/magpie/remove", { name: name2 });
-    if (!out.ok) {
-      setError(out.error || "\u5378\u8F7D\u5931\u8D25");
-      return;
-    }
-    await refreshStatus();
-    await loadMarket();
-  });
+  };
   const togglePlugin = (name2, enabled) => run("toggle:" + name2, async () => {
     const out = await post("/cuckoo/magpie/toggle", { name: name2, enabled });
     if (!out.ok) {
@@ -86182,16 +89308,46 @@ function MagpieView() {
     }
     await refreshStatus();
   });
-  const removeAccount = (provider, account) => run("account:" + account, async () => {
-    await post("/cuckoo/magpie/account/remove", { provider, account });
-    await refreshStatus();
-  });
+  const doRemovePlugin = async (name2) => {
+    setConfirm(null);
+    await run("remove:" + name2, async () => {
+      const out = await post("/cuckoo/magpie/remove", { name: name2 });
+      if (!out.ok) {
+        setError(out.error || "\u5378\u8F7D\u5931\u8D25");
+        return;
+      }
+      setNotice("\u5DF2\u5378\u8F7D " + name2);
+      await refreshStatus();
+      await loadMarket();
+    });
+  };
+  const doRemoveAccount = async (provider, account) => {
+    setConfirm(null);
+    await run("account:" + account, async () => {
+      const out = await post("/cuckoo/magpie/account/remove", { provider, account });
+      if (out && out.ok === false) {
+        setError(out.error || "\u79FB\u9664\u5931\u8D25");
+        return;
+      }
+      await refreshStatus();
+    });
+  };
   const refreshAll = () => run("refresh", async () => {
     const out = await post("/cuckoo/magpie/refresh");
-    if (out.ok === false) setError(out.error || "\u5237\u65B0\u5931\u8D25");
+    if (out && out.ok === false) setError(out.error || "\u5237\u65B0\u5931\u8D25");
     await refreshStatus();
-    await loadMarket();
+    await loadMarket(true);
   });
+  const openDetail = async (name2) => {
+    setDetail({ name: name2, loading: true });
+    try {
+      const out = await api("/cuckoo/magpie/detail?name=" + encodeURIComponent(name2));
+      if (out && out.ok === false) setDetail({ name: name2, loading: false, error: out.error || "\u8BFB\u53D6\u5931\u8D25" });
+      else setDetail({ name: name2, loading: false, data: out });
+    } catch (e) {
+      setDetail({ name: name2, loading: false, error: message(e) });
+    }
+  };
   const pollLogin = (session) => {
     stopPolling();
     let count2 = 0;
@@ -86199,64 +89355,72 @@ function MagpieView() {
       count2 += 1;
       if (count2 > 600) {
         stopPolling();
-        setLogin((l) => l ? { ...l, stage: "error", error: "\u7B49\u5F85\u767B\u5F55\u8D85\u65F6" } : l);
+        setLogin((l) => l ? { ...l, stage: "error", error: "\u7B49\u5F85\u767B\u5F55\u8D85\u65F6", retry: "authorize" } : l);
         return;
       }
       try {
         const r = await api("/cuckoo/magpie/login/result?session=" + encodeURIComponent(session));
         if (r.status === "ok") {
           stopPolling();
-          setLogin((l) => l ? { ...l, stage: "done", account: r.account || "" } : l);
+          const prov = sessionProviders.current[session];
+          setLogin((l) => l ? { ...l, stage: "done", account: r.account || "", retry: "" } : l);
+          if (prov) setExpanded((prev) => ({ ...prev, [prov]: true }));
           void refreshStatus();
         } else if (r.status === "error") {
           stopPolling();
-          setLogin((l) => l ? { ...l, stage: "error", error: r.error || "\u767B\u5F55\u5931\u8D25" } : l);
+          setLogin((l) => l ? { ...l, stage: "error", error: r.error || "\u767B\u5F55\u5931\u8D25", retry: "authorize" } : l);
         }
       } catch (e) {
       }
     }, 1e3);
   };
   const beginCallback = async (state3, session, code) => {
-    setLogin({ ...state3, session, stage: "waiting" });
-    await post("/cuckoo/magpie/login/callback", { session, code });
-    pollLogin(session);
+    sessionProviders.current[session] = state3.provider;
+    setLogin({ ...state3, session, stage: "waiting", retry: "" });
+    try {
+      await post("/cuckoo/magpie/login/callback", { session, code });
+      pollLogin(session);
+    } catch (e) {
+      setLogin({ ...state3, session, stage: "error", error: message(e), retry: "authorize" });
+    }
   };
   const submitApiKey = async (state3, key) => {
-    setLogin({ ...state3, stage: "authorizing", keyValue: key });
+    setLogin({ ...state3, stage: "authorizing", keyValue: key, retry: "" });
     try {
       const out = await post("/cuckoo/magpie/login/apikey", { provider: state3.provider, method: state3.method, inputs: state3.inputs, key });
       if (!out.ok) {
-        setLogin({ ...state3, stage: "error", error: out.error || "\u767B\u5F55\u5931\u8D25" });
+        setLogin({ ...state3, stage: "error", error: out.error || "\u767B\u5F55\u5931\u8D25", keyValue: key, retry: "key" });
         return;
       }
-      setLogin({ ...state3, stage: "done", account: out.account || "" });
+      setLogin({ ...state3, stage: "done", account: out.account || "", retry: "" });
+      setExpanded((prev) => ({ ...prev, [state3.provider]: true }));
       void refreshStatus();
     } catch (e) {
-      setLogin({ ...state3, stage: "error", error: message(e) });
+      setLogin({ ...state3, stage: "error", error: message(e), keyValue: key, retry: "key" });
     }
   };
   const authorizeNow = async (state3) => {
-    setLogin({ ...state3, stage: "authorizing" });
+    setLogin({ ...state3, stage: "authorizing", retry: "" });
     try {
       const out = await post("/cuckoo/magpie/login/authorize", { provider: state3.provider, method: state3.method, inputs: state3.inputs });
       if (!out.ok) {
-        setLogin({ ...state3, stage: "error", error: out.error || "\u65E0\u6CD5\u5F00\u59CB\u767B\u5F55" });
+        setLogin({ ...state3, stage: "error", error: out.error || "\u65E0\u6CD5\u5F00\u59CB\u767B\u5F55", retry: "authorize" });
         return;
       }
       const next = { ...state3, session: out.session, url: out.url || "", instructions: out.instructions || "", flow: out.method || "auto" };
       if (out.method === "code") setLogin({ ...next, stage: "url" });
       else await beginCallback(next, out.session, "");
     } catch (e) {
-      setLogin({ ...state3, stage: "error", error: message(e) });
+      setLogin({ ...state3, stage: "error", error: message(e), retry: "authorize" });
     }
   };
   const advancePrompt = async (state3) => {
-    setLogin({ ...state3, stage: "authorizing" });
+    setLogin({ ...state3, stage: "authorizing", retry: "" });
     try {
       const out = await post("/cuckoo/magpie/login/next", { provider: state3.provider, method: state3.method, inputs: state3.inputs });
       const prompt = out && out.prompt ? out.prompt : null;
       if (prompt) {
-        setLogin({ ...state3, prompt, stage: "prompt", value: "" });
+        setLogin({ ...state3, prompt, stage: "prompt", value: "", retry: "" });
         return;
       }
       if (state3.type === "api") {
@@ -86264,17 +89428,18 @@ function MagpieView() {
           await submitApiKey(state3, state3.keyValue);
           return;
         }
-        setLogin({ ...state3, prompt: null, stage: "key" });
+        setLogin({ ...state3, prompt: null, stage: "key", retry: "" });
         return;
       }
       await authorizeNow(state3);
     } catch (e) {
-      setLogin({ ...state3, stage: "error", error: message(e) });
+      setLogin({ ...state3, stage: "error", error: message(e), retry: "prompt" });
     }
   };
   const startLogin = async (provider, method) => {
     setError("");
     setNotice("");
+    setCopied(false);
     const state3 = {
       provider: provider.id,
       providerName: provider.name || provider.id,
@@ -86292,7 +89457,8 @@ function MagpieView() {
       flow: "",
       error: "",
       account: "",
-      secretPrompt: method.hasSecretPrompt === true
+      secretPrompt: method.hasSecretPrompt === true,
+      retry: ""
     };
     setLogin(state3);
     if (method.type === "api" && method.keyless) {
@@ -86318,6 +89484,22 @@ function MagpieView() {
     setLogin(next);
     void advancePrompt(next);
   };
+  const retryLogin = () => {
+    if (!login) return;
+    if (login.retry === "prompt") void advancePrompt(login);
+    else if (login.retry === "key") void submitApiKey(login, login.keyValue);
+    else void authorizeNow(login);
+  };
+  const copyLoginUrl = async () => {
+    if (!login || !login.url) return;
+    try {
+      await navigator.clipboard.writeText(login.url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2e3);
+    } catch (e) {
+      setError("\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u590D\u5236\u94FE\u63A5");
+    }
+  };
   const installed = status && status.installed || [];
   const installedNames = new Set(installed.map((x) => x.name));
   const providers = status && status.providers || [];
@@ -86326,114 +89508,159 @@ function MagpieView() {
   const items = market && market.items || [];
   const needle = query.trim().toLowerCase();
   const filtered = items.filter((item) => {
+    if (filter === "installed" && !installedNames.has(item.package)) return false;
     if (!needle) return true;
     return [item.name, item.package, (item.providers || []).join(" "), item.summary && item.summary.zh, item.summary && item.summary.en].join(" ").toLowerCase().includes(needle);
   });
-  const shownItems = filtered.slice(0, 30);
+  const sorted = [...filtered].sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+  if (!asc) sorted.reverse();
+  const shownItems = sorted.slice(0, 30);
   const accountCount = providers.reduce((sum, p) => sum + (p.accounts || []).length, 0);
+  const modelCount = new Set(providers.flatMap((p) => (p.accounts || []).flatMap((a) => (a.models || []).map((m) => m.id)))).size;
   const statusVariant = status && status.ready ? "success" : status && status.error ? "error" : "neutral";
   const statusLabel = status && status.ready ? "\u52A0\u8F7D\u5668\u5C31\u7EEA" : status && status.error ? "\u52A0\u8F7D\u5668\u5F02\u5E38\uFF1A" + status.error : "\u52A0\u8F7D\u4E2D\u2026";
-  return /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 5, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+  const displayNameOf = (pkg) => {
+    const item = items.find((x) => x.package === pkg);
+    if (item && item.name) return item.name;
+    const prov = providers.find((x) => x.spec === pkg);
+    return prov ? prov.name : pkg;
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 5, children: [
+    sub === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
       PageHeader,
       {
-        title: "Magpie \u63D2\u4EF6",
-        description: "\u517C\u5BB9 magpie \u793E\u533A\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF1A\u88C5\u597D\u540E\u7531\u63D2\u4EF6\u8D1F\u8D23\u8D26\u53F7\u767B\u5F55\u3001\u6A21\u578B\u6E05\u5355\u548C\u8BF7\u6C42\u8F6C\u53D1\uFF0C\u6A21\u578B\u76F4\u63A5\u51FA\u73B0\u5728 DSH \u6A21\u578B\u9009\u62E9\u5668\u91CC\u3002",
+        title: "\u5DF2\u5B89\u88C5\u63D2\u4EF6",
+        description: "\u7BA1\u7406\u5DF2\u5B89\u88C5\u7684 Magpie \u8BA2\u9605\u63D2\u4EF6\uFF1A\u67E5\u770B provider \u7684\u767B\u5F55\u72B6\u6001\u3001\u6DFB\u52A0\u8D26\u53F7\u3001\u542F\u505C\u6216\u5378\u8F7D\u3002",
+        statusVariant,
+        statusLabel,
+        onRefresh: refreshAll,
+        isRefreshing: busy === "refresh"
+      }
+    ) : /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+      PageHeader,
+      {
+        title: "\u8BA2\u9605\u5E02\u573A",
+        description: "\u6765\u81EA magpie \u793E\u533A registry.json \u7684\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF1A\u88C5\u597D\u540E\u7531\u63D2\u4EF6\u8D1F\u8D23\u767B\u5F55\u3001\u6A21\u578B\u6E05\u5355\u548C\u8BF7\u6C42\u8F6C\u53D1\u3002",
         statusVariant,
         statusLabel,
         onRefresh: refreshAll,
         isRefreshing: busy === "refresh"
       }
     ),
-    error ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
-    notice ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Banner, { status: "success", title: notice }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+    error ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
+    notice ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+      Banner,
+      {
+        status: "success",
+        title: notice,
+        endContent: sub === "market" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u53BB\u5DF2\u5B89\u88C5", variant: "ghost", size: "sm", onClick: () => onNavigate("installed") }) : void 0
+      }
+    ) : null,
+    sub === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
         SectionHead,
         {
           icon: PuzzlePieceIcon_default,
-          title: "\u5DF2\u5B89\u88C5",
-          meta: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: installed.length + " \u4E2A\u63D2\u4EF6" }),
-          description: "\u63D2\u4EF6\u7531 DSH \u81EA\u5E26\u7684 pnpm \u5B89\u88C5\u5230\u63D2\u4EF6\u6570\u636E\u76EE\u5F55\uFF1B\u505C\u7528\u4F1A\u91CA\u653E\u5B83\u6CE8\u518C\u7684\u6A21\u578B\u8DEF\u7531\u3002"
+          title: "\u63D2\u4EF6\u5217\u8868",
+          meta: installed.length + " \u4E2A\u63D2\u4EF6 \xB7 " + providers.length + " \u4E2A provider \xB7 " + accountCount + " \u4E2A\u8D26\u53F7",
+          description: "\u63D2\u4EF6\u7531 DSH \u81EA\u5E26\u7684 pnpm \u5B89\u88C5\uFF1B\u505C\u7528\u4F1A\u91CA\u653E\u5B83\u6CE8\u518C\u7684\u6A21\u578B\u8DEF\u7531\u3002"
         }
       ),
-      installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+      installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
         EmptyState,
         {
           isCompact: true,
           headingLevel: 3,
           title: "\u8FD8\u6CA1\u6709\u5B89\u88C5\u63D2\u4EF6",
-          description: "\u5728\u4E0B\u9762\u7684\u8BA2\u9605\u5E02\u573A\u91CC\u6311\u4E00\u4E2A\uFF0C\u6216\u8005\u76F4\u63A5\u586B npm \u5305\u540D\u5B89\u88C5\u3002"
+          description: "\u5230\u8BA2\u9605\u5E02\u573A\u91CC\u6311\u4E00\u4E2A\u63D2\u4EF6\uFF0C\u88C5\u597D\u540E\u5728\u8FD9\u91CC\u767B\u5F55\u8D26\u53F7\u3002",
+          actions: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u53BB\u8BA2\u9605\u5E02\u573A", variant: "primary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }), onClick: () => onNavigate("market") })
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: installed.map((p) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
-        ListItem,
-        {
-          label: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { weight: "medium", children: p.name }),
-          description: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: p.version }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(StatusDot, { variant: p.enabled ? "success" : "neutral", label: p.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" }),
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: p.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" })
+      ) : /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(VStack, { gap: 4, children: installed.map((pl) => {
+        const provs = providers.filter((p) => p.spec === pl.name);
+        const loadFailure = failedLoads.find((x) => x.spec === pl.name);
+        const display = displayNameOf(pl.name);
+        return /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, className: "cuckoo-provider-block", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(ProviderMark, { tone: pl.enabled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 1, className: "cuckoo-plugin-title", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { weight: "semibold", children: display }),
+                /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "v" + pl.version }),
+                /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(StatusDot, { variant: pl.enabled ? "success" : "neutral", label: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "code", color: "secondary", children: pl.name })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u8BE6\u60C5", variant: "secondary", size: "sm", onClick: () => void openDetail(pl.name) }),
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: pl.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + pl.name, onClick: () => void togglePlugin(pl.name, !pl.enabled) }),
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", onClick: () => setConfirm({ kind: "uninstall", name: pl.name, title: display }) })
             ] })
           ] }),
-          startContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(ProviderMark, { tone: p.enabled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
-          endContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: p.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + p.name, onClick: () => togglePlugin(p.name, !p.enabled) }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", isLoading: busy === "remove:" + p.name, onClick: () => removePlugin(p.name) })
-          ] })
-        },
-        p.name
-      )) }),
-      failedLoads.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(VStack, { gap: 2, children: failedLoads.map((x) => /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(StatusDot, { variant: "error", label: "\u52A0\u8F7D\u5931\u8D25" }),
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u52A0\u8F7D\u5931\u8D25 " + x.spec + "\uFF1A" + String(x.error || "").slice(0, 300) })
-      ] }, x.spec)) }) : null
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
-        SectionHead,
-        {
-          icon: UserPlusIcon_default,
-          title: "Provider \u4E0E\u8D26\u53F7",
-          meta: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: providers.length + " \u4E2A provider \xB7 " + accountCount + " \u4E2A\u8D26\u53F7" }),
-          description: "\u8D26\u53F7\u767B\u5F55\u540E\uFF0C\u63D2\u4EF6\u8FD4\u56DE\u7684\u6A21\u578B\u4F1A\u6CE8\u518C\u6210 cuckoo-magpie-<providerId> \u8DEF\u7531\uFF1B\u4E00\u4E2A\u8D26\u53F7\u4E00\u6761\u8DEF\u7531\u3002"
-        }
-      ),
-      providers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684 provider", description: "\u5148\u5728\u4E0A\u65B9\u5B89\u88C5\u5E76\u542F\u7528\u4E00\u4E2A\u63D2\u4EF6\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u5B83\u7684\u767B\u5F55\u65B9\u5F0F\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(VStack, { gap: 4, children: providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, className: "cuckoo-provider-block", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(ProviderMark, { tone: "plum", icon: PuzzlePieceIcon_default, size: "sm" }),
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { weight: "semibold", children: p.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "code", color: "secondary", children: p.id })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: (p.accounts || []).length + " \u4E2A\u8D26\u53F7\u5DF2\u8FDE\u63A5" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(HStack, { gap: 2, wrap: "wrap", children: (p.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: methodLabel(m), variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => startLogin(p, m) }, m.index)) }),
-        (p.accounts || []).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u9009\u4E0A\u9762\u7684\u767B\u5F55\u65B9\u5F0F\u6DFB\u52A0\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: (p.accounts || []).map((a) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
-          ListItem,
-          {
-            label: a.label || a.key,
-            description: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "code", color: "secondary", children: a.type + " \xB7 " + a.routeId + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B" }),
-            endContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u79FB\u9664\u8D26\u53F7", variant: "destructive", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => removeAccount(p.id, a.key) })
-          },
-          a.key
-        )) })
-      ] }, p.id)) })
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+          loadFailure ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+            Banner,
+            {
+              status: "error",
+              title: "\u63D2\u4EF6\u52A0\u8F7D\u5931\u8D25",
+              description: String(loadFailure.error || "").slice(0, 500),
+              endContent: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u91CD\u8BD5", variant: "ghost", size: "sm", onClick: refreshAll })
+            }
+          ) : null,
+          provs.length === 0 && !loadFailure ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: pl.enabled ? "\u8FD9\u4E2A\u63D2\u4EF6\u6CA1\u6709\u63D0\u4F9B\u53EF\u7528\u7684 provider\u3002" : "\u63D2\u4EF6\u5DF2\u505C\u7528\uFF0C\u542F\u7528\u540E\u4F1A\u663E\u793A\u5B83\u63D0\u4F9B\u7684 provider\u3002" }) : null,
+          provs.map((p) => {
+            const accounts = p.accounts || [];
+            const pModels = new Set(accounts.flatMap((a) => (a.models || []).map((m) => m.id))).size;
+            const isOpen = expanded[p.id] === true;
+            const loggedIn = accounts.length > 0;
+            return /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 2, className: "cuckoo-magpie-provider", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 0, className: "cuckoo-plugin-title", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { weight: "medium", children: p.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "code", color: "secondary", children: p.id })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u6DFB\u52A0\u8D26\u53F7", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setChooser(p) }),
+                  loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: isOpen ? "\u6536\u8D77\u8D26\u53F7" : "\u7BA1\u7406\u8D26\u53F7", variant: "ghost", size: "sm", onClick: () => setExpanded((prev) => ({ ...prev, [p.id]: !isOpen })) }) : null
+                ] })
+              ] }),
+              isOpen && loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+                ListItem,
+                {
+                  label: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { weight: "medium", children: a.label || a.key }),
+                  description: /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 0, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: typeLabel(a.type) + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "code", color: "secondary", children: a.routeId })
+                  ] }),
+                  endContent: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u79FB\u9664", variant: "ghost", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => setConfirm({ kind: "account", provider: p.id, account: a.key, label: a.label || a.key }) })
+                },
+                a.key
+              )) }) : null
+            ] }, p.id);
+          })
+        ] }, pl.name);
+      }) }),
+      failedLoads.filter((x) => !installed.some((p) => p.name === x.spec)).map((x) => /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Banner, { status: "error", title: "\u52A0\u8F7D\u5931\u8D25 " + x.spec, description: String(x.error || "").slice(0, 500) }, x.spec))
+    ] }) }) : null,
+    sub === "market" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
         SectionHead,
         {
           icon: ShoppingBagIcon_default,
-          title: "\u8BA2\u9605\u5E02\u573A",
-          meta: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5171 " + items.length + " \u4E2A \xB7 \u663E\u793A " + shownItems.length + " \u4E2A" }),
+          title: "\u5168\u90E8\u63D2\u4EF6",
+          meta: "\u5171 " + items.length + " \u4E2A \xB7 \u663E\u793A " + shownItems.length + " \u4E2A",
           description: "\u6765\u81EA magpie-community/plugins \u7684 registry.json\uFF0C\u53EA\u5217\u5E26 provider \u7684\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF08\u53CD\u4EE3\uFF09\u3002"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
           TextInput,
           {
             type: "search",
@@ -86441,55 +89668,179 @@ function MagpieView() {
             value: query,
             width: "var(--cuckoo-field-max)",
             placeholder: "\u540D\u5B57 / provider / \u7B80\u4ECB",
-            startIcon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: MagnifyingGlassIcon_default, size: "sm" }),
+            startIcon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: MagnifyingGlassIcon_default, size: "sm" }),
             hasClear: true,
             onChange: (value) => setQuery(value)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5237\u65B0\u5E02\u573A", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "market", onClick: () => run("market", () => loadMarket(true)) })
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(SegmentedControl, { value: filter, onChange: (value) => setFilter(value === "installed" ? "installed" : "all"), label: "\u7B5B\u9009\u63D2\u4EF6", size: "sm", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(SegmentedControlItem, { value: "all", label: "\u5168\u90E8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(SegmentedControlItem, { value: "installed", label: "\u5DF2\u5B89\u88C5" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: asc ? "\u540D\u79F0 A\u2192Z" : "\u540D\u79F0 Z\u2192A", variant: "secondary", size: "sm", onClick: () => setAsc(!asc) }),
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u76F4\u63A5\u5B89\u88C5 npm \u5305\u2026", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setDirectOpen(true) })
       ] }),
-      market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
-      filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+      market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
+      market && market.at ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u6570\u636E\uFF1A" + new Date(market.at).toLocaleString() }) : null,
+      filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
         EmptyState,
         {
           isCompact: true,
           headingLevel: 3,
-          title: needle ? "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6" : "\u5E02\u573A\u6682\u65F6\u662F\u7A7A\u7684",
-          description: needle ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u770B\u5168\u90E8\u63D2\u4EF6\u3002" : "\u70B9\u300C\u5237\u65B0\u5E02\u573A\u300D\u91CD\u65B0\u62C9\u53D6\u5217\u8868\uFF1B\u4E5F\u53EF\u4EE5\u76F4\u63A5\u5B89\u88C5\u4E0B\u9762\u7684 npm \u5305\u3002",
-          actions: needle ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u6E05\u7A7A\u641C\u7D22", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: XMarkIcon_default, size: "sm" }), onClick: () => setQuery("") }) : void 0
+          title: needle ? "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6" : filter === "installed" ? "\u8FD8\u6CA1\u6709\u5DF2\u5B89\u88C5\u7684\u63D2\u4EF6" : "\u5E02\u573A\u6682\u65F6\u662F\u7A7A\u7684",
+          description: needle ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u770B\u5168\u90E8\u63D2\u4EF6\u3002" : filter === "installed" ? "\u5207\u5230\u300C\u5168\u90E8\u300D\u6311\u4E00\u4E2A\u88C5\uFF0C\u6216\u76F4\u63A5\u586B npm \u5305\u540D\u5B89\u88C5\u3002" : "\u70B9\u300C\u5237\u65B0\u300D\u91CD\u65B0\u62C9\u53D6\u5217\u8868\uFF1B\u4E5F\u53EF\u4EE5\u76F4\u63A5\u5B89\u88C5 npm \u5305\u3002",
+          actions: needle ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u6E05\u7A7A\u641C\u7D22", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: XMarkIcon_default, size: "sm" }), onClick: () => setQuery("") }) : void 0
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: shownItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
-        ListItem,
+      ) : /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: shownItems.map((item) => {
+        const isInstalled = installedNames.has(item.package);
+        const isLogged = providers.some((p) => p.spec === item.package && (p.accounts || []).length > 0);
+        return /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+          ListItem,
+          {
+            label: /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { weight: "semibold", children: item.name }),
+              isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: CheckCircleIcon_default, size: "sm", color: "success" }),
+                /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: isLogged ? "\u5DF2\u5B89\u88C5 \xB7 \u5DF2\u767B\u5F55" : "\u5DF2\u5B89\u88C5 \xB7 \u672A\u767B\u5F55" })
+              ] }) : null
+            ] }),
+            description: /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 1, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 2, children: item.summary && (item.summary.zh || item.summary.en) || "\u6682\u65E0\u7B80\u4ECB" }),
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "code", color: "secondary", children: "provider: " + (item.providers || []).join(", ") })
+            ] }),
+            startContent: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(ProviderMark, { tone: isInstalled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
+            endContent: isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u53BB\u5DF2\u5B89\u88C5", variant: "secondary", size: "sm", onClick: () => onNavigate("installed") }) : /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u5B89\u88C5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "install:" + item.package, onClick: () => void installSpec(item.package) })
+          },
+          item.package
+        );
+      }) }),
+      filtered.length > 30 ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6709 " + (filtered.length - 30) + " \u4E2A\uFF0C\u641C\u7D22\u53EF\u7F29\u5C0F\u8303\u56F4" }) : null
+    ] }) }) : null,
+    chooser ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setChooser(null);
+    }, purpose: "form", width: 620, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+        DialogHeader,
         {
-          label: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { weight: "semibold", children: item.name }),
-            installedNames.has(item.package) ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: CheckCircleIcon_default, size: "sm", color: "success" }),
-              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u5B89\u88C5" })
-            ] }) : null
-          ] }),
-          description: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: item.summary && (item.summary.zh || item.summary.en) || "\u6682\u65E0\u7B80\u4ECB" }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "code", color: "secondary", children: item.package + " \xB7 provider: " + (item.providers || []).join(", ") })
-          ] }),
-          startContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(ProviderMark, { tone: installedNames.has(item.package) ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
-          endContent: installedNames.has(item.package) ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u5B89\u88C5" }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5B89\u88C5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "install:" + item.package, onClick: () => installSpec(item.package) })
-        },
-        item.package
-      )) }),
-      filtered.length > 30 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6709 " + (filtered.length - 30) + " \u4E2A\uFF0C\u641C\u7D22\u53EF\u7F29\u5C0F\u8303\u56F4" }) : null
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(SectionHead, { icon: ArrowRightIcon_default, title: "\u76F4\u63A5\u5B89\u88C5 npm \u5305", description: "\u5E02\u573A\u91CC\u6CA1\u6709\u7684\u5305\u53EF\u4EE5\u76F4\u63A5\u586B npm \u5305\u540D\u6216 name@version\u3002\u5B89\u88C5\u4F7F\u7528 DSH \u81EA\u5E26\u7684 pnpm\u3002" }),
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: "npm \u5305\u540D", value: spec, width: "var(--cuckoo-field-max)", placeholder: "@magpie-community/opencode-kiro-auth", onChange: (value) => setSpec(value) }),
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5B89\u88C5", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isDisabled: spec.trim() === "", isLoading: busy === "install:" + spec.trim(), onClick: () => installSpec(spec.trim()) })
+          title: "\u7528\u54EA\u79CD\u65B9\u5F0F\u767B\u5F55 " + (chooser.name || chooser.id) + "\uFF1F",
+          subtitle: "\u7531\u63D2\u4EF6\u767B\u5F55\u5E76\u53D1\u51FA\u8BF7\u6C42\uFF0Cdsh-cuckoo \u53EA\u8D1F\u8D23\u628A\u8D26\u53F7\u4EA4\u7ED9 DSH \u7684\u6A21\u578B\u8DEF\u7531\u3002",
+          onOpenChange: () => setChooser(null)
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (chooser.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+          Button,
+          {
+            label: methodLabel(m) + "\uFF08" + methodKind(m) + "\uFF09",
+            variant: "secondary",
+            onClick: () => {
+              const p = chooser;
+              setChooser(null);
+              void startLogin(p, m);
+            }
+          },
+          m.index
+        )) }),
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setChooser(null) }) })
       ] })
-    ] }) }),
-    login ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+    ] }) : null,
+    directOpen ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setDirectOpen(false);
+    }, purpose: "form", width: 560, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(DialogHeader, { title: "\u76F4\u63A5\u5B89\u88C5 npm \u5305", subtitle: "\u5E02\u573A\u91CC\u6CA1\u6709\u7684\u5305\u53EF\u4EE5\u76F4\u63A5\u586B npm \u5305\u540D\u6216 name@version", onOpenChange: () => setDirectOpen(false) }),
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(TextInput, { label: "npm \u5305\u540D", value: directSpec, placeholder: "@magpie-community/opencode-kiro-auth", onChange: (value) => setDirectSpec(value) }),
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F7F\u7528 DSH \u81EA\u5E26\u7684 pnpm \u5B89\u88C5\u5230 ~/.dsh/cuckoo/magpie/plugins\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+            Button,
+            {
+              label: "\u5B89\u88C5",
+              variant: "primary",
+              isDisabled: directSpec.trim() === "",
+              isLoading: busy === "install:" + directSpec.trim(),
+              onClick: async () => {
+                const ok = await installSpec(directSpec.trim());
+                if (ok) {
+                  setDirectOpen(false);
+                  setDirectSpec("");
+                }
+              }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setDirectOpen(false) })
+        ] })
+      ] })
+    ] }) : null,
+    detail ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setDetail(null);
+    }, purpose: "form", width: 720, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(DialogHeader, { title: displayNameOf(detail.name), subtitle: detail.name, onOpenChange: () => setDetail(null) }),
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, children: [
+        detail.loading ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BFB\u53D6\u4E2D\u2026" }) : detail.error ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u63D2\u4EF6\u4FE1\u606F\u5931\u8D25", description: detail.error }) : /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(import_jsx_runtime70.Fragment, { children: [
+          detail.data.description ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: detail.data.description }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7248\u672C" }),
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: detail.data.version || "\u2014" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BB8\u53EF\u8BC1" }),
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: detail.data.license || "\u2014" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u94FE\u63A5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "npm", variant: "secondary", size: "sm", href: "https://www.npmjs.com/package/" + detail.name, target: "_blank", rel: "noreferrer" }),
+              detail.data.repository ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u6E90\u7801", variant: "secondary", size: "sm", href: repoUrl(detail.data.repository), target: "_blank", rel: "noreferrer" }) : null,
+              detail.data.homepage ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u4E3B\u9875", variant: "secondary", size: "sm", href: detail.data.homepage, target: "_blank", rel: "noreferrer" }) : null
+            ] })
+          ] }),
+          (detail.data.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { weight: "semibold", children: "\u63D0\u4F9B\u7684 provider" }),
+            detail.data.providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: p.name + " (" + p.id + ") \xB7 " + p.accounts + " \u4E2A\u8D26\u53F7" }, p.id))
+          ] }) : null,
+          detail.data.readme ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { weight: "semibold", children: "README" }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-readme", children: detail.data.readme })
+          ] }) : null
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", onClick: () => setDetail(null) }) })
+      ] })
+    ] }) : null,
+    confirm ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setConfirm(null);
+    }, purpose: "form", width: 520, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+        DialogHeader,
+        {
+          title: confirm.kind === "uninstall" ? "\u5378\u8F7D " + confirm.title + "\uFF1F" : "\u79FB\u9664\u8D26\u53F7 " + confirm.label + "\uFF1F",
+          subtitle: confirm.kind === "uninstall" ? "\u5378\u8F7D\u63D2\u4EF6" : "\u79FB\u9664\u8D26\u53F7",
+          onOpenChange: () => setConfirm(null)
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: confirm.kind === "uninstall" ? "\u4F1A\u79FB\u9664\u63D2\u4EF6\u6587\u4EF6\u4EE5\u53CA\u5B83\u7684 provider\u3001\u8D26\u53F7\u548C\u6A21\u578B\u8DEF\u7531\uFF1B\u9700\u8981\u91CD\u65B0\u5B89\u88C5\u624D\u80FD\u6062\u590D\u3002" : "\u8FD9\u4E2A\u8D26\u53F7\u7684\u767B\u5F55\u51ED\u636E\u4F1A\u88AB\u5220\u9664\uFF0C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u4E5F\u4F1A\u91CA\u653E\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+            Button,
+            {
+              label: confirm.kind === "uninstall" ? "\u5378\u8F7D" : "\u79FB\u9664",
+              variant: "destructive",
+              isLoading: busy === (confirm.kind === "uninstall" ? "remove:" + confirm.name : "account:" + confirm.account),
+              onClick: () => {
+                if (confirm.kind === "uninstall") void doRemovePlugin(confirm.name);
+                else void doRemoveAccount(confirm.provider, confirm.account);
+              }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setConfirm(null) })
+        ] })
+      ] })
+    ] }) : null,
+    login ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) closeLogin();
     }, purpose: "form", width: 620, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
         DialogHeader,
         {
           title: "\u767B\u5F55 " + login.providerName + (login.label ? " \xB7 " + login.label : ""),
@@ -86497,51 +89848,60 @@ function MagpieView() {
           onOpenChange: () => closeLogin()
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
-        login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: login.prompt.message }),
-          login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 4, children: [
+        login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(VStack, { gap: 3, children: login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(import_jsx_runtime70.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: login.prompt.message }),
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
             const next = { ...login, inputs: { ...login.inputs, [login.prompt.key]: o.value }, prompt: null, value: "" };
             setLogin(next);
             void advancePrompt(next);
-          } }, o.value)) }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
+          } }, o.value)) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(TextInput, { label: login.prompt.message || login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
+        ] }) }) : null,
+        login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: "\u8BF7\u8F93\u5165 API Key\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(TextInput, { label: "API Key", value: login.keyValue, onChange: (value) => setLogin({ ...login, keyValue: value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.keyValue === "", onClick: () => void submitApiKey(login, login.keyValue) })
           ] })
         ] }) : null,
-        login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: "\u8BF7\u8F93\u5165 API Key\u3002" }),
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: "API Key", value: login.keyValue, onChange: (value) => setLogin({ ...login, keyValue: value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.keyValue === "", onClick: () => void submitApiKey(login, login.keyValue) })
-          ] })
-        ] }) : null,
-        login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
-        login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
-          login.url ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: "\u767B\u5F55\u540E\u56DE\u8C03\u5730\u5740\u6216\u6388\u6743\u7801", value: login.value, onChange: (value) => setLogin({ ...login, value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.value === "", onClick: () => {
+        login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
+        login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })
+          ] }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(TextInput, { label: "\u767B\u5F55\u540E\u56DE\u8C03\u5730\u5740\u6216\u6388\u6743\u7801", value: login.value, onChange: (value) => setLogin({ ...login, value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.value === "", onClick: () => {
               void beginCallback(login, login.session, login.value);
             } })
           ] })
         ] }) : null,
-        login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
-          login.url ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
+        login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }),
+            /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })
+          ] }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
         ] }) : null,
-        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
-        login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
+        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
+        login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(VStack, { gap: 2, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }),
+          login.retry ? /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: "\u91CD\u8BD5", variant: "secondary", size: "sm", onClick: retryLogin }) : null
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
       ] })
     ] }) : null
   ] });
 }
 
 // src/client/CuckooPage.tsx
-var import_jsx_runtime67 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime71 = __toESM(require_jsx_runtime(), 1);
 var FIXED_SECTIONS = [
   { name: "tools:sdk", order: 1, chars: 0, dynamic: false, description: "run_code \u7528\u6CD5\u4E0E SDK \u58F0\u660E" },
   { name: "tools:ptc-only", order: 2, chars: 0, dynamic: false, description: "\u53EA\u80FD\u7528 run_code \u7684\u786C\u89C4\u5219" },
@@ -86639,34 +89999,37 @@ function tunnelVariant(tunnel) {
   return tunnel === "ready" ? "success" : tunnel === "error" ? "error" : "neutral";
 }
 function CuckooPage() {
-  const [view2, setView] = (0, import_react128.useState)("jifen");
-  const [data, setData] = (0, import_react128.useState)(null);
-  const [error, setError] = (0, import_react128.useState)("");
-  const [busy, setBusy] = (0, import_react128.useState)("");
-  const [egress, setEgress] = (0, import_react128.useState)(null);
-  const [proxy, setProxy] = (0, import_react128.useState)("");
-  const [proxyMsg, setProxyMsg] = (0, import_react128.useState)("");
-  const [gwName, setGwName] = (0, import_react128.useState)("");
-  const [gwUrl, setGwUrl] = (0, import_react128.useState)("");
-  const [gwToken, setGwToken] = (0, import_react128.useState)("");
-  const [sections, setSections] = (0, import_react128.useState)(null);
-  const [scenarioText, setScenarioText] = (0, import_react128.useState)("");
-  const [sectionDraft, setSectionDraft] = (0, import_react128.useState)({ name: "", text: "" });
-  const [policy, setPolicy] = (0, import_react128.useState)({});
-  const [updateClosed, setUpdateClosed] = (0, import_react128.useState)(() => {
+  const [view2, setView] = (0, import_react136.useState)("jifen");
+  const [magpieSub, setMagpieSub] = (0, import_react136.useState)("installed");
+  const [magpieOpen, setMagpieOpen] = (0, import_react136.useState)(true);
+  const [magpieInstalled, setMagpieInstalled] = (0, import_react136.useState)(0);
+  const [data, setData] = (0, import_react136.useState)(null);
+  const [error, setError] = (0, import_react136.useState)("");
+  const [busy, setBusy] = (0, import_react136.useState)("");
+  const [egress, setEgress] = (0, import_react136.useState)(null);
+  const [proxy, setProxy] = (0, import_react136.useState)("");
+  const [proxyMsg, setProxyMsg] = (0, import_react136.useState)("");
+  const [gwName, setGwName] = (0, import_react136.useState)("");
+  const [gwUrl, setGwUrl] = (0, import_react136.useState)("");
+  const [gwToken, setGwToken] = (0, import_react136.useState)("");
+  const [sections, setSections] = (0, import_react136.useState)(null);
+  const [scenarioText, setScenarioText] = (0, import_react136.useState)("");
+  const [sectionDraft, setSectionDraft] = (0, import_react136.useState)({ name: "", text: "" });
+  const [policy, setPolicy] = (0, import_react136.useState)({});
+  const [updateClosed, setUpdateClosed] = (0, import_react136.useState)(() => {
     try {
       return localStorage.getItem("cuckoo-update-dismissed") || "";
     } catch (e) {
       return "";
     }
   });
-  const [updateMsg, setUpdateMsg] = (0, import_react128.useState)("");
-  const [pelicanModel, setPelicanModel] = (0, import_react128.useState)("");
-  const [senseMsg, setSenseMsg] = (0, import_react128.useState)("");
-  const [jifenProvider, setJifenProvider] = (0, import_react128.useState)("");
-  const scenarioLoaded = (0, import_react128.useRef)(false);
-  const proxyDirty = (0, import_react128.useRef)(false);
-  const refresh = (0, import_react128.useCallback)(async () => {
+  const [updateMsg, setUpdateMsg] = (0, import_react136.useState)("");
+  const [pelicanModel, setPelicanModel] = (0, import_react136.useState)("");
+  const [senseMsg, setSenseMsg] = (0, import_react136.useState)("");
+  const [jifenProvider, setJifenProvider] = (0, import_react136.useState)("");
+  const scenarioLoaded = (0, import_react136.useRef)(false);
+  const proxyDirty = (0, import_react136.useRef)(false);
+  const refresh = (0, import_react136.useCallback)(async () => {
     try {
       const next = await api2("/cuckoo/status");
       setData(next);
@@ -86676,7 +90039,7 @@ function CuckooPage() {
       setError(message2(e));
     }
   }, []);
-  const loadSections = (0, import_react128.useCallback)(async () => {
+  const loadSections = (0, import_react136.useCallback)(async () => {
     try {
       setSections(await api2("/cuckoo/prompt-sections"));
     } catch (e) {
@@ -86688,7 +90051,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  const loadScenario = (0, import_react128.useCallback)(async () => {
+  const loadScenario = (0, import_react136.useCallback)(async () => {
     try {
       const out = await api2("/cuckoo/scenario");
       if (!scenarioLoaded.current) {
@@ -86698,7 +90061,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  (0, import_react128.useEffect)(() => {
+  (0, import_react136.useEffect)(() => {
     refresh();
     loadSections();
     loadScenario();
@@ -86839,30 +90202,65 @@ function CuckooPage() {
   const currentCopy = VIEW_COPY[view2];
   const headerTitle = view2 === "jifen" && jifenProvider === "bohrium" ? "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4" : view2 === "jifen" && jifenProvider === "sensenova" ? "\u5546\u6C64\u65E5\u65E5\u65B0" : currentCopy.title;
   const headerDescription = view2 === "jifen" && jifenProvider === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1\u3002\u5148\u6CE8\u518C\u8D26\u53F7\u3001\u83B7\u53D6 API Key\uFF0C\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002" : view2 === "jifen" && jifenProvider === "sensenova" ? "\u5546\u6C64\u65E5\u65E5\u65B0 Token Plan\uFF1A\u6309\u79EF\u5206\u8BA1\u8D39\uFF0C\u7528\u540C\u4E00\u4E2A\u8D26\u53F7\u63A5\u5165\u591A\u4E2A\u6A21\u578B\u3002" : currentCopy.description;
-  return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
     AppShell,
     {
       contentPadding: 3,
       variant: "section",
-      sideNav: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+      sideNav: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
         SideNav,
         {
           collapsible: true,
           resizable: { defaultWidth: 248, minWidth: 208, maxWidth: 320 },
-          header: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406", subheading: "\u6A21\u578B\u63A7\u5236\u53F0", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(BrandMark, {}) }),
-          footer: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, className: "cuckoo-aside", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: flowVariant, label: flowLabel }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: flowLabel })
+          header: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406", subheading: "\u6A21\u578B\u63A7\u5236\u53F0", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(BrandMark, {}) }),
+          footer: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 1, className: "cuckoo-aside", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(StatusDot, { variant: flowVariant, label: flowLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: flowLabel })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: versionLabel })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: versionLabel })
           ] }),
-          children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => item.id === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(
             SideNavItem,
             {
               label: item.label,
-              icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: item.icon }),
-              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: item.selectedIcon }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: item.icon }),
+              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: item.selectedIcon }),
+              isSelected: view2 === "magpie",
+              collapsible: { isCollapsed: !magpieOpen, onCollapsedChange: (collapsed) => setMagpieOpen(!collapsed) },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
+                  SideNavItem,
+                  {
+                    label: "\u5DF2\u5B89\u88C5",
+                    isSelected: view2 === "magpie" && magpieSub === "installed",
+                    endContent: magpieInstalled > 0 ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: String(magpieInstalled) }) : void 0,
+                    onClick: () => {
+                      setView("magpie");
+                      setMagpieSub("installed");
+                    }
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
+                  SideNavItem,
+                  {
+                    label: "\u8BA2\u9605\u5E02\u573A",
+                    isSelected: view2 === "magpie" && magpieSub === "market",
+                    onClick: () => {
+                      setView("magpie");
+                      setMagpieSub("market");
+                    }
+                  }
+                )
+              ]
+            },
+            item.id
+          ) : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
+            SideNavItem,
+            {
+              label: item.label,
+              icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: item.icon }),
+              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: item.selectedIcon }),
               isSelected: view2 === item.id,
               onClick: () => {
                 setView(item.id);
@@ -86873,8 +90271,8 @@ function CuckooPage() {
           )) })
         }
       ),
-      children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 6, className: "cuckoo-column", children: [
-        view2 === "magpie" ? null : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 6, className: "cuckoo-column", children: [
+        view2 === "magpie" ? null : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
           PageHeader,
           {
             title: headerTitle,
@@ -86887,15 +90285,15 @@ function CuckooPage() {
             onBack: view2 === "jifen" && jifenProvider !== "" ? () => goProvider("") : void 0
           }
         ),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
-        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: ChatBubbleBottomCenterTextIcon_default, title: "cuk api \u63D0\u793A\u8BCD", description: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 3, className: "cuckoo-prompt-area", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, rows: 8, onChange: (value) => setScenarioText(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
+        error ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
+        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SectionHead, { icon: ChatBubbleBottomCenterTextIcon_default, title: "cuk api \u63D0\u793A\u8BCD", description: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 3, className: "cuckoo-prompt-area", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, rows: 8, onChange: (value) => setScenarioText(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
                   await post2("/cuckoo/scenario", { text: "" });
                   scenarioLoaded.current = false;
                   await loadScenario();
@@ -86903,44 +90301,44 @@ function CuckooPage() {
               ] })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               SectionHead,
               {
                 icon: AdjustmentsHorizontalIcon_default,
                 title: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: sectionRows.length + " \u6BB5" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: sectionRows.length + " \u6BB5" }),
                 description: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: String(s.order) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "medium", children: s.name })
+                label: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "code", color: "secondary", children: String(s.order) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { weight: "medium", children: s.name })
                 ] }),
-                description: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 ") }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", className: "cuckoo-row-controls", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: s.dynamic ? "accent" : "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" })
+                description: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 ") }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", className: "cuckoo-row-controls", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(StatusDot, { variant: s.dynamic ? "accent" : "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" })
                     ] }),
-                    s.edited ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: "success", label: "\u5DF2\u8986\u76D6" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u8986\u76D6" })
+                    s.edited ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(StatusDot, { variant: "success", label: "\u5DF2\u8986\u76D6" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u8986\u76D6" })
                     ] }) : null
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
-                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
+                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
                 ] })
               },
               s.name
             )) }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
           ] }) }),
-          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(
+          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -86950,7 +90348,7 @@ function CuckooPage() {
               purpose: "form",
               width: 760,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
                   DialogHeader,
                   {
                     title: sectionDraft.name,
@@ -86958,54 +90356,54 @@ function CuckooPage() {
                     onOpenChange: () => setSectionDraft({ name: "", text: "" })
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, rows: 14, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, rows: 14, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
                   ] })
                 ] })
               ]
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               SectionHead,
               {
                 icon: CircleStackIcon_default,
                 title: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: contextRows.length + " \u6BB5" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: contextRows.length + " \u6BB5" }),
                 description: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002"
               }
             ),
-            contextRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u6682\u65E0\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587", description: "\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u8FDE\u63A5\u5DE5\u5177\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B9E\u65F6\u6E32\u67D3\u7684\u4E0A\u4E0B\u6587\u6BB5\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: contextRows.map((c) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            contextRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u6682\u65E0\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587", description: "\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u8FDE\u63A5\u5DE5\u5177\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B9E\u65F6\u6E32\u67D3\u7684\u4E0A\u4E0B\u6587\u6BB5\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: contextRows.map((c) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", children: c.name }),
-                description: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: c.description }),
-                startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: String(c.order) }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" })
+                label: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "code", children: c.name }),
+                description: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: c.description }),
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "code", color: "secondary", children: String(c.order) }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" })
               },
               "ctx:" + c.name
             )) })
           ] }) })
         ] }) : null,
-        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               SectionHead,
               {
                 icon: UserGroupIcon_default,
                 title: "capy \u8D26\u53F7",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: accounts.length + " \u4E2A" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: accounts.length + " \u4E2A" }),
                 description: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "login", onClick: login }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "reconnect", onClick: reconnect })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "login", onClick: login }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "reconnect", onClick: reconnect })
             ] }),
-            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               EmptyState,
               {
                 isCompact: true,
@@ -87013,176 +90411,176 @@ function CuckooPage() {
                 title: "\u8FD8\u6CA1\u6709 capy \u8D26\u53F7",
                 description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u5B83\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\uFF0C\u5E76\u6CE8\u518C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u3002"
               }
-            ) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            ) : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               ListItem,
               {
                 label: a.alias || a.userId,
                 description: [a.email || "\u65E0\u90AE\u7BB1", a.orgId ? "org " + String(a.orgId).slice(0, 10) : "", a.device ? "\u8BBE\u5907 " + String(a.device.deviceId).slice(0, 12) : "\u672A\u6CE8\u518C\u8BBE\u5907"].filter(Boolean).join(" \xB7 "),
-                startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "plum", icon: CuckooBirdIcon, size: "sm" }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: tunnelVariant(a.tunnel), label: a.tunnel || "\u672A\u77E5" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: a.tunnel || "\u672A\u77E5" })
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ProviderMark, { tone: "plum", icon: CuckooBirdIcon, size: "sm" }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(StatusDot, { variant: tunnelVariant(a.tunnel), label: a.tunnel || "\u672A\u77E5" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: a.tunnel || "\u672A\u77E5" })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
                 ] })
               },
               a.userId
             )) }),
-            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
+            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: GlobeAltIcon_default, title: "\u51FA\u53E3\u4E0E\u4EE3\u7406", description: "\u68C0\u6D4B\u5F53\u524D\u51FA\u53E3 IP\uFF0C\u6216\u6307\u5B9A capy \u8BF7\u6C42\u4F7F\u7528\u7684\u4EE3\u7406\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDC IP", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: SignalIcon_default, size: "sm" }), isLoading: busy === "egress", onClick: checkEgress }),
-              egress ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-live", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? "\u51FA\u53E3\u68C0\u6D4B\u7ED3\u679C" : "\u68C0\u6D4B\u5931\u8D25" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") })
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SectionHead, { icon: GlobeAltIcon_default, title: "\u51FA\u53E3\u4E0E\u4EE3\u7406", description: "\u68C0\u6D4B\u5F53\u524D\u51FA\u53E3 IP\uFF0C\u6216\u6307\u5B9A capy \u8BF7\u6C42\u4F7F\u7528\u7684\u4EE3\u7406\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDC IP", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: SignalIcon_default, size: "sm" }), isLoading: busy === "egress", onClick: checkEgress }),
+              egress ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-live", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(StatusDot, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? "\u51FA\u53E3\u68C0\u6D4B\u7ED3\u679C" : "\u68C0\u6D4B\u5931\u8D25" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") })
               ] }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 2, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", width: "var(--cuckoo-field-max)", onChange: (value) => {
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 2, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", width: "var(--cuckoo-field-max)", onChange: (value) => {
                   proxyDirty.current = true;
                   setProxy(value);
                 } }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
               ] }),
-              proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
+              proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               SectionHead,
               {
                 icon: CircleStackIcon_default,
                 title: "\u6A21\u578B",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: models.length + " \u4E2A" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: models.length + " \u4E2A" }),
                 description: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002"
               }
             ),
-            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u53EF\u7528\u6A21\u578B", description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
+            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u53EF\u7528\u6A21\u578B", description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
           ] }) })
         ] }) : null,
-        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               SectionHead,
               {
                 icon: ArrowsRightLeftIcon_default,
                 title: "\u5DF2\u914D\u7F6E\u7684\u7F51\u5173",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: gateways.length + " \u4E2A" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: gateways.length + " \u4E2A" }),
                 description: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002"
               }
             ),
-            gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173", description: "\u5728\u4E0B\u9762\u586B\u5199\u540D\u79F0\u3001\u670D\u52A1\u5730\u5740\u548C\u4EE4\u724C\u5373\u53EF\u6DFB\u52A0\uFF1B\u6BCF\u4E2A\u7F51\u5173\u4F1A\u6210\u4E3A\u72EC\u7ACB\u7684 provider\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173", description: "\u5728\u4E0B\u9762\u586B\u5199\u540D\u79F0\u3001\u670D\u52A1\u5730\u5740\u548C\u4EE4\u724C\u5373\u53EF\u6DFB\u52A0\uFF1B\u6BCF\u4E2A\u7F51\u5173\u4F1A\u6210\u4E3A\u72EC\u7ACB\u7684 provider\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: g.name }),
-                  g.enabled === false ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u505C\u7528" }) : null
+                label: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { weight: "semibold", children: g.name }),
+                  g.enabled === false ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u505C\u7528" }) : null
                 ] }),
-                description: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: g.baseUrl }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id })
+                description: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 1, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "code", color: "secondary", children: g.baseUrl }),
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id })
                 ] }),
-                startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "plum", icon: ArrowsRightLeftIcon_default, size: "sm" }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ProviderMark, { tone: "plum", icon: ArrowsRightLeftIcon_default, size: "sm" }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
                 ] })
               },
               g.id
             )) })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: PlusIcon_default, title: "\u6DFB\u52A0\u7F51\u5173", description: "\u6DFB\u52A0\u540E\u7ACB\u5373\u6CE8\u518C\u4E3A\u72EC\u7ACB provider\uFF0C\u65E0\u9700\u91CD\u542F DSH\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, className: "cuckoo-form-grid", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", width: "100%", onChange: (value) => setGwName(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", width: "100%", onChange: (value) => setGwUrl(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", width: "100%", onChange: (value) => setGwToken(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "gateway", onClick: addGateway }) })
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SectionHead, { icon: PlusIcon_default, title: "\u6DFB\u52A0\u7F51\u5173", description: "\u6DFB\u52A0\u540E\u7ACB\u5373\u6CE8\u518C\u4E3A\u72EC\u7ACB provider\uFF0C\u65E0\u9700\u91CD\u542F DSH\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, className: "cuckoo-form-grid", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", width: "100%", onChange: (value) => setGwName(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", width: "100%", onChange: (value) => setGwUrl(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", width: "100%", onChange: (value) => setGwToken(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "gateway", onClick: addGateway }) })
             ] })
           ] }) })
         ] }) : null,
-        view2 === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(MagpieView, {}) : null,
-        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(VStack, { gap: 5, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+        view2 === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(MagpieView, { sub: magpieSub, onNavigate: setMagpieSub, onInstalledCount: setMagpieInstalled }) : null,
+        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(VStack, { gap: 5, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
             SectionHead,
             {
               icon: Squares2X2Icon_default,
               title: "\u670D\u52A1\u5546",
-              meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: JIFEN_PROVIDERS.length + " \u4E2A" }),
+              meta: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: JIFEN_PROVIDERS.length + " \u4E2A" }),
               description: "\u70B9\u5F00\u4E00\u4E2A\u670D\u52A1\uFF0C\u67E5\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u4E0A\u624B\u6B65\u9AA4\u3002"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Grid, { columns: { minWidth: 300, max: 2 }, gap: 5, children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ClickableCard, { label: "\u67E5\u770B " + p.name, className: "cuckoo-provider", padding: 6, onClick: () => setJifenProvider(p.id), children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 4, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: p.tone, icon: p.icon }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Heading, { level: 3, children: p.name }),
-                p.warning ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: "warning", label: p.warning }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning })
-                ] }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: p.id === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39" : "Token Plan \xB7 \u79EF\u5206\u5236" })
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Grid, { columns: { minWidth: 300, max: 2 }, gap: 5, children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ClickableCard, { label: "\u67E5\u770B " + p.name, className: "cuckoo-provider", padding: 6, onClick: () => setJifenProvider(p.id), children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 4, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ProviderMark, { tone: p.tone, icon: p.icon }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Heading, { level: 3, children: p.name }),
+                p.warning ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(StatusDot, { variant: "warning", label: p.warning }),
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning })
+                ] }) : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: p.id === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39" : "Token Plan \xB7 \u79EF\u5206\u5236" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: p.description }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 3, vAlign: "center", hAlign: "between", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: p.meta }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-arrow", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }) })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { color: "secondary", children: p.description }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 3, vAlign: "center", hAlign: "between", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: p.meta }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-arrow", children: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }) })
             ] })
           ] }) }, p.id)) })
-        ] }) }) }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "bohrium", icon: BeakerIcon_default }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: "\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF1B\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002\u6309\u4E0B\u9762\u7684\u987A\u5E8F\u5B8C\u6210\uFF0C\u4E09\u6B65\u5C31\u80FD\u5F00\u59CB\u7528\u6A21\u578B\u3002" })
+        ] }) }) }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ProviderMark, { tone: "bohrium", icon: BeakerIcon_default }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { color: "secondary", children: "\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF1B\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002\u6309\u4E0B\u9762\u7684\u987A\u5E8F\u5B8C\u6210\uFF0C\u4E09\u6B65\u5C31\u80FD\u5F00\u59CB\u7528\u6A21\u578B\u3002" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: KeyIcon_default, size: "sm" }), href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: GiftIcon_default, size: "sm" }), href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: KeyIcon_default, size: "sm" }), href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: GiftIcon_default, size: "sm" }), href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: DocumentTextIcon_default, title: "\u7B2C\u4E00\u6B21\u4F7F\u7528", description: "\u4E09\u4E2A\u5165\u53E3\u5206\u522B\u5BF9\u5E94\u4E0B\u9762\u4E09\u6B65\uFF0C\u6309\u94AE\u90FD\u5728\u4E0A\u9762\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", listStyle: "decimal", className: "cuckoo-rows", children: BOHRIUM_STEPS.map((step3, index) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { children: step3 }), startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: String(index + 1) }) }, step3)) })
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SectionHead, { icon: DocumentTextIcon_default, title: "\u7B2C\u4E00\u6B21\u4F7F\u7528", description: "\u4E09\u4E2A\u5165\u53E3\u5206\u522B\u5BF9\u5E94\u4E0B\u9762\u4E09\u6B65\uFF0C\u6309\u94AE\u90FD\u5728\u4E0A\u9762\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(List, { hasDividers: true, edge: "flush", listStyle: "decimal", className: "cuckoo-rows", children: BOHRIUM_STEPS.map((step3, index) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { children: step3 }), startContent: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "code", color: "secondary", children: String(index + 1) }) }, step3)) })
           ] }) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "sensenova", icon: SparklesIcon_default }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\u8BA1\u8D39 \xB7 \u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: "\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ProviderMark, { tone: "sensenova", icon: SparklesIcon_default }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\u8BA1\u8D39 \xB7 \u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { color: "secondary", children: "\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "sensenova", onClick: startSensenova }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "sensenova", onClick: startSensenova }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
               SectionHead,
               {
                 icon: ChatBubbleBottomCenterTextIcon_default,
                 title: "\u6D4B\u8BD5\u63D0\u793A\u8BCD",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: JIFEN_MODELS.length + " \u5F20\u6837\u56FE" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Badge, { variant: "neutral", label: JIFEN_MODELS.length + " \u5F20\u6837\u56FE" }),
                 description: "\u6BCF\u4E2A\u6A21\u578B\u62FF\u5230\u540C\u4E00\u53E5\u8BDD\uFF0C\u81EA\u5DF1\u5199\u4E00\u4E2A HTML \u52A8\u753B\u3002\u70B9\u5F00\u5361\u7247\u53EF\u4EE5\u653E\u5927\u770B\u7EC6\u8282\u3002"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Blockquote, { cite: "\u53D1\u7ED9\u6BCF\u4E2A\u6A21\u578B\u7684\u539F\u59CB\u63D0\u793A\u8BCD", children: "Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Grid, { columns: { minWidth: 300, max: 3 }, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ClickableCard, { label: m.id + "\uFF1A\u653E\u5927\u67E5\u770B\u9E48\u9E55\u6837\u56FE", className: "cuckoo-sample", padding: 4, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 3, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Blockquote, { cite: "\u53D1\u7ED9\u6BCF\u4E2A\u6A21\u578B\u7684\u539F\u59CB\u63D0\u793A\u8BCD", children: "Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Grid, { columns: { minWidth: 300, max: 3 }, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(ClickableCard, { label: m.id + "\uFF1A\u653E\u5927\u67E5\u770B\u9E48\u9E55\u6837\u56FE", className: "cuckoo-sample", padding: 4, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 3, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
                 "iframe",
                 {
                   className: "cuckoo-preview",
@@ -87190,17 +90588,17 @@ function CuckooPage() {
                   title: m.id + " \u7684\u9A91\u81EA\u884C\u8F66\u9E48\u9E55\u6837\u56FE"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", children: m.id }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "code", children: m.id }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 2, vAlign: "center", hAlign: "between", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u5F00\u770B\u5927\u56FE" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowsPointingOutIcon_default, size: "sm", color: "secondary" })
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 2, vAlign: "center", hAlign: "between", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u5F00\u770B\u5927\u56FE" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: ArrowsPointingOutIcon_default, size: "sm", color: "secondary" })
               ] })
             ] }) }, m.id)) })
           ] }),
-          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(
+          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -87210,7 +90608,7 @@ function CuckooPage() {
               purpose: "form",
               width: 860,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
                   DialogHeader,
                   {
                     title: pelicanModel,
@@ -87218,43 +90616,43 @@ function CuckooPage() {
                     onOpenChange: () => setPelicanModel("")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("iframe", { className: "cuckoo-preview-lg", srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel })
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)("iframe", { className: "cuckoo-preview-lg", srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel })
               ]
             }
           ) : null
         ] }) : null,
-        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: ArrowDownTrayIcon_default, title: "\u7248\u672C\u4E0E\u66F4\u65B0", description: "\u68C0\u67E5 npm \u4E0A\u7684\u6700\u65B0\u7248\u672C\uFF1B\u66F4\u65B0\u4F1A\u5728\u4E0B\u6B21\u91CD\u542F DSH \u540E\u751F\u6548\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(Grid, { columns: { minWidth: 180, max: 3 }, gap: 4, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5F53\u524D\u7248\u672C" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update && update.current ? "v" + update.current : "\u672A\u77E5" })
+        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SectionHead, { icon: ArrowDownTrayIcon_default, title: "\u7248\u672C\u4E0E\u66F4\u65B0", description: "\u68C0\u67E5 npm \u4E0A\u7684\u6700\u65B0\u7248\u672C\uFF1B\u66F4\u65B0\u4F1A\u5728\u4E0B\u6B21\u91CD\u542F DSH \u540E\u751F\u6548\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(Grid, { columns: { minWidth: 180, max: 3 }, gap: 4, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5F53\u524D\u7248\u672C" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update && update.current ? "v" + update.current : "\u672A\u77E5" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "npm \u6700\u65B0\u7248" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" })
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "npm \u6700\u65B0\u7248" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 2, className: "cuckoo-stat", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u72B6\u6001" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: update && update.available ? "accent" : "success", label: update && update.available ? "\u6709\u65B0\u7248\u672C" : "\u5DF2\u662F\u6700\u65B0" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 2, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: "\u72B6\u6001" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(StatusDot, { variant: update && update.available ? "accent" : "success", label: update && update.available ? "\u6709\u65B0\u7248\u672C" : "\u5DF2\u662F\u6700\u65B0" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { weight: "semibold", children: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "update-check", onClick: checkUpdateNow }),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowDownTrayIcon_default, size: "sm" }), isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "update-check", onClick: checkUpdateNow }),
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Icon2, { icon: ArrowDownTrayIcon_default, size: "sm" }), isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
             ] }),
-            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: InformationCircleIcon_default, title: "\u66F4\u65B0\u8BF4\u660E" }),
-            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
+          /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(SectionHead, { icon: InformationCircleIcon_default, title: "\u66F4\u65B0\u8BF4\u660E" }),
+            /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
           ] }) })
         ] }) : null,
-        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(
+        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(
           Dialog,
           {
             isOpen: true,
@@ -87264,7 +90662,7 @@ function CuckooPage() {
             purpose: "form",
             width: 560,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(
                 DialogHeader,
                 {
                   title: pendingUpdate ? "\u65B0\u7248\u672C v" + pendingUpdate.version + " \u5DF2\u4E0B\u8F7D" : "\u53D1\u73B0\u65B0\u7248\u672C v" + String(update.latest || ""),
@@ -87272,13 +90670,13 @@ function CuckooPage() {
                   onOpenChange: () => dismissUpdate()
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
-                /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
-                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
-                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
+              /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(VStack, { gap: 4, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
+                /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
+                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
+                  /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
                 ] }),
-                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
               ] })
             ]
           }

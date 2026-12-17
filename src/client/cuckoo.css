@@ -370,6 +370,29 @@
   outline-offset: 2px;
 }
 
+/* Magpie 已安装页：插件块内每个 provider 一行，账号列表可折叠展开 */
+.cuckoo-root .cuckoo-plugin-title {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-plugin-actions {
+  margin-inline-start: auto;
+}
+
+.cuckoo-root .cuckoo-magpie-provider {
+  padding-top: var(--spacing-3);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* 插件详情弹窗里的 README 原文（保留换行，限高滚动） */
+.cuckoo-root .cuckoo-readme {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 36vh;
+  overflow: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {
     transform: none;

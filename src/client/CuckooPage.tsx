@@ -176,6 +176,9 @@ function tunnelVariant(tunnel: string) {
 
 export default function CuckooPage() {
   const [view, setView] = useState<ViewId>('jifen');
+  const [magpieSub, setMagpieSub] = useState<'installed' | 'market'>('installed');
+  const [magpieOpen, setMagpieOpen] = useState(true);
+  const [magpieInstalled, setMagpieInstalled] = useState(0);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
@@ -379,7 +382,28 @@ export default function CuckooPage() {
           )}
         >
           <SideNavSection title="设置" isHeaderHidden>
-            {VIEWS.map(item => (
+            {VIEWS.map(item => item.id === 'magpie' ? (
+              <SideNavItem
+                key={item.id}
+                label={item.label}
+                icon={<Icon icon={item.icon} />}
+                selectedIcon={<Icon icon={item.selectedIcon} />}
+                isSelected={view === 'magpie'}
+                collapsible={{ isCollapsed: !magpieOpen, onCollapsedChange: (collapsed: boolean) => setMagpieOpen(!collapsed) }}
+              >
+                <SideNavItem
+                  label="已安装"
+                  isSelected={view === 'magpie' && magpieSub === 'installed'}
+                  endContent={magpieInstalled > 0 ? <Badge variant="neutral" label={String(magpieInstalled)} /> : undefined}
+                  onClick={() => { setView('magpie'); setMagpieSub('installed'); }}
+                />
+                <SideNavItem
+                  label="订阅市场"
+                  isSelected={view === 'magpie' && magpieSub === 'market'}
+                  onClick={() => { setView('magpie'); setMagpieSub('market'); }}
+                />
+              </SideNavItem>
+            ) : (
               <SideNavItem
                 key={item.id}
                 label={item.label}
@@ -675,7 +699,7 @@ export default function CuckooPage() {
           </VStack>
         ) : null}
 
-        {view === 'magpie' ? <MagpieView /> : null}
+        {view === 'magpie' ? <MagpieView sub={magpieSub} onNavigate={setMagpieSub} onInstalledCount={setMagpieInstalled} /> : null}
 
         {view === 'jifen' ? (
           jifenProvider === '' ? (

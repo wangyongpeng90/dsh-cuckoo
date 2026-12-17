@@ -3,7 +3,6 @@ import { Section } from '@astryxdesign/core/Section';
 import { List, ListItem } from '@astryxdesign/core/List';
 import { Button } from '@astryxdesign/core/Button';
 import { TextInput } from '@astryxdesign/core/TextInput';
-import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
@@ -11,15 +10,15 @@ import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
 import { Banner } from '@astryxdesign/core/Banner';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { Icon } from '@astryxdesign/core/Icon';
+import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import {
-  ArrowPathIcon,
   ArrowRightIcon,
   CheckCircleIcon,
+  ClipboardIcon,
   MagnifyingGlassIcon,
   PlusIcon,
   PuzzlePieceIcon,
   ShoppingBagIcon,
-  UserPlusIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
@@ -40,9 +39,30 @@ function message(error: unknown) {
   return error && (error as Error).message ? (error as Error).message : String(error);
 }
 
+function typeLabel(type: string) {
+  if (type === 'oauth') return 'OAuth';
+  if (type === 'api') return 'API Key';
+  return type || '凭据';
+}
+
 function methodLabel(method: any) {
   if (method.label) return method.label;
   return method.type === 'api' ? 'API Key' : 'OAuth 登录';
+}
+
+function methodKind(method: any) {
+  if (method.keyless) return '免密钥';
+  return method.type === 'api' ? 'API Key' : 'OAuth';
+}
+
+function repoUrl(value: string) {
+  let v = String(value || '').trim();
+  if (!v) return '';
+  if (v.startsWith('git+')) v = v.slice(4);
+  if (v.startsWith('github:')) v = 'https://github.com/' + v.slice(7);
+  if (v.startsWith('git@github.com:')) v = 'https://github.com/' + v.slice(15);
+  if (v.endsWith('.git')) v = v.slice(0, -4);
+  return v;
 }
 
 type LoginState = {
@@ -63,18 +83,35 @@ type LoginState = {
   error: string;
   account: string;
   secretPrompt: boolean;
+  retry: 'prompt' | 'key' | 'authorize' | '';
 };
 
-export default function MagpieView() {
+export type MagpieSub = 'installed' | 'market';
+
+export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
+  sub: MagpieSub;
+  onNavigate: (sub: MagpieSub) => void;
+  onInstalledCount?: (count: number) => void;
+}) {
   const [status, setStatus] = useState<any>(null);
   const [market, setMarket] = useState<any>(null);
   const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<'all' | 'installed'>('all');
+  const [asc, setAsc] = useState(true);
   const [spec, setSpec] = useState('');
+  const [directOpen, setDirectOpen] = useState(false);
+  const [directSpec, setDirectSpec] = useState('');
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [login, setLogin] = useState<LoginState | null>(null);
+  const [chooser, setChooser] = useState<any | null>(null);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
+  const [confirm, setConfirm] = useState<any | null>(null);
+  const [copied, setCopied] = useState(false);
   const pollRef = useRef<any>(null);
+  const sessionProviders = useRef<Record<string, string>>({});
 
   const stopPolling = useCallback(() => {
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
@@ -101,24 +138,27 @@ export default function MagpieView() {
     return () => clearInterval(timer);
   }, [isReady, refreshStatus]);
 
+  useEffect(() => {
+    if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
+  }, [status, onInstalledCount]);
+
   const run = async (key: string, action: () => Promise<void>) => {
     setBusy(key); setError(''); setNotice('');
     try { await action(); } catch (e) { setError(message(e)); } finally { setBusy(''); }
   };
 
-  const installSpec = (value: string) => run('install:' + value, async () => {
-    const out = await post('/cuckoo/magpie/install', { spec: value });
-    if (!out.ok) { setError(out.error || '安装失败'); return; }
-    setNotice('已安装 ' + value);
-    if (value === spec.trim()) setSpec('');
-    await refreshStatus(); await loadMarket();
-  });
-
-  const removePlugin = (name: string) => run('remove:' + name, async () => {
-    const out = await post('/cuckoo/magpie/remove', { name });
-    if (!out.ok) { setError(out.error || '卸载失败'); return; }
-    await refreshStatus(); await loadMarket();
-  });
+  const installSpec = async (value: string) => {
+    setBusy('install:' + value); setError(''); setNotice('');
+    try {
+      const out = await post('/cuckoo/magpie/install', { spec: value });
+      if (!out.ok) { setError(out.error || '安装失败'); return false; }
+      setNotice('已安装 ' + value);
+      if (value === spec.trim()) setSpec('');
+      await refreshStatus(); await loadMarket();
+      return true;
+    } catch (e) { setError(message(e)); return false; }
+    finally { setBusy(''); }
+  };
 
   const togglePlugin = (name: string, enabled: boolean) => run('toggle:' + name, async () => {
     const out = await post('/cuckoo/magpie/toggle', { name, enabled });
@@ -126,85 +166,119 @@ export default function MagpieView() {
     await refreshStatus();
   });
 
-  const removeAccount = (provider: string, account: string) => run('account:' + account, async () => {
-    await post('/cuckoo/magpie/account/remove', { provider, account });
-    await refreshStatus();
-  });
+  const doRemovePlugin = async (name: string) => {
+    setConfirm(null);
+    await run('remove:' + name, async () => {
+      const out = await post('/cuckoo/magpie/remove', { name });
+      if (!out.ok) { setError(out.error || '卸载失败'); return; }
+      setNotice('已卸载 ' + name);
+      await refreshStatus(); await loadMarket();
+    });
+  };
+
+  const doRemoveAccount = async (provider: string, account: string) => {
+    setConfirm(null);
+    await run('account:' + account, async () => {
+      const out = await post('/cuckoo/magpie/account/remove', { provider, account });
+      if (out && out.ok === false) { setError(out.error || '移除失败'); return; }
+      await refreshStatus();
+    });
+  };
 
   const refreshAll = () => run('refresh', async () => {
     const out = await post('/cuckoo/magpie/refresh');
-    if (out.ok === false) setError(out.error || '刷新失败');
-    await refreshStatus(); await loadMarket();
+    if (out && out.ok === false) setError(out.error || '刷新失败');
+    await refreshStatus(); await loadMarket(true);
   });
+
+  const openDetail = async (name: string) => {
+    setDetail({ name, loading: true });
+    try {
+      const out = await api('/cuckoo/magpie/detail?name=' + encodeURIComponent(name));
+      if (out && out.ok === false) setDetail({ name, loading: false, error: out.error || '读取失败' });
+      else setDetail({ name, loading: false, data: out });
+    } catch (e) { setDetail({ name, loading: false, error: message(e) }); }
+  };
 
   const pollLogin = (session: string) => {
     stopPolling();
     let count = 0;
     pollRef.current = setInterval(async () => {
       count += 1;
-      if (count > 600) { stopPolling(); setLogin((l) => l ? { ...l, stage: 'error', error: '等待登录超时' } : l); return; }
+      if (count > 600) { stopPolling(); setLogin((l) => l ? { ...l, stage: 'error', error: '等待登录超时', retry: 'authorize' } : l); return; }
       try {
         const r = await api('/cuckoo/magpie/login/result?session=' + encodeURIComponent(session));
-        if (r.status === 'ok') { stopPolling(); setLogin((l) => l ? { ...l, stage: 'done', account: r.account || '' } : l); void refreshStatus(); }
-        else if (r.status === 'error') { stopPolling(); setLogin((l) => l ? { ...l, stage: 'error', error: r.error || '登录失败' } : l); }
+        if (r.status === 'ok') {
+          stopPolling();
+          const prov = sessionProviders.current[session];
+          setLogin((l) => l ? { ...l, stage: 'done', account: r.account || '', retry: '' } : l);
+          if (prov) setExpanded((prev) => ({ ...prev, [prov]: true }));
+          void refreshStatus();
+        } else if (r.status === 'error') {
+          stopPolling();
+          setLogin((l) => l ? { ...l, stage: 'error', error: r.error || '登录失败', retry: 'authorize' } : l);
+        }
       } catch (e) { /* keep polling */ }
     }, 1000);
   };
 
   const beginCallback = async (state: LoginState, session: string, code: string) => {
-    setLogin({ ...state, session, stage: 'waiting' });
-    await post('/cuckoo/magpie/login/callback', { session, code });
-    pollLogin(session);
+    sessionProviders.current[session] = state.provider;
+    setLogin({ ...state, session, stage: 'waiting', retry: '' });
+    try {
+      await post('/cuckoo/magpie/login/callback', { session, code });
+      pollLogin(session);
+    } catch (e) {
+      setLogin({ ...state, session, stage: 'error', error: message(e), retry: 'authorize' });
+    }
   };
 
   const submitApiKey = async (state: LoginState, key: string) => {
-    setLogin({ ...state, stage: 'authorizing', keyValue: key });
+    setLogin({ ...state, stage: 'authorizing', keyValue: key, retry: '' });
     try {
       const out = await post('/cuckoo/magpie/login/apikey', { provider: state.provider, method: state.method, inputs: state.inputs, key });
-      if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '登录失败' }); return; }
-      setLogin({ ...state, stage: 'done', account: out.account || '' });
+      if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '登录失败', keyValue: key, retry: 'key' }); return; }
+      setLogin({ ...state, stage: 'done', account: out.account || '', retry: '' });
+      setExpanded((prev) => ({ ...prev, [state.provider]: true }));
       void refreshStatus();
-    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e) }); }
+    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), keyValue: key, retry: 'key' }); }
   };
 
   const authorizeNow = async (state: LoginState) => {
-    setLogin({ ...state, stage: 'authorizing' });
+    setLogin({ ...state, stage: 'authorizing', retry: '' });
     try {
       const out = await post('/cuckoo/magpie/login/authorize', { provider: state.provider, method: state.method, inputs: state.inputs });
-      if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '无法开始登录' }); return; }
+      if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '无法开始登录', retry: 'authorize' }); return; }
       const next: LoginState = { ...state, session: out.session, url: out.url || '', instructions: out.instructions || '', flow: out.method || 'auto' };
       if (out.method === 'code') setLogin({ ...next, stage: 'url' });
       else await beginCallback(next, out.session, '');
-    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e) }); }
+    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), retry: 'authorize' }); }
   };
 
   const advancePrompt = async (state: LoginState) => {
-    setLogin({ ...state, stage: 'authorizing' });
+    setLogin({ ...state, stage: 'authorizing', retry: '' });
     try {
       const out = await post('/cuckoo/magpie/login/next', { provider: state.provider, method: state.method, inputs: state.inputs });
       const prompt = out && out.prompt ? out.prompt : null;
-      if (prompt) { setLogin({ ...state, prompt, stage: 'prompt', value: '' }); return; }
+      if (prompt) { setLogin({ ...state, prompt, stage: 'prompt', value: '', retry: '' }); return; }
       if (state.type === 'api') {
         if (state.keyValue !== '' || state.secretPrompt) { await submitApiKey(state, state.keyValue); return; }
-        setLogin({ ...state, prompt: null, stage: 'key' });
+        setLogin({ ...state, prompt: null, stage: 'key', retry: '' });
         return;
       }
       await authorizeNow(state);
-    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e) }); }
+    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), retry: 'prompt' }); }
   };
 
   const startLogin = async (provider: any, method: any) => {
-    setError(''); setNotice('');
+    setError(''); setNotice(''); setCopied(false);
     const state: LoginState = {
       provider: provider.id, providerName: provider.name || provider.id, method: method.index, type: method.type, label: method.label || '',
       inputs: {}, prompt: null, stage: 'authorizing', value: '', keyValue: '', session: '', url: '', instructions: '', flow: '', error: '', account: '',
-      secretPrompt: method.hasSecretPrompt === true,
+      secretPrompt: method.hasSecretPrompt === true, retry: '',
     };
     setLogin(state);
-    if (method.type === 'api' && method.keyless) {
-      await submitApiKey(state, '');
-      return;
-    }
+    if (method.type === 'api' && method.keyless) { await submitApiKey(state, ''); return; }
     await advancePrompt(state);
   };
 
@@ -224,6 +298,18 @@ export default function MagpieView() {
     void advancePrompt(next);
   };
 
+  const retryLogin = () => {
+    if (!login) return;
+    if (login.retry === 'prompt') void advancePrompt(login);
+    else if (login.retry === 'key') void submitApiKey(login, login.keyValue);
+    else void authorizeNow(login);
+  };
+
+  const copyLoginUrl = async () => {
+    if (!login || !login.url) return;
+    try { await navigator.clipboard.writeText(login.url); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch (e) { setError('复制失败，请手动复制链接'); }
+  };
+
   const installed: any[] = (status && status.installed) || [];
   const installedNames = new Set(installed.map((x: any) => x.name));
   const providers: any[] = (status && status.providers) || [];
@@ -232,206 +318,356 @@ export default function MagpieView() {
   const items: any[] = (market && market.items) || [];
   const needle = query.trim().toLowerCase();
   const filtered = items.filter((item: any) => {
+    if (filter === 'installed' && !installedNames.has(item.package)) return false;
     if (!needle) return true;
     return [item.name, item.package, (item.providers || []).join(' '), item.summary && item.summary.zh, item.summary && item.summary.en].join(' ').toLowerCase().includes(needle);
   });
-  const shownItems = filtered.slice(0, 30);
+  const sorted = [...filtered].sort((a: any, b: any) => String(a.name || '').localeCompare(String(b.name || '')));
+  if (!asc) sorted.reverse();
+  const shownItems = sorted.slice(0, 30);
   const accountCount = providers.reduce((sum: number, p: any) => sum + ((p.accounts || []).length), 0);
+  const modelCount = new Set(providers.flatMap((p: any) => (p.accounts || []).flatMap((a: any) => (a.models || []).map((m: any) => m.id)))).size;
   const statusVariant = status && status.ready ? 'success' as const : status && status.error ? 'error' as const : 'neutral' as const;
   const statusLabel = status && status.ready ? '加载器就绪' : (status && status.error ? ('加载器异常：' + status.error) : '加载中…');
+  const displayNameOf = (pkg: string) => {
+    const item = items.find((x: any) => x.package === pkg);
+    if (item && item.name) return item.name;
+    const prov = providers.find((x: any) => x.spec === pkg);
+    return prov ? prov.name : pkg;
+  };
 
   return (
     <VStack gap={5}>
-      <PageHeader
-        title="Magpie 插件"
-        description="兼容 magpie 社区「订阅」插件：装好后由插件负责账号登录、模型清单和请求转发，模型直接出现在 DSH 模型选择器里。"
-        statusVariant={statusVariant}
-        statusLabel={statusLabel}
-        onRefresh={refreshAll}
-        isRefreshing={busy === 'refresh'}
-      />
+      {sub === 'installed' ? (
+        <PageHeader
+          title="已安装插件"
+          description="管理已安装的 Magpie 订阅插件：查看 provider 的登录状态、添加账号、启停或卸载。"
+          statusVariant={statusVariant}
+          statusLabel={statusLabel}
+          onRefresh={refreshAll}
+          isRefreshing={busy === 'refresh'}
+        />
+      ) : (
+        <PageHeader
+          title="订阅市场"
+          description="来自 magpie 社区 registry.json 的「订阅」插件：装好后由插件负责登录、模型清单和请求转发。"
+          statusVariant={statusVariant}
+          statusLabel={statusLabel}
+          onRefresh={refreshAll}
+          isRefreshing={busy === 'refresh'}
+        />
+      )}
       {error ? <Banner status="error" title="操作没有完成" description={error} /> : null}
-      {notice ? <Banner status="success" title={notice} /> : null}
+      {notice ? (
+        <Banner
+          status="success"
+          title={notice}
+          endContent={sub === 'market' ? <Button label="去已安装" variant="ghost" size="sm" onClick={() => onNavigate('installed')} /> : undefined}
+        />
+      ) : null}
 
-      <Section padding={6}>
-        <VStack gap={4}>
-          <SectionHead
-            icon={PuzzlePieceIcon}
-            title="已安装"
-            meta={<Text type="supporting" color="secondary">{installed.length + ' 个插件'}</Text>}
-            description="插件由 DSH 自带的 pnpm 安装到插件数据目录；停用会释放它注册的模型路由。"
-          />
-          {installed.length === 0 ? (
-            <EmptyState
-              isCompact
-              headingLevel={3}
-              title="还没有安装插件"
-              description="在下面的订阅市场里挑一个，或者直接填 npm 包名安装。"
+      {sub === 'installed' ? (
+        <Section padding={6}>
+          <VStack gap={4}>
+            <SectionHead
+              icon={PuzzlePieceIcon}
+              title="插件列表"
+              meta={installed.length + ' 个插件 · ' + providers.length + ' 个 provider · ' + accountCount + ' 个账号'}
+              description="插件由 DSH 自带的 pnpm 安装；停用会释放它注册的模型路由。"
             />
-          ) : (
-            <List hasDividers edge="flush" className="cuckoo-rows">
-              {installed.map((p: any) => (
-                <ListItem
-                  key={p.name}
-                  label={<Text weight="medium">{p.name}</Text>}
-                  description={(
-                    <HStack gap={2} vAlign="center" wrap="wrap">
-                      <Text type="supporting" color="secondary">{p.version}</Text>
-                      <HStack gap={1} vAlign="center">
-                        <StatusDot variant={p.enabled ? 'success' : 'neutral'} label={p.enabled ? '已启用' : '已停用'} />
-                        <Text type="supporting" color="secondary">{p.enabled ? '已启用' : '已停用'}</Text>
-                      </HStack>
-                    </HStack>
-                  )}
-                  startContent={<ProviderMark tone={p.enabled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />}
-                  endContent={(
-                    <HStack gap={2} vAlign="center" wrap="wrap" hAlign="end">
-                      <Button label={p.enabled ? '停用' : '启用'} variant="secondary" size="sm" isLoading={busy === 'toggle:' + p.name} onClick={() => togglePlugin(p.name, !p.enabled)} />
-                      <Button label="卸载" variant="destructive" size="sm" isLoading={busy === 'remove:' + p.name} onClick={() => removePlugin(p.name)} />
-                    </HStack>
-                  )}
-                />
-              ))}
-            </List>
-          )}
-          {failedLoads.length > 0 ? (
-            <VStack gap={2}>
-              {failedLoads.map((x: any) => (
-                <HStack key={x.spec} gap={2} vAlign="center" wrap="wrap">
-                  <StatusDot variant="error" label="加载失败" />
-                  <Text type="supporting" color="secondary">{'加载失败 ' + x.spec + '：' + String(x.error || '').slice(0, 300)}</Text>
-                </HStack>
-              ))}
-            </VStack>
-          ) : null}
-        </VStack>
-      </Section>
-
-      <Section padding={6}>
-        <VStack gap={4}>
-          <SectionHead
-            icon={UserPlusIcon}
-            title="Provider 与账号"
-            meta={<Text type="supporting" color="secondary">{providers.length + ' 个 provider · ' + accountCount + ' 个账号'}</Text>}
-            description={'账号登录后，插件返回的模型会注册成 cuckoo-magpie-<providerId> 路由；一个账号一条路由。'}
-          />
-          {providers.length === 0 ? (
-            <EmptyState isCompact headingLevel={3} title="还没有可用的 provider" description="先在上方安装并启用一个插件，这里会出现它的登录方式。" />
-          ) : (
-            <VStack gap={4}>
-              {providers.map((p: any) => (
-                <VStack key={p.id} gap={3} className="cuckoo-provider-block">
-                  <HStack gap={3} vAlign="center" wrap="wrap">
-                    <ProviderMark tone="plum" icon={PuzzlePieceIcon} size="sm" />
-                    <VStack gap={1}>
-                      <HStack gap={2} vAlign="center" wrap="wrap">
-                        <Text weight="semibold">{p.name}</Text>
-                        <Text type="code" color="secondary">{p.id}</Text>
-                      </HStack>
-                      <Text type="supporting" color="secondary">{(p.accounts || []).length + ' 个账号已连接'}</Text>
-                    </VStack>
-                  </HStack>
-                  <HStack gap={2} wrap="wrap">
-                    {(p.methods || []).map((m: any) => (
-                      <Button key={m.index} label={methodLabel(m)} variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => startLogin(p, m)} />
-                    ))}
-                  </HStack>
-                  {(p.accounts || []).length === 0 ? (
-                    <Text type="supporting" color="secondary">还没有账号，选上面的登录方式添加。</Text>
-                  ) : (
-                    <List hasDividers edge="flush" className="cuckoo-rows">
-                      {(p.accounts || []).map((a: any) => (
-                        <ListItem
-                          key={a.key}
-                          label={a.label || a.key}
-                          description={<Text type="code" color="secondary">{a.type + ' · ' + a.routeId + ' · ' + ((a.models || []).length) + ' 个模型'}</Text>}
-                          endContent={<Button label="移除账号" variant="destructive" size="sm" isLoading={busy === 'account:' + a.key} onClick={() => removeAccount(p.id, a.key)} />}
-                        />
-                      ))}
-                    </List>
-                  )}
-                </VStack>
-              ))}
-            </VStack>
-          )}
-        </VStack>
-      </Section>
-
-      <Section padding={6}>
-        <VStack gap={4}>
-          <SectionHead
-            icon={ShoppingBagIcon}
-            title="订阅市场"
-            meta={<Text type="supporting" color="secondary">{'共 ' + items.length + ' 个 · 显示 ' + shownItems.length + ' 个'}</Text>}
-            description="来自 magpie-community/plugins 的 registry.json，只列带 provider 的「订阅」插件（反代）。"
-          />
-          <HStack gap={2} wrap="wrap" vAlign="end">
-            <TextInput
-              type="search"
-              label="搜索插件"
-              value={query}
-              width="var(--cuckoo-field-max)"
-              placeholder="名字 / provider / 简介"
-              startIcon={<Icon icon={MagnifyingGlassIcon} size="sm" />}
-              hasClear
-              onChange={(value: string) => setQuery(value)}
-            />
-            <Button label="刷新市场" variant="secondary" icon={<Icon icon={ArrowPathIcon} size="sm" />} isLoading={busy === 'market'} onClick={() => run('market', () => loadMarket(true))} />
-          </HStack>
-          {market && market.stale ? (
-            <Text type="supporting" color="secondary">{'市场列表来自缓存' + (market.error ? ('（' + market.error + '）') : '')}</Text>
-          ) : null}
-          {filtered.length === 0 ? (
-            <EmptyState
-              isCompact
-              headingLevel={3}
-              title={needle ? '没有匹配的插件' : '市场暂时是空的'}
-              description={needle ? '换个关键词试试，或清空搜索看全部插件。' : '点「刷新市场」重新拉取列表；也可以直接安装下面的 npm 包。'}
-              actions={needle ? <Button label="清空搜索" variant="secondary" size="sm" icon={<Icon icon={XMarkIcon} size="sm" />} onClick={() => setQuery('')} /> : undefined}
-            />
-          ) : (
-            <List hasDividers edge="flush" className="cuckoo-rows">
-              {shownItems.map((item: any) => (
-                <ListItem
-                  key={item.package}
-                  label={(
-                    <HStack gap={2} vAlign="center" wrap="wrap">
-                      <Text weight="semibold">{item.name}</Text>
-                      {installedNames.has(item.package) ? (
-                        <HStack gap={1} vAlign="center">
-                          <Icon icon={CheckCircleIcon} size="sm" color="success" />
-                          <Text type="supporting" color="secondary">已安装</Text>
+            {installed.length === 0 ? (
+              <EmptyState
+                isCompact
+                headingLevel={3}
+                title="还没有安装插件"
+                description="到订阅市场里挑一个插件，装好后在这里登录账号。"
+                actions={<Button label="去订阅市场" variant="primary" size="sm" icon={<Icon icon={ArrowRightIcon} size="sm" />} onClick={() => onNavigate('market')} />}
+              />
+            ) : (
+              <VStack gap={4}>
+                {installed.map((pl: any) => {
+                  const provs = providers.filter((p: any) => p.spec === pl.name);
+                  const loadFailure = failedLoads.find((x: any) => x.spec === pl.name);
+                  const display = displayNameOf(pl.name);
+                  return (
+                    <VStack key={pl.name} gap={3} className="cuckoo-provider-block">
+                      <HStack gap={3} vAlign="start" wrap="wrap">
+                        <ProviderMark tone={pl.enabled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />
+                        <VStack gap={1} className="cuckoo-plugin-title">
+                          <HStack gap={2} vAlign="center" wrap="wrap">
+                            <Text weight="semibold">{display}</Text>
+                            <Text type="supporting" color="secondary">{'v' + pl.version}</Text>
+                            <HStack gap={1} vAlign="center">
+                              <StatusDot variant={pl.enabled ? 'success' : 'neutral'} label={pl.enabled ? '已启用' : '已停用'} />
+                              <Text type="supporting" color="secondary">{pl.enabled ? '已启用' : '已停用'}</Text>
+                            </HStack>
+                          </HStack>
+                          <Text type="code" color="secondary">{pl.name}</Text>
+                        </VStack>
+                        <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
+                          <Button label="详情" variant="secondary" size="sm" onClick={() => void openDetail(pl.name)} />
+                          <Button label={pl.enabled ? '停用' : '启用'} variant="secondary" size="sm" isLoading={busy === 'toggle:' + pl.name} onClick={() => void togglePlugin(pl.name, !pl.enabled)} />
+                          <Button label="卸载" variant="destructive" size="sm" onClick={() => setConfirm({ kind: 'uninstall', name: pl.name, title: display })} />
                         </HStack>
+                      </HStack>
+                      {loadFailure ? (
+                        <Banner
+                          status="error"
+                          title="插件加载失败"
+                          description={String(loadFailure.error || '').slice(0, 500)}
+                          endContent={<Button label="重试" variant="ghost" size="sm" onClick={refreshAll} />}
+                        />
                       ) : null}
-                    </HStack>
-                  )}
-                  description={(
-                    <VStack gap={1}>
-                      <Text type="supporting" color="secondary">{(item.summary && (item.summary.zh || item.summary.en) || '暂无简介')}</Text>
-                      <Text type="code" color="secondary">{item.package + ' · provider: ' + (item.providers || []).join(', ')}</Text>
+                      {provs.length === 0 && !loadFailure ? (
+                        <Text type="supporting" color="secondary">{pl.enabled ? '这个插件没有提供可用的 provider。' : '插件已停用，启用后会显示它提供的 provider。'}</Text>
+                      ) : null}
+                      {provs.map((p: any) => {
+                        const accounts = p.accounts || [];
+                        const pModels = new Set(accounts.flatMap((a: any) => (a.models || []).map((m: any) => m.id))).size;
+                        const isOpen = expanded[p.id] === true;
+                        const loggedIn = accounts.length > 0;
+                        return (
+                          <VStack key={p.id} gap={2} className="cuckoo-magpie-provider">
+                            <HStack gap={2} vAlign="center" wrap="wrap">
+                              <VStack gap={0} className="cuckoo-plugin-title">
+                                <HStack gap={2} vAlign="center" wrap="wrap">
+                                  <Text weight="medium">{p.name}</Text>
+                                  <Text type="code" color="secondary">{p.id}</Text>
+                                </HStack>
+                                <HStack gap={1} vAlign="center" wrap="wrap">
+                                  <StatusDot variant={loggedIn ? 'success' : 'neutral'} label={loggedIn ? '已登录' : '未登录'} />
+                                  <Text type="supporting" color="secondary">
+                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + pModels + ' 个模型') : '未登录'}
+                                  </Text>
+                                </HStack>
+                              </VStack>
+                              <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
+                                <Button label="添加账号" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => setChooser(p)} />
+                                {loggedIn ? (
+                                  <Button label={isOpen ? '收起账号' : '管理账号'} variant="ghost" size="sm" onClick={() => setExpanded((prev) => ({ ...prev, [p.id]: !isOpen }))} />
+                                ) : null}
+                              </HStack>
+                            </HStack>
+                            {isOpen && loggedIn ? (
+                              <List hasDividers edge="flush" className="cuckoo-rows">
+                                {accounts.map((a: any) => (
+                                  <ListItem
+                                    key={a.key}
+                                    label={<Text weight="medium">{a.label || a.key}</Text>}
+                                    description={(
+                                      <VStack gap={0}>
+                                        <Text type="supporting" color="secondary">{typeLabel(a.type) + ' · ' + ((a.models || []).length) + ' 个模型'}</Text>
+                                        <Text type="code" color="secondary">{a.routeId}</Text>
+                                      </VStack>
+                                    )}
+                                    endContent={<Button label="移除" variant="ghost" size="sm" isLoading={busy === 'account:' + a.key} onClick={() => setConfirm({ kind: 'account', provider: p.id, account: a.key, label: a.label || a.key })} />}
+                                  />
+                                ))}
+                              </List>
+                            ) : null}
+                          </VStack>
+                        );
+                      })}
                     </VStack>
-                  )}
-                  startContent={<ProviderMark tone={installedNames.has(item.package) ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />}
-                  endContent={installedNames.has(item.package)
-                    ? <Text type="supporting" color="secondary">已安装</Text>
-                    : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + item.package} onClick={() => installSpec(item.package)} />}
+                  );
+                })}
+              </VStack>
+            )}
+            {failedLoads.filter((x: any) => !installed.some((p: any) => p.name === x.spec)).map((x: any) => (
+              <Banner key={x.spec} status="error" title={'加载失败 ' + x.spec} description={String(x.error || '').slice(0, 500)} />
+            ))}
+          </VStack>
+        </Section>
+      ) : null}
+
+      {sub === 'market' ? (
+        <Section padding={6}>
+          <VStack gap={4}>
+            <SectionHead
+              icon={ShoppingBagIcon}
+              title="全部插件"
+              meta={'共 ' + items.length + ' 个 · 显示 ' + shownItems.length + ' 个'}
+              description="来自 magpie-community/plugins 的 registry.json，只列带 provider 的「订阅」插件（反代）。"
+            />
+            <HStack gap={2} wrap="wrap" vAlign="end">
+              <TextInput
+                type="search"
+                label="搜索插件"
+                value={query}
+                width="var(--cuckoo-field-max)"
+                placeholder="名字 / provider / 简介"
+                startIcon={<Icon icon={MagnifyingGlassIcon} size="sm" />}
+                hasClear
+                onChange={(value: string) => setQuery(value)}
+              />
+              <SegmentedControl value={filter} onChange={(value: string) => setFilter(value === 'installed' ? 'installed' : 'all')} label="筛选插件" size="sm">
+                <SegmentedControlItem value="all" label="全部" />
+                <SegmentedControlItem value="installed" label="已安装" />
+              </SegmentedControl>
+              <Button label={asc ? '名称 A→Z' : '名称 Z→A'} variant="secondary" size="sm" onClick={() => setAsc(!asc)} />
+              <Button label="直接安装 npm 包…" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => setDirectOpen(true)} />
+            </HStack>
+            {market && market.stale ? (
+              <Text type="supporting" color="secondary">{'市场列表来自缓存' + (market.error ? ('（' + market.error + '）') : '')}</Text>
+            ) : null}
+            {market && market.at ? <Text type="supporting" color="secondary">{'市场数据：' + new Date(market.at).toLocaleString()}</Text> : null}
+            {filtered.length === 0 ? (
+              <EmptyState
+                isCompact
+                headingLevel={3}
+                title={needle ? '没有匹配的插件' : (filter === 'installed' ? '还没有已安装的插件' : '市场暂时是空的')}
+                description={needle ? '换个关键词试试，或清空搜索看全部插件。' : (filter === 'installed' ? '切到「全部」挑一个装，或直接填 npm 包名安装。' : '点「刷新」重新拉取列表；也可以直接安装 npm 包。')}
+                actions={needle ? <Button label="清空搜索" variant="secondary" size="sm" icon={<Icon icon={XMarkIcon} size="sm" />} onClick={() => setQuery('')} /> : undefined}
+              />
+            ) : (
+              <List hasDividers edge="flush" className="cuckoo-rows">
+                {shownItems.map((item: any) => {
+                  const isInstalled = installedNames.has(item.package);
+                  const isLogged = providers.some((p: any) => p.spec === item.package && (p.accounts || []).length > 0);
+                  return (
+                    <ListItem
+                      key={item.package}
+                      label={(
+                        <HStack gap={2} vAlign="center" wrap="wrap">
+                          <Text weight="semibold">{item.name}</Text>
+                          {isInstalled ? (
+                            <HStack gap={1} vAlign="center">
+                              <Icon icon={CheckCircleIcon} size="sm" color="success" />
+                              <Text type="supporting" color="secondary">{isLogged ? '已安装 · 已登录' : '已安装 · 未登录'}</Text>
+                            </HStack>
+                          ) : null}
+                        </HStack>
+                      )}
+                      description={(
+                        <VStack gap={1}>
+                          <Text type="supporting" color="secondary" maxLines={2}>{(item.summary && (item.summary.zh || item.summary.en)) || '暂无简介'}</Text>
+                          <Text type="code" color="secondary">{'provider: ' + (item.providers || []).join(', ')}</Text>
+                        </VStack>
+                      )}
+                      startContent={<ProviderMark tone={isInstalled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />}
+                      endContent={isInstalled
+                        ? <Button label="去已安装" variant="secondary" size="sm" onClick={() => onNavigate('installed')} />
+                        : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + item.package} onClick={() => void installSpec(item.package)} />}
+                    />
+                  );
+                })}
+              </List>
+            )}
+            {filtered.length > 30 ? <Text type="supporting" color="secondary">{'还有 ' + (filtered.length - 30) + ' 个，搜索可缩小范围'}</Text> : null}
+          </VStack>
+        </Section>
+      ) : null}
+
+      {chooser ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setChooser(null); }} purpose="form" width={620}>
+          <DialogHeader
+            title={'用哪种方式登录 ' + (chooser.name || chooser.id) + '？'}
+            subtitle="由插件登录并发出请求，dsh-cuckoo 只负责把账号交给 DSH 的模型路由。"
+            onOpenChange={() => setChooser(null)}
+          />
+          <VStack gap={3}>
+            <VStack gap={2} className="cuckoo-choice-list">
+              {(chooser.methods || []).map((m: any) => (
+                <Button
+                  key={m.index}
+                  label={methodLabel(m) + '（' + methodKind(m) + '）'}
+                  variant="secondary"
+                  onClick={() => { const p = chooser; setChooser(null); void startLogin(p, m); }}
                 />
               ))}
-            </List>
-          )}
-          {filtered.length > 30 ? <Text type="supporting" color="secondary">{'还有 ' + (filtered.length - 30) + ' 个，搜索可缩小范围'}</Text> : null}
-        </VStack>
-      </Section>
+            </VStack>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button label="取消" variant="ghost" onClick={() => setChooser(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
 
-      <Section padding={6} variant="muted">
-        <VStack gap={4}>
-          <SectionHead icon={ArrowRightIcon} title="直接安装 npm 包" description="市场里没有的包可以直接填 npm 包名或 name@version。安装使用 DSH 自带的 pnpm。" />
-          <HStack gap={2} wrap="wrap" vAlign="end">
-            <TextInput label="npm 包名" value={spec} width="var(--cuckoo-field-max)" placeholder="@magpie-community/opencode-kiro-auth" onChange={(value: string) => setSpec(value)} />
-            <Button label="安装" variant="primary" icon={<Icon icon={PlusIcon} size="sm" />} isDisabled={spec.trim() === ''} isLoading={busy === 'install:' + spec.trim()} onClick={() => installSpec(spec.trim())} />
-          </HStack>
-        </VStack>
-      </Section>
+      {directOpen ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setDirectOpen(false); }} purpose="form" width={560}>
+          <DialogHeader title="直接安装 npm 包" subtitle="市场里没有的包可以直接填 npm 包名或 name@version" onOpenChange={() => setDirectOpen(false)} />
+          <VStack gap={3}>
+            <TextInput label="npm 包名" value={directSpec} placeholder="@magpie-community/opencode-kiro-auth" onChange={(value: string) => setDirectSpec(value)} />
+            <Text type="supporting" color="secondary">使用 DSH 自带的 pnpm 安装到 ~/.dsh/cuckoo/magpie/plugins。</Text>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button
+                label="安装"
+                variant="primary"
+                isDisabled={directSpec.trim() === ''}
+                isLoading={busy === 'install:' + directSpec.trim()}
+                onClick={async () => { const ok = await installSpec(directSpec.trim()); if (ok) { setDirectOpen(false); setDirectSpec(''); } }}
+              />
+              <Button label="取消" variant="ghost" onClick={() => setDirectOpen(false)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
+
+      {detail ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setDetail(null); }} purpose="form" width={720}>
+          <DialogHeader title={displayNameOf(detail.name)} subtitle={detail.name} onOpenChange={() => setDetail(null)} />
+          <VStack gap={3}>
+            {detail.loading ? <Text type="supporting" color="secondary">读取中…</Text> : detail.error ? (
+              <Banner status="error" title="读取插件信息失败" description={detail.error} />
+            ) : (
+              <>
+                {detail.data.description ? <Text>{detail.data.description}</Text> : null}
+                <VStack gap={1}>
+                  <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">版本</Text><Text>{detail.data.version || '—'}</Text></HStack>
+                  <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">许可证</Text><Text>{detail.data.license || '—'}</Text></HStack>
+                  <HStack gap={2} vAlign="center" wrap="wrap">
+                    <Text type="supporting" color="secondary">链接</Text>
+                    <Button label="npm" variant="secondary" size="sm" href={'https://www.npmjs.com/package/' + detail.name} target="_blank" rel="noreferrer" />
+                    {detail.data.repository ? <Button label="源码" variant="secondary" size="sm" href={repoUrl(detail.data.repository)} target="_blank" rel="noreferrer" /> : null}
+                    {detail.data.homepage ? <Button label="主页" variant="secondary" size="sm" href={detail.data.homepage} target="_blank" rel="noreferrer" /> : null}
+                  </HStack>
+                </VStack>
+                {(detail.data.providers || []).length > 0 ? (
+                  <VStack gap={1}>
+                    <Text weight="semibold">提供的 provider</Text>
+                    {detail.data.providers.map((p: any) => (
+                      <Text key={p.id} type="supporting" color="secondary">{p.name + ' (' + p.id + ') · ' + p.accounts + ' 个账号'}</Text>
+                    ))}
+                  </VStack>
+                ) : null}
+                {detail.data.readme ? (
+                  <VStack gap={1}>
+                    <Text weight="semibold">README</Text>
+                    <Text type="supporting" color="secondary" className="cuckoo-readme">{detail.data.readme}</Text>
+                  </VStack>
+                ) : null}
+              </>
+            )}
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button label="关闭" variant="ghost" onClick={() => setDetail(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
+
+      {confirm ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setConfirm(null); }} purpose="form" width={520}>
+          <DialogHeader
+            title={confirm.kind === 'uninstall' ? ('卸载 ' + confirm.title + '？') : ('移除账号 ' + confirm.label + '？')}
+            subtitle={confirm.kind === 'uninstall' ? '卸载插件' : '移除账号'}
+            onOpenChange={() => setConfirm(null)}
+          />
+          <VStack gap={3}>
+            <Text>{confirm.kind === 'uninstall'
+              ? '会移除插件文件以及它的 provider、账号和模型路由；需要重新安装才能恢复。'
+              : '这个账号的登录凭据会被删除，对应的模型路由也会释放。'}</Text>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button
+                label={confirm.kind === 'uninstall' ? '卸载' : '移除'}
+                variant="destructive"
+                isLoading={busy === (confirm.kind === 'uninstall' ? 'remove:' + confirm.name : 'account:' + confirm.account)}
+                onClick={() => { if (confirm.kind === 'uninstall') void doRemovePlugin(confirm.name); else void doRemoveAccount(confirm.provider, confirm.account); }}
+              />
+              <Button label="取消" variant="ghost" onClick={() => setConfirm(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
 
       {login ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeLogin(); }} purpose="form" width={620}>
@@ -443,19 +679,21 @@ export default function MagpieView() {
           <VStack gap={4}>
             {login.stage === 'prompt' && login.prompt ? (
               <VStack gap={3}>
-                <Text>{login.prompt.message}</Text>
                 {login.prompt.type === 'select' ? (
-                  <VStack gap={2} className="cuckoo-choice-list">
-                    {(login.prompt.options || []).map((o: any) => (
-                      <Button key={o.value} label={o.label + (o.hint ? ' — ' + o.hint : '')} variant="secondary" onClick={() => {
-                        const next: LoginState = { ...login, inputs: { ...login.inputs, [login.prompt.key]: o.value }, prompt: null, value: '' };
-                        setLogin(next); void advancePrompt(next);
-                      }} />
-                    ))}
-                  </VStack>
+                  <>
+                    <Text>{login.prompt.message}</Text>
+                    <VStack gap={2} className="cuckoo-choice-list">
+                      {(login.prompt.options || []).map((o: any) => (
+                        <Button key={o.value} label={o.label + (o.hint ? ' — ' + o.hint : '')} variant="secondary" onClick={() => {
+                          const next: LoginState = { ...login, inputs: { ...login.inputs, [login.prompt.key]: o.value }, prompt: null, value: '' };
+                          setLogin(next); void advancePrompt(next);
+                        }} />
+                      ))}
+                    </VStack>
+                  </>
                 ) : (
                   <HStack gap={2} vAlign="end" wrap="wrap">
-                    <TextInput label={login.prompt.key} value={login.value} placeholder={login.prompt.placeholder || ''} onChange={(value: string) => setLogin({ ...login, value })} />
+                    <TextInput label={login.prompt.message || login.prompt.key} value={login.value} placeholder={login.prompt.placeholder || ''} onChange={(value: string) => setLogin({ ...login, value })} />
                     <Button label="下一步" variant="primary" isDisabled={login.value === ''} onClick={answerPrompt} />
                   </HStack>
                 )}
@@ -474,7 +712,12 @@ export default function MagpieView() {
             {login.stage === 'url' ? (
               <VStack gap={3}>
                 <Text>{login.instructions || '请在浏览器里完成登录。'}</Text>
-                {login.url ? <Button label="打开登录页" variant="primary" href={login.url} target="_blank" rel="noreferrer" /> : null}
+                {login.url ? (
+                  <HStack gap={2} wrap="wrap">
+                    <Button label="打开登录页" variant="primary" href={login.url} target="_blank" rel="noreferrer" />
+                    <Button label={copied ? '已复制' : '复制链接'} variant="secondary" size="sm" icon={<Icon icon={ClipboardIcon} size="sm" />} onClick={() => void copyLoginUrl()} />
+                  </HStack>
+                ) : null}
                 <HStack gap={2} vAlign="end" wrap="wrap">
                   <TextInput label="登录后回调地址或授权码" value={login.value} onChange={(value: string) => setLogin({ ...login, value })} />
                   <Button label="提交" variant="primary" isDisabled={login.value === ''} onClick={() => { void beginCallback(login, login.session, login.value); }} />
@@ -484,12 +727,22 @@ export default function MagpieView() {
             {login.stage === 'waiting' ? (
               <VStack gap={3}>
                 <Text>{login.instructions || '请在浏览器里完成登录，完成后这里会自动继续。'}</Text>
-                {login.url ? <Button label="打开登录页" variant="secondary" href={login.url} target="_blank" rel="noreferrer" /> : null}
+                {login.url ? (
+                  <HStack gap={2} wrap="wrap">
+                    <Button label="打开登录页" variant="secondary" href={login.url} target="_blank" rel="noreferrer" />
+                    <Button label={copied ? '已复制' : '复制链接'} variant="secondary" size="sm" icon={<Icon icon={ClipboardIcon} size="sm" />} onClick={() => void copyLoginUrl()} />
+                  </HStack>
+                ) : null}
                 <Text type="supporting" color="secondary">等待登录完成…</Text>
               </VStack>
             ) : null}
             {login.stage === 'done' ? <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text> : null}
-            {login.stage === 'error' ? <Banner status="error" title="登录没有完成" description={login.error || '登录失败'} /> : null}
+            {login.stage === 'error' ? (
+              <VStack gap={2}>
+                <Banner status="error" title="登录没有完成" description={login.error || '登录失败'} />
+                {login.retry ? <Button label="重试" variant="secondary" size="sm" onClick={retryLogin} /> : null}
+              </VStack>
+            ) : null}
             <HStack gap={2} className="cuckoo-dialog-actions">
               <Button label={login.stage === 'done' ? '完成' : '取消'} variant="ghost" onClick={() => closeLogin()} />
             </HStack>

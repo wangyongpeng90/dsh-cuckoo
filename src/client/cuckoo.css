@@ -1,0 +1,380 @@
+/*
+ * cuckoo 管理页的布局骨架。
+ * 颜色、字体、圆角、组件态一律来自 src/themes/cuckoo/cuckooTheme.ts 编译出的主题；
+ * 这里只负责 Astryx 没有直接提供的页面级布局（根高度、内容列宽、品牌块）。
+ */
+
+.cuckoo-root {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+}
+
+/* 宿主给的是固定高度面板：外壳锁死在 100%，滚动只发生在 AppShell 的主区域内。 */
+.cuckoo-root > .astryx-app-shell {
+  width: 100%;
+  height: 100% !important;
+  max-height: 100% !important;
+  max-width: none;
+  overflow: hidden;
+}
+
+.cuckoo-root .astryx-layout {
+  width: 100%;
+  max-width: none;
+}
+
+/* 内容列从原来的 800px 放宽到 74rem（约 1184px），左右对称；窄屏自然收缩。 */
+.cuckoo-root .astryx-layout-content {
+  padding-bottom: var(--spacing-10);
+}
+
+.cuckoo-root .cuckoo-column {
+  width: 100%;
+  max-width: var(--cuckoo-content-max);
+  margin-inline: auto;
+  /* Section 用负外边距逃逸父容器的内边距来实现通栏；列保留 12px 内边距，
+     让 Section 正好贴到列边缘，而页头用同样的内边距与卡片正文对齐。 */
+  padding-inline: var(--spacing-3);
+  box-sizing: border-box;
+}
+
+/* Section 默认 width:100% + 内容盒模型，放进带内边距的列里会向两侧各溢出半份内边距；
+  这里统一成 border-box，让卡片边缘与页头对齐。 */
+.cuckoo-root .cuckoo-column .astryx-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* 品牌块 */
+.cuckoo-root .cuckoo-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cuckoo-mark-size);
+  height: var(--cuckoo-mark-size);
+  flex: none;
+  border-radius: var(--radius-element);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.cuckoo-root .cuckoo-brand svg {
+  width: 60%;
+  height: 60%;
+}
+
+/* 品牌下的版本与状态块 */
+.cuckoo-root .cuckoo-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: var(--spacing-3);
+  margin: 0 var(--spacing-2) var(--spacing-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--cuckoo-surface-raised);
+}
+
+/* 页头：标题区 + 操作区，窄屏自动折行 */
+.cuckoo-root .cuckoo-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);
+}
+
+.cuckoo-root .cuckoo-page-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+  max-width: 62ch;
+}
+
+.cuckoo-root .cuckoo-page-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+/* 运行状态胶囊：圆点 + 文案，浅底，不用实心徽标抢注意力 */
+.cuckoo-root .cuckoo-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--cuckoo-surface-raised);
+  color: var(--color-text-secondary);
+  max-width: 100%;
+}
+
+.cuckoo-root .cuckoo-live .astryx-status-dot {
+  flex: none;
+}
+
+/* 区块内的行式列表去掉多余外描边，让列表融进卡片 */
+.cuckoo-root .cuckoo-rows .astryx-item {
+  padding-inline: var(--spacing-2);
+}
+
+.cuckoo-root .cuckoo-rows .astryx-item:hover {
+  background: var(--color-background-muted);
+}
+
+/* 区块头：主题色图标块 + 标题 + 说明 */
+.cuckoo-root .cuckoo-section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+}
+
+.cuckoo-root .cuckoo-section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--cuckoo-mark-size-sm);
+  height: var(--cuckoo-mark-size-sm);
+  border-radius: var(--radius-element);
+  background: var(--color-accent-muted);
+  color: var(--cuckoo-on-plum-soft);
+}
+
+.cuckoo-root .cuckoo-section-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+/* 服务商入口卡片 */
+.cuckoo-root .astryx-clickable-card.cuckoo-provider {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cuckoo-surface-raised);
+}
+
+/* 画廊卡片保持统一节奏，不拉高到服务入口卡片的尺寸。 */
+.cuckoo-root .astryx-clickable-card.cuckoo-sample {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cuckoo-surface-raised);
+}
+
+/* 服务商徽记：Astryx Avatar 只用于人物，这里用带图标的主题色方块 */
+.cuckoo-root .cuckoo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cuckoo-mark-size);
+  height: var(--cuckoo-mark-size);
+  flex: none;
+  border-radius: var(--radius-container);
+  background: var(--cuckoo-mark-plum-bg);
+  color: var(--cuckoo-mark-plum-fg);
+}
+
+.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {
+  background: var(--cuckoo-mark-bohrium-bg);
+  color: var(--cuckoo-mark-bohrium-fg);
+}
+
+.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {
+  background: var(--cuckoo-mark-sensenova-bg);
+  color: var(--cuckoo-mark-sensenova-fg);
+}
+
+.cuckoo-root .cuckoo-mark[data-size="sm"] {
+  width: var(--cuckoo-mark-size-sm);
+  height: var(--cuckoo-mark-size-sm);
+  border-radius: var(--radius-element);
+}
+
+.cuckoo-root .cuckoo-mark svg {
+  width: 50%;
+  height: 50%;
+}
+
+/* 卡片内的次级信息行（模型数 / 箭头） */
+.cuckoo-root .cuckoo-provider-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding-top: var(--spacing-4);
+  border-top: var(--border-width) solid var(--cuckoo-line-subtle);
+}
+
+/* 箭头随卡片悬停向右轻移；只动 transform。 */
+.cuckoo-root .cuckoo-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-muted);
+  color: var(--cuckoo-on-plum-soft);
+  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
+}
+
+.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {
+  transform: translateX(var(--spacing-1));
+}
+
+/* 详情页顶部返回行 */
+.cuckoo-root .cuckoo-back {
+  display: flex;
+  align-items: center;
+  padding-top: var(--spacing-1);
+}
+
+/* 详情页主视觉头：徽记 + 标题 + 描述 */
+.cuckoo-root .cuckoo-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+.cuckoo-root .cuckoo-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  flex: 1 1 20rem;
+  min-width: 0;
+  max-width: 68ch;
+}
+
+/* 详情页主操作行 */
+.cuckoo-root .cuckoo-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+/* 表单字段网格：三个网关字段并排，窄屏自动单列 */
+.cuckoo-root .cuckoo-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--spacing-4);
+  align-items: end;
+}
+
+.cuckoo-root .cuckoo-form-grid .astryx-text-input,
+.cuckoo-root .cuckoo-form-grid > * {
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-field {
+  width: 100%;
+  max-width: var(--cuckoo-field-max);
+}
+
+.cuckoo-root .cuckoo-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-muted);
+}
+
+.cuckoo-root .cuckoo-stat-value {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.cuckoo-root .cuckoo-preview {
+  width: 100%;
+  height: var(--cuckoo-preview-height);
+  display: block;
+  border-radius: var(--radius-element);
+  border: var(--border-width) solid var(--cuckoo-line-subtle);
+  background: var(--color-background-surface);
+  pointer-events: none;
+}
+
+.cuckoo-root .cuckoo-preview-lg {
+  width: 100%;
+  height: var(--cuckoo-preview-height-lg);
+  display: block;
+  border-radius: var(--radius-element);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-background-surface);
+}
+
+/* 提示词编辑区：等宽输入、足够高的多行框 */
+.cuckoo-root .cuckoo-prompt-area {
+  width: 100%;
+  max-width: 56rem;
+}
+
+/* 提示词段行的控件区 */
+.cuckoo-root .cuckoo-row-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Magpie 登录向导中的选项组 */
+.cuckoo-root .cuckoo-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  align-items: stretch;
+}
+
+/* 账号卡片（Provider 与账号）：每个 provider 一张浅底内嵌块 */
+.cuckoo-root .cuckoo-provider-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--cuckoo-wash);
+}
+
+/* 弹窗内表单底部操作 */
+.cuckoo-root .cuckoo-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+/* 仅键盘聚焦时给原生按钮一个主题色焦点环（Astryx 自带 focus 的组件不重复加）。 */
+.cuckoo-root button:focus-visible,
+.cuckoo-root a:focus-visible,
+.cuckoo-root input:focus-visible,
+.cuckoo-root textarea:focus-visible,
+.cuckoo-root [tabindex]:focus-visible {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {
+    transform: none;
+  }
+  .cuckoo-root .astryx-clickable-card {
+    transition-duration: 1ms;
+  }
+}

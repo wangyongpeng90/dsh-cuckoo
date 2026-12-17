@@ -4,19 +4,28 @@ import { createRoot } from 'react-dom19/client';
 import astryxResetCss from '@astryxdesign/core/reset.css';
 import astryxCss from '@astryxdesign/core/astryx.css';
 import { Theme } from '@astryxdesign/core/theme';
-import themeCss from '@astryxdesign/theme-neutral/theme.css';
-import { neutralTheme } from '@astryxdesign/theme-neutral/built';
+import { cuckooTheme } from '../themes/cuckoo/cuckoo.js';
+import cuckooCss from '../themes/cuckoo/cuckoo.css';
+import { cuckooFontCss } from '../themes/cuckoo/fonts.generated';
+import cuckooLayoutCss from './cuckoo.css';
+import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
 
 const PANEL_ID = 'cuckoo';
 const STYLE_ID = 'cuckoo-astryx';
 
+// 只注入一次：宿主可能反复挂载入口模块，重复插入样式会让首屏闪烁。
 function ensureStyles() {
-  if (document.getElementById(STYLE_ID)) return;
-  const style = document.createElement('style');
-  style.id = STYLE_ID;
-  style.textContent = astryxResetCss + astryxCss + themeCss + ['.cuckoo-root{width:100%;height:100%;display:block;}', '.cuckoo-root>.astryx-app-shell{width:100%;height:100%!important;max-height:100%!important;max-width:none;overflow:hidden;}', '.cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}'].join('');
-  document.head.appendChild(style);
+  // 热重载 / 重新 apply 时旧 style 还在，直接复用并刷新内容，否则主题或布局更新不会生效。
+  let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
+  if (!style) {
+    style = document.createElement('style');
+    style.id = STYLE_ID;
+    document.head.appendChild(style);
+  }
+  // 顺序有意义：reset → core → 内联的 Figtree 字面 → astryx theme build 编译出的 cuckoo 主题。
+  // 编译产物里的类名规则都在 @scope([data-astryx-theme="cuckoo"]) 内，不会污染宿主。
+  style.textContent = [astryxResetCss, astryxCss, cuckooFontCss, cuckooCss, cuckooLayoutCss].join('\n');
 }
 
 function CuckooHost() {
@@ -25,23 +34,18 @@ function CuckooHost() {
     const node = hostRef.current;
     if (!node) return undefined;
     const root = createRoot(node);
-    root.render(React19.createElement(Theme, { theme: neutralTheme }, React19.createElement(CuckooPage)));
+    // mode 不写死：Theme 的 system 模式跟随宿主 html 的 color-scheme，
+    // 宿主切到深色时 --color-* 的 light-dark() 对自动跟着变。
+    root.render(React19.createElement(Theme, { theme: cuckooTheme }, React19.createElement(CuckooPage)));
     return () => { root.unmount(); };
   }, []);
   return HostReact.createElement('div', { ref: hostRef, className: 'cuckoo-root' });
 }
 
+// 侧栏入口图标：沿用 cuckoo 小鸟轮廓。
 function CuckooIcon(props: { size?: number }) {
   const size = typeof props.size === 'number' ? props.size : 18;
-  return HostReact.createElement('svg', {
-    width: size, height: size, viewBox: '0 0 24 24', fill: 'none',
-    stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round',
-  },
-    HostReact.createElement('path', { d: 'M4 14c0-4 3.6-6.5 7.5-6.5 2 0 3.6.6 4.6 1.6' }),
-    HostReact.createElement('path', { d: 'M16.1 9.1 21 7l-1.6 4.2c.2 4.2-3 7.3-7.4 7.3-4.2 0-7-2.4-7-5.5' }),
-    HostReact.createElement('circle', { cx: 15.6, cy: 10.4, r: 0.9, fill: 'currentColor', stroke: 'none' }),
-    HostReact.createElement('path', { d: 'M9 20.5 8 22M13 20.5 12.4 22' }),
-  );
+  return HostReact.createElement(CuckooBirdIcon, { width: size, height: size });
 }
 
 export const name = 'dsh-cuckoo';

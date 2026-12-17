@@ -126,7 +126,7 @@ var require_react_production = __commonJS({
     function cloneAndReplaceKey(oldElement, newKey) {
       return ReactElement(oldElement.type, newKey, oldElement.props);
     }
-    function isValidElement6(object) {
+    function isValidElement5(object) {
       return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
     }
     function escape(key) {
@@ -193,7 +193,7 @@ var require_react_production = __commonJS({
       if (invokeCallback)
         return callback = callback(children), invokeCallback = "" === nameSoFar ? "." + getElementKey(children, 0) : nameSoFar, isArrayImpl(callback) ? (escapedPrefix = "", null != invokeCallback && (escapedPrefix = invokeCallback.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c) {
           return c;
-        })) : null != callback && (isValidElement6(callback) && (callback = cloneAndReplaceKey(
+        })) : null != callback && (isValidElement5(callback) && (callback = cloneAndReplaceKey(
           callback,
           escapedPrefix + (null == callback.key || children && children.key === callback.key ? "" : ("" + callback.key).replace(
             userProvidedKeyEscapeRegex,
@@ -322,7 +322,7 @@ var require_react_production = __commonJS({
         }) || [];
       },
       only: function(children) {
-        if (!isValidElement6(children))
+        if (!isValidElement5(children))
           throw Error(
             "React.Children.only expected to receive a single React element child."
           );
@@ -411,7 +411,7 @@ var require_react_production = __commonJS({
     exports.forwardRef = function(render) {
       return { $$typeof: REACT_FORWARD_REF_TYPE, render };
     };
-    exports.isValidElement = isValidElement6;
+    exports.isValidElement = isValidElement5;
     exports.lazy = function(ctor) {
       return {
         $$typeof: REACT_LAZY_TYPE,
@@ -795,7 +795,7 @@ var require_scheduler = __commonJS({
 var require_react_dom_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
     "use strict";
-    var React11 = require_react19();
+    var React44 = require_react19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
       if (1 < arguments.length) {
@@ -837,7 +837,7 @@ var require_react_dom_production = __commonJS({
         implementation
       };
     }
-    var ReactSharedInternals = React11.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React44.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     function getCrossOriginStringAs(as, input) {
       if ("font" === as) return "";
       if ("string" === typeof input)
@@ -979,7 +979,7 @@ var require_react_dom_client_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
     "use strict";
     var Scheduler = require_scheduler();
-    var React11 = require_react19();
+    var React44 = require_react19();
     var ReactDOM = require_react_dom19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
@@ -1270,7 +1270,7 @@ var require_react_dom_client_production = __commonJS({
       return null;
     }
     var isArrayImpl = Array.isArray;
-    var ReactSharedInternals = React11.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React44.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var sharedNotPendingObject = {
       pending: false,
@@ -2089,18 +2089,18 @@ var require_react_dom_client_production = __commonJS({
       var isCustomProperty = 0 === styleName.indexOf("--");
       null == value || "boolean" === typeof value || "" === value ? isCustomProperty ? style2.setProperty(styleName, "") : "float" === styleName ? style2.cssFloat = "" : style2[styleName] = "" : isCustomProperty ? style2.setProperty(styleName, value) : "number" !== typeof value || 0 === value || unitlessNumbers.has(styleName) ? "float" === styleName ? style2.cssFloat = value : style2[styleName] = ("" + value).trim() : style2[styleName] = value + "px";
     }
-    function setValueForStyles(node, styles46, prevStyles) {
-      if (null != styles46 && "object" !== typeof styles46)
+    function setValueForStyles(node, styles48, prevStyles) {
+      if (null != styles48 && "object" !== typeof styles48)
         throw Error(formatProdErrorMessage(62));
       node = node.style;
       if (null != prevStyles) {
         for (var styleName in prevStyles)
-          !prevStyles.hasOwnProperty(styleName) || null != styles46 && styles46.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
-        for (var styleName$16 in styles46)
-          styleName = styles46[styleName$16], styles46.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
+          !prevStyles.hasOwnProperty(styleName) || null != styles48 && styles48.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
+        for (var styleName$16 in styles48)
+          styleName = styles48[styleName$16], styles48.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
       } else
-        for (var styleName$17 in styles46)
-          styles46.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles46[styleName$17]);
+        for (var styleName$17 in styles48)
+          styles48.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles48[styleName$17]);
     }
     function isCustomElement(tagName) {
       if (-1 === tagName.indexOf("-")) return false;
@@ -13365,9 +13365,9 @@ var require_react_dom_client_production = __commonJS({
       previousDispatcher.S(href, precedence, options2);
       var ownerDocument = globalDocument2;
       if (ownerDocument && href) {
-        var styles46 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
+        var styles48 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
         precedence = precedence || "default";
-        var resource = styles46.get(key);
+        var resource = styles48.get(key);
         if (!resource) {
           var state3 = { loading: 0, preload: null };
           if (resource = ownerDocument.querySelector(
@@ -13402,7 +13402,7 @@ var require_react_dom_client_production = __commonJS({
             count: 1,
             state: state3
           };
-          styles46.set(key, resource);
+          styles48.set(key, resource);
         }
       }
     }
@@ -14419,7 +14419,7 @@ var require_react_dom_client_production = __commonJS({
         0 === i && attemptExplicitHydrationTarget(target);
       }
     };
-    var isomorphicReactPackageVersion$jscomp$inline_2043 = React11.version;
+    var isomorphicReactPackageVersion$jscomp$inline_2043 = React44.version;
     if ("19.3.1" !== isomorphicReactPackageVersion$jscomp$inline_2043)
       throw Error(
         formatProdErrorMessage(
@@ -14579,18 +14579,18 @@ function requireStyleq() {
       var inlineStyle = null;
       var debugString = "";
       var nextCache = disableCache ? null : cache;
-      var styles46 = new Array(arguments.length);
+      var styles48 = new Array(arguments.length);
       for (var i = 0; i < arguments.length; i++) {
-        styles46[i] = arguments[i];
+        styles48[i] = arguments[i];
       }
-      while (styles46.length > 0) {
-        var possibleStyle = styles46.pop();
+      while (styles48.length > 0) {
+        var possibleStyle = styles48.pop();
         if (possibleStyle == null || possibleStyle === false) {
           continue;
         }
         if (Array.isArray(possibleStyle)) {
           for (var _i = 0; _i < possibleStyle.length; _i++) {
-            styles46.push(possibleStyle[_i]);
+            styles48.push(possibleStyle[_i]);
           }
           continue;
         }
@@ -14679,8 +14679,8 @@ function requireStyleq() {
   styleq$1.factory = createStyleq;
   return styleq;
 }
-function props(...styles46) {
-  const [className, style, dataStyleSrc] = styleqExports.styleq(styles46);
+function props(...styles48) {
+  const [className, style, dataStyleSrc] = styleqExports.styleq(styles48);
   const result = {};
   if (className != null && className !== "") {
     result.className = className;
@@ -17321,7 +17321,7 @@ var require_jsx_runtime = __commonJS({
 function createLayerScopedContext(name2, version, defaultValue2) {
   const Context = createSharedContext(name2, version, defaultValue2);
   if (!reactResets.has(Context)) {
-    reactResets.set(Context, (children) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Context, {
+    reactResets.set(Context, (children) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Context, {
       value: defaultValue2,
       children
     }));
@@ -17334,14 +17334,14 @@ function LayerContentBoundary({
   const [resetChain] = (0, import_react11.useState)(() => [...reactResets.values()]);
   return resetChain.reduceRight((content, reset) => reset(content), children);
 }
-var import_react11, import_jsx_runtime3, resetsByReact, resets, reactResets;
+var import_react11, import_jsx_runtime4, resetsByReact, resets, reactResets;
 var init_layerScopedContext = __esm({
   "node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js"() {
     "use client";
     import_react11 = __toESM(require_react19(), 1);
     init_sharedContext();
     init_sharedRealm();
-    import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
     resetsByReact = realmValue(sharedKey("layer-scoped-context-resets", 2), () => /* @__PURE__ */ new WeakMap(), (value) => value instanceof WeakMap);
     resets = resetsByReact.get(import_react11.createContext);
     if (resets == null) {
@@ -20554,7 +20554,7 @@ var init_composeEventHandlers = __esm({
 
 // node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
 function makeFocusOutlineProps(style) {
-  return (...styles46) => (
+  return (...styles48) => (
     // Caller styles LAST, so a component can deliberately re-color its ring —
     // destructive buttons ring in error red, not accent. StyleX is last-wins,
     // and reversing this to protect the ring silently ate that override.
@@ -20565,7 +20565,7 @@ function makeFocusOutlineProps(style) {
     // guard it — this file states the rule, and the ring is written as
     // LONGHANDS, so an override has to name `outlineStyle`/`outlineWidth`
     // explicitly rather than erasing them through the `outline` shorthand.
-    props(style, ...styles46)
+    props(style, ...styles48)
   );
 }
 var FOCUS_OUTLINE_WIDTH, FOCUS_OUTLINE_STYLE, FOCUS_OUTLINE_COLOR, FOCUS_OUTLINE_OFFSET, FOCUS_OUTLINE, FOCUS_OUTLINE_PARTS, FOCUS_OUTLINE_PARTS_NONE, focusOutlineStyles, focusOutlineProps;
@@ -30258,11 +30258,11 @@ function ContextLayerSlot({
   whileUnmounted
 }) {
   const mount = (0, import_react28.useSyncExternalStore)(mountStore.subscribe, mountStore.get, readNoMount);
-  const sentinel = /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("template", {
+  const sentinel = /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("template", {
     ref: sentinelRef
   });
   const layer = mount === null ? null : renderLayer(mount);
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, {
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, {
     children: [mount === null ? whileUnmounted : null, sentinel, mount !== null && mount.portalTarget ? /* @__PURE__ */ (0, import_react_dom2.createPortal)(layer, mount.portalTarget) : layer]
   });
 }
@@ -31078,7 +31078,7 @@ function useLayerImplementation(options) {
     const viewportStyles = positioning === "anchor" ? [styles5.viewportFit, ...getAnchorGeometry(placement, alignment, isAnchorInView)] : null;
     const stylexResult = props(layerTextReset.reset, layerStructureReset.reset, styles5.base, overlayPaddingReset.reset, styles5.keyboardCap(keyboardCap == null ? "100vh" : `${keyboardCap}px`, keyboardCap == null ? "visible" : "auto", keyboardInset == null ? "initial" : `${keyboardInset}px`), keepsAnchorClear && styles5.scrollsOnOverflow, viewportStyles, offsetStyle, xstyle);
     const combinedClassName = extraClassName ? `${extraClassName} ${stylexResult.className ?? ""}` : stylexResult.className;
-    const renderLayer = (mount) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Container, {
+    const renderLayer = (mount) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Container, {
       ref: popoverRefCallback,
       id,
       ...positioning === "anchor" ? {
@@ -31105,11 +31105,11 @@ function useLayerImplementation(options) {
       onMouseEnter,
       onMouseLeave,
       ...layerClickBoundary(),
-      children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(LayerContentBoundary, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LayerContentBoundary, {
         children
       })
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ContextLayerSlot, {
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ContextLayerSlot, {
       mountStore,
       renderLayer,
       sentinelRef: sentinelRefCallback,
@@ -31140,7 +31140,7 @@ function useLayerImplementation(options) {
       xstyle
     );
     const combinedClassName = extraClassName ? `${extraClassName} ${stylexResult.className ?? ""}` : stylexResult.className;
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", {
       ref: popoverRefCallback,
       id,
       popover: lightDismiss ? "auto" : "manual",
@@ -31151,7 +31151,7 @@ function useLayerImplementation(options) {
         ...extraStyle
       },
       ...layerClickBoundary(),
-      children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(LayerContentBoundary, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LayerContentBoundary, {
         children
       })
     });
@@ -31178,7 +31178,7 @@ function useLayerImplementation(options) {
 function useLayerInternal(options) {
   return useLayerImplementation(options);
 }
-var import_react28, import_react_dom2, import_jsx_runtime8, _temp4, _temp22, _temp32, _temp42, styles5, noInvoker, SCROLL_STILL_MS, readNoMount;
+var import_react28, import_react_dom2, import_jsx_runtime9, _temp4, _temp22, _temp32, _temp42, styles5, noInvoker, SCROLL_STILL_MS, readNoMount;
 var init_useLayer = __esm({
   "node_modules/@astryxdesign/core/dist/Layer/useLayer.js"() {
     "use client";
@@ -31212,7 +31212,7 @@ var init_useLayer = __esm({
     init_flatTree();
     init_nodeType();
     init_inputStream();
-    import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
     _temp4 = {
       keoZOQ: "x1vhfslr",
       k1K539: "x119uzjn",
@@ -33327,18 +33327,18 @@ function LayerDepthProvider({
   children
 }) {
   const depth = (0, import_react36.use)(LayerDepthContext);
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LayerDepthContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(LayerDepthContext, {
     value: depth + 1,
     children
   });
 }
-var import_react36, import_jsx_runtime9, LayerDepthContext;
+var import_react36, import_jsx_runtime10, LayerDepthContext;
 var init_LayerDepthContext = __esm({
   "node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js"() {
     "use client";
     import_react36 = __toESM(require_react19(), 1);
     init_sharedContext();
-    import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
     LayerDepthContext = createSharedContext("LayerDepthContext", 1, 0);
     LayerDepthContext.displayName = "LayerDepthContext";
     LayerDepthProvider.displayName = "LayerDepthProvider";
@@ -33660,14 +33660,14 @@ function TooltipDescription({
     return null;
   }
   if (!hasComponent(children)) {
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", {
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", {
       id,
       hidden: true,
       ...tooltipDescriptionProps,
       children: getNodeText(children)
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", {
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", {
     ref: hostStore.set,
     id,
     hidden: true,
@@ -34195,7 +34195,7 @@ function useTooltip(options = {}) {
       onMouseEnter: cancelHide,
       onMouseLeave: scheduleHide
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_jsx_runtime10.Fragment, {
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_jsx_runtime11.Fragment, {
       children: renderLayer(
         // FR11: React bubbles a press on the surface to the trigger's
         // ancestors, portaled or not. A registered surface counts as
@@ -34203,7 +34203,7 @@ function useTooltip(options = {}) {
         // clickable container around the trigger leaves the press alone
         // while document listeners still see it.
         // The hold's announcement reads this element's text.
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", {
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", {
           ref: contentRefs,
           id: describes ? descriptionId : void 0,
           "aria-hidden": describes || isHoldShown ? void 0 : true,
@@ -34217,7 +34217,7 @@ function useTooltip(options = {}) {
           // Before the layer first mounts, a hidden copy of the text
           // describes the trigger. The commit that mounts the layer
           // removes it.
-          whileUnmounted: describes ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(TooltipDescription, {
+          whileUnmounted: describes ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TooltipDescription, {
             id: descriptionId,
             children
           }) : null
@@ -34259,7 +34259,7 @@ function useTooltip(options = {}) {
     hide
   };
 }
-var import_react38, import_react_dom3, import_jsx_runtime10, HOVER_BRIDGE_DELAY, styles6, readNoHost, createHostStore;
+var import_react38, import_react_dom3, import_jsx_runtime11, HOVER_BRIDGE_DELAY, styles6, readNoHost, createHostStore;
 var init_useTooltip = __esm({
   "node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js"() {
     "use client";
@@ -34286,7 +34286,7 @@ var init_useTooltip = __esm({
     init_tokens_stylex();
     init_tokens_stylex();
     init_tooltipDescription_stylex();
-    import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
     HOVER_BRIDGE_DELAY = 100;
     styles6 = {
       container: {
@@ -34549,13 +34549,13 @@ function Tooltip({
     };
   }, [anchorRef, contentText, textOnly, tooltip.ref, tooltip.describedBy]);
   if (anchorRef && children == null) {
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_jsx_runtime11.Fragment, {
+    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, {
       children: tooltip.renderTooltip(content)
     });
   }
   if (textOnly) {
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, {
-      children: [/* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", {
+    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", {
         ref: tooltip.ref,
         tabIndex: 0,
         "aria-describedby": tooltip.describedBy || void 0,
@@ -34564,8 +34564,8 @@ function Tooltip({
       }), tooltip.renderTooltip(content)]
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", {
       ref: wrapperRef,
       ...{
         className: "xjp7ctv"
@@ -34575,9 +34575,9 @@ function Tooltip({
   });
 }
 function UndescribedTooltip(props2) {
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TooltipDescribesContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(TooltipDescribesContext, {
     value: false,
-    children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(UndescribedTooltipLayer, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(UndescribedTooltipLayer, {
       ...props2
     })
   });
@@ -34603,7 +34603,7 @@ function UndescribedTooltipLayer({
   }, [attach2]);
   return tooltip.renderTooltip(content);
 }
-var import_react39, import_jsx_runtime11, styles7;
+var import_react39, import_jsx_runtime12, styles7;
 var init_Tooltip = __esm({
   "node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js"() {
     "use client";
@@ -34615,7 +34615,7 @@ var init_Tooltip = __esm({
     init_tooltipPresentInterest();
     init_tokens_stylex();
     init_tokens_stylex();
-    import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
     styles7 = {
       wrapperInline: {
         k1xSpc: "xt0psk2",
@@ -34745,7 +34745,7 @@ function useCutTextOnKeyboardFocus({
   };
   const loaded = cutTextModule.loaded();
   return {
-    tooltip: isEnabled && cutText != null && loaded != null ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(loaded.UndescribedTooltip, {
+    tooltip: isEnabled && cutText != null && loaded != null ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(loaded.UndescribedTooltip, {
       anchorRef,
       content: cutText,
       isOpen: true,
@@ -34756,7 +34756,7 @@ function useCutTextOnKeyboardFocus({
     onPointerDown: hide
   };
 }
-var import_react40, import_jsx_runtime12, cutTextModule;
+var import_react40, import_jsx_runtime13, cutTextModule;
 var init_cutTextOnKeyboardFocus = __esm({
   "node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js"() {
     "use client";
@@ -34764,7 +34764,7 @@ var init_cutTextOnKeyboardFocus = __esm({
     init_interactionModality();
     init_moduleLoader();
     init_nodeType();
-    import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
     cutTextModule = createModuleLoader(async () => {
       await new Promise((resolve3) => {
         requestAnimationFrame(() => {
@@ -35395,16 +35395,16 @@ function TruncationTooltip({
   if (Tooltip2 == null) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(TooltipPresentInterestContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(TooltipPresentInterestContext, {
     value: interest.interestRef,
-    children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Tooltip2, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Tooltip2, {
       anchorRef,
       content,
       placement
     })
   });
 }
-var import_react42, import_jsx_runtime13, tooltipModule, afterPaintModule, loadAfterNextPaint;
+var import_react42, import_jsx_runtime14, tooltipModule, afterPaintModule, loadAfterNextPaint;
 var init_TruncationTooltip = __esm({
   "node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js"() {
     "use client";
@@ -35414,7 +35414,7 @@ var init_TruncationTooltip = __esm({
     init_gestureCounter();
     init_nodeType();
     init_tooltipPresentInterest();
-    import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
     tooltipModule = createModuleLoader(async () => Promise.resolve().then(() => (init_Tooltip(), Tooltip_exports)));
     afterPaintModule = createModuleLoader(async () => {
       await new Promise((resolve3) => {
@@ -35494,8 +35494,8 @@ function Text({
   const inlineStyle = maxLines > 1 ? {
     WebkitLineClamp: maxLines
   } : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Component2, {
       ref: mergedRef,
       ...mergeProps(themeProps("text", {
         type,
@@ -35532,13 +35532,13 @@ function Text({
       onPointerDown: composeEventHandlers(tooltipInterest.onPointerDown, props2.onPointerDown),
       onFocus: composeEventHandlers(tooltipInterest.onFocus, props2.onFocus),
       onBlur: composeEventHandlers(tooltipInterest.onBlur, props2.onBlur),
-      children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(TextClampContext, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(TextClampContext, {
         value: isClamped || isInClampedText,
         children
       })
-    }), tooltipEnabled && tooltipInterest.isWanted && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(TruncationTooltip, {
+    }), tooltipEnabled && tooltipInterest.isWanted && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(TruncationTooltip, {
       anchorRef: textRef,
-      content: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", {
+      content: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", {
         ...props(truncationTooltipStyles.content),
         children: truncation.fullText
       }),
@@ -35547,7 +35547,7 @@ function Text({
     })]
   });
 }
-var import_react43, import_jsx_runtime14, defaultColorByType;
+var import_react43, import_jsx_runtime15, defaultColorByType;
 var init_Text = __esm({
   "node_modules/@astryxdesign/core/dist/Text/Text.js"() {
     "use client";
@@ -35561,7 +35561,7 @@ var init_Text = __esm({
     init_useMergedRefs();
     init_themeProps();
     init_textClampContext();
-    import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
     defaultColorByType = {
       body: "primary",
       large: "primary",
@@ -35723,7 +35723,7 @@ function Spinner({
     fallbackText: resolvedAriaLabel
   });
   const ThemeSpinner = useThemeIndicator("spinner");
-  const spinner = /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", {
+  const spinner = /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", {
     ref: hasLabel ? void 0 : rootRef,
     role: "progressbar",
     "aria-label": namedByVisibleLabel ? void 0 : resolvedAriaLabel,
@@ -35758,35 +35758,35 @@ function Spinner({
         height: `var(${BOX_SIZE}, ${frameSize}px)`
       }
     ),
-    children: ThemeSpinner ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(ThemeSpinner, {
+    children: ThemeSpinner ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(ThemeSpinner, {
       state: "busy",
       xstyle: styles8.themeSpinner
-    }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, {
-      children: [/* @__PURE__ */ (0, import_jsx_runtime15.jsx)("svg", {
+    }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
         width: 0,
         height: 0,
         "aria-hidden": "true",
         ...{
           className: "xlp1x4z x1lliihq x15r89dc x6v0vjy x7yyq19 x1rea2x4"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("circle", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
           cx: "50%",
           cy: "50%",
           r: diameter / 2,
           strokeWidth: border,
           ...props(styles8.circle, styles8.track, trackOpacityStyles[shade])
         })
-      }), /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", {
+      }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", {
         ref: syncRotationPhase,
         "aria-hidden": "true",
         ...props(styles8.rotor, spinnerRotorStyles.turn),
-        children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("svg", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
           width: frameSize,
           height: frameSize,
           ...{
             className: "xlp1x4z x1lliihq x15r89dc x6v0vjy x7yyq19 x1rea2x4"
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("circle", {
+          children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
             cx: "50%",
             cy: "50%",
             r: diameter / 2,
@@ -35803,7 +35803,7 @@ function Spinner({
   if (!hasLabel) {
     return spinner;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", {
     ref: rootRef,
     "data-testid": testId,
     ...restProps,
@@ -35811,7 +35811,7 @@ function Spinner({
       size,
       shade
     }), props(styles8.wrapper, sizeStyles3[size], shadeStyles[shade], xstyle), className, style),
-    children: [spinner, typeof label === "string" ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Text, {
+    children: [spinner, typeof label === "string" ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Text, {
       id: labelId,
       type: "body",
       weight: "bold",
@@ -35819,7 +35819,7 @@ function Spinner({
     }) : label]
   });
 }
-var import_react44, import_jsx_runtime15, ARC_FRACTION, SIZES, TRACK_OPACITY, RESOLVED_DIAMETER, RESOLVED_STROKE, RESOLVED_GEOMETRY_VARS, BOX_SIZE, styles8, sizeStyles3, shadeStyles, trackOpacityStyles;
+var import_react44, import_jsx_runtime16, ARC_FRACTION, SIZES, TRACK_OPACITY, RESOLVED_DIAMETER, RESOLVED_STROKE, RESOLVED_GEOMETRY_VARS, BOX_SIZE, styles8, sizeStyles3, shadeStyles, trackOpacityStyles;
 var init_Spinner = __esm({
   "node_modules/@astryxdesign/core/dist/Spinner/Spinner.js"() {
     "use client";
@@ -35837,7 +35837,7 @@ var init_Spinner = __esm({
     init_Spinner_generated();
     init_spinnerRotor();
     init_useThemeIndicator();
-    import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
     registerEnglishFallback(Spinner_generated_default);
     ARC_FRACTION = 0.375;
     SIZES = {
@@ -35986,10 +35986,10 @@ var init_Spinner = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js
-var import_jsx_runtime16, svgProps, solidSvgProps, defaultIcons;
+var import_jsx_runtime17, svgProps, solidSvgProps, defaultIcons;
 var init_defaultIcons = __esm({
   "node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js"() {
-    import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
     svgProps = {
       xmlns: "http://www.w3.org/2000/svg",
       viewBox: "0 0 24 24",
@@ -36012,245 +36012,245 @@ var init_defaultIcons = __esm({
     };
     defaultIcons = {
       /** ✕ — two diagonal lines */
-      close: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      close: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M6 6l12 12M6 18L18 6"
         })
       }),
       /** ▾ — downward chevron */
-      chevronDown: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      chevronDown: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M6 9l6 6 6-6"
         })
       }),
       /** ⌄ — compact NumberInput stepper chevron */
-      "numberInput:stepperDown": /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      "numberInput:stepperDown": /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M7.5 9.75l4.5 4.5 4.5-4.5"
         })
       }),
       /** ‹ — left chevron */
-      chevronLeft: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      chevronLeft: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M15 6l-6 6 6 6"
         })
       }),
       /** › — right chevron */
-      chevronRight: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      chevronRight: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M9 6l6 6-6 6"
         })
       }),
       /** « — double left chevron (first / jump to start) */
-      chevronsLeft: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      chevronsLeft: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M18 6l-6 6 6 6M11 6l-6 6 6 6"
         })
       }),
       /** » — double right chevron (last / jump to end) */
-      chevronsRight: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      chevronsRight: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M6 6l6 6-6 6M13 6l6 6-6 6"
         })
       }),
       /** ✓ — checkmark */
-      check: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      check: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M5 13l4 4L19 7"
         })
       }),
       /** ✓ in circle — success state (solid fill for status visibility) */
-      success: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      success: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...solidSvgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           fillRule: "evenodd",
           clipRule: "evenodd",
           d: "M12 3a9 9 0 100 18 9 9 0 000-18zm4.06 6.56a.75.75 0 00-1.12-1l-3.94 4.4-1.94-1.94a.75.75 0 00-1.06 1.06l2.5 2.5a.75.75 0 001.09-.03l4.47-5z"
         })
       }),
       /** ✕ in circle — error state (solid fill for status visibility) */
-      error: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      error: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...solidSvgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           fillRule: "evenodd",
           clipRule: "evenodd",
           d: "M12 3a9 9 0 100 18 9 9 0 000-18zm-2.47 5.47a.75.75 0 00-1.06 1.06L10.94 12l-2.47 2.47a.75.75 0 101.06 1.06L12 13.06l2.47 2.47a.75.75 0 101.06-1.06L13.06 12l2.47-2.47a.75.75 0 00-1.06-1.06L12 10.94l-2.47-2.47z"
         })
       }),
       /** △ with ! — warning (solid fill for status visibility) */
-      warning: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      warning: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...solidSvgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           fillRule: "evenodd",
           clipRule: "evenodd",
           d: "M10.29 3.86L2.07 19.05A2 2 0 003.78 22h16.44a2 2 0 001.71-2.95L13.71 3.86a2 2 0 00-3.42 0zM12 9a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0112 9zm0 9a1 1 0 100-2 1 1 0 000 2z"
         })
       }),
       /** ⓘ — information (solid fill for status visibility) */
-      info: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      info: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...solidSvgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           fillRule: "evenodd",
           clipRule: "evenodd",
           d: "M12 3a9 9 0 100 18 9 9 0 000-18zm0 4a1 1 0 100 2 1 1 0 000-2zm-.75 3.75a.75.75 0 011.5 0v5.5a.75.75 0 01-1.5 0v-5.5z"
         })
       }),
       /** 📅 — calendar */
-      calendar: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      calendar: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...svgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("rect", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("rect", {
           x: "3",
           y: "4",
           width: "18",
           height: "18",
           rx: "2"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M16 2v4M8 2v4M3 10h18"
         })]
       }),
       /** 🕐 — clock */
-      clock: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      clock: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...svgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "12",
           cy: "12",
           r: "9"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M12 7v5l3 3"
         })]
       }),
       /** ↗ — external link arrow */
-      externalLink: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      externalLink: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...svgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M15 3h6v6"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M10 14L21 3"
         })]
       }),
       /** ☰ — hamburger menu (three horizontal lines) */
-      menu: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      menu: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
         strokeWidth: 2,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M4 6h16M4 12h16M4 18h16"
         })
       }),
       /** ⋯ — three horizontal dots (more/overflow) */
-      moreHorizontal: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      moreHorizontal: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...solidSvgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "5",
           cy: "12",
           r: "1.5"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "12",
           cy: "12",
           r: "1.5"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "19",
           cy: "12",
           r: "1.5"
         })]
       }),
       /** 🔍 — magnifying glass (search) */
-      search: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      search: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...svgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "11",
           cy: "11",
           r: "8"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M21 21l-4.35-4.35"
         })]
       }),
       /** ⇧ — upload into a tray */
-      upload: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      upload: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M12 16V4m0 0L7 9m5-5l5 5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"
         })
       }),
       /** ↑ — arrow up (sort ascending) */
-      arrowUp: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      arrowUp: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M12 19V5m0 0l-7 7m7-7l7 7"
         })
       }),
       /** ↓ — arrow down (sort descending) */
-      arrowDown: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      arrowDown: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M12 5v14m0 0l7-7m-7 7l-7-7"
         })
       }),
       /** ↕ — arrows up-down (unsorted / sortable indicator) */
-      arrowsUpDown: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      arrowsUpDown: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5"
         })
       }),
       /** 🔽 — funnel (filter indicator) */
-      funnel: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      funnel: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"
         })
       }),
       /** 👁‍🗨 — eye with slash (hidden column) */
-      eyeSlash: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      eyeSlash: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M3.98 8.223A10.477 10.477 0 001.934 12c1.292 4.338 5.31 7.5 10.066 7.5.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"
         })
       }),
       /** ☐☐ — view columns (column settings) */
-      viewColumns: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      viewColumns: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125z"
         })
       }),
       /** clipboard — copy to clipboard */
-      copy: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      copy: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...svgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M8 4v12a2 2 0 002 2h8a2 2 0 002-2V7.242a2 2 0 00-.602-1.43L16.083 2.57A2 2 0 0014.685 2H10a2 2 0 00-2 2z"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M16 18v2a2 2 0 01-2 2H6a2 2 0 01-2-2V9a2 2 0 012-2h2"
         })]
       }),
       /** ✓✓ — double checkmark (delivered/read) */
-      checkDouble: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      checkDouble: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...svgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M2 13l4 4L14 7"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M9 13l4 4L21 7"
         })]
       }),
-      wrench: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      wrench: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...svgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
         })
       }),
       /** ■ — stop (rounded square, solid fill for media control) */
-      stop: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("svg", {
+      stop: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", {
         ...solidSvgProps,
-        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("rect", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("rect", {
           x: "6",
           y: "6",
           width: "12",
@@ -36259,40 +36259,40 @@ var init_defaultIcons = __esm({
         })
       }),
       /** 🎤 — microphone (voice input / dictation) */
-      microphone: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      microphone: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...svgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M19 10v1a7 7 0 01-14 0v-1"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("path", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", {
           d: "M12 18v4m-4 0h8"
         })]
       }),
       /** ⠿ — six dots in two columns (drag handle) */
-      drag: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", {
+      drag: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", {
         ...solidSvgProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "9",
           cy: "5",
           r: "1.5"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "15",
           cy: "5",
           r: "1.5"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "9",
           cy: "12",
           r: "1.5"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "15",
           cy: "12",
           r: "1.5"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "9",
           cy: "19",
           r: "1.5"
-        }), /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", {
           cx: "15",
           cy: "19",
           r: "1.5"
@@ -36491,7 +36491,7 @@ function Icon2({
   const size = useIconSize(sizeProp);
   const a11yProps = getIconA11yProps(label);
   if (typeof icon === "string") {
-    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(IconFromRegistry, {
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(IconFromRegistry, {
       name: icon,
       color,
       size,
@@ -36505,7 +36505,7 @@ function Icon2({
     });
   }
   const IconComponent = icon;
-  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(IconComponent, {
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(IconComponent, {
     ref,
     ...a11yProps,
     ...mergeProps(themeProps("icon", {
@@ -36560,7 +36560,7 @@ function IconFromRegistry({
     return null;
   }
   const restSpanProps = spanProps ?? {};
-  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", {
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", {
     ref: svgRef == null ? void 0 : attachSvgRef,
     ...a11yProps,
     ...restSpanProps,
@@ -36573,20 +36573,20 @@ function IconFromRegistry({
 }
 function renderIconSlot(icon, props2) {
   if (typeof icon === "string") {
-    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon2, {
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Icon2, {
       icon,
       ...props2
     });
   }
   if (typeof icon === "function" || typeof icon === "object" && icon !== null && "render" in icon) {
-    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon2, {
+    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Icon2, {
       icon,
       ...props2
     });
   }
   return icon;
 }
-var import_react47, import_jsx_runtime17, styles9, registrySizeStyles, colorStyles2, objectComponentTypes;
+var import_react47, import_jsx_runtime18, styles9, registrySizeStyles, colorStyles2, objectComponentTypes;
 var init_Icon = __esm({
   "node_modules/@astryxdesign/core/dist/Icon/Icon.js"() {
     "use client";
@@ -36602,7 +36602,7 @@ var init_Icon = __esm({
     init_IconDefaultSizeContext();
     init_useDevWarning();
     init_IconSize_stylex();
-    import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
     styles9 = {
       root: {
         kmuXW: "x2lah0s",
@@ -36764,10 +36764,21 @@ var init_VisuallyHidden = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js
-var EDGE_COMP_ATTR;
+var EDGE_COMP_ATTR, _temp5, edgeCompSlot;
 var init_edgeCompensation_stylex = __esm({
   "node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js"() {
     EDGE_COMP_ATTR = "data-astryx-edge-comp";
+    _temp5 = {
+      keTefX: "x1kftj4p",
+      k71WvV: "x92e2el",
+      "$$css": true
+    };
+    edgeCompSlot = {
+      inset: (amount) => [_temp5, {
+        "--x-126w13d": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(`calc(-1 * ${amount})`),
+        "--x-4drmnv": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(`calc(-1 * ${amount})`)
+      }]
+    };
   }
 });
 
@@ -38513,8 +38524,8 @@ function Button({
     style
   );
   const iconSize = iconSizeByButtonSize[size];
-  const buttonContent = /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, {
-    children: [isLoadingState && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", {
+  const buttonContent = /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, {
+    children: [isLoadingState && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", {
       ...{
         0: {
           className: "x10l6tqk x13vifvy x1o0tod xtijo5x x1ey2m1c xrvj5dj x1ku5rj1"
@@ -38524,11 +38535,11 @@ function Button({
         }
       }[!!delaySpinner << 0],
       "aria-hidden": "true",
-      children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Spinner, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Spinner, {
         size: "sm",
         shade: "inherit"
       })
-    }), /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("span", {
+    }), /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", {
       ref: contentRef,
       ...props(
         styles10.contentWrapper,
@@ -38539,24 +38550,24 @@ function Button({
         isLoadingState && (delaySpinner ? loadingStyles.hiddenContentDelayed : loadingStyles.hiddenContent)
       ),
       "aria-hidden": isLoadingState || void 0,
-      children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", {
+      children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", {
         ...props(styles10.iconWrapper, iconBoxSizeStyles[iconSize]),
-        children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(IconDefaultSizeProvider, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(IconDefaultSizeProvider, {
           value: iconSize,
           children: icon
         })
-      }), isIconOnly ? null : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", {
+      }), isIconOnly ? null : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", {
         ref: labelRef,
         ...cutTextDirection(children ?? label),
         ...props(styles10.labelText, truncatedTextStyles.pageAlign),
         children: children ?? label
-      }), !isIconOnly && isRenderable(endContent) && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", {
+      }), !isIconOnly && isRenderable(endContent) && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", {
         ...{
           className: "x3nfvp2 x6s0dn4 x1heor9g"
         },
         children: endContent
       })]
-    }), /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(VisuallyHidden, {
+    }), /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(VisuallyHidden, {
       role: "status",
       "aria-live": "polite",
       children: isLoadingState && isLiveRegionReady ? t("@astryx.button.loading") : ""
@@ -38575,7 +38586,7 @@ function Button({
   const mergedButtonRef = useMergedRefs(ref, tooltip != null ? tooltipHook.ref : void 0, hitAreaRef, buttonRef);
   let element;
   if (renderAsLink) {
-    element = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(LinkComponent, {
+    element = /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(LinkComponent, {
       ref: mergedButtonRef,
       href,
       target,
@@ -38601,7 +38612,7 @@ function Button({
     });
   } else {
     const callerProps = withholdCallerHandlers(props2, isTrueDisabled);
-    element = /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", {
+    element = /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", {
       ref: mergedButtonRef,
       type: renderedType,
       ...inputGroup != null && buttonGroup == null ? inputGroupItemProps : void 0,
@@ -38627,17 +38638,17 @@ function Button({
       children: buttonContent
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, {
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, {
     children: [element, tooltip ? (
       // A tooltip that repeats the name adds no description.
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(TooltipDescribesContext, {
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TooltipDescribesContext, {
         value: !isTooltipName,
         children: tooltipHook.renderTooltip(tooltip)
       })
     ) : null, cutLabel.tooltip]
   });
 }
-var import_react57, import_jsx_runtime18, MENU_POPUPS, styles10, dynamicStyles4, sizeStyles4, iconOnlySizeStyles, elevationStyles, variants, ButtonTooltipInNameContext, iconSizeByButtonSize, SPINNER_DELAY, loadingStyles, groupStyles2, forcedColorsEdge, forcedColorsEdgeColor, getButtonFocusTarget;
+var import_react57, import_jsx_runtime19, MENU_POPUPS, styles10, dynamicStyles4, sizeStyles4, iconOnlySizeStyles, elevationStyles, variants, ButtonTooltipInNameContext, iconSizeByButtonSize, SPINNER_DELAY, loadingStyles, groupStyles2, forcedColorsEdge, forcedColorsEdgeColor, getButtonFocusTarget;
 var init_Button = __esm({
   "node_modules/@astryxdesign/core/dist/Button/Button.js"() {
     "use client";
@@ -38682,7 +38693,7 @@ var init_Button = __esm({
     init_isRenderable();
     init_isApplePlatform();
     init_textDirection();
-    import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
     registerEnglishFallback(Button_generated_default);
     MENU_POPUPS = /* @__PURE__ */ new Set(["true", "menu", "listbox"]);
     styles10 = {
@@ -39067,8 +39078,8 @@ function Heading({
   const inlineStyle = maxLines > 1 ? {
     WebkitLineClamp: maxLines
   } : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Component2, {
       ref: mergedRef,
       ...mergeProps(themeProps("heading", {
         level,
@@ -39106,9 +39117,9 @@ function Heading({
       onFocus: composeEventHandlers(tooltipInterest.onFocus, props2.onFocus),
       onBlur: composeEventHandlers(tooltipInterest.onBlur, props2.onBlur),
       children
-    }), tooltipEnabled && tooltipInterest.isWanted && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TruncationTooltip, {
+    }), tooltipEnabled && tooltipInterest.isWanted && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TruncationTooltip, {
       anchorRef: headingRef,
-      content: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", {
+      content: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", {
         ...props(truncationTooltipStyles.content),
         children: truncation.fullText
       }),
@@ -39117,7 +39128,7 @@ function Heading({
     })]
   });
 }
-var import_react60, import_jsx_runtime19, levelToTag, FALLBACK_LEVEL;
+var import_react60, import_jsx_runtime20, levelToTag, FALLBACK_LEVEL;
 var init_Heading = __esm({
   "node_modules/@astryxdesign/core/dist/Heading/Heading.js"() {
     "use client";
@@ -39132,7 +39143,7 @@ var init_Heading = __esm({
     init_useMergedRefs();
     init_useDevWarning();
     init_themeProps();
-    import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
     levelToTag = {
       1: "h1",
       2: "h2",
@@ -40770,12 +40781,12 @@ function ModalAnnounceProvider({
     forgetPresented(session.dialog);
     releaseAllHeld();
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ModalAnnounceContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ModalAnnounceContext, {
     value: scope,
     children
   });
 }
-var import_react62, import_jsx_runtime20;
+var import_react62, import_jsx_runtime21;
 var init_ModalAnnounceProvider = __esm({
   "node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js"() {
     "use client";
@@ -40784,7 +40795,7 @@ var init_ModalAnnounceProvider = __esm({
     init_useAnnounce();
     init_useIsomorphicLayoutEffect();
     init_sharedMutationObserver();
-    import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
   }
 });
 
@@ -41948,7 +41959,7 @@ function MobileNav({
   }, [onOpenChange]);
   const isStart = resolvedSide === "start";
   const navigationLabel = label ?? (typeof header === "string" ? header : t("@astryx.mobileNav.navigation"));
-  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dialog", {
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("dialog", {
     ref: useMergedRefs(ref, dialogRef),
     id: idProp ?? dialogId,
     ...mergeProps(themeProps("mobile-nav", {
@@ -41962,18 +41973,18 @@ function MobileNav({
       onClick: composeEventHandlers(onClickProp, handleDialogClick)
     }),
     onCancel: handleCancel,
-    children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ModalAnnounceProvider, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ModalAnnounceProvider, {
       dialogRef,
       isOpen,
-      children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(LayerDepthProvider, {
-        children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(LayerContentBoundary, {
-          children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", {
+      children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(LayerDepthProvider, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(LayerContentBoundary, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", {
             ref: drawerRef,
             tabIndex: -1,
             ...mergeProps(themeProps("mobile-nav-drawer", {
               side: resolvedSide
             }), props(styles11.drawer, dynamicStyles5.width(width), isStart && styles11.drawerStart, isStart && isOpen && styles11.drawerStartOpen, !isStart && styles11.drawerEnd, !isStart && isOpen && styles11.drawerEndOpen)),
-            children: [/* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", {
+            children: [/* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", {
               ...{
                 0: {
                   className: "x78zum5 x6s0dn4 x1qughib x3unnv6 xf314gf x2lah0s x92x3c3 x1q0q8m5 xw8gpjh"
@@ -41982,21 +41993,21 @@ function MobileNav({
                   className: "x78zum5 x6s0dn4 x3unnv6 xf314gf x2lah0s x92x3c3 x1q0q8m5 xw8gpjh x13a6bvl"
                 }
               }[!!!header << 0],
-              children: [typeof header === "string" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Heading, {
+              children: [typeof header === "string" ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Heading, {
                 level: 2,
                 xstyle: styles11.headerText,
                 children: header
-              }) : header ?? null, /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, {
+              }) : header ?? null, /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, {
                 variant: "ghost",
                 label: t("@astryx.mobileNav.closeNavigation"),
-                icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon2, {
+                icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon2, {
                   icon: "close",
                   color: "inherit"
                 }),
                 onClick: () => onOpenChange(false),
                 isIconOnly: true
               })]
-            }), /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("nav", {
+            }), /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("nav", {
               // Named as the dialog is: by the caller's aria-labelledby when
               // it resolves, else by the dialog's own label.
               "aria-labelledby": rest["aria-labelledby"],
@@ -42012,7 +42023,7 @@ function MobileNav({
     })
   });
 }
-var import_react65, import_jsx_runtime21, styles11, _temp5, dynamicStyles5, MAX_EXIT_MS, CLOSE_WITHIN_HOLD;
+var import_react65, import_jsx_runtime22, styles11, _temp6, dynamicStyles5, MAX_EXIT_MS, CLOSE_WITHIN_HOLD;
 var init_MobileNav = __esm({
   "node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js"() {
     "use client";
@@ -42047,7 +42058,7 @@ var init_MobileNav = __esm({
     init_reducedMotion_stylex();
     init_reducedMotion_stylex2();
     init_reducedMotion_stylex2();
-    import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
     registerEnglishFallback(MobileNav_generated_default);
     styles11 = {
       dialog: {
@@ -42135,13 +42146,13 @@ var init_MobileNav = __esm({
         $$css: true
       }
     };
-    _temp5 = {
+    _temp6 = {
       kzqmXN: "x5lhr3w",
       ks0D6T: "x1jrhgas",
       "$$css": true
     };
     dynamicStyles5 = {
-      width: (w) => [_temp5, {
+      width: (w) => [_temp6, {
         "--x-width": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(`${w}px`)
       }]
     };
@@ -49971,14 +49982,14 @@ function SwipeActionsLayer({
       const key = entry.id ?? entry.label;
       const isOuter = entry === outer;
       const ref = isOuter ? refs.outer : refs.entry(key);
-      const content = /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, {
-        children: [entry.icon, /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", {
+      const content = /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, {
+        children: [entry.icon, /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
           children: entry.label
         })]
       });
       const entryStyles = [styles32.swipeEntry, swipeVariantStyles[variant], entry.isDisabled === true && styles32.swipeEntryDisabled, coverIndex != null && index !== coverIndex && styles32.swipeEntryCovered, isOuter && styles32.swipeOuterEntry, isOuter && (side === "leading" ? styles32.swipeOuterEntryLeading : styles32.swipeOuterEntryTrailing)];
       if (isCommit) {
-        return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", {
+        return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
           ref,
           ...mergeProps(themeProps("item-swipe-action", {
             variant
@@ -49986,7 +49997,7 @@ function SwipeActionsLayer({
           children: content
         }, key);
       }
-      return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("button", {
+      return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("button", {
         ref,
         type: "button",
         "aria-disabled": entry.isDisabled === true ? true : void 0,
@@ -50003,7 +50014,7 @@ function SwipeActionsLayer({
         children: content
       }, key);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", {
       ref: refs.panel,
       "data-swipe-panel": side,
       inert: isLive ? void 0 : true,
@@ -50011,7 +50022,7 @@ function SwipeActionsLayer({
       ...{
         className: "x10l6tqk x10no89f x17y0mx6 x7giv3 x1pjcqnp x47corl x145au52"
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", {
+      children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("div", {
         ...mergeProps(themeProps("item-swipe-panel", {
           side
         }), props(styles32.swipeTrack, side === "leading" ? styles32.swipeTrackLeading : styles32.swipeTrackTrailing, coverIndex != null && styles32.swipeTrackCovered, swipeTrackFillStyles[(coverIndex != null ? entries[coverIndex] : outer).variant ?? "accent"])),
@@ -50019,11 +50030,11 @@ function SwipeActionsLayer({
       })
     }, side);
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, {
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, {
     children: [renderSwipePanel("leading", leading), renderSwipePanel("trailing", trailing)]
   });
 }
-var import_react107, import_jsx_runtime42, SWIPE_TRAVEL, SWIPE_PIN, SWIPE_SIGN, SWIPE_OPEN, SWIPE_ENTRIES_X, styles32, swipeVariantStyles, swipeTrackFillStyles;
+var import_react107, import_jsx_runtime43, SWIPE_TRAVEL, SWIPE_PIN, SWIPE_SIGN, SWIPE_OPEN, SWIPE_ENTRIES_X, styles32, swipeVariantStyles, swipeTrackFillStyles;
 var init_SwipeActionsLayer = __esm({
   "node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js"() {
     "use client";
@@ -50036,7 +50047,7 @@ var init_SwipeActionsLayer = __esm({
     init_disabledInteraction();
     init_focusOutline_stylex();
     init_useSwipeAction();
-    import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
+    import_jsx_runtime43 = __toESM(require_jsx_runtime(), 1);
     SWIPE_TRAVEL = "var(--_item-swipe-travel, 0px)";
     SWIPE_PIN = "var(--_item-swipe-pin, 0px)";
     SWIPE_SIGN = "var(--_item-swipe-sign, 1)";
@@ -50180,7 +50191,7 @@ __export(entry_exports, {
 });
 module.exports = __toCommonJS(entry_exports);
 var HostReact = __toESM(require("react"), 1);
-var React19 = __toESM(require_react19(), 1);
+var React192 = __toESM(require_react19(), 1);
 var import_client = __toESM(require_client(), 1);
 
 // node_modules/@astryxdesign/core/src/reset.css
@@ -53793,7 +53804,7 @@ function withoutUndefined(value, key) {
   return set === void 0 && !COLOR_MODE_KEYS.includes(key) ? {} : set;
 }
 function withoutUnsetComponents(map) {
-  return readEntries(map, (rules) => readEntries(rules, (styles46) => readEntries(styles46, withoutUndefined)));
+  return readEntries(map, (rules) => readEntries(rules, (styles48) => readEntries(styles48, withoutUndefined)));
 }
 function deepMergeComponents(inheritedMap, ownMap) {
   const base = withoutUnsetComponents(inheritedMap);
@@ -53819,14 +53830,14 @@ function deepMergeComponents(inheritedMap, ownMap) {
         ...rules
       };
     } else {
-      for (const [key, styles46] of Object.entries(rules)) {
+      for (const [key, styles48] of Object.entries(rules)) {
         const merged = {
           ...result[component][key],
-          ...styles46
+          ...styles48
         };
         for (const mode of COLOR_MODE_KEYS) {
           const inherited = result[component][key]?.[mode];
-          const own = styles46[mode];
+          const own = styles48[mode];
           if (typeof inherited === "object" && typeof own === "object") {
             merged[mode] = {
               ...inherited,
@@ -55182,8 +55193,8 @@ function omitRootTypeScaleDefaults(resolved, root, authored) {
   }
   const components = {};
   for (const [component, rules] of Object.entries(resolved)) {
-    for (const [key, styles46] of Object.entries(rules)) {
-      const writes = Object.fromEntries(Object.entries(styles46).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
+    for (const [key, styles48] of Object.entries(rules)) {
+      const writes = Object.fromEntries(Object.entries(styles48).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
       if (Object.keys(writes).length > 0) {
         (components[component] ??= {})[key] = writes;
       }
@@ -56314,7 +56325,7 @@ function generateComponentRules(components, parts, {
   darkPageSides: darkPageSides2 = /* @__PURE__ */ new Set()
 } = {}) {
   for (const [component, rules] of Object.entries(components)) {
-    for (const [key, styles46] of Object.entries(rules)) {
+    for (const [key, styles48] of Object.entries(rules)) {
       const emit = (block, selector, location, wrap, withModes) => {
         const props2 = [];
         const nested = [];
@@ -56408,7 +56419,7 @@ ${rule2}
           }
         }
       };
-      emit(styles46, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
+      emit(styles48, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
     }
   }
 }
@@ -57442,7 +57453,7 @@ function writeThemeStyles(theme, id) {
     prose,
     component
   } = generateThemeCSS(theme);
-  const styles46 = [];
+  const styles48 = [];
   if (prose) {
     const proseStyle = document.createElement("style");
     proseStyle.setAttribute(dataAttr("theme-prose"), theme.name);
@@ -57452,7 +57463,7 @@ function writeThemeStyles(theme, id) {
 ${prose}
 }`;
     document.head.appendChild(proseStyle);
-    styles46.push(proseStyle);
+    styles48.push(proseStyle);
   }
   if (component) {
     const compStyle = document.createElement("style");
@@ -57463,9 +57474,9 @@ ${prose}
 ${component}
 }`;
     document.head.appendChild(compStyle);
-    styles46.push(compStyle);
+    styles48.push(compStyle);
   }
-  return styles46;
+  return styles48;
 }
 function rewriteThemeStyles(entry, theme, id) {
   for (const style of entry.styles) {
@@ -57655,9 +57666,6 @@ Theme.displayName = "Theme";
 
 // node_modules/@astryxdesign/core/dist/theme/index.js
 init_tokens_stylex();
-
-// node_modules/@astryxdesign/theme-neutral/dist/theme.css
-var theme_default = '/*\n * @generated by `astryx theme build` \u2014 do not edit manually.\n * Source: src/neutralTheme.ts\n * Command: astryx theme build src/neutralTheme.ts --out dist/theme.css\n * CLI: @astryxdesign/cli@0.7.20\n * Core: @astryxdesign/core@0.7.20\n */\n\n@layer reset, astryx-base, astryx-theme;\n\n@layer reset {\n@scope ([data-astryx-theme="neutral"]) to ([data-astryx-theme]) {\n  :where(h1, h2, h3, h4, h5, h6) {\n    font-family: var(--font-family-heading);\n    color: var(--color-text-primary);\n  }\n\n  :where(h1) {\n    font-size: var(--text-heading-1-size);\n    font-weight: var(--text-heading-1-weight);\n    line-height: var(--text-heading-1-leading);\n  }\n\n  :where(h2) {\n    font-size: var(--text-heading-2-size);\n    font-weight: var(--text-heading-2-weight);\n    line-height: var(--text-heading-2-leading);\n  }\n\n  :where(h3) {\n    font-size: var(--text-heading-3-size);\n    font-weight: var(--text-heading-3-weight);\n    line-height: var(--text-heading-3-leading);\n  }\n\n  :where(h4) {\n    font-size: var(--text-heading-4-size);\n    font-weight: var(--text-heading-4-weight);\n    line-height: var(--text-heading-4-leading);\n  }\n\n  :where(h5) {\n    font-size: var(--text-heading-5-size);\n    font-weight: var(--text-heading-5-weight);\n    line-height: var(--text-heading-5-leading);\n  }\n\n  :where(h6) {\n    font-size: var(--text-heading-6-size);\n    font-weight: var(--text-heading-6-weight);\n    line-height: var(--text-heading-6-leading);\n  }\n\n  :where(p) {\n    font-family: var(--font-family-body);\n    font-size: var(--text-body-size);\n    font-weight: var(--text-body-weight);\n    line-height: var(--text-body-leading);\n    color: var(--color-text-primary);\n  }\n\n  :where(small) {\n    font-size: var(--text-supporting-size);\n    font-weight: var(--text-supporting-weight);\n    line-height: var(--text-supporting-leading);\n    color: var(--color-text-secondary);\n  }\n\n  :where(code, pre) {\n    font-family: var(--font-family-code);\n    font-size: var(--text-code-size);\n    line-height: var(--text-code-leading);\n  }\n\n  :where(hr) {\n    border: none;\n    border-top: 1px solid var(--color-border);\n  }\n}\n}\n\n@layer astryx-theme {\n  html[data-theme="light"] { color-scheme: light; }\n  html[data-theme="dark"] { color-scheme: dark; }\n\n@scope ([data-astryx-theme="neutral"]) to ([data-astryx-theme]) {\n  :scope {\n    --_scaled-font-size-4xs: min(calc(0.375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.625rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.75rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(0.875rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.0625rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.25rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.5rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.8125rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.1875rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.3333;\n    --text-heading-2-size: var(--font-size-xl);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.4;\n    --text-heading-3-size: var(--font-size-lg);\n    --text-heading-3-weight: var(--font-weight-bold);\n    --text-heading-3-leading: 1.4118;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-bold);\n    --text-heading-4-leading: 1.4286;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.6667;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.6;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.4286;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.4118;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.4286;\n    --text-code-size: var(--font-size-base);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.4286;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.6667;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.2381;\n    --text-display-2-size: var(--font-size-4xl);\n    --text-display-2-weight: var(--font-weight-normal);\n    --text-display-2-leading: 1.2571;\n    --text-display-3-size: var(--font-size-3xl);\n    --text-display-3-weight: var(--font-weight-normal);\n    --text-display-3-leading: 1.3793;\n    --duration-fast-min: 95ms;\n    --duration-fast: 125ms;\n    --duration-fast-max: 165ms;\n    --duration-medium-min: 225ms;\n    --duration-medium: 300ms;\n    --duration-medium-max: 400ms;\n    --duration-slow-min: 525ms;\n    --duration-slow: 700ms;\n    --duration-slow-max: 935ms;\n    --_astryx-pre-tempo-duration-fast-min: 95ms;\n    --_astryx-pre-tempo-duration-fast: 125ms;\n    --_astryx-pre-tempo-duration-fast-max: 165ms;\n    --_astryx-pre-tempo-duration-medium-min: 225ms;\n    --_astryx-pre-tempo-duration-medium: 300ms;\n    --_astryx-pre-tempo-duration-medium-max: 400ms;\n    --_astryx-pre-tempo-duration-slow-min: 525ms;\n    --_astryx-pre-tempo-duration-slow: 700ms;\n    --_astryx-pre-tempo-duration-slow-max: 935ms;\n    --_astryx-motion-tempo: 1;\n    --font-family-body: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;\n    --font-family-heading: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-diff-header: transparent;\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#ffffff, #262626);\n    --color-background-body: light-dark(#f1f1f1, #1b1b1b);\n    --color-background-card: light-dark(#ffffff, #1b1b1b);\n    --color-background-popover: light-dark(#ffffff, #1b1b1b);\n    --color-background-muted: light-dark(#f1f1f1, #1b1b1b);\n    --color-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-accent-muted: light-dark(#d4d4d4, #474747);\n    --color-neutral: light-dark(#0000000F, #ffffff1A);\n    --color-overlay: light-dark(#00000080, #000000CC);\n    --color-overlay-hover: light-dark(#0000000D, #ffffff0D);\n    --color-overlay-pressed: light-dark(#0000001A, #ffffff1A);\n    --color-text-primary: light-dark(#000000, #ffffff);\n    --color-text-secondary: light-dark(#474747, #9e9e9e);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-on-dark: #ffffff;\n    --color-on-light: #111111;\n    --color-on-accent: light-dark(#ffffff, #111111);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-on-warning: #111111;\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-icon-primary: light-dark(#000000, #ffffff);\n    --color-icon-secondary: light-dark(#6a6a6a, #9e9e9e);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-warning: #ffce2f;\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#00000014, #ffffff1A);\n    --color-border-emphasized: light-dark(#d4d4d4, #525252);\n    --color-border-control: light-dark(#848484, #777777);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#000000, #ffffff);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --radius-none: 0px;\n    --radius-inner: 0.375rem;\n    --radius-element: 0.625rem;\n    --radius-container: 0.75rem;\n    --radius-page: 1.75rem;\n    --radius-chat: 28px;\n    --radius-full: 9999px;\n    --shadow-low: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%));\n    --shadow-med: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%));\n    --shadow-high: 0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%));\n    --shadow-inset-hover: inset 0px 0px 0px 2px #0074e24D;\n    --shadow-inset-selected: inset 0px 0px 0px 2px #0074e280;\n    --shadow-inset-success: inset 0px 0px 0px 2px #2f7d334D;\n    --shadow-inset-warning: inset 0px 0px 0px 2px #f8d36a4D;\n    --shadow-inset-error: inset 0px 0px 0px 2px #de47454D;\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --duration-exit: var(--duration-fast);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n  }\n\n  :scope {\n    font-family: var(--font-family-body);\n  }\n\n  .astryx-heading[data-level="1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-1-size);\n    font-weight: var(--text-heading-1-weight);\n    line-height: var(--text-heading-1-leading);\n  }\n\n  .astryx-heading[data-level="2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-2-size);\n    font-weight: var(--text-heading-2-weight);\n    line-height: var(--text-heading-2-leading);\n  }\n\n  .astryx-heading[data-level="3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-3-size);\n    font-weight: var(--text-heading-3-weight);\n    line-height: var(--text-heading-3-leading);\n  }\n\n  .astryx-heading[data-level="4"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-4-size);\n    font-weight: var(--text-heading-4-weight);\n    line-height: var(--text-heading-4-leading);\n  }\n\n  .astryx-heading[data-level="5"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-5-size);\n    font-weight: var(--text-heading-5-weight);\n    line-height: var(--text-heading-5-leading);\n  }\n\n  .astryx-heading[data-level="6"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-6-size);\n    font-weight: var(--text-heading-6-weight);\n    line-height: var(--text-heading-6-leading);\n  }\n\n  .astryx-heading[data-type="display-1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-1-size);\n    line-height: var(--text-display-1-leading);\n  }\n\n  .astryx-heading[data-type="display-2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-2-size);\n    line-height: var(--text-display-2-leading);\n  }\n\n  .astryx-heading[data-type="display-3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-3-size);\n    line-height: var(--text-display-3-leading);\n  }\n\n  .astryx-text[data-type="body"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-body-size);\n    line-height: var(--text-body-leading);\n  }\n\n  .astryx-text[data-type="large"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-large-size);\n    line-height: var(--text-large-leading);\n  }\n\n  .astryx-text[data-type="label"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-label-size);\n    line-height: var(--text-label-leading);\n  }\n\n  .astryx-text[data-type="code"] {\n    font-family: var(--font-family-code);\n    font-size: var(--text-code-size);\n    line-height: var(--text-code-leading);\n  }\n\n  .astryx-text[data-type="supporting"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-supporting-size);\n    line-height: var(--text-supporting-leading);\n  }\n\n  .astryx-text[data-type="display-1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-1-size);\n    line-height: var(--text-display-1-leading);\n  }\n\n  .astryx-text[data-type="display-2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-2-size);\n    line-height: var(--text-display-2-leading);\n  }\n\n  .astryx-text[data-type="display-3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-3-size);\n    line-height: var(--text-display-3-leading);\n  }\n\n  .astryx-item[data-selected="selected"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-tree-list-item[data-selected="selected"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-file-input[data-mode="dropzone"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-citation[data-variant="number"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-button[data-variant="destructive"] {\n    background-color: var(--color-error-muted);\n    color: var(--color-on-error-muted);\n  }\n\n  .astryx-badge[data-variant="neutral"] {\n    background-color: var(--color-background-gray);\n    color: var(--color-text-gray);\n  }\n\n  .astryx-badge[data-variant="red"] {\n    background-color: var(--color-background-red);\n    color: var(--color-text-red);\n  }\n\n  .astryx-badge[data-variant="orange"] {\n    background-color: var(--color-background-orange);\n    color: var(--color-text-orange);\n  }\n\n  .astryx-badge[data-variant="yellow"] {\n    background-color: var(--color-background-yellow);\n    color: var(--color-text-yellow);\n  }\n\n  .astryx-badge[data-variant="green"] {\n    background-color: var(--color-background-green);\n    color: var(--color-text-green);\n  }\n\n  .astryx-badge[data-variant="teal"] {\n    background-color: var(--color-background-teal);\n    color: var(--color-text-teal);\n  }\n\n  .astryx-badge[data-variant="cyan"] {\n    background-color: var(--color-background-cyan);\n    color: var(--color-text-cyan);\n  }\n\n  .astryx-badge[data-variant="blue"] {\n    background-color: var(--color-background-blue);\n    color: var(--color-text-blue);\n  }\n\n  .astryx-badge[data-variant="purple"] {\n    background-color: var(--color-background-purple);\n    color: var(--color-text-purple);\n  }\n\n  .astryx-badge[data-variant="pink"] {\n    background-color: var(--color-background-pink);\n    color: var(--color-text-pink);\n  }\n\n  .astryx-badge[data-variant="gray"] {\n    background-color: var(--color-background-gray);\n    color: var(--color-text-gray);\n  }\n\n  .astryx-segmented-control {\n    padding: var(--spacing-1);\n    --_segmented-control-padding: var(--spacing-1);\n  }\n\n  .astryx-segmented-control-item {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-segmented-control-item[data-size="sm"] {\n    height: max(calc(var(--size-element-sm) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-size="md"] {\n    height: max(calc(var(--size-element-md) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-size="lg"] {\n    height: max(calc(var(--size-element-lg) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-selected="selected"] {\n    box-shadow: none;\n  }\n\n  .astryx-switch {\n    --color-background-gray: var(--color-border-emphasized);\n  }\n\n  .astryx-progress-bar {\n    --color-background-muted: var(--color-border-emphasized);\n  }\n\n  .astryx-progress-bar-fill[data-variant="neutral"] {\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\n  }\n\n  .astryx-progress-bar-fill[data-variant="disabled"] {\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\n  }\n\n  .astryx-card {\n    --astryx-card-padding: var(--spacing-3);\n  }\n\n  .astryx-card[data-variant="blue"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="cyan"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="green"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="orange"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="pink"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="purple"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="red"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="teal"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="yellow"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-section {\n    --astryx-section-padding: var(--spacing-3);\n  }\n\n  .astryx-text[data-color="primary"] { color: var(--color-text-primary); }\n\n  .astryx-heading[data-color="primary"] { color: var(--color-text-primary); }\n\n  .astryx-text[data-color="secondary"] { color: var(--color-text-secondary); }\n\n  .astryx-heading[data-color="secondary"] { color: var(--color-text-secondary); }\n\n  .astryx-text[data-color="disabled"] { color: var(--color-text-disabled); }\n\n  .astryx-heading[data-color="disabled"] { color: var(--color-text-disabled); }\n\n  .astryx-text[data-color="placeholder"] { color: var(--color-text-secondary); }\n\n  .astryx-heading[data-color="placeholder"] { color: var(--color-text-secondary); }\n\n  .astryx-text[data-color="accent"] { color: var(--color-text-accent); }\n\n  .astryx-heading[data-color="accent"] { color: var(--color-text-accent); }\n\n  .astryx-text[data-color="inherit"] { color: inherit; }\n\n  .astryx-heading[data-color="inherit"] { color: inherit; }\n\n  .astryx-text[data-size="4xs"] { font-size: var(--font-size-4xs); }\n\n  .astryx-text[data-size="3xs"] { font-size: var(--font-size-3xs); }\n\n  .astryx-text[data-size="2xs"] { font-size: var(--font-size-2xs); }\n\n  .astryx-text[data-size="xsm"] { font-size: var(--font-size-xs); }\n\n  .astryx-text[data-size="sm"] { font-size: var(--font-size-sm); }\n\n  .astryx-text[data-size="base"] { font-size: var(--font-size-base); }\n\n  .astryx-text[data-size="lg"] { font-size: var(--font-size-lg); }\n\n  .astryx-text[data-size="xl"] { font-size: var(--font-size-xl); }\n\n  .astryx-text[data-size="2xl"] { font-size: var(--font-size-2xl); }\n\n  .astryx-text[data-size="3xl"] { font-size: var(--font-size-3xl); }\n\n  .astryx-text[data-size="4xl"] { font-size: var(--font-size-4xl); }\n\n  .astryx-heading[data-weight="normal"] { font-weight: var(--font-weight-normal); }\n\n  .astryx-heading[data-weight="medium"] { font-weight: var(--font-weight-medium); }\n\n  .astryx-heading[data-weight="semibold"] { font-weight: var(--font-weight-semibold); }\n\n  .astryx-heading[data-weight="bold"] { font-weight: var(--font-weight-bold); }\n}\n}\n\n@layer astryx-theme {\n@media (width < 1024px) and (pointer: coarse) {\n  @scope ([data-astryx-theme="neutral"]) to ([data-astryx-theme]) {\n    :scope:where([data-astryx-theme]) {\n    --_scaled-font-size-4xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.75rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.875rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(1rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.1875rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.375rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.875rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.25rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.3846;\n    --text-heading-2-size: var(--font-size-xl);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.4545;\n    --text-heading-3-size: var(--font-size-lg);\n    --text-heading-3-weight: var(--font-weight-bold);\n    --text-heading-3-leading: 1.4737;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-bold);\n    --text-heading-4-leading: 1.5;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.4286;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.6667;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.5;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.4737;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.5;\n    --text-code-size: var(--font-size-base);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.5;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.4286;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.2381;\n    --text-display-2-size: var(--font-size-4xl);\n    --text-display-2-weight: var(--font-weight-normal);\n    --text-display-2-leading: 1.2222;\n    --text-display-3-size: var(--font-size-3xl);\n    --text-display-3-weight: var(--font-weight-normal);\n    --text-display-3-leading: 1.4667;\n    --font-family-body: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;\n    --font-family-heading: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n  }\n  }\n}\n}\n\n@layer astryx-theme {\n@scope ([data-astryx-theme="neutral"]) to ([data-astryx-theme]) {\n  [data-astryx-media="dark"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#ffffff, #262626);\n    --color-background-body: light-dark(#f1f1f1, #1b1b1b);\n    --color-background-card: light-dark(#ffffff, #1b1b1b);\n    --color-background-popover: light-dark(#ffffff, #1b1b1b);\n    --color-background-muted: light-dark(#f1f1f1, #1b1b1b);\n    --color-accent-muted: light-dark(#d4d4d4, #474747);\n    --color-neutral: light-dark(#0000000F, #ffffff1A);\n    --color-overlay: light-dark(#00000080, #000000CC);\n    --color-overlay-hover: light-dark(#0000000D, #ffffff0D);\n    --color-overlay-pressed: light-dark(#0000001A, #ffffff1A);\n    --color-text-secondary: light-dark(#474747, #9e9e9e);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-on-accent: light-dark(#ffffff, #111111);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-icon-secondary: light-dark(#6a6a6a, #9e9e9e);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#00000014, #ffffff1A);\n    --color-border-emphasized: light-dark(#d4d4d4, #525252);\n    --color-border-control: light-dark(#848484, #777777);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#000000, #ffffff);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%));\n    --shadow-med: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%));\n    --shadow-high: 0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%));\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    color-scheme: dark;\n    --color-text-primary: var(--color-on-dark);\n    --color-icon-primary: var(--color-on-dark);\n    --color-accent: var(--color-on-dark);\n  }\n\n  [data-astryx-media="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#ffffff, #262626);\n    --color-background-body: light-dark(#f1f1f1, #1b1b1b);\n    --color-background-card: light-dark(#ffffff, #1b1b1b);\n    --color-background-popover: light-dark(#ffffff, #1b1b1b);\n    --color-background-muted: light-dark(#f1f1f1, #1b1b1b);\n    --color-accent-muted: light-dark(#d4d4d4, #474747);\n    --color-neutral: light-dark(#0000000F, #ffffff1A);\n    --color-overlay: light-dark(#00000080, #000000CC);\n    --color-overlay-hover: light-dark(#0000000D, #ffffff0D);\n    --color-overlay-pressed: light-dark(#0000001A, #ffffff1A);\n    --color-text-secondary: light-dark(#474747, #9e9e9e);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-on-accent: light-dark(#ffffff, #111111);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-icon-secondary: light-dark(#6a6a6a, #9e9e9e);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#00000014, #ffffff1A);\n    --color-border-emphasized: light-dark(#d4d4d4, #525252);\n    --color-border-control: light-dark(#848484, #777777);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#000000, #ffffff);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%));\n    --shadow-med: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%));\n    --shadow-high: 0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%));\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n\n  :where(:scope[data-theme="dark"]) [data-astryx-media-dark-page="light"], :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html[data-astryx-scheme="dark"] *)) [data-astryx-media-dark-page="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#ffffff, #262626);\n    --color-background-body: light-dark(#f1f1f1, #1b1b1b);\n    --color-background-card: light-dark(#ffffff, #1b1b1b);\n    --color-background-popover: light-dark(#ffffff, #1b1b1b);\n    --color-background-muted: light-dark(#f1f1f1, #1b1b1b);\n    --color-accent-muted: light-dark(#d4d4d4, #474747);\n    --color-neutral: light-dark(#0000000F, #ffffff1A);\n    --color-overlay: light-dark(#00000080, #000000CC);\n    --color-overlay-hover: light-dark(#0000000D, #ffffff0D);\n    --color-overlay-pressed: light-dark(#0000001A, #ffffff1A);\n    --color-text-secondary: light-dark(#474747, #9e9e9e);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-on-accent: light-dark(#ffffff, #111111);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-icon-secondary: light-dark(#6a6a6a, #9e9e9e);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#00000014, #ffffff1A);\n    --color-border-emphasized: light-dark(#d4d4d4, #525252);\n    --color-border-control: light-dark(#848484, #777777);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#000000, #ffffff);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%));\n    --shadow-med: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%));\n    --shadow-high: 0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%));\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n\n  @media (prefers-color-scheme: dark) {\n  :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *)) [data-astryx-media-dark-page="light"], :where(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"])) [data-astryx-media-dark-page="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#ffffff, #262626);\n    --color-background-body: light-dark(#f1f1f1, #1b1b1b);\n    --color-background-card: light-dark(#ffffff, #1b1b1b);\n    --color-background-popover: light-dark(#ffffff, #1b1b1b);\n    --color-background-muted: light-dark(#f1f1f1, #1b1b1b);\n    --color-accent-muted: light-dark(#d4d4d4, #474747);\n    --color-neutral: light-dark(#0000000F, #ffffff1A);\n    --color-overlay: light-dark(#00000080, #000000CC);\n    --color-overlay-hover: light-dark(#0000000D, #ffffff0D);\n    --color-overlay-pressed: light-dark(#0000001A, #ffffff1A);\n    --color-text-secondary: light-dark(#474747, #9e9e9e);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-on-accent: light-dark(#ffffff, #111111);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#1b1b1b, #f1f1f1);\n    --color-icon-secondary: light-dark(#6a6a6a, #9e9e9e);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#00000014, #ffffff1A);\n    --color-border-emphasized: light-dark(#d4d4d4, #525252);\n    --color-border-control: light-dark(#848484, #777777);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#000000, #ffffff);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%));\n    --shadow-med: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%));\n    --shadow-high: 0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%));\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n  }\n}\n}\n';
 
 // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 var import_react10 = __toESM(require_react19(), 1);
@@ -58861,8 +58869,772 @@ var neutralTheme = {
   icons: neutralIconRegistry
 };
 
+// src/themes/cuckoo/cuckoo.js
+var themeIcons = neutralTheme["icons"];
+var cuckooTheme = {
+  name: "cuckoo",
+  __built: true,
+  tokens: {
+    "--font-size-4xs": "0.375rem",
+    "--font-size-3xs": "0.4375rem",
+    "--font-size-2xs": "0.5625rem",
+    "--font-size-xs": "0.625rem",
+    "--font-size-sm": "0.8125rem",
+    "--font-size-base": "0.9375rem",
+    "--font-size-lg": "1.125rem",
+    "--font-size-xl": "1.375rem",
+    "--font-size-2xl": "1.625rem",
+    "--font-size-3xl": "1.9375rem",
+    "--font-size-4xl": "2.3125rem",
+    "--font-size-5xl": "2.8125rem",
+    "--text-heading-1-size": "var(--font-size-2xl)",
+    "--text-heading-1-weight": "var(--font-weight-semibold)",
+    "--text-heading-1-leading": "1.25",
+    "--text-heading-2-size": "var(--font-size-lg)",
+    "--text-heading-2-weight": "var(--font-weight-semibold)",
+    "--text-heading-2-leading": "1.4",
+    "--text-heading-3-size": "var(--font-size-base)",
+    "--text-heading-3-weight": "var(--font-weight-semibold)",
+    "--text-heading-3-leading": "1.45",
+    "--text-heading-4-size": "var(--font-size-base)",
+    "--text-heading-4-weight": "var(--font-weight-semibold)",
+    "--text-heading-4-leading": "1.6",
+    "--text-heading-5-size": "var(--font-size-sm)",
+    "--text-heading-5-weight": "var(--font-weight-semibold)",
+    "--text-heading-5-leading": "1.5385",
+    "--text-heading-6-size": "var(--font-size-xs)",
+    "--text-heading-6-weight": "var(--font-weight-semibold)",
+    "--text-heading-6-leading": "1.6",
+    "--text-body-size": "var(--font-size-base)",
+    "--text-body-weight": "var(--font-weight-normal)",
+    "--text-body-leading": "1.55",
+    "--text-large-size": "var(--font-size-lg)",
+    "--text-large-weight": "var(--font-weight-semibold)",
+    "--text-large-leading": "1.5556",
+    "--text-label-size": "var(--font-size-base)",
+    "--text-label-weight": "var(--font-weight-medium)",
+    "--text-label-leading": "1.6",
+    "--text-code-size": "var(--font-size-sm)",
+    "--text-code-weight": "var(--font-weight-normal)",
+    "--text-code-leading": "1.6",
+    "--text-supporting-size": "var(--font-size-sm)",
+    "--text-supporting-weight": "var(--font-weight-normal)",
+    "--text-supporting-leading": "1.6",
+    "--text-display-1-size": "var(--font-size-5xl)",
+    "--text-display-1-weight": "var(--font-weight-normal)",
+    "--text-display-1-leading": "1.2444",
+    "--text-display-2-size": "var(--font-size-3xl)",
+    "--text-display-2-weight": "var(--font-weight-semibold)",
+    "--text-display-2-leading": "1.16",
+    "--text-display-3-size": "var(--font-size-2xl)",
+    "--text-display-3-weight": "var(--font-weight-semibold)",
+    "--text-display-3-leading": "1.25",
+    "--duration-fast-min": "95ms",
+    "--duration-fast": "125ms",
+    "--duration-fast-max": "165ms",
+    "--duration-medium-min": "180ms",
+    "--duration-medium": "240ms",
+    "--duration-medium-max": "320ms",
+    "--duration-slow-min": "360ms",
+    "--duration-slow": "480ms",
+    "--duration-slow-max": "640ms",
+    "--_astryx-pre-tempo-duration-fast-min": "95ms",
+    "--_astryx-pre-tempo-duration-fast": "125ms",
+    "--_astryx-pre-tempo-duration-fast-max": "165ms",
+    "--_astryx-pre-tempo-duration-medium-min": "180ms",
+    "--_astryx-pre-tempo-duration-medium": "240ms",
+    "--_astryx-pre-tempo-duration-medium-max": "320ms",
+    "--_astryx-pre-tempo-duration-slow-min": "360ms",
+    "--_astryx-pre-tempo-duration-slow": "480ms",
+    "--_astryx-pre-tempo-duration-slow-max": "640ms",
+    "--_astryx-motion-tempo": "1",
+    "--font-family-body": 'Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+    "--font-family-heading": 'Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
+    "--font-family-code": 'ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
+    "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
+    "--color-syntax-comment": "light-dark(#525252, #b9b9b9)",
+    "--color-syntax-number": "light-dark(#733100, #ffb37e)",
+    "--color-syntax-function": "light-dark(#00458c, #a1caff)",
+    "--color-syntax-type": "light-dark(#6b187c, #efa8ff)",
+    "--color-syntax-variable": "light-dark(#111111, #e2e2e2)",
+    "--color-syntax-operator": "light-dark(#525252, #b9b9b9)",
+    "--color-syntax-constant": "light-dark(#733100, #ffb37e)",
+    "--color-syntax-tag": "light-dark(#8a0011, #ffaea7)",
+    "--color-syntax-attribute": "light-dark(#584400, #eec448)",
+    "--color-syntax-property": "light-dark(#005348, #90d7c8)",
+    "--color-syntax-punctuation": "light-dark(#525252, #b9b9b9)",
+    "--color-syntax-background": "light-dark(#ffffff, #111111)",
+    "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
+    "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
+    "--color-syntax-diff-header": "transparent",
+    "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
+    "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
+    "--color-background-surface": "light-dark(#FFFFFF, #211B29)",
+    "--color-background-body": "light-dark(#F5F2F8, #151217)",
+    "--color-background-card": "light-dark(#FFFFFF, #211B29)",
+    "--color-background-popover": "light-dark(#FFFFFF, #211B29)",
+    "--color-background-muted": "light-dark(#EFE9F3, #2A2233)",
+    "--color-accent": "light-dark(#74395B, #D5A3C1)",
+    "--color-accent-muted": "light-dark(#F4E4EE, #3C2938)",
+    "--color-neutral": "light-dark(#2019260A, #F5F0F70D)",
+    "--color-overlay": "light-dark(#20192666, #0B0810B3)",
+    "--color-overlay-hover": "light-dark(#74395B0D, #D5A3C10F)",
+    "--color-overlay-pressed": "light-dark(#74395B1A, #D5A3C11A)",
+    "--color-text-primary": "light-dark(#201926, #F5F0F7)",
+    "--color-text-secondary": "light-dark(#5F5568, #C0B4CA)",
+    "--color-text-disabled": "light-dark(#919191, #525252)",
+    "--color-text-accent": "light-dark(#74395B, #D5A3C1)",
+    "--color-on-dark": "#ffffff",
+    "--color-on-light": "#111111",
+    "--color-on-accent": "light-dark(#FFFFFF, #24121F)",
+    "--color-on-success": "light-dark(#ffffff, #111111)",
+    "--color-on-error": "light-dark(#ffffff, #111111)",
+    "--color-on-warning": "#111111",
+    "--color-info": "light-dark(#0074e2, #6d9cfe)",
+    "--color-info-muted": "light-dark(#b9d7ff, #88bcff3D)",
+    "--color-on-info": "light-dark(#ffffff, #111111)",
+    "--color-text-info": "light-dark(#0067ce, #a1caff)",
+    "--color-text-success": "light-dark(#2f7d33, #90ca90)",
+    "--color-text-warning": "light-dark(#836700, #eec448)",
+    "--color-text-error": "light-dark(#c0262c, #ffaea7)",
+    "--color-on-info-muted": "light-dark(#003978, #a1caff)",
+    "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
+    "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
+    "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
+    "--color-icon-accent": "light-dark(#74395B, #D5A3C1)",
+    "--color-icon-primary": "light-dark(#201926, #F5F0F7)",
+    "--color-icon-secondary": "light-dark(#5F5568, #C0B4CA)",
+    "--color-icon-disabled": "light-dark(#919191, #525252)",
+    "--color-success": "light-dark(#198100, #64af4c)",
+    "--color-warning": "#ffce2f",
+    "--color-error": "light-dark(#c9303a, #ff705d)",
+    "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
+    "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
+    "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
+    "--color-border": "light-dark(#E2D9E8, #392F45)",
+    "--color-border-emphasized": "light-dark(#CFC2D9, #514163)",
+    "--color-border-control": "light-dark(#86758F, #9786A6)",
+    "--color-skeleton": "light-dark(#d4d4d4, #525252)",
+    "--color-shadow": "light-dark(#0000001A, #0000004D)",
+    "--color-tint-hover": "light-dark(#74395B, #D5A3C1)",
+    "--color-background-red": "light-dark(#ffc4be, #5b2b28)",
+    "--color-border-red": "light-dark(#ffaea7, #fa6762)",
+    "--color-icon-red": "light-dark(#76000c, #ff9890)",
+    "--color-text-red": "light-dark(#76000c, #ffaea7)",
+    "--color-background-orange": "light-dark(#ffc7a1, #503424)",
+    "--color-border-orange": "light-dark(#ffc7a1, #df843f)",
+    "--color-icon-orange": "light-dark(#622700, #ff9e55)",
+    "--color-text-orange": "light-dark(#622700, #ffb37e)",
+    "--color-background-yellow": "light-dark(#fae19e, #453a1c)",
+    "--color-border-yellow": "light-dark(#e3c36c, #c29900)",
+    "--color-icon-yellow": "light-dark(#4b3900, #e2b623)",
+    "--color-text-yellow": "light-dark(#4b3900, #eec448)",
+    "--color-background-green": "light-dark(#bce0bb, #2b422b)",
+    "--color-border-green": "light-dark(#aad4a9, #6ab26b)",
+    "--color-icon-green": "light-dark(#00490b, #90ca90)",
+    "--color-text-green": "light-dark(#00490b, #90ca90)",
+    "--color-background-teal": "light-dark(#a9e2d6, #28413c)",
+    "--color-border-teal": "light-dark(#90d7c8, #4fb1a0)",
+    "--color-icon-teal": "light-dark(#00463d, #81c9bb)",
+    "--color-text-teal": "light-dark(#00463d, #90d7c8)",
+    "--color-background-cyan": "light-dark(#9ae2f4, #274046)",
+    "--color-border-cyan": "light-dark(#85d5e9, #49adc4)",
+    "--color-icon-cyan": "light-dark(#004351, #71c7dd)",
+    "--color-text-cyan": "light-dark(#004351, #85d5e9)",
+    "--color-background-blue": "light-dark(#b9d7ff, #253c5a)",
+    "--color-border-blue": "light-dark(#a1caff, #5aa0f8)",
+    "--color-icon-blue": "light-dark(#003978, #88bcff)",
+    "--color-text-blue": "light-dark(#003978, #a1caff)",
+    "--color-background-purple": "light-dark(#f7d5ff, #4a2f51)",
+    "--color-border-purple": "light-dark(#f3bfff, #d885eb)",
+    "--color-icon-purple": "light-dark(#5c0e6c, #e496f6)",
+    "--color-text-purple": "light-dark(#5c0e6c, #eaacf8)",
+    "--color-background-pink": "light-dark(#ffc0d7, #572b3d)",
+    "--color-border-pink": "light-dark(#ffc0d7, #fc78b1)",
+    "--color-icon-pink": "light-dark(#70003f, #fd92bd)",
+    "--color-text-pink": "light-dark(#70003f, #ffa9ca)",
+    "--color-background-gray": "light-dark(#e2e2e2, #303030)",
+    "--color-border-gray": "light-dark(#d4d4d4, #262626)",
+    "--color-icon-gray": "light-dark(#474747, #9e9e9e)",
+    "--color-text-gray": "light-dark(#1b1b1b, #d4d4d4)",
+    "--radius-none": "0px",
+    "--radius-inner": "0.375rem",
+    "--radius-element": "0.625rem",
+    "--radius-container": "1rem",
+    "--radius-page": "1.5rem",
+    "--radius-chat": "28px",
+    "--radius-full": "9999px",
+    "--shadow-low": "0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%))",
+    "--shadow-med": "0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%))",
+    "--shadow-high": "0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%))",
+    "--shadow-inset-hover": "inset 0px 0px 0px 2px #0074e24D",
+    "--shadow-inset-selected": "inset 0px 0px 0px 2px #0074e280",
+    "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
+    "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
+    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
+    "--focus-outline-color": "light-dark(#74395B, #D5A3C1)",
+    "--size-element-sm": "1.875rem",
+    "--size-element-md": "2.25rem",
+    "--size-element-lg": "2.5rem"
+  },
+  localTokens: {
+    "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
+    "--cuckoo-line-subtle": "light-dark(#ECE5F1, #2E2638)",
+    "--cuckoo-plum-soft": "light-dark(#F4E4EE, #3C2938)",
+    "--cuckoo-on-plum-soft": "light-dark(#74395B, #EDBFD8)",
+    "--cuckoo-surface-raised": "light-dark(#FFFFFF, #261F30)",
+    "--cuckoo-wash": "light-dark(#F9F6FB, #1B1620)",
+    "--cuckoo-motion-press": "140ms",
+    "--cuckoo-motion-hover": "160ms",
+    "--cuckoo-ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "--cuckoo-ease-spring": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    "--cuckoo-content-max": "74rem",
+    "--cuckoo-field-max": "24rem",
+    "--cuckoo-mark-size": "3rem",
+    "--cuckoo-mark-size-sm": "2.5rem",
+    "--cuckoo-preview-height": "14rem",
+    "--cuckoo-preview-height-lg": "30rem",
+    "--cuckoo-mark-bohrium-bg": "light-dark(#E4EDFA, #1F2F46)",
+    "--cuckoo-mark-bohrium-fg": "light-dark(#234B86, #BBD7FF)",
+    "--cuckoo-mark-sensenova-bg": "light-dark(#FBE8D7, #42291B)",
+    "--cuckoo-mark-sensenova-fg": "light-dark(#86401A, #FFC89F)",
+    "--cuckoo-mark-plum-bg": "light-dark(#F4E4EE, #3C2938)",
+    "--cuckoo-mark-plum-fg": "light-dark(#74395B, #EDBFD8)"
+  },
+  __localTokenOwners: {
+    "--astryx-theme-neutral-color-status-fill-accent": "neutral",
+    "--cuckoo-line-subtle": "cuckoo",
+    "--cuckoo-plum-soft": "cuckoo",
+    "--cuckoo-on-plum-soft": "cuckoo",
+    "--cuckoo-surface-raised": "cuckoo",
+    "--cuckoo-wash": "cuckoo",
+    "--cuckoo-motion-press": "cuckoo",
+    "--cuckoo-motion-hover": "cuckoo",
+    "--cuckoo-ease-out": "cuckoo",
+    "--cuckoo-ease-spring": "cuckoo",
+    "--cuckoo-content-max": "cuckoo",
+    "--cuckoo-field-max": "cuckoo",
+    "--cuckoo-mark-size": "cuckoo",
+    "--cuckoo-mark-size-sm": "cuckoo",
+    "--cuckoo-preview-height": "cuckoo",
+    "--cuckoo-preview-height-lg": "cuckoo",
+    "--cuckoo-mark-bohrium-bg": "cuckoo",
+    "--cuckoo-mark-bohrium-fg": "cuckoo",
+    "--cuckoo-mark-sensenova-bg": "cuckoo",
+    "--cuckoo-mark-sensenova-fg": "cuckoo",
+    "--cuckoo-mark-plum-bg": "cuckoo",
+    "--cuckoo-mark-plum-fg": "cuckoo"
+  },
+  __localTokenLineage: ["neutral", "cuckoo"],
+  components: {
+    "heading": {
+      "level:1": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-heading-1-size)",
+        "fontWeight": "var(--text-heading-1-weight)",
+        "lineHeight": "var(--text-heading-1-leading)"
+      },
+      "level:2": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-heading-2-size)",
+        "fontWeight": "var(--text-heading-2-weight)",
+        "lineHeight": "var(--text-heading-2-leading)"
+      },
+      "level:3": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-heading-3-size)",
+        "fontWeight": "var(--text-heading-3-weight)",
+        "lineHeight": "var(--text-heading-3-leading)"
+      },
+      "level:4": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-heading-4-size)",
+        "fontWeight": "var(--text-heading-4-weight)",
+        "lineHeight": "var(--text-heading-4-leading)"
+      },
+      "level:5": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-heading-5-size)",
+        "fontWeight": "var(--text-heading-5-weight)",
+        "lineHeight": "var(--text-heading-5-leading)"
+      },
+      "level:6": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-heading-6-size)",
+        "fontWeight": "var(--text-heading-6-weight)",
+        "lineHeight": "var(--text-heading-6-leading)"
+      },
+      "type:display-1": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-display-1-size)",
+        "lineHeight": "var(--text-display-1-leading)"
+      },
+      "type:display-2": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-display-2-size)",
+        "lineHeight": "var(--text-display-2-leading)"
+      },
+      "type:display-3": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-display-3-size)",
+        "lineHeight": "var(--text-display-3-leading)"
+      }
+    },
+    "text": {
+      "type:body": {
+        "fontFamily": "var(--font-family-body)",
+        "fontSize": "var(--text-body-size)",
+        "lineHeight": "var(--text-body-leading)"
+      },
+      "type:large": {
+        "fontFamily": "var(--font-family-body)",
+        "fontSize": "var(--text-large-size)",
+        "lineHeight": "var(--text-large-leading)"
+      },
+      "type:label": {
+        "fontFamily": "var(--font-family-body)",
+        "fontSize": "var(--text-label-size)",
+        "lineHeight": "var(--text-label-leading)"
+      },
+      "type:code": {
+        "fontFamily": "var(--font-family-code)",
+        "fontSize": "var(--text-code-size)",
+        "lineHeight": "var(--text-code-leading)"
+      },
+      "type:supporting": {
+        "fontFamily": "var(--font-family-body)",
+        "fontSize": "var(--text-supporting-size)",
+        "lineHeight": "var(--text-supporting-leading)"
+      },
+      "type:display-1": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-display-1-size)",
+        "lineHeight": "var(--text-display-1-leading)"
+      },
+      "type:display-2": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-display-2-size)",
+        "lineHeight": "var(--text-display-2-leading)"
+      },
+      "type:display-3": {
+        "fontFamily": "var(--font-family-heading)",
+        "fontSize": "var(--text-display-3-size)",
+        "lineHeight": "var(--text-display-3-leading)"
+      }
+    },
+    "item": {
+      "selected": {
+        "--color-text-secondary": "light-dark(#474747, #c6c6c6)"
+      },
+      "base": {
+        "borderRadius": "var(--radius-element)"
+      }
+    },
+    "tree-list-item": {
+      "selected": {
+        "--color-text-secondary": "light-dark(#474747, #c6c6c6)"
+      }
+    },
+    "file-input": {
+      "mode:dropzone": {
+        "--color-text-secondary": "light-dark(#474747, #c6c6c6)"
+      }
+    },
+    "citation": {
+      "variant:number": {
+        "--color-text-secondary": "light-dark(#474747, #c6c6c6)"
+      }
+    },
+    "button": {
+      "variant:destructive": {
+        "backgroundColor": "var(--color-error-muted)",
+        "color": "var(--color-on-error-muted)"
+      },
+      "base": {
+        "borderRadius": "var(--radius-element)",
+        "fontWeight": "var(--font-weight-medium)",
+        "transitionProperty": "transform, background-color, color, border-color, box-shadow",
+        "transitionDuration": "var(--cuckoo-motion-press)",
+        "transitionTimingFunction": "var(--cuckoo-ease-out)",
+        ":active": {
+          "transform": "scale(0.97)"
+        }
+      },
+      "variant:primary": {
+        "boxShadow": "0 1px 2px var(--color-shadow)"
+      },
+      "variant:secondary": {
+        "borderColor": "var(--color-border-emphasized)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-width)",
+        "backgroundColor": "var(--color-background-surface)"
+      }
+    },
+    "badge": {
+      "variant:neutral": {
+        "backgroundColor": "var(--color-background-gray)",
+        "color": "var(--color-text-gray)"
+      },
+      "variant:red": {
+        "backgroundColor": "var(--color-background-red)",
+        "color": "var(--color-text-red)"
+      },
+      "variant:orange": {
+        "backgroundColor": "var(--color-background-orange)",
+        "color": "var(--color-text-orange)"
+      },
+      "variant:yellow": {
+        "backgroundColor": "var(--color-background-yellow)",
+        "color": "var(--color-text-yellow)"
+      },
+      "variant:green": {
+        "backgroundColor": "var(--color-background-green)",
+        "color": "var(--color-text-green)"
+      },
+      "variant:teal": {
+        "backgroundColor": "var(--color-background-teal)",
+        "color": "var(--color-text-teal)"
+      },
+      "variant:cyan": {
+        "backgroundColor": "var(--color-background-cyan)",
+        "color": "var(--color-text-cyan)"
+      },
+      "variant:blue": {
+        "backgroundColor": "var(--color-background-blue)",
+        "color": "var(--color-text-blue)"
+      },
+      "variant:purple": {
+        "backgroundColor": "var(--color-background-purple)",
+        "color": "var(--color-text-purple)"
+      },
+      "variant:pink": {
+        "backgroundColor": "var(--color-background-pink)",
+        "color": "var(--color-text-pink)"
+      },
+      "variant:gray": {
+        "backgroundColor": "var(--color-background-gray)",
+        "color": "var(--color-text-gray)"
+      }
+    },
+    "segmented-control": {
+      "base": {
+        "padding": "var(--spacing-1)"
+      }
+    },
+    "segmented-control-item": {
+      "base": {
+        "--color-text-secondary": "light-dark(#474747, #c6c6c6)"
+      },
+      "size:sm": {
+        "height": "max(calc(var(--size-element-sm) - 8px), 1lh)"
+      },
+      "size:md": {
+        "height": "max(calc(var(--size-element-md) - 8px), 1lh)"
+      },
+      "size:lg": {
+        "height": "max(calc(var(--size-element-lg) - 8px), 1lh)"
+      },
+      "selected": {
+        "boxShadow": "none"
+      }
+    },
+    "switch": {
+      "base": {
+        "--color-background-gray": "var(--color-border-emphasized)"
+      }
+    },
+    "progress-bar": {
+      "base": {
+        "--color-background-muted": "var(--color-border-emphasized)"
+      }
+    },
+    "progress-bar-fill": {
+      "variant:neutral": {
+        "backgroundColor": "light-dark(var(--color-text-secondary), #b9b9b9)"
+      },
+      "variant:disabled": {
+        "backgroundColor": "light-dark(var(--color-text-secondary), #b9b9b9)"
+      }
+    },
+    "card": {
+      "base": {
+        "padding": "var(--spacing-3)"
+      },
+      "variant:blue": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:cyan": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:green": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:orange": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:pink": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:purple": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:red": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:teal": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      },
+      "variant:yellow": {
+        "--color-text-secondary": "light-dark(#474747, #b9b9b9)"
+      }
+    },
+    "section": {
+      "base": {
+        "padding": "var(--spacing-3)",
+        "borderColor": "var(--color-border)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-width)",
+        "borderRadius": "var(--radius-container)"
+      },
+      "variant:muted": {
+        "backgroundColor": "var(--color-background-muted)"
+      }
+    },
+    "app-shell": {
+      "base": {
+        "backgroundColor": "var(--color-background-body)"
+      }
+    },
+    "layout-content": {
+      "base": {
+        "backgroundColor": "var(--color-background-body)"
+      }
+    },
+    "side-nav": {
+      "base": {
+        "backgroundColor": "var(--cuckoo-wash)",
+        "borderInlineEndColor": "var(--color-border)",
+        "borderInlineEndStyle": "solid",
+        "borderInlineEndWidth": "var(--border-width)"
+      }
+    },
+    "side-nav-item": {
+      "base": {
+        "borderRadius": "var(--radius-element)",
+        "color": "var(--color-text-secondary)",
+        "transitionProperty": "background-color, color, transform",
+        "transitionDuration": "var(--cuckoo-motion-hover)",
+        "transitionTimingFunction": "var(--cuckoo-ease-out)"
+      },
+      "selected": {
+        "backgroundColor": "var(--color-accent-muted)",
+        "color": "var(--color-text-accent)",
+        "fontWeight": "var(--font-weight-semibold)"
+      }
+    },
+    "clickable-card": {
+      "base": {
+        "borderColor": "var(--color-border)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-width)",
+        "borderRadius": "var(--radius-container)",
+        "transitionProperty": "transform, box-shadow, border-color, background-color",
+        "transitionDuration": "var(--cuckoo-motion-hover)",
+        "transitionTimingFunction": "var(--cuckoo-ease-out)",
+        ":hover": {
+          "transform": "translateY(-2px)",
+          "boxShadow": "var(--shadow-med)",
+          "borderColor": "var(--color-border-emphasized)"
+        },
+        ":active": {
+          "transform": "scale(0.985)"
+        }
+      }
+    },
+    "checkbox-input": {
+      "base": {
+        "accentColor": "var(--color-accent)"
+      }
+    },
+    "text-input": {
+      "base": {
+        "borderRadius": "var(--radius-element)"
+      }
+    },
+    "text-area": {
+      "base": {
+        "borderRadius": "var(--radius-element)"
+      }
+    }
+  },
+  __onDark: {
+    "tokens": {
+      "color-scheme": "dark",
+      "--color-text-primary": "var(--color-on-dark)",
+      "--color-icon-primary": "var(--color-on-dark)",
+      "--color-accent": "var(--color-on-dark)"
+    }
+  },
+  __onLight: {
+    "tokens": {
+      "color-scheme": "light",
+      "--color-text-primary": "var(--color-on-light)",
+      "--color-icon-primary": "var(--color-on-light)",
+      "--color-accent": "var(--color-on-light)"
+    }
+  },
+  __adaptations: {
+    "widthBreakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "2xl": 1536
+    },
+    "rules": [
+      {
+        "when": {
+          "pointer": "coarse",
+          "width": {
+            "below": "lg"
+          }
+        },
+        "value": {
+          "typography": {
+            "scale": {
+              "base": 16,
+              "ratio": 1.1736
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "motion": "reduce"
+        },
+        "value": {
+          "localTokens": {
+            "--cuckoo-motion-press": "1ms",
+            "--cuckoo-motion-hover": "1ms"
+          },
+          "components": {
+            "button": {
+              "base": {
+                "transitionDuration": "1ms",
+                ":active": {
+                  "transform": "none"
+                }
+              }
+            },
+            "clickable-card": {
+              "base": {
+                "transitionDuration": "1ms",
+                ":hover": {
+                  "transform": "none",
+                  "boxShadow": "none"
+                },
+                ":active": {
+                  "transform": "none"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "when": {
+          "width": {
+            "below": "md"
+          }
+        },
+        "value": {
+          "typography": {
+            "scale": {
+              "base": 15,
+              "ratio": 1.18
+            }
+          },
+          "tokens": {
+            "--text-display-2-size": "var(--font-size-2xl)"
+          }
+        }
+      }
+    ]
+  },
+  __axes: {
+    "typography": {
+      "scale": {
+        "base": 15,
+        "ratio": 1.2
+      },
+      "body": {
+        "family": "Cuckoo Figtree",
+        "fallbacks": '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'
+      },
+      "heading": {
+        "weights": {
+          "1": "semibold",
+          "2": "semibold",
+          "3": "semibold"
+        },
+        "weight": "semibold"
+      },
+      "code": {
+        "family": "ui-monospace",
+        "fallbacks": '"SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace'
+      }
+    },
+    "radius": {
+      "base": 6,
+      "multiplier": 1
+    },
+    "motion": {
+      "fast": 125,
+      "medium": 240,
+      "slow": 480,
+      "ratio": 0.75
+    }
+  },
+  icons: themeIcons
+};
+
+// src/themes/cuckoo/cuckoo.css
+var cuckoo_default = '/*\n * @generated by `astryx theme build` \u2014 do not edit manually.\n * Source: src/themes/cuckoo/cuckooTheme.ts\n * Command: astryx theme build src/themes/cuckoo/cuckooTheme.ts\n * CLI: @astryxdesign/cli@0.7.20\n * Core: @astryxdesign/core@0.7.20\n */\n\n@layer reset, astryx-base, astryx-theme;\n\n@layer reset {\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n  :where(h1, h2, h3, h4, h5, h6) {\n    font-family: var(--font-family-heading);\n    color: var(--color-text-primary);\n  }\n\n  :where(h1) {\n    font-size: var(--text-heading-1-size);\n    font-weight: var(--text-heading-1-weight);\n    line-height: var(--text-heading-1-leading);\n  }\n\n  :where(h2) {\n    font-size: var(--text-heading-2-size);\n    font-weight: var(--text-heading-2-weight);\n    line-height: var(--text-heading-2-leading);\n  }\n\n  :where(h3) {\n    font-size: var(--text-heading-3-size);\n    font-weight: var(--text-heading-3-weight);\n    line-height: var(--text-heading-3-leading);\n  }\n\n  :where(h4) {\n    font-size: var(--text-heading-4-size);\n    font-weight: var(--text-heading-4-weight);\n    line-height: var(--text-heading-4-leading);\n  }\n\n  :where(h5) {\n    font-size: var(--text-heading-5-size);\n    font-weight: var(--text-heading-5-weight);\n    line-height: var(--text-heading-5-leading);\n  }\n\n  :where(h6) {\n    font-size: var(--text-heading-6-size);\n    font-weight: var(--text-heading-6-weight);\n    line-height: var(--text-heading-6-leading);\n  }\n\n  :where(p) {\n    font-family: var(--font-family-body);\n    font-size: var(--text-body-size);\n    font-weight: var(--text-body-weight);\n    line-height: var(--text-body-leading);\n    color: var(--color-text-primary);\n  }\n\n  :where(small) {\n    font-size: var(--text-supporting-size);\n    font-weight: var(--text-supporting-weight);\n    line-height: var(--text-supporting-leading);\n    color: var(--color-text-secondary);\n  }\n\n  :where(code, pre) {\n    font-family: var(--font-family-code);\n    font-size: var(--text-code-size);\n    line-height: var(--text-code-leading);\n  }\n\n  :where(hr) {\n    border: none;\n    border-top: 1px solid var(--color-border);\n  }\n}\n}\n\n@layer astryx-theme {\n  html[data-theme="light"] { color-scheme: light; }\n  html[data-theme="dark"] { color-scheme: dark; }\n\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n  :scope {\n    --_scaled-font-size-4xs: min(calc(0.375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.5625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.625rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.8125rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(0.9375rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.125rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.375rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.9375rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.3125rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.8125rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.25;\n    --text-heading-2-size: var(--font-size-lg);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.4;\n    --text-heading-3-size: var(--font-size-base);\n    --text-heading-3-weight: var(--font-weight-semibold);\n    --text-heading-3-leading: 1.45;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-semibold);\n    --text-heading-4-leading: 1.6;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.5385;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.6;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.55;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.5556;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.6;\n    --text-code-size: var(--font-size-sm);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.6;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.6;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.2444;\n    --text-display-2-size: var(--font-size-3xl);\n    --text-display-2-weight: var(--font-weight-semibold);\n    --text-display-2-leading: 1.16;\n    --text-display-3-size: var(--font-size-2xl);\n    --text-display-3-weight: var(--font-weight-semibold);\n    --text-display-3-leading: 1.25;\n    --duration-fast-min: 95ms;\n    --duration-fast: 125ms;\n    --duration-fast-max: 165ms;\n    --duration-medium-min: 180ms;\n    --duration-medium: 240ms;\n    --duration-medium-max: 320ms;\n    --duration-slow-min: 360ms;\n    --duration-slow: 480ms;\n    --duration-slow-max: 640ms;\n    --_astryx-pre-tempo-duration-fast-min: 95ms;\n    --_astryx-pre-tempo-duration-fast: 125ms;\n    --_astryx-pre-tempo-duration-fast-max: 165ms;\n    --_astryx-pre-tempo-duration-medium-min: 180ms;\n    --_astryx-pre-tempo-duration-medium: 240ms;\n    --_astryx-pre-tempo-duration-medium-max: 320ms;\n    --_astryx-pre-tempo-duration-slow-min: 360ms;\n    --_astryx-pre-tempo-duration-slow: 480ms;\n    --_astryx-pre-tempo-duration-slow-max: 640ms;\n    --_astryx-motion-tempo: 1;\n    --font-family-body: Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-heading: Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-diff-header: transparent;\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent: light-dark(#74395B, #D5A3C1);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-primary: light-dark(#201926, #F5F0F7);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-dark: #ffffff;\n    --color-on-light: #111111;\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-on-warning: #111111;\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-primary: light-dark(#201926, #F5F0F7);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-warning: #ffce2f;\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --radius-none: 0px;\n    --radius-inner: 0.375rem;\n    --radius-element: 0.625rem;\n    --radius-container: 1rem;\n    --radius-page: 1.5rem;\n    --radius-chat: 28px;\n    --radius-full: 9999px;\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --shadow-inset-hover: inset 0px 0px 0px 2px #0074e24D;\n    --shadow-inset-selected: inset 0px 0px 0px 2px #0074e280;\n    --shadow-inset-success: inset 0px 0px 0px 2px #2f7d334D;\n    --shadow-inset-warning: inset 0px 0px 0px 2px #f8d36a4D;\n    --shadow-inset-error: inset 0px 0px 0px 2px #de47454D;\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --size-element-sm: 1.875rem;\n    --size-element-md: 2.25rem;\n    --size-element-lg: 2.5rem;\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --duration-exit: var(--duration-fast);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-motion-press: 140ms;\n    --cuckoo-motion-hover: 160ms;\n    --cuckoo-ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n    --cuckoo-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);\n    --cuckoo-content-max: 74rem;\n    --cuckoo-field-max: 24rem;\n    --cuckoo-mark-size: 3rem;\n    --cuckoo-mark-size-sm: 2.5rem;\n    --cuckoo-preview-height: 14rem;\n    --cuckoo-preview-height-lg: 30rem;\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n  }\n\n  :scope {\n    font-family: var(--font-family-body);\n  }\n\n  .astryx-heading[data-level="1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-1-size);\n    font-weight: var(--text-heading-1-weight);\n    line-height: var(--text-heading-1-leading);\n  }\n\n  .astryx-heading[data-level="2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-2-size);\n    font-weight: var(--text-heading-2-weight);\n    line-height: var(--text-heading-2-leading);\n  }\n\n  .astryx-heading[data-level="3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-3-size);\n    font-weight: var(--text-heading-3-weight);\n    line-height: var(--text-heading-3-leading);\n  }\n\n  .astryx-heading[data-level="4"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-4-size);\n    font-weight: var(--text-heading-4-weight);\n    line-height: var(--text-heading-4-leading);\n  }\n\n  .astryx-heading[data-level="5"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-5-size);\n    font-weight: var(--text-heading-5-weight);\n    line-height: var(--text-heading-5-leading);\n  }\n\n  .astryx-heading[data-level="6"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-heading-6-size);\n    font-weight: var(--text-heading-6-weight);\n    line-height: var(--text-heading-6-leading);\n  }\n\n  .astryx-heading[data-type="display-1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-1-size);\n    line-height: var(--text-display-1-leading);\n  }\n\n  .astryx-heading[data-type="display-2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-2-size);\n    line-height: var(--text-display-2-leading);\n  }\n\n  .astryx-heading[data-type="display-3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-3-size);\n    line-height: var(--text-display-3-leading);\n  }\n\n  .astryx-text[data-type="body"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-body-size);\n    line-height: var(--text-body-leading);\n  }\n\n  .astryx-text[data-type="large"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-large-size);\n    line-height: var(--text-large-leading);\n  }\n\n  .astryx-text[data-type="label"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-label-size);\n    line-height: var(--text-label-leading);\n  }\n\n  .astryx-text[data-type="code"] {\n    font-family: var(--font-family-code);\n    font-size: var(--text-code-size);\n    line-height: var(--text-code-leading);\n  }\n\n  .astryx-text[data-type="supporting"] {\n    font-family: var(--font-family-body);\n    font-size: var(--text-supporting-size);\n    line-height: var(--text-supporting-leading);\n  }\n\n  .astryx-text[data-type="display-1"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-1-size);\n    line-height: var(--text-display-1-leading);\n  }\n\n  .astryx-text[data-type="display-2"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-2-size);\n    line-height: var(--text-display-2-leading);\n  }\n\n  .astryx-text[data-type="display-3"] {\n    font-family: var(--font-family-heading);\n    font-size: var(--text-display-3-size);\n    line-height: var(--text-display-3-leading);\n  }\n\n  .astryx-item[data-selected="selected"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-item {\n    border-radius: var(--radius-element);\n  }\n\n  .astryx-tree-list-item[data-selected="selected"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-file-input[data-mode="dropzone"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-citation[data-variant="number"] {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-button[data-variant="destructive"] {\n    background-color: var(--color-error-muted);\n    color: var(--color-on-error-muted);\n  }\n\n  .astryx-button {\n    border-radius: var(--radius-element);\n    font-weight: var(--font-weight-medium);\n    transition-property: transform, background-color, color, border-color, box-shadow;\n    transition-duration: var(--cuckoo-motion-press);\n    transition-timing-function: var(--cuckoo-ease-out);\n    --_button-radius: var(--radius-element);\n  }\n\n  @media not all and (pointer: coarse) {\n  .astryx-button:active {\n    transform: scale(0.97);\n  }\n  }\n\n  @media (pointer: coarse) {\n  .astryx-button:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: scale(0.97);\n  }\n  }\n\n  .astryx-button[data-variant="primary"] {\n    box-shadow: 0 1px 2px var(--color-shadow);\n  }\n\n  .astryx-button[data-variant="secondary"] {\n    border-color: var(--color-border-emphasized);\n    border-style: solid;\n    border-width: var(--border-width);\n    background-color: var(--color-background-surface);\n  }\n\n  .astryx-badge[data-variant="neutral"] {\n    background-color: var(--color-background-gray);\n    color: var(--color-text-gray);\n  }\n\n  .astryx-badge[data-variant="red"] {\n    background-color: var(--color-background-red);\n    color: var(--color-text-red);\n  }\n\n  .astryx-badge[data-variant="orange"] {\n    background-color: var(--color-background-orange);\n    color: var(--color-text-orange);\n  }\n\n  .astryx-badge[data-variant="yellow"] {\n    background-color: var(--color-background-yellow);\n    color: var(--color-text-yellow);\n  }\n\n  .astryx-badge[data-variant="green"] {\n    background-color: var(--color-background-green);\n    color: var(--color-text-green);\n  }\n\n  .astryx-badge[data-variant="teal"] {\n    background-color: var(--color-background-teal);\n    color: var(--color-text-teal);\n  }\n\n  .astryx-badge[data-variant="cyan"] {\n    background-color: var(--color-background-cyan);\n    color: var(--color-text-cyan);\n  }\n\n  .astryx-badge[data-variant="blue"] {\n    background-color: var(--color-background-blue);\n    color: var(--color-text-blue);\n  }\n\n  .astryx-badge[data-variant="purple"] {\n    background-color: var(--color-background-purple);\n    color: var(--color-text-purple);\n  }\n\n  .astryx-badge[data-variant="pink"] {\n    background-color: var(--color-background-pink);\n    color: var(--color-text-pink);\n  }\n\n  .astryx-badge[data-variant="gray"] {\n    background-color: var(--color-background-gray);\n    color: var(--color-text-gray);\n  }\n\n  .astryx-segmented-control {\n    padding: var(--spacing-1);\n    --_segmented-control-padding: var(--spacing-1);\n  }\n\n  .astryx-segmented-control-item {\n    --color-text-secondary: light-dark(#474747, #c6c6c6);\n  }\n\n  .astryx-segmented-control-item[data-size="sm"] {\n    height: max(calc(var(--size-element-sm) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-size="md"] {\n    height: max(calc(var(--size-element-md) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-size="lg"] {\n    height: max(calc(var(--size-element-lg) - 8px), 1lh);\n  }\n\n  .astryx-segmented-control-item[data-selected="selected"] {\n    box-shadow: none;\n  }\n\n  .astryx-switch {\n    --color-background-gray: var(--color-border-emphasized);\n  }\n\n  .astryx-progress-bar {\n    --color-background-muted: var(--color-border-emphasized);\n  }\n\n  .astryx-progress-bar-fill[data-variant="neutral"] {\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\n  }\n\n  .astryx-progress-bar-fill[data-variant="disabled"] {\n    background-color: light-dark(var(--color-text-secondary), #b9b9b9);\n  }\n\n  .astryx-card {\n    --astryx-card-padding: var(--spacing-3);\n  }\n\n  .astryx-card[data-variant="blue"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="cyan"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="green"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="orange"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="pink"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="purple"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="red"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="teal"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-card[data-variant="yellow"] {\n    --color-text-secondary: light-dark(#474747, #b9b9b9);\n  }\n\n  .astryx-section {\n    border-color: var(--color-border);\n    border-style: solid;\n    border-width: var(--border-width);\n    border-radius: var(--radius-container);\n    --astryx-section-padding: var(--spacing-3);\n  }\n\n  .astryx-section[data-variant="muted"] {\n    background-color: var(--color-background-muted);\n  }\n\n  .astryx-app-shell {\n    background-color: var(--color-background-body);\n  }\n\n  .astryx-layout-content {\n    background-color: var(--color-background-body);\n  }\n\n  .astryx-side-nav {\n    background-color: var(--cuckoo-wash);\n    border-inline-end-color: var(--color-border);\n    border-inline-end-style: solid;\n    border-inline-end-width: var(--border-width);\n  }\n\n  .astryx-side-nav-item {\n    border-radius: var(--radius-element);\n    color: var(--color-text-secondary);\n    transition-property: background-color, color, transform;\n    transition-duration: var(--cuckoo-motion-hover);\n    transition-timing-function: var(--cuckoo-ease-out);\n  }\n\n  .astryx-side-nav-item[data-selected="selected"] {\n    background-color: var(--color-accent-muted);\n    color: var(--color-text-accent);\n    font-weight: var(--font-weight-semibold);\n  }\n\n  .astryx-clickable-card {\n    border-color: var(--color-border);\n    border-style: solid;\n    border-width: var(--border-width);\n    border-radius: var(--radius-container);\n    transition-property: transform, box-shadow, border-color, background-color;\n    transition-duration: var(--cuckoo-motion-hover);\n    transition-timing-function: var(--cuckoo-ease-out);\n  }\n\n  .astryx-clickable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {\n    transform: translateY(-2px);\n    box-shadow: var(--shadow-med);\n    border-color: var(--color-border-emphasized);\n  }\n\n  @media not all and (pointer: coarse) {\n  .astryx-clickable-card:active {\n    transform: scale(0.985);\n  }\n  }\n\n  @media (pointer: coarse) {\n  .astryx-clickable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: scale(0.985);\n  }\n  }\n\n  .astryx-checkbox-input {\n    accent-color: var(--color-accent);\n  }\n\n  .astryx-text-input {\n    border-radius: var(--radius-element);\n  }\n\n  .astryx-text-area {\n    border-radius: var(--radius-element);\n  }\n\n  .astryx-text[data-color="primary"] { color: var(--color-text-primary); }\n\n  .astryx-heading[data-color="primary"] { color: var(--color-text-primary); }\n\n  .astryx-text[data-color="secondary"] { color: var(--color-text-secondary); }\n\n  .astryx-heading[data-color="secondary"] { color: var(--color-text-secondary); }\n\n  .astryx-text[data-color="disabled"] { color: var(--color-text-disabled); }\n\n  .astryx-heading[data-color="disabled"] { color: var(--color-text-disabled); }\n\n  .astryx-text[data-color="placeholder"] { color: var(--color-text-secondary); }\n\n  .astryx-heading[data-color="placeholder"] { color: var(--color-text-secondary); }\n\n  .astryx-text[data-color="accent"] { color: var(--color-text-accent); }\n\n  .astryx-heading[data-color="accent"] { color: var(--color-text-accent); }\n\n  .astryx-text[data-color="inherit"] { color: inherit; }\n\n  .astryx-heading[data-color="inherit"] { color: inherit; }\n\n  .astryx-text[data-size="4xs"] { font-size: var(--font-size-4xs); }\n\n  .astryx-text[data-size="3xs"] { font-size: var(--font-size-3xs); }\n\n  .astryx-text[data-size="2xs"] { font-size: var(--font-size-2xs); }\n\n  .astryx-text[data-size="xsm"] { font-size: var(--font-size-xs); }\n\n  .astryx-text[data-size="sm"] { font-size: var(--font-size-sm); }\n\n  .astryx-text[data-size="base"] { font-size: var(--font-size-base); }\n\n  .astryx-text[data-size="lg"] { font-size: var(--font-size-lg); }\n\n  .astryx-text[data-size="xl"] { font-size: var(--font-size-xl); }\n\n  .astryx-text[data-size="2xl"] { font-size: var(--font-size-2xl); }\n\n  .astryx-text[data-size="3xl"] { font-size: var(--font-size-3xl); }\n\n  .astryx-text[data-size="4xl"] { font-size: var(--font-size-4xl); }\n\n  .astryx-heading[data-weight="normal"] { font-weight: var(--font-weight-normal); }\n\n  .astryx-heading[data-weight="medium"] { font-weight: var(--font-weight-medium); }\n\n  .astryx-heading[data-weight="semibold"] { font-weight: var(--font-weight-semibold); }\n\n  .astryx-heading[data-weight="bold"] { font-weight: var(--font-weight-bold); }\n}\n}\n\n@layer astryx-theme {\n@media (width < 1024px) and (pointer: coarse) {\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n    :scope:where([data-astryx-theme]) {\n    --_scaled-font-size-4xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.75rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.875rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(1rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.1875rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.375rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.875rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.25rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.3846;\n    --text-heading-2-size: var(--font-size-xl);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.4545;\n    --text-heading-3-size: var(--font-size-lg);\n    --text-heading-3-weight: var(--font-weight-semibold);\n    --text-heading-3-leading: 1.4737;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-semibold);\n    --text-heading-4-leading: 1.5;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.4286;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.6667;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.5;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.4737;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.5;\n    --text-code-size: var(--font-size-base);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.5;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.4286;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.2381;\n    --text-display-2-size: var(--font-size-4xl);\n    --text-display-2-weight: var(--font-weight-normal);\n    --text-display-2-leading: 1.2222;\n    --text-display-3-size: var(--font-size-3xl);\n    --text-display-3-weight: var(--font-weight-normal);\n    --text-display-3-leading: 1.4667;\n    --font-family-body: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-heading: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n  }\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n    :scope:where([data-astryx-theme]) {\n    --cuckoo-motion-press: 1ms;\n    --cuckoo-motion-hover: 1ms;\n  }\n\n    .astryx-button {\n    transition-duration: 1ms;\n  }\n\n    @media not all and (pointer: coarse) {\n  .astryx-button:active {\n    transform: none;\n  }\n  }\n\n    @media (pointer: coarse) {\n  .astryx-button:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: none;\n  }\n  }\n\n    .astryx-clickable-card {\n    transition-duration: 1ms;\n  }\n\n    .astryx-clickable-card:hover:where(:not(:disabled,[aria-disabled="true"])) {\n    transform: none;\n    box-shadow: none;\n  }\n\n    @media not all and (pointer: coarse) {\n  .astryx-clickable-card:active {\n    transform: none;\n  }\n  }\n\n    @media (pointer: coarse) {\n  .astryx-clickable-card:is([data-astryx-press="on"], [data-astryx-press="on"] :where(:not([data-astryx-pressable], [data-astryx-press="on"] [data-astryx-pressable] *)), :where(:not([data-astryx-pressable])):has([data-astryx-press="on"])) {\n    transform: none;\n  }\n  }\n  }\n}\n\n@media (width < 768px) {\n  @scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n    :scope:where([data-astryx-theme]) {\n    --_scaled-font-size-4xs: min(calc(0.4375rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-3xs));\n    --font-size-4xs: var(--_scaled-font-size-4xs);\n    --_scaled-font-size-3xs: min(calc(0.5rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-2xs));\n    --font-size-3xs: var(--_scaled-font-size-3xs);\n    --_scaled-font-size-2xs: min(calc(0.5625rem * var(--_dynamic-type-caption2, 1)), var(--_scaled-font-size-xs));\n    --font-size-2xs: var(--_scaled-font-size-2xs);\n    --_scaled-font-size-xs: min(calc(0.6875rem * var(--_dynamic-type-caption1, 1)), var(--_scaled-font-size-sm));\n    --font-size-xs: var(--_scaled-font-size-xs);\n    --_scaled-font-size-sm: min(calc(0.8125rem * var(--_dynamic-type-footnote, 1)), var(--_scaled-font-size-base));\n    --font-size-sm: var(--_scaled-font-size-sm);\n    --_scaled-font-size-base: min(calc(0.9375rem * var(--_dynamic-type-body, 1)), var(--_scaled-font-size-lg));\n    --font-size-base: var(--_scaled-font-size-base);\n    --_scaled-font-size-lg: min(calc(1.125rem * var(--_dynamic-type-title3, 1)), var(--_scaled-font-size-xl));\n    --font-size-lg: var(--_scaled-font-size-lg);\n    --_scaled-font-size-xl: min(calc(1.3125rem * var(--_dynamic-type-title2, 1)), var(--_scaled-font-size-2xl));\n    --font-size-xl: var(--_scaled-font-size-xl);\n    --_scaled-font-size-2xl: min(calc(1.5625rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-3xl));\n    --font-size-2xl: var(--_scaled-font-size-2xl);\n    --_scaled-font-size-3xl: min(calc(1.8125rem * var(--_dynamic-type-title1, 1)), var(--_scaled-font-size-4xl));\n    --font-size-3xl: var(--_scaled-font-size-3xl);\n    --_scaled-font-size-4xl: min(calc(2.125rem * var(--_dynamic-type-large-title, 1)), var(--_scaled-font-size-5xl));\n    --font-size-4xl: var(--_scaled-font-size-4xl);\n    --_scaled-font-size-5xl: calc(2.5rem * var(--_dynamic-type-large-title, 1));\n    --font-size-5xl: var(--_scaled-font-size-5xl);\n    --text-heading-1-size: var(--font-size-2xl);\n    --text-heading-1-weight: var(--font-weight-semibold);\n    --text-heading-1-leading: 1.44;\n    --text-heading-2-size: var(--font-size-xl);\n    --text-heading-2-weight: var(--font-weight-semibold);\n    --text-heading-2-leading: 1.3333;\n    --text-heading-3-size: var(--font-size-lg);\n    --text-heading-3-weight: var(--font-weight-semibold);\n    --text-heading-3-leading: 1.5556;\n    --text-heading-4-size: var(--font-size-base);\n    --text-heading-4-weight: var(--font-weight-semibold);\n    --text-heading-4-leading: 1.6;\n    --text-heading-5-size: var(--font-size-sm);\n    --text-heading-5-weight: var(--font-weight-semibold);\n    --text-heading-5-leading: 1.5385;\n    --text-heading-6-size: var(--font-size-xs);\n    --text-heading-6-weight: var(--font-weight-semibold);\n    --text-heading-6-leading: 1.4545;\n    --text-body-size: var(--font-size-base);\n    --text-body-weight: var(--font-weight-normal);\n    --text-body-leading: 1.6;\n    --text-large-size: var(--font-size-lg);\n    --text-large-weight: var(--font-weight-semibold);\n    --text-large-leading: 1.5556;\n    --text-label-size: var(--font-size-base);\n    --text-label-weight: var(--font-weight-medium);\n    --text-label-leading: 1.6;\n    --text-code-size: var(--font-size-base);\n    --text-code-weight: var(--font-weight-normal);\n    --text-code-leading: 1.6;\n    --text-supporting-size: var(--font-size-sm);\n    --text-supporting-weight: var(--font-weight-normal);\n    --text-supporting-leading: 1.5385;\n    --text-display-1-size: var(--font-size-5xl);\n    --text-display-1-weight: var(--font-weight-normal);\n    --text-display-1-leading: 1.3;\n    --text-display-2-size: var(--font-size-2xl);\n    --text-display-2-weight: var(--font-weight-normal);\n    --text-display-2-leading: 1.2941;\n    --text-display-3-size: var(--font-size-3xl);\n    --text-display-3-weight: var(--font-weight-normal);\n    --text-display-3-leading: 1.3793;\n    --font-family-body: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-heading: "Cuckoo Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;\n    --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n  }\n  }\n}\n}\n\n@layer astryx-theme {\n@scope ([data-astryx-theme="cuckoo"]) to ([data-astryx-theme]) {\n  [data-astryx-media="dark"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: dark;\n    --color-text-primary: var(--color-on-dark);\n    --color-icon-primary: var(--color-on-dark);\n    --color-accent: var(--color-on-dark);\n  }\n\n  [data-astryx-media="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n\n  :where(:scope[data-theme="dark"]) [data-astryx-media-dark-page="light"], :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html[data-astryx-scheme="dark"] *)) [data-astryx-media-dark-page="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n\n  @media (prefers-color-scheme: dark) {\n  :where(:scope:not([data-theme="light"], [data-theme="dark"]):not(:is([data-theme="light"], [data-theme="dark"]) *):where(html:not([data-astryx-scheme]) *)) [data-astryx-media-dark-page="light"], :where(:is([data-theme="light"], [data-theme="dark"]) :scope:not([data-theme="light"], [data-theme="dark"])) [data-astryx-media-dark-page="light"] {\n    --color-syntax-keyword: light-dark(#6b187c, #efa8ff);\n    --color-syntax-string: light-dark(#0b5615, #a4d6a3);\n    --color-syntax-comment: light-dark(#525252, #b9b9b9);\n    --color-syntax-number: light-dark(#733100, #ffb37e);\n    --color-syntax-function: light-dark(#00458c, #a1caff);\n    --color-syntax-type: light-dark(#6b187c, #efa8ff);\n    --color-syntax-variable: light-dark(#111111, #e2e2e2);\n    --color-syntax-operator: light-dark(#525252, #b9b9b9);\n    --color-syntax-constant: light-dark(#733100, #ffb37e);\n    --color-syntax-tag: light-dark(#8a0011, #ffaea7);\n    --color-syntax-attribute: light-dark(#584400, #eec448);\n    --color-syntax-property: light-dark(#005348, #90d7c8);\n    --color-syntax-punctuation: light-dark(#525252, #b9b9b9);\n    --color-syntax-background: light-dark(#ffffff, #111111);\n    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);\n    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);\n    --color-syntax-added-marker: var(--color-syntax-punctuation);\n    --color-syntax-removed-marker: var(--color-syntax-punctuation);\n    --color-background-surface: light-dark(#FFFFFF, #211B29);\n    --color-background-body: light-dark(#F5F2F8, #151217);\n    --color-background-card: light-dark(#FFFFFF, #211B29);\n    --color-background-popover: light-dark(#FFFFFF, #211B29);\n    --color-background-muted: light-dark(#EFE9F3, #2A2233);\n    --color-accent-muted: light-dark(#F4E4EE, #3C2938);\n    --color-neutral: light-dark(#2019260A, #F5F0F70D);\n    --color-overlay: light-dark(#20192666, #0B0810B3);\n    --color-overlay-hover: light-dark(#74395B0D, #D5A3C10F);\n    --color-overlay-pressed: light-dark(#74395B1A, #D5A3C11A);\n    --color-text-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-text-disabled: light-dark(#919191, #525252);\n    --color-text-accent: light-dark(#74395B, #D5A3C1);\n    --color-on-accent: light-dark(#FFFFFF, #24121F);\n    --color-on-success: light-dark(#ffffff, #111111);\n    --color-on-error: light-dark(#ffffff, #111111);\n    --color-info: light-dark(#0074e2, #6d9cfe);\n    --color-info-muted: light-dark(#b9d7ff, #88bcff3D);\n    --color-on-info: light-dark(#ffffff, #111111);\n    --color-text-info: light-dark(#0067ce, #a1caff);\n    --color-text-success: light-dark(#2f7d33, #90ca90);\n    --color-text-warning: light-dark(#836700, #eec448);\n    --color-text-error: light-dark(#c0262c, #ffaea7);\n    --color-on-info-muted: light-dark(#003978, #a1caff);\n    --color-on-success-muted: light-dark(#00490b, #90ca90);\n    --color-on-warning-muted: light-dark(#4b3900, #eec448);\n    --color-on-error-muted: light-dark(#76000c, #ffaea7);\n    --color-icon-accent: light-dark(#74395B, #D5A3C1);\n    --color-icon-secondary: light-dark(#5F5568, #C0B4CA);\n    --color-icon-disabled: light-dark(#919191, #525252);\n    --color-success: light-dark(#198100, #64af4c);\n    --color-error: light-dark(#c9303a, #ff705d);\n    --color-success-muted: light-dark(#bce0bb, #90ca903D);\n    --color-error-muted: light-dark(#ffc4be, #ff98903D);\n    --color-warning-muted: light-dark(#fae19e, #e2b6233D);\n    --color-border: light-dark(#E2D9E8, #392F45);\n    --color-border-emphasized: light-dark(#CFC2D9, #514163);\n    --color-border-control: light-dark(#86758F, #9786A6);\n    --color-skeleton: light-dark(#d4d4d4, #525252);\n    --color-shadow: light-dark(#0000001A, #0000004D);\n    --color-tint-hover: light-dark(#74395B, #D5A3C1);\n    --color-background-red: light-dark(#ffc4be, #5b2b28);\n    --color-border-red: light-dark(#ffaea7, #fa6762);\n    --color-icon-red: light-dark(#76000c, #ff9890);\n    --color-text-red: light-dark(#76000c, #ffaea7);\n    --color-background-orange: light-dark(#ffc7a1, #503424);\n    --color-border-orange: light-dark(#ffc7a1, #df843f);\n    --color-icon-orange: light-dark(#622700, #ff9e55);\n    --color-text-orange: light-dark(#622700, #ffb37e);\n    --color-background-yellow: light-dark(#fae19e, #453a1c);\n    --color-border-yellow: light-dark(#e3c36c, #c29900);\n    --color-icon-yellow: light-dark(#4b3900, #e2b623);\n    --color-text-yellow: light-dark(#4b3900, #eec448);\n    --color-background-green: light-dark(#bce0bb, #2b422b);\n    --color-border-green: light-dark(#aad4a9, #6ab26b);\n    --color-icon-green: light-dark(#00490b, #90ca90);\n    --color-text-green: light-dark(#00490b, #90ca90);\n    --color-background-teal: light-dark(#a9e2d6, #28413c);\n    --color-border-teal: light-dark(#90d7c8, #4fb1a0);\n    --color-icon-teal: light-dark(#00463d, #81c9bb);\n    --color-text-teal: light-dark(#00463d, #90d7c8);\n    --color-background-cyan: light-dark(#9ae2f4, #274046);\n    --color-border-cyan: light-dark(#85d5e9, #49adc4);\n    --color-icon-cyan: light-dark(#004351, #71c7dd);\n    --color-text-cyan: light-dark(#004351, #85d5e9);\n    --color-background-blue: light-dark(#b9d7ff, #253c5a);\n    --color-border-blue: light-dark(#a1caff, #5aa0f8);\n    --color-icon-blue: light-dark(#003978, #88bcff);\n    --color-text-blue: light-dark(#003978, #a1caff);\n    --color-background-purple: light-dark(#f7d5ff, #4a2f51);\n    --color-border-purple: light-dark(#f3bfff, #d885eb);\n    --color-icon-purple: light-dark(#5c0e6c, #e496f6);\n    --color-text-purple: light-dark(#5c0e6c, #eaacf8);\n    --color-background-pink: light-dark(#ffc0d7, #572b3d);\n    --color-border-pink: light-dark(#ffc0d7, #fc78b1);\n    --color-icon-pink: light-dark(#70003f, #fd92bd);\n    --color-text-pink: light-dark(#70003f, #ffa9ca);\n    --color-background-gray: light-dark(#e2e2e2, #303030);\n    --color-border-gray: light-dark(#d4d4d4, #262626);\n    --color-icon-gray: light-dark(#474747, #9e9e9e);\n    --color-text-gray: light-dark(#1b1b1b, #d4d4d4);\n    --shadow-low: 0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%));\n    --shadow-med: 0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%));\n    --shadow-high: 0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%));\n    --focus-outline-color: light-dark(#74395B, #D5A3C1);\n    --color-icon-info: var(--color-text-info);\n    --color-icon-success: var(--color-text-success);\n    --color-icon-warning: var(--color-text-warning);\n    --color-icon-error: var(--color-text-error);\n    --color-border-info: var(--color-text-info);\n    --color-border-success: var(--color-text-success);\n    --color-border-warning: var(--color-text-warning);\n    --color-border-error: var(--color-text-error);\n    --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);\n    --cuckoo-line-subtle: light-dark(#ECE5F1, #2E2638);\n    --cuckoo-plum-soft: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-on-plum-soft: light-dark(#74395B, #EDBFD8);\n    --cuckoo-surface-raised: light-dark(#FFFFFF, #261F30);\n    --cuckoo-wash: light-dark(#F9F6FB, #1B1620);\n    --cuckoo-mark-bohrium-bg: light-dark(#E4EDFA, #1F2F46);\n    --cuckoo-mark-bohrium-fg: light-dark(#234B86, #BBD7FF);\n    --cuckoo-mark-sensenova-bg: light-dark(#FBE8D7, #42291B);\n    --cuckoo-mark-sensenova-fg: light-dark(#86401A, #FFC89F);\n    --cuckoo-mark-plum-bg: light-dark(#F4E4EE, #3C2938);\n    --cuckoo-mark-plum-fg: light-dark(#74395B, #EDBFD8);\n    color-scheme: light;\n    --color-text-primary: var(--color-on-light);\n    --color-icon-primary: var(--color-on-light);\n    --color-accent: var(--color-on-light);\n  }\n  }\n}\n}\n';
+
+// src/themes/cuckoo/fonts.generated.ts
+var cuckooFontCss = "@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAACyoABAAAAAAX3AAACxHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoEsG5wiHIVcBmA/U1RBVEQAhQQRCAr3eN5HC4QSAAE2AiQDiCAEIAWFBgeITgwHG5VPJezYK7gdxPcP6Y1pZlTYOEBCGNORCFs5OMUH//8xgYqMdQXS7T+qwiEUQdRRly4oKOrMinpITVBW2dOmmZP9Uj/lNbgWlhvGQptpHeor6rdyPXf+3Jwtos9mNHSdPpO1usEA9Re/TV/ChAeEUKCCz9X12PzPLNPgGMUNZtdMTck9Z4A7OSJRJ0/w4x76M3Pf2kgQE4Auxt28VWjE78L9ef7mn3Pfq6VJaW5OY6P0oT5EN35seNrUfxWlEjEiQILbBQgccHdw2HEHHgLxxqWpStpuq6yiqU2lYaKVWWU/E7H8NZ1Y+X/4A3fu+1sgLdGJZDAQSjH++7+2R2ukTPNSSI0SzhT1ncv+bvjfYU38O3gQI9aI5Bd8MPz/fsMSs81iuNl6xSBYBgPhsc8ujI3DHtp/Y+1k1mfF/omh+jqNUAkFBLct1/MomF5NPooYRBWuMzgBH3O4pom9rG5YQFYDVkUeCzMlEOkh7P1eXZVKai/UtxaIXg5Ah1KV2xpg904fk1M5PmCMgPO7MlXbX71OA0KyzVcEHQFH2JnWuKfk3HHcuQ5Flw53Dzz2Dy89lPGvgCEcAMIBwYHBCXACHClHmpVDDA/SgZQT6RRpOXYh5+ldtC6KMoXORVll+P/natrv2gy9KOsEOG4zLdtrs3agZQUbCkMN47CY4vmve8YH8sJwyVN4s0t3PmCA0Z/AaqKm+ciLnyNMgILn8waygYw0l917f1C7UdgNA4sCCwMPJKghamWQLKU0jDcE++6Lv9mXPDPbFkREgoikmS6/e26lp3YZm+/iMMk04b/N8RIarA+RUhg2uiznSVE/iILQAeB5hAnEgrgMIWPGkCkLyIoTJOUBefGCVEKhcJFQtHgoUR5UoBKqVQc1aIXatUMDDIVeeAF16ULp0Yvyz39UAAsYBjIAIQSWhhi6zGwztxFYloMk5PAj49JA56rz2xpABw2Y/QYQBHXlxS0NYPmAxIF/da2bAEYGzfbYg0JgMVadLiE4mPQgDpCRwBoOPh6a3vA8chzof1+HdvYaRGebToOxeYbZGnbSN3jqm6hEmMX8dbEYUvO8UYntMgnQEuQzutF0CIsQ/Iu/oUzn+/wve9aDbgGvEDvXCXyHeqwHxDmkTna4ffh2t60NuIqthtKTNohGiGrkxxOML067uu3aFlOeyXPKNjGhmY8ZxOOmMSlA8G8a33zwyhNoxTiUmMwINdNfjSYe25VQY0/TsNzC6OiUKtTIMMNmSpht0CHQE2s22AdWWe2KLSRMbYpVS8829Q2WFynrgb2GjqkdPDF3iptY2bL4QbFtWFQJ/W1R9VrbagIF9azct4zXtZKxvq3bDPhhq3Fn9WSCFOsZtx4xhnHXE9AkxaosoyneiampyR6tW+qB1PWwW/FIclaYs6yRZbJENyywWGGhjwEC7HBFigo/gkkkm1yKKXHV0qR6XscL7Bhbx6ax/nBNPG+wo/8siTL1O3aWLGOThd2qO0t3U7ZO74lV1qLMmb3mzlPmxT1aO581/kotfaJteIihaJDDXcDGBDC70ZamP+TF1GiPr22V38/Q5At//Fv4WRqxK97gtQKdT2044pDzok/Fhzk/EQRjXkkkOTnLzbrIV81Vw2sfbQbxRRiRn+4JT16IT5BjABT0xtp5S41EioY1LYvatKN0DBkMB6nhHhNtn2iHRDsr2nnRLuboiqu64+6G0O0HBiRIbkeKgkc2qDMlVMQbfKsraSkCzUwFDatJQ2X/CnZYcsrXYiYwTl1C8XR69Czefzicb8dvx5YxTlXHFR1sS2Vo4JzGv9vimwtOQa6QEWNiFmw4k5Knt5l3CxUmfBYtRqw48RKmgm+KlShVplyFSlWq1XVSjwyc/2CwMy67DtXNg9iQCCFCEaGJMIgwiWgRYRFhE5FQ0iM4BhhQwAAHAiiggQEWOOBBABEkkOFJe9ZefFNApdEZTBY7TpUXPyYwQCyRyrT92cP1ured5R45m2/+PvlLaXvSEXvCoqU8GAqDI1BoDBaHJxBJ5Pbk9Owlio4Kjc5gsthxqrz4MYEBYolU1nJDoVJrZq3Dl448HXswFAZHoNAYLA5PIJLIFCqNzmCy2LyWi0Kl1syW6rA5sjv2YCgMjkChMVgcnkAkkdsTPC8vj5m9oNEZTBZ7cR63ivwEBoglUlnL3QqVWpM2vx8NrSafy75lXjh8ASCWSGXa3rOFCjAUBkeg0BgsDk8gksgFMxMRERExMTMzs1JKqeOp7xyVXK5QqTXr4fL9PeOFwxcAYolUpt3rSOWtPxvDmkm+vQLGQpJqYCgMjkChMVgcnkAkkR+81YiIiMghF+fp83i8/aw7Qx9v5PZjbzif3r41Lt5jo7UuNLPxhlxeeZiMWfP7O1a7NvuGIz/HHgyFwREoNAaLwxOIJDKFSqMzmCw275cpRmZoYKkE5O2aMgWyOEFajNhw5ilXkeu48oFzgHOBy4ArgWuB64DrgRuAG4E7gEjcSu5v7h6UEYehMDgChcZgcXgCkUSmUGl0BpPF5vVABgEAAIpb8lheAOhMGJPiiAMBkVhTc+iLe2oMrhO7nAqe5zXXA7uvniJprVSwotS5wGdKYmIMTFXO0laNJlRoJiVaPb9+9tbDGAo6AiFk/W2hVtDjAXoAXTP5tBl/izCFyLdYEPwh9ryELmQdmSUz5QhBAckfOLh4smDjoQErZ1V3tSYkuhx88sAJuyxzQoYoctbQ+YRoDY74+pmzC4HGmwF0CGAJrqskOCjIAJJalRWQ9EyLgAWEYxooi62BlK8NFR+1ukcOZ8TIWEOMKMOMC+k2IfyiNisHs0FwJgswYCbMij4aSgWYAZZSxjQDAFa5rTjLBDNAJaGT1z6AWBRkoTIFLDEiDx4eLPoQDENpsiakJ1UUFDcsx8qkwumJdwXJKbq6qCnsGPrwosBx/IxzDmVc3KzyTnApcAX2nxkeEjhBe9OfOfsuE4yvPAOeAeSvTQMbo+B4bbA6kzZvdeulVW0IwG+JTMS8R0jQDT4SU2CkTsvyqFGgMMTqdsYVuk1PtX1ZovFpk1EZbot+LCpK7at7tCcHKZpiWb5YhSwGq4zFYxlYiOV9Vtale6xmWxuU5d7uxwosyflYYZsHSVGAGot9swpYxWMv/1Z9ATgBwMRpBf5/wH+n/47/epp+/bgNgGGf7v9056d3f1rzqf6TC5/UfVL78dSzm6gFCOwNnO4JDSBPu1kfub9tnqtv2+OOw1757b67zjjrkPd2OGG7I3ba5avPvtjnHsTBpU2XEWMmTAmJWbBkxYYzV1IycoqZ55p8XXDURT+dDoLfBASRtRMkSpIsy86TPwXZVWomfjqURm3YMX66BjvnmfN+2GqvF9546a3nHgbga0Pc8N3jMOGpbzbZnNnwywMHsgA2Guqm9dbZYD8mgsbCoIWNx5AefQYEzJjj02HNni07jiQ+cuBByY07Hy7qBfEXIESgYKEixM9wXWdKlSZdlEJlcxxWTPhUqVWTZi0Gqjafk0rXxKWJFy8Tw9l//wYDWRqArgyyC1jpSrDGrQCLBUD/C1AENW+YPAXyyYgqUvHiNkIaF4JeQQsO1AqwOLhQTqKHLxBWNJVkXAK4sVgCvtFsheDnohn4tjBlsNYpz7Xo7oTWp0ER76PQqN5EctpVI0/RnoHOpFWhbFoTN2oaxEZ0uEyrjYKpMHcDz4LiBIEgg9CWYOGYQuOMfydg184BBdW5mxDRWEuShL9f6Lk2iUlNX6hkX7eb0WUns/l3KwIT6fyRVbaul3Ov1+XSsL0twsCfKRH3Euiiv6Xi2+tW9mZMX2dm6sj777C+uSrmmBjCMFOpLEvZi9rttqJ35yfyLRCrCB073Dm6p8hFaa0PtxagU/jNP0F1/vI6rsooydEWElnngu9pb7ih7JYZkzPRmFv4RDxrhZ3qUUAJpmSy2B1k9Xn+maj/o6H+jyFuspQhof4VF0XY3sybEt51/N+5YxToGI3U6P7v7kiBoBtwS8B0kXvPZCZmwsB2mGYJW5t+kJFC6sAtzpriDiozjY3OHpGZpySRNxWkDQqlClA4/w9r2zKiw7oNYa3KkzF68/+5ufUOPXalVXrv3WFMEZ7MFm5tO6GJ1AZssL/WNGb6uuPqZtm3m7PYwT7HcNkNZma5vo1p2BL9hB4XVc0eb15m8XxPu6CFGBlsF1JyD8HY+njFo3iIX3nel5q/Z7JxwQxrWmqOg2ja3fKTVqVo+zfoj4Uu10kwfilME5DR3Oc6bxrYqfV9iuTdcXWSNfC3G+UH1uxgCcIWK9qml46oRz4pmJYa9iL3vBrNYBB2B5Z5rLmfx+g4Bhhbs3PuCI+NINUB2nbV57ry7t61BQ1LWmoG3sSsThd4hyAnetnuVcsNVbxjC0aMaEqcC6Qui1LEry160+83MxAEGUTMjbntSPoccuIheIp+bZniRkMl/BveG+TkJp/JGKCA/TJmJZ8xZcVUsKOd9l2DdENGC9HXZmWkZ9GscJi+4WmDkfhaaXoqPWrwXKbRbqufJo4JcUuGirCk9ZwtAhpw9eW9Verg6zEiR6TPENQUtMXEtQ1ud+OJE+Ihy+4L15vzLUGE62DH8xu3n2oUaYj0l0D6+X/780TfV898VKD3HIaRTEorReizBFPptkOUGrV8G4Ki3WcSrgRRRqJqddEeqq1TQxrMROikcCGBg5iTOjDaXNIN8hleCHsgeefgjpX0ToqD6dxk/EEkPdOfUEd7Llqd+XYeLDnp0zWWSd+8l+PCY7u7F455YQ/flmk/Id/fBx0jcD4I5MDVPPcjna6KK9dwYbpeHWzHsjNCao5/8rPJ9WWzJIhh6jLmSKmLN9J9eAoNjxy9pR+EmpK8mfEmySvcGmSlXLbrwpMquaZdMqsB762TVMOQANz+Ld1vvzB2WvyETlqbf+tAY5v06Trs3/Vz4m9xYSbTLFq1h58cvodJ79qDu1cnCW/PELjf6bqezLvdR5r9OQcOldTAwjBMwellGXWzxlTH7kItSW/KtA81ZUCtv7U8Ye3ZLnzgUUuKxl4f+swYGBxt+yUUDem4iNDwjRzh0knGBfvqbM9Tz/Lqqn6zIvsfyjcRpuUtgVt9QkLesOs+CpXm9hm65E0odnDp5HRNYkbSbeWS+km74+0XmJT2cK3TZTjF35CfQxn337tBasd9fcBYCdElmESgs1DTNtg6irLbYpSKCPxkKgMAkeJvKqSr6UQUH9KG4LZwScrZFV9HX4zEP5e6iMJwBsLB/SBVSyC+b9CcXrq7vHrNsdpV3hbmUyqZtKqfrpDUcipGiNH/LYhq+zJA6bHGTHtu8ebf6tWHC1d1pzmq7IPTCWGIQWx0rFRKE7o0hirEB+on0hpVgCX6nPQgALtZVC79E5M21ZJTs9Wbzg1d8fyfIaOyXc2LuTB7k3LMydkethfvS7u9Or50yalQ6BY9oQlH4+EwCftUsbYfx8iULg0TUPcUn8Rjk/wElLxxuNR7V0KYfOR3STPq8GvDnBx55je9Fr+p6k1S95lvMdyzxHz3pf5545numIR0BmRPgl16NDrH6MozwdvW7HRKZuhHYH8g0JX83GlyQ4UXwjDtfZEJBfM0MmL8SClN6HxlFcS4oRb4GImYcLLZwt2lGuy5O/6TpOMfa1R6f+H9Dt/zkkqqzpxgYt2hbMfJMTjj36fLcP2IVKlxYZoYZ5FPvL3qSvrDwnfDIu0sGZGMi4rPhq0WYgG8PUZoWZlcHS0dXd03q5zylJ3pW0EYo4mL8ZtzhSNs+457bfT3SroMugq/pJIv7EPeB4yNZr61PsgdZUL5RJejqr4PQ813n4q89i4ANSOu0qpF6q08gkxIJVuyGh8Uyy6AgbV1n+O2tGOScsXg1v9uFEWKq3l4IRYkBzviT7kv0JPpFRQLXN4YukNvv7a8qdhBbpC6jcidsd9QckZzloQ6ychfU1rpF6bqNkcRWogFy6N6U93X0PpflOokb6a8CbzbB0xzrqBOeoYmAmdd1wHPjT00kjBwsNI1g3PQx/ATTi8wBanF9NydsxN3NLejSsOEqjSxZhCc8HNQUqFJY5vLaDTCwkxiysFymTPBTOf3GfcTC/KWz8sHn99kw/M/0h1EWIIfXTX6ZUI1mSl6bCLAE7RproBdRUrFdabkbozJcR+33mCj077thPSir7qjGeUC8bZap8Pcnam3ecLZGUlDg0rLUAWzRaesII4rwlDoKZWmCaUGusOYviCsTYfSfu8t3B7Om7w2kXp7Yu0Gm2SE1zkzu3F/m4mCxYceJTLPn7+6DhVZV5OzZgPJJ3jqvY8P6WzWBV0ELXj8N/bVVZY91Z1//p/nX1Bt8WwBi+iTze/Vrgvak2nL+v8ACeYvmPNM71jfmjGw6MTkr3Hr1dJo6af2+LnJZZ0Xjmd9ROSCWPozZ6MYClkUEtcgpAsYKnThOgl2OLrfjBhUkM/k2BDcrftOrXVA1pVgHa3+UCJysqUlcvLuRL21X5agNkX4AquRKpVi7WjFsN9vHu1AHDKSA8PlEd6WysiAAsTS79YfjEaOrGiMHDkYq++vHFBHeDaMU6XTcapsWISnHgCIzmv1/qpLv9tAUaGhr7JfHeVZMe6Jehqp+qDqfhBLn47br7Kj7E/R+D6b/nXvWO/qsawX5+LYh8XxYgnYR2uZSCRONrd6Gh+FFkMLJwyf96nNtz2FfO8Aah8mCdvwEOoz16igOO08tcgJ4v7NO10glq7lD/Nrh2UcNv4U6cukoa99mrO0Lj/vdt4NfhFnUOraAur8TvE3aUL427mVccDH5z0oZt8Wuiperf1Oz6NsUKgIxNIpnUA7JjLo1wzfPjoMRIhakzKavgl/HW6SWYyfkj9WlVzuQcP2/IK6dN14cQnYTGs8Uhk91dISPXko0dgYjbxTByvrY84ANCXMIx2o09mJxvM04bcMd6FdHeceGBob2DAGeDWTde9nCdAaD1fG+EB4LA3Uj7eIlpYlE9GJ1lYot6MhuSvsP9nT4z+1M5KoRJsshuFIxDjcYkH2BjD9/ka5AoUnfSZuv1oWLQtrv/2ItUCmertV31BbDh/5K3RYa3cZK3x4xVYQB+mGvq1YK2Sst9lqUHPzNn12UGtzmUxe3LwJHOMHQ6O1JZD1rf2q9ZXVqzSeFcfbh4vG2v1kWMd5+0R1zb919esKwxq/ebgDxR2daBR+M1Q1/j+kM1XDqHfFN+cYnYdo85ct6FjSeCdnjYADeVHzZmCgQXG6TfLkeJLxbcD4vCtoUEpx6E1/zj8JcimuqV7ZOoDUiWD0vSRzCakzWZxGjWT8b392TX5Lh60cindowDe1H8Tp8Q9qQXIZOWKzDxHP1z6vkRA+sUZDiMWE5vm65wlkaKUN1v2BP3rX9q5eCwSMyeYf8B/x5vZogI9uHK6fYB9j1x1mnWXVTU02311yuAQs/qvuj8jAhYVPLRz4PfJn3dBT2ReywRzun/O6n1a6Lnv+3MsDksTZOacT7NsfD/AZLVbrd3ob/YlNKR2s5+8qDTAzg26G2lGllzUDL1gelQccfKFf+AhDmNGBjvDYGOi/f37YkevOkwl3swKMBfUGtKFhpL/2k6ejNX6nu4aIPoTuM48KuVG5GYu5vXO7ezcw8S6bpd/rhfs7bTjahBhWhdfNxaOUVWWTsUku768M5iVTHj+8k136z36A0HQBxb1z/PF0quBeSq6zN1ihPsIH9TdYYyGpXcLzaTRcn10iFcISNqHWsH3/AC7N3WuDRX1/9dhceJ/9zRCbgwllUlTM96nVfK9DIpU5ZPnhsmJrHw4W0JB6K9TvI6C+eiuiDcjvLUim47P99wYUzJDwB45n1uJZHM8PIoldwvVpNDyfXQJKaM4ui7nb5TJ2t8GOwL2nkwcc8tt1E9HsTMpKaxSPI5KfN25XdeWuc3nMvZ1WR0hqE3JdSiXXhYikErsIJfHyhIBBwzv9Qj12MWBF3bWg81405fKx75qyf9aDvtMxIqYn3H5vfjJd5sS/pZX+5SrdRmw7DTLeVpFZg++yPRdn/uPLHByBt0JzKKTQIfVmqMvlhbrrLYgupDgSSL0Yhvu6jAax6EO2R6Viu78XSWwirlul4nlsEmBPJ5dv9orUxpBcXg9IehIgTKyVZbaHfHOBcyY1A56rz12em3dN3s7LvX06dJab/59J3s/5ub+AMrJmd1cVZOUXZBbYlzU/a2GvVjzC8Tn/XGwh2Um+nwgA0RRmzrZ06tilqbanr7zu0HPgSwQ/tOqnNLDNxOYggw6B3BTQ8UMEpA+lOkAPIwmQYuzvacgU8s1NqeFFGI3TVXRu8YnVxrBcVk/Rv0ozsFZFhQUJNs3dnR3Vlv7uqa5u55vO8GtZEp5Xo+FRBXzgvw5Af/hm6pGb52kuBmvB3QoelvFOiCGwLV83YhfTsbmJVJC3l4hdRynuKdiRmb229eKGVN+zup7ZvRcLDgYV2jR21gWVh+aQsfQPmaJ/bGDkZeIE/iG1zaTiHyclmrjUXyjRZIAZmpZibrxGsv/r5otXlxQfG/4BzfK4FXgVkZC66MRxgv3MYb7gOjOzI5agTf9TKlXYgmxg+xuGKusUVrhWrotUaIXECp46VGHSUnUSRB2TmFFIoUUNJnH1At3fKzkqxKTVI1bd3zCb5iY9TnqICh1OHR6nxmlcjL14kMbGd/8COmmGkFzeQNJTwM5wjLLCZydnoqG9PeC9t37XHN10ZFPd1ZvgsfM3q0e6R7uTw+2j7anN53lydHDlIFj81Ox7p7s6Jzomus7///FZ3cOPjzwOVt3II9Jl3tiixXTxOYbrvemGE+uPrW/8USkV2l8Cjjg9Vkje6SisLCHBJ7vmHFiyf6Io98EH7XmqWy4I5rKfPjxf+6BE+oC2VombRJl35DEdrK8sBgd4YosM4/MxmYyPxZQUDUfQ6YjyJVjZMR7vwbKyB+9OzwGYRo4lsJMtLd6zMkFRwoGimRMZ01KodNjvl45Ej1ZLomzzK49EwI0Kr7esK+a//7mmSBpABLPYprNWbqrraqsuYM0sE/B2pEbqs+63EHUKi7NJU54wGcw196+sct9rDUXBcpouwnxyOsg7cj2fa3E59MKngiUV9ACdqtSrS35u4xW8mZgiOXNvJBfJLDVyKKDVGT26p5EYbDYnmpSg5YTda3yj8eWtka0ntL/fN4IymiRe6NW1UNzfYzlCK+G1WryEhWNl5EWz2f2jcW7Om8/Zs9mWGj1UC6MVK1oNQEhz1mgNCfowGmHvRBsadDbtCtYODXYLz2OlGo7PPaMYacQwZIWxvNFuNTa0lWMh4U1bWCjy4ZuLCbOnKRIajf0AQhU1bfH3iIo2oKT5uhXmsMFsS577WktqISi0Qo5iUDIgrYb87Vxumg01Wu3eF0TDNq0+bEelaEkTh90YbrIEN7pMCo0LNhpwWKPATWDZxehqrVFRD2ccqffatY3MnZ6v8PzSmhPzzsAuh93P0GizG+slRw3MJkRRmLMAJyoiuMI9kd2RWxVV3rLqGBy3ful60SEqf+OdAZ97z/8U+er4mtaGNHgtQ+3VSWpgq7jaq1OrPcpbbYXFNX/eKJ0itd8Ca0iRQE3CFo0frM4fGUYnTrOccCBSijkkoNvpW5QVja+BZdL52XQ5q1geJJdWrftZgBKOcv5B10/fbS7ym4yTXznAYxmQW3nWmbvrShFTVZQlXl1K1+UpiJJv+PwGuDjxpoYuvLcw9z9BdtZeR86Ozb1M/oeqMu7nngIxCG4/9vTyv7/jWF+SoHupoe2hCXAho/iRWxeceS9Zc1kDTGYTK+v2DmZ5wZc/Rn+2GCWY3z4xpnKWaR0OCA4Q4OkMCNEwYnpldlBohdkSFpy1dlgymSnXUrOif109yxf8TyYwUB6bnbGZydzCYA4xWQPAnH9/XXDuPU2jcZxvJJaCFzLclEUDkajHTaGQhrK4rKUnCktOlZbdWVK4pzRdQhQUwiUlcGEB8QbirlCq3BYEcVtUSk8FOJzB+nXmsGQyQ6EhQeyvq/sFgrflAgPpQSG7lhHVK7KCQusM42PmMIM5yHz125Js2Pbj4YyVQt0K9F9+od08EF4v2N6geq8y9SGMvg2bYzrCR/j0DdUJBEbe+lfwCSe1fKJzqvyC/vihvnu/4Lt/YWgoWp/diPr0ob9/P/8tzEnmMtjMZfLcrIfuuOqzm3Q4ahLBgvsjdEOr02dv1JYnzZAiHFWfbpO9UaQuLFQXFX71DShVsx7ec5VAjHo3YhD/fixcKGrbObRBZ0iFopoJsARPFKmo6fQDjKXPixnP07xe9H07SoBxMHnXZx1br8k+7NxybeE9kgL8FOxe9JD36mSYP2HOcwKifdJ18o4/u9Cqmvjas8jqbQ8vovQAlgUy7ZZUJtsC1gZq1p2lAHQ7IAkAEOAdJE/3WYHg7iD4oO5D97j4WDgiPhp7+2H1J+494sMBSnzEvVsKg+111TLYtVuaVCB1cu35pfpH17j4aCR8jLbbByBKzt97SxVe3tlpp+tIFrUsQqEMN1H86hO6D7U7l3eGVbfm8uXdMFwYuSxKsYCLcvmLv22KUksjtSxSi1xgmTRvQuZXfB68KImVuMhil5y/d54qvKyzE6GDaN2G+yLBqWAETNfdFwlMBSL3gQcDL375ioFtkzGDem/a8F4jDWDXZ+Vr8cs6BMkA61Ndey+7Lbv2X1ZfRiQPXAYXUtsD988CG1L/k2EfLPwl790RyI2q++xjK5FzjY3eHBtVmU2pI/beUbPurU85GEHKM2C95amoXA/XmvStKKZvjrcf1oYlZ12RHvpINmtWUaQ8pN5ZtWKN3hvepW9aAe0MhRrlj88uKMyL5nyycl9HMa4x+JzDs5v8mEFi5XERmZSH2fhg1lJTQqYNaMUse9P8BrTz+pJijpBf9rdVsWR8bN/vkr43/xjbv0rJKpRKMZ9AoQ3w5Q6FQIjglukoldfWypK+q1JGWDYTN6JLVIV37yfB9J9wTbm+wWrX19dAsO7FUm+GP0ORQWSsezxujoPiGBQqjYwThQ988JD2CodV/jS8fJXbYXTVUHGVk/XbCiz/LYQvEBdxmXcUwMudmURQba+OpH5Xudl/jujvIdXFiq1lLOjC9Lgbo+6FxsPMPe6jP3dWKnPxmCfzb+NDCnVbEwF3Lfas19XW6tZ5PLr1RhVFX4eG9dI6aV2Tk/qAUhY1Gn1/Ukq9IqyKX7bRX35VWKQ0IZC+AlUWlX63Fi14sj2il1cGVuPO9cEQvt48FLUGN0NBKI5AewaqFbpcwlqonLgLrxVB8cNxUW05ZOKuisM2S1KrrTbD2pRFLWblTcFmbfWjzndwWmV3ioo/OGTvthhWyJoOa3P2ZeecyVOBqrF1z3L9E5GVT4w8EZ4geDFu5Wrci6+uBE89xrslgXm89hneNcbu4HWqm6JF8eLicBG9kZ5aQPSDX/2/grqqp/xPEeX9vAdmpS1pes3i57u95F41qZARSoXMR8pUGr9M7lMo5YRf8WZJY7xy73XRHIkoSyTIEkmy8YPVVUM1qbesgeAmKhh/f28iNgRYefZ6foV1Ilx0Hdfop2M0Ir5V5XFkTmISvl0e7qppqYjxjj0WKfkfrtDov5AI6MN4ZiQn1WDSqMlaeddYb6AXrKWF1ifwky0t+Ml1iaC+Vuom0SD/G8O0jT6IKob9fsVICCnn3BR/G+I5POFa+dklpgump8d4XAF5vCD3RuEmN+XeDmsqkwqzqVKuidtTi9QfKJRmq277FerKsFhOxgHKCTJfXt1pftlf6//5KXgUHmm1jFp++mh5xyurQelnk77RFGSgl8hLSy6QoXswBKjVFHiljqKGqAClH7RrGAK9gNpGvTyR80ZOzuubZm9k63M+ys79cLNSbvYboKme3E3uumivKbCjKvZ379/dseTRKPjit9hfvX91x5PHIiBY4bvku6jBLmG0HUfJo2Ati2qlyJZnqGfAjuvMz2TXnX9nFb3jJ0rY+PcCsbWMfIudXTRl9Us5+AWwte8EVnUY23sQSxzBwEKaO9YJuv+dLfejcDC2QTCZTp3yF8y/yKg8kJwBqenJppuTW5fLHGK+W6HiuxwimQwTRVOl0I6YWIpxXhWJLnI479ytqSQC0D1gCSNy9CiKNGVNcdhfvQfT+n9bOsUWCC4G1wc/+upu5zIJCcZREfmpeqppGts7en2C6UQ/N3Jtk37uGdGUXy5r+0UvBi3TuycjvwDcntlQp37UmKzjH/TBKx+dqf9CJP/9pMPmr/b+sgvp/z9B9v0Kla/sLUG85Esu98uSuOA5bxm4i1f0/WRR8eT3RcXf31tcdO/3aQ6Xx+HwuMCnYKCV2mXLlyMO6fEPmCXaUXRZ5peljoQFzDMEoWAagf3F69F1227eUoM/IzMdIsQOvsWfBA454OSWQu8hQoFriw0lwA2QLSGwlD822i3W77Oqfpf19XuU1//r1LB/coCbWlJ/JmXoOsuDiK48nOjKvrJp+755l4b1zAWy0NcrxybDKlQZaathEyTfIDbyXWJTOpuG/TPBULTLW4hC3kkUsmxg7KeQO+FoG13vJdJ8fRH16oqdr4ddr7+V7n//Zcrd3ytza+n9PrivNpiuTZzB3SMV5zS4O1DN2a6fRgej75R5WE//f+OuVXbkZ/c/81IlU11lTIUou6KF/9mAhkVvlkGb3nfS4L6SoKdsDwQD7OSqTe8TTOjKZ+5h7x5xbjXmu7l71Dru0eu7x2zrHrtkpXHrA1kKFoP//yXCEviTLDWW6WS5sUI2VoKsIqsHrJlA4pdnK2tD72Da0syUi6vDlucJsozUSrejZR7BsiAvlZYF6vL2odvdonFITvsYxtwC83K8/LQYMO04pXbMz0s/rNxyFZc0Nnz5Lr1Hxg4usssjbkx9rCNmj4BYCvqLRfw3PPT9/eeCjR5sCtrDQv7nfrlWo/Dj/TTOF+fHyqPB6kEA/AOwDOirp5OTUbKedJGjlXo4T2l37pLsOzqmErkn+7r5AGQfk7imv+pWtKZm4lNRUu+cNs7gpzWVk9GkKbtF4vy5PlSQ9WqeKztvNJJMTW/tCMgFcoMcJV/guE9aQoAyYyE5AnKB3EgfFQh+LyEpA1mr7nfPgmwV0jPuH8DPJO6FK/xxPIYg/hMzQzOGP2EQBjA4V4vfeX4Ae5r93IJELgy8QfHDmi41DiJ2gzVI1FPBoJsBOVjUIAmlhpGgXvuSQbcFFUDoA4j7Lp59DeU+9sAnWcMQ5PDcS5KD3ScAuQntLU3mNDGpBIeCLVbblsazN4dfYuy9IwW2BYnzjX2JfYa6OiwZxgpBBp8k7bHH73bZ/DVSg5DQ4Fg23z7/DcjoHJ0E5HV2c6pzKunnlZ1NUyjqfNTwy5NEu0LW8uzdVdC9fepRWG8fewSnYWnrJZwqyu1zt2/GlJuOM6VuYUKgRn8wnbeocCXTP2sO9QHw7WMeVQD8ur6u702Ztou4cRRYEgEIGO9dJlhcOlP+Ly/Bt7u+eRtnaXJGWR/Erl3j22gtld3rnHG3opkSXqIoQRnOVKXvE5MDKSTrPkhAT6W51QYteJtld0nVIMn8daaBs6VPAteiMtqYoym/3LEMGPBm15NXgddTEov3GexxfrQOxGkV9oYxnEtpkJRERz3eeCFlcEAchIPtWCRZGUjQRLIVQv0QCERJsqp5NvJH28nsKfteiAWvRojXrhGbp8p1RkisUOaoGk/tFJHZJHRpyReS6+gTz/oa+lXwLCs1wB5inHxZuEKs+zEfOCYeP3X4Hc05K3jXnaA2PNvEvkG8quJcsVIquKXEbWENzIRgyAFHSIJISAZVX30yjzjm7FPLMCUkmUiQJo0VOWY2ZQzb/cXY7ufxpEYqOgI9TmDXrQ00gFw9m1qfyXxmFw5EZDk4VE0WqewI6OkvotykE4BD84WxfuX+bcfJTLr8R9Z9hTm6o1SVgMXxIO8yTBVPFnPJGColWnZX4Z6zSyqdFNc+fcfp+PTrT+HzTguFvyrZ/Nzpw3jGuWO51ZVppZKGUN/f9SSjECutXIKQnQJlpZPUS0yV5F1OvxFklWK3hRWQDoOgFdqgGabCWEhvOaoBqsrEPwdaDHPSnpUDD5j/+QZvBP4CA8BOeFkN+tJv5WWyDbVKmA6cNMlNQ0SX1tMTHAiyNKRjCrPZ0I0YsrWibUJ0wZ4jXo9iCeQQFpIq6VuC4udYXXoJBr41SzBJDF9Ch6co0CPSxfXxWEcRIJ1sUkodhHBwc+8JAAUIqSKcPNYOuHQ3zJjNyVBSaEws6oJWfbmUOWuMeGI1HUuPZQ6sIlApU8QaGBW4P1cwC7iSdpCyfXe9KV8Ox2uF6XHher7eMRtWrFmzIdQ+dEJ2gtoT3OEcbU5pQJV2WD7WLAi0b6Q2YyMTbXiZgFnUFU9bDPCm0BttTDE6AfrreMzcGG2ba8wvaFbojxauGotP+wz+ZEshOnNDY5U1JxDZEbFZr7mE0mOcpQFs7mIInFdiq1LbzGBHooy9jxyUu+CSyxw5cebiiquuuc41lPnvlldQuuGmSrfNtN0Obr5y52ELrHzHXVXuUfHhO2Kf+T9EdcCaec31VggXoVGkT6I0tWV8s2NKT/e16TAgc6FdfOZZyE742A6UYpAhhhpspWF2SvVNmnQZJsqUZTi1kUbIliNXni8OybfUMoamRtUS+HtWQBgtZCEbOchFHmqjDuqiXvoZZJhRxplkmlnm8RMkTJQ4iyyzyjqbbB2h0akr3CTZo+KQI326RMQ2o61mbZXTxtPGZCAwTjnTs8tuIbh4ChQJEOSMs/bYa5/9NtrkmOMYOGywTTDOZJNMMVqhD8Y4SisuxpoXKR3f/XCAJSsWZlujWHBkWJElT5Eyt9zzyDOvvFPlY5pQUz3w1EOPPKObiWmpWZpDReSuyTVWuZtCuchdsYI3XJ4LfafTlWp9kazTF7x7L6etohdE5l7JKyD6veQCU+8bMLdqurtlWcnc2kF6TPrisZTIjfrAvfSkr/2PyCDog1J9QEZlORIVORUXkITobAczIIESowgYG0pEjLZsym2qNCuT28UqJ8T565F6Q/dStNkfCOzywzFf6dm6n36l1rmhVGprV75Q0xRURTyAf54F000B8dYv+vrQ0/yHT7UeepGrkVVDF36s7NwNjDVp7ir9U9j//9g9FQA=) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}";
+
+// src/client/cuckoo.css
+var cuckoo_default2 = '/*\n * cuckoo \u7BA1\u7406\u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\n * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\n * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\n */\n\n.cuckoo-root {\n  width: 100%;\n  height: 100%;\n  display: block;\n  overflow: hidden;\n}\n\n/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\n.cuckoo-root > .astryx-app-shell {\n  width: 100%;\n  height: 100% !important;\n  max-height: 100% !important;\n  max-width: none;\n  overflow: hidden;\n}\n\n.cuckoo-root .astryx-layout {\n  width: 100%;\n  max-width: none;\n}\n\n/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\n.cuckoo-root .astryx-layout-content {\n  padding-bottom: var(--spacing-10);\n}\n\n.cuckoo-root .cuckoo-column {\n  width: 100%;\n  max-width: var(--cuckoo-content-max);\n  margin-inline: auto;\n  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\n     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\n  padding-inline: var(--spacing-3);\n  box-sizing: border-box;\n}\n\n/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\n  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\n.cuckoo-root .cuckoo-column .astryx-section {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 100%;\n}\n\n/* \u54C1\u724C\u5757 */\n.cuckoo-root .cuckoo-brand {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--cuckoo-mark-size);\n  height: var(--cuckoo-mark-size);\n  flex: none;\n  border-radius: var(--radius-element);\n  background: var(--color-accent);\n  color: var(--color-on-accent);\n}\n\n.cuckoo-root .cuckoo-brand svg {\n  width: 60%;\n  height: 60%;\n}\n\n/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\n.cuckoo-root .cuckoo-aside {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  padding: var(--spacing-3);\n  margin: 0 var(--spacing-2) var(--spacing-3);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-element);\n  background: var(--cuckoo-surface-raised);\n}\n\n/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\n.cuckoo-root .cuckoo-page-head {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: var(--spacing-4);\n  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\n}\n\n.cuckoo-root .cuckoo-page-head-text {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  min-width: 0;\n  max-width: 62ch;\n}\n\n.cuckoo-root .cuckoo-page-head-actions {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n}\n\n/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\n.cuckoo-root .cuckoo-live {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  padding: var(--spacing-1) var(--spacing-3);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-full);\n  background: var(--cuckoo-surface-raised);\n  color: var(--color-text-secondary);\n  max-width: 100%;\n}\n\n.cuckoo-root .cuckoo-live .astryx-status-dot {\n  flex: none;\n}\n\n/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\n.cuckoo-root .cuckoo-rows .astryx-item {\n  padding-inline: var(--spacing-2);\n}\n\n.cuckoo-root .cuckoo-rows .astryx-item:hover {\n  background: var(--color-background-muted);\n}\n\n/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\n.cuckoo-root .cuckoo-section-head {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--spacing-3);\n}\n\n.cuckoo-root .cuckoo-section-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  width: var(--cuckoo-mark-size-sm);\n  height: var(--cuckoo-mark-size-sm);\n  border-radius: var(--radius-element);\n  background: var(--color-accent-muted);\n  color: var(--cuckoo-on-plum-soft);\n}\n\n.cuckoo-root .cuckoo-section-head-text {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  flex: 1 1 16rem;\n  min-width: 0;\n}\n\n/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\n.cuckoo-root .astryx-clickable-card.cuckoo-provider {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--cuckoo-surface-raised);\n}\n\n/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\n.cuckoo-root .astryx-clickable-card.cuckoo-sample {\n  display: block;\n  width: 100%;\n  height: 100%;\n  background: var(--cuckoo-surface-raised);\n}\n\n/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\n.cuckoo-root .cuckoo-mark {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--cuckoo-mark-size);\n  height: var(--cuckoo-mark-size);\n  flex: none;\n  border-radius: var(--radius-container);\n  background: var(--cuckoo-mark-plum-bg);\n  color: var(--cuckoo-mark-plum-fg);\n}\n\n.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\n  background: var(--cuckoo-mark-bohrium-bg);\n  color: var(--cuckoo-mark-bohrium-fg);\n}\n\n.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\n  background: var(--cuckoo-mark-sensenova-bg);\n  color: var(--cuckoo-mark-sensenova-fg);\n}\n\n.cuckoo-root .cuckoo-mark[data-size="sm"] {\n  width: var(--cuckoo-mark-size-sm);\n  height: var(--cuckoo-mark-size-sm);\n  border-radius: var(--radius-element);\n}\n\n.cuckoo-root .cuckoo-mark svg {\n  width: 50%;\n  height: 50%;\n}\n\n/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\n.cuckoo-root .cuckoo-provider-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--spacing-3);\n  padding-top: var(--spacing-4);\n  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\n}\n\n/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\n.cuckoo-root .cuckoo-arrow {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--spacing-8);\n  height: var(--spacing-8);\n  flex: none;\n  border-radius: var(--radius-full);\n  background: var(--color-accent-muted);\n  color: var(--cuckoo-on-plum-soft);\n  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\n}\n\n.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\n  transform: translateX(var(--spacing-1));\n}\n\n/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\n.cuckoo-root .cuckoo-back {\n  display: flex;\n  align-items: center;\n  padding-top: var(--spacing-1);\n}\n\n/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\n.cuckoo-root .cuckoo-hero {\n  display: flex;\n  align-items: flex-start;\n  gap: var(--spacing-4);\n  flex-wrap: wrap;\n}\n\n.cuckoo-root .cuckoo-hero-text {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-2);\n  flex: 1 1 20rem;\n  min-width: 0;\n  max-width: 68ch;\n}\n\n/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\n.cuckoo-root .cuckoo-actions {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n}\n\n/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\n.cuckoo-root .cuckoo-form-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\n  gap: var(--spacing-4);\n  align-items: end;\n}\n\n.cuckoo-root .cuckoo-form-grid .astryx-text-input,\n.cuckoo-root .cuckoo-form-grid > * {\n  min-width: 0;\n}\n\n.cuckoo-root .cuckoo-field {\n  width: 100%;\n  max-width: var(--cuckoo-field-max);\n}\n\n.cuckoo-root .cuckoo-stat {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-1);\n  padding: var(--spacing-4);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-container);\n  background: var(--color-background-muted);\n}\n\n.cuckoo-root .cuckoo-stat-value {\n  font-variant-numeric: tabular-nums;\n  overflow-wrap: anywhere;\n}\n\n.cuckoo-root .cuckoo-preview {\n  width: 100%;\n  height: var(--cuckoo-preview-height);\n  display: block;\n  border-radius: var(--radius-element);\n  border: var(--border-width) solid var(--cuckoo-line-subtle);\n  background: var(--color-background-surface);\n  pointer-events: none;\n}\n\n.cuckoo-root .cuckoo-preview-lg {\n  width: 100%;\n  height: var(--cuckoo-preview-height-lg);\n  display: block;\n  border-radius: var(--radius-element);\n  border: var(--border-width) solid var(--color-border);\n  background: var(--color-background-surface);\n}\n\n/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\n.cuckoo-root .cuckoo-prompt-area {\n  width: 100%;\n  max-width: 56rem;\n}\n\n/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\n.cuckoo-root .cuckoo-row-controls {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n  justify-content: flex-end;\n}\n\n/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\n.cuckoo-root .cuckoo-choice-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-2);\n  align-items: stretch;\n}\n\n/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\n.cuckoo-root .cuckoo-provider-block {\n  display: flex;\n  flex-direction: column;\n  gap: var(--spacing-3);\n  padding: var(--spacing-4);\n  border: var(--border-width) solid var(--color-border);\n  border-radius: var(--radius-container);\n  background: var(--cuckoo-wash);\n}\n\n/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\n.cuckoo-root .cuckoo-dialog-actions {\n  display: flex;\n  align-items: center;\n  gap: var(--spacing-2);\n  flex-wrap: wrap;\n}\n\n/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\n.cuckoo-root button:focus-visible,\n.cuckoo-root a:focus-visible,\n.cuckoo-root input:focus-visible,\n.cuckoo-root textarea:focus-visible,\n.cuckoo-root [tabindex]:focus-visible {\n  outline: 2px solid var(--focus-outline-color);\n  outline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\n    transform: none;\n  }\n  .cuckoo-root .astryx-clickable-card {\n    transition-duration: 1ms;\n  }\n}\n';
+
+// src/client/icons.tsx
+var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+function CuckooBirdIcon(props2) {
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+    "svg",
+    {
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 1.6,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+      focusable: "false",
+      ...props2,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M4 14c0-4 3.6-6.5 7.5-6.5 2 0 3.6.6 4.6 1.6" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M16.1 9.1 21 7l-1.6 4.2c.2 4.2-3 7.3-7.4 7.3-4.2 0-7-2.4-7-5.5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: "15.6", cy: "10.4", r: "0.9", fill: "currentColor", stroke: "none" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M9 20.5 8 22M13 20.5 12.4 22" })
+      ]
+    }
+  );
+}
+
 // src/client/CuckooPage.tsx
-var import_react126 = __toESM(require_react19(), 1);
+var import_react128 = __toESM(require_react19(), 1);
 
 // node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 var import_react71 = __toESM(require_react19(), 1);
@@ -59883,7 +60655,7 @@ var sectionPaddingPropagationStyles = {
 };
 
 // node_modules/@astryxdesign/core/dist/Layout/Layout.js
-var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 function supportsInternalContentWidthAlignment(width) {
   if (width == null || typeof width === "number") {
     return true;
@@ -59994,7 +60766,7 @@ function AreaProvider({
   if (children == null) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(LayoutAreaContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LayoutAreaContext, {
     value: area,
     children
   });
@@ -60038,41 +60810,41 @@ function Layout({
     hasStart,
     hasEnd
   }), [hasHeader, hasFooter, hasStart, hasEnd]);
-  const tree = /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(LayoutSlotsContext, {
+  const tree = /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LayoutSlotsContext, {
     value: slotsValue,
-    children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", {
       ...restProps,
       ref,
       ...mergeProps(themeProps("layout", {
         height
       }), props(styles.layoutOuter, isFill ? styles.fill : styles.auto, xstyle), className, style),
-      children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", {
+      children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", {
         ...props(_temp2, styles.layoutInner, ...stack({
           direction: "vertical"
         }), isFill ? styles.fill : styles.auto, padding === 0 && styles.fullBleed, padding != null && layoutPaddingOuterXVarStyles[padding], padding != null && layoutPaddingOuterYVarStyles[padding], contentWidth != null && dynamicStyles.contentWidthVar(contentWidth), usesInternalContentWidth && dynamicStyles.contentAlignmentWidthVar(contentWidth)),
-        children: [/* @__PURE__ */ (0, import_jsx_runtime4.jsx)(AreaProvider, {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime5.jsx)(AreaProvider, {
           area: "header",
           children: header
-        }), /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", {
           ...props(...stack({
             direction: "horizontal"
           }), styles.middle, contentWidth != null && (!usesInternalContentWidth || hasBothPanels) && dynamicStyles.contentWidth(contentWidth), usesInternalContentWidth && !hasBothPanels && styles.middleQuery, usesInternalContentWidth && hasSinglePanel && styles.singlePanelMiddle, usesInternalContentWidth && hasStart && !hasEnd && styles.singleStartPanel, usesInternalContentWidth && !hasStart && hasEnd && styles.singleEndPanel),
-          children: [/* @__PURE__ */ (0, import_jsx_runtime4.jsx)(AreaProvider, {
+          children: [/* @__PURE__ */ (0, import_jsx_runtime5.jsx)(AreaProvider, {
             area: "start",
             children: start
-          }), /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", {
+          }), /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", {
             ...props(...stackItem({
               size: "fill"
             }), usesInternalContentWidth && !hasStart && !hasEnd && styles.singleColumnContent),
-            children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(AreaProvider, {
+            children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(AreaProvider, {
               area: "content",
               children: resolvedContent
             })
-          }), /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(AreaProvider, {
+          }), /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(AreaProvider, {
             area: "end",
             children: end
           })]
-        }), /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(AreaProvider, {
+        }), /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(AreaProvider, {
           area: "footer",
           children: footer
         })]
@@ -60080,7 +60852,7 @@ function Layout({
     })
   });
   if (dividerCtxValue != null) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(LayoutDividerContext, {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(LayoutDividerContext, {
       value: dividerCtxValue,
       children: tree
     });
@@ -60114,7 +60886,7 @@ var containerBlockBleedStyles = {
 };
 
 // node_modules/@astryxdesign/core/dist/Layout/LayoutHeader.js
-var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
 var styles2 = {
   header: {
     kmuXW: "x2lah0s",
@@ -60178,7 +60950,7 @@ function LayoutHeader({
   const container2 = (0, import_react13.use)(LayoutContainerContext);
   const resolvedHasDivider = hasDivider ?? dividerCtx?.defaultHasDividers ?? false;
   const isZeroPadding = padding === 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", {
     ref,
     role,
     "aria-label": label,
@@ -60187,7 +60959,7 @@ function LayoutHeader({
     }), props(layoutHeaderMarker, styles2.header, dynamicStyles2.sizing(height ?? null), resolvedHasDivider && styles2.divider, xstyle), className, style),
     ...props2,
     "data-divider": resolvedHasDivider || void 0,
-    children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", {
       ...props(
         styles2.inner,
         isZeroPadding && styles2.fullBleed,
@@ -60441,18 +61213,6 @@ function characterCount(str) {
     return 0;
   }
   return splitCharacters(str).length;
-}
-function firstCharacter(str) {
-  if (characterSegmenter) {
-    const unit = str.charCodeAt(0);
-    if (unit < 768 && unit !== 13 && (str.length === 1 || str.charCodeAt(1) < 768)) {
-      return str[0];
-    }
-    const first = characterSegmenter.segment(str)[Symbol.iterator]().next();
-    return first.done ? "" : first.value.segment;
-  }
-  const codePoint = str.codePointAt(0);
-  return codePoint == null ? "" : String.fromCodePoint(codePoint);
 }
 
 // node_modules/@astryxdesign/core/dist/utils/index.js
@@ -61446,11 +62206,11 @@ function settledOffset(keyframes) {
   if (last == null) {
     return null;
   }
-  const styles46 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
+  const styles48 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
   let from = null;
   for (let index = keyframes.length - 2; index >= 0; index -= 1) {
     const frame2 = keyframes[index];
-    if (!styles46.every((key) => isNearEnd(frame2[key], last[key]))) {
+    if (!styles48.every((key) => isNearEnd(frame2[key], last[key]))) {
       break;
     }
     from = frame2.offset ?? index / (keyframes.length - 1);
@@ -64773,7 +65533,7 @@ function useFocusLeavingChange(value, note, move2) {
 
 // node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
 init_themeProps();
-var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
 var styles3 = {
   panel: {
     kB7OPa: "x9f619",
@@ -64935,7 +65695,7 @@ function LayoutPanel({
   const mergedRef = useMergedRefs(ref, region.ref, elementRef);
   const dividerStyle = isStartPanel ? styles3.dividerEnd : isEndPanel ? styles3.dividerStart : null;
   const collapseStyle = isStartPanel ? styles3.collapseEnd : isEndPanel ? styles3.collapseStart : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", {
     ref: mergedRef,
     role: region.role,
     "aria-label": region["aria-label"],
@@ -64964,10 +65724,10 @@ function LayoutPanel({
       inert: true,
       "aria-hidden": true
     } : {},
-    children: [/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(LayoutChangeSnapshot, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LayoutChangeSnapshot, {
       value: isZeroWidth,
       onBeforeChange: tellBeforeChange
-    }), /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(LayoutChangeSnapshot, {
+    }), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LayoutChangeSnapshot, {
       value: isRegionCollapsed,
       onBeforeChange: noteFocusBeforeCollapse
     }), children]
@@ -64983,7 +65743,7 @@ init_tokens_stylex();
 init_useMergedRefs();
 init_mergeProps();
 init_themeProps();
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
 var styles4 = {
   content: {
     kB7OPa: "x9f619",
@@ -65079,7 +65839,7 @@ function LayoutContent({
   });
   const container2 = (0, import_react23.use)(LayoutContainerContext);
   const mergedRef = useMergedRefs(ref, region.ref);
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", {
     ref: mergedRef,
     role: region.role,
     "aria-label": region["aria-label"],
@@ -65149,7 +65909,7 @@ var english5 = {
 var MobileNavToggle_generated_default = english5;
 
 // node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
-var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(MobileNavToggle_generated_default);
 var drawerModule = createModuleLoader(async () => Promise.resolve().then(() => (init_MobileNav(), MobileNav_exports)));
 var drawerListeners = sharedState("MobileNav/MobileNavToggle/drawerListeners", 2, () => /* @__PURE__ */ new Set());
@@ -65203,7 +65963,7 @@ function MobileNavDrawerLoad({
   children
 }) {
   const drawer = useLoadedDrawer(true);
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(LoadedDrawerContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LoadedDrawerContext, {
     value: drawer,
     children
   });
@@ -65233,11 +65993,11 @@ function MobileNavDrawer(props2) {
     };
   }, [isOpen, Drawer, props2.onOpenChange, closeMobileNav]);
   if (Drawer != null) {
-    return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Drawer, {
+    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Drawer, {
       ...props2
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("dialog", {
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dialog", {
     id: mobileNavId,
     "data-testid": props2["data-testid"]
   });
@@ -65265,12 +66025,12 @@ function MobileNavToggle({
   if (!isMobile || !isMobileNavEnabled) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, {
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Button, {
     ...rest,
     ref,
     variant: "ghost",
     label,
-    icon: children ?? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon2, {
+    icon: children ?? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Icon2, {
       icon: "menu",
       color: "inherit"
     }),
@@ -65689,18 +66449,18 @@ var AppShell_generated_default = english7;
 
 // node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_reducedMotion_stylex();
-var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(AppShell_generated_default);
 var HasActivity = typeof import_react71.default.Activity !== "undefined";
 var ActivityWrapper = HasActivity ? ({
   mode,
   children
-}) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_react71.default.Activity, {
+}) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_react71.default.Activity, {
   mode,
   children
 }) : ({
   children
-}) => /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_jsx_runtime23.Fragment, {
+}) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_jsx_runtime24.Fragment, {
   children
 });
 var ACTIVITY_HIDE_BUFFER_MS = 50;
@@ -66007,43 +66767,43 @@ function AppShell({
   }), [isBelowBreakpoint, isMobileNavOpen, mobileNavId, setMobileNavOpen, mobileNavEnabled, mobileNavHasToggle]);
   const mobileContentValue = hasSideNav && mobileNavHasToggle ? (
     // eslint-disable-next-line @eslint-react/no-unstable-context-value -- context transports ReactNode; instability is inherent
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(SideNavRenderContext, {
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(SideNavRenderContext, {
       value: "drawer-content",
       children: sideNav
     })
   ) : null;
   const drawerMobileContentValue = hasSideNav ? (
     // eslint-disable-next-line @eslint-react/no-unstable-context-value -- context transports ReactNode; instability is inherent
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(SideNavRenderContext, {
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(SideNavRenderContext, {
       value: "drawer-content",
       children: sideNav
     })
   ) : null;
   const topNavTakesMobileBar = !mobileNavDisabled && mobileNavReactNode == null;
   const unreadTopNavRegion = !isBelowBreakpoint && topNavTakesMobileBar && unreadPoint != null ? UNREAD_STYLES[unreadPoint].topNavRegion : null;
-  const topNavContent = hasTopNav ? isBelowBreakpoint && topNavTakesMobileBar ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(TopNavMobileContentContext, {
+  const topNavContent = hasTopNav ? isBelowBreakpoint && topNavTakesMobileBar ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(TopNavMobileContentContext, {
     value: mobileContentValue,
-    children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(TopNavRenderContext, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(TopNavRenderContext, {
       value: "mobile-bar",
       children: topNav
     })
   }) : (
     // Always present on this branch, so reading the window keeps the bar
     // mounted.
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(TopNavUnreadRegionContext, {
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(TopNavUnreadRegionContext, {
       value: unreadTopNavRegion,
       children: topNav
     })
   ) : null;
-  const headerInner = hasTopNav || hasBanner ? /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(LayoutHeader, {
+  const headerInner = hasTopNav || hasBanner ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(LayoutHeader, {
     padding: 0,
     hasDivider: navHasDividers && hasTopNav,
-    children: [hasBanner && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", {
+    children: [hasBanner && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", {
       ...props(styles12.banner, navAreaStyle),
       children: banner
     }), hasTopNav && topNavContent]
   }) : void 0;
-  const headerContent = isRenderable(headerInner) ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", {
+  const headerContent = isRenderable(headerInner) ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", {
     ref: headerRef,
     role: "banner",
     ...mergeProps(themeProps("app-shell-header", {
@@ -66162,7 +66922,7 @@ function AppShell({
       });
     }
   }), [contentLayout]);
-  const sideNavPanel = showSideNavInline ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutPanel, {
+  const sideNavPanel = showSideNavInline ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LayoutPanel, {
     ref: railRef,
     padding: 0,
     hasDivider: navHasDividers,
@@ -66171,12 +66931,12 @@ function AppShell({
       variant
     }),
     xstyle: [navAreaStyle, isAuto && stickyBgStyle, isAuto && styles12.panelAutoFill, unreadStyles?.sideNav],
-    children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(SideNavShellContext, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(SideNavShellContext, {
       value: sideNavShell,
       children: sideNav
     })
   }) : void 0;
-  const sideNavContent = sideNavPanel != null && isAuto ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", {
+  const sideNavContent = sideNavPanel != null && isAuto ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", {
     ...{
       className: "x2lah0s x7giv3 x7wzq59 xht72ud xpa73km x78zum5 xdt5ytf"
     },
@@ -66250,7 +67010,7 @@ function AppShell({
     };
   }, [isMainScrollRegion]);
   const drawsMainFocusRing = isTabFocus;
-  const mainInner = /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutContent, {
+  const mainInner = /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LayoutContent, {
     ref: mainRefs,
     padding: contentPadding ?? 0,
     role: "main",
@@ -66259,12 +67019,12 @@ function AppShell({
     isScrollable: isFill,
     onBlur: handleMainBlur,
     xstyle: [contentAreaStyle, drawsMainFocusRing && shouldElevateWithCorner && styles12.mainElevatedCorner, drawsMainFocusRing ? [focusOutlineStyles.focusVisible, styles12.mainScrollRegionInset] : styles12.mainFocusTarget, styles12.mainSafeAreaEnd],
-    children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(AppShellNestingContext, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(AppShellNestingContext, {
       value: true,
       children
     })
   });
-  const mainContent = /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", {
+  const mainContent = /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", {
     ...{
       0: {
         className: "xjp7ctv"
@@ -66273,13 +67033,13 @@ function AppShell({
         className: "x1n2onr6 x78zum5 x98rzlu x2lwn1j x5yr21d"
       }
     }[!!shouldElevateWithCorner << 0],
-    children: [shouldElevateWithCorner && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", {
+    children: [shouldElevateWithCorner && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", {
       ref: backdropRef,
       ...props(styles12.elevatedBackdrop, unreadStyles?.corner)
     }), mainInner]
   });
   const shouldShowAutoToggle = !mobileNavDisabled && mobileNavHasToggle && isBelowBreakpoint;
-  const autoMobileTopBar = shouldShowAutoToggle && !hasTopNav && hasSideNav ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", {
+  const autoMobileTopBar = shouldShowAutoToggle && !hasTopNav && hasSideNav ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", {
     // Banner landmark for the mobile top bar, so the sidenav-only layout
     // exposes the same landmark structure as the topNav one. Only when
     // there is no headerContent: a banner slot with no topNav renders both,
@@ -66296,26 +67056,26 @@ function AppShell({
       headerContent == null && styles12.headerSafeAreaTop,
       isAuto && headerContent != null && styles12.headerStickyBelowTopInset
     )),
-    children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutHeader, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LayoutHeader, {
       padding: 0,
       hasDivider: navHasDividers,
-      children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", {
+      children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", {
         ...{
           className: "x78zum5 x6s0dn4 x1k15mir xf314gf"
         },
         role: "navigation",
         "aria-label": t("@astryx.appShell.mobileNavigation"),
-        children: [/* @__PURE__ */ (0, import_jsx_runtime23.jsx)(SideNavRenderContext, {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime24.jsx)(SideNavRenderContext, {
           value: "topbar",
           children: sideNav
-        }), /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(MobileNavToggle, {})]
+        }), /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MobileNavToggle, {})]
       })
     })
   }) : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(AppShellMobileContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(AppShellMobileContext, {
     value: mobileContextValue,
-    children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(MobileNavDrawerLoad, {
-      children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MobileNavDrawerLoad, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", {
         ...rest,
         ref: useMergedRefs(ref, shellRef),
         "data-testid": dataTestId,
@@ -66330,36 +67090,36 @@ function AppShell({
           isFill ? styles12.rootFill : styles12.rootAuto,
           xstyle
         ), className, style),
-        children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutAreaContext, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LayoutAreaContext, {
           value: null,
-          children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutSlotsContext, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LayoutSlotsContext, {
             value: DEFAULT_LAYOUT_SLOTS,
-            children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LayoutDividerContext, {
+            children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LayoutDividerContext, {
               value: null,
-              children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(LayoutContainerContext, {
+              children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(LayoutContainerContext, {
                 value: null,
-                children: [/* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", {
+                children: [/* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", {
                   href: `#${mainContentId}`,
                   onClick: handleSkipLinkClick,
                   ...focusOutlineProps.focusVisible(styles12.skipLink),
                   "data-testid": "skip-to-content",
                   children: t("@astryx.appShell.skipToContent")
-                }), /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Layout, {
+                }), /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Layout, {
                   height,
                   padding: 0,
-                  header: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, {
+                  header: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, {
                     children: [headerContent, autoMobileTopBar]
                   }),
                   start: sideNavContent,
                   content: mainContent
-                }), shouldRenderMobileNavReactNode && mobileNavReactNode, shouldRenderConfigContent && mobileNavConfigContent, isBelowBreakpoint && !mobileNavDisabled && mobileNavReactNode == null && !mobileNavConfigContent && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(ActivityWrapper, {
+                }), shouldRenderMobileNavReactNode && mobileNavReactNode, shouldRenderConfigContent && mobileNavConfigContent, isBelowBreakpoint && !mobileNavDisabled && mobileNavReactNode == null && !mobileNavConfigContent && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(ActivityWrapper, {
                   mode: isMobileNavActivityVisible ? "visible" : "hidden",
-                  children: [hasSideNav && !hasTopNav && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(SideNavRenderContext, {
+                  children: [hasSideNav && !hasTopNav && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(SideNavRenderContext, {
                     value: "drawer",
                     children: sideNav
-                  }), hasTopNav && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(TopNavMobileContentContext, {
+                  }), hasTopNav && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(TopNavMobileContentContext, {
                     value: drawerMobileContentValue,
-                    children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(TopNavRenderContext, {
+                    children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(TopNavRenderContext, {
                       value: "drawer",
                       children: topNav
                     })
@@ -66449,7 +67209,7 @@ var SideNavCollapseButton_generated_default = english8;
 // node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
-var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNavCollapseButton_generated_default);
 var styles13 = {
   chevronMirror: {
@@ -66499,7 +67259,7 @@ function SideNavCollapseButton({
   if (!isCollapsible || isMobile) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Button, {
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Button, {
     ref: mergedRef,
     label: label ?? (isCollapsed ? t("@astryx.sideNavCollapseButton.expandSidebar") : t("@astryx.sideNavCollapseButton.collapseSidebar")),
     variant: "ghost",
@@ -66512,9 +67272,9 @@ function SideNavCollapseButton({
     // into) the state rotation: both are `transform`, so on a single
     // element one would overwrite the other and the chevron would stop
     // mirroring under RTL. See utils/rtlStyles.ts.
-    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", {
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", {
       ...props(styles13.chevronMirror, rtlStyles.mirror),
-      children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Icon2, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Icon2, {
         icon: "chevronLeft",
         size: "sm",
         color: "inherit",
@@ -66588,7 +67348,7 @@ var ResizeHandle_generated_default = english9;
 // node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
-var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(ResizeHandle_generated_default);
 function resolveEffectiveSide(pillPlacement, isReversed, isCollapsed) {
   if (pillPlacement !== "auto") {
@@ -66796,7 +67556,7 @@ var styles14 = {
     $$css: true
   }
 };
-var _temp6 = {
+var _temp7 = {
   kzqmXN: "x5lhr3w",
   "$$css": true
 };
@@ -66815,7 +67575,7 @@ var _temp43 = {
   "$$css": true
 };
 var dynamicStyles6 = {
-  hitAreaLengthX: (pane) => [_temp6, {
+  hitAreaLengthX: (pane) => [_temp7, {
     "--x-width": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(`min(${spacingVars["--spacing-4"]}, ${pane}px)`)
   }],
   hitAreaLengthY: (pane) => [_temp23, {
@@ -66988,7 +67748,7 @@ function ResizeHandle({
       }
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", {
     ref: useMergedRefs(ref, handleRef, registryRef, modalityRef),
     role: "separator",
     ...aria,
@@ -67016,10 +67776,10 @@ function ResizeHandle({
         gesture?.keyDown(e);
       }
     },
-    children: [/* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
       ...props(styles14.hitArea, isHorizontal ? styles14.hitAreaHorizontal : styles14.hitAreaVertical, isHorizontal ? rtlStyles.centerInline("0px") : styles14.hitAreaCenteredY, isOverlay && (isHorizontal ? styles14.hitAreaWithinHandleX : styles14.hitAreaWithinHandleY), !isOverlay && paneLength != null && (isHorizontal ? dynamicStyles6.hitAreaLengthX(paneLength) : dynamicStyles6.hitAreaLengthY(paneLength)), isDisabled && styles14.disabled),
       ...grabHandlers
-    }), children ?? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", {
+    }), children ?? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
       ...mergeProps(themeProps("resize-handle-pill"), props(styles14.pill, isHorizontal ? styles14.pillHorizontal : styles14.pillVertical, effectiveSide === "center" ? rtlStyles.centerInline("-50%") : isHorizontal ? dynamicStyles6.pillOffsetX(effectiveSide === "start" ? -1 : 1) : dynamicStyles6.pillOffsetY(effectiveSide === "start" ? -1 : 1), isHorizontal ? styles14.pillGrabHorizontal : styles14.pillGrabVertical, isAlwaysVisible ? styles14.pillVisible : styles14.pillHidden, !isAlwaysVisible && effectiveSide !== "center" && (isHorizontal ? effectiveSide === "start" ? styles14.pillBridgeRight : styles14.pillBridgeLeft : effectiveSide === "start" ? styles14.pillBridgeDown : styles14.pillBridgeUp), isInteracting && !isDragging && styles14.pillHover, isDragging && styles14.pillActive, isDisabled && styles14.disabled)),
       ...grabHandlers
     })]
@@ -67048,7 +67808,7 @@ var SideNav_generated_default = english10;
 
 // node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
 init_isRenderable();
-var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNav_generated_default);
 var COLLAPSE_THRESHOLD = 160;
 function resolveCollapseConfig(collapsible, resizable) {
@@ -67354,16 +68114,16 @@ function SideNav({
   }, [handleRef]);
   const renderMode = useSideNavRenderMode();
   if (renderMode === "topbar") {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", {
       "data-testid": testId,
       ...mergeProps(themeProps("side-nav", {
         mode: "topbar"
       }), props(styles15.topbar, xstyle), className, style),
-      children: [header, /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
+      children: [header, /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
         ...{
           className: "x78zum5 x6s0dn4 xzye2dw xvc5jky"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(SizeProvider, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SizeProvider, {
           value: FOOTER_ICON_SIZE,
           children: footerIcons
         })
@@ -67372,22 +68132,22 @@ function SideNav({
   }
   const hasDrawerFooter = isRenderable(footer) || isRenderable(footerIcons);
   if (renderMode === "drawer") {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(MobileNavDrawer, {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(MobileNavDrawer, {
       header,
       "data-testid": testId,
       xstyle,
       className,
       style,
       ...props2,
-      children: [topContent, children, hasDrawerFooter && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", {
+      children: [topContent, children, hasDrawerFooter && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", {
         ...{
           className: "x78zum5 xdt5ytf xr1yuqi x1txdalj x1xye8es"
         },
-        children: [footer, isRenderable(footerIcons) && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
+        children: [footer, isRenderable(footerIcons) && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
           ...{
             className: "x78zum5 x6s0dn4 xzye2dw"
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(SizeProvider, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SizeProvider, {
             value: FOOTER_ICON_SIZE,
             children: footerIcons
           })
@@ -67396,16 +68156,16 @@ function SideNav({
     });
   }
   if (renderMode === "drawer-content") {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, {
-      children: [topContent, children, hasDrawerFooter && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, {
+      children: [topContent, children, hasDrawerFooter && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", {
         ...{
           className: "x78zum5 xdt5ytf xr1yuqi x1txdalj x1xye8es"
         },
-        children: [footer, isRenderable(footerIcons) && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
+        children: [footer, isRenderable(footerIcons) && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
           ...{
             className: "x78zum5 x6s0dn4 xzye2dw"
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(SizeProvider, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SizeProvider, {
             value: FOOTER_ICON_SIZE,
             children: footerIcons
           })
@@ -67420,7 +68180,7 @@ function SideNav({
     ...style ?? {},
     width: collapsed ? void 0 : region.size
   } : style;
-  const navElement = /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("nav", {
+  const navElement = /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("nav", {
     ref: mergedNavRef,
     role: "navigation",
     "aria-label": t("@astryx.sideNav.label"),
@@ -67430,7 +68190,7 @@ function SideNav({
     // After the spread: a wrapper forwarding `id={undefined}` must not erase
     // the id the resize handle's aria-controls points at.
     id: navId,
-    children: [hasStickyTop && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", {
+    children: [hasStickyTop && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", {
       ...{
         0: {
           className: "x78zum5 xdt5ytf x2lah0s x7wzq59 x13vifvy x1vjfegm xgcd1z6 x1xye8es x1wesfrj xf314gf x1txdalj"
@@ -67439,11 +68199,11 @@ function SideNav({
           className: "x78zum5 xdt5ytf x2lah0s x7wzq59 x13vifvy x1vjfegm xgcd1z6 x1xye8es x1wesfrj xf314gf x1txdalj x6s0dn4"
         }
       }[!!collapsed << 0],
-      children: [header, isRenderable(topContent) && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
+      children: [header, isRenderable(topContent) && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
         ...{},
         children: topContent
       })]
-    }), /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
+    }), /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
       ...{
         0: {
           className: "x98rzlu x1odjw0f x6ikm8r xf314gf x1xye8es x1wesfrj"
@@ -67471,7 +68231,7 @@ function SideNav({
         }
       }[!!collapsed << 2 | !!hasStickyTop << 1 | !!hasStickyBottom << 0],
       children
-    }), (hasStickyBottom || showCollapseButton) && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", {
+    }), (hasStickyBottom || showCollapseButton) && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", {
       ...{
         0: {
           className: "x78zum5 xdt5ytf x2lah0s xr1yuqi x7wzq59 x1ey2m1c xgcd1z6 x1txdalj xf314gf xfsso4q x1wesfrj"
@@ -67480,7 +68240,7 @@ function SideNav({
           className: "x78zum5 xdt5ytf x2lah0s xr1yuqi x7wzq59 x1ey2m1c xgcd1z6 x1txdalj xf314gf x1wesfrj xexx8yu x6s0dn4"
         }
       }[!!collapsed << 0],
-      children: [footer, (showCollapseButton || isRenderable(footerIcons)) && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", {
+      children: [footer, (showCollapseButton || isRenderable(footerIcons)) && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
         ...{
           0: {
             className: "x78zum5 x6s0dn4 xzye2dw"
@@ -67489,19 +68249,19 @@ function SideNav({
             className: "x78zum5 x6s0dn4 xzye2dw x3ieub6"
           }
         }[!!collapsed << 0],
-        children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(SizeProvider, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(SizeProvider, {
           value: FOOTER_ICON_SIZE,
-          children: [showCollapseButton && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(SideNavCollapseButton, {}), footerIcons]
+          children: [showCollapseButton && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SideNavCollapseButton, {}), footerIcons]
         })
       })]
     })]
   });
-  const rail = isResizable ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", {
+  const rail = isResizable ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", {
     ref: resizeWrapperRef,
     ...{
       className: "x1n2onr6 x78zum5 x2lah0s x5yr21d x7giv3"
     },
-    children: [navElement, showResizeHandle && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ResizeHandle, {
+    children: [navElement, showResizeHandle && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ResizeHandle, {
       "data-testid": "astryx-sidenav-resize-handle",
       direction: "horizontal",
       position: "overlay",
@@ -67513,16 +68273,16 @@ function SideNav({
       "aria-controls": navId
     })]
   }) : navElement;
-  const content = /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime26.jsx)(LayoutChangeSnapshot, {
+  const content = /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LayoutChangeSnapshot, {
       value: collapsed,
       onBeforeChange: beforeRailChange
     }), rail]
   });
   if (isCollapsible) {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(SideNavFocusTargetsContext, {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SideNavFocusTargetsContext, {
       value: focusTargets,
-      children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(SideNavCollapseContext, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SideNavCollapseContext, {
         value: collapseContext,
         children: content
       })
@@ -67657,7 +68417,7 @@ var english11 = {
 var usePopover_generated_default = english11;
 
 // node_modules/@astryxdesign/core/dist/Popover/usePopover.js
-var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(usePopover_generated_default);
 var FALLBACK_CLOSE_SELECTOR = "[data-astryx-popover-fallback-close]";
 function attemptFocus2(element) {
@@ -67676,8 +68436,8 @@ function focusFirstContentControl(container2) {
   }
   return false;
 }
-function surfaceEdgeProps(...styles46) {
-  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles46);
+function surfaceEdgeProps(...styles48) {
+  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles48);
 }
 var PRESS_SCALE_PROPERTY = "--_astryx-press-scale";
 var anchorHolds = sharedWeakMap("popover/use-popover/anchor-holds", 1);
@@ -68007,8 +68767,8 @@ function usePopoverImplementation(options = {}) {
   const render = (0, import_react77.useCallback)((children, props2) => {
     const surfaceProps = themeProps("popover");
     const surfaceClassName = surfaceTarget != null && surfaceTarget !== "popover" ? `${surfaceProps.className} ${stableClassName(surfaceTarget)}` : surfaceProps.className;
-    return layer.render(/* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LayerDepthProvider, {
-      children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", {
+    return layer.render(/* @__PURE__ */ (0, import_jsx_runtime28.jsx)(LayerDepthProvider, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", {
         ref: surfaceRefs,
         role: isDialogShown2 ? "dialog" : void 0,
         "aria-modal": isDialogShown2 && isModal ? true : void 0,
@@ -68019,10 +68779,10 @@ function usePopoverImplementation(options = {}) {
           ...surfaceProps,
           className: surfaceClassName
         }, (hasSurface ? surfaceEdgeProps : focusOutlineProps.focusVisible)(styles16.contentWrapper, hasSurface && styles16.surface, padding != null && paddingStyles[padding], xstyle), className, style),
-        children: [children, hasCloseButton && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
+        children: [children, hasCloseButton && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", {
           "data-astryx-popover-fallback-close": "",
           ...props(styles16.closeButtonWrapper, rtlStyles.centerInline("100%")),
-          children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Button, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Button, {
             variant: "secondary",
             label: closeButtonLabel,
             onClick: layer.hide
@@ -68148,7 +68908,7 @@ var english12 = {
 var Link_generated_default = english12;
 
 // node_modules/@astryxdesign/core/dist/Link/Link.js
-var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Link_generated_default);
 var styles17 = {
   base: {
@@ -68300,8 +69060,8 @@ function Link({
     color
   });
   const labelColor = color in linkColorStyles ? "inherit" : color;
-  const sharedContent = /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Text, {
+  const sharedContent = /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Text, {
       ref: contentRef,
       type,
       size,
@@ -68311,20 +69071,20 @@ function Link({
       maxLines,
       xstyle: styles17.label,
       children
-    }), isExternalWithIcon && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, {
-      children: [/* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Icon2, {
+    }), isExternalWithIcon && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon2, {
         icon: "externalLink",
         size: "xsm",
         color: "inherit",
         xstyle: isInClampedText && styles17.externalIconInClampedText
-      }), /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(VisuallyHidden, {
+      }), /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(VisuallyHidden, {
         children: newTabLabel
       })]
     })]
   });
   let linkElement;
   if (renderAsButton) {
-    linkElement = /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", {
+    linkElement = /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", {
       ref,
       type: "button",
       onClick,
@@ -68351,7 +69111,7 @@ function Link({
       children: sharedContent
     });
   } else if (isDisabled) {
-    linkElement = /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("a", {
+    linkElement = /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("a", {
       ref,
       "aria-label": label || void 0,
       ...mergeProps(themeProps("link", {
@@ -68364,7 +69124,7 @@ function Link({
       children: sharedContent
     });
   } else {
-    linkElement = /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(LinkComponent, {
+    linkElement = /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LinkComponent, {
       ref,
       href,
       target,
@@ -68383,7 +69143,7 @@ function Link({
     });
   }
   if (tooltip) {
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Tooltip, {
+    return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Tooltip, {
       content: tooltip,
       placement: "above",
       children: linkElement
@@ -70660,7 +71420,7 @@ var SideNavHeading_generated_default = english13;
 
 // node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_isRenderable();
-var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNavHeading_generated_default);
 var HEADING_MENU_ITEM_SELECTOR = '[role="menuitem"]:not([aria-disabled="true"])';
 var OVERLAP_HEADING_INSET = `(${spacingVars["--spacing-1"]} + ${spacingVars["--spacing-1"]})`;
@@ -70968,7 +71728,7 @@ function SideNavHeading({
     return null;
   }
   if (isCollapsed) {
-    const collapsedIcon = /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+    const collapsedIcon = /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
       ...{
         className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
       },
@@ -70976,7 +71736,7 @@ function SideNavHeading({
     });
     let collapsedElement;
     if (headingHref) {
-      collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LinkComponent, {
+      collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LinkComponent, {
         ...props2,
         ref: collapsedSetRef,
         href: headingHref,
@@ -70989,8 +71749,8 @@ function SideNavHeading({
         children: collapsedIcon
       });
     } else if (menu) {
-      collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, {
-        children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", {
+      collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", {
           ...props2,
           ref: collapsedSetRef,
           type: "button",
@@ -71005,36 +71765,36 @@ function SideNavHeading({
           }, props2),
           ...mergeProps(themeProps("side-nav-heading"), focusOutlineProps.focusVisible(navItemStyles.item, interactionOverlayStyles.backgroundColor, styles19.rootCollapsed, styles19.menuTrigger, xstyle), className, style),
           children: collapsedIcon
-        }), popover.render(/* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+        }), popover.render(/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
           ref: menuRef,
           ...{
             className: "x9epnlk xb3r6kr"
           },
           ...contentProps,
-          children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("button", {
+          children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("button", {
             type: "button",
             ...focusOutlineProps.focusVisible(styles19.popoverHeading),
             // A close affordance, not the trigger: dismiss only.
             onClick: closeMenu,
-            children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+            children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
               ...{
                 className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
               },
               children: icon
-            }), /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", {
+            }), /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", {
               ...{
                 className: "x78zum5 xdt5ytf x98rzlu xeuugli"
               },
-              children: [superheading && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+              children: [superheading && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
                 ...{
                   className: "x141an7d x1ltkj2j xv1l7n4 x1hl2dhg xb3r6kr xlyipyv xuxw1ft"
                 },
                 children: superheading
-              }), /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", {
+              }), /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", {
                 ...{
                   className: "x78zum5 x6s0dn4 xzye2dw"
                 },
-                children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+                children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
                   ...{
                     0: {
                       className: "x18juvz8 x2mo6ok xf74fhv x1tgivj0 x1hl2dhg xb3r6kr xlyipyv xuxw1ft"
@@ -71044,29 +71804,29 @@ function SideNavHeading({
                     }
                   }[!!!!(superheading || subheading) << 0],
                   children: heading
-                }), /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon2, {
+                }), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon2, {
                   icon: "chevronDown",
                   size: "sm",
                   color: "secondary",
                   xstyle: styles19.popoverChevron
                 })]
-              }), subheading && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+              }), subheading && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
                 ...{
                   className: "x141an7d x1ltkj2j xv1l7n4 x1hl2dhg xb3r6kr xlyipyv xuxw1ft"
                 },
                 children: subheading
               })]
             })]
-          }), /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", {
+          }), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", {
             ref: headingMenuRef,
             role: "menu",
             "aria-label": heading,
             ...headingMenuPress.menuProps,
             onPointerDown: headingMenuPointerDown,
             ...headingMenuTouch,
-            children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NavHeadingCloseContext, {
+            children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavHeadingCloseContext, {
               value: closeMenuCtx,
-              children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NavHeadingMenuHostContext, {
+              children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavHeadingMenuHostContext, {
                 value: true,
                 children: menu
               })
@@ -71079,7 +71839,7 @@ function SideNavHeading({
         })]
       });
     } else {
-      collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", {
+      collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", {
         ref: collapsedSetRef,
         "data-testid": testId,
         ...mergeProps(themeProps("side-nav-heading"), props(styles19.root, styles19.rootCollapsedCentered, xstyle), className, style),
@@ -71087,8 +71847,8 @@ function SideNavHeading({
         children: collapsedIcon
       });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, {
-      children: [collapsedElement, /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Tooltip, {
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, {
+      children: [collapsedElement, /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Tooltip, {
         content: heading,
         placement: "end",
         anchorRef: collapsedItemRef
@@ -71106,21 +71866,21 @@ function SideNavHeading({
     const isLinked = (href) => hasAnyHref && !!menu && !!href;
     const supportingLine = (text, href, lineStyle) => {
       if (!isLinked(href)) {
-        return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...props(lineStyle),
           children: text
         });
       }
-      return linksLines ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Link, {
+      return linksLines ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Link, {
         href,
         color: "secondary",
         size: "xsm",
         children: text
-      }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+      }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
         ...{
           className: "x3nfvp2 x193iq5w x6s0dn4"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Text, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Text, {
           size: "xsm",
           color: "secondary",
           xstyle: styles19.linkLineLabel,
@@ -71128,19 +71888,19 @@ function SideNavHeading({
         })
       });
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", {
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", {
       ...{
         className: "x78zum5 xdt5ytf x98rzlu xeuugli"
       },
-      children: [superheading && supportingLine(superheading, superheadingHref, styles19.superheading), /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", {
+      children: [superheading && supportingLine(superheading, superheadingHref, styles19.superheading), /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", {
         ...{
           className: "x78zum5 x6s0dn4 xzye2dw"
         },
-        children: [isLinked(headingHref) && linksLines ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LinkComponent, {
+        children: [isLinked(headingHref) && linksLines ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LinkComponent, {
           href: headingHref,
           ...focusOutlineProps.focusVisible(styles19.heading, styles19.headingLink),
           children: heading
-        }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...{
             0: {
               className: "x18juvz8 x2mo6ok xf74fhv x1tgivj0 x1hl2dhg xb3r6kr xlyipyv xuxw1ft"
@@ -71154,20 +71914,20 @@ function SideNavHeading({
       }), subheading && supportingLine(subheading, subheadingHref, styles19.subheading)]
     });
   };
-  const chevronElement = showChevron && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon2, {
+  const chevronElement = showChevron && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon2, {
     icon: "chevronDown",
     size: "sm",
     color: "secondary",
     xstyle: styles19.chevron
   });
-  const headerEndContentElement = isRenderable(headerEndContent) && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+  const headerEndContentElement = isRenderable(headerEndContent) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
     ref: endContentRef,
     ...{
       className: "x2lah0s x78zum5 x6s0dn4 xvc5jky"
     },
     children: headerEndContent
   });
-  const popoverHeadingContent = /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("button", {
+  const popoverHeadingContent = /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("button", {
     type: "button",
     ...focusOutlineProps.focusVisible(styles19.popoverHeading),
     // A close affordance, not the trigger. The expanded panel covers the
@@ -71180,12 +71940,12 @@ function SideNavHeading({
         closeMenu();
       }
     },
-    children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+    children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
       ...{
         className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
       },
       children: icon
-    }), renderTextContent(/* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon2, {
+    }), renderTextContent(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon2, {
       icon: "chevronDown",
       size: "sm",
       color: "secondary",
@@ -71195,15 +71955,15 @@ function SideNavHeading({
     })]
   });
   if (isWholeHeadingLink && headingHref && headerEndContentElement) {
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
       ref,
       "data-testid": testId,
       ...mergeProps(themeProps("side-nav-heading"), props(styles19.root, xstyle), className, style),
-      children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(LinkComponent, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(LinkComponent, {
         href: headingHref,
         ...focusOutlineProps.focusVisible(styles19.linkBesideEndContent, styles19.menuTrigger),
         ...props2,
-        children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...{
             className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
           },
@@ -71213,13 +71973,13 @@ function SideNavHeading({
     });
   }
   if (isWholeHeadingLink && headingHref) {
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(LinkComponent, {
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(LinkComponent, {
       ref,
       href: headingHref,
       "data-testid": testId,
       ...mergeProps(themeProps("side-nav-heading"), focusOutlineProps.focusVisible(styles19.root, styles19.menuTrigger, xstyle), className, style),
       ...props2,
-      children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+      children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
         ...{
           className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
         },
@@ -71228,19 +71988,19 @@ function SideNavHeading({
     });
   }
   if (isWholeHeadingTrigger) {
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, {
-      children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
         ...props2,
         ref: setRef,
         "data-testid": testId,
         ...ownHandlersFirst(triggerAreaProps, props2),
         ...mergeProps(themeProps("side-nav-heading"), props(styles19.root, styles19.menuTrigger, xstyle), className, style),
-        children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...{
             className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
           },
           children: icon
-        }), renderTextContent(/* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", {
+        }), renderTextContent(/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", {
           ref: setChevronRef,
           type: "button",
           "aria-label": t("@astryx.sideNav.heading.openMenu", {
@@ -71257,29 +72017,29 @@ function SideNavHeading({
           ),
           ...popover.triggerProps,
           ...focusOutlineProps.focusVisible(styles19.chevron, styles19.interactive),
-          children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon2, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon2, {
             icon: "chevronDown",
             size: "sm",
             color: "inherit",
             xstyle: styles19.chevronGlyph
           })
         })), headerEndContentElement]
-      }), popover.render(/* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+      }), popover.render(/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
         ref: menuRef,
         ...{
           className: "x9epnlk xb3r6kr"
         },
         ...contentProps,
-        children: [popoverHeadingContent, /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", {
+        children: [popoverHeadingContent, /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", {
           ref: headingMenuRef,
           role: "menu",
           "aria-label": heading,
           ...headingMenuPress.menuProps,
           onPointerDown: headingMenuPointerDown,
           ...headingMenuTouch,
-          children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NavHeadingDismissContext, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavHeadingDismissContext, {
             value: dismissCtx,
-            children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NavHeadingMenuHostContext, {
+            children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavHeadingMenuHostContext, {
               value: true,
               children: menu
             })
@@ -71293,24 +72053,24 @@ function SideNavHeading({
     });
   }
   if (menu && hasAnyHref) {
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, {
-      children: [/* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
         ...props2,
         ref: setRef,
         "data-testid": testId,
         ...ownHandlersFirst(triggerAreaProps, props2),
         ...mergeProps(themeProps("side-nav-heading"), props(styles19.root, xstyle), className, style),
-        children: [isRenderable(icon) && (headingHref ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LinkComponent, {
+        children: [isRenderable(icon) && (headingHref ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LinkComponent, {
           href: headingHref,
           "aria-label": heading,
           ...focusOutlineProps.focusVisible(styles19.icon),
           children: icon
-        }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...{
             className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
           },
           children: icon
-        })), renderTextContent(showChevron ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", {
+        })), renderTextContent(showChevron ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", {
           ref: setChevronRef,
           type: "button",
           "aria-label": t("@astryx.sideNav.heading.openMenu", {
@@ -71327,29 +72087,29 @@ function SideNavHeading({
           ),
           ...popover.triggerProps,
           ...focusOutlineProps.focusVisible(styles19.chevron, styles19.interactive),
-          children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Icon2, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon2, {
             icon: "chevronDown",
             size: "sm",
             color: "inherit",
             xstyle: styles19.chevronGlyph
           })
         }) : void 0), headerEndContentElement]
-      }), popover.render(/* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+      }), popover.render(/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
         ref: menuRef,
         ...{
           className: "x9epnlk xb3r6kr"
         },
         ...contentProps,
-        children: [popoverHeadingContent, /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", {
+        children: [popoverHeadingContent, /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", {
           ref: headingMenuRef,
           role: "menu",
           "aria-label": heading,
           ...headingMenuPress.menuProps,
           onPointerDown: headingMenuPointerDown,
           ...headingMenuTouch,
-          children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NavHeadingDismissContext, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavHeadingDismissContext, {
             value: dismissCtx,
-            children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(NavHeadingMenuHostContext, {
+            children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavHeadingMenuHostContext, {
               value: true,
               children: menu
             })
@@ -71363,41 +72123,41 @@ function SideNavHeading({
     });
   }
   if (hasAnyHref && !isWholeHeadingLink) {
-    return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
       ref,
       "data-testid": testId,
       ...mergeProps(themeProps("side-nav-heading"), props(styles19.root, xstyle), className, style),
       ...props2,
-      children: [isRenderable(icon) && (headingHref ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(LinkComponent, {
+      children: [isRenderable(icon) && (headingHref ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LinkComponent, {
         href: headingHref,
         "aria-label": heading,
         ...focusOutlineProps.focusVisible(styles19.icon),
         children: icon
-      }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+      }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
         ...{
           className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
         },
         children: icon
-      })), /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("span", {
+      })), /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("span", {
         ...{
           className: "x78zum5 xdt5ytf x98rzlu xeuugli"
         },
-        children: [superheading && (superheadingHref ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Link, {
+        children: [superheading && (superheadingHref ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Link, {
           href: superheadingHref,
           color: "secondary",
           size: "xsm",
           children: superheading
-        }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...{
             className: "x141an7d x1ltkj2j xv1l7n4 x1hl2dhg xb3r6kr xlyipyv xuxw1ft"
           },
           children: superheading
-        })), headingHref ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Link, {
+        })), headingHref ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Link, {
           href: headingHref,
           color: "primary",
           weight: "semibold",
           children: heading
-        }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...{
             0: {
               className: "x18juvz8 x2mo6ok xf74fhv x1tgivj0 x1hl2dhg xb3r6kr xlyipyv xuxw1ft"
@@ -71407,12 +72167,12 @@ function SideNavHeading({
             }
           }[!!hasCompactHeading << 0],
           children: heading
-        }), subheading && (subheadingHref ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Link, {
+        }), subheading && (subheadingHref ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Link, {
           href: subheadingHref,
           color: "secondary",
           size: "xsm",
           children: subheading
-        }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+        }) : /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
           ...{
             className: "x141an7d x1ltkj2j xv1l7n4 x1hl2dhg xb3r6kr xlyipyv xuxw1ft"
           },
@@ -71421,12 +72181,12 @@ function SideNavHeading({
       }), headerEndContentElement, chevronElement]
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
     ref,
     "data-testid": testId,
     ...mergeProps(themeProps("side-nav-heading"), props(styles19.root, xstyle), className, style),
     ...props2,
-    children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", {
+    children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
       ...{
         className: "x2lah0s x78zum5 x6s0dn4 xl56j7k"
       },
@@ -71491,7 +72251,7 @@ init_isRenderable();
 init_sharedContext();
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
-var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNavItem_generated_default);
 var styles20 = {
   root: {
@@ -71596,7 +72356,7 @@ var styles20 = {
     $$css: true
   }
 };
-var _temp7 = {
+var _temp8 = {
   kZCmMZ: "xnvo3vl",
   "$$css": true
 };
@@ -71609,7 +72369,7 @@ var _temp34 = {
   "$$css": true
 };
 var indentStyles = {
-  sm: (depth) => [_temp7, {
+  sm: (depth) => [_temp8, {
     "--x-paddingInlineStart": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(`calc(${spacingVars["--spacing-1"]} + ${depth} * ${spacingVars["--spacing-6"]})`)
   }],
   md: (depth) => [_temp24, {
@@ -71639,7 +72399,7 @@ function NavItemElement({
 }) {
   const LinkComponent = useLinkComponent(as);
   if (href && !isDisabled) {
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(LinkComponent, {
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(LinkComponent, {
       ref,
       href,
       onClick,
@@ -71647,7 +72407,7 @@ function NavItemElement({
       children
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", {
+  return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", {
     ref,
     type: "button",
     onClick,
@@ -71804,10 +72564,10 @@ function SideNavItem({
     };
     const collapsedAccessibleLabel = rest["aria-label"] != null && rest["aria-label"].trim() !== "" ? rest["aria-label"] : label;
     if (hasChildren) {
-      return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
+      return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", {
         ref: rowRef,
         ...props(styles20.root, xstyle),
-        children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", {
           ref: railGroupRef,
           type: "button",
           ...rest,
@@ -71824,21 +72584,21 @@ function SideNavItem({
             setIsGroupLabelShown(false);
           },
           children: collapsedIcon
-        }), railTooltip.renderTooltip(label), popover.render(/* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
+        }), railTooltip.renderTooltip(label), popover.render(/* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", {
           ...{
             className: "x1hviunn xu0wf1k x7a5moj xfb3i0g"
           },
           onMouseEnter: hoverContentProps.onMouseEnter,
           onMouseLeave: hoverContentProps.onMouseLeave,
           onClick: () => popover.hide(),
-          children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", {
+          children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", {
             ...{
               className: "xf314gf xu0wf1k x141an7d x2mo6ok xv1l7n4 x1ltkj2j"
             },
             children: label
-          }), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(SideNavCollapseContext, {
+          }), /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SideNavCollapseContext, {
             value: EXPANDED_COLLAPSE_STATE,
-            children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(SideNavItemDepthContext, {
+            children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SideNavItemDepthContext, {
               value: 0,
               children
             })
@@ -71858,7 +72618,7 @@ function SideNavItem({
       "aria-label": collapsedAccessibleLabel,
       "data-testid": testId
     };
-    const collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavItemElement, {
+    const collapsedElement = /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NavItemElement, {
       ref: isRowTrigger ? ref : railLeafRef,
       href,
       as,
@@ -71869,28 +72629,28 @@ function SideNavItem({
       ...collapsedItemStyles,
       children: collapsedIcon
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", {
       ref: isRowTrigger ? rowTooltipRef : rowRef,
       ...props(styles20.root, xstyle),
       children: [collapsedElement, railTooltip.renderTooltip(label)]
     });
   }
-  const itemContent = /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, {
+  const itemContent = /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, {
     children: [displayIcon && renderIconSlot(displayIcon, {
       size: "sm",
       // `inherit` — see the collapsed path above.
       color: isSelected ? "inherit" : isDisabled ? "disabled" : "secondary"
-    }), !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
+    }), !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
       ...{
         className: "x98rzlu xeuugli xb3r6kr xlyipyv xuxw1ft"
       },
       children: label
-    }), !isCollapsed && isRenderable(endContent) && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
+    }), !isCollapsed && isRenderable(endContent) && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
       ...{
         className: "x2lah0s x78zum5 x6s0dn4"
       },
       children: endContent
-    }), !isCollapsed && isItemCollapsible && !hasIndependentToggle && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon2, {
+    }), !isCollapsed && isItemCollapsible && !hasIndependentToggle && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Icon2, {
       icon: "chevronDown",
       size: "lg",
       color: "inherit",
@@ -71945,11 +72705,11 @@ function SideNavItem({
       "aria-expanded": isItemCollapsible ? !isItemCollapsed : void 0,
       "aria-controls": isItemCollapsible ? `${id}-children` : void 0
     };
-    itemElement = /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
+    itemElement = /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", {
       "data-testid": testId,
       ...hasActions ? actionsRowProps : rowProps,
       onPointerDown: pressOnRow,
-      children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavItemElement, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NavItemElement, {
         ref,
         href,
         as,
@@ -71963,7 +72723,7 @@ function SideNavItem({
           focusOutlineProps.suppressed(styles20.splitAction, primaryIndent)
         ) : focusOutlineProps.focusVisible(styles20.splitAction, primaryIndent), callerStyle),
         children: itemContent
-      }), hasIndependentToggle && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", {
+      }), hasIndependentToggle && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("button", {
         type: "button",
         onClick: handleToggleClick,
         "aria-label": isItemCollapsed ? t("@astryx.sideNavItem.expand", {
@@ -71975,17 +72735,17 @@ function SideNavItem({
         "aria-controls": `${id}-children`,
         ...pressable,
         ...focusOutlineProps.focusVisible(styles20.expandToggle, interactionOverlayStyles.backgroundColor, isDisabled && styles20.operableWhenDisabled, isDisabled && styles20.enabledChevron),
-        children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Icon2, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Icon2, {
           icon: "chevronDown",
           size: "lg",
           color: "inherit",
           xstyle: [styles20.expandChevron, !isItemCollapsed && styles20.expandChevronExpanded]
         })
-      }), hasActions && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
+      }), hasActions && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
         ...{
           className: "x2lah0s x78zum5 x6s0dn4 xzye2dw x67bb7w"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(SizeProvider, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SizeProvider, {
           value: ROW_CONTROL_SIZE,
           children: actions
         })
@@ -71999,7 +72759,7 @@ function SideNavItem({
       "aria-controls": isItemCollapsible ? `${id}-children` : void 0,
       "data-testid": testId
     };
-    itemElement = /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NavItemElement, {
+    itemElement = /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NavItemElement, {
       ref,
       href,
       as,
@@ -72011,10 +72771,10 @@ function SideNavItem({
       children: itemContent
     });
   }
-  const item = /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
+  const item = /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", {
     ref: rowRef,
     ...props(styles20.root, xstyle),
-    children: [itemElement, hasChildren && !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", {
+    children: [itemElement, hasChildren && !isCollapsed && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", {
       id: `${id}-children`,
       role: "group",
       "aria-labelledby": `${id}-label`,
@@ -72028,15 +72788,15 @@ function SideNavItem({
           className: "xrvj5dj x6kj92 xd00j3c x1eizr8u xsr0bmt xlr8y92 xihq33y xb3r6kr xf1rc6"
         }
       }[!!isItemCollapsed << 0],
-      children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", {
+      children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", {
         ...{
           className: "x2lwn1j xeuugli"
         },
-        children: [/* @__PURE__ */ (0, import_jsx_runtime30.jsx)("span", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
           id: `${id}-label`,
           hidden: true,
           children: label
-        }), /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(SideNavItemDepthContext, {
+        }), /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SideNavItemDepthContext, {
           value: depth + 1,
           children
         })]
@@ -72054,7 +72814,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_themeProps();
 init_isRenderable();
-var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime32 = __toESM(require_jsx_runtime(), 1);
 var styles21 = {
   root: {
     k1xSpc: "x78zum5",
@@ -72082,18 +72842,18 @@ function SideNavSection({
   const id = (0, import_react89.useId)();
   const titleId = `${id}-title`;
   const shouldHideHeader = isHeaderHidden || isCollapsed;
-  const headerContent = /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("span", {
+  const headerContent = /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("span", {
       ...{
         className: "x78zum5 xdt5ytf x98rzlu xeuugli"
       },
-      children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {
         id: titleId,
         ...{
           className: "x141an7d x2mo6ok x1ltkj2j xv1l7n4 xb3r6kr xlyipyv xuxw1ft"
         },
         children: title
-      }), subtitle && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
+      }), subtitle && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {
         ...{
           className: "x141an7d x1ltkj2j xv1l7n4 xb3r6kr xlyipyv xuxw1ft"
         },
@@ -72101,7 +72861,7 @@ function SideNavSection({
       })]
     }), isRenderable(endContent) && // A clipped header must not hold a control that Tab can reach or a
     // screen reader can find (WCAG 2.4.7).
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", {
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", {
       inert: shouldHideHeader || void 0,
       ...{
         className: "x2lah0s x78zum5 x6s0dn4"
@@ -72109,22 +72869,22 @@ function SideNavSection({
       children: endContent
     })]
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", {
     ref,
     ...mergeProps(themeProps("side-nav-section"), props(styles21.root, xstyle), className, style),
     ...rest,
     role: "group",
     "aria-labelledby": titleId,
     "data-testid": testId,
-    children: [shouldHideHeader ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(VisuallyHidden, {
+    children: [shouldHideHeader ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(VisuallyHidden, {
       as: "div",
       children: headerContent
-    }) : /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", {
+    }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", {
       ...{
         className: "x78zum5 x6s0dn4 x1txdalj xf314gf xu0wf1k xt0e3qv x87ps6o"
       },
       children: headerContent
-    }), /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", {
+    }), /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", {
       ...{
         className: "x78zum5 xdt5ytf x1lsbc85"
       },
@@ -72893,7 +73653,7 @@ function container({
 // node_modules/@astryxdesign/core/dist/Section/Section.js
 init_mergeProps();
 init_themeProps();
-var import_jsx_runtime32 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime33 = __toESM(require_jsx_runtime(), 1);
 var variantStyles = {
   section: {
     kWkggS: "x10xzikg",
@@ -73003,7 +73763,7 @@ function Section({
   const paddingToken = spacingStepToToken[effectivePadding];
   const fillsMinHeight = minHeight != null;
   const outerStylex = props(nestedStyles.outer, fillsMinHeight && minHeightFillStyles.outer, dynamicStyles7.sizing(width ?? null, height ?? null, maxWidth ?? null, minHeight ?? null), xstyle);
-  return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", {
     ref,
     className: [outerStylex.className, className].filter(Boolean).join(" ") || void 0,
     style: style && outerStylex.style ? {
@@ -73011,7 +73771,7 @@ function Section({
       ...style
     } : style || outerStylex.style,
     ...props2,
-    children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", {
       ...mergeProps(themeProps("section", {
         variant
       }), props(
@@ -73068,7 +73828,7 @@ init_tokens_stylex();
 // node_modules/@astryxdesign/core/dist/List/ListContext.js
 var import_react90 = __toESM(require_react19(), 1);
 init_layerScopedContext();
-var import_jsx_runtime33 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime34 = __toESM(require_jsx_runtime(), 1);
 var ListContext = createLayerScopedContext("ListContext", 1, null);
 ListContext.displayName = "ListContext";
 var ListStaticContext = createLayerScopedContext("ListStaticContext", 1, null);
@@ -73539,7 +74299,7 @@ function useReorderCommit(session) {
 }
 
 // node_modules/@astryxdesign/core/dist/List/List.js
-var import_jsx_runtime34 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime35 = __toESM(require_jsx_runtime(), 1);
 var styles22 = {
   list: {
     kogj98: "x1ghz6dp",
@@ -73588,12 +74348,12 @@ var styles22 = {
     $$css: true
   }
 };
-var _temp8 = {
+var _temp9 = {
   kt6KFK: "x1khind5",
   "$$css": true
 };
 var dynamicStyles8 = {
-  counterStart: (value) => [_temp8, {
+  counterStart: (value) => [_temp9, {
     "--x-counterReset": `astryx-list ${value}` != null ? `astryx-list ${value}` : void 0
   }]
 };
@@ -73650,7 +74410,7 @@ function List({
     },
     staticMark
   }), [density, hasDividers, edge, listStyle, animatedLayout, reorderSession, reorderOptions, staticMark]);
-  const listElement = /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Tag, {
+  const listElement = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Tag, {
     ref: mergedRef,
     ...props2,
     "data-testid": testId,
@@ -73680,25 +74440,25 @@ function List({
     }), xstyle), className, style),
     children
   });
-  const snapshot = animatedLayout != null ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LayoutChangeSnapshot, {
+  const snapshot = animatedLayout != null ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LayoutChangeSnapshot, {
     value: children,
     onBeforeChange: measureUnlessReordering
   }) : null;
   const {
     reorder: reorderValue
   } = contextValue;
-  const reorderHost = reorderValue && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(reorderValue.session.Host, {
+  const reorderHost = reorderValue && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(reorderValue.session.Host, {
     reorder: reorderValue
   });
   if (header == null) {
-    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(ListContext, {
+    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(ListContext, {
       value: contextValue,
       children: [snapshot, listElement, reorderHost]
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(ListContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(ListContext, {
     value: contextValue,
-    children: [snapshot, /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", {
+    children: [snapshot, /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", {
       ...edge === "bleed" ? {
         "data-container-corner": ""
       } : null,
@@ -73710,7 +74470,7 @@ function List({
           className: "x78zum5 xdt5ytf x916qr2 x1vx9r65 x1dt9b3t xjk82ok x1q2yvai xc60oqu"
         }
       }[!!(edge === "bleed") << 0],
-      children: [/* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", {
         id: headerId,
         ...{
           className: "x1p37lm5"
@@ -73766,7 +74526,7 @@ init_mergeProps();
 init_touchHitArea();
 init_touchHitArea_stylex();
 init_themeProps();
-var import_jsx_runtime35 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime36 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(InfoTip_generated_default);
 var styles23 = {
   trigger: {
@@ -73828,8 +74588,8 @@ function InfoTip({
     tooltip.show();
     setIsPinned(true);
   }, [isPinned, tooltip]);
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime35.jsx)("button", {
+  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime36.jsx)("button", {
       ...pickDataAttributes(rest),
       ref: mergedRef,
       type: "button",
@@ -73840,7 +74600,7 @@ function InfoTip({
       onPointerDownCapture: handlePointerDownCapture,
       onClick: handleClick,
       ...mergeProps(props(focusOutlineStyles.focusVisible, styles23.trigger, touchHitAreaStyles.layer, xstyle), className, style),
-      children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Icon2, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon2, {
         icon: "info",
         size
       })
@@ -73942,7 +74702,7 @@ var english16 = {
 var FieldLabel_generated_default = english16;
 
 // node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
-var import_jsx_runtime36 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime37 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(FieldLabel_generated_default);
 var styles24 = {
   label: {
@@ -74032,21 +74792,21 @@ function FieldLabel({
   });
   const labelText = isLabelHidden ? label : withTextDirection(label);
   const descriptionText = isLabelHidden ? description : withTextDirection(description);
-  const labelContent = /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, {
+  const labelContent = /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, {
     children: [labelIcon && renderIconSlot(labelIcon, {
       size: "sm",
       color: "inherit"
-    }), labelText, statusText && /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", {
+    }), labelText, statusText && /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", {
       ...{
         className: "x1sodnla x141an7d x1ltkj2j xv1l7n4"
       },
-      children: [/* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", {
         "aria-hidden": "true",
         children: " \u2219 "
       }), statusText]
     })]
   });
-  const labelElement = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(LabelElement, {
+  const labelElement = /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(LabelElement, {
     ref,
     id: labelID,
     htmlFor: isGroupLabel ? void 0 : inputID,
@@ -74066,7 +74826,7 @@ function FieldLabel({
     ),
     children: labelContent
   });
-  const labelWithHelp = labelTooltip ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", {
+  const labelWithHelp = labelTooltip ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", {
     ...{
       0: {
         className: "x3nfvp2 x6s0dn4 x16dsc37 xzye2dw"
@@ -74075,7 +74835,7 @@ function FieldLabel({
         className: "x6s0dn4 x16dsc37 xzye2dw xjp7ctv"
       }
     }[!!isLabelHidden << 0],
-    children: [labelElement, /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(InfoTip, {
+    children: [labelElement, /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(InfoTip, {
       content: labelTooltip,
       label: t("@astryx.field.labelTooltip", {
         label
@@ -74086,7 +74846,7 @@ function FieldLabel({
   if (!description) {
     return labelWithHelp;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", {
     ...{
       0: {
         className: "x78zum5 xdt5ytf"
@@ -74095,7 +74855,7 @@ function FieldLabel({
         className: "xdt5ytf xjp7ctv"
       }
     }[!!isLabelHidden << 0],
-    children: [labelWithHelp, /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", {
+    children: [labelWithHelp, /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", {
       ref: forwardsDescriptionClick ? descriptionRef : void 0,
       id: descriptionID,
       ...forwardsDescriptionClick ? descriptionClickProps : void 0,
@@ -74191,7 +74951,7 @@ function useFieldStatusAnnouncement(message3, type) {
 }
 
 // node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
-var import_jsx_runtime37 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime38 = __toESM(require_jsx_runtime(), 1);
 var statusIconMap = {
   warning: "warning",
   error: "error",
@@ -74260,7 +75020,7 @@ function FieldStatus({
   const entryStyle = useEntryAnimation("slideDown");
   useFieldStatusAnnouncement(message3, type);
   const messageText = withTextDirection(message3);
-  return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("div", {
     ref,
     id,
     ...rest,
@@ -74268,15 +75028,15 @@ function FieldStatus({
       type,
       variant
     }), props(styles26.base, entryStyle, variant === "attached" ? styles26.attached : styles26.detached, colorStyles3[type], xstyle), className, style),
-    children: variant === "detached" ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", {
+    children: variant === "detached" ? /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", {
       ...{
         className: "x78zum5 x1cy8zhl xzye2dw"
       },
-      children: [/* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", {
         ...{
           className: "x3nfvp2 x6s0dn4 x14o5nre x2lah0s"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon2, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Icon2, {
           icon: statusIconMap[type],
           size: "sm",
           color: "inherit",
@@ -74284,7 +75044,7 @@ function FieldStatus({
             type
           })
         })
-      }), /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", {
+      }), /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", {
         children: messageText
       })]
     }) : messageText
@@ -74399,7 +75159,7 @@ init_mergeProps();
 init_themeProps();
 init_indicator_markers_stylex();
 init_indicator_markers_stylex();
-var import_jsx_runtime38 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime39 = __toESM(require_jsx_runtime(), 1);
 var styles27 = {
   box: {
     kB7OPa: "x9f619",
@@ -74506,7 +75266,7 @@ function CheckboxIndicator({
   const isChecked = state3 === "checked";
   const isIndeterminate = state3 === "indeterminate";
   const isCheckedOrIndeterminate = isChecked || isIndeterminate;
-  return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", {
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", {
     ...rest,
     ref,
     "aria-hidden": "true",
@@ -74515,13 +75275,13 @@ function CheckboxIndicator({
       checked: isChecked ? "checked" : isIndeterminate ? "indeterminate" : null,
       disabled: isDisabled ? "disabled" : null
     }), props(styles27.box, boxSizeStyles[size], isCheckedOrIndeterminate ? styles27.checked : styles27.unchecked, isDisabled && styles27.disabled, isDisabled && !isCheckedOrIndeterminate && styles27.disabledUnchecked, xstyle), className, style),
-    children: isRenderable(children) ? children : /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)(import_jsx_runtime38.Fragment, {
-      children: [/* @__PURE__ */ (0, import_jsx_runtime38.jsx)("svg", {
+    children: isRenderable(children) ? children : /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(import_jsx_runtime39.Fragment, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime39.jsx)("svg", {
         viewBox: "0 0 10 10",
         ...mergeProps(themeProps("checkbox-indicator-check", {
           size
         }), props(styles27.checkmark, checkmarkSizeStyles[size], isChecked && styles27.checkmarkVisible)),
-        children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("path", {
+        children: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("path", {
           d: "M8.5 2.5L4 7.5L1.5 5",
           stroke: "currentColor",
           strokeWidth: "1.5",
@@ -74529,7 +75289,7 @@ function CheckboxIndicator({
           strokeLinecap: "round",
           strokeLinejoin: "round"
         })
-      }), /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", {
+      }), /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", {
         ...mergeProps(themeProps("checkbox-indicator-dash", {
           size
         }), props(styles27.indeterminateMark, indeterminateSizeStyles[size], isIndeterminate && styles27.indeterminateMarkVisible))
@@ -74546,7 +75306,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_isRenderable();
 init_mergeProps();
-var import_jsx_runtime39 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime40 = __toESM(require_jsx_runtime(), 1);
 var iconSizeForIndicator = {
   sm: "sm",
   md: "sm"
@@ -74583,7 +75343,7 @@ function CheckIndicator({
 }) {
   const isChecked = state3 === "checked";
   if (isRenderable(children)) {
-    return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", {
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", {
       ...rest,
       ref,
       "aria-hidden": "true",
@@ -74594,7 +75354,7 @@ function CheckIndicator({
   if (!isChecked) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
     Icon2,
     {
       ...rest,
@@ -74623,7 +75383,7 @@ init_mergeProps();
 init_themeProps();
 init_indicator_markers_stylex();
 init_indicator_markers_stylex();
-var import_jsx_runtime40 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime41 = __toESM(require_jsx_runtime(), 1);
 var styles29 = {
   circle: {
     kB7OPa: "x9f619",
@@ -74700,7 +75460,7 @@ function RadioIndicator({
   ...rest
 }) {
   const isChecked = state3 !== "unchecked";
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", {
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", {
     ...rest,
     ref,
     "aria-hidden": "true",
@@ -74709,7 +75469,7 @@ function RadioIndicator({
       checked: isChecked ? "checked" : null,
       disabled: isDisabled ? "disabled" : null
     }), props(styles29.circle, circleSizeStyles[size], isChecked ? styles29.checked : styles29.unchecked, isDisabled && styles29.disabled, isDisabled && !isChecked && styles29.disabledUnchecked, xstyle), className, style),
-    children: isRenderable(children) ? children : isChecked && /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", {
+    children: isRenderable(children) ? children : isChecked && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", {
       ...mergeProps(themeProps("radio-indicator-dot", {
         size
       }), props(styles29.dot, dotSizeStyles[size]))
@@ -74864,7 +75624,7 @@ var CheckboxRowPressContext = createLayerScopedContext("CheckboxRowPressContext"
 CheckboxRowPressContext.displayName = "CheckboxRowPressContext";
 
 // node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
-var import_jsx_runtime41 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(CheckboxInput_generated_default);
 registerBoxHold();
 var styles30 = {
@@ -75041,11 +75801,11 @@ function CheckboxInput({
     describedByParts.push(disabledMessageID);
   }
   const ariaDescribedBy = describedByParts.length > 0 ? describedByParts.join(" ") : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", {
     ...mergeProps(themeProps("checkbox-input", {
       size
     }), props(width != null && dynamicWidthStyles.width(width), xstyle), className, style),
-    children: [/* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", {
       ref: rowRef,
       onPointerDown: hasHitArea ? handleRowPointerDown : void 0,
       onClick: hasHitArea ? handleRowClick : void 0,
@@ -75068,7 +75828,7 @@ function CheckboxInput({
         // that row's strength instead.
         ownsPress && interactionOverlayStyles.pressedAlpha
       ),
-      children: [/* @__PURE__ */ (0, import_jsx_runtime41.jsxs)("div", {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", {
         ...isDisabled ? void 0 : pressBoxProps,
         ...props(
           styles30.checkboxWrapper,
@@ -75078,7 +75838,7 @@ function CheckboxInput({
           !isDisabled && (isRowPressSurface ? styles30.indicatorRowPressOverlay : [indicatorPressPaintStyles.activeFill, indicatorPressPaintStyles.image])
         ),
         ...focusProps,
-        children: [/* @__PURE__ */ (0, import_jsx_runtime41.jsx)("input", {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", {
           ...withholdCallerHandlers(rest, isDisabled),
           ref: useMergedRefs(ref, indeterminateRef, inputRef),
           id,
@@ -75112,26 +75872,26 @@ function CheckboxInput({
           "aria-invalid": status?.type === "error" ? true : isRequired ? false : void 0,
           "aria-busy": isBusy || void 0,
           ...props(styles30.input, rtlStyles.centerInline("-50%"), styles30.inputCoarse, wrapperSizeStyles[size], isDisabled && styles30.inputDisabled)
-        }), /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", {
+        }), /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", {
           ref: indicatorRef,
           ...{
             className: "xjp7ctv"
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(CheckboxControl, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(CheckboxControl, {
             state: isIndeterminate ? "indeterminate" : isChecked ? "checked" : "unchecked",
             size,
             isDisabled,
-            children: isBusy ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Spinner, {
+            children: isBusy ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Spinner, {
               size: "sm",
               shade: "inherit"
             }) : null
           })
         })]
-      }), /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("div", {
+      }), /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("div", {
         ...{
           className: "x78zum5 xdt5ytf"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(
           FieldLabel,
           {
             ...themeProps("checkbox-label"),
@@ -75147,14 +75907,14 @@ function CheckboxInput({
           }
         )
       })]
-    }), status?.message && /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(FieldStatus, {
+    }), status?.message && /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(FieldStatus, {
       type: status.type,
       message: status.message,
       id: statusMessageID,
       variant: "detached"
-    }), isDisabled && disabledMessage ? /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(TooltipDescriptionIdContext, {
+    }), isDisabled && disabledMessage ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(TooltipDescriptionIdContext, {
       value: disabledMessageID,
-      children: /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(DisabledMessageTooltip, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(DisabledMessageTooltip, {
         message: disabledMessage,
         rowRef: rowElementRef,
         inputRef
@@ -75313,7 +76073,7 @@ var swipeHostStyles = {
 };
 
 // node_modules/@astryxdesign/core/dist/Item/Item.js
-var import_jsx_runtime43 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime44 = __toESM(require_jsx_runtime(), 1);
 var DeprecatedSwipeLayer = /* @__PURE__ */ (0, import_react108.lazy)(async () => Promise.resolve().then(() => (init_SwipeActionsLayer(), SwipeActionsLayer_exports)));
 var ARIA_SELECTED_ROLES = /* @__PURE__ */ new Set(["option", "tab", "row", "gridcell", "columnheader", "rowheader", "treeitem"]);
 var SWIPE_ROLES = /* @__PURE__ */ new Set(["listitem"]);
@@ -75573,12 +76333,12 @@ function Item({
   const labelTruncateStyle = labelLines != null ? labelLines === 1 ? styles33.labelSingleTruncate : styles33.labelMultiTruncate : isStringLabel ? styles33.labelSingleTruncate : null;
   const isInline = layout === "inline" && hasRenderableDescription;
   const descriptionTruncateStyle = descriptionLines != null ? descriptionLines === 1 ? styles33.descriptionSingleTruncate : styles33.descriptionMultiTruncate : isStringDescription || isInline ? styles33.descriptionSingleTruncate : null;
-  const labelAndDescription = /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
+  const labelAndDescription = /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
       id: publishedLabelID ?? void 0,
       ...props(styles33.label, isInline && styles33.inlineLabel, labelTruncateStyle, labelLines != null && labelLines > 1 && dynamicStyles9.lineClamp(labelLines)),
       children: label
-    }), hasRenderableDescription && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
+    }), hasRenderableDescription && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
       id: descriptionID,
       ...props(styles33.description, isInline && styles33.inlineDescription, descriptionTruncateStyle, descriptionLines != null && descriptionLines > 1 && dynamicStyles9.lineClamp(descriptionLines)),
       children: description
@@ -75611,8 +76371,8 @@ function Item({
   const edgeControl = (0, import_react108.use)(ItemTrailingContext);
   const leading = edgeControl?.edge === "start" ? edgeControl.control : null;
   const trailing = edgeControl?.edge === "end" ? edgeControl.control : null;
-  const content = /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(import_jsx_runtime43.Fragment, {
-    children: [leading, isRenderable(startContent) && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
+  const content = /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, {
+    children: [leading, isRenderable(startContent) && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
       ...{
         0: {
           className: "x3psx0u x78zum5"
@@ -75626,7 +76386,7 @@ function Item({
       // Delegation mode (and parent-role mode) put the label in a plain span:
       // keyboard access lives on the nested control, so no invisible
       // button/anchor is rendered and the row adds no second tab stop.
-      /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
+      /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
         ...{
           0: {
             className: "x78zum5 xdt5ytf x98rzlu xeuugli x1yc453h"
@@ -75643,7 +76403,7 @@ function Item({
         }[!!isInline << 1 | !!isDisabled << 0],
         children: labelAndDescription
       })
-    ) : href != null && !isLinkRoot ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(RowAnchor, {
+    ) : href != null && !isLinkRoot ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(RowAnchor, {
       ref: anchorRef,
       ...isDisabled ? {
         role: "link",
@@ -75671,7 +76431,7 @@ function Item({
         }
       }[!!isInline << 1 | !!isDisabled << 0],
       children: labelAndDescription
-    }) : onClick != null ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("button", {
+    }) : onClick != null ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("button", {
       ref: actionButtonRef,
       type: "button",
       onClick,
@@ -75694,7 +76454,7 @@ function Item({
         }
       }[!!isInline << 1 | !!isDisabled << 0],
       children: labelAndDescription
-    }) : /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
+    }) : /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
       ...{
         0: {
           className: "x78zum5 xdt5ytf x98rzlu xeuugli x1yc453h"
@@ -75710,7 +76470,7 @@ function Item({
         }
       }[!!isInline << 1 | !!isDisabled << 0],
       children: labelAndDescription
-    }), isRenderable(endContent) && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
+    }), isRenderable(endContent) && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
       ...{
         0: {
           className: "x3psx0u x78zum5 xvc5jky"
@@ -75734,7 +76494,7 @@ function Item({
   const swipeHandlers = swipeAttachment != null || hasDeprecatedSwipe ? {
     onKeyDown: (event) => swipeBridgeRef.current?.onKeyDown(event)
   } : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(Component2, {
     ref: rootRef,
     ...restProps,
     ...swipeHandlers,
@@ -75791,17 +76551,17 @@ function Item({
     ),
     role,
     onClick: primaryOnClick,
-    children: [/* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ItemTrailingContext, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemTrailingContext, {
       value: null,
-      children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ItemDescriptionContext, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemDescriptionContext, {
         value: hasRenderableDescription ? descriptionID : null,
-        children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ItemLabelContext, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemLabelContext, {
           value: publishedLabelID,
-          children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(ItemLabelNeededContext, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemLabelNeededContext, {
             value: false,
-            children: /* @__PURE__ */ (0, import_jsx_runtime43.jsxs)(ItemListRowContext, {
+            children: /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(ItemListRowContext, {
               value: false,
-              children: [isRenderable(marker) && marker, isRenderable(marker) && columnMarker === marker ? /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("span", {
+              children: [isRenderable(marker) && marker, isRenderable(marker) && columnMarker === marker ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
                 ...focusOwnerGroupProps,
                 ...{
                   0: {
@@ -75817,9 +76577,9 @@ function Item({
           })
         })
       })
-    }), swipeAttachment?.layer, hasDeprecatedSwipe && /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(import_react108.Suspense, {
+    }), swipeAttachment?.layer, hasDeprecatedSwipe && /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(import_react108.Suspense, {
       fallback: null,
-      children: /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(DeprecatedSwipeLayer, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(DeprecatedSwipeLayer, {
         onBridge: setSwipeBridge,
         leading: deprecatedLeading,
         trailing: deprecatedTrailing,
@@ -75835,7 +76595,7 @@ init_themeProps();
 init_useMergedRefs();
 init_touchHitArea();
 init_touchHitArea_stylex();
-var import_jsx_runtime44 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime45 = __toESM(require_jsx_runtime(), 1);
 var styles34 = {
   numberColumns: {
     k1xSpc: "x78zum5 x1tx5i3l",
@@ -76012,7 +76772,7 @@ function ListItem({
   const rowLabelledBy = restProps["aria-labelledby"];
   const rowAlign = hasHandle && !isHandleInEndSlot ? align ?? "center" : void 0;
   const Handle = reorder?.session.Handle;
-  const reorderHandle = (0, import_react109.useMemo)(() => hasHandle && Handle != null && itemKey != null ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Handle, {
+  const reorderHandle = (0, import_react109.useMemo)(() => hasHandle && Handle != null && itemKey != null ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Handle, {
     label,
     itemKey,
     isDisabled,
@@ -76048,39 +76808,39 @@ function ListItem({
   const task = markerKind == null ? void 0 : ctx?.task;
   const hasMarkerGutter = ctx?.hasMarkerGutter === true;
   const usesNumberColumns = listStyle === "decimal" && ctx?.isOutsideNumberColumns !== true;
-  const marker = (0, import_react109.useMemo)(() => task != null ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
+  const marker = (0, import_react109.useMemo)(() => task != null ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", {
     ...{
       className: "xqcrz7y x78zum5 x6s0dn4 x2lah0s xuhift9 x1cemjrr"
     },
-    children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(CheckboxInput, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(CheckboxInput, {
       size: "sm",
       value: task.isChecked,
       label: task.label,
       isLabelHidden: true,
       isReadOnly: true
     })
-  }) : markerKind === "disc" || markerKind === "circle" || markerKind === "square" ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
+  }) : markerKind === "disc" || markerKind === "circle" || markerKind === "square" ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", {
     ...{
       className: "xoi2r2e x9f619 x78zum5 x6s0dn4 xl56j7k x2lah0s x12xnipv x1cemjrr x1233pnv"
     },
-    children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", {
       ...props(markerKind === "disc" ? markerStyles.dot : markerKind === "circle" ? markerStyles.circle : markerStyles.square)
     })
-  }) : markerKind != null ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)("span", {
+  }) : markerKind != null ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", {
     ...props(markerStyles.number, NUMBER_STYLES[markerKind], hasMarkerGutter && markerStyles.gutterHang, !usesNumberColumns && markerStyles.roomAfter)
   }) : null, [task, markerKind, hasMarkerGutter, usesNumberColumns]);
-  const reorderName = reorder && !reorderHandle ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(reorder.session.RowName, {
+  const reorderName = reorder && !reorderHandle ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(reorder.session.RowName, {
     row: rowRef,
     label
   }) : null;
-  const item = /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Item, {
+  const item = /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Item, {
     as: "li",
     ref: mergedRef,
     marker,
     startContent,
     label,
     description,
-    endContent: reorderHandle != null && isHandleInEndSlot ? /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, {
+    endContent: reorderHandle != null && isHandleInEndSlot ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, {
       children: [endContent, reorderHandle]
     }) : endContent,
     onClick,
@@ -76120,18 +76880,18 @@ function ListItem({
     ...restProps,
     swipe: keyedSwipe
   });
-  const row = /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemListRowContext, {
+  const row = /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(ItemListRowContext, {
     value: true,
     children: item
   });
-  const marked = usesNumberColumns ? /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemMarkerColumnsContext, {
+  const marked = usesNumberColumns ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(ItemMarkerColumnsContext, {
     value: marker,
     children: row
   }) : row;
-  return /* @__PURE__ */ (0, import_jsx_runtime44.jsxs)(import_jsx_runtime44.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemTrailingContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime45.jsx)(ItemTrailingContext, {
       value: edgeControl,
-      children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(ItemLabelNeededContext, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(ItemLabelNeededContext, {
         value: reorderHandle != null,
         children: marked
       })
@@ -76157,7 +76917,7 @@ init_Text();
 init_VisuallyHidden();
 init_themeProps();
 init_textDirection();
-var import_jsx_runtime45 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime46 = __toESM(require_jsx_runtime(), 1);
 var styles35 = {
   container: {
     k1xSpc: "x78zum5",
@@ -76218,7 +76978,7 @@ function Field({
   const resolvedDescriptionID = descriptionID ?? (description ? `${inputID}-desc` : void 0);
   const resolvedMessageID = status?.messageID ?? (status?.message ? `${inputID}-status` : void 0);
   useDevWarning("Field", "isOptional and isRequired are mutually exclusive. isOptional takes precedence.", isOptional && isRequired);
-  const labelNode = /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(FieldLabel, {
+  const labelNode = /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(FieldLabel, {
     label,
     inputID,
     labelID,
@@ -76233,7 +76993,7 @@ function Field({
     descriptionID: isHorizontalLabels ? void 0 : resolvedDescriptionID
   });
   useFieldStatusAnnouncement(statusVariant === "tooltip" ? status?.message : void 0, status?.type);
-  const statusNode = status?.message && statusVariant !== "tooltip" ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(FieldStatus, {
+  const statusNode = status?.message && statusVariant !== "tooltip" ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(FieldStatus, {
     type: status.type,
     message: status.message,
     id: resolvedMessageID,
@@ -76241,25 +77001,25 @@ function Field({
     xstyle: statusVariant === "attached" ? styles35.attachedStatusLayer : void 0
   }) : null;
   if (isHorizontalLabels) {
-    return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", {
       ref,
       ...props2,
       ...mergeProps(themeProps("field", {
         layout: "horizontal-labels"
       }), props(styles35.horizontalLabels, xstyle), className, style),
-      children: [/* @__PURE__ */ (0, import_jsx_runtime45.jsx)("div", {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime46.jsx)("div", {
         ...{
           className: "x1enrzb7"
         },
         children: labelNode
-      }), /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", {
+      }), /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", {
         ...{
           className: "x78zum5 xdt5ytf xc8icb0 x19nvjgn xlumz0n x1qs65gq"
         },
-        children: [description && (isLabelHidden ? /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(VisuallyHidden, {
+        children: [description && (isLabelHidden ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(VisuallyHidden, {
           id: resolvedDescriptionID,
           children: description
-        }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Text, {
+        }) : /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Text, {
           type: "supporting",
           display: "block",
           id: resolvedDescriptionID,
@@ -76268,16 +77028,16 @@ function Field({
       })]
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", {
     ref,
     ...mergeProps(themeProps("field"), props(styles35.container, !isLabelHidden && styles35.containerGap, width != null && dynamicStyles10.width(width), xstyle), className, style),
     ...props2,
-    children: [labelNode, statusVariant === "attached" ? /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", {
+    children: [labelNode, statusVariant === "attached" ? /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)("div", {
       ...{
         className: "x78zum5 xdt5ytf xc8icb0 x19nvjgn xlumz0n x1qs65gq"
       },
       children: [children, statusNode]
-    }) : /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)(import_jsx_runtime45.Fragment, {
+    }) : /* @__PURE__ */ (0, import_jsx_runtime46.jsxs)(import_jsx_runtime46.Fragment, {
       children: [children, statusNode]
     })]
   });
@@ -76299,7 +77059,7 @@ var english18 = {
 var InputClearButton_generated_default = english18;
 
 // node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
-var import_jsx_runtime46 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime47 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(InputClearButton_generated_default);
 var PART_REACH = 2;
 function clearButtonGrowth(target, toLayout, element) {
@@ -76368,18 +77128,18 @@ function renderInputClearButton({
   const {
     className: buttonTargetClassName
   } = themeProps("input-clear-button");
-  return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ButtonHitAreaContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ButtonHitAreaContext, {
     value: CLEAR_BUTTON_HIT_AREA,
-    children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(ButtonTooltipInNameContext, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(ButtonTooltipInNameContext, {
       value: true,
-      children: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Button, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Button, {
         ...pickDataAttributes(rest),
         variant: "ghost",
         size: "sm",
         label,
         tooltip,
         className: buttonTargetClassName,
-        icon: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Icon2, {
+        icon: /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Icon2, {
           icon: "close",
           size: "sm",
           color: "secondary",
@@ -76570,7 +77330,7 @@ var useInputStatusIcon_generated_default = english19;
 
 // node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
 init_textDirection();
-var import_jsx_runtime47 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime48 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(useInputStatusIcon_generated_default);
 var STATUS_ICON = {
   warning: "warning",
@@ -76643,7 +77403,7 @@ function useInputStatusIcon({
       describedBy: void 0
     };
   }
-  const icon = /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Icon2, {
+  const icon = /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Icon2, {
     icon: STATUS_ICON[status.type],
     size,
     color: status.type,
@@ -76659,8 +77419,8 @@ function useInputStatusIcon({
     };
   }
   return {
-    statusIcon: /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(import_jsx_runtime47.Fragment, {
-      children: [/* @__PURE__ */ (0, import_jsx_runtime47.jsx)("button", {
+    statusIcon: /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, {
+      children: [/* @__PURE__ */ (0, import_jsx_runtime48.jsx)("button", {
         type: "button",
         ref: tooltip.ref,
         "aria-label": t(STATUS_BUTTON_LABEL_KEY[status.type]),
@@ -78265,7 +79025,7 @@ var english20 = {
 var TextInput_generated_default = english20;
 
 // node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
-var import_jsx_runtime48 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime49 = __toESM(require_jsx_runtime(), 1);
 var sizeStyles5 = inputRowSizeStyles;
 registerEnglishFallback(TextInput_generated_default);
 var WARN_MESSAGELESS_ERROR = "an error status has no message, so only colour and an icon show the error. Give status.message the text that says what is wrong.";
@@ -78409,7 +79169,7 @@ function TextInput({
     inputRef,
     disabled: isDisabled
   });
-  const inputWrapper = /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)("div", {
+  const inputWrapper = /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", {
     ref: (el) => {
       containerRef.current = el;
       disabledMessageTooltip.ref(el);
@@ -78426,10 +79186,10 @@ function TextInput({
     children: [isRenderable(startIcon) && renderIconSlot(startIcon, {
       size: "sm",
       color: "secondary"
-    }), inputGroup && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(VisuallyHidden, {
+    }), inputGroup && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(VisuallyHidden, {
       id: inputLabelID,
       children: label
-    }), /* @__PURE__ */ (0, import_jsx_runtime48.jsx)("input", {
+    }), /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("input", {
       ...fieldProps,
       ref: useMergedRefs(ref, inputRef),
       id,
@@ -78476,10 +79236,10 @@ function TextInput({
           className: "x1lliihq x98rzlu xeuugli xc342km xng3xce x1717udv x9ynric xjm74w1 xf9zqsd xw6l6zx x1tgivj0 xjbqb8w x1a2a7pz xeyghm5 xt0e3qv"
         }
       }[!!isDisabled << 0]
-    }), isBusy && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Spinner, {
+    }), isBusy && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Spinner, {
       size: "sm",
       "aria-hidden": "true"
-    }), hasClear && value !== "" && !isDisabled && !isReadOnly && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(InputClearButton, {
+    }), hasClear && value !== "" && !isDisabled && !isReadOnly && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(InputClearButton, {
       label: t("@astryx.textInput.clearLabel", {
         label
       }),
@@ -78487,11 +79247,11 @@ function TextInput({
     }), statusIcon]
   });
   if (inputGroup) {
-    return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(import_jsx_runtime48.Fragment, {
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, {
       children: [inputWrapper, showsDisabledMessage && disabledMessageTooltip.renderTooltip(disabledMessage)]
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime48.jsxs)(Field, {
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Field, {
     ...container2,
     label,
     isLabelHidden,
@@ -78510,7 +79270,7 @@ function TextInput({
     statusVariant,
     labelTooltip,
     width,
-    children: [inputWrapper, hasMessagelessError && /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(VisuallyHidden, {
+    children: [inputWrapper, hasMessagelessError && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(VisuallyHidden, {
       id: statusMessageID,
       children: t("@astryx.field.errorFallback")
     }), showsDisabledMessage && disabledMessageTooltip.renderTooltip(disabledMessage)]
@@ -78549,7 +79309,7 @@ var TextArea_generated_default = english21;
 // node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
 init_VisuallyHidden();
 init_useDevWarning();
-var import_jsx_runtime49 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime50 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(TextArea_generated_default);
 var COUNTER_WARNING_THRESHOLD = 0.8;
 var styles38 = {
@@ -78761,7 +79521,7 @@ function TextArea({
     inputRef: textareaRef,
     disabled: effectivelyDisabled
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(Field, {
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(Field, {
     ...container2,
     label,
     isLabelHidden,
@@ -78780,7 +79540,7 @@ function TextArea({
     statusVariant,
     labelTooltip,
     width,
-    children: [/* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", {
       ref: (el) => {
         containerRef.current = el;
         disabledMessageTooltip.ref(el);
@@ -78793,7 +79553,7 @@ function TextArea({
         disabled: isDisabled ? "disabled" : null,
         readonly: isReadOnly ? "readonly" : null
       }), props(inputWrapperStyles.base, inputWrapperStyles.textField, styles38.wrapper, isDisabled && inputWrapperStyles.disabled, isDisabled && inputDisabledFocusStyles.ring, status && inputStatusBorderStyles[status.type], status && !isDisabled && inputStatusHoverShadowStyles[status.type], status && inputStatusFocusWithinStyles[status.type], controlXstyle), controlClassName, controlStyle),
-      children: [hasStartIcon && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", {
+      children: [hasStartIcon && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", {
         ...{
           className: "x10l6tqk xctzyg x1kiyvbf x47corl x78zum5"
         },
@@ -78801,7 +79561,7 @@ function TextArea({
           size: "sm",
           color: "secondary"
         })
-      }), /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("textarea", {
+      }), /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("textarea", {
         ...fieldProps,
         ref: useMergedRefs(ref, textareaRef),
         id,
@@ -78848,15 +79608,15 @@ function TextArea({
           isBusy && statusIcon != null && styles38.textareaWithBusyStatus,
           maxLength != null && styles38.textareaWithCounter
         ))
-      }), (isBusy || statusIcon) && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", {
+      }), (isBusy || statusIcon) && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("span", {
         ...{
           className: "x10l6tqk xctzyg x13oyzgk x47corl x78zum5 x6s0dn4 x1txdalj"
         },
-        children: [isBusy && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Spinner, {
+        children: [isBusy && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Spinner, {
           size: "sm",
           "aria-hidden": "true"
         }), statusIcon]
-      }), maxLength != null && /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", {
+      }), maxLength != null && /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("div", {
         id: counterID,
         ...mergeProps(themeProps("text-area-counter"), {
           0: {
@@ -78869,7 +79629,7 @@ function TextArea({
         children: [valueLength > maxLength && // Non-color cue so the over-limit state isn't conveyed by the red
         // color alone (WCAG 1.4.1). Decorative — the count text and the
         // live-region announcement carry the meaning.
-        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Icon2, {
+        /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Icon2, {
           icon: "warning",
           size: "sm"
         }), t("@astryx.textArea.counter", {
@@ -78877,7 +79637,7 @@ function TextArea({
           limit: maxLength
         })]
       })]
-    }), hasMessagelessError && /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(VisuallyHidden, {
+    }), hasMessagelessError && /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(VisuallyHidden, {
       id: statusMessageID,
       children: t("@astryx.field.errorFallback")
     }), showsDisabledMessage && disabledMessageTooltip.renderTooltip(disabledMessage)]
@@ -78969,7 +79729,7 @@ function Stack({
 Stack.displayName = "Stack";
 
 // node_modules/@astryxdesign/core/dist/HStack/HStack.js
-var import_jsx_runtime50 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime51 = __toESM(require_jsx_runtime(), 1);
 function HStack({
   ref,
   justify,
@@ -78978,7 +79738,7 @@ function HStack({
   vAlign,
   ...props2
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Stack, {
+  return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Stack, {
     ...props2,
     direction: "horizontal",
     hAlign: hAlign ?? justify,
@@ -78989,7 +79749,7 @@ function HStack({
 HStack.displayName = "HStack";
 
 // node_modules/@astryxdesign/core/dist/VStack/VStack.js
-var import_jsx_runtime51 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime52 = __toESM(require_jsx_runtime(), 1);
 function VStack({
   ref,
   justify,
@@ -78998,7 +79758,7 @@ function VStack({
   vAlign,
   ...props2
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Stack, {
+  return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Stack, {
     ...props2,
     direction: "vertical",
     hAlign: hAlign ?? align,
@@ -79014,7 +79774,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_Tooltip();
 init_themeProps();
-var import_jsx_runtime52 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime53 = __toESM(require_jsx_runtime(), 1);
 var styles39 = {
   base: {
     k1xSpc: "x3nfvp2",
@@ -79082,7 +79842,7 @@ function StatusDot({
   ...props2
 }) {
   const showsIcon = isRenderable(icon);
-  const dot = /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("span", {
+  const dot = /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", {
     ref,
     role: "img",
     "aria-label": label,
@@ -79090,7 +79850,7 @@ function StatusDot({
       variant
     }), props(styles39.base, variants2[variant], isPulsing && styles39.pulsing, isPulsing && styles39.reducedMotion, xstyle), className, style),
     ...props2,
-    children: showsIcon && /* @__PURE__ */ (0, import_jsx_runtime52.jsx)("span", {
+    children: showsIcon && /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", {
       "aria-hidden": "true",
       ...{
         className: "x78zum5 x6s0dn4 xl56j7k x14ju556 x1xc55vz xdk7pt"
@@ -79099,7 +79859,7 @@ function StatusDot({
     })
   });
   if (tooltip) {
-    return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Tooltip, {
+    return /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Tooltip, {
       content: tooltip,
       children: dot
     });
@@ -79115,7 +79875,7 @@ init_tokens_stylex();
 init_themeProps();
 init_isRenderable();
 init_textDirection();
-var import_jsx_runtime53 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime54 = __toESM(require_jsx_runtime(), 1);
 var styles40 = {
   base: {
     k1xSpc: "x3nfvp2",
@@ -79249,14 +80009,14 @@ function Badge({
   const labelTitle = typeof label === "number" ? String(label) : typeof label === "string" && label.length > 0 ? label : void 0;
   const hasLabel = isRenderable(label);
   const labelDirection = cutTextDirection(label);
-  return /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)("span", {
+  return /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", {
     ref,
     ...mergeProps(themeProps("badge", {
       variant
     }), props(styles40.base, hasLabel && styles40.grows, variants3[variant], xstyle), className, style),
     title: labelTitle,
     ...props2,
-    children: [icon, /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", {
+    children: [icon, /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("span", {
       ...labelDirection,
       ...props(styles40.label, labelDirection.dir != null && truncatedTextStyles.pageAlign),
       children: label
@@ -79404,7 +80164,7 @@ init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex();
 init_useMergedRefs();
-var import_jsx_runtime54 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime55 = __toESM(require_jsx_runtime(), 1);
 function getDialogDirection(triggerEl, distance2 = 16) {
   const rect = triggerEl.getBoundingClientRect();
   const view2 = triggerEl.ownerDocument.defaultView ?? window;
@@ -79524,7 +80284,7 @@ function resolveDialogSizing(width, maxHeight) {
     maxHeight: formatSizeValue(maxHeight)
   };
 }
-var _temp9 = {
+var _temp10 = {
   kogj98: "x1ghz6dp",
   "$$css": true
 };
@@ -79539,7 +80299,7 @@ var dynamicStyles11 = {
     "--x-maxWidth": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(maxWidth),
     "--x-maxHeight": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(maxHeight)
   }],
-  position: (top, insetInlineStart, insetInlineEnd, bottom) => [_temp9, {
+  position: (top, insetInlineStart, insetInlineEnd, bottom) => [_temp10, {
     k87sOh: top != null ? "xjbys53" : top,
     kLqNvP: insetInlineStart != null ? "x1lxsm33" : insetInlineStart,
     kt4wiu: insetInlineEnd != null ? "xqxgn94" : insetInlineEnd,
@@ -79807,7 +80567,7 @@ function Dialog({
       onOpenChange(false);
     }
   };
-  const innerContent = /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("div", {
+  const innerContent = /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", {
     ref: outletRef,
     ...props(styles41.inner, ...container(useThemeDefault ? {
       useThemeDefault: "dialog",
@@ -79819,9 +80579,9 @@ function Dialog({
       paddingOuterY: paddingToken,
       maxHeight: standardSizing?.maxHeight
     }), !useThemeDefault && effectivePadding !== 4 && paddingStyles[effectivePadding], !useThemeDefault && effectivePadding !== 4 && containerPaddingInlineVarStyles[effectivePadding], !useThemeDefault && effectivePadding !== 4 && containerPaddingBlockStartVarStyles[effectivePadding], !useThemeDefault && effectivePadding !== 4 && containerPaddingBlockEndVarStyles[effectivePadding], isFullscreen && useThemeDefault && styles41.fullscreenSafeArea, styles41.innerCorners, containerCornerStyles.fromHostRadius, containerCornerStyles.publish),
-    children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(DialogContext, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(DialogContext, {
       value: dialogContextValue,
-      children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(LayoutContainerContext, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LayoutContainerContext, {
         value: "dialog",
         children
       })
@@ -79844,20 +80604,20 @@ function Dialog({
     if (!isOpen) {
       return null;
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("div", {
+    return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", {
       ...inlineSafeProps,
       ...mergeProps(themeProps("dialog", {
         variant
       }), props(layerTextReset.reset, layerStructureReset.reset, styles41.inlineWrapper, containerCornerStyles.ownRadius, overlayPaddingReset.reset, standardSizing && dynamicStyles11.sizing(standardSizing.width, standardSizing.maxWidth, standardSizing.maxHeight), isFullscreen && styles41.fullscreen, xstyle), className, style),
       "data-testid": props2["data-testid"],
-      children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(LayerDepthProvider, {
-        children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(LayerContentBoundary, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LayerDepthProvider, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LayerContentBoundary, {
           children: innerContent
         })
       })
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("dialog", {
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("dialog", {
     ref: mergedDialogRef,
     ...safeProps,
     onFocusCapture: (event) => {
@@ -79885,11 +80645,11 @@ function Dialog({
     ...purpose === "required" ? {
       role: "alertdialog"
     } : void 0,
-    children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ModalAnnounceProvider, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(ModalAnnounceProvider, {
       dialogRef,
       isOpen,
-      children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(LayerDepthProvider, {
-        children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(LayerContentBoundary, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LayerDepthProvider, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LayerContentBoundary, {
           children: innerContent
         })
       })
@@ -79919,7 +80679,7 @@ var english22 = {
 var DialogHeader_generated_default = english22;
 
 // node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
-var import_jsx_runtime55 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime56 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(DialogHeader_generated_default);
 var TITLE_OFFSET = "--_dialog-header-title-offset";
 var END_OFFSET = "--_dialog-header-end-offset";
@@ -79973,14 +80733,14 @@ function DialogHeader({
       title2.focus();
     }
   }, [shouldAutoFocus]);
-  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LayoutHeader, {
+  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(LayoutHeader, {
     ref,
     hasDivider,
     xstyle,
     className,
     style,
     ...rest,
-    children: /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", {
       ...mergeProps(themeProps("dialog-header"), {
         0: {
           className: "x78zum5 x1cy8zhl x1qughib xjcht0a xze4tu6 x19f99yv x10qot8m"
@@ -79989,16 +80749,16 @@ function DialogHeader({
           className: "x78zum5 x1cy8zhl x1qughib xjcht0a xze4tu6 x10qot8m x1189i8c"
         }
       }[!!(shouldCompensateEndBlock && (hasEndContent || onOpenChange != null)) << 0]),
-      children: [hasStartContent && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", {
+      children: [hasStartContent && /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", {
         ...mergeProps(themeProps("dialog-header-start-content"), {
           className: "x78zum5 x6s0dn4 x1txdalj x2lah0s xjn4mhx"
         }),
         children: startContent
-      }), /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", {
+      }), /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", {
         ...mergeProps(themeProps("dialog-header-title-block"), {
           className: "x78zum5 xdt5ytf xsn7fz1 x98rzlu xeuugli x1om7iy4"
         }),
-        children: [/* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Heading, {
+        children: [/* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Heading, {
           ref: titleRefs,
           id: titleId,
           level: 2,
@@ -80006,13 +80766,13 @@ function DialogHeader({
           "data-autofocus": shouldAutoFocus ? "dialog-title" : void 0,
           xstyle: styles42.titleFocusable,
           children: title
-        }), hasSubtitle && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Text, {
+        }), hasSubtitle && /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Text, {
           type: "body",
           size: "sm",
           color: "secondary",
           children: subtitle
         })]
-      }), (hasEndContent || onOpenChange != null) && /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", {
+      }), (hasEndContent || onOpenChange != null) && /* @__PURE__ */ (0, import_jsx_runtime56.jsxs)("div", {
         ...mergeProps(themeProps("dialog-header-end-content"), {
           0: {
             className: "x78zum5 x6s0dn4 x1txdalj x2lah0s xlzjpy3"
@@ -80027,11 +80787,11 @@ function DialogHeader({
             className: "x78zum5 x6s0dn4 x1txdalj x2lah0s xlzjpy3 x1189i8c x3kzqx6"
           }
         }[!!shouldCompensateEndBlock << 1 | !!shouldCompensateEndInline << 0]),
-        children: [endContent, onOpenChange && /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Button, {
+        children: [endContent, onOpenChange && /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Button, {
           variant: "ghost",
           label: t("@astryx.dialog.close"),
           tooltip: t("@astryx.dialog.close"),
-          icon: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Icon2, {
+          icon: /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Icon2, {
             icon: "close",
             color: "inherit",
             ...themeProps("dialog-header-close-icon")
@@ -80052,14 +80812,14 @@ init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 init_themeProps();
-var import_jsx_runtime56 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime57 = __toESM(require_jsx_runtime(), 1);
 var baseStyles3 = {
   grid: {
     k1xSpc: "xrvj5dj",
     $$css: true
   }
 };
-var _temp10 = {
+var _temp11 = {
   kJBjZk: "xhij9v2",
   "$$css": true
 };
@@ -80070,7 +80830,7 @@ var dynamicStyles12 = {
   }, {
     "--x-gridTemplateColumns": value != null ? value : void 0
   }],
-  autoRows: (value) => [_temp10, {
+  autoRows: (value) => [_temp11, {
     "--x-gridAutoRows": `${value}px` != null ? `${value}px` : void 0
   }]
 };
@@ -80314,7 +81074,7 @@ function Grid({
     }
   };
   const columnsVariant = typeof columns === "number" ? columns : typeof columns === "object" ? void 0 : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", {
     ref,
     ...props2,
     ...mergeProps(themeProps("grid", {
@@ -80344,19 +81104,19 @@ init_tokens_stylex();
 init_themeProps();
 
 // node_modules/@astryxdesign/core/dist/Layout/LayoutContainerScope.js
-var import_jsx_runtime57 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime58 = __toESM(require_jsx_runtime(), 1);
 function LayoutContainerScope({
   container: container2,
   children
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(LayoutContainerContext, {
+  return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(LayoutContainerContext, {
     value: container2,
     children
   });
 }
 
 // node_modules/@astryxdesign/core/dist/Card/Card.js
-var import_jsx_runtime58 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime59 = __toESM(require_jsx_runtime(), 1);
 var styles43 = {
   card: {
     "--_card-radius": "x2kkz0m",
@@ -80490,7 +81250,7 @@ function Card({
   const isSized = width != null || height != null || maxWidth != null || minHeight != null;
   const useThemeDefault = padding == null;
   const paddingToken = useThemeDefault ? void 0 : spacingStepToToken[padding];
-  return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("div", {
     ref,
     ...mergeProps(themeProps("card", {
       variant,
@@ -80523,7 +81283,7 @@ function Card({
       xstyle
     ), className, style),
     ...props2,
-    children: /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(LayoutContainerScope, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(LayoutContainerScope, {
       container: "card",
       children
     })
@@ -80539,7 +81299,7 @@ init_interactionOverlay_stylex();
 init_usePressFeedback();
 init_useMergedRefs();
 init_disabledInteraction();
-var import_jsx_runtime59 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime60 = __toESM(require_jsx_runtime(), 1);
 var styles44 = {
   interactive: {
     kVAEAm: "x1n2onr6",
@@ -80664,7 +81424,7 @@ function ClickableCard({
     "aria-expanded": ariaExpanded,
     "aria-pressed": ariaPressed
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime59.jsxs)(Card, {
+  return /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(Card, {
     ref: useMergedRefs(ref, containerRef),
     ...isDisabled ? void 0 : pressable,
     width,
@@ -80698,7 +81458,7 @@ function ClickableCard({
     onMouseUp: !isDisabled ? handleMouseUp : void 0,
     onPointerDown: !isDisabled ? chainEventHandlers(onPointerDown2, onPointerDownProp) : onPointerDownProp,
     ...props2,
-    children: [isLink ? /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(LinkRoot, {
+    children: [isLink ? /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(LinkRoot, {
       ref: setInteractiveRef,
       ...controlAriaProps,
       href: isDisabled ? void 0 : href,
@@ -80712,7 +81472,7 @@ function ClickableCard({
       ...{
         className: "x10l6tqk x1i1rx1s xjm9jq1 x1717udv xkdpibf xb3r6kr xzpqnlu xuxw1ft xc342km"
       }
-    }) : /* @__PURE__ */ (0, import_jsx_runtime59.jsx)("button", {
+    }) : /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("button", {
       ref: setInteractiveRef,
       ...controlAriaProps,
       type: "button",
@@ -80729,452 +81489,1526 @@ function ClickableCard({
 }
 ClickableCard.displayName = "ClickableCard";
 
-// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
-var import_react124 = __toESM(require_react19(), 1);
+// node_modules/@astryxdesign/core/dist/Blockquote/Blockquote.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
-
-// node_modules/@astryxdesign/core/dist/Avatar/AvatarSizeContext.js
-init_layerScopedContext();
-var AvatarSizeContext = createLayerScopedContext("AvatarSizeContext", 1, 36);
-AvatarSizeContext.displayName = "AvatarSizeContext";
-
-// node_modules/@astryxdesign/core/dist/Avatar/AvatarStatusLabelContext.js
-init_sharedContext();
-var AvatarStatusLabelContext = createSharedContext("AvatarStatusLabelContext", 1, null);
-AvatarStatusLabelContext.displayName = "AvatarStatusLabelContext";
-
-// node_modules/@astryxdesign/core/dist/AvatarGroup/AvatarGroupContext.js
-var import_react123 = __toESM(require_react19(), 1);
-init_layerScopedContext();
-var AvatarGroupContext = createLayerScopedContext("AvatarGroupContext", 1, null);
-AvatarGroupContext.displayName = "AvatarGroupContext";
-function useAvatarGroup() {
-  return (0, import_react123.use)(AvatarGroupContext);
-}
-
-// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
-init_useMergedRefs();
 init_themeProps();
-init_focusOutline_stylex();
-init_useTooltip();
-init_useDevWarning();
-init_useLinkComponent();
-init_useComponentTranslator();
-
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Avatar/Avatar.generated.js
-var english23 = {
-  "@astryx.avatar.nameWithStatus": "{name}, {status}"
-};
-var Avatar_generated_default = english23;
-
-// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
-var import_jsx_runtime60 = __toESM(require_jsx_runtime(), 1);
-registerEnglishFallback(Avatar_generated_default);
-var CIRCLE_EDGE_OFFSET_RATIO = (1 - 1 / Math.SQRT2) / 2;
-var INITIALS_FONT_SIZE_RATIO = 0.4;
-function resolveSize(size) {
-  if (typeof size === "number") {
-    return size;
-  }
-  switch (size) {
-    case "xsm":
-      return 20;
-    case "sm":
-      return 24;
-    case "md":
-      return 36;
-    case "lg":
-      return 48;
-    case "xl":
-      return 128;
-  }
-}
-var shapeStyles = {
-  circle: {
-    "--_avatar-radius": "xeincmr",
-    $$css: true
-  },
-  rounded: {
-    "--_avatar-radius": "xdarwi0",
-    $$css: true
-  },
-  square: {
-    "--_avatar-radius": "x877142",
-    $$css: true
-  }
-};
+var import_jsx_runtime61 = __toESM(require_jsx_runtime(), 1);
 var styles45 = {
-  wrapper: {
-    kVAEAm: "x1n2onr6",
-    k1xSpc: "x3nfvp2",
-    kmuXW: "x2lah0s",
-    kaIpWk: "xbc78cj",
-    $$css: true
-  },
-  fallback: {
-    k1xSpc: "x78zum5",
-    kGNEyG: "x6s0dn4",
-    kjj79g: "xl56j7k",
-    kzqmXN: "xh8yej3",
-    kZKoxP: "x5yr21d",
-    kWkggS: "x17x4s8c",
-    kMwMTN: "x1tgivj0",
-    kMv6JI: "x9ynric",
-    k63SB2: "x1e4wzip",
-    kP9fke: "xtvhhri",
-    $$css: true
-  },
-  loneFallback: {
-    kMwMTN: "x1tgivj0 x1xt8qih",
-    $$css: true
-  },
-  status: {
-    kVAEAm: "x10l6tqk",
-    $$css: true
-  },
-  interactive: {
-    kysU6D: "xjyslct",
-    kmVPX3: "x1717udv",
-    kogj98: "x1ghz6dp",
-    kMzoRj: "xc342km",
-    ksu8eU: "xng3xce",
-    kWkggS: "xjbqb8w",
-    kMwMTN: "x1heor9g",
-    kVVagm: "xln7xf2",
-    kybGjl: "x1hl2dhg",
-    kkrTdU: "x1ypdohk x16khyan",
-    kaIpWk: "xbc78cj",
+  root: {
+    k2ei4v: "xtpqe59",
+    kVhnKS: "x1t7ytsu",
+    kGJrpR: "x14ydlgx",
+    kZCmMZ: "x1rey3nv",
+    kMwMTN: "xv1l7n4",
+    kHjlTd: "x1mzt3pk",
+    keTefX: "x1lziwak",
+    k71WvV: "x14z9mp",
+    keoZOQ: "xdj266r",
+    k1K539: "xat24cr",
     $$css: true
   }
 };
-var _temp11 = {
-  kgeoSG: "x1536ba8 x1q91k8u",
-  "$$css": true
-};
-var _temp25 = {
-  kGuDYH: "xdmh292",
-  "$$css": true
-};
-var _temp35 = {
-  krVfgx: "x1nqzi6q",
-  kt4wiu: "xqxgn94",
-  k3aq6I: "x4v1no5 xqgnvz5",
-  "$$css": true
-};
-var dynamicStyles14 = {
-  initials: (quoted) => [_temp11, {
-    "--x-16m2d0h": quoted != null ? quoted : void 0,
-    "--x-flj70p": `${quoted} / ""` != null ? `${quoted} / ""` : void 0
-  }],
-  size: (size) => [{
-    kzqmXN: size != null ? "x5lhr3w" : size,
-    kZKoxP: size != null ? "x16ye13r" : size,
-    $$css: true
-  }, {
-    "--x-width": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size),
-    "--x-height": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size)
-  }],
-  fontSize: (size) => [_temp25, {
-    "--x-fontSize": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(`${size * INITIALS_FONT_SIZE_RATIO}px`)
-  }],
-  statusPositionCircle: (size) => [_temp35, {
-    "--x-bottom": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size * CIRCLE_EDGE_OFFSET_RATIO),
-    "--x-insetInlineEnd": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(size * CIRCLE_EDGE_OFFSET_RATIO)
-  }],
-  statusPositionCorner: {
-    krVfgx: "x1ey2m1c",
-    kt4wiu: "xtijo5x",
-    k3aq6I: "xv8yid9 x10fxb7p",
-    $$css: true
-  }
-};
-var groupStyles3 = {
-  ring: {
-    kMzoRj: "x1p7asqb",
-    ksu8eU: "x1y0btm7",
-    kVAM5u: "x1touxvs",
-    kWkggS: "x10xzikg",
-    kB7OPa: "x1afcbsf",
-    $$css: true
-  },
-  overlap: {
-    keTefX: "x13hpdyo",
-    $$css: true
-  }
-};
-var _temp44 = {
-  "--_avatar-group-overlap": "xlz5hwt",
-  "$$css": true
-};
-var groupDynamicStyles = {
-  overlap: (offset) => [_temp44, {
-    "--x---_avatar-group-overlap": `${offset}px` != null ? `${offset}px` : void 0
-  }]
-};
-var INITIAL_CHARACTER = new RegExp("[\\p{L}\\p{N}\\p{Extended_Pictographic}\\p{Regional_Indicator}]", "u");
-function initialCharacter(word) {
-  const index = word.search(INITIAL_CHARACTER);
-  return index === -1 ? "" : firstCharacter(word.slice(index));
-}
-function cssString(text) {
-  return `"${text.replace(/[\\"]/g, (char) => `\\${char}`).replace(/\n/g, "\\a ")}"`;
-}
-function getInitials(name2) {
-  const initials = name2.trim().split(/\s+/).map(initialCharacter).filter((initial) => initial !== "");
-  if (initials.length === 0) {
-    return "";
-  }
-  if (initials.length === 1) {
-    return initials[0].toUpperCase();
-  }
-  return (initials[0] + initials[initials.length - 1]).toUpperCase();
-}
-function getStatusLabel(status) {
-  if (!/* @__PURE__ */ (0, import_react124.isValidElement)(status)) {
-    return void 0;
-  }
-  const {
-    label
-  } = status.props;
-  return typeof label === "string" && label !== "" ? label : void 0;
-}
-function meaningful(value) {
-  return typeof value === "string" && value.trim() !== "" ? value : void 0;
-}
-function getAvatarA11yProps(accessibleName) {
-  return accessibleName != null && accessibleName !== "" ? {
-    role: "img",
-    "aria-label": accessibleName
-  } : {
-    role: "presentation",
-    "aria-hidden": "true"
-  };
-}
-function composeAccessibleName(t, nameLabel, statusLabel) {
-  if (nameLabel && statusLabel) {
-    return t("@astryx.avatar.nameWithStatus", {
-      name: nameLabel,
-      status: statusLabel
-    });
-  }
-  return nameLabel || statusLabel;
-}
-function setAttributeOrRemove(element, name2, value) {
-  if (value == null) {
-    element.removeAttribute(name2);
-  } else {
-    element.setAttribute(name2, value);
-  }
-}
-function DefaultIcon({
-  size
-}) {
-  return /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("svg", {
-    width: size * 0.6,
-    height: size * 0.6,
-    viewBox: "0 0 24 24",
-    fill: "currentColor",
-    "aria-hidden": "true",
-    children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("path", {
-      d: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
-    })
-  });
-}
-function Avatar({
-  alt,
-  "data-testid": testId,
-  fallbackSrc,
-  name: name2,
-  size = "md",
-  shape = "circle",
-  src,
-  status,
-  tooltip = true,
-  href,
-  as,
-  target,
-  rel,
-  onClick,
+function Blockquote({
+  children,
+  cite,
   xstyle,
   className,
   style,
   ref,
   ...props2
 }) {
-  const [erroredSrc, setErroredSrc] = (0, import_react124.useState)(void 0);
-  const [erroredFallbackSrc, setErroredFallbackSrc] = (0, import_react124.useState)(void 0);
-  const showImage = src && erroredSrc !== src;
-  const showFallbackImage = !showImage && fallbackSrc && erroredFallbackSrc !== fallbackSrc;
-  const meaningfulName = meaningful(name2);
-  const meaningfulAlt = meaningful(alt);
-  const initials = meaningfulName ? getInitials(meaningfulName) : "";
-  const showInitials = !showImage && !showFallbackImage && initials !== "";
-  const showIcon = !showImage && !showFallbackImage && initials === "";
-  const t = useComponentTranslator();
-  const nameLabel = meaningfulAlt || meaningfulName;
-  const accessibleName = composeAccessibleName(t, nameLabel, getStatusLabel(status));
-  const a11yProps = getAvatarA11yProps(accessibleName);
-  const a11yLabelProps = accessibleName ? {
-    "aria-label": accessibleName
-  } : void 0;
-  const avatarGroup = useAvatarGroup();
-  const resolvedSize = avatarGroup?.size ?? size;
-  const resolvedShape = avatarGroup?.shape ?? shape;
-  const numericSize = (0, import_react124.useMemo)(() => resolveSize(resolvedSize), [resolvedSize]);
-  const tooltipContent = tooltip === false ? void 0 : typeof tooltip === "string" ? tooltip : meaningfulName;
-  const trimmedTooltip = tooltipContent?.trim();
-  const showTooltip = trimmedTooltip != null && trimmedTooltip !== "";
-  const isCustomTooltip = typeof tooltip === "string";
-  const tooltipHook = useTooltip({
-    placement: "above",
-    isEnabled: showTooltip
-  });
-  const describedByProp = showTooltip && isCustomTooltip ? {
-    "aria-describedby": [props2["aria-describedby"], tooltipHook.describedBy].filter(Boolean).join(" ") || void 0
-  } : null;
-  const renderAsLink = href != null;
-  const renderAsButton = !renderAsLink && onClick != null;
-  const isInteractive = renderAsLink || renderAsButton;
-  const LinkComponent = useLinkComponent(as);
-  const consumerName = meaningful(props2["aria-label"]) ?? meaningful(props2["aria-labelledby"]);
-  useDevWarning("Avatar", "an interactive avatar (with `href` or `onClick`) needs a meaningful accessible name. Pass `alt` or `name`.", isInteractive && !nameLabel && consumerName == null);
-  const statusLabelRef = (0, import_react124.useRef)({
-    label: void 0,
-    update: null
-  });
-  const {
-    "aria-hidden": consumerAriaHidden,
-    "aria-label": consumerAriaLabel,
-    role: consumerRole
-  } = props2;
-  const nameRef = (0, import_react124.useCallback)((element) => {
-    if (element == null) {
-      return;
-    }
-    const target2 = statusLabelRef.current;
-    target2.update = () => {
-      const composed = composeAccessibleName(t, nameLabel, meaningful(target2.label) ?? getStatusLabel(status));
-      if (consumerAriaLabel == null) {
-        setAttributeOrRemove(element, "aria-label", composed);
-      }
-      if (!isInteractive) {
-        if (consumerRole == null) {
-          element.setAttribute("role", composed ? "img" : "presentation");
-        }
-        if (consumerAriaHidden == null) {
-          setAttributeOrRemove(element, "aria-hidden", composed ? void 0 : "true");
-        }
-      }
-    };
-    target2.update();
-    return () => {
-      target2.update = null;
-    };
-  }, [consumerAriaHidden, consumerAriaLabel, consumerRole, isInteractive, nameLabel, status, t]);
-  const rootRef = useMergedRefs(ref, showTooltip ? tooltipHook.ref : void 0, nameRef);
-  const visualContent = /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime60.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)("blockquote", {
+    ref,
+    ...mergeProps(themeProps("blockquote"), props(styles45.root, xstyle), className, style),
+    ...props2,
+    children: [children, isRenderable(cite) && /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("cite", {
       ...{
-        className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d xb3r6kr x87ps6o xbc78cj"
+        className: "x1lliihq xtbrsbv x141an7d x1ltkj2j x1j61x8r"
       },
-      children: [showImage && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("img", {
-        src,
-        alt: "",
-        onError: () => setErroredSrc(src),
-        ...{
-          className: "xh8yej3 x5yr21d xl1xv1r"
-        }
-      }), showFallbackImage && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("img", {
-        src: fallbackSrc,
-        alt: "",
-        onError: () => setErroredFallbackSrc(fallbackSrc),
-        ...{
-          className: "xh8yej3 x5yr21d xl1xv1r"
-        }
-      }), showInitials && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
-        ...mergeProps(themeProps("avatar-fallback", {
-          size: resolvedSize
-        }), props(styles45.fallback, avatarGroup == null && styles45.loneFallback, dynamicStyles14.fontSize(numericSize), dynamicStyles14.initials(cssString(initials))))
-      }), showIcon && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
-        ...mergeProps(themeProps("avatar-fallback", {
-          size: resolvedSize
-        }), {
-          0: {
-            className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d x17x4s8c x1tgivj0 x9ynric x1e4wzip xtvhhri"
-          },
-          1: {
-            className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d x17x4s8c x9ynric x1e4wzip xtvhhri x1tgivj0 x1xt8qih"
-          }
-        }[!!(avatarGroup == null) << 0]),
-        children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(DefaultIcon, {
-          size: numericSize
-        })
-      })]
-    }), Boolean(status) && /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
-      ...props(styles45.status, resolvedShape === "circle" ? dynamicStyles14.statusPositionCircle(numericSize) : dynamicStyles14.statusPositionCorner),
-      children: status
+      children: cite
     })]
   });
-  const rootStylexProps = mergeProps(themeProps("avatar", {
-    size: resolvedSize,
-    shape: resolvedShape
-  }), focusOutlineProps.focusVisible(styles45.wrapper, dynamicStyles14.size(numericSize), isInteractive && styles45.interactive, avatarGroup && groupStyles3.ring, avatarGroup && groupStyles3.overlap, avatarGroup && groupDynamicStyles.overlap(-avatarGroup.overlap), shapeStyles[resolvedShape], xstyle), className, style);
-  let rootElement;
-  const interactivePassthrough = props2;
-  if (renderAsLink) {
-    rootElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(LinkComponent, {
-      ...a11yLabelProps,
-      ...interactivePassthrough,
-      ...describedByProp,
-      ref: rootRef,
-      href,
-      target,
-      rel,
-      "data-avatar-item": "",
-      "data-testid": testId,
-      onClick,
-      ...rootStylexProps,
-      children: visualContent
-    });
-  } else if (renderAsButton) {
-    rootElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("button", {
-      ...a11yLabelProps,
-      ...interactivePassthrough,
-      ...describedByProp,
-      ref: rootRef,
-      type: "button",
-      "data-avatar-item": "",
-      "data-testid": testId,
-      onClick,
-      ...rootStylexProps,
-      children: visualContent
-    });
-  } else {
-    rootElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)("div", {
-      ...a11yProps,
-      ...props2,
-      ref: rootRef,
-      tabIndex: showTooltip && !avatarGroup ? 0 : void 0,
-      "data-testid": testId,
-      ...describedByProp,
-      ...rootStylexProps,
-      children: visualContent
-    });
-  }
-  const avatarElement = /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(AvatarSizeContext, {
-    value: numericSize,
-    children: /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(AvatarStatusLabelContext, {
-      value: statusLabelRef,
-      children: rootElement
-    })
+}
+Blockquote.displayName = "Blockquote";
+
+// node_modules/@astryxdesign/core/dist/Banner/Banner.js
+var import_react124 = __toESM(require_react19(), 1);
+init_stylex();
+init_Button();
+init_tokens_stylex();
+init_tokens_stylex();
+
+// node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
+var import_react123 = __toESM(require_react19(), 1);
+
+// node_modules/@astryxdesign/core/dist/Collapsible/CollapsibleGroupContext.js
+init_layerScopedContext();
+init_sharedContext();
+var CollapsibleGroupContext = createSharedContext("CollapsibleGroupContext", 1, null);
+CollapsibleGroupContext.displayName = "CollapsibleGroupContext";
+var CollapsibleGroupPresentationContext = createLayerScopedContext("CollapsibleGroupPresentationContext", 1, null);
+CollapsibleGroupPresentationContext.displayName = "CollapsibleGroupPresentationContext";
+
+// node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
+function useCollapsible(options) {
+  const {
+    isCollapsible,
+    value
+  } = options;
+  const group = (0, import_react123.use)(CollapsibleGroupContext);
+  const isControlledByGroup = group != null && value != null;
+  const config = isCollapsible === true ? {} : isCollapsible ? isCollapsible : null;
+  const isEnabled = config != null;
+  const [internalIsOpen, setInternalIsOpen] = (0, import_react123.useState)(() => {
+    if (isControlledByGroup) {
+      return true;
+    }
+    if (config?.isOpen !== void 0) {
+      return config.isOpen;
+    }
+    return config?.defaultIsOpen ?? true;
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)(import_jsx_runtime60.Fragment, {
-    children: [avatarElement, showTooltip ? tooltipHook.renderTooltip(trimmedTooltip) : null]
+  let isOpen;
+  if (isControlledByGroup && value != null) {
+    isOpen = group.isOpen(value);
+  } else if (config?.isOpen !== void 0) {
+    isOpen = config.isOpen;
+  } else {
+    isOpen = internalIsOpen;
+  }
+  const setIsOpen = (next) => {
+    if (isControlledByGroup && value != null) {
+      if (next !== isOpen) {
+        group.toggle(value);
+      }
+      return;
+    }
+    if (config?.isOpen === void 0) {
+      setInternalIsOpen(next);
+    }
+    config?.onOpenChange?.(next);
+  };
+  const toggle = () => setIsOpen(!isOpen);
+  const regionId = (0, import_react123.useId)();
+  return {
+    isEnabled,
+    isOpen,
+    toggle,
+    setIsOpen,
+    triggerProps: isEnabled ? {
+      onClick: toggle,
+      "aria-expanded": isOpen,
+      "aria-controls": regionId
+    } : {
+      "aria-controls": regionId
+    },
+    regionProps: {
+      id: regionId
+    }
+  };
+}
+
+// node_modules/@astryxdesign/core/dist/Banner/Banner.js
+init_edgeCompensation_stylex();
+init_themeProps();
+init_useComponentTranslator();
+
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Banner/Banner.generated.js
+var english23 = {
+  "@astryx.banner.collapse": "Collapse",
+  "@astryx.banner.dismiss": "Dismiss",
+  "@astryx.banner.dismissTitled": "{dismiss} {title}",
+  "@astryx.banner.expand": "Expand"
+};
+var Banner_generated_default = english23;
+
+// node_modules/@astryxdesign/core/dist/Banner/Banner.js
+init_reducedMotion_stylex2();
+init_reducedMotion_stylex2();
+var import_jsx_runtime62 = __toESM(require_jsx_runtime(), 1);
+registerEnglishFallback(Banner_generated_default);
+var defaultIconNames = {
+  info: "info",
+  warning: "warning",
+  error: "error",
+  success: "success"
+};
+var statusIconColor = {
+  info: "inherit",
+  warning: "inherit",
+  error: "inherit",
+  success: "inherit"
+};
+var styles46 = {
+  root: {
+    k1xSpc: "x78zum5",
+    kXwgrk: "xdt5ytf",
+    kMv6JI: "xjb2p0i",
+    $$css: true
+  },
+  rootElevatedCard: {
+    kaIpWk: "x1vf2byn",
+    $$css: true
+  },
+  header: {
+    k1xSpc: "x78zum5",
+    kGNEyG: "x1cy8zhl",
+    kwnvtZ: "x1a02dak",
+    k1C7PZ: "xak3so",
+    khm7nJ: "x4olc9o",
+    k8WAf4: "x8o8v82",
+    kg3NbH: "x1pzlopt",
+    $$css: true
+  },
+  headerCardStandalone: {
+    kaIpWk: "x1vf2byn",
+    $$css: true
+  },
+  headerCardWithContent: {
+    krdFHd: "xwxb7qi",
+    kfmiAY: "x13nour3",
+    kVL7Gh: "xbiv7yw",
+    kT0f0o: "x16uus16",
+    $$css: true
+  },
+  headerCentered: {
+    kGNEyG: "x6s0dn4",
+    $$css: true
+  },
+  icon: {
+    kmuXW: "x2lah0s",
+    $$css: true
+  },
+  endArea: {
+    k1xSpc: "x78zum5",
+    kGNEyG: "x6s0dn4",
+    kwnvtZ: "x1a02dak",
+    kjj79g: "x13a6bvl",
+    kOIVth: "x1txdalj",
+    kmuXW: "x2lah0s",
+    kMwMTN: "x1tgivj0",
+    ks0D6T: "x193iq5w",
+    keTefX: "xvc5jky",
+    kqGvvJ: "x81ka23",
+    $$css: true
+  },
+  chevron: {
+    k1ekBW: "x11xpdln",
+    kIyJzY: "x1e8gyo7 x12w9bfk",
+    kAMwcw: "xlr8y92",
+    $$css: true
+  },
+  chevronExpanded: {
+    k3aq6I: "x19jd1h0",
+    $$css: true
+  }
+};
+var statusStyles = {
+  info: {
+    kWkggS: "xjeheca",
+    kMwMTN: "x1w9aomi",
+    kMeerF: "xcthrzx",
+    k3XXqK: "x815t2r",
+    kjBf7l: "x3teovq",
+    kInvED: "xvr1dqx",
+    $$css: true
+  },
+  warning: {
+    kWkggS: "x24i8r5",
+    kMwMTN: "xfy1f8t",
+    kMeerF: "xcthrzx",
+    k3XXqK: "x815t2r",
+    kjBf7l: "x3teovq",
+    kInvED: "xvr1dqx",
+    $$css: true
+  },
+  error: {
+    kWkggS: "x1pritpl",
+    kMwMTN: "xl8t7bd",
+    kMeerF: "xcthrzx",
+    k3XXqK: "x815t2r",
+    kjBf7l: "x3teovq",
+    kInvED: "xvr1dqx",
+    $$css: true
+  },
+  success: {
+    kWkggS: "xu13z74",
+    kMwMTN: "xvchut",
+    kMeerF: "xcthrzx",
+    k3XXqK: "x815t2r",
+    kjBf7l: "x3teovq",
+    kInvED: "xvr1dqx",
+    $$css: true
+  }
+};
+var statusControlStyles = {
+  info: {
+    "--color-text-primary": "x1lheorj",
+    $$css: true
+  },
+  warning: {
+    "--color-text-primary": "xtlqn95",
+    $$css: true
+  },
+  error: {
+    "--color-text-primary": "xyur9ww",
+    $$css: true
+  },
+  success: {
+    "--color-text-primary": "xul3f6w",
+    $$css: true
+  }
+};
+function hasStatusStyle(status) {
+  return Object.prototype.hasOwnProperty.call(statusStyles, status);
+}
+var elevationStyles3 = {
+  none: {
+    kGVxlE: "x1gnnqk1",
+    $$css: true
+  },
+  low: {
+    kGVxlE: "x1i5ehqx",
+    $$css: true
+  },
+  med: {
+    kGVxlE: "x14hfi27",
+    $$css: true
+  },
+  high: {
+    kGVxlE: "x1kcpxr7",
+    $$css: true
+  }
+};
+function Banner({
+  status,
+  title,
+  description,
+  icon,
+  isDismissable = false,
+  onDismiss,
+  dismissLabel,
+  endContent,
+  container: container2 = "card",
+  elevation = "none",
+  collapsible = true,
+  children,
+  xstyle,
+  className,
+  style,
+  ref,
+  onFocusCapture,
+  onPointerDownCapture,
+  role,
+  ...rest
+}) {
+  const t = useComponentTranslator();
+  const [isDismissed, setIsDismissed] = (0, import_react124.useState)(false);
+  const collapsibleConfig = collapsible != null && typeof collapsible === "object" ? collapsible : {};
+  const {
+    isEnabled: isCollapsible,
+    isOpen: isExpanded,
+    toggle: handleToggleExpand,
+    regionProps: expandRegionProps
+  } = useCollapsible({
+    isCollapsible: collapsible !== false && {
+      ...collapsibleConfig,
+      defaultIsOpen: collapsibleConfig.defaultIsOpen ?? false
+    }
+  });
+  const focusOriginRef = (0, import_react124.useRef)(null);
+  const contentId = expandRegionProps.id;
+  const defaultIconName = defaultIconNames[status];
+  const iconColor = statusIconColor[status];
+  const hasChildren = isRenderable(children);
+  const dismiss = t("@astryx.banner.dismiss");
+  const dismissTooltip = dismissLabel ?? dismiss;
+  const dismissName = dismissLabel ?? (typeof title === "string" ? t("@astryx.banner.dismissTitled", {
+    dismiss,
+    title
+  }) : dismiss);
+  if (isDismissed) {
+    return null;
+  }
+  const rememberFocusOrigin = (candidate, root) => {
+    if (candidate instanceof HTMLElement && candidate !== document.body && !root.contains(candidate)) {
+      focusOriginRef.current = candidate;
+    }
+  };
+  const handleFocusCapture = (event) => {
+    rememberFocusOrigin(event.relatedTarget, event.currentTarget);
+  };
+  const handlePointerDownCapture = (event) => {
+    rememberFocusOrigin(document.activeElement, event.currentTarget);
+  };
+  const handleDismiss = () => {
+    const origin = focusOriginRef.current;
+    setIsDismissed(true);
+    onDismiss?.();
+    if (origin?.isConnected) {
+      origin.focus();
+    }
+  };
+  const hasToggle = isCollapsible && hasChildren;
+  const showEndArea = isRenderable(endContent) || isDismissable || hasToggle;
+  const hasActions = isRenderable(endContent) || isDismissable;
+  const isSingleLine = !isRenderable(description) && hasActions;
+  const showContent = hasChildren && (!isCollapsible || isExpanded);
+  const isCard = container2 === "card";
+  const isUrgentAlert = role === "alert";
+  const alertAriaProps = {};
+  const frameProps = {};
+  for (const [key, value] of Object.entries(rest)) {
+    if (isUrgentAlert && key.startsWith("aria-")) {
+      alertAriaProps[key] = value;
+    } else {
+      frameProps[key] = value;
+    }
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)("div", {
+    ref,
+    onFocusCapture: composeEventHandlers(onFocusCapture, handleFocusCapture),
+    onPointerDownCapture: composeEventHandlers(onPointerDownCapture, handlePointerDownCapture),
+    ...mergeProps(themeProps("banner-frame", {
+      container: container2,
+      elevation
+    }), props(styles46.root, elevationStyles3[elevation], isCard && elevation !== "none" && styles46.rootElevatedCard, xstyle), className, style),
+    role: isUrgentAlert ? void 0 : role,
+    ...frameProps,
+    children: [/* @__PURE__ */ (0, import_jsx_runtime62.jsxs)("div", {
+      ...mergeProps(themeProps("banner", {
+        container: container2,
+        status
+      }), props(styles46.header, isSingleLine && styles46.headerCentered, hasStatusStyle(status) && statusStyles[status], isCard && (showContent ? styles46.headerCardWithContent : styles46.headerCardStandalone))),
+      children: [isRenderable(icon) ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("div", {
+        ...mergeProps(themeProps("banner-icon", {
+          status
+        }), {
+          className: "x78zum5 x6s0dn4 x2lah0s"
+        }),
+        "aria-hidden": "true",
+        children: icon
+      }) : defaultIconName != null ? (
+        // The target is on the glyph itself, so a 'banner-icon' 'status:X'
+        // color override beats the Icon's own variant.
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Icon2, {
+          icon: defaultIconName,
+          size: "md",
+          color: iconColor,
+          xstyle: styles46.icon,
+          ...themeProps("banner-icon", {
+            status
+          })
+        })
+      ) : null, /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)("div", {
+        role: isUrgentAlert ? "alert" : void 0,
+        ...alertAriaProps,
+        ...mergeProps(themeProps("banner-message"), {
+          0: {
+            className: "x78zum5 xdt5ytf xxhr3t x98rzlu xeuugli"
+          },
+          1: {
+            className: "x78zum5 xdt5ytf xxhr3t x98rzlu xeuugli xgualba"
+          }
+        }[!!isRenderable(endContent) << 0]),
+        children: [/* @__PURE__ */ (0, import_jsx_runtime62.jsx)("div", {
+          ...mergeProps(themeProps("banner-title"), {
+            0: {
+              className: "x1ghz6dp xjb2p0i xcr08ib x2mo6ok x1kq96og x1tgivj0 xj0a0fe x5ujdhh"
+            },
+            1: {
+              className: "x1ghz6dp xjb2p0i xcr08ib x2mo6ok x1kq96og xj0a0fe x5ujdhh x1heor9g"
+            }
+          }[!!hasStatusStyle(status) << 0]),
+          children: title
+        }), isRenderable(description) && " ", isRenderable(description) && /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("div", {
+          ...mergeProps(themeProps("banner-description"), {
+            0: {
+              className: "x1ghz6dp xjb2p0i x141an7d x1sodnla x1ltkj2j xv1l7n4 xj0a0fe x5ujdhh"
+            },
+            1: {
+              className: "x1ghz6dp xjb2p0i x141an7d x1sodnla x1ltkj2j xj0a0fe x5ujdhh x1heor9g"
+            }
+          }[!!hasStatusStyle(status) << 0]),
+          children: description
+        })]
+      }), showEndArea && /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)("div", {
+        ...props(styles46.endArea, edgeCompSlot.inset(spacingVars["--spacing-2"])),
+        children: [endContent, hasToggle && /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, {
+          variant: "ghost",
+          size: "sm",
+          label: isExpanded ? t("@astryx.banner.collapse") : t("@astryx.banner.expand"),
+          tooltip: isExpanded ? t("@astryx.banner.collapse") : t("@astryx.banner.expand"),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Icon2, {
+            icon: "chevronDown",
+            size: "sm",
+            color: "inherit",
+            xstyle: [styles46.chevron, isExpanded && styles46.chevronExpanded]
+          }),
+          onClick: handleToggleExpand,
+          className: hasStatusStyle(status) ? props(statusControlStyles[status]).className : void 0,
+          "aria-expanded": isExpanded,
+          "aria-controls": showContent ? contentId : void 0,
+          isIconOnly: true
+        }), isDismissable && /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ButtonTooltipInNameContext, {
+          value: true,
+          children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, {
+            variant: "ghost",
+            size: "sm",
+            label: dismissName,
+            tooltip: dismissTooltip,
+            icon: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Icon2, {
+              icon: "close",
+              size: "sm",
+              color: "inherit"
+            }),
+            onClick: handleDismiss,
+            className: mergeProps(themeProps("banner-close"), hasStatusStyle(status) ? props(statusControlStyles[status]) : {}).className,
+            isIconOnly: true
+          })
+        })]
+      })]
+    }), showContent && /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("div", {
+      id: hasToggle ? contentId : void 0,
+      ...mergeProps(themeProps("banner-content", {
+        container: container2,
+        status
+      }), {
+        0: {
+          className: "x1de1mus x8o8v82 x1pzlopt xgbv0en xw8tdv1 x92x3c3 x1t7ytsu x18b5jzi x1q0q8m5 x1j92z86 x1gejf6u xw8gpjh"
+        },
+        1: {
+          className: "x1de1mus x8o8v82 x1pzlopt xgbv0en xw8tdv1 x92x3c3 x1t7ytsu x18b5jzi x1q0q8m5 x1j92z86 x1gejf6u xw8gpjh x1k5g1gk x1eprgri"
+        }
+      }[!!isCard << 0]),
+      children
+    })]
   });
 }
-Avatar.displayName = "Avatar";
+Banner.displayName = "Banner";
+
+// node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
+var import_react126 = __toESM(require_react19(), 1);
+init_stylex();
+init_tokens_stylex();
+init_tokens_stylex();
+
+// node_modules/@astryxdesign/core/dist/hooks/AnnounceRenderedText.js
+var import_react125 = __toESM(require_react19(), 1);
+init_useAnnounceRenderedText();
+var import_jsx_runtime63 = __toESM(require_jsx_runtime(), 1);
+function AnnounceRenderedText(props2) {
+  const ref = (0, import_react125.useRef)(null);
+  useAnnounceRenderedText(ref, true, "", {
+    skipFirstRender: true
+  });
+  return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", {
+    ref,
+    ...props2
+  });
+}
+
+// node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
+init_isRenderable();
+init_mergeProps();
+init_themeProps();
+var import_jsx_runtime64 = __toESM(require_jsx_runtime(), 1);
+var styles47 = {
+  container: {
+    k1xSpc: "x78zum5",
+    kXwgrk: "xdt5ytf",
+    kGNEyG: "x6s0dn4",
+    kjj79g: "xl56j7k",
+    k9WMMc: "x2b8uid",
+    kOIVth: "x18g69wz",
+    k8WAf4: "xmfvnks",
+    kg3NbH: "xm7rs69",
+    $$css: true
+  },
+  containerCompact: {
+    kOIVth: "x1txdalj",
+    k8WAf4: "x1na6nto",
+    kg3NbH: "x1pzlopt",
+    $$css: true
+  }
+};
+function EmptyState({
+  title,
+  description,
+  icon,
+  actions,
+  headingLevel = 3,
+  isCompact = false,
+  xstyle,
+  className,
+  style,
+  ref,
+  ...props2
+}) {
+  const HeadingTag = `h${headingLevel}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)("div", {
+    ref,
+    ...props2,
+    ...mergeProps(themeProps("empty-state", {
+      variant: isCompact ? "compact" : null
+    }), props(styles47.container, isCompact && styles47.containerCompact, xstyle), className, style),
+    children: [isRenderable(icon) && /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("div", {
+      "aria-hidden": "true",
+      children: icon
+    }), /* @__PURE__ */ (0, import_jsx_runtime64.jsxs)(AnnounceRenderedText, {
+      ...{
+        className: "x78zum5 xdt5ytf x6s0dn4 xxc7z9f"
+      },
+      children: [/* @__PURE__ */ (0, import_react126.createElement)(HeadingTag, mergeProps(themeProps("empty-state-title", {
+        variant: isCompact ? "compact" : null
+      }), {
+        0: {
+          className: "x1ghz6dp xjb2p0i x18juvz8 x2mo6ok xf74fhv x1tgivj0"
+        },
+        1: {
+          className: "x1ghz6dp xjb2p0i x2mo6ok x1tgivj0 xcr08ib x1kq96og"
+        }
+      }[!!isCompact << 0]), title), isRenderable(description) && /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("div", {
+        ...mergeProps(themeProps("empty-state-description", {
+          variant: isCompact ? "compact" : null
+        }), {
+          0: {
+            className: "x1ghz6dp xjb2p0i xjm74w1 x1sodnla xw6l6zx xv1l7n4"
+          },
+          1: {
+            className: "x1ghz6dp xjb2p0i x1sodnla xv1l7n4 x141an7d x1ltkj2j"
+          }
+        }[!!isCompact << 0]),
+        children: description
+      })]
+    }), isRenderable(actions) && /* @__PURE__ */ (0, import_jsx_runtime64.jsx)("div", {
+      ...{
+        0: {
+          className: "x78zum5 x1q0g3np x6s0dn4 x1txdalj xcsaf9d"
+        },
+        1: {
+          className: "x78zum5 x6s0dn4 x1txdalj xcsaf9d xdt5ytf"
+        }
+      }[!!isCompact << 0],
+      children: actions
+    })]
+  });
+}
+EmptyState.displayName = "EmptyState";
+
+// node_modules/@heroicons/react/24/outline/esm/AdjustmentsHorizontalIcon.js
+var React11 = __toESM(require_react19(), 1);
+function AdjustmentsHorizontalIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React11.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React11.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React11.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"
+  }));
+}
+var ForwardRef = /* @__PURE__ */ React11.forwardRef(AdjustmentsHorizontalIcon);
+var AdjustmentsHorizontalIcon_default = ForwardRef;
+
+// node_modules/@heroicons/react/24/outline/esm/ArrowDownTrayIcon.js
+var React12 = __toESM(require_react19(), 1);
+function ArrowDownTrayIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React12.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React12.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React12.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
+  }));
+}
+var ForwardRef2 = /* @__PURE__ */ React12.forwardRef(ArrowDownTrayIcon);
+var ArrowDownTrayIcon_default = ForwardRef2;
+
+// node_modules/@heroicons/react/24/outline/esm/ArrowLeftIcon.js
+var React13 = __toESM(require_react19(), 1);
+function ArrowLeftIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React13.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React13.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React13.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+  }));
+}
+var ForwardRef3 = /* @__PURE__ */ React13.forwardRef(ArrowLeftIcon);
+var ArrowLeftIcon_default = ForwardRef3;
+
+// node_modules/@heroicons/react/24/outline/esm/ArrowPathIcon.js
+var React14 = __toESM(require_react19(), 1);
+function ArrowPathIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React14.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React14.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React14.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+  }));
+}
+var ForwardRef4 = /* @__PURE__ */ React14.forwardRef(ArrowPathIcon);
+var ArrowPathIcon_default = ForwardRef4;
+
+// node_modules/@heroicons/react/24/outline/esm/ArrowRightIcon.js
+var React15 = __toESM(require_react19(), 1);
+function ArrowRightIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React15.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React15.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React15.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+  }));
+}
+var ForwardRef5 = /* @__PURE__ */ React15.forwardRef(ArrowRightIcon);
+var ArrowRightIcon_default = ForwardRef5;
+
+// node_modules/@heroicons/react/24/outline/esm/ArrowsPointingOutIcon.js
+var React16 = __toESM(require_react19(), 1);
+function ArrowsPointingOutIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React16.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React16.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React16.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
+  }));
+}
+var ForwardRef6 = /* @__PURE__ */ React16.forwardRef(ArrowsPointingOutIcon);
+var ArrowsPointingOutIcon_default = ForwardRef6;
+
+// node_modules/@heroicons/react/24/outline/esm/ArrowsRightLeftIcon.js
+var React17 = __toESM(require_react19(), 1);
+function ArrowsRightLeftIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React17.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React17.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React17.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"
+  }));
+}
+var ForwardRef7 = /* @__PURE__ */ React17.forwardRef(ArrowsRightLeftIcon);
+var ArrowsRightLeftIcon_default = ForwardRef7;
+
+// node_modules/@heroicons/react/24/outline/esm/BeakerIcon.js
+var React18 = __toESM(require_react19(), 1);
+function BeakerIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React18.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React18.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React18.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"
+  }));
+}
+var ForwardRef8 = /* @__PURE__ */ React18.forwardRef(BeakerIcon);
+var BeakerIcon_default = ForwardRef8;
+
+// node_modules/@heroicons/react/24/outline/esm/BoltIcon.js
+var React19 = __toESM(require_react19(), 1);
+function BoltIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React19.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React19.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React19.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
+  }));
+}
+var ForwardRef9 = /* @__PURE__ */ React19.forwardRef(BoltIcon);
+var BoltIcon_default = ForwardRef9;
+
+// node_modules/@heroicons/react/24/outline/esm/ChatBubbleBottomCenterTextIcon.js
+var React20 = __toESM(require_react19(), 1);
+function ChatBubbleBottomCenterTextIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React20.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React20.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React20.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z"
+  }));
+}
+var ForwardRef10 = /* @__PURE__ */ React20.forwardRef(ChatBubbleBottomCenterTextIcon);
+var ChatBubbleBottomCenterTextIcon_default = ForwardRef10;
+
+// node_modules/@heroicons/react/24/outline/esm/CheckCircleIcon.js
+var React21 = __toESM(require_react19(), 1);
+function CheckCircleIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React21.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React21.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React21.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+  }));
+}
+var ForwardRef11 = /* @__PURE__ */ React21.forwardRef(CheckCircleIcon);
+var CheckCircleIcon_default = ForwardRef11;
+
+// node_modules/@heroicons/react/24/outline/esm/CircleStackIcon.js
+var React22 = __toESM(require_react19(), 1);
+function CircleStackIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React22.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React22.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React22.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"
+  }));
+}
+var ForwardRef12 = /* @__PURE__ */ React22.forwardRef(CircleStackIcon);
+var CircleStackIcon_default = ForwardRef12;
+
+// node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
+var React23 = __toESM(require_react19(), 1);
+function DocumentTextIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React23.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React23.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React23.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
+  }));
+}
+var ForwardRef13 = /* @__PURE__ */ React23.forwardRef(DocumentTextIcon);
+var DocumentTextIcon_default = ForwardRef13;
+
+// node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
+var React24 = __toESM(require_react19(), 1);
+function GiftIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React24.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React24.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React24.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
+  }));
+}
+var ForwardRef14 = /* @__PURE__ */ React24.forwardRef(GiftIcon);
+var GiftIcon_default = ForwardRef14;
+
+// node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
+var React25 = __toESM(require_react19(), 1);
+function GlobeAltIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React25.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React25.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React25.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"
+  }));
+}
+var ForwardRef15 = /* @__PURE__ */ React25.forwardRef(GlobeAltIcon);
+var GlobeAltIcon_default = ForwardRef15;
+
+// node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
+var React26 = __toESM(require_react19(), 1);
+function InformationCircleIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React26.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React26.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React26.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
+  }));
+}
+var ForwardRef16 = /* @__PURE__ */ React26.forwardRef(InformationCircleIcon);
+var InformationCircleIcon_default = ForwardRef16;
+
+// node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
+var React27 = __toESM(require_react19(), 1);
+function KeyIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React27.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React27.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React27.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"
+  }));
+}
+var ForwardRef17 = /* @__PURE__ */ React27.forwardRef(KeyIcon);
+var KeyIcon_default = ForwardRef17;
+
+// node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
+var React28 = __toESM(require_react19(), 1);
+function MagnifyingGlassIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React28.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React28.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React28.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+  }));
+}
+var ForwardRef18 = /* @__PURE__ */ React28.forwardRef(MagnifyingGlassIcon);
+var MagnifyingGlassIcon_default = ForwardRef18;
+
+// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
+var React29 = __toESM(require_react19(), 1);
+function PlusIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React29.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React29.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React29.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M12 4.5v15m7.5-7.5h-15"
+  }));
+}
+var ForwardRef19 = /* @__PURE__ */ React29.forwardRef(PlusIcon);
+var PlusIcon_default = ForwardRef19;
+
+// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
+var React30 = __toESM(require_react19(), 1);
+function PuzzlePieceIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React30.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React30.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React30.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"
+  }));
+}
+var ForwardRef20 = /* @__PURE__ */ React30.forwardRef(PuzzlePieceIcon);
+var PuzzlePieceIcon_default = ForwardRef20;
+
+// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
+var React31 = __toESM(require_react19(), 1);
+function ShoppingBagIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React31.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React31.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React31.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+  }));
+}
+var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(ShoppingBagIcon);
+var ShoppingBagIcon_default = ForwardRef21;
+
+// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
+var React32 = __toESM(require_react19(), 1);
+function SignalIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React32.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React32.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React32.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+  }));
+}
+var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(SignalIcon);
+var SignalIcon_default = ForwardRef22;
+
+// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
+var React33 = __toESM(require_react19(), 1);
+function SparklesIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React33.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React33.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React33.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
+  }));
+}
+var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(SparklesIcon);
+var SparklesIcon_default = ForwardRef23;
+
+// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
+var React34 = __toESM(require_react19(), 1);
+function Squares2X2Icon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React34.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React34.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React34.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
+  }));
+}
+var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(Squares2X2Icon);
+var Squares2X2Icon_default = ForwardRef24;
+
+// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
+var React35 = __toESM(require_react19(), 1);
+function UserGroupIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React35.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React35.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React35.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+  }));
+}
+var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(UserGroupIcon);
+var UserGroupIcon_default = ForwardRef25;
+
+// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
+var React36 = __toESM(require_react19(), 1);
+function UserPlusIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React36.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React36.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React36.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
+  }));
+}
+var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(UserPlusIcon);
+var UserPlusIcon_default = ForwardRef26;
+
+// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
+var React37 = __toESM(require_react19(), 1);
+function XMarkIcon({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React37.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
+    viewBox: "0 0 24 24",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React37.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React37.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M6 18 18 6M6 6l12 12"
+  }));
+}
+var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(XMarkIcon);
+var XMarkIcon_default = ForwardRef27;
+
+// node_modules/@heroicons/react/24/solid/esm/ArrowsRightLeftIcon.js
+var React38 = __toESM(require_react19(), 1);
+function ArrowsRightLeftIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React38.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React38.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React38.createElement("path", {
+    fillRule: "evenodd",
+    d: "M15.97 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06l3.22-3.22H7.5a.75.75 0 0 1 0-1.5h11.69l-3.22-3.22a.75.75 0 0 1 0-1.06Zm-7.94 9a.75.75 0 0 1 0 1.06l-3.22 3.22H16.5a.75.75 0 0 1 0 1.5H4.81l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 0Z",
+    clipRule: "evenodd"
+  }));
+}
+var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(ArrowsRightLeftIcon2);
+var ArrowsRightLeftIcon_default2 = ForwardRef28;
+
+// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
+var React39 = __toESM(require_react19(), 1);
+function BoltIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React39.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React39.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React39.createElement("path", {
+    fillRule: "evenodd",
+    d: "M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z",
+    clipRule: "evenodd"
+  }));
+}
+var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(BoltIcon2);
+var BoltIcon_default2 = ForwardRef29;
+
+// node_modules/@heroicons/react/24/solid/esm/DocumentTextIcon.js
+var React40 = __toESM(require_react19(), 1);
+function DocumentTextIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React40.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React40.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React40.createElement("path", {
+    fillRule: "evenodd",
+    d: "M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z",
+    clipRule: "evenodd"
+  }), /* @__PURE__ */ React40.createElement("path", {
+    d: "M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"
+  }));
+}
+var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(DocumentTextIcon2);
+var DocumentTextIcon_default2 = ForwardRef30;
+
+// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+var React41 = __toESM(require_react19(), 1);
+function InformationCircleIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React41.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React41.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React41.createElement("path", {
+    fillRule: "evenodd",
+    d: "M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
+    clipRule: "evenodd"
+  }));
+}
+var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(InformationCircleIcon2);
+var InformationCircleIcon_default2 = ForwardRef31;
+
+// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+var React42 = __toESM(require_react19(), 1);
+function PuzzlePieceIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React42.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React42.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React42.createElement("path", {
+    d: "M11.25 5.337c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.036 1.007-1.875 2.25-1.875S15 2.34 15 3.375c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959 0 .332.278.598.61.578 1.91-.114 3.79-.342 5.632-.676a.75.75 0 0 1 .878.645 49.17 49.17 0 0 1 .376 5.452.657.657 0 0 1-.66.664c-.354 0-.675-.186-.958-.401a1.647 1.647 0 0 0-1.003-.349c-1.035 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401.31 0 .557.262.534.571a48.774 48.774 0 0 1-.595 4.845.75.75 0 0 1-.61.61c-1.82.317-3.673.533-5.555.642a.58.58 0 0 1-.611-.581c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.035-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959a.641.641 0 0 1-.658.643 49.118 49.118 0 0 1-4.708-.36.75.75 0 0 1-.645-.878c.293-1.614.504-3.257.629-4.924A.53.53 0 0 0 5.337 15c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.036 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.369 0 .713.128 1.003.349.283.215.604.401.959.401a.656.656 0 0 0 .659-.663 47.703 47.703 0 0 0-.31-4.82.75.75 0 0 1 .83-.832c1.343.155 2.703.254 4.077.294a.64.64 0 0 0 .657-.642Z"
+  }));
+}
+var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(PuzzlePieceIcon2);
+var PuzzlePieceIcon_default2 = ForwardRef32;
+
+// node_modules/@heroicons/react/24/solid/esm/SparklesIcon.js
+var React43 = __toESM(require_react19(), 1);
+function SparklesIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React43.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React43.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React43.createElement("path", {
+    fillRule: "evenodd",
+    d: "M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z",
+    clipRule: "evenodd"
+  }));
+}
+var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(SparklesIcon2);
+var SparklesIcon_default2 = ForwardRef33;
 
 // src/client/pelicanAssets.ts
 var PELICAN_HTML = {
@@ -84176,8 +86010,74 @@ var PELICAN_HTML = {
 };
 
 // src/client/MagpieView.tsx
-var import_react125 = __toESM(require_react19(), 1);
-var import_jsx_runtime61 = __toESM(require_jsx_runtime(), 1);
+var import_react127 = __toESM(require_react19(), 1);
+
+// src/client/ui.tsx
+var import_jsx_runtime65 = __toESM(require_jsx_runtime(), 1);
+function BrandMark() {
+  return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { className: "cuckoo-brand", gap: 0, vAlign: "center", hAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon: CuckooBirdIcon }) });
+}
+function StatusPill({ variant, label }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-live", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StatusDot, { variant, label }),
+    /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: label })
+  ] });
+}
+function PageHeader({
+  title,
+  description,
+  statusVariant = "neutral",
+  statusLabel = "\u5C31\u7EEA",
+  onRefresh,
+  isRefreshing = false,
+  backLabel,
+  onBack
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { className: "cuckoo-page-head", gap: 4, vAlign: "end", wrap: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(VStack, { gap: 1, className: "cuckoo-page-head-text", children: [
+      backLabel && onBack ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-back", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Button, { label: backLabel, variant: "ghost", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon: ArrowLeftIcon_default, size: "sm" }), onClick: onBack }) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Heading, { level: 1, type: "display-2", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { color: "secondary", children: description })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-page-head-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(StatusPill, { variant: statusVariant, label: statusLabel }),
+      onRefresh ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(
+        Button,
+        {
+          label: "\u5237\u65B0",
+          variant: "secondary",
+          size: "sm",
+          icon: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
+          isLoading: isRefreshing,
+          onClick: onRefresh
+        }
+      ) : null
+    ] })
+  ] });
+}
+function SectionHead({
+  icon,
+  title,
+  description,
+  meta
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", className: "cuckoo-section-head", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-section-icon", children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon, size: "sm" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(VStack, { gap: 1, className: "cuckoo-section-head-text", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime65.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Heading, { level: 2, children: title }),
+        meta ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { type: "supporting", color: "secondary", children: meta }) : null
+      ] }),
+      description ? /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Text, { type: "supporting", color: "secondary", children: description }) : null
+    ] })
+  ] });
+}
+function ProviderMark({ tone, icon, size = "md" }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-mark", "data-tone": tone, "data-size": size, children: /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Icon2, { icon, size: size === "sm" ? "sm" : "lg" }) });
+}
+
+// src/client/MagpieView.tsx
+var import_jsx_runtime66 = __toESM(require_jsx_runtime(), 1);
 async function api(path, init) {
   const res = await fetch(path, init);
   let data = null;
@@ -84195,43 +86095,47 @@ function post(path, body) {
 function message(error) {
   return error && error.message ? error.message : String(error);
 }
+function methodLabel(method) {
+  if (method.label) return method.label;
+  return method.type === "api" ? "API Key" : "OAuth \u767B\u5F55";
+}
 function MagpieView() {
-  const [status, setStatus] = (0, import_react125.useState)(null);
-  const [market, setMarket] = (0, import_react125.useState)(null);
-  const [query, setQuery] = (0, import_react125.useState)("");
-  const [spec, setSpec] = (0, import_react125.useState)("");
-  const [busy, setBusy] = (0, import_react125.useState)("");
-  const [error, setError] = (0, import_react125.useState)("");
-  const [notice, setNotice] = (0, import_react125.useState)("");
-  const [login, setLogin] = (0, import_react125.useState)(null);
-  const pollRef = (0, import_react125.useRef)(null);
-  const stopPolling = (0, import_react125.useCallback)(() => {
+  const [status, setStatus] = (0, import_react127.useState)(null);
+  const [market, setMarket] = (0, import_react127.useState)(null);
+  const [query, setQuery] = (0, import_react127.useState)("");
+  const [spec, setSpec] = (0, import_react127.useState)("");
+  const [busy, setBusy] = (0, import_react127.useState)("");
+  const [error, setError] = (0, import_react127.useState)("");
+  const [notice, setNotice] = (0, import_react127.useState)("");
+  const [login, setLogin] = (0, import_react127.useState)(null);
+  const pollRef = (0, import_react127.useRef)(null);
+  const stopPolling = (0, import_react127.useCallback)(() => {
     if (pollRef.current) {
       clearInterval(pollRef.current);
       pollRef.current = null;
     }
   }, []);
-  const refreshStatus = (0, import_react125.useCallback)(async () => {
+  const refreshStatus = (0, import_react127.useCallback)(async () => {
     try {
       setStatus(await api("/cuckoo/magpie/status"));
     } catch (e) {
       setError(message(e));
     }
   }, []);
-  const loadMarket = (0, import_react125.useCallback)(async (force) => {
+  const loadMarket = (0, import_react127.useCallback)(async (force) => {
     try {
       setMarket(await api("/cuckoo/magpie/market" + (force ? "?force=1" : "")));
     } catch (e) {
       setError(message(e));
     }
   }, []);
-  (0, import_react125.useEffect)(() => {
+  (0, import_react127.useEffect)(() => {
     void refreshStatus();
     void loadMarket();
     return () => stopPolling();
   }, [refreshStatus, loadMarket, stopPolling]);
   const isReady = Boolean(status && status.ready);
-  (0, import_react125.useEffect)(() => {
+  (0, import_react127.useEffect)(() => {
     if (isReady) return void 0;
     const timer = setInterval(() => {
       void refreshStatus();
@@ -84425,88 +86329,167 @@ function MagpieView() {
     if (!needle) return true;
     return [item.name, item.package, (item.providers || []).join(" "), item.summary && item.summary.zh, item.summary && item.summary.en].join(" ").toLowerCase().includes(needle);
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "Magpie \u63D2\u4EF6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u517C\u5BB9 magpie \u793E\u533A\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF1A\u88C5\u597D\u540E\u7531\u63D2\u4EF6\u8D1F\u8D23\u8D26\u53F7\u767B\u5F55\u3001\u6A21\u578B\u6E05\u5355\u548C\u8BF7\u6C42\u8F6C\u53D1\uFF0C\u6A21\u578B\u76F4\u63A5\u51FA\u73B0\u5728 DSH \u6A21\u578B\u9009\u62E9\u5668\u91CC\u3002" }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: status && status.ready ? "success" : "neutral", label: status && status.ready ? "\u52A0\u8F7D\u5668\u5C31\u7EEA" : status && status.error ? "\u52A0\u8F7D\u5668\u5F02\u5E38\uFF1A" + status.error : "\u52A0\u8F7D\u4E2D\u2026" }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0\u72B6\u6001", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: refreshAll })
-      ] }),
-      error ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "error", label: error }) : null,
-      notice ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: notice }) : null
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u5DF2\u5B89\u88C5" }),
-      installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u5B89\u88C5\u63D2\u4EF6\u3002\u53EF\u4EE5\u5728\u4E0A\u9762\u7684\u5E02\u573A\u91CC\u9009\u4E00\u4E2A\uFF0C\u6216\u5728\u4E0B\u9762\u586B npm \u5305\u540D\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: installed.map((p) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+  const shownItems = filtered.slice(0, 30);
+  const accountCount = providers.reduce((sum, p) => sum + (p.accounts || []).length, 0);
+  const statusVariant = status && status.ready ? "success" : status && status.error ? "error" : "neutral";
+  const statusLabel = status && status.ready ? "\u52A0\u8F7D\u5668\u5C31\u7EEA" : status && status.error ? "\u52A0\u8F7D\u5668\u5F02\u5E38\uFF1A" + status.error : "\u52A0\u8F7D\u4E2D\u2026";
+  return /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 5, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+      PageHeader,
+      {
+        title: "Magpie \u63D2\u4EF6",
+        description: "\u517C\u5BB9 magpie \u793E\u533A\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF1A\u88C5\u597D\u540E\u7531\u63D2\u4EF6\u8D1F\u8D23\u8D26\u53F7\u767B\u5F55\u3001\u6A21\u578B\u6E05\u5355\u548C\u8BF7\u6C42\u8F6C\u53D1\uFF0C\u6A21\u578B\u76F4\u63A5\u51FA\u73B0\u5728 DSH \u6A21\u578B\u9009\u62E9\u5668\u91CC\u3002",
+        statusVariant,
+        statusLabel,
+        onRefresh: refreshAll,
+        isRefreshing: busy === "refresh"
+      }
+    ),
+    error ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
+    notice ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Banner, { status: "success", title: notice }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+        SectionHead,
+        {
+          icon: PuzzlePieceIcon_default,
+          title: "\u5DF2\u5B89\u88C5",
+          meta: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: installed.length + " \u4E2A\u63D2\u4EF6" }),
+          description: "\u63D2\u4EF6\u7531 DSH \u81EA\u5E26\u7684 pnpm \u5B89\u88C5\u5230\u63D2\u4EF6\u6570\u636E\u76EE\u5F55\uFF1B\u505C\u7528\u4F1A\u91CA\u653E\u5B83\u6CE8\u518C\u7684\u6A21\u578B\u8DEF\u7531\u3002"
+        }
+      ),
+      installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+        EmptyState,
+        {
+          isCompact: true,
+          headingLevel: 3,
+          title: "\u8FD8\u6CA1\u6709\u5B89\u88C5\u63D2\u4EF6",
+          description: "\u5728\u4E0B\u9762\u7684\u8BA2\u9605\u5E02\u573A\u91CC\u6311\u4E00\u4E2A\uFF0C\u6216\u8005\u76F4\u63A5\u586B npm \u5305\u540D\u5B89\u88C5\u3002"
+        }
+      ) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: installed.map((p) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
         ListItem,
         {
-          label: p.name,
-          description: p.version + (p.enabled ? "" : " \xB7 \u5DF2\u505C\u7528"),
-          endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: p.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + p.name, onClick: () => togglePlugin(p.name, !p.enabled) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", isLoading: busy === "remove:" + p.name, onClick: () => removePlugin(p.name) })
+          label: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { weight: "medium", children: p.name }),
+          description: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: p.version }),
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(StatusDot, { variant: p.enabled ? "success" : "neutral", label: p.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" }),
+              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: p.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" })
+            ] })
+          ] }),
+          startContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(ProviderMark, { tone: p.enabled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
+          endContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: p.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + p.name, onClick: () => togglePlugin(p.name, !p.enabled) }),
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", isLoading: busy === "remove:" + p.name, onClick: () => removePlugin(p.name) })
           ] })
         },
         p.name
       )) }),
-      failedLoads.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(VStack, { gap: 1, children: failedLoads.map((x) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u52A0\u8F7D\u5931\u8D25 " + x.spec + "\uFF1A" + String(x.error || "").slice(0, 300) }, x.spec)) }) : null,
-      providers.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "Provider \u4E0E\u8D26\u53F7" }),
-        providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 2, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { weight: "semibold", children: [
-            p.name,
-            " ",
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", color: "secondary", children: p.id })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, wrap: "wrap", children: (p.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: m.label || (m.type === "api" ? "API Key" : "OAuth \u767B\u5F55"), variant: "secondary", size: "sm", onClick: () => startLogin(p, m) }, m.index)) }),
-          (p.accounts || []).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u9009\u4E0A\u9762\u7684\u767B\u5F55\u65B9\u5F0F\u6DFB\u52A0\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: (p.accounts || []).map((a) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
-            ListItem,
-            {
-              label: a.label || a.key,
-              description: a.type + " \xB7 " + a.routeId + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B",
-              endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u79FB\u9664\u8D26\u53F7", variant: "destructive", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => removeAccount(p.id, a.key) })
-            },
-            a.key
-          )) })
-        ] }, p.id))
-      ] }) : null
+      failedLoads.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(VStack, { gap: 2, children: failedLoads.map((x) => /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(StatusDot, { variant: "error", label: "\u52A0\u8F7D\u5931\u8D25" }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u52A0\u8F7D\u5931\u8D25 " + x.spec + "\uFF1A" + String(x.error || "").slice(0, 300) })
+      ] }, x.spec)) }) : null
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u8BA2\u9605\u5E02\u573A" }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { type: "supporting", color: "secondary", children: [
-        "\u6765\u81EA magpie-community/plugins \u7684 registry.json\uFF0C\u53EA\u5217\u5E26 provider \u7684\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF08\u53CD\u4EE3\uFF09\u3002\u5171 ",
-        items.length,
-        " \u4E2A\u3002"
+    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+        SectionHead,
+        {
+          icon: UserPlusIcon_default,
+          title: "Provider \u4E0E\u8D26\u53F7",
+          meta: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: providers.length + " \u4E2A provider \xB7 " + accountCount + " \u4E2A\u8D26\u53F7" }),
+          description: "\u8D26\u53F7\u767B\u5F55\u540E\uFF0C\u63D2\u4EF6\u8FD4\u56DE\u7684\u6A21\u578B\u4F1A\u6CE8\u518C\u6210 cuckoo-magpie-<providerId> \u8DEF\u7531\uFF1B\u4E00\u4E2A\u8D26\u53F7\u4E00\u6761\u8DEF\u7531\u3002"
+        }
+      ),
+      providers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684 provider", description: "\u5148\u5728\u4E0A\u65B9\u5B89\u88C5\u5E76\u542F\u7528\u4E00\u4E2A\u63D2\u4EF6\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u5B83\u7684\u767B\u5F55\u65B9\u5F0F\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(VStack, { gap: 4, children: providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, className: "cuckoo-provider-block", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(ProviderMark, { tone: "plum", icon: PuzzlePieceIcon_default, size: "sm" }),
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { weight: "semibold", children: p.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "code", color: "secondary", children: p.id })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: (p.accounts || []).length + " \u4E2A\u8D26\u53F7\u5DF2\u8FDE\u63A5" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(HStack, { gap: 2, wrap: "wrap", children: (p.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: methodLabel(m), variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => startLogin(p, m) }, m.index)) }),
+        (p.accounts || []).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u9009\u4E0A\u9762\u7684\u767B\u5F55\u65B9\u5F0F\u6DFB\u52A0\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: (p.accounts || []).map((a) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+          ListItem,
+          {
+            label: a.label || a.key,
+            description: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "code", color: "secondary", children: a.type + " \xB7 " + a.routeId + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B" }),
+            endContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u79FB\u9664\u8D26\u53F7", variant: "destructive", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => removeAccount(p.id, a.key) })
+          },
+          a.key
+        )) })
+      ] }, p.id)) })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+        SectionHead,
+        {
+          icon: ShoppingBagIcon_default,
+          title: "\u8BA2\u9605\u5E02\u573A",
+          meta: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5171 " + items.length + " \u4E2A \xB7 \u663E\u793A " + shownItems.length + " \u4E2A" }),
+          description: "\u6765\u81EA magpie-community/plugins \u7684 registry.json\uFF0C\u53EA\u5217\u5E26 provider \u7684\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF08\u53CD\u4EE3\uFF09\u3002"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+          TextInput,
+          {
+            type: "search",
+            label: "\u641C\u7D22\u63D2\u4EF6",
+            value: query,
+            width: "var(--cuckoo-field-max)",
+            placeholder: "\u540D\u5B57 / provider / \u7B80\u4ECB",
+            startIcon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: MagnifyingGlassIcon_default, size: "sm" }),
+            hasClear: true,
+            onChange: (value) => setQuery(value)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5237\u65B0\u5E02\u573A", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "market", onClick: () => run("market", () => loadMarket(true)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u641C\u7D22", value: query, placeholder: "\u540D\u5B57 / provider / \u7B80\u4ECB", onChange: (value) => setQuery(value) }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0\u5E02\u573A", variant: "secondary", onClick: () => run("market", () => loadMarket(true)) })
-      ] }),
-      market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
-      filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: filtered.slice(0, 30).map((item) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
+      filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
+        EmptyState,
+        {
+          isCompact: true,
+          headingLevel: 3,
+          title: needle ? "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6" : "\u5E02\u573A\u6682\u65F6\u662F\u7A7A\u7684",
+          description: needle ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u770B\u5168\u90E8\u63D2\u4EF6\u3002" : "\u70B9\u300C\u5237\u65B0\u5E02\u573A\u300D\u91CD\u65B0\u62C9\u53D6\u5217\u8868\uFF1B\u4E5F\u53EF\u4EE5\u76F4\u63A5\u5B89\u88C5\u4E0B\u9762\u7684 npm \u5305\u3002",
+          actions: needle ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u6E05\u7A7A\u641C\u7D22", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: XMarkIcon_default, size: "sm" }), onClick: () => setQuery("") }) : void 0
+        }
+      ) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: shownItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
         ListItem,
         {
-          label: item.name,
-          description: (item.summary && (item.summary.zh || item.summary.en) || "") + " \xB7 provider: " + (item.providers || []).join(", "),
-          endContent: installedNames.has(item.package) ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "success", label: "\u5DF2\u5B89\u88C5" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5B89\u88C5", variant: "secondary", size: "sm", isLoading: busy === "install:" + item.package, onClick: () => installSpec(item.package) })
+          label: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { weight: "semibold", children: item.name }),
+            installedNames.has(item.package) ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: CheckCircleIcon_default, size: "sm", color: "success" }),
+              /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u5B89\u88C5" })
+            ] }) : null
+          ] }),
+          description: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: item.summary && (item.summary.zh || item.summary.en) || "\u6682\u65E0\u7B80\u4ECB" }),
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "code", color: "secondary", children: item.package + " \xB7 provider: " + (item.providers || []).join(", ") })
+          ] }),
+          startContent: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(ProviderMark, { tone: installedNames.has(item.package) ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
+          endContent: installedNames.has(item.package) ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u5B89\u88C5" }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5B89\u88C5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "install:" + item.package, onClick: () => installSpec(item.package) })
         },
         item.package
       )) }),
-      filtered.length > 30 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6709 " + (filtered.length - 30) + " \u4E2A\uFF0C\u641C\u7D22\u53EF\u7F29\u5C0F\u8303\u56F4" }) : null
+      filtered.length > 30 ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6709 " + (filtered.length - 30) + " \u4E2A\uFF0C\u641C\u7D22\u53EF\u7F29\u5C0F\u8303\u56F4" }) : null
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u76F4\u63A5\u5B89\u88C5 npm \u5305" }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u91CC\u6CA1\u6709\u7684\u5305\u53EF\u4EE5\u76F4\u63A5\u586B npm \u5305\u540D\u6216 name@version\u3002\u5B89\u88C5\u4F7F\u7528 DSH \u81EA\u5E26\u7684 pnpm\u3002" }),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "npm \u5305\u540D", value: spec, placeholder: "@magpie-community/opencode-kiro-auth", onChange: (value) => setSpec(value) }),
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5B89\u88C5", variant: "primary", isDisabled: spec.trim() === "", isLoading: busy === "install:" + spec.trim(), onClick: () => installSpec(spec.trim()) })
+    /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(SectionHead, { icon: ArrowRightIcon_default, title: "\u76F4\u63A5\u5B89\u88C5 npm \u5305", description: "\u5E02\u573A\u91CC\u6CA1\u6709\u7684\u5305\u53EF\u4EE5\u76F4\u63A5\u586B npm \u5305\u540D\u6216 name@version\u3002\u5B89\u88C5\u4F7F\u7528 DSH \u81EA\u5E26\u7684 pnpm\u3002" }),
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: "npm \u5305\u540D", value: spec, width: "var(--cuckoo-field-max)", placeholder: "@magpie-community/opencode-kiro-auth", onChange: (value) => setSpec(value) }),
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u5B89\u88C5", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isDisabled: spec.trim() === "", isLoading: busy === "install:" + spec.trim(), onClick: () => installSpec(spec.trim()) })
       ] })
     ] }) }),
-    login ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+    login ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) closeLogin();
     }, purpose: "form", width: 620, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(
         DialogHeader,
         {
           title: "\u767B\u5F55 " + login.providerName + (login.label ? " \xB7 " + login.label : ""),
@@ -84514,51 +86497,51 @@ function MagpieView() {
           onOpenChange: () => closeLogin()
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-        login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: login.prompt.message }),
-          login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(VStack, { gap: 2, children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 4, children: [
+        login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: login.prompt.message }),
+          login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
             const next = { ...login, inputs: { ...login.inputs, [login.prompt.key]: o.value }, prompt: null, value: "" };
             setLogin(next);
             void advancePrompt(next);
-          } }, o.value)) }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
+          } }, o.value)) }) : /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
           ] })
         ] }) : null,
-        login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: "\u8BF7\u8F93\u5165 API Key\u3002" }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "API Key", value: login.keyValue, onChange: (value) => setLogin({ ...login, keyValue: value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.keyValue === "", onClick: () => void submitApiKey(login, login.keyValue) })
+        login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: "\u8BF7\u8F93\u5165 API Key\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: "API Key", value: login.keyValue, onChange: (value) => setLogin({ ...login, keyValue: value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.keyValue === "", onClick: () => void submitApiKey(login, login.keyValue) })
           ] })
         ] }) : null,
-        login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
-        login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
-          login.url ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u767B\u5F55\u540E\u56DE\u8C03\u5730\u5740\u6216\u6388\u6743\u7801", value: login.value, onChange: (value) => setLogin({ ...login, value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.value === "", onClick: () => {
+        login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
+        login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TextInput, { label: "\u767B\u5F55\u540E\u56DE\u8C03\u5730\u5740\u6216\u6388\u6743\u7801", value: login.value, onChange: (value) => setLogin({ ...login, value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.value === "", onClick: () => {
               void beginCallback(login, login.session, login.value);
             } })
           ] })
         ] }) : null,
-        login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
-          login.url ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
+        login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
         ] }) : null,
-        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
-        login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "error", label: login.error || "\u767B\u5F55\u5931\u8D25" }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
+        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
+        login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
       ] })
     ] }) : null
   ] });
 }
 
 // src/client/CuckooPage.tsx
-var import_jsx_runtime62 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime67 = __toESM(require_jsx_runtime(), 1);
 var FIXED_SECTIONS = [
   { name: "tools:sdk", order: 1, chars: 0, dynamic: false, description: "run_code \u7528\u6CD5\u4E0E SDK \u58F0\u660E" },
   { name: "tools:ptc-only", order: 2, chars: 0, dynamic: false, description: "\u53EA\u80FD\u7528 run_code \u7684\u786C\u89C4\u5219" },
@@ -84576,13 +86559,19 @@ var JIFEN_PROVIDERS = [
   {
     id: "bohrium",
     name: "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4",
-    description: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1 \xB7 \u6CE8\u518C\u3001\u83B7\u53D6 apikey\u3001\u6BCF\u65E5\u9886\u79EF\u5206"
+    description: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1 \xB7 \u6CE8\u518C\u3001\u83B7\u53D6 apikey\u3001\u6BCF\u65E5\u9886\u79EF\u5206",
+    tone: "bohrium",
+    icon: BeakerIcon_default,
+    meta: "3 \u4E2A\u5165\u53E3 \xB7 \u65B0\u624B\u4E5F\u80FD\u5B8C\u6210"
   },
   {
     id: "sensenova",
     name: "\u5546\u6C64\u65E5\u65E5\u65B0",
     description: "Token Plan \xB7 \u6BCF 5 \u5C0F\u65F6\u6EDA\u52A8\u989D\u5EA6 \xB7 \u53E6\u6709\u5468\u989D\u5EA6 \xB7 " + JIFEN_MODELS.length + " \u4E2A\u6A21\u578B",
-    warning: "\u5F00\u53D1\u4E2D\u529F\u80FD\u4E0D\u5B8C\u5584"
+    warning: "\u5F00\u53D1\u4E2D\u529F\u80FD\u4E0D\u5B8C\u5584",
+    tone: "sensenova",
+    icon: SparklesIcon_default,
+    meta: JIFEN_MODELS.length + " \u4E2A\u6A21\u578B \xB7 6 \u5F20\u5B9E\u6D4B\u6837\u56FE"
   }
 ];
 var BOHRIUM_LINKS = {
@@ -84590,14 +86579,45 @@ var BOHRIUM_LINKS = {
   apiKey: "https://coding-plan.dp.tech/#access",
   daily: "https://club.bohrium.com/#/daily"
 };
-var VIEWS = [
-  { id: "jifen", label: "\u79EF\u5206\u6A21\u578B" },
-  { id: "prompts", label: "\u7CFB\u7EDF\u63D0\u793A\u8BCD\u8BBE\u7F6E" },
-  { id: "free", label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B" },
-  { id: "magpie", label: "Magpie \u63D2\u4EF6" },
-  { id: "api", label: "cuko api" },
-  { id: "about", label: "\u5173\u4E8E / \u66F4\u65B0" }
+var BOHRIUM_STEPS = [
+  "\u6CE8\u518C\u73BB\u5C14\u8D26\u53F7\uFF1A\u6253\u5F00\u6CE8\u518C\u5165\u53E3\uFF0C\u5B8C\u6210\u8D26\u53F7\u521B\u5EFA\u3002",
+  "\u83B7\u53D6 API Key\uFF1A\u8FDB\u5165\u63A7\u5236\u53F0\u7684\u300C\u8BBF\u95EE\u300D\u9875\uFF0C\u590D\u5236\u6216\u65B0\u5EFA Key\u3002",
+  "\u6BCF\u65E5\u9886\u79EF\u5206\uFF1A\u5149\u5B50\u6309\u5929\u9886\u53D6\uFF0C\u9886\u5B8C\u540E\u56DE\u5230 DSH \u4F7F\u7528\u6A21\u578B\u3002"
 ];
+var VIEWS = [
+  { id: "jifen", label: "\u79EF\u5206\u6A21\u578B", icon: SparklesIcon_default, selectedIcon: SparklesIcon_default2 },
+  { id: "prompts", label: "\u7CFB\u7EDF\u63D0\u793A\u8BCD\u8BBE\u7F6E", icon: DocumentTextIcon_default, selectedIcon: DocumentTextIcon_default2 },
+  { id: "free", label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B", icon: BoltIcon_default, selectedIcon: BoltIcon_default2 },
+  { id: "magpie", label: "Magpie \u63D2\u4EF6", icon: PuzzlePieceIcon_default, selectedIcon: PuzzlePieceIcon_default2 },
+  { id: "api", label: "cuko api", icon: ArrowsRightLeftIcon_default, selectedIcon: ArrowsRightLeftIcon_default2 },
+  { id: "about", label: "\u5173\u4E8E / \u66F4\u65B0", icon: InformationCircleIcon_default, selectedIcon: InformationCircleIcon_default2 }
+];
+var VIEW_COPY = {
+  jifen: {
+    title: "\u79EF\u5206\u6A21\u578B",
+    description: "\u6309\u79EF\u5206\u6362\u989D\u5EA6\uFF1A\u9009\u4E00\u4E2A\u670D\u52A1\uFF0C\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u5B9E\u6D4B\u6837\u56FE\u3002"
+  },
+  prompts: {
+    title: "\u7CFB\u7EDF\u63D0\u793A\u8BCD",
+    description: "\u7BA1\u7406\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u7CFB\u7EDF\u6307\u4EE4\u4E0E\u4E0A\u4E0B\u6587\u6BB5\uFF0C\u6539\u52A8\u5728\u65B0\u5EFA\u4F1A\u8BDD\u65F6\u751F\u6548\u3002"
+  },
+  free: {
+    title: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B",
+    description: "\u7528 capy \u8D26\u53F7\u6362\u53D6\u514D\u8D39\u6A21\u578B\u989D\u5EA6\uFF0C\u5E76\u5728\u8FD9\u91CC\u7BA1\u7406\u51FA\u53E3\u4E0E\u4EE3\u7406\u3002"
+  },
+  magpie: {
+    title: "Magpie \u63D2\u4EF6",
+    description: "\u5B89\u88C5\u793E\u533A\u8BA2\u9605\u63D2\u4EF6\uFF0C\u7531\u63D2\u4EF6\u8D1F\u8D23\u767B\u5F55\u3001\u6A21\u578B\u6E05\u5355\u548C\u8BF7\u6C42\u8F6C\u53D1\u3002"
+  },
+  api: {
+    title: "Cuko API \u7F51\u5173",
+    description: "\u628A\u4EFB\u4F55\u517C\u5BB9 Cuko API v1 \u7684\u670D\u52A1\u63A5\u8FDB DSH\uFF0C\u6BCF\u4E2A\u7F51\u5173\u90FD\u662F\u72EC\u7ACB provider\u3002"
+  },
+  about: {
+    title: "\u5173\u4E8E\u4E0E\u66F4\u65B0",
+    description: "\u67E5\u770B\u5F53\u524D\u7248\u672C\u3001\u68C0\u67E5\u66F4\u65B0\uFF0C\u5E76\u4E86\u89E3\u66F4\u65B0\u4F1A\u600E\u6837\u751F\u6548\u3002"
+  }
+};
 async function api2(path, init) {
   const res = await fetch(path, init);
   let data = null;
@@ -84615,35 +86635,38 @@ function post2(path, body) {
 function message2(error) {
   return error && error.message ? error.message : String(error);
 }
+function tunnelVariant(tunnel) {
+  return tunnel === "ready" ? "success" : tunnel === "error" ? "error" : "neutral";
+}
 function CuckooPage() {
-  const [view2, setView] = (0, import_react126.useState)("jifen");
-  const [data, setData] = (0, import_react126.useState)(null);
-  const [error, setError] = (0, import_react126.useState)("");
-  const [busy, setBusy] = (0, import_react126.useState)("");
-  const [egress, setEgress] = (0, import_react126.useState)(null);
-  const [proxy, setProxy] = (0, import_react126.useState)("");
-  const [proxyMsg, setProxyMsg] = (0, import_react126.useState)("");
-  const [gwName, setGwName] = (0, import_react126.useState)("");
-  const [gwUrl, setGwUrl] = (0, import_react126.useState)("");
-  const [gwToken, setGwToken] = (0, import_react126.useState)("");
-  const [sections, setSections] = (0, import_react126.useState)(null);
-  const [scenarioText, setScenarioText] = (0, import_react126.useState)("");
-  const [sectionDraft, setSectionDraft] = (0, import_react126.useState)({ name: "", text: "" });
-  const [policy, setPolicy] = (0, import_react126.useState)({});
-  const [updateClosed, setUpdateClosed] = (0, import_react126.useState)(() => {
+  const [view2, setView] = (0, import_react128.useState)("jifen");
+  const [data, setData] = (0, import_react128.useState)(null);
+  const [error, setError] = (0, import_react128.useState)("");
+  const [busy, setBusy] = (0, import_react128.useState)("");
+  const [egress, setEgress] = (0, import_react128.useState)(null);
+  const [proxy, setProxy] = (0, import_react128.useState)("");
+  const [proxyMsg, setProxyMsg] = (0, import_react128.useState)("");
+  const [gwName, setGwName] = (0, import_react128.useState)("");
+  const [gwUrl, setGwUrl] = (0, import_react128.useState)("");
+  const [gwToken, setGwToken] = (0, import_react128.useState)("");
+  const [sections, setSections] = (0, import_react128.useState)(null);
+  const [scenarioText, setScenarioText] = (0, import_react128.useState)("");
+  const [sectionDraft, setSectionDraft] = (0, import_react128.useState)({ name: "", text: "" });
+  const [policy, setPolicy] = (0, import_react128.useState)({});
+  const [updateClosed, setUpdateClosed] = (0, import_react128.useState)(() => {
     try {
       return localStorage.getItem("cuckoo-update-dismissed") || "";
     } catch (e) {
       return "";
     }
   });
-  const [updateMsg, setUpdateMsg] = (0, import_react126.useState)("");
-  const [pelicanModel, setPelicanModel] = (0, import_react126.useState)("");
-  const [senseMsg, setSenseMsg] = (0, import_react126.useState)("");
-  const [jifenProvider, setJifenProvider] = (0, import_react126.useState)("");
-  const scenarioLoaded = (0, import_react126.useRef)(false);
-  const proxyDirty = (0, import_react126.useRef)(false);
-  const refresh = (0, import_react126.useCallback)(async () => {
+  const [updateMsg, setUpdateMsg] = (0, import_react128.useState)("");
+  const [pelicanModel, setPelicanModel] = (0, import_react128.useState)("");
+  const [senseMsg, setSenseMsg] = (0, import_react128.useState)("");
+  const [jifenProvider, setJifenProvider] = (0, import_react128.useState)("");
+  const scenarioLoaded = (0, import_react128.useRef)(false);
+  const proxyDirty = (0, import_react128.useRef)(false);
+  const refresh = (0, import_react128.useCallback)(async () => {
     try {
       const next = await api2("/cuckoo/status");
       setData(next);
@@ -84653,7 +86676,7 @@ function CuckooPage() {
       setError(message2(e));
     }
   }, []);
-  const loadSections = (0, import_react126.useCallback)(async () => {
+  const loadSections = (0, import_react128.useCallback)(async () => {
     try {
       setSections(await api2("/cuckoo/prompt-sections"));
     } catch (e) {
@@ -84665,7 +86688,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  const loadScenario = (0, import_react126.useCallback)(async () => {
+  const loadScenario = (0, import_react128.useCallback)(async () => {
     try {
       const out = await api2("/cuckoo/scenario");
       if (!scenarioLoaded.current) {
@@ -84675,7 +86698,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  (0, import_react126.useEffect)(() => {
+  (0, import_react128.useEffect)(() => {
     refresh();
     loadSections();
     loadScenario();
@@ -84807,56 +86830,117 @@ function CuckooPage() {
   const reportedSections = sections && sections.sections ? sections.sections : [];
   const fixedRows = FIXED_SECTIONS.map((row) => reportedSections.find((s) => s.name === row.name) || row);
   const sectionRows = fixedRows.concat(reportedSections.filter((s) => !FIXED_SECTIONS.some((f) => f.name === s.name))).concat((sections && sections.contexts ? sections.contexts : []).map((c) => ({ ...c, context: true })));
+  const contextRows = sections && sections.contexts || [];
   const flowVariant = flow.step === "ready" ? "success" : flow.step === "error" ? "error" : "neutral";
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+  const flowLabel = flow.message || "\u5C31\u7EEA";
+  const versionLabel = update && update.current ? "v" + update.current : "cuckoo";
+  const refreshNow = () => run("refresh", refresh);
+  const goProvider = (id) => setJifenProvider(id);
+  const currentCopy = VIEW_COPY[view2];
+  const headerTitle = view2 === "jifen" && jifenProvider === "bohrium" ? "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4" : view2 === "jifen" && jifenProvider === "sensenova" ? "\u5546\u6C64\u65E5\u65E5\u65B0" : currentCopy.title;
+  const headerDescription = view2 === "jifen" && jifenProvider === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1\u3002\u5148\u6CE8\u518C\u8D26\u53F7\u3001\u83B7\u53D6 API Key\uFF0C\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002" : view2 === "jifen" && jifenProvider === "sensenova" ? "\u5546\u6C64\u65E5\u65E5\u65B0 Token Plan\uFF1A\u6309\u79EF\u5206\u8BA1\u8D39\uFF0C\u7528\u540C\u4E00\u4E2A\u8D26\u53F7\u63A5\u5165\u591A\u4E2A\u6A21\u578B\u3002" : currentCopy.description;
+  return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
     AppShell,
     {
       contentPadding: 3,
       variant: "section",
-      sideNav: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => {
-        setView(item.id);
-        setJifenProvider("");
-      } }, item.id)) }) }),
-      children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, style: { paddingBottom: "var(--spacing-16)" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "end", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(StatusDot, { variant: flowVariant, label: flow.message || "\u5C31\u7EEA" }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5237\u65B0", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: () => run("refresh", refresh) })
-        ] }),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: "error", label: error }) : null,
-        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "cuck api \u63D0\u793A\u8BCD" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, onChange: (value) => setScenarioText(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
-                await post2("/cuckoo/scenario", { text: "" });
-                scenarioLoaded.current = false;
-                await loadScenario();
-              }) })
+      sideNav: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+        SideNav,
+        {
+          collapsible: true,
+          resizable: { defaultWidth: 248, minWidth: 208, maxWidth: 320 },
+          header: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406", subheading: "\u6A21\u578B\u63A7\u5236\u53F0", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(BrandMark, {}) }),
+          footer: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, className: "cuckoo-aside", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: flowVariant, label: flowLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: flowLabel })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: versionLabel })
+          ] }),
+          children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            SideNavItem,
+            {
+              label: item.label,
+              icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: item.icon }),
+              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: item.selectedIcon }),
+              isSelected: view2 === item.id,
+              onClick: () => {
+                setView(item.id);
+                setJifenProvider("");
+              }
+            },
+            item.id
+          )) })
+        }
+      ),
+      children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 6, className: "cuckoo-column", children: [
+        view2 === "magpie" ? null : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+          PageHeader,
+          {
+            title: headerTitle,
+            description: headerDescription,
+            statusVariant: flowVariant,
+            statusLabel: flowLabel,
+            onRefresh: refreshNow,
+            isRefreshing: busy === "refresh",
+            backLabel: view2 === "jifen" && jifenProvider !== "" ? "\u8FD4\u56DE\u79EF\u5206\u6A21\u578B" : void 0,
+            onBack: view2 === "jifen" && jifenProvider !== "" ? () => goProvider("") : void 0
+          }
+        ),
+        error ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
+        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: ChatBubbleBottomCenterTextIcon_default, title: "cuk api \u63D0\u793A\u8BCD", description: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 3, className: "cuckoo-prompt-area", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, rows: 8, onChange: (value) => setScenarioText(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
+                  await post2("/cuckoo/scenario", { text: "" });
+                  scenarioLoaded.current = false;
+                  await loadScenario();
+                }) })
+              ] })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              SectionHead,
+              {
+                icon: AdjustmentsHorizontalIcon_default,
+                title: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173",
+                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: sectionRows.length + " \u6BB5" }),
+                description: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: String(s.order) + " " + s.name }),
-                description: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 "),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
-                  s.edited ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: "success", label: "\u5DF2\u8986\u76D6" }) : null,
-                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
-                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
+                label: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: String(s.order) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "medium", children: s.name })
+                ] }),
+                description: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 ") }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", className: "cuckoo-row-controls", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: s.dynamic ? "accent" : "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" })
+                    ] }),
+                    s.edited ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: "success", label: "\u5DF2\u8986\u76D6" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u8986\u76D6" })
+                    ] }) : null
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
+                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
                 ] })
               },
               s.name
             )) }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
           ] }) }),
-          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(
+          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -84864,9 +86948,9 @@ function CuckooPage() {
                 if (!open) setSectionDraft({ name: "", text: "" });
               },
               purpose: "form",
-              width: 720,
+              width: 760,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
                   DialogHeader,
                   {
                     title: sectionDraft.name,
@@ -84874,164 +86958,249 @@ function CuckooPage() {
                     onOpenChange: () => setSectionDraft({ name: "", text: "" })
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, rows: 14, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
                   ] })
                 ] })
               ]
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: (sections && sections.contexts ? sections.contexts : []).map((c) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: c.name, description: c.description, startContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: String(c.order) }), endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" }) }, "ctx:" + c.name)) })
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              SectionHead,
+              {
+                icon: CircleStackIcon_default,
+                title: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587",
+                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: contextRows.length + " \u6BB5" }),
+                description: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002"
+              }
+            ),
+            contextRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u6682\u65E0\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587", description: "\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u8FDE\u63A5\u5DE5\u5177\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B9E\u65F6\u6E32\u67D3\u7684\u4E0A\u4E0B\u6587\u6BB5\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: contextRows.map((c) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              ListItem,
+              {
+                label: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", children: c.name }),
+                description: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: c.description }),
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: String(c.order) }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" })
+              },
+              "ctx:" + c.name
+            )) })
           ] }) })
         ] }) : null,
-        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "capy \u8D26\u53F7" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", isLoading: busy === "login", onClick: login }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", isLoading: busy === "reconnect", onClick: reconnect })
+        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              SectionHead,
+              {
+                icon: UserGroupIcon_default,
+                title: "capy \u8D26\u53F7",
+                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: accounts.length + " \u4E2A" }),
+                description: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "login", onClick: login }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "reconnect", onClick: reconnect })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002" }),
-            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              EmptyState,
+              {
+                isCompact: true,
+                headingLevel: 3,
+                title: "\u8FD8\u6CA1\u6709 capy \u8D26\u53F7",
+                description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u5B83\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\uFF0C\u5E76\u6CE8\u518C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u3002"
+              }
+            ) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
               ListItem,
               {
                 label: a.alias || a.userId,
                 description: [a.email || "\u65E0\u90AE\u7BB1", a.orgId ? "org " + String(a.orgId).slice(0, 10) : "", a.device ? "\u8BBE\u5907 " + String(a.device.deviceId).slice(0, 12) : "\u672A\u6CE8\u518C\u8BBE\u5907"].filter(Boolean).join(" \xB7 "),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(StatusDot, { variant: a.tunnel === "ready" ? "success" : a.tunnel === "error" ? "error" : "neutral", label: a.tunnel }),
-                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "plum", icon: CuckooBirdIcon, size: "sm" }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: tunnelVariant(a.tunnel), label: a.tunnel || "\u672A\u77E5" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: a.tunnel || "\u672A\u77E5" })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
                 ] })
               },
               a.userId
             )) }),
-            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
+            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u51FA\u53E3\u4E0E\u4EE3\u7406" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDCIP", variant: "secondary", isLoading: busy === "egress", onClick: checkEgress }),
-              egress ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: GlobeAltIcon_default, title: "\u51FA\u53E3\u4E0E\u4EE3\u7406", description: "\u68C0\u6D4B\u5F53\u524D\u51FA\u53E3 IP\uFF0C\u6216\u6307\u5B9A capy \u8BF7\u6C42\u4F7F\u7528\u7684\u4EE3\u7406\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDC IP", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: SignalIcon_default, size: "sm" }), isLoading: busy === "egress", onClick: checkEgress }),
+              egress ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-live", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? "\u51FA\u53E3\u68C0\u6D4B\u7ED3\u679C" : "\u68C0\u6D4B\u5931\u8D25" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") })
+              ] }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", onChange: (value) => {
-                proxyDirty.current = true;
-                setProxy(value);
-              } }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
-            ] }),
-            proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
-          ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u6A21\u578B" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002" }),
-            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
-          ] }) })
-        ] }) : null,
-        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "Cuko API \u7F51\u5173" }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002" }),
-          gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
-            ListItem,
-            {
-              label: g.name + (g.enabled === false ? "\uFF08\u5DF2\u505C\u7528\uFF09" : ""),
-              description: g.baseUrl + " \xB7 \u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id,
-              endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
-              ] })
-            },
-            g.id
-          )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", onChange: (value) => setGwName(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", onChange: (value) => setGwUrl(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", onChange: (value) => setGwToken(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", isLoading: busy === "gateway", onClick: addGateway })
-          ] })
-        ] }) }) : null,
-        view2 === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(MagpieView, {}) : null,
-        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 2, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u79EF\u5206\u6A21\u578B" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: "secondary", children: "\u6309\u79EF\u5206\u6362\u989D\u5EA6\uFF1A\u9009\u62E9\u4E00\u4E2A\u670D\u52A1\uFF0C\u67E5\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u6D4B\u8BD5\u6837\u56FE\u3002" })
-          ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
-            List,
-            {
-              hasDividers: true,
-              density: "spacious",
-              header: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 3, children: "\u670D\u52A1\u5546" }),
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: JIFEN_PROVIDERS.length + " \u4E2A" })
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 2, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", width: "var(--cuckoo-field-max)", onChange: (value) => {
+                  proxyDirty.current = true;
+                  setProxy(value);
+                } }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
               ] }),
-              children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
-                ListItem,
-                {
-                  label: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { weight: "semibold", children: p.name }),
-                    p.warning ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning }) : null
-                  ] }),
-                  description: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: p.description }),
-                  startContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Avatar, { name: p.name, size: "lg", shape: "rounded" }),
-                  endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u67E5\u770B" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Icon2, { icon: "chevronRight", size: "sm", color: "secondary" })
-                  ] }),
-                  onClick: () => setJifenProvider(p.id)
-                },
-                p.id
-              ))
-            }
-          ) })
-        ] }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1\u3002\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF0C\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
-          ] }) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u5546\u6C64\u65E5\u65E5\u65B0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u989D\u5EA6\u6309\u79EF\u5206\u8BA1\uFF1A\u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6\uFF0C\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", isLoading: busy === "sensenova", onClick: startSensenova }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
+              proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6D4B\u8BD5\u63D0\u793A\u8BCD\uFF1ACreate a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              SectionHead,
+              {
+                icon: CircleStackIcon_default,
+                title: "\u6A21\u578B",
+                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: models.length + " \u4E2A" }),
+                description: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002"
+              }
+            ),
+            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u53EF\u7528\u6A21\u578B", description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
+          ] }) })
+        ] }) : null,
+        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              SectionHead,
+              {
+                icon: ArrowsRightLeftIcon_default,
+                title: "\u5DF2\u914D\u7F6E\u7684\u7F51\u5173",
+                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: gateways.length + " \u4E2A" }),
+                description: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002"
+              }
+            ),
+            gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173", description: "\u5728\u4E0B\u9762\u586B\u5199\u540D\u79F0\u3001\u670D\u52A1\u5730\u5740\u548C\u4EE4\u724C\u5373\u53EF\u6DFB\u52A0\uFF1B\u6BCF\u4E2A\u7F51\u5173\u4F1A\u6210\u4E3A\u72EC\u7ACB\u7684 provider\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              ListItem,
+              {
+                label: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: g.name }),
+                  g.enabled === false ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u505C\u7528" }) : null
+                ] }),
+                description: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: g.baseUrl }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id })
+                ] }),
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "plum", icon: ArrowsRightLeftIcon_default, size: "sm" }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
+                ] })
+              },
+              g.id
+            )) })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: PlusIcon_default, title: "\u6DFB\u52A0\u7F51\u5173", description: "\u6DFB\u52A0\u540E\u7ACB\u5373\u6CE8\u518C\u4E3A\u72EC\u7ACB provider\uFF0C\u65E0\u9700\u91CD\u542F DSH\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, className: "cuckoo-form-grid", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", width: "100%", onChange: (value) => setGwName(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", width: "100%", onChange: (value) => setGwUrl(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", width: "100%", onChange: (value) => setGwToken(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "gateway", onClick: addGateway }) })
+            ] })
+          ] }) })
+        ] }) : null,
+        view2 === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(MagpieView, {}) : null,
+        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(VStack, { gap: 5, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+            SectionHead,
+            {
+              icon: Squares2X2Icon_default,
+              title: "\u670D\u52A1\u5546",
+              meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: JIFEN_PROVIDERS.length + " \u4E2A" }),
+              description: "\u70B9\u5F00\u4E00\u4E2A\u670D\u52A1\uFF0C\u67E5\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u4E0A\u624B\u6B65\u9AA4\u3002"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Grid, { columns: { minWidth: 300, max: 2 }, gap: 5, children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ClickableCard, { label: "\u67E5\u770B " + p.name, className: "cuckoo-provider", padding: 6, onClick: () => setJifenProvider(p.id), children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 4, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: p.tone, icon: p.icon }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Heading, { level: 3, children: p.name }),
+                p.warning ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: "warning", label: p.warning }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning })
+                ] }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: p.id === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39" : "Token Plan \xB7 \u79EF\u5206\u5236" })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: p.description }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 3, vAlign: "center", hAlign: "between", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: p.meta }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-arrow", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }) })
+            ] })
+          ] }) }, p.id)) })
+        ] }) }) }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "bohrium", icon: BeakerIcon_default }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: "\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF1B\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002\u6309\u4E0B\u9762\u7684\u987A\u5E8F\u5B8C\u6210\uFF0C\u4E09\u6B65\u5C31\u80FD\u5F00\u59CB\u7528\u6A21\u578B\u3002" })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: KeyIcon_default, size: "sm" }), href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: GiftIcon_default, size: "sm" }), href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: DocumentTextIcon_default, title: "\u7B2C\u4E00\u6B21\u4F7F\u7528", description: "\u4E09\u4E2A\u5165\u53E3\u5206\u522B\u5BF9\u5E94\u4E0B\u9762\u4E09\u6B65\uFF0C\u6309\u94AE\u90FD\u5728\u4E0A\u9762\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(List, { hasDividers: true, edge: "flush", listStyle: "decimal", className: "cuckoo-rows", children: BOHRIUM_STEPS.map((step3, index) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { children: step3 }), startContent: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", color: "secondary", children: String(index + 1) }) }, step3)) })
+          ] }) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ProviderMark, { tone: "sensenova", icon: SparklesIcon_default }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\u8BA1\u8D39 \xB7 \u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: "\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "sensenova", onClick: startSensenova }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
+            ] })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
+              SectionHead,
+              {
+                icon: ChatBubbleBottomCenterTextIcon_default,
+                title: "\u6D4B\u8BD5\u63D0\u793A\u8BCD",
+                meta: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Badge, { variant: "neutral", label: JIFEN_MODELS.length + " \u5F20\u6837\u56FE" }),
+                description: "\u6BCF\u4E2A\u6A21\u578B\u62FF\u5230\u540C\u4E00\u53E5\u8BDD\uFF0C\u81EA\u5DF1\u5199\u4E00\u4E2A HTML \u52A8\u753B\u3002\u70B9\u5F00\u5361\u7247\u53EF\u4EE5\u653E\u5927\u770B\u7EC6\u8282\u3002"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Blockquote, { cite: "\u53D1\u7ED9\u6BCF\u4E2A\u6A21\u578B\u7684\u539F\u59CB\u63D0\u793A\u8BCD", children: "Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Grid, { columns: { minWidth: 300, max: 3 }, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(ClickableCard, { label: m.id + "\uFF1A\u653E\u5927\u67E5\u770B\u9E48\u9E55\u6837\u56FE", className: "cuckoo-sample", padding: 4, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 3, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
                 "iframe",
                 {
+                  className: "cuckoo-preview",
                   srcDoc: PELICAN_HTML[m.id],
-                  title: m.id,
-                  width: "100%",
-                  height: 240,
-                  style: { pointerEvents: "none" }
+                  title: m.id + " \u7684\u9A91\u81EA\u884C\u8F66\u9E48\u9E55\u6837\u56FE"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: m.id }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "code", children: m.id }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 2, vAlign: "center", hAlign: "between", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u5F00\u770B\u5927\u56FE" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowsPointingOutIcon_default, size: "sm", color: "secondary" })
+              ] })
             ] }) }, m.id)) })
-          ] }) }),
-          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(
+          ] }),
+          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -85039,9 +87208,9 @@ function CuckooPage() {
                 if (!open) setPelicanModel("");
               },
               purpose: "form",
-              width: 760,
+              width: 860,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
                   DialogHeader,
                   {
                     title: pelicanModel,
@@ -85049,31 +87218,43 @@ function CuckooPage() {
                     onOpenChange: () => setPelicanModel("")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("iframe", { srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel, width: "100%", height: 480 })
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("iframe", { className: "cuckoo-preview-lg", srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel })
               ]
             }
           ) : null
         ] }) : null,
-        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u7248\u672C\u4E0E\u66F4\u65B0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(List, { hasDividers: true, edge: "flush", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: "\u5F53\u524D\u7248\u672C", description: update && update.current ? "v" + update.current : "\u672A\u77E5" }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: "npm \u6700\u65B0\u7248", description: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: "\u72B6\u6001", description: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
+        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: ArrowDownTrayIcon_default, title: "\u7248\u672C\u4E0E\u66F4\u65B0", description: "\u68C0\u67E5 npm \u4E0A\u7684\u6700\u65B0\u7248\u672C\uFF1B\u66F4\u65B0\u4F1A\u5728\u4E0B\u6B21\u91CD\u542F DSH \u540E\u751F\u6548\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(Grid, { columns: { minWidth: 180, max: 3 }, gap: 4, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5F53\u524D\u7248\u672C" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update && update.current ? "v" + update.current : "\u672A\u77E5" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "npm \u6700\u65B0\u7248" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 2, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: "\u72B6\u6001" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(StatusDot, { variant: update && update.available ? "accent" : "success", label: update && update.available ? "\u6709\u65B0\u7248\u672C" : "\u5DF2\u662F\u6700\u65B0" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { weight: "semibold", children: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
+                ] })
+              ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-check", onClick: checkUpdateNow }),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "update-check", onClick: checkUpdateNow }),
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Icon2, { icon: ArrowDownTrayIcon_default, size: "sm" }), isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
             ] }),
-            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u8BF4\u660E" }),
-            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
+          /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(SectionHead, { icon: InformationCircleIcon_default, title: "\u66F4\u65B0\u8BF4\u660E" }),
+            /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
           ] }) })
         ] }) : null,
-        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(
+        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(
           Dialog,
           {
             isOpen: true,
@@ -85083,7 +87264,7 @@ function CuckooPage() {
             purpose: "form",
             width: 560,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(
                 DialogHeader,
                 {
                   title: pendingUpdate ? "\u65B0\u7248\u672C v" + pendingUpdate.version + " \u5DF2\u4E0B\u8F7D" : "\u53D1\u73B0\u65B0\u7248\u672C v" + String(update.latest || ""),
@@ -85091,18 +87272,17 @@ function CuckooPage() {
                   onOpenChange: () => dismissUpdate()
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
-                /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
-                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
+              /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(VStack, { gap: 4, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
+                /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
+                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
+                  /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
                 ] }),
-                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
               ] })
             ]
           }
-        ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 8 })
+        ) : null
       ] })
     }
   );
@@ -85112,11 +87292,13 @@ function CuckooPage() {
 var PANEL_ID = "cuckoo";
 var STYLE_ID = "cuckoo-astryx";
 function ensureStyles() {
-  if (document.getElementById(STYLE_ID)) return;
-  const style = document.createElement("style");
-  style.id = STYLE_ID;
-  style.textContent = reset_default + astryx_default + theme_default + [".cuckoo-root{width:100%;height:100%;display:block;}", ".cuckoo-root>.astryx-app-shell{width:100%;height:100%!important;max-height:100%!important;max-width:none;overflow:hidden;}", ".cuckoo-root .astryx-layout{width:100%;max-width:none;}.cuckoo-root .astryx-layout-content{display:flex;justify-content:center;}.cuckoo-root .astryx-layout-content>*{width:100%;max-width:800px;}.cuckoo-root .astryx-layout-content{padding-bottom:var(--spacing-10);}"].join("");
-  document.head.appendChild(style);
+  let style = document.getElementById(STYLE_ID);
+  if (!style) {
+    style = document.createElement("style");
+    style.id = STYLE_ID;
+    document.head.appendChild(style);
+  }
+  style.textContent = [reset_default, astryx_default, cuckooFontCss, cuckoo_default, cuckoo_default2].join("\n");
 }
 function CuckooHost() {
   const hostRef = HostReact.useRef(null);
@@ -85124,7 +87306,7 @@ function CuckooHost() {
     const node = hostRef.current;
     if (!node) return void 0;
     const root = (0, import_client.createRoot)(node);
-    root.render(React19.createElement(Theme, { theme: neutralTheme }, React19.createElement(CuckooPage)));
+    root.render(React192.createElement(Theme, { theme: cuckooTheme }, React192.createElement(CuckooPage)));
     return () => {
       root.unmount();
     };
@@ -85133,23 +87315,7 @@ function CuckooHost() {
 }
 function CuckooIcon(props2) {
   const size = typeof props2.size === "number" ? props2.size : 18;
-  return HostReact.createElement(
-    "svg",
-    {
-      width: size,
-      height: size,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth: 1.6,
-      strokeLinecap: "round",
-      strokeLinejoin: "round"
-    },
-    HostReact.createElement("path", { d: "M4 14c0-4 3.6-6.5 7.5-6.5 2 0 3.6.6 4.6 1.6" }),
-    HostReact.createElement("path", { d: "M16.1 9.1 21 7l-1.6 4.2c.2 4.2-3 7.3-7.4 7.3-4.2 0-7-2.4-7-5.5" }),
-    HostReact.createElement("circle", { cx: 15.6, cy: 10.4, r: 0.9, fill: "currentColor", stroke: "none" }),
-    HostReact.createElement("path", { d: "M9 20.5 8 22M13 20.5 12.4 22" })
-  );
+  return HostReact.createElement(CuckooBirdIcon, { width: size, height: size });
 }
 var name = "dsh-cuckoo";
 var inject = ["slots", "layout"];

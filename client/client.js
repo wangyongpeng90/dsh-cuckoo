@@ -17199,31 +17199,31 @@ var init_useTheme = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/utils/devWarning.js
-function formatDevMessage(component, message2) {
-  return `${component}: ${message2}`;
+function formatDevMessage(component, message3) {
+  return `${component}: ${message3}`;
 }
-function devWarn(component, message2, ...args) {
+function devWarn(component, message3, ...args) {
   if (!isDev) {
     return;
   }
-  console.warn(formatDevMessage(component, message2), ...args);
+  console.warn(formatDevMessage(component, message3), ...args);
 }
 function createDevWarnings() {
   const warned = /* @__PURE__ */ new Set();
-  return (component, message2, key = message2) => {
+  return (component, message3, key = message3) => {
     if (true) {
       return;
     }
     warned.add(key);
-    devWarn(component, message2);
+    devWarn(component, message3);
   };
 }
-function warnOnce(key, component, message2, ...args) {
+function warnOnce(key, component, message3, ...args) {
   if (!isDev || warnedKeys.has(key)) {
     return;
   }
   warnedKeys.add(key);
-  console.warn(formatDevMessage(component, message2), ...args);
+  console.warn(formatDevMessage(component, message3), ...args);
 }
 var isDev, warnedKeys;
 var init_devWarning = __esm({
@@ -18084,12 +18084,12 @@ function matchIdentifierAtIndex(s, index) {
   IDENTIFIER_PREFIX_RE.lastIndex = index;
   return IDENTIFIER_PREFIX_RE.exec(s)[1] ?? "";
 }
-function plainTopLevelEndPosition(message2) {
-  if (message2.length === 0) return null;
+function plainTopLevelEndPosition(message3) {
+  if (message3.length === 0) return null;
   let line = 1;
   let column = 1;
-  for (let offset = 0; offset < message2.length; ) {
-    const code = message2.charCodeAt(offset);
+  for (let offset = 0; offset < message3.length; ) {
+    const code = message3.charCodeAt(offset);
     switch (code) {
       case 35:
       case 39:
@@ -18104,14 +18104,14 @@ function plainTopLevelEndPosition(message2) {
       offset++;
     } else {
       column++;
-      if (code >= 55296 && code <= 56319 && offset + 1 < message2.length) {
-        const next = message2.charCodeAt(offset + 1);
+      if (code >= 55296 && code <= 56319 && offset + 1 < message3.length) {
+        const next = message3.charCodeAt(offset + 1);
         offset += next >= 56320 && next <= 57343 ? 2 : 1;
       } else offset++;
     }
   }
   return {
-    offset: message2.length,
+    offset: message3.length,
     line,
     column
   };
@@ -18140,13 +18140,13 @@ function pruneLocation(els) {
     else if (isTagElement(el)) pruneLocation(el.children);
   });
 }
-function parse(message2, opts = {}) {
+function parse(message3, opts = {}) {
   opts = {
     shouldParseSkeletons: true,
     requiresOtherClause: true,
     ...opts
   };
-  const result = new Parser(message2, opts).parse();
+  const result = new Parser(message3, opts).parse();
   if (result.err) {
     const error = SyntaxError(ErrorKind[result.err.kind]);
     error.location = result.err.location;
@@ -19375,8 +19375,8 @@ var init_icu_messageformat_parser = __esm({
     };
     IDENTIFIER_PREFIX_RE = new RegExp("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu");
     Parser = class {
-      constructor(message2, options = {}) {
-        this.message = message2;
+      constructor(message3, options = {}) {
+        this.message = message3;
         this.position = {
           offset: 0,
           line: 1,
@@ -20200,7 +20200,7 @@ var init_intl_messageformat = __esm({
       }
     };
     IntlMessageFormat = class IntlMessageFormat2 {
-      constructor(message2, locales = IntlMessageFormat2.defaultLocale, overrideFormats, opts) {
+      constructor(message3, locales = IntlMessageFormat2.defaultLocale, overrideFormats, opts) {
         this.formatterCache = {
           number: {},
           dateTime: {},
@@ -20222,15 +20222,15 @@ var init_intl_messageformat = __esm({
         this.getAst = () => this.ast;
         this.locales = locales;
         this.resolvedLocale = IntlMessageFormat2.resolveLocale(locales);
-        if (typeof message2 === "string") {
-          this.message = message2;
+        if (typeof message3 === "string") {
+          this.message = message3;
           if (!IntlMessageFormat2.__parse) throw new TypeError("IntlMessageFormat.__parse must be set to process `message` of type `string`");
           const { ...parseOpts } = opts || {};
-          this.ast = IntlMessageFormat2.__parse(message2, {
+          this.ast = IntlMessageFormat2.__parse(message3, {
             ...parseOpts,
             locale: this.resolvedLocale
           });
-        } else this.ast = message2;
+        } else this.ast = message3;
         if (!Array.isArray(this.ast)) throw new TypeError("A message must be provided as a String or AST.");
         this.formats = mergeConfigs(IntlMessageFormat2.formats, overrideFormats);
         this.formatters = opts && opts.formatters || createDefaultFormatters(this.formatterCache);
@@ -20327,11 +20327,11 @@ var init_englishFallback = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/i18n/resolve.js
-function getFormatter(message2, locale) {
-  const cacheKey = `${locale}::${message2}`;
+function getFormatter(message3, locale) {
+  const cacheKey = `${locale}::${message3}`;
   let f = formatterCache.get(cacheKey);
   if (f === void 0) {
-    f = new intl_messageformat_default(message2, locale);
+    f = new intl_messageformat_default(message3, locale);
     formatterCache.set(cacheKey, f);
   }
   return f;
@@ -20367,9 +20367,9 @@ function getLookup(locale, messages, overrides) {
   for (const tag of chain) {
     if (messages[tag]) {
       for (const [key, value] of Object.entries(messages[tag])) {
-        const message2 = typeof value === "string" ? value : value?.defaultMessage;
-        if (lookup[key] === void 0 && message2 != null) {
-          lookup[key] = message2;
+        const message3 = typeof value === "string" ? value : value?.defaultMessage;
+        if (lookup[key] === void 0 && message3 != null) {
+          lookup[key] = message3;
         }
       }
     }
@@ -32862,20 +32862,20 @@ function getRegions() {
   };
   return channel.regions;
 }
-function announceMessage(message2, politeness) {
+function announceMessage(message3, politeness) {
   const r = getRegions();
   if (!r) {
     return null;
   }
   const target = politeness === "assertive" ? r.assertive : r.polite;
-  const repeat = channel.pendingMessages[politeness].find((pending3) => pending3.text === message2);
+  const repeat = channel.pendingMessages[politeness].find((pending3) => pending3.text === message3);
   if (repeat != null) {
     repeat.holders += 1;
     channel.lastJoined = repeat;
     return () => withdrawPendingAnnouncement(repeat, politeness);
   }
   const pending2 = {
-    text: message2,
+    text: message3,
     holders: 1
   };
   channel.pendingMessages[politeness].push(pending2);
@@ -32905,7 +32905,7 @@ function useAnnounce({
 } = {}) {
   const modal = (0, import_react33.use)(ModalAnnounceContext);
   const withdrawPreviousRef = (0, import_react33.useRef)(null);
-  return (0, import_react33.useCallback)((message2, politeness = "polite") => {
+  return (0, import_react33.useCallback)((message3, politeness = "polite") => {
     if (hasReplace) {
       const withdrawPrevious = withdrawPreviousRef.current;
       withdrawPreviousRef.current = null;
@@ -32913,12 +32913,12 @@ function useAnnounce({
     }
     let written;
     if (modal != null && channel.modalRoute != null) {
-      written = channel.modalRoute.announce(modal, message2, politeness);
-    } else if (!message2) {
+      written = channel.modalRoute.announce(modal, message3, politeness);
+    } else if (!message3) {
       clearRegion(politeness);
       written = null;
     } else {
-      written = announceMessage(message2, politeness);
+      written = announceMessage(message3, politeness);
     }
     if (hasReplace) {
       withdrawPreviousRef.current = written;
@@ -32941,14 +32941,14 @@ function enclosingModalDialog(element) {
   }
   return null;
 }
-function announceInModal(dialog, message2, politeness = "polite") {
+function announceInModal(dialog, message3, politeness = "polite") {
   if (channel.modalRoute != null) {
-    return channel.modalRoute.announceInModal(dialog, message2, politeness);
+    return channel.modalRoute.announceInModal(dialog, message3, politeness);
   }
   if (isOpenModal(dialog)) {
-    return writeModalRegion(dialog, message2, politeness);
+    return writeModalRegion(dialog, message3, politeness);
   }
-  return announceMessage(message2, politeness);
+  return announceMessage(message3, politeness);
 }
 function cancelPending(pending2) {
   if (pending2.frame != null) {
@@ -32993,16 +32993,16 @@ function ensureModalRegion(dialog, politeness) {
   }
   return region;
 }
-function writeModalRegion(dialog, message2, politeness, guard) {
+function writeModalRegion(dialog, message3, politeness, guard) {
   const target = ensureModalRegion(dialog, politeness);
   const unexposed = unexposedMessages(target);
-  const messages = unexposed.includes(message2) ? unexposed : [...unexposed, message2];
+  const messages = unexposed.includes(message3) ? unexposed : [...unexposed, message3];
   const previous = pendingByRegion.get(target);
   const receipts = unexposed.length > 0 && previous != null ? previous.receipts : /* @__PURE__ */ new Map();
   const receipt = {
     withdraw: null
   };
-  receipts.set(message2, [...receipts.get(message2) ?? [], receipt]);
+  receipts.set(message3, [...receipts.get(message3) ?? [], receipt]);
   if (previous != null) {
     cancelPending(previous);
   }
@@ -33031,15 +33031,15 @@ function writeModalRegion(dialog, message2, politeness, guard) {
     }, CLEAR_DELAY_MS);
   });
   pendingByRegion.set(target, pending2);
-  receipt.withdraw = () => withdrawFromRegion(target, message2, receipt);
+  receipt.withdraw = () => withdrawFromRegion(target, message3, receipt);
   return handleOf(receipt);
 }
-function withdrawFromRegion(target, message2, receipt) {
+function withdrawFromRegion(target, message3, receipt) {
   const pending2 = pendingByRegion.get(target);
   if (pending2 == null || pending2.frame == null && pending2.settleFrame == null) {
     return;
   }
-  const receipts = pending2.receipts.get(message2);
+  const receipts = pending2.receipts.get(message3);
   const at = receipts?.indexOf(receipt) ?? -1;
   if (receipts == null || at < 0) {
     return;
@@ -33048,8 +33048,8 @@ function withdrawFromRegion(target, message2, receipt) {
   if (receipts.length > 0) {
     return;
   }
-  pending2.receipts.delete(message2);
-  pending2.messages = pending2.messages.filter((text) => text !== message2);
+  pending2.receipts.delete(message3);
+  pending2.messages = pending2.messages.filter((text) => text !== message3);
   if (pending2.messages.length === 0) {
     cancelPending(pending2);
     pendingByRegion.delete(target);
@@ -36386,16 +36386,16 @@ var init_IconDefaultSizeContext = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js
-function useDevWarning(component, message2, condition = true) {
-  useWarning(component, message2, condition, false);
+function useDevWarning(component, message3, condition = true) {
+  useWarning(component, message3, condition, false);
 }
-function useWarning(component, message2, condition, isPerMessage) {
+function useWarning(component, message3, condition, isPerMessage) {
   const [warn] = (0, import_react46.useState)(createDevWarnings);
   (0, import_react46.useEffect)(() => {
     if (condition) {
-      warn(component, message2, isPerMessage ? message2 : "");
+      warn(component, message3, isPerMessage ? message3 : "");
     }
-  }, [component, message2, condition, isPerMessage, warn]);
+  }, [component, message3, condition, isPerMessage, warn]);
 }
 var import_react46;
 var init_useDevWarning = __esm({
@@ -40482,7 +40482,7 @@ function isAnyModalOpen() {
   }
   return false;
 }
-function hold(dialog, message2, politeness, receipt) {
+function hold(dialog, message3, politeness, receipt) {
   let slot = held2.get(dialog);
   if (slot == null) {
     slot = {
@@ -40491,10 +40491,10 @@ function hold(dialog, message2, politeness, receipt) {
     };
     held2.set(dialog, slot);
   }
-  let words = slot[politeness].find((entry2) => entry2.text === message2);
+  let words = slot[politeness].find((entry2) => entry2.text === message3);
   if (words == null) {
     words = {
-      text: message2,
+      text: message3,
       receipts: []
     };
     slot[politeness].push(words);
@@ -40545,19 +40545,19 @@ function releaseAllHeld() {
     releaseHeld(dialog);
   }
 }
-function deliverBeyond(dialog, message2, politeness) {
+function deliverBeyond(dialog, message3, politeness) {
   const next = nextExposedChannel(dialog);
   if (next === "covered" || next == null && isAnyModalOpen()) {
     const receipt = {
       withdraw: null
     };
-    hold(dialog, message2, politeness, receipt);
+    hold(dialog, message3, politeness, receipt);
     return handleOf(receipt);
   }
   if (next != null) {
-    return announceInModalRouted(next, message2, politeness);
+    return announceInModalRouted(next, message3, politeness);
   }
-  return announceMessage(message2, politeness);
+  return announceMessage(message3, politeness);
 }
 function handOffUnexposed(dialog) {
   for (const politeness of ["polite", "assertive"]) {
@@ -40577,21 +40577,21 @@ function takeUnexposed(dialog, politeness) {
   clearModalRegion(dialog, politeness);
   return waiting;
 }
-function announceInModalRouted(dialog, message2, politeness = "polite") {
+function announceInModalRouted(dialog, message3, politeness = "polite") {
   if (!isExposed(dialog)) {
-    return deliverBeyond(dialog, message2, politeness);
+    return deliverBeyond(dialog, message3, politeness);
   }
   const top = topExposedModal();
   if (top != null && top !== dialog && presented2.includes(dialog)) {
     clearModalRegion(dialog, politeness);
     return null;
   }
-  return writeModalRegion(dialog, message2, politeness, {
+  return writeModalRegion(dialog, message3, politeness, {
     isExposed: () => isExposed(dialog),
     redirect: (waiting) => forwardWaiting(waiting, (text) => deliverBeyond(dialog, text, politeness))
   });
 }
-function deferUntilPresented(scope, message2, politeness) {
+function deferUntilPresented(scope, message3, politeness) {
   let deferred = deferredByScope.get(scope);
   if (deferred == null) {
     const created = {
@@ -40622,7 +40622,7 @@ function deferUntilPresented(scope, message2, politeness) {
     deferredByScope.set(scope, deferred);
   }
   const waiting = deferred;
-  if (!message2) {
+  if (!message3) {
     for (const words2 of waiting.words[politeness]) {
       for (const receipt2 of words2.receipts) {
         receipt2.withdraw = null;
@@ -40632,10 +40632,10 @@ function deferUntilPresented(scope, message2, politeness) {
     waiting.clears[politeness] = true;
     return null;
   }
-  let words = waiting.words[politeness].find((entry2) => entry2.text === message2);
+  let words = waiting.words[politeness].find((entry2) => entry2.text === message3);
   if (words == null) {
     words = {
-      text: message2,
+      text: message3,
       receipts: []
     };
     waiting.words[politeness].push(words);
@@ -40669,12 +40669,12 @@ function isBeingPresented(scope) {
   }
   return false;
 }
-function announceFromScope(scope, message2, politeness) {
+function announceFromScope(scope, message3, politeness) {
   if (isBeingPresented(scope)) {
-    return deferUntilPresented(scope, message2, politeness);
+    return deferUntilPresented(scope, message3, politeness);
   }
   const dialog = enclosingOpenModal(scope);
-  if (!message2) {
+  if (!message3) {
     if (dialog != null) {
       withdrawFromModal(dialog, politeness);
     } else {
@@ -40683,9 +40683,9 @@ function announceFromScope(scope, message2, politeness) {
     return null;
   }
   if (dialog != null) {
-    return announceInModalRouted(dialog, message2, politeness);
+    return announceInModalRouted(dialog, message3, politeness);
   }
-  return announceMessage(message2, politeness);
+  return announceMessage(message3, politeness);
 }
 var presented2, held2, deferredByScope;
 var init_modalAnnounce = __esm({
@@ -56010,11 +56010,11 @@ function expandContainerPadding(component, parsed, resetInheritedSpecificity = f
   }
   return tokens;
 }
-var warnToConsole = (message2) => {
-  console.warn(`[astryx theme] ${message2}`);
+var warnToConsole = (message3) => {
+  console.warn(`[astryx theme] ${message3}`);
 };
 function diagnosticSink(warnings) {
-  return warnings ? (message2) => warnings.push(message2) : warnToConsole;
+  return warnings ? (message3) => warnings.push(message3) : warnToConsole;
 }
 function previewValue(value) {
   const oneLine = JSON.stringify(value);
@@ -58862,7 +58862,7 @@ var neutralTheme = {
 };
 
 // src/client/CuckooPage.tsx
-var import_react125 = __toESM(require_react19(), 1);
+var import_react126 = __toESM(require_react19(), 1);
 
 // node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 var import_react71 = __toESM(require_react19(), 1);
@@ -74181,13 +74181,13 @@ init_Icon();
 // node_modules/@astryxdesign/core/dist/FieldStatus/useFieldStatusAnnouncement.js
 var import_react99 = __toESM(require_react19(), 1);
 init_useAnnounce();
-function useFieldStatusAnnouncement(message2, type) {
+function useFieldStatusAnnouncement(message3, type) {
   const announce = useAnnounce();
   (0, import_react99.useEffect)(() => {
-    if (message2) {
-      announce(message2, type === "error" ? "assertive" : "polite");
+    if (message3) {
+      announce(message3, type === "error" ? "assertive" : "polite");
     }
-  }, [announce, message2, type]);
+  }, [announce, message3, type]);
 }
 
 // node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
@@ -74249,7 +74249,7 @@ var colorStyles3 = {
 function FieldStatus({
   ref,
   type,
-  message: message2,
+  message: message3,
   id,
   variant = "attached",
   xstyle,
@@ -74258,8 +74258,8 @@ function FieldStatus({
   ...rest
 }) {
   const entryStyle = useEntryAnimation("slideDown");
-  useFieldStatusAnnouncement(message2, type);
-  const messageText = withTextDirection(message2);
+  useFieldStatusAnnouncement(message3, type);
+  const messageText = withTextDirection(message3);
   return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", {
     ref,
     id,
@@ -74333,7 +74333,7 @@ function useIndicatorFocusRing(containerRef, isDisabled = false) {
 // node_modules/@astryxdesign/core/dist/hooks/useBusyAnnouncement.js
 var import_react102 = __toESM(require_react19(), 1);
 init_useAnnounce();
-function useBusyAnnouncement(isBusy, message2, elementRef) {
+function useBusyAnnouncement(isBusy, message3, elementRef) {
   const announce = useAnnounce();
   const hasAnnouncedRef = (0, import_react102.useRef)(false);
   const frameRef = (0, import_react102.useRef)(null);
@@ -74354,9 +74354,9 @@ function useBusyAnnouncement(isBusy, message2, elementRef) {
       hasAnnouncedRef.current = true;
       const dialog = enclosingModalDialog(elementRef.current);
       if (dialog != null) {
-        modalMessageRef.current = announceInModal(dialog, message2);
+        modalMessageRef.current = announceInModal(dialog, message3);
       } else {
-        announce(message2, "polite");
+        announce(message3, "polite");
         channelMessageRef.current = takeJoinedAnnouncement();
       }
     });
@@ -74365,7 +74365,7 @@ function useBusyAnnouncement(isBusy, message2, elementRef) {
       cancelAnimationFrame(frame2);
       frameRef.current = null;
     };
-  }, [announce, elementRef, isBusy, message2]);
+  }, [announce, elementRef, isBusy, message3]);
   return (0, import_react102.useCallback)(() => {
     if (frameRef.current != null) {
       cancelAnimationFrame(frameRef.current);
@@ -75163,7 +75163,7 @@ function CheckboxInput({
   });
 }
 function DisabledMessageTooltip({
-  message: message2,
+  message: message3,
   rowRef,
   inputRef
 }) {
@@ -75185,7 +75185,7 @@ function DisabledMessageTooltip({
       positionRef(null);
     };
   }, [interactionRef, positionRef, rowRef, inputRef]);
-  return tooltip.renderTooltip(message2);
+  return tooltip.renderTooltip(message3);
 }
 CheckboxInput.displayName = "CheckboxInput";
 
@@ -84175,8 +84175,390 @@ var PELICAN_HTML = {
 `
 };
 
-// src/client/CuckooPage.tsx
+// src/client/MagpieView.tsx
+var import_react125 = __toESM(require_react19(), 1);
 var import_jsx_runtime61 = __toESM(require_jsx_runtime(), 1);
+async function api(path, init) {
+  const res = await fetch(path, init);
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (e) {
+    data = null;
+  }
+  if (!res.ok) throw new Error(data && data.error || "HTTP " + res.status);
+  return data;
+}
+function post(path, body) {
+  return api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+}
+function message(error) {
+  return error && error.message ? error.message : String(error);
+}
+function MagpieView() {
+  const [status, setStatus] = (0, import_react125.useState)(null);
+  const [market, setMarket] = (0, import_react125.useState)(null);
+  const [query, setQuery] = (0, import_react125.useState)("");
+  const [spec, setSpec] = (0, import_react125.useState)("");
+  const [busy, setBusy] = (0, import_react125.useState)("");
+  const [error, setError] = (0, import_react125.useState)("");
+  const [notice, setNotice] = (0, import_react125.useState)("");
+  const [login, setLogin] = (0, import_react125.useState)(null);
+  const pollRef = (0, import_react125.useRef)(null);
+  const stopPolling = (0, import_react125.useCallback)(() => {
+    if (pollRef.current) {
+      clearInterval(pollRef.current);
+      pollRef.current = null;
+    }
+  }, []);
+  const refreshStatus = (0, import_react125.useCallback)(async () => {
+    try {
+      setStatus(await api("/cuckoo/magpie/status"));
+    } catch (e) {
+      setError(message(e));
+    }
+  }, []);
+  const loadMarket = (0, import_react125.useCallback)(async (force) => {
+    try {
+      setMarket(await api("/cuckoo/magpie/market" + (force ? "?force=1" : "")));
+    } catch (e) {
+      setError(message(e));
+    }
+  }, []);
+  (0, import_react125.useEffect)(() => {
+    void refreshStatus();
+    void loadMarket();
+    return () => stopPolling();
+  }, [refreshStatus, loadMarket, stopPolling]);
+  const isReady = Boolean(status && status.ready);
+  (0, import_react125.useEffect)(() => {
+    if (isReady) return void 0;
+    const timer = setInterval(() => {
+      void refreshStatus();
+    }, 2e3);
+    return () => clearInterval(timer);
+  }, [isReady, refreshStatus]);
+  const run = async (key, action) => {
+    setBusy(key);
+    setError("");
+    setNotice("");
+    try {
+      await action();
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setBusy("");
+    }
+  };
+  const installSpec = (value) => run("install:" + value, async () => {
+    const out = await post("/cuckoo/magpie/install", { spec: value });
+    if (!out.ok) {
+      setError(out.error || "\u5B89\u88C5\u5931\u8D25");
+      return;
+    }
+    setNotice("\u5DF2\u5B89\u88C5 " + value);
+    if (value === spec.trim()) setSpec("");
+    await refreshStatus();
+    await loadMarket();
+  });
+  const removePlugin = (name2) => run("remove:" + name2, async () => {
+    const out = await post("/cuckoo/magpie/remove", { name: name2 });
+    if (!out.ok) {
+      setError(out.error || "\u5378\u8F7D\u5931\u8D25");
+      return;
+    }
+    await refreshStatus();
+    await loadMarket();
+  });
+  const togglePlugin = (name2, enabled) => run("toggle:" + name2, async () => {
+    const out = await post("/cuckoo/magpie/toggle", { name: name2, enabled });
+    if (!out.ok) {
+      setError(out.error || "\u5207\u6362\u5931\u8D25");
+      return;
+    }
+    await refreshStatus();
+  });
+  const removeAccount = (provider, account) => run("account:" + account, async () => {
+    await post("/cuckoo/magpie/account/remove", { provider, account });
+    await refreshStatus();
+  });
+  const refreshAll = () => run("refresh", async () => {
+    const out = await post("/cuckoo/magpie/refresh");
+    if (out.ok === false) setError(out.error || "\u5237\u65B0\u5931\u8D25");
+    await refreshStatus();
+    await loadMarket();
+  });
+  const pollLogin = (session) => {
+    stopPolling();
+    let count2 = 0;
+    pollRef.current = setInterval(async () => {
+      count2 += 1;
+      if (count2 > 600) {
+        stopPolling();
+        setLogin((l) => l ? { ...l, stage: "error", error: "\u7B49\u5F85\u767B\u5F55\u8D85\u65F6" } : l);
+        return;
+      }
+      try {
+        const r = await api("/cuckoo/magpie/login/result?session=" + encodeURIComponent(session));
+        if (r.status === "ok") {
+          stopPolling();
+          setLogin((l) => l ? { ...l, stage: "done", account: r.account || "" } : l);
+          void refreshStatus();
+        } else if (r.status === "error") {
+          stopPolling();
+          setLogin((l) => l ? { ...l, stage: "error", error: r.error || "\u767B\u5F55\u5931\u8D25" } : l);
+        }
+      } catch (e) {
+      }
+    }, 1e3);
+  };
+  const beginCallback = async (state3, session, code) => {
+    setLogin({ ...state3, session, stage: "waiting" });
+    await post("/cuckoo/magpie/login/callback", { session, code });
+    pollLogin(session);
+  };
+  const submitApiKey = async (state3, key) => {
+    setLogin({ ...state3, stage: "authorizing", keyValue: key });
+    try {
+      const out = await post("/cuckoo/magpie/login/apikey", { provider: state3.provider, method: state3.method, inputs: state3.inputs, key });
+      if (!out.ok) {
+        setLogin({ ...state3, stage: "error", error: out.error || "\u767B\u5F55\u5931\u8D25" });
+        return;
+      }
+      setLogin({ ...state3, stage: "done", account: out.account || "" });
+      void refreshStatus();
+    } catch (e) {
+      setLogin({ ...state3, stage: "error", error: message(e) });
+    }
+  };
+  const authorizeNow = async (state3) => {
+    setLogin({ ...state3, stage: "authorizing" });
+    try {
+      const out = await post("/cuckoo/magpie/login/authorize", { provider: state3.provider, method: state3.method, inputs: state3.inputs });
+      if (!out.ok) {
+        setLogin({ ...state3, stage: "error", error: out.error || "\u65E0\u6CD5\u5F00\u59CB\u767B\u5F55" });
+        return;
+      }
+      const next = { ...state3, session: out.session, url: out.url || "", instructions: out.instructions || "", flow: out.method || "auto" };
+      if (out.method === "code") setLogin({ ...next, stage: "url" });
+      else await beginCallback(next, out.session, "");
+    } catch (e) {
+      setLogin({ ...state3, stage: "error", error: message(e) });
+    }
+  };
+  const advancePrompt = async (state3) => {
+    setLogin({ ...state3, stage: "authorizing" });
+    try {
+      const out = await post("/cuckoo/magpie/login/next", { provider: state3.provider, method: state3.method, inputs: state3.inputs });
+      const prompt = out && out.prompt ? out.prompt : null;
+      if (prompt) {
+        setLogin({ ...state3, prompt, stage: "prompt", value: "" });
+        return;
+      }
+      if (state3.type === "api") {
+        if (state3.keyValue !== "" || state3.secretPrompt) {
+          await submitApiKey(state3, state3.keyValue);
+          return;
+        }
+        setLogin({ ...state3, prompt: null, stage: "key" });
+        return;
+      }
+      await authorizeNow(state3);
+    } catch (e) {
+      setLogin({ ...state3, stage: "error", error: message(e) });
+    }
+  };
+  const startLogin = async (provider, method) => {
+    setError("");
+    setNotice("");
+    const state3 = {
+      provider: provider.id,
+      providerName: provider.name || provider.id,
+      method: method.index,
+      type: method.type,
+      label: method.label || "",
+      inputs: {},
+      prompt: null,
+      stage: "authorizing",
+      value: "",
+      keyValue: "",
+      session: "",
+      url: "",
+      instructions: "",
+      flow: "",
+      error: "",
+      account: "",
+      secretPrompt: method.hasSecretPrompt === true
+    };
+    setLogin(state3);
+    if (method.type === "api" && method.keyless) {
+      await submitApiKey(state3, "");
+      return;
+    }
+    await advancePrompt(state3);
+  };
+  const closeLogin = () => {
+    stopPolling();
+    if (login && (login.stage === "waiting" || login.stage === "url" || login.stage === "authorizing")) {
+      if (login.session) {
+        post("/cuckoo/magpie/login/cancel", { session: login.session }).catch(() => {
+        });
+      }
+    }
+    setLogin(null);
+  };
+  const answerPrompt = () => {
+    if (!login || !login.prompt) return;
+    const value = login.value;
+    const next = { ...login, inputs: { ...login.inputs, [login.prompt.key]: value }, prompt: null, value: "" };
+    setLogin(next);
+    void advancePrompt(next);
+  };
+  const installed = status && status.installed || [];
+  const installedNames = new Set(installed.map((x) => x.name));
+  const providers = status && status.providers || [];
+  const loadResults = status && status.loadResults || [];
+  const failedLoads = loadResults.filter((x) => x && x.ok === false);
+  const items = market && market.items || [];
+  const needle = query.trim().toLowerCase();
+  const filtered = items.filter((item) => {
+    if (!needle) return true;
+    return [item.name, item.package, (item.providers || []).join(" "), item.summary && item.summary.zh, item.summary && item.summary.en].join(" ").toLowerCase().includes(needle);
+  });
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "Magpie \u63D2\u4EF6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u517C\u5BB9 magpie \u793E\u533A\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF1A\u88C5\u597D\u540E\u7531\u63D2\u4EF6\u8D1F\u8D23\u8D26\u53F7\u767B\u5F55\u3001\u6A21\u578B\u6E05\u5355\u548C\u8BF7\u6C42\u8F6C\u53D1\uFF0C\u6A21\u578B\u76F4\u63A5\u51FA\u73B0\u5728 DSH \u6A21\u578B\u9009\u62E9\u5668\u91CC\u3002" }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: status && status.ready ? "success" : "neutral", label: status && status.ready ? "\u52A0\u8F7D\u5668\u5C31\u7EEA" : status && status.error ? "\u52A0\u8F7D\u5668\u5F02\u5E38\uFF1A" + status.error : "\u52A0\u8F7D\u4E2D\u2026" }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0\u72B6\u6001", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: refreshAll })
+      ] }),
+      error ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "error", label: error }) : null,
+      notice ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: notice }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u5DF2\u5B89\u88C5" }),
+      installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u5B89\u88C5\u63D2\u4EF6\u3002\u53EF\u4EE5\u5728\u4E0A\u9762\u7684\u5E02\u573A\u91CC\u9009\u4E00\u4E2A\uFF0C\u6216\u5728\u4E0B\u9762\u586B npm \u5305\u540D\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: installed.map((p) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+        ListItem,
+        {
+          label: p.name,
+          description: p.version + (p.enabled ? "" : " \xB7 \u5DF2\u505C\u7528"),
+          endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: p.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + p.name, onClick: () => togglePlugin(p.name, !p.enabled) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", isLoading: busy === "remove:" + p.name, onClick: () => removePlugin(p.name) })
+          ] })
+        },
+        p.name
+      )) }),
+      failedLoads.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(VStack, { gap: 1, children: failedLoads.map((x) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u52A0\u8F7D\u5931\u8D25 " + x.spec + "\uFF1A" + String(x.error || "").slice(0, 300) }, x.spec)) }) : null,
+      providers.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "Provider \u4E0E\u8D26\u53F7" }),
+        providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 2, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { weight: "semibold", children: [
+            p.name,
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", color: "secondary", children: p.id })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, wrap: "wrap", children: (p.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: m.label || (m.type === "api" ? "API Key" : "OAuth \u767B\u5F55"), variant: "secondary", size: "sm", onClick: () => startLogin(p, m) }, m.index)) }),
+          (p.accounts || []).length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u9009\u4E0A\u9762\u7684\u767B\u5F55\u65B9\u5F0F\u6DFB\u52A0\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: (p.accounts || []).map((a) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+            ListItem,
+            {
+              label: a.label || a.key,
+              description: a.type + " \xB7 " + a.routeId + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B",
+              endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u79FB\u9664\u8D26\u53F7", variant: "destructive", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => removeAccount(p.id, a.key) })
+            },
+            a.key
+          )) })
+        ] }, p.id))
+      ] }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u8BA2\u9605\u5E02\u573A" }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Text, { type: "supporting", color: "secondary", children: [
+        "\u6765\u81EA magpie-community/plugins \u7684 registry.json\uFF0C\u53EA\u5217\u5E26 provider \u7684\u300C\u8BA2\u9605\u300D\u63D2\u4EF6\uFF08\u53CD\u4EE3\uFF09\u3002\u5171 ",
+        items.length,
+        " \u4E2A\u3002"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u641C\u7D22", value: query, placeholder: "\u540D\u5B57 / provider / \u7B80\u4ECB", onChange: (value) => setQuery(value) }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0\u5E02\u573A", variant: "secondary", onClick: () => run("market", () => loadMarket(true)) })
+      ] }),
+      market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
+      filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: filtered.slice(0, 30).map((item) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+        ListItem,
+        {
+          label: item.name,
+          description: (item.summary && (item.summary.zh || item.summary.en) || "") + " \xB7 provider: " + (item.providers || []).join(", "),
+          endContent: installedNames.has(item.package) ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "success", label: "\u5DF2\u5B89\u88C5" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5B89\u88C5", variant: "secondary", size: "sm", isLoading: busy === "install:" + item.package, onClick: () => installSpec(item.package) })
+        },
+        item.package
+      )) }),
+      filtered.length > 30 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6709 " + (filtered.length - 30) + " \u4E2A\uFF0C\u641C\u7D22\u53EF\u7F29\u5C0F\u8303\u56F4" }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u76F4\u63A5\u5B89\u88C5 npm \u5305" }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u91CC\u6CA1\u6709\u7684\u5305\u53EF\u4EE5\u76F4\u63A5\u586B npm \u5305\u540D\u6216 name@version\u3002\u5B89\u88C5\u4F7F\u7528 DSH \u81EA\u5E26\u7684 pnpm\u3002" }),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "npm \u5305\u540D", value: spec, placeholder: "@magpie-community/opencode-kiro-auth", onChange: (value) => setSpec(value) }),
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5B89\u88C5", variant: "primary", isDisabled: spec.trim() === "", isLoading: busy === "install:" + spec.trim(), onClick: () => installSpec(spec.trim()) })
+      ] })
+    ] }) }),
+    login ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) closeLogin();
+    }, purpose: "form", width: 620, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+        DialogHeader,
+        {
+          title: "\u767B\u5F55 " + login.providerName + (login.label ? " \xB7 " + login.label : ""),
+          subtitle: login.stage === "done" ? "\u767B\u5F55\u6210\u529F" : "\u6309\u63D2\u4EF6\u7684\u767B\u5F55\u6D41\u7A0B\u5B8C\u6210",
+          onOpenChange: () => closeLogin()
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+        login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: login.prompt.message }),
+          login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(VStack, { gap: 2, children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
+            const next = { ...login, inputs: { ...login.inputs, [login.prompt.key]: o.value }, prompt: null, value: "" };
+            setLogin(next);
+            void advancePrompt(next);
+          } }, o.value)) }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
+          ] })
+        ] }) : null,
+        login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: "\u8BF7\u8F93\u5165 API Key\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "API Key", value: login.keyValue, onChange: (value) => setLogin({ ...login, keyValue: value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.keyValue === "", onClick: () => void submitApiKey(login, login.keyValue) })
+          ] })
+        ] }) : null,
+        login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
+        login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u767B\u5F55\u540E\u56DE\u8C03\u5730\u5740\u6216\u6388\u6743\u7801", value: login.value, onChange: (value) => setLogin({ ...login, value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.value === "", onClick: () => {
+              void beginCallback(login, login.session, login.value);
+            } })
+          ] })
+        ] }) : null,
+        login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
+        ] }) : null,
+        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
+        login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "error", label: login.error || "\u767B\u5F55\u5931\u8D25" }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
+      ] })
+    ] }) : null
+  ] });
+}
+
+// src/client/CuckooPage.tsx
+var import_jsx_runtime62 = __toESM(require_jsx_runtime(), 1);
 var FIXED_SECTIONS = [
   { name: "tools:sdk", order: 1, chars: 0, dynamic: false, description: "run_code \u7528\u6CD5\u4E0E SDK \u58F0\u660E" },
   { name: "tools:ptc-only", order: 2, chars: 0, dynamic: false, description: "\u53EA\u80FD\u7528 run_code \u7684\u786C\u89C4\u5219" },
@@ -84212,10 +84594,11 @@ var VIEWS = [
   { id: "jifen", label: "\u79EF\u5206\u6A21\u578B" },
   { id: "prompts", label: "\u7CFB\u7EDF\u63D0\u793A\u8BCD\u8BBE\u7F6E" },
   { id: "free", label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B" },
+  { id: "magpie", label: "Magpie \u63D2\u4EF6" },
   { id: "api", label: "cuko api" },
   { id: "about", label: "\u5173\u4E8E / \u66F4\u65B0" }
 ];
-async function api(path, init) {
+async function api2(path, init) {
   const res = await fetch(path, init);
   let data = null;
   try {
@@ -84226,65 +84609,65 @@ async function api(path, init) {
   if (!res.ok) throw new Error(data && data.error || "HTTP " + res.status);
   return data;
 }
-function post(path, body) {
-  return api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+function post2(path, body) {
+  return api2(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
 }
-function message(error) {
+function message2(error) {
   return error && error.message ? error.message : String(error);
 }
 function CuckooPage() {
-  const [view2, setView] = (0, import_react125.useState)("jifen");
-  const [data, setData] = (0, import_react125.useState)(null);
-  const [error, setError] = (0, import_react125.useState)("");
-  const [busy, setBusy] = (0, import_react125.useState)("");
-  const [egress, setEgress] = (0, import_react125.useState)(null);
-  const [proxy, setProxy] = (0, import_react125.useState)("");
-  const [proxyMsg, setProxyMsg] = (0, import_react125.useState)("");
-  const [gwName, setGwName] = (0, import_react125.useState)("");
-  const [gwUrl, setGwUrl] = (0, import_react125.useState)("");
-  const [gwToken, setGwToken] = (0, import_react125.useState)("");
-  const [sections, setSections] = (0, import_react125.useState)(null);
-  const [scenarioText, setScenarioText] = (0, import_react125.useState)("");
-  const [sectionDraft, setSectionDraft] = (0, import_react125.useState)({ name: "", text: "" });
-  const [policy, setPolicy] = (0, import_react125.useState)({});
-  const [updateClosed, setUpdateClosed] = (0, import_react125.useState)(() => {
+  const [view2, setView] = (0, import_react126.useState)("jifen");
+  const [data, setData] = (0, import_react126.useState)(null);
+  const [error, setError] = (0, import_react126.useState)("");
+  const [busy, setBusy] = (0, import_react126.useState)("");
+  const [egress, setEgress] = (0, import_react126.useState)(null);
+  const [proxy, setProxy] = (0, import_react126.useState)("");
+  const [proxyMsg, setProxyMsg] = (0, import_react126.useState)("");
+  const [gwName, setGwName] = (0, import_react126.useState)("");
+  const [gwUrl, setGwUrl] = (0, import_react126.useState)("");
+  const [gwToken, setGwToken] = (0, import_react126.useState)("");
+  const [sections, setSections] = (0, import_react126.useState)(null);
+  const [scenarioText, setScenarioText] = (0, import_react126.useState)("");
+  const [sectionDraft, setSectionDraft] = (0, import_react126.useState)({ name: "", text: "" });
+  const [policy, setPolicy] = (0, import_react126.useState)({});
+  const [updateClosed, setUpdateClosed] = (0, import_react126.useState)(() => {
     try {
       return localStorage.getItem("cuckoo-update-dismissed") || "";
     } catch (e) {
       return "";
     }
   });
-  const [updateMsg, setUpdateMsg] = (0, import_react125.useState)("");
-  const [pelicanModel, setPelicanModel] = (0, import_react125.useState)("");
-  const [senseMsg, setSenseMsg] = (0, import_react125.useState)("");
-  const [jifenProvider, setJifenProvider] = (0, import_react125.useState)("");
-  const scenarioLoaded = (0, import_react125.useRef)(false);
-  const proxyDirty = (0, import_react125.useRef)(false);
-  const refresh = (0, import_react125.useCallback)(async () => {
+  const [updateMsg, setUpdateMsg] = (0, import_react126.useState)("");
+  const [pelicanModel, setPelicanModel] = (0, import_react126.useState)("");
+  const [senseMsg, setSenseMsg] = (0, import_react126.useState)("");
+  const [jifenProvider, setJifenProvider] = (0, import_react126.useState)("");
+  const scenarioLoaded = (0, import_react126.useRef)(false);
+  const proxyDirty = (0, import_react126.useRef)(false);
+  const refresh = (0, import_react126.useCallback)(async () => {
     try {
-      const next = await api("/cuckoo/status");
+      const next = await api2("/cuckoo/status");
       setData(next);
       if (!proxyDirty.current) setProxy(next.proxy || "");
       setError("");
     } catch (e) {
-      setError(message(e));
+      setError(message2(e));
     }
   }, []);
-  const loadSections = (0, import_react125.useCallback)(async () => {
+  const loadSections = (0, import_react126.useCallback)(async () => {
     try {
-      setSections(await api("/cuckoo/prompt-sections"));
+      setSections(await api2("/cuckoo/prompt-sections"));
     } catch (e) {
-      setError(message(e));
+      setError(message2(e));
     }
     try {
-      const out = await api("/cuckoo/section-policy");
+      const out = await api2("/cuckoo/section-policy");
       setPolicy(out && out.policy || {});
     } catch (e) {
     }
   }, []);
-  const loadScenario = (0, import_react125.useCallback)(async () => {
+  const loadScenario = (0, import_react126.useCallback)(async () => {
     try {
-      const out = await api("/cuckoo/scenario");
+      const out = await api2("/cuckoo/scenario");
       if (!scenarioLoaded.current) {
         setScenarioText(out.text || "");
         scenarioLoaded.current = true;
@@ -84292,7 +84675,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  (0, import_react125.useEffect)(() => {
+  (0, import_react126.useEffect)(() => {
     refresh();
     loadSections();
     loadScenario();
@@ -84305,7 +84688,7 @@ function CuckooPage() {
     try {
       await action();
     } catch (e) {
-      setError(message(e));
+      setError(message2(e));
     } finally {
       setBusy("");
     }
@@ -84319,26 +84702,26 @@ function CuckooPage() {
   const updateKey = String(pendingUpdate && pendingUpdate.version || update && update.latest || "");
   const showUpdate = Boolean(update && (update.available || pendingUpdate)) && updateKey !== updateClosed;
   const login = () => run("login", async () => {
-    await post("/cuckoo/login");
+    await post2("/cuckoo/login");
     await refresh();
   });
   const reconnect = () => run("reconnect", async () => {
-    await post("/cuckoo/accounts/reconnect");
+    await post2("/cuckoo/accounts/reconnect");
     await refresh();
   });
   const checkEgress = () => run("egress", async () => {
-    setEgress(await api("/cuckoo/egress"));
+    setEgress(await api2("/cuckoo/egress"));
   });
   const saveProxy = () => run("proxy", async () => {
     const value = proxy.trim();
-    await post("/cuckoo/proxy", { proxy: value });
+    await post2("/cuckoo/proxy", { proxy: value });
     proxyDirty.current = false;
     setProxy(value);
     setProxyMsg("\u5DF2\u4FDD\u5B58");
     await refresh();
   });
   const useSystemProxy = () => run("system-proxy", async () => {
-    const result = await api("/cuckoo/proxy/system");
+    const result = await api2("/cuckoo/proxy/system");
     if (result && result.ok && result.system) {
       proxyDirty.current = true;
       setProxy(String(result.system));
@@ -84348,39 +84731,39 @@ function CuckooPage() {
     }
   });
   const saveScenario = () => run("scenario", async () => {
-    await post("/cuckoo/scenario", { text: scenarioText });
+    await post2("/cuckoo/scenario", { text: scenarioText });
   });
   const savePolicy = () => run("policy", async () => {
-    await post("/cuckoo/section-policy", { policy });
+    await post2("/cuckoo/section-policy", { policy });
     await loadSections();
   });
   const saveSection = (name2, text) => run("section:" + name2, async () => {
-    await post("/cuckoo/prompt-sections", { name: name2, text });
+    await post2("/cuckoo/prompt-sections", { name: name2, text });
     await loadSections();
   });
   const addGateway = () => run("gateway", async () => {
-    await post("/cuckoo/gateways", { name: gwName, baseUrl: gwUrl, token: gwToken });
+    await post2("/cuckoo/gateways", { name: gwName, baseUrl: gwUrl, token: gwToken });
     setGwName("");
     setGwUrl("");
     setGwToken("");
     await refresh();
   });
   const pullModels = (id) => run("pull:" + id, async () => {
-    const out = await post("/cuckoo/gateways/models", { id });
+    const out = await post2("/cuckoo/gateways/models", { id });
     if (out && out.ok === false) setError(out.error || "\u62C9\u53D6\u5931\u8D25");
     await refresh();
   });
   const removeAccount = (userId) => run("delete:" + userId, async () => {
-    await post("/cuckoo/accounts/delete", { userId });
+    await post2("/cuckoo/accounts/delete", { userId });
     await refresh();
   });
   const dropGateway = (id) => run("drop:" + id, async () => {
-    await post("/cuckoo/gateways/remove", { id });
+    await post2("/cuckoo/gateways/remove", { id });
     await refresh();
   });
   const applyUpdateNow = () => run("update", async () => {
     setUpdateMsg("\u6B63\u5728\u5B89\u88C5\u6700\u65B0\u7248\u2026");
-    const out = await post("/cuckoo/update/apply");
+    const out = await post2("/cuckoo/update/apply");
     if (out && out.ok === false) {
       setUpdateMsg(out.error || "\u66F4\u65B0\u5931\u8D25");
       return;
@@ -84390,21 +84773,21 @@ function CuckooPage() {
     await refresh();
   });
   const dropUpdate = () => run("update-discard", async () => {
-    await post("/cuckoo/update/discard");
+    await post2("/cuckoo/update/discard");
     setUpdateMsg("");
     dismissUpdate();
     await refresh();
   });
   const checkUpdateNow = () => run("update-check", async () => {
     setUpdateMsg("\u6B63\u5728\u68C0\u67E5\u2026");
-    const out = await post("/cuckoo/update/check");
+    const out = await post2("/cuckoo/update/check");
     if (out && out.error) setUpdateMsg("\u68C0\u67E5\u5931\u8D25\uFF1A" + out.error);
     else setUpdateMsg(out && out.available ? "\u53D1\u73B0\u65B0\u7248\u672C v" + out.latest : "\u5DF2\u662F\u6700\u65B0\u7248\u672C");
     await refresh();
   });
   const startSensenova = () => run("sensenova", async () => {
     setSenseMsg("\u6B63\u5728\u6253\u5F00\u6D4F\u89C8\u5668\u2026");
-    const out = await post("/cuckoo/sensenova/login");
+    const out = await post2("/cuckoo/sensenova/login");
     setSenseMsg(out && out.ok ? "\u6D4F\u89C8\u5668\u5DF2\u6253\u5F00\uFF0C\u8BF7\u5728\u9875\u9762\u91CC\u767B\u5F55\u6216\u6CE8\u518C\uFF0C\u767B\u5F55\u5B8C\u56DE\u5230\u8FD9\u91CC\u70B9\u300C\u8BFB\u53D6\u9875\u9762\u300D" : out && out.error || "\u6253\u5F00\u5931\u8D25");
   });
   const dismissUpdate = () => {
@@ -84425,55 +84808,55 @@ function CuckooPage() {
   const fixedRows = FIXED_SECTIONS.map((row) => reportedSections.find((s) => s.name === row.name) || row);
   const sectionRows = fixedRows.concat(reportedSections.filter((s) => !FIXED_SECTIONS.some((f) => f.name === s.name))).concat((sections && sections.contexts ? sections.contexts : []).map((c) => ({ ...c, context: true })));
   const flowVariant = flow.step === "ready" ? "success" : flow.step === "error" ? "error" : "neutral";
-  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
     AppShell,
     {
       contentPadding: 3,
       variant: "section",
-      sideNav: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => {
+      sideNav: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNav, { collapsible: true, resizable: { defaultWidth: 192, minWidth: 160, maxWidth: 320 }, header: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406" }), children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SideNavItem, { label: item.label, isSelected: view2 === item.id, onClick: () => {
         setView(item.id);
         setJifenProvider("");
       } }, item.id)) }) }),
-      children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, style: { paddingBottom: "var(--spacing-16)" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "end", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StatusDot, { variant: flowVariant, label: flow.message || "\u5C31\u7EEA" }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: () => run("refresh", refresh) })
+      children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, style: { paddingBottom: "var(--spacing-16)" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 3, vAlign: "center", hAlign: "end", wrap: "wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(StatusDot, { variant: flowVariant, label: flow.message || "\u5C31\u7EEA" }),
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5237\u65B0", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: () => run("refresh", refresh) })
         ] }),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "error", label: error }) : null,
-        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "cuck api \u63D0\u793A\u8BCD" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, onChange: (value) => setScenarioText(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
-                await post("/cuckoo/scenario", { text: "" });
+        error ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: "error", label: error }) : null,
+        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "cuck api \u63D0\u793A\u8BCD" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, onChange: (value) => setScenarioText(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
+                await post2("/cuckoo/scenario", { text: "" });
                 scenarioLoaded.current = false;
                 await loadScenario();
               }) })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: String(s.order) + " " + s.name }),
+                label: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: String(s.order) + " " + s.name }),
                 description: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 "),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
-                  s.edited ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: "success", label: "\u5DF2\u8986\u76D6" }) : null,
-                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
-                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
+                  s.edited ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: "success", label: "\u5DF2\u8986\u76D6" }) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
+                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
                 ] })
               },
               s.name
             )) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
           ] }) }),
-          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(
+          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -84483,7 +84866,7 @@ function CuckooPage() {
               purpose: "form",
               width: 720,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
                   DialogHeader,
                   {
                     title: sectionDraft.name,
@@ -84491,116 +84874,117 @@ function CuckooPage() {
                     onOpenChange: () => setSectionDraft({ name: "", text: "" })
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
                   ] })
                 ] })
               ]
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: (sections && sections.contexts ? sections.contexts : []).map((c) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: c.name, description: c.description, startContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: String(c.order) }), endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" }) }, "ctx:" + c.name)) })
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: (sections && sections.contexts ? sections.contexts : []).map((c) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: c.name, description: c.description, startContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: String(c.order) }), endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" }) }, "ctx:" + c.name)) })
           ] }) })
         ] }) : null,
-        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "capy \u8D26\u53F7" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", isLoading: busy === "login", onClick: login }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", isLoading: busy === "reconnect", onClick: reconnect })
+        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "capy \u8D26\u53F7" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", isLoading: busy === "login", onClick: login }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", isLoading: busy === "reconnect", onClick: reconnect })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002" }),
-            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002" }),
+            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
               ListItem,
               {
                 label: a.alias || a.userId,
                 description: [a.email || "\u65E0\u90AE\u7BB1", a.orgId ? "org " + String(a.orgId).slice(0, 10) : "", a.device ? "\u8BBE\u5907 " + String(a.device.deviceId).slice(0, 12) : "\u672A\u6CE8\u518C\u8BBE\u5907"].filter(Boolean).join(" \xB7 "),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(StatusDot, { variant: a.tunnel === "ready" ? "success" : a.tunnel === "error" ? "error" : "neutral", label: a.tunnel }),
-                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(StatusDot, { variant: a.tunnel === "ready" ? "success" : a.tunnel === "error" ? "error" : "neutral", label: a.tunnel }),
+                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
                 ] })
               },
               a.userId
             )) }),
-            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
+            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u51FA\u53E3\u4E0E\u4EE3\u7406" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDCIP", variant: "secondary", isLoading: busy === "egress", onClick: checkEgress }),
-              egress ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Badge, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u51FA\u53E3\u4E0E\u4EE3\u7406" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDCIP", variant: "secondary", isLoading: busy === "egress", onClick: checkEgress }),
+              egress ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Badge, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", onChange: (value) => {
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", onChange: (value) => {
                 proxyDirty.current = true;
                 setProxy(value);
               } }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
             ] }),
-            proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
+            proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u6A21\u578B" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002" }),
-            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u6A21\u578B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002" }),
+            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
           ] }) })
         ] }) : null,
-        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "Cuko API \u7F51\u5173" }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002" }),
-          gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(List, { hasDividers: true, edge: "flush", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "Cuko API \u7F51\u5173" }),
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002" }),
+          gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(List, { hasDividers: true, edge: "flush", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
             ListItem,
             {
               label: g.name + (g.enabled === false ? "\uFF08\u5DF2\u505C\u7528\uFF09" : ""),
               description: g.baseUrl + " \xB7 \u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id,
-              endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
+              endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
               ] })
             },
             g.id
           )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", onChange: (value) => setGwName(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", onChange: (value) => setGwUrl(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", onChange: (value) => setGwToken(value) }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", isLoading: busy === "gateway", onClick: addGateway })
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", onChange: (value) => setGwName(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", onChange: (value) => setGwUrl(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", onChange: (value) => setGwToken(value) }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", isLoading: busy === "gateway", onClick: addGateway })
           ] })
         ] }) }) : null,
-        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 2, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u79EF\u5206\u6A21\u578B" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { color: "secondary", children: "\u6309\u79EF\u5206\u6362\u989D\u5EA6\uFF1A\u9009\u62E9\u4E00\u4E2A\u670D\u52A1\uFF0C\u67E5\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u6D4B\u8BD5\u6837\u56FE\u3002" })
+        view2 === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(MagpieView, {}) : null,
+        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 2, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u79EF\u5206\u6A21\u578B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { color: "secondary", children: "\u6309\u79EF\u5206\u6362\u989D\u5EA6\uFF1A\u9009\u62E9\u4E00\u4E2A\u670D\u52A1\uFF0C\u67E5\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u6D4B\u8BD5\u6837\u56FE\u3002" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
             List,
             {
               hasDividers: true,
               density: "spacious",
-              header: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 3, children: "\u670D\u52A1\u5546" }),
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: JIFEN_PROVIDERS.length + " \u4E2A" })
+              header: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 3, children: "\u670D\u52A1\u5546" }),
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: JIFEN_PROVIDERS.length + " \u4E2A" })
               ] }),
-              children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+              children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
                 ListItem,
                 {
-                  label: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { weight: "semibold", children: p.name }),
-                    p.warning ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning }) : null
+                  label: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { weight: "semibold", children: p.name }),
+                    p.warning ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning }) : null
                   ] }),
-                  description: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: p.description }),
-                  startContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Avatar, { name: p.name, size: "lg", shape: "rounded" }),
-                  endContent: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u67E5\u770B" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Icon2, { icon: "chevronRight", size: "sm", color: "secondary" })
+                  description: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: p.description }),
+                  startContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Avatar, { name: p.name, size: "lg", shape: "rounded" }),
+                  endContent: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u67E5\u770B" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Icon2, { icon: "chevronRight", size: "sm", color: "secondary" })
                   ] }),
                   onClick: () => setJifenProvider(p.id)
                 },
@@ -84608,32 +84992,32 @@ function CuckooPage() {
               ))
             }
           ) })
-        ] }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1\u3002\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF0C\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
+        ] }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1\u3002\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF0C\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
           ] }) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u5546\u6C64\u65E5\u65E5\u65B0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u989D\u5EA6\u6309\u79EF\u5206\u8BA1\uFF1A\u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6\uFF0C\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", isLoading: busy === "sensenova", onClick: startSensenova }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(HStack, { gap: 2, vAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u2190 \u8FD4\u56DE\u79EF\u5206\u6A21\u578B", variant: "ghost", size: "sm", onClick: () => setJifenProvider("") }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u5546\u6C64\u65E5\u65E5\u65B0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u989D\u5EA6\u6309\u79EF\u5206\u8BA1\uFF1A\u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6\uFF0C\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", isLoading: busy === "sensenova", onClick: startSensenova }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6D4B\u8BD5\u63D0\u793A\u8BCD\uFF1ACreate a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6D4B\u8BD5\u63D0\u793A\u8BCD\uFF1ACreate a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Grid, { columns: 2, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ClickableCard, { label: m.id, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
                 "iframe",
                 {
                   srcDoc: PELICAN_HTML[m.id],
@@ -84643,11 +85027,11 @@ function CuckooPage() {
                   style: { pointerEvents: "none" }
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "code", children: m.id }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "code", children: m.id }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
             ] }) }, m.id)) })
           ] }) }),
-          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(
+          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -84657,7 +85041,7 @@ function CuckooPage() {
               purpose: "form",
               width: 760,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
                   DialogHeader,
                   {
                     title: pelicanModel,
@@ -84665,31 +85049,31 @@ function CuckooPage() {
                     onOpenChange: () => setPelicanModel("")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)("iframe", { srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel, width: "100%", height: 480 })
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)("iframe", { srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel, width: "100%", height: 480 })
               ]
             }
           ) : null
         ] }) : null,
-        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 6, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u7248\u672C\u4E0E\u66F4\u65B0" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(List, { hasDividers: true, edge: "flush", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: "\u5F53\u524D\u7248\u672C", description: update && update.current ? "v" + update.current : "\u672A\u77E5" }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: "npm \u6700\u65B0\u7248", description: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(ListItem, { label: "\u72B6\u6001", description: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
+        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 6, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, dividers: ["bottom"], children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u7248\u672C\u4E0E\u66F4\u65B0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(List, { hasDividers: true, edge: "flush", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: "\u5F53\u524D\u7248\u672C", description: update && update.current ? "v" + update.current : "\u672A\u77E5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: "npm \u6700\u65B0\u7248", description: update && update.latest ? "v" + update.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(ListItem, { label: "\u72B6\u6001", description: update && update.available ? "\u6709\u65B0\u7248\u672C v" + update.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-check", onClick: checkUpdateNow }),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-check", onClick: checkUpdateNow }),
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", isDisabled: !update || !update.available, onClick: applyUpdateNow })
             ] }),
-            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Heading, { level: 2, children: "\u8BF4\u660E" }),
-            /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
+          /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 3, children: /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Heading, { level: 2, children: "\u8BF4\u660E" }),
+            /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
           ] }) })
         ] }) : null,
-        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(
+        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(
           Dialog,
           {
             isOpen: true,
@@ -84699,7 +85083,7 @@ function CuckooPage() {
             purpose: "form",
             width: 560,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(
                 DialogHeader,
                 {
                   title: pendingUpdate ? "\u65B0\u7248\u672C v" + pendingUpdate.version + " \u5DF2\u4E0B\u8F7D" : "\u53D1\u73B0\u65B0\u7248\u672C v" + String(update.latest || ""),
@@ -84707,18 +85091,18 @@ function CuckooPage() {
                   onOpenChange: () => dismissUpdate()
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(VStack, { gap: 4, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
-                /* @__PURE__ */ (0, import_jsx_runtime61.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
-                  /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
+              /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(VStack, { gap: 4, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
+                /* @__PURE__ */ (0, import_jsx_runtime62.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
+                  /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
                 ] }),
-                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
               ] })
             ]
           }
         ) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Section, { padding: 8 })
+        /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Section, { padding: 8 })
       ] })
     }
   );

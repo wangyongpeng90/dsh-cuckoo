@@ -26,6 +26,7 @@ Model ids keep the shape `cukoo/<alias>/<model>`, for example:
 - Reasoning levels: shipped per model as low / high / max, selectable in DSH, sent as `model.reasoningMode` on every capy message.
 - Context usage: the provider-reported prompt size feeds DSH's token-meter, so the occupancy ring has a numerator; the declared window supplies the denominator.
 - Cuko API gateways: any service exposing `GET /v1/models` and `POST /v1/responses` over SSE can be attached. Only incremental input is sent; the continuation rides on the returned `providerSessionId`.
+- Magpie plugins: the management page's "Magpie 插件" view browses and installs magpie-community "subscription" provider plugins (reverse proxies). A plugin brings its own sign-in, model list and request forwarding; each account gets a route `cuckoo-magpie-<providerId>` (suffix for extra accounts).
 - Hot reload: edits under `lib/` rebuild and re-register without restarting DSH.
 
 ## Install
@@ -56,6 +57,15 @@ Runtime data lives under `DSH_CUCKOO_DATA`, defaulting to `~/.dsh/cuckoo`. Nothi
 ## Management page
 
 A button on the new-session row opens a full-screen page: accounts and login, egress IP check, model catalog and capacities, Cuko gateway management, proxy settings.
+
+## Magpie plugins
+
+The "Magpie 插件" view lists the provider ("subscription") entries of magpie-community/plugins' registry.json; installed plugins can be enabled, disabled or removed, and each provider exposes its accounts and sign-in buttons (API key / OAuth, multiple accounts).
+
+- Plugins install into `~/.dsh/cuckoo/magpie/plugins` using the pnpm and Node bundled with DSH; data lives in `~/.dsh/cuckoo/magpie/`.
+- A separate Node child process (`lib/magpie/loader-host.js`) loads plugins by the public OpenCode 1.x provider hook contract (auth / provider.models / loader.fetch); magpie itself and its data directory are not used.
+- One DSH route per account (`cuckoo-magpie-<providerId>`), native model ids, and three wire protocols chosen per model from its `npm`: Anthropic Messages, OpenAI Chat Completions, OpenAI Responses.
+- Provider plugins only: magpie middleware / tools / page / agent plugins are not loaded; usage / checkin / options are deferred.
 
 ## Development
 

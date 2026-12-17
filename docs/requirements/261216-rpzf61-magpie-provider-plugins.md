@@ -5,7 +5,7 @@ title: 兼容 magpie 社区反代 provider 插件（Magpie 插件页）
 status: active
 branch: feat/261216-rpzf61-magpie-provider-plugins
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 ## 背景
@@ -111,20 +111,29 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 实现路线：本地中转服务 + DSH 原生自定义供应商（B）被否，选 adapter（A）。
 - 安装工具：原定用 npm 被否，因为 DSH 桌面版实际只自带 pnpm。
 
-## 验收标准
+## 实现（2026-12-17）
 
-- [ ] 管理页出现「Magpie 插件」顶级菜单，可浏览/搜索订阅插件列表并看到已安装状态。
-- [ ] 能从列表安装一个插件，或通过底部输入框按 npm 包名安装；安装使用 DSH 自带 pnpm，产物落在 `~/.dsh/cuckoo/magpie/plugins`。
-- [ ] 已安装列表可启停、卸载；展开可见该插件提供的 provider 与账号。
+- 加载器子进程：`lib/magpie/loader-host.js`（自研，按公开 OpenCode 1.x provider hook 约定，不复制 magpie 代码）；父进程 RPC：`lib/magpie/host.js`（stdin/stdout 一行一条 JSON；fetch 以 head / chunk 事件流式回传）。
+- 数据与安装：`lib/magpie/store.js`（`~/.dsh/cuckoo/magpie/` 下 plugins / auth.json / state.json / registry-cache.json）；`install.js`（DSH 自带 pnpm + Node，`--dir` / `--store-dir` 指向数据目录）；`market.js`（registry.json 只留带 providers 的条目）。
+- 适配：`lib/magpie/state.js`（路由快照）、`generate.js`（magpieGenerate + 图片预算）、`protocol.js`（三协议编码与 SSE 翻译）、`service.js`（加载 / 路由注册 / 登录 / 账号）、`routes.js`（`/cuckoo/magpie/*` 管理接口）。`lib/provider.js` 的 adapterInstance 按 `cuckoo-magpie-` 前缀分派；`lib/app.js` 启动 MagpieService 并在 dispose 时释放。
+- 前端：`src/client/MagpieView.tsx`（已安装、provider 与账号、订阅市场、npm 包名安装、登录向导）；CuckooPage 新增顶级菜单「Magpie 插件」。
+- 实测（本机 DSH 桌面版，2026-12-17）：自带 pnpm 安装 `@magpie-community/opencode-zen-free-auth@0.1.35` → 加载成功 → keyless API 登录（public）→ 注册路由 `cuckoo-magpie-opencode-zen-free`（12 个模型，含 reasoning variants 与 image 能力）→ `/cuckoo/llm` 能看到路由与模型；停用 / 启用后路由即时释放 / 恢复。`@magpie-community/opencode-kiro-auth@0.1.56` 在隔离数据目录加载成功（3 种登录方式；prompt 步骤与 authorize 返回 URL 正常），未完成真实浏览器 OAuth 登录。
+- 上游 OpenCode Zen 当日额度 429，真实对话 / 工具调用 / 推理 / 图片未端到端验证；三种协议的请求编码与 SSE 翻译用 fixture 测试验证（`tmp/magpie-e2e/protocol-test.mjs`，gitignore 内）。
+- 遗留：多账号后缀路由与显示名已实现但未用真实多账号验证；OAuth 登录成功回调未走通（浏览器环节）；chat.params 的最小合并（options 到 body 顶层）未实测。
+
+## 验收标准
+- [x] 管理页出现「Magpie 插件」顶级菜单，可浏览/搜索订阅插件列表并看到已安装状态。
+- [x] 能从列表安装一个插件，或通过底部输入框按 npm 包名安装；安装使用 DSH 自带 pnpm，产物落在 `~/.dsh/cuckoo/magpie/plugins`。
+- [x] 已安装列表可启停、卸载；展开可见该插件提供的 provider 与账号。
 - [ ] 管理页可完成 API Key（含 keyless）与 OAuth（打开浏览器、显示说明、code 粘贴、等待 callback）登录；可添加多个账号。
-- [ ] 登录后 DSH 模型选择器出现 `cuckoo-magpie-<providerId>` 路由及其模型，模型 id 与插件返回一致；多账号时出现带后缀的独立路由与显示名。
-- [ ] 安装/卸载/新增账号后路由即时注册或释放，无需重启 DSH。
+- [x] 登录后 DSH 模型选择器出现 `cuckoo-magpie-<providerId>` 路由及其模型，模型 id 与插件返回一致；多账号时出现带后缀的独立路由与显示名。
+- [x] 安装/卸载/新增账号后路由即时注册或释放，无需重启 DSH。
 - [ ] 至少一种 Anthropic Messages 插件（如 kiro）与一种混合协议插件（如 zen-free）能完成真实对话。
 - [ ] 三种协议下原生工具调用可用：模型返回工具调用块，工具结果随下一轮发回。
 - [ ] reasoning 内容以 DSH reasoning 块呈现，usage 上报到 token-meter。
 - [ ] 可选推理档位出现在模型能力里，选中档位通过 `x-magpie-effort` 发出并被插件识别。
 - [ ] 图片输入经 DSH 附件服务读取并按上限缩放后发送到支持图片的模型。
-- [ ] 不实现 usage / checkin / options；加载器不执行 middleware / tools / page / agent 类插件。
+- [x] 不实现 usage / checkin / options；加载器不执行 middleware / tools / page / agent 类插件。
 
 ### 后续待办（本次不做，另开档案）
 

@@ -18,6 +18,7 @@ import { ClickableCard } from '@astryxdesign/core/ClickableCard';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { Icon } from '@astryxdesign/core/Icon';
 import { PELICAN_HTML } from './pelicanAssets';
+import MagpieView from './MagpieView';
 
 /** DSH sections this adapter always ships, kept visible even before the host lists them. */
 const FIXED_SECTIONS = [
@@ -57,12 +58,13 @@ const BOHRIUM_LINKS = {
   daily: 'https://club.bohrium.com/#/daily',
 };
 
-type ViewId = 'prompts' | 'free' | 'api' | 'jifen' | 'about';
+type ViewId = 'prompts' | 'free' | 'api' | 'jifen' | 'about' | 'magpie';
 
 const VIEWS: Array<{ id: ViewId; label: string }> = [
   { id: 'jifen', label: '积分模型' },
   { id: 'prompts', label: '系统提示词设置' },
   { id: 'free', label: '客户端免费模型' },
+  { id: 'magpie', label: 'Magpie 插件' },
   { id: 'api', label: 'cuko api' },
   { id: 'about', label: '关于 / 更新' },
 ];
@@ -448,6 +450,7 @@ export default function CuckooPage() {
             </VStack>
           </Section>
         ) : null}
+        {view === 'magpie' ? <MagpieView /> : null}
         {view === 'jifen' ? (
           jifenProvider === '' ? (
             <VStack gap={6}>

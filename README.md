@@ -26,6 +26,7 @@ DSH 通过 LlmAdapter 认识 provider。这个插件注册了两类 provider：
 - 思考强度：按模型声明 low / high / max 档位，DSH 里可选，选择结果随每轮请求以 `model.reasoningMode` 发给 capy。
 - 上下文用量：把 provider 报的整段 prompt 用量喂给 DSH 的 token-meter，界面上的上下文占用环因此有分子；模型声明的容量提供分母。
 - Cuko API 网关：任何实现 `GET /v1/models` 与 `POST /v1/responses`（SSE）的服务都能挂进来，只发增量输入，续接靠对方返回的 `providerSessionId`。
+- Magpie 插件：管理页「Magpie 插件」可浏览 / 安装 magpie 社区的「订阅」provider 插件（反代）。插件自带登录、模型和请求转发，模型路由为 `cuckoo-magpie-<providerId>`（多账号加后缀）。
 - 热重载：改 `lib/` 下的代码不需要重启 DSH，插件自己重建并重建注册。
 
 ## 安装
@@ -52,10 +53,20 @@ DSH 通过 LlmAdapter 认识 provider。这个插件注册了两类 provider：
     jams.json       会话与 capy jam 的绑定
     settings.json   网关、代理、提示词覆盖、容量覆盖、思考档位
     build/          热重载的构建产物
+    magpie/         Magpie 插件：plugins/（pnpm 安装）、auth.json、state.json、pnpm-store/
 
 ## 管理页
 
 新建会话那一行有个入口按钮，点开是全屏管理页，包含：账号列表与登录、出口 IP 检测、模型目录与容量、Cuko 网关增删与拉取模型、代理设置。
+
+## Magpie 插件
+
+管理页左侧「Magpie 插件」：订阅市场来自 magpie-community/plugins 的 registry.json，只列带 provider 的「订阅」插件（反代）。已安装列表可启停、卸载，展开是插件提供的 provider、账号与登录按钮（API Key / OAuth，多账号）。
+
+- 插件装到 `~/.dsh/cuckoo/magpie/plugins`，用 DSH 自带运行时的 pnpm 安装；数据目录 `~/.dsh/cuckoo/magpie/`。
+- 加载器是独立 Node 子进程（`lib/magpie/loader-host.js`），按 OpenCode 1.x 插件约定调用 auth / provider.models / loader.fetch；不依赖 magpie 本体，也不读写 magpie 的数据。
+- 每个账号注册一条路由 `cuckoo-magpie-<providerId>`，模型 id 用插件原生的 id；支持 Anthropic Messages / OpenAI Chat Completions / OpenAI Responses 三种线协议（按模型的 npm 分派）。
+- 只做 provider 反代：不支持 magpie 的 middleware / tools / page / agent 插件；usage / checkin / options 留到之后。
 
 ## 开发
 

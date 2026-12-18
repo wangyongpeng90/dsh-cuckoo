@@ -1035,7 +1035,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   <Text type="supporting" color="secondary">{w.display || (w.limit > 0 ? (w.amount + ' / ' + w.limit + (w.unit ? ' ' + w.unit : '')) : '')}</Text>
                                   {w.used != null ? <Text type="supporting" color="secondary">{'已用 ' + Math.round(w.used) + '%'}</Text> : null}
                                   {w.resetsAt ? <Text type="supporting" color="secondary">{resetText(w.resetsAt)}</Text> : null}
-                                  {w.aside ? <Text type="supporting" color="secondary">用完不影响继续使用</Text> : null}
                                 </HStack>
                                 {w.used != null ? <ProgressBar label={windowName(w.name) || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
                                 {(w.models && w.models.length) || (w.notModels && w.notModels.length) ? (

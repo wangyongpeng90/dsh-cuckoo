@@ -261,3 +261,8 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 模型行尾的测试 / 设置两个图标按钮：`HStack gap` 1 → 0（实测两按钮间隙 4px → 0）。
 - 验证：Dialog 宽 820 下三列各 253px，文字/进度条不挤；图标仍 hover 才出现。
 
+### 删掉自创的「用完不影响继续使用」（2026-12-18）
+
+- 插件 usage 的 window 有 `aside: true` 字段（WorkBuddy 的 Credits、Extra credits 为 true，Total credits 为 false）。它只是说该窗口不算额度、不参与路由（plugin README: "set aside … never counts"），magpie GUI 并不为它显示任何文案（app.js 里 aside 没参与 usage 窗口渲染）。
+- 之前我们把 `aside` 硬编码成了「用完不影响继续使用」，是自己编的文案 → 已删掉，和 magpie 一致。loader-host 仍保留 aside 字段（数据本身是真的）。
+

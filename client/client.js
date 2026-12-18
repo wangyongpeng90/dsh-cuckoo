@@ -100425,8 +100425,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: windowName(w.name) || "\u7528\u91CF\u7A97\u53E3" }),
                       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: w.display || (w.limit > 0 ? w.amount + " / " + w.limit + (w.unit ? " " + w.unit : "") : "") }),
                       w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u7528 " + Math.round(w.used) + "%" }) : null,
-                      w.resetsAt ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: resetText(w.resetsAt) }) : null,
-                      w.aside ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7528\u5B8C\u4E0D\u5F71\u54CD\u7EE7\u7EED\u4F7F\u7528" }) : null
+                      w.resetsAt ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: resetText(w.resetsAt) }) : null
                     ] }),
                     w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProgressBar, { label: windowName(w.name) || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null,
                     w.models && w.models.length || w.notModels && w.notModels.length ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: w.models && w.models.length ? "\u4EC5 " + w.models.join(", ") : "\u4E0D\u542B " + (w.notModels || []).join(", ") }) : null

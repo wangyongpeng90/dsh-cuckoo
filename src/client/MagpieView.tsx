@@ -117,6 +117,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [source, setSource] = useState<'all' | 'community' | 'third' | 'github'>('all');
   const [sort, setSort] = useState<'hot' | 'liked' | 'name'>('hot');
   const [marketLoading, setMarketLoading] = useState(false);
+  const [limit, setLimit] = useState(30);
   const [spec, setSpec] = useState('');
   const [directOpen, setDirectOpen] = useState(false);
   const [directSpec, setDirectSpec] = useState('');
@@ -162,6 +163,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   useEffect(() => {
     if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
   }, [status, onInstalledCount]);
+
+  // 换了搜索词 / 筛选 / 排序，就从第一页重新开始
+  useEffect(() => { setLimit(30); }, [query, filter, source, sort]);
 
   const run = async (key: string, action: () => Promise<void>) => {
     setBusy(key); setError(''); setNotice('');
@@ -355,7 +359,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const sorted = [...filtered].sort(sort === 'name' ? byName
     : sort === 'liked' ? ((a: any, b: any) => (Number(b.likes) || 0) - (Number(a.likes) || 0) || byHot(a, b))
       : byHot);
-  const shownItems = sorted.slice(0, 30);
+  const shownItems = sorted.slice(0, limit);
   const accountCount = providers.reduce((sum: number, p: any) => sum + ((p.accounts || []).length), 0);
   const modelCount = new Set(providers.flatMap((p: any) => (p.accounts || []).flatMap((a: any) => (a.models || []).map((m: any) => m.id)))).size;
   const statusVariant = status && status.ready ? 'success' as const : status && status.error ? 'error' as const : 'neutral' as const;
@@ -397,7 +401,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         <Banner
           status="success"
           title={notice}
-          endContent={sub === 'market' ? <Button label="去已安装" variant="ghost" size="sm" onClick={() => onNavigate('installed')} /> : undefined}
+          endContent={sub === 'market' ? <Button label="已安装" variant="ghost" size="sm" onClick={() => onNavigate('installed')} /> : undefined}
         />
       ) : null}
 
@@ -591,7 +595,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   const isInstalled = installedNames.has(item.package);
                   const isLogged = providers.some((p: any) => p.spec === item.package && (p.accounts || []).length > 0);
                   return (
-                    <Card key={item.package} padding={4} className="cuckoo-market-card">
+                    <Card key={item.package} padding={4} className="cuckoo-market-card" onClick={() => void openDetail(item.package)}>
                       <VStack gap={3} className="cuckoo-market-card-body">
                         <HStack gap={3} vAlign="start">
                           {item.iconUrl
@@ -620,9 +624,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           </HStack>
                         </VStack>
                         <HStack gap={2} vAlign="center" className="cuckoo-market-card-footer">
+                          <Button label="详情" variant="ghost" size="sm" onClick={(ev: any) => { ev.stopPropagation(); void openDetail(item.package); }} />
                           {isInstalled
-                            ? <Button label="去已安装" variant="secondary" size="sm" onClick={() => onNavigate('installed')} />
-                            : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + (item.installSpec || item.package)} onClick={() => void installSpec(item.installSpec || item.package)} />}
+                            ? <Button label="已安装" variant="secondary" size="sm" onClick={(ev: any) => { ev.stopPropagation(); onNavigate('installed'); }} />
+                            : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + (item.installSpec || item.package)} onClick={(ev: any) => { ev.stopPropagation(); void installSpec(item.installSpec || item.package); }} />}
                         </HStack>
                       </VStack>
                     </Card>
@@ -630,7 +635,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 })}
               </Grid>
             )}
-            {filtered.length > 30 ? <Text type="supporting" color="secondary">{'还有 ' + (filtered.length - 30) + ' 个，搜索可缩小范围'}</Text> : null}
+            {filtered.length > limit ? (
+              <HStack hAlign="center">
+                <Button
+                  label={'加载更多（还有 ' + (filtered.length - limit) + ' 个）'}
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setLimit(limit + 30)}
+                />
+              </HStack>
+            ) : null}
           </VStack>
         </Section>
       ) : null}
@@ -688,10 +702,23 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               <Banner status="error" title="读取插件信息失败" description={detail.error} />
             ) : (
               <>
+                {detail.data.source ? (
+                  <Text type="supporting" color="secondary">{'来源：' + sourceLabel(detail.data.source) + (detail.data.installed ? ' · 已安装' : '')}</Text>
+                ) : null}
                 {detail.data.description ? <Text>{detail.data.description}</Text> : null}
                 <VStack gap={1}>
                   <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">版本</Text><Text>{detail.data.version || '—'}</Text></HStack>
                   <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">许可证</Text><Text>{detail.data.license || '—'}</Text></HStack>
+                  {detail.data.updated ? <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">更新于</Text><Text>{new Date(detail.data.updated).toLocaleDateString()}</Text></HStack> : null}
+                  {detail.data.weekly ? <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">周下载</Text><Text>{formatCount(detail.data.weekly)}</Text></HStack> : null}
+                  {Number(detail.data.users) > 0 || Number(detail.data.likes) > 0 || (detail.data.github && detail.data.github.stars > 0) ? (
+                    <HStack gap={2} vAlign="center" wrap="wrap">
+                      <Text type="supporting" color="secondary">热度</Text>
+                      {Number(detail.data.users) > 0 ? <Text type="supporting" color="secondary">{formatCount(detail.data.users) + ' 人在用'}</Text> : null}
+                      {Number(detail.data.likes) > 0 ? <Text type="supporting" color="secondary">{formatCount(detail.data.likes) + ' 赞'}</Text> : null}
+                      {detail.data.github && detail.data.github.stars > 0 ? <Text type="supporting" color="secondary">{'★ ' + formatCount(detail.data.github.stars)}</Text> : null}
+                    </HStack>
+                  ) : null}
                   <HStack gap={2} vAlign="center" wrap="wrap">
                     <Text type="supporting" color="secondary">链接</Text>
                     <Button label="npm" variant="secondary" size="sm" href={'https://www.npmjs.com/package/' + detail.name} target="_blank" rel="noreferrer" />
@@ -703,7 +730,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   <VStack gap={1}>
                     <Text weight="semibold">提供的 provider</Text>
                     {detail.data.providers.map((p: any) => (
-                      <Text key={p.id} type="supporting" color="secondary">{p.name + ' (' + p.id + ') · ' + p.accounts + ' 个账号'}</Text>
+                      <Text key={p.id} type="supporting" color="secondary">
+                        {(p.name && p.name !== p.id ? p.name + ' (' + p.id + ')' : p.id) + (typeof p.accounts === 'number' ? ' · ' + p.accounts + ' 个账号' : '')}
+                      </Text>
                     ))}
                   </VStack>
                 ) : null}

@@ -173,3 +173,13 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
   - 无 icon / 加载失败 → `Avatar` 的 initials 回退（market 卡片）或原来的 ProviderMark（已安装块）。
   - 已安装页插件块也用 `Avatar` 展示 logo（`iconOf(pl.name)`）。
 - 实测：30 张卡片、28 张 logo 图全部加载（其余走回退）；已安装页两块 logo 显示正常；深色模式 logo 可见；1100px 视口下网格收成 1 列、无横向溢出（scrollWidth = innerWidth）。
+
+## 订阅市场：详情弹窗 + 加载更多（2026-12-18）
+
+- 卡片可点开详情（整张 Card onClick；卡片底部另有「详情」ghost 按钮）。`/cuckoo/magpie/detail?name=` 现在既支持已安装插件，也支持市场里未安装的插件：
+  - 已安装：读本地 package.json + README（上限提到 20000 字）。
+  - 未安装：npm registry packument（version / description / license / repository / homepage / README / time.modified / 周下载来自 api.npmjs.org）；npm 404 时（新社区插件尚未上 npm）回退到 magpie-community/plugins 的 dist 分支 index.json（经 jsDelivr，约 1.5s，含 readme 与 manifest）；GitHub topic 插件再回退到 raw.githubusercontent README.md。
+  - 返回 source / installed / users / likes / github / weekly / updated / providers。详情弹窗新增：来源、更新时间、周下载、热度（人在用 / 赞 / ★）、未安装项的 provider id 列表。详情结果内存缓存 30 分钟。
+- 卡片「去已安装」文案改为「已安装」，点击进入已安装子页。
+- 列表分页改为「加载更多」按钮：默认 30 条，每次 +30，按钮显示剩余数量；筛选/搜索/排序变更时回到 30。选它而非无限滚动，简单稳妥。
+- 实测：加载更多 30→60；点 ZCode 卡片打开详情（来源 / 版本 0.1.84 / 许可证 / 更新于 / 周下载 88k / 热度 / README）；关闭；「已安装」按钮切到已安装子页。

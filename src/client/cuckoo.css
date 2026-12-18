@@ -385,9 +385,10 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
-/* 订阅市场卡片：等高、简介可伸展，操作按钮贴底 */
+/* 订阅市场卡片：等高、简介可伸展，操作按钮贴底；整张卡片可点开详情 */
 .cuckoo-root .cuckoo-market-card {
   height: 100%;
+  cursor: pointer;
 }
 
 .cuckoo-root .cuckoo-market-card-body {

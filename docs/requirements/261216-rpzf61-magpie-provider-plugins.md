@@ -215,7 +215,18 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
   - `service.setOption(provider,key,value)` → 写 `prefs.json` 的 `options` → `refresh()` 重新 load 插件（选项生效、模型列表随 filtersModels 重列）。
   - 路由：POST `/cuckoo/magpie/option` {provider, key, value}；存储：`~/.dsh/cuckoo/magpie/prefs.json`（modelSelection、options）。
 - 实测（live DSH）：workbuddy-ai 有 free_only（仅免费模型，filtersModels）和 hide_dsh（隐去 DeepSeek Harness 的名字，默认 true）；取消勾选 Default → selectedModels 46 → 两条路由 models 都 46；全选 → 47；hide_dsh 关→开成功；free_only 开 → allModels 20 → 关 → 47；模型筛选「gemini」50 → 8 个复选框。opencode-zen-free 没有 options → 不显示高级选项（通用，不硬编码）。
-- 未做：模型测试（发请求）、模型设置（改名 / 价格 / 推理档位）、添加模型 id、每系最新 / 仅免费 / 仅看用量 这几种 served 模式、magpie 网关自己的 routing / 上限设置。
+- 未做：添加模型 id、每系最新 / 仅免费 / 仅看用量 这几种 served 模式、magpie 网关自己的 routing / 上限设置。
+
+## 模型区三件套：徽标 / 测试模型 / 模型设置（2026-12-18）
+
+- **徽标**：同 magpie 的 listsFree / contextTag / rateTag —— 免费（插件 `free` 或名字里有 free）、1M（context ≥ 1e6 且名字里没写）、倍率（`rate`，有 `rateWas` 折扣时显示「原价」）。loader-host 的 normalizeModel 和 service 的 normalizeModels 之前把 `free` / `rate` / `rateWas` 丢了，现在透传；allModels 条目新增 `maxOutput` / `free` / `rate` / `rateWas` / `efforts` / `image`。UI 的 CheckboxInput description 显示徽标（如「免费 · 1M」「1M · 0.11×」）。
+- **测试模型**：POST `/cuckoo/magpie/test` {provider, ids} → `service.testModels` 每个模型挑一个提供它的账号，用 `protocolForNpm` + `encodeRequest` 造一个极小请求（messages: user "ping"，maxTokens 16）→ `host.fetchStream` 走和真实对话同一条链路 → 看 head status（2xx = ok，带 ms；非 2xx 读错误文本）。并发 3、60s 超时。
+  - UI：「测试模型」（当前勾选的每个模型）、每个模型「测试」按钮、状态（测试中 / ✓ 通过 · 0.8s / ✗ 原因）；有失败时出现「只选可用（取消 N 个）」→ 把失败的取消勾选（未测的保留）。
+  - 实测：deepseek-v4.1-flash → ok 984ms；UI 单个测试 → ✓ 通过 · 0.8s；选 1 个模型点「测试模型」→ ✓ 通过。
+- **模型设置**：POST `/cuckoo/magpie/model-setting` {provider, id, settings|null} → `prefs.modelSettings[provider][id] = {name, contextWindow, maxOutput, efforts[], image}`；rebuild 用 `applyModelSetting` 套到模型上（改名、上下文窗口、输出上限、efforts 过滤、图片输入模态）→ DSH 路由的 models 与 allModels 同步生效。UI：每个模型「设置」→ 弹窗（显示名 / 上下文窗口 / 输出上限 / 推理档位勾选 / 支持图片输入）→ 保存 / 恢复默认 / 取消。
+  - 实测：改显示名 → "DS Flash 测试名2"；contextWindow 123456 / maxOutput 9999 / efforts ['low'] / image false 全部反映到 allModels；恢复默认 → 回到原值。
+  - 修复：`readPrefs()` 之前只返回 modelSelection / options，把 modelSettings 丢了（写进去了但 rebuild 读不到）→ 已补。
+- 备注：测试期间插件 live 模型列表从 47 变 45（gemini-4-hydrogen / gemini-4-argon 从供应商列表消失），属正常波动。
 
 ## 模型按厂商分组 + 用量窗口中文名（2026-12-18）
 

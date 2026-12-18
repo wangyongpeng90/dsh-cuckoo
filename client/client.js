@@ -99269,6 +99269,22 @@ function groupModelsByMaker(models) {
   if (other && other.length) out.push({ key: "other", label: "\u5176\u4ED6", models: other });
   return out;
 }
+function modelBadges(m) {
+  const out = [];
+  const free = m.free === true || /(^|[^a-z])free($|[^a-z])/i.test(String(m.id || "")) || /(^|[^a-z])free($|[^a-z])/i.test(String(m.name || ""));
+  if (free) out.push("\u514D\u8D39");
+  const ctx = Number(m.contextWindow) || 0;
+  if (ctx >= 1e6 && !/\b\d+M\b/.test(String(m.name || ""))) {
+    const mm = ctx / 1e6;
+    out.push((Number.isInteger(mm) ? mm : mm.toFixed(1)) + "M");
+  }
+  const rate = Number(m.rate) || 0;
+  const was = Number(m.rateWas) || 0;
+  const times = (n) => (n < 0.01 ? "<0.01" : String(+(+n).toFixed(2))) + "\xD7";
+  if (rate > 0) out.push(was > rate ? times(rate) + "\uFF08\u539F " + times(was) + "\uFF09" : times(rate));
+  else if (was > rate) out.push("\u539F " + times(was));
+  return out;
+}
 function resetText(iso) {
   if (!iso) return "";
   const ms = new Date(iso).getTime() - Date.now();
@@ -99337,6 +99353,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [modelQuery, setModelQuery] = (0, import_react158.useState)("");
   const [modelBusy, setModelBusy] = (0, import_react158.useState)("");
   const [optionBusy, setOptionBusy] = (0, import_react158.useState)("");
+  const [modelTests, setModelTests] = (0, import_react158.useState)({});
+  const [modelEdit, setModelEdit] = (0, import_react158.useState)(null);
+  const [modelSettingBusy, setModelSettingBusy] = (0, import_react158.useState)(false);
   const [confirm, setConfirm] = (0, import_react158.useState)(null);
   const [copied, setCopied] = (0, import_react158.useState)(false);
   const pollRef = (0, import_react158.useRef)(null);
@@ -99506,6 +99525,70 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setError(message(e));
     } finally {
       setModelBusy("");
+    }
+  };
+  const runModelTest = async (providerId, ids) => {
+    if (!ids.length) return;
+    setModelTests((prev) => {
+      const next = { ...prev };
+      for (const id of ids) next[id] = { state: "testing" };
+      return next;
+    });
+    try {
+      const out = await post("/cuckoo/magpie/test", { provider: providerId, ids });
+      if (out && out.ok === false) setError(out.error || "\u6D4B\u8BD5\u5931\u8D25");
+      if (out && Array.isArray(out.results)) {
+        setModelTests((prev) => {
+          const next = { ...prev };
+          for (const r of out.results) next[r.id] = r.ok ? { state: "ok", ms: r.ms } : { state: "error", error: r.error || "\u5931\u8D25", ms: r.ms };
+          return next;
+        });
+      }
+    } catch (e) {
+      setError(message(e));
+    }
+  };
+  const openModelEdit = (m) => {
+    setModelEdit({
+      id: m.id,
+      name: m.name || "",
+      contextWindow: m.contextWindow ? String(m.contextWindow) : "",
+      maxOutput: m.maxOutput ? String(m.maxOutput) : "",
+      efforts: (m.efforts || []).map((e) => e.id),
+      allEfforts: m.efforts || [],
+      image: m.image === true
+    });
+  };
+  const saveModelSetting = async () => {
+    if (!modelEdit || !providerDetail) return;
+    setModelSettingBusy(true);
+    try {
+      const settings = { efforts: modelEdit.efforts, image: modelEdit.image === true };
+      if (modelEdit.name.trim()) settings.name = modelEdit.name.trim();
+      if (modelEdit.contextWindow.trim() !== "") settings.contextWindow = modelEdit.contextWindow.trim();
+      if (modelEdit.maxOutput.trim() !== "") settings.maxOutput = modelEdit.maxOutput.trim();
+      const out = await post("/cuckoo/magpie/model-setting", { provider: providerDetail.id, id: modelEdit.id, settings });
+      if (out && out.ok === false) setError(out.error || "\u4FDD\u5B58\u6A21\u578B\u8BBE\u7F6E\u5931\u8D25");
+      await refreshStatus();
+      setModelEdit(null);
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setModelSettingBusy(false);
+    }
+  };
+  const resetModelSetting = async () => {
+    if (!modelEdit || !providerDetail) return;
+    setModelSettingBusy(true);
+    try {
+      const out = await post("/cuckoo/magpie/model-setting", { provider: providerDetail.id, id: modelEdit.id, settings: null });
+      if (out && out.ok === false) setError(out.error || "\u6062\u590D\u9ED8\u8BA4\u5931\u8D25");
+      await refreshStatus();
+      setModelEdit(null);
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setModelSettingBusy(false);
     }
   };
   const toggleOption = async (providerId, key, value) => {
@@ -100032,6 +100115,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       const selectedSet = new Set(selectedModels === null ? catalog.map((m) => m.id) : selectedModels);
       const mq = modelQuery.trim().toLowerCase();
       const shownModels = catalog.filter((m) => !mq || String(m.name || "").toLowerCase().includes(mq) || String(m.id || "").toLowerCase().includes(mq));
+      const failedTested = catalog.filter((m) => modelTests[m.id] && modelTests[m.id].state === "error").map((m) => m.id);
+      const testingAny = catalog.some((m) => modelTests[m.id] && modelTests[m.id].state === "testing");
       const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
       const today = new Date(Date.now() + 8 * 3600 * 1e3).toISOString().slice(0, 10);
       const usageByAccount = {};
@@ -100116,27 +100201,45 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: selectedModels === null ? "\u5168\u90E8\u542F\u7528" : "\u5DF2\u542F\u7528 " + selectedModels.length + " \u4E2A" }),
                 /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5168\u9009", variant: "ghost", size: "sm", isDisabled: modelBusy === pd.id, onClick: () => void setModels(pd.id, catalog.map((m) => m.id)) }),
                 /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5168\u4E0D\u9009", variant: "ghost", size: "sm", isDisabled: modelBusy === pd.id, onClick: () => void setModels(pd.id, []) }),
-                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u91CD\u65B0\u83B7\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: refreshAll })
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u91CD\u65B0\u83B7\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: refreshAll }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6D4B\u8BD5\u6A21\u578B", variant: "secondary", size: "sm", isLoading: testingAny, onClick: () => void runModelTest(pd.id, catalog.filter((m) => selectedSet.has(m.id)).map((m) => m.id)) }),
+                failedTested.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u53EA\u9009\u53EF\u7528\uFF08\u53D6\u6D88 " + failedTested.length + " \u4E2A\uFF09", variant: "ghost", size: "sm", onClick: () => {
+                  const next = new Set(selectedSet);
+                  for (const id of failedTested) next.delete(id);
+                  void setModels(pd.id, Array.from(next));
+                } }) : null
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "\u7B5B\u9009\u6A21\u578B", value: modelQuery, placeholder: "\u6A21\u578B\u540D / id", hasClear: true, onChange: (value) => setModelQuery(value) }),
               groupModelsByMaker(shownModels).map((group) => /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", weight: "semibold", children: group.label + " \xB7 " + group.models.length }),
-                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Grid, { columns: { minWidth: 210, max: 3 }, gap: 2, children: group.models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                  CheckboxInput,
-                  {
-                    size: "sm",
-                    label: m.name || m.id,
-                    value: selectedSet.has(m.id),
-                    isDisabled: modelBusy === pd.id,
-                    onChange: (checked) => {
-                      const next = new Set(selectedSet);
-                      if (checked) next.add(m.id);
-                      else next.delete(m.id);
-                      void setModels(pd.id, Array.from(next));
-                    }
-                  },
-                  m.id
-                )) })
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Grid, { columns: { minWidth: 210, max: 3 }, gap: 2, children: group.models.map((m) => {
+                  const t = modelTests[m.id];
+                  const badges = modelBadges(m).join(" \xB7 ");
+                  return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                      CheckboxInput,
+                      {
+                        size: "sm",
+                        label: m.name || m.id,
+                        description: badges || void 0,
+                        value: selectedSet.has(m.id),
+                        isDisabled: modelBusy === pd.id,
+                        onChange: (checked) => {
+                          const next = new Set(selectedSet);
+                          if (checked) next.add(m.id);
+                          else next.delete(m.id);
+                          void setModels(pd.id, Array.from(next));
+                        }
+                      }
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6D4B\u8BD5", variant: "ghost", size: "sm", isLoading: !!t && t.state === "testing", onClick: () => void runModelTest(pd.id, [m.id]) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u8BBE\u7F6E", variant: "ghost", size: "sm", onClick: () => openModelEdit(m) }),
+                      t && t.state === "ok" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u2713 \u901A\u8FC7" + (t.ms ? " \xB7 " + (t.ms / 1e3).toFixed(1) + "s" : "") }) : null,
+                      t && t.state === "error" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u2717 " + String(t.error || "\u5931\u8D25").slice(0, 140) }) : null
+                    ] })
+                  ] }, m.id);
+                }) })
               ] }, group.key)),
               shownModels.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u5339\u914D\u7684\u6A21\u578B\u3002" }) : null
             ] }) : null,
@@ -100160,6 +100263,40 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         ] })
       ] });
     })() : null,
+    modelEdit ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setModelEdit(null);
+    }, purpose: "form", width: 560, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(DialogHeader, { title: "\u6A21\u578B\u8BBE\u7F6E \xB7 " + (modelEdit.name || modelEdit.id), subtitle: modelEdit.id, onOpenChange: () => setModelEdit(null) }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "\u663E\u793A\u540D", value: modelEdit.name, onChange: (value) => setModelEdit({ ...modelEdit, name: value }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "\u4E0A\u4E0B\u6587\u7A97\u53E3", value: modelEdit.contextWindow, placeholder: "\u4F8B\u5982 1000000", onChange: (value) => setModelEdit({ ...modelEdit, contextWindow: value }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "\u8F93\u51FA\u4E0A\u9650", value: modelEdit.maxOutput, placeholder: "\u4F8B\u5982 32000", onChange: (value) => setModelEdit({ ...modelEdit, maxOutput: value }) }),
+        modelEdit.allEfforts && modelEdit.allEfforts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: "\u63A8\u7406\u6863\u4F4D" }),
+          modelEdit.allEfforts.map((e) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            CheckboxInput,
+            {
+              size: "sm",
+              label: e.name || e.id,
+              value: modelEdit.efforts.includes(e.id),
+              onChange: (checked) => {
+                const set = new Set(modelEdit.efforts);
+                if (checked) set.add(e.id);
+                else set.delete(e.id);
+                setModelEdit({ ...modelEdit, efforts: Array.from(set) });
+              }
+            },
+            e.id
+          ))
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E2A\u6A21\u578B\u6CA1\u6709\u63A8\u7406\u6863\u4F4D\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Switch, { label: "\u652F\u6301\u56FE\u7247\u8F93\u5165", value: modelEdit.image === true, onChange: (checked) => setModelEdit({ ...modelEdit, image: checked }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: modelSettingBusy, onClick: () => void saveModelSetting() }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6062\u590D\u9ED8\u8BA4", variant: "ghost", onClick: () => void resetModelSetting() }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setModelEdit(null) })
+        ] })
+      ] })
+    ] }) : null,
     detail ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setDetail(null);
     }, purpose: "form", width: 720, children: [

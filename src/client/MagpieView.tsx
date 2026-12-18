@@ -146,6 +146,24 @@ function groupModelsByMaker(models: any[]) {
   return out;
 }
 
+/** 模型 chip 上的小徽标：免费 / 1M / 0.11×（同 magpie 的 listsFree / contextTag / rateTag）。 */
+function modelBadges(m: any): string[] {
+  const out: string[] = [];
+  const free = m.free === true || /(^|[^a-z])free($|[^a-z])/i.test(String(m.id || '')) || /(^|[^a-z])free($|[^a-z])/i.test(String(m.name || ''));
+  if (free) out.push('免费');
+  const ctx = Number(m.contextWindow) || 0;
+  if (ctx >= 1e6 && !/\b\d+M\b/.test(String(m.name || ''))) {
+    const mm = ctx / 1e6;
+    out.push((Number.isInteger(mm) ? mm : mm.toFixed(1)) + 'M');
+  }
+  const rate = Number(m.rate) || 0;
+  const was = Number(m.rateWas) || 0;
+  const times = (n: number) => (n < 0.01 ? '<0.01' : String(+(+n).toFixed(2))) + '×';
+  if (rate > 0) out.push(was > rate ? times(rate) + '（原 ' + times(was) + '）' : times(rate));
+  else if (was > rate) out.push('原 ' + times(was));
+  return out;
+}
+
 function resetText(iso: string) {
   if (!iso) return '';
   const ms = new Date(iso).getTime() - Date.now();
@@ -237,6 +255,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [modelQuery, setModelQuery] = useState('');
   const [modelBusy, setModelBusy] = useState('');
   const [optionBusy, setOptionBusy] = useState('');
+  const [modelTests, setModelTests] = useState<Record<string, any>>({});
+  const [modelEdit, setModelEdit] = useState<any | null>(null);
+  const [modelSettingBusy, setModelSettingBusy] = useState(false);
   const [confirm, setConfirm] = useState<any | null>(null);
   const [copied, setCopied] = useState(false);
   const pollRef = useRef<any>(null);
@@ -370,6 +391,61 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       await refreshStatus();
     } catch (e) { setError(message(e)); }
     finally { setModelBusy(''); }
+  };
+
+  const runModelTest = async (providerId: string, ids: string[]) => {
+    if (!ids.length) return;
+    setModelTests((prev) => { const next = { ...prev }; for (const id of ids) next[id] = { state: 'testing' }; return next; });
+    try {
+      const out = await post('/cuckoo/magpie/test', { provider: providerId, ids });
+      if (out && out.ok === false) setError(out.error || '测试失败');
+      if (out && Array.isArray(out.results)) {
+        setModelTests((prev) => {
+          const next = { ...prev };
+          for (const r of out.results) next[r.id] = r.ok ? { state: 'ok', ms: r.ms } : { state: 'error', error: r.error || '失败', ms: r.ms };
+          return next;
+        });
+      }
+    } catch (e) { setError(message(e)); }
+  };
+
+  const openModelEdit = (m: any) => {
+    setModelEdit({
+      id: m.id, name: m.name || '',
+      contextWindow: m.contextWindow ? String(m.contextWindow) : '',
+      maxOutput: m.maxOutput ? String(m.maxOutput) : '',
+      efforts: (m.efforts || []).map((e: any) => e.id),
+      allEfforts: m.efforts || [],
+      image: m.image === true,
+    });
+  };
+
+  const saveModelSetting = async () => {
+    if (!modelEdit || !providerDetail) return;
+    setModelSettingBusy(true);
+    try {
+      const settings: any = { efforts: modelEdit.efforts, image: modelEdit.image === true };
+      if (modelEdit.name.trim()) settings.name = modelEdit.name.trim();
+      if (modelEdit.contextWindow.trim() !== '') settings.contextWindow = modelEdit.contextWindow.trim();
+      if (modelEdit.maxOutput.trim() !== '') settings.maxOutput = modelEdit.maxOutput.trim();
+      const out = await post('/cuckoo/magpie/model-setting', { provider: providerDetail.id, id: modelEdit.id, settings });
+      if (out && out.ok === false) setError(out.error || '保存模型设置失败');
+      await refreshStatus();
+      setModelEdit(null);
+    } catch (e) { setError(message(e)); }
+    finally { setModelSettingBusy(false); }
+  };
+
+  const resetModelSetting = async () => {
+    if (!modelEdit || !providerDetail) return;
+    setModelSettingBusy(true);
+    try {
+      const out = await post('/cuckoo/magpie/model-setting', { provider: providerDetail.id, id: modelEdit.id, settings: null });
+      if (out && out.ok === false) setError(out.error || '恢复默认失败');
+      await refreshStatus();
+      setModelEdit(null);
+    } catch (e) { setError(message(e)); }
+    finally { setModelSettingBusy(false); }
   };
 
   const toggleOption = async (providerId: string, key: string, value: boolean) => {
@@ -868,6 +944,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const selectedSet = new Set(selectedModels === null ? catalog.map((m: any) => m.id) : selectedModels);
         const mq = modelQuery.trim().toLowerCase();
         const shownModels = catalog.filter((m: any) => !mq || String(m.name || '').toLowerCase().includes(mq) || String(m.id || '').toLowerCase().includes(mq));
+        const failedTested = catalog.filter((m: any) => modelTests[m.id] && modelTests[m.id].state === 'error').map((m: any) => m.id);
+        const testingAny = catalog.some((m: any) => modelTests[m.id] && modelTests[m.id].state === 'testing');
         const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
         const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
         const usageByAccount: Record<string, any> = {};
@@ -964,26 +1042,42 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         <Button label="全选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
                         <Button label="全不选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, [])} />
                         <Button label="重新获取模型" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={refreshAll} />
+                        <Button label="测试模型" variant="secondary" size="sm" isLoading={testingAny} onClick={() => void runModelTest(pd.id, catalog.filter((m: any) => selectedSet.has(m.id)).map((m: any) => m.id))} />
+                        {failedTested.length > 0 ? (
+                          <Button label={'只选可用（取消 ' + failedTested.length + ' 个）'} variant="ghost" size="sm" onClick={() => { const next = new Set(selectedSet); for (const id of failedTested) next.delete(id); void setModels(pd.id, Array.from(next)); }} />
+                        ) : null}
                       </HStack>
                       <TextInput label="筛选模型" value={modelQuery} placeholder="模型名 / id" hasClear onChange={(value: string) => setModelQuery(value)} />
                       {groupModelsByMaker(shownModels).map((group: any) => (
                         <VStack key={group.key} gap={1}>
                           <Text type="supporting" weight="semibold">{group.label + ' · ' + group.models.length}</Text>
                           <Grid columns={{ minWidth: 210, max: 3 }} gap={2}>
-                            {group.models.map((m: any) => (
-                              <CheckboxInput
-                                key={m.id}
-                                size="sm"
-                                label={m.name || m.id}
-                                value={selectedSet.has(m.id)}
-                                isDisabled={modelBusy === pd.id}
-                                onChange={(checked: boolean) => {
-                                  const next = new Set(selectedSet);
-                                  if (checked) next.add(m.id); else next.delete(m.id);
-                                  void setModels(pd.id, Array.from(next));
-                                }}
-                              />
-                            ))}
+                            {group.models.map((m: any) => {
+                              const t = modelTests[m.id];
+                              const badges = modelBadges(m).join(' · ');
+                              return (
+                                <VStack key={m.id} gap={1}>
+                                  <CheckboxInput
+                                    size="sm"
+                                    label={m.name || m.id}
+                                    description={badges || undefined}
+                                    value={selectedSet.has(m.id)}
+                                    isDisabled={modelBusy === pd.id}
+                                    onChange={(checked: boolean) => {
+                                      const next = new Set(selectedSet);
+                                      if (checked) next.add(m.id); else next.delete(m.id);
+                                      void setModels(pd.id, Array.from(next));
+                                    }}
+                                  />
+                                  <HStack gap={1} vAlign="center" wrap="wrap">
+                                    <Button label="测试" variant="ghost" size="sm" isLoading={!!t && t.state === 'testing'} onClick={() => void runModelTest(pd.id, [m.id])} />
+                                    <Button label="设置" variant="ghost" size="sm" onClick={() => openModelEdit(m)} />
+                                    {t && t.state === 'ok' ? <Text type="supporting" color="secondary">{'✓ 通过' + (t.ms ? ' · ' + (t.ms / 1000).toFixed(1) + 's' : '')}</Text> : null}
+                                    {t && t.state === 'error' ? <Text type="supporting" color="secondary">{'✗ ' + String(t.error || '失败').slice(0, 140)}</Text> : null}
+                                  </HStack>
+                                </VStack>
+                              );
+                            })}
                           </Grid>
                         </VStack>
                       ))}
@@ -1015,6 +1109,41 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           </Dialog>
         );
       })() : null}
+
+      {modelEdit ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setModelEdit(null); }} purpose="form" width={560}>
+          <DialogHeader title={'模型设置 · ' + (modelEdit.name || modelEdit.id)} subtitle={modelEdit.id} onOpenChange={() => setModelEdit(null)} />
+          <VStack gap={3}>
+            <TextInput label="显示名" value={modelEdit.name} onChange={(value: string) => setModelEdit({ ...modelEdit, name: value })} />
+            <TextInput label="上下文窗口" value={modelEdit.contextWindow} placeholder="例如 1000000" onChange={(value: string) => setModelEdit({ ...modelEdit, contextWindow: value })} />
+            <TextInput label="输出上限" value={modelEdit.maxOutput} placeholder="例如 32000" onChange={(value: string) => setModelEdit({ ...modelEdit, maxOutput: value })} />
+            {modelEdit.allEfforts && modelEdit.allEfforts.length > 0 ? (
+              <VStack gap={1}>
+                <Text weight="semibold">推理档位</Text>
+                {modelEdit.allEfforts.map((e: any) => (
+                  <CheckboxInput
+                    key={e.id}
+                    size="sm"
+                    label={e.name || e.id}
+                    value={modelEdit.efforts.includes(e.id)}
+                    onChange={(checked: boolean) => {
+                      const set = new Set(modelEdit.efforts);
+                      if (checked) set.add(e.id); else set.delete(e.id);
+                      setModelEdit({ ...modelEdit, efforts: Array.from(set) });
+                    }}
+                  />
+                ))}
+              </VStack>
+            ) : <Text type="supporting" color="secondary">这个模型没有推理档位。</Text>}
+            <Switch label="支持图片输入" value={modelEdit.image === true} onChange={(checked: boolean) => setModelEdit({ ...modelEdit, image: checked })} />
+            <HStack gap={2}>
+              <Button label="保存" variant="primary" isLoading={modelSettingBusy} onClick={() => void saveModelSetting()} />
+              <Button label="恢复默认" variant="ghost" onClick={() => void resetModelSetting()} />
+              <Button label="取消" variant="ghost" onClick={() => setModelEdit(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
 
       {detail ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setDetail(null); }} purpose="form" width={720}>

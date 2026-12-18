@@ -13,6 +13,8 @@ import { Icon } from '@astryxdesign/core/Icon';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Selector } from '@astryxdesign/core/Selector';
 import { Grid } from '@astryxdesign/core/Grid';
+import { Switch } from '@astryxdesign/core/Switch';
+import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { Card } from '@astryxdesign/core/Card';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import {
@@ -72,6 +74,34 @@ function formatCount(n: any) {
   return String(v);
 }
 
+function resetText(iso: string) {
+  if (!iso) return '';
+  const ms = new Date(iso).getTime() - Date.now();
+  if (!Number.isFinite(ms)) return '';
+  if (ms <= 0) return '即将重置';
+  const mins = Math.round(ms / 60000);
+  if (mins < 60) return mins + ' 分钟后重置';
+  const hours = Math.round(mins / 60);
+  if (hours < 48) return hours + ' 小时后重置';
+  return Math.round(hours / 24) + ' 天后重置';
+}
+
+function checkinSummary(result: any, today: string): { text: string; tone: 'success' | 'warning' | 'error' | 'neutral' } {
+  if (!result) return { text: '今天还没有签到记录', tone: 'neutral' };
+  if (result.day !== today) return { text: '今天还没有签到记录（上次 ' + result.day + '）', tone: 'neutral' };
+  const msg = result.message ? '：' + result.message : '';
+  const streak = result.streak ? ' · 连续 ' + result.streak + ' 天' : '';
+  switch (result.outcome) {
+    case 'claimed': return { text: '今日已签到' + (result.credit ? ' +' + result.credit : '') + streak, tone: 'success' };
+    case 'done': return { text: '今日已签到' + (result.credit ? ' · +' + result.credit : '') + streak, tone: 'success' };
+    case 'ineligible': return { text: '不符合签到条件' + msg, tone: 'neutral' };
+    case 'inactive': return { text: '现在没有签到活动' + msg, tone: 'neutral' };
+    case 'captcha': return { text: '需要验证码，请到官方 App 签到' + msg, tone: 'warning' };
+    case 'action_required': return { text: '需要你处理' + msg, tone: 'warning' };
+    default: return { text: '签到失败' + msg, tone: 'error' };
+  }
+}
+
 function repoUrl(value: string) {
   let v = String(value || '').trim();
   if (!v) return '';
@@ -128,6 +158,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [chooser, setChooser] = useState<any | null>(null);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
+  const [providerDetail, setProviderDetail] = useState<{ id: string; loading: boolean; data?: any; error?: string } | null>(null);
+  const [checkinBusy, setCheckinBusy] = useState('');
+  const [checkinNote, setCheckinNote] = useState<{ account: string; text: string } | null>(null);
+  const [autoBusy, setAutoBusy] = useState('');
   const [confirm, setConfirm] = useState<any | null>(null);
   const [copied, setCopied] = useState(false);
   const pollRef = useRef<any>(null);
@@ -227,6 +261,37 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       if (out && out.ok === false) setDetail({ name, loading: false, error: out.error || '读取失败' });
       else setDetail({ name, loading: false, data: out });
     } catch (e) { setDetail({ name, loading: false, error: message(e) }); }
+  };
+
+  const openProviderDetail = async (id: string) => {
+    setCheckinNote(null);
+    setProviderDetail({ id, loading: true });
+    try {
+      const out = await post('/cuckoo/magpie/usage', { provider: id });
+      if (out && out.ok === false) setProviderDetail({ id, loading: false, error: out.error || '读取用量失败' });
+      else setProviderDetail({ id, loading: false, data: out });
+    } catch (e) { setProviderDetail({ id, loading: false, error: message(e) }); }
+  };
+
+  const doCheckin = async (providerId: string, account: string) => {
+    setCheckinBusy(account); setCheckinNote(null);
+    try {
+      const out = await post('/cuckoo/magpie/checkin', { provider: providerId, account });
+      if (out && out.ok === false) setCheckinNote({ account, text: '签到失败：' + (out.error || '') });
+      else {
+        const cs = checkinSummary(out, new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10));
+        setCheckinNote({ account, text: cs.text });
+      }
+      await refreshStatus();
+    } catch (e) { setCheckinNote({ account, text: '签到失败：' + message(e) }); }
+    finally { setCheckinBusy(''); }
+  };
+
+  const toggleAutoCheckin = async (providerId: string, on: boolean) => {
+    setAutoBusy(providerId);
+    try { await post('/cuckoo/magpie/checkin-auto', { provider: providerId, on }); await refreshStatus(); }
+    catch (e) { setError(message(e)); }
+    finally { setAutoBusy(''); }
   };
 
   const pollLogin = (session: string) => {
@@ -483,6 +548,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                 </HStack>
                               </VStack>
                               <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
+                                <Button label="详情" variant="ghost" size="sm" onClick={() => void openProviderDetail(p.id)} />
                                 <Button label="添加账号" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => setChooser(p)} />
                                 {loggedIn ? (
                                   <Button label={isOpen ? '收起账号' : '管理账号'} variant="ghost" size="sm" onClick={() => setExpanded((prev) => ({ ...prev, [p.id]: !isOpen }))} />
@@ -693,6 +759,118 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           </VStack>
         </Dialog>
       ) : null}
+
+      {providerDetail ? (() => {
+        const pd = providerDetail;
+        const prov = providers.find((x: any) => x.id === pd.id);
+        if (!prov) return null;
+        const pdAccounts = prov.accounts || [];
+        const modelMap = new Map<string, string>();
+        for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
+        const allModels = Array.from(modelMap.values());
+        const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
+        const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+        const usageByAccount: Record<string, any> = {};
+        for (const u of (pd.data && pd.data.accounts) || []) usageByAccount[u.account] = u;
+        return (
+          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={760}>
+            <DialogHeader title={prov.name} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
+            <VStack gap={4}>
+              <HStack gap={3} vAlign="center" wrap="wrap">
+                <HStack gap={1} vAlign="center">
+                  <StatusDot variant={pdAccounts.length > 0 ? 'success' : 'neutral'} label={pdAccounts.length > 0 ? '已登录' : '未登录'} />
+                  <Text type="supporting" color="secondary">
+                    {pdAccounts.length > 0 ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + modelMap.size + ' 个模型') : '未登录'}
+                  </Text>
+                </HStack>
+                {prov.usage ? <Button label="刷新用量" variant="secondary" size="sm" isLoading={pd.loading} onClick={() => void openProviderDetail(pd.id)} /> : null}
+                {prov.checkin ? (
+                  <Switch
+                    label="每天自动签到"
+                    value={autoOn}
+                    isLoading={autoBusy === pd.id}
+                    onChange={(checked: boolean) => void toggleAutoCheckin(pd.id, checked)}
+                    description="开启后每天自动为这个 provider 的账号签到一次（与 magpie 的自动签到相同）。"
+                  />
+                ) : null}
+              </HStack>
+              {pd.loading ? <Text type="supporting" color="secondary">正在读取用量…</Text> : null}
+              {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
+              {!pd.loading && !pd.error && pd.data ? (
+                <VStack gap={4}>
+                  {pdAccounts.length === 0 ? <Text type="supporting" color="secondary">还没有账号，先「添加账号」。</Text> : null}
+                  {pdAccounts.map((a: any) => {
+                    const ua = usageByAccount[a.key] || null;
+                    const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
+                    const usage = ua && ua.ok ? ua.usage : null;
+                    return (
+                      <VStack key={a.key} gap={2} className="cuckoo-provider-detail-account">
+                        <HStack gap={2} vAlign="center" wrap="wrap">
+                          <Text weight="semibold">{a.label || a.key}</Text>
+                          <Text type="code" color="secondary">{a.key}</Text>
+                          <HStack gap={1} vAlign="center">
+                            <StatusDot variant={cs.tone} label={cs.text} />
+                            <Text type="supporting" color="secondary">{cs.text}</Text>
+                          </HStack>
+                          {prov.checkin ? (
+                            <Button
+                              label={cs.tone === 'success' ? '已签到' : '签到'}
+                              variant="secondary"
+                              size="sm"
+                              isDisabled={cs.tone === 'success'}
+                              isLoading={checkinBusy === a.key}
+                              onClick={() => void doCheckin(pd.id, a.key)}
+                            />
+                          ) : null}
+                        </HStack>
+                        {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
+                        {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
+                        {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}
+                        {usage ? (
+                          <>
+                            <HStack gap={2} wrap="wrap" vAlign="center">
+                              {usage.plan ? <Text type="supporting" color="secondary">{'套餐：' + usage.plan}</Text> : null}
+                              {usage.until ? <Text type="supporting" color="secondary">{'有效期至 ' + new Date(usage.until).toLocaleDateString()}</Text> : null}
+                              {usage.balance ? <Text type="supporting" color="secondary">{'余额：' + usage.balance}</Text> : null}
+                            </HStack>
+                            {usage.error ? <Banner status="warning" title="用量没有读到" description={usage.error} /> : null}
+                            {(usage.windows || []).map((w: any, wi: number) => (
+                              <VStack key={wi} gap={1}>
+                                <HStack gap={2} wrap="wrap" vAlign="center">
+                                  <Text weight="medium">{w.name || '用量窗口'}</Text>
+                                  <Text type="supporting" color="secondary">{w.display || (w.limit > 0 ? (w.amount + ' / ' + w.limit + (w.unit ? ' ' + w.unit : '')) : '')}</Text>
+                                  {w.used != null ? <Text type="supporting" color="secondary">{'已用 ' + Math.round(w.used) + '%'}</Text> : null}
+                                  {w.resetsAt ? <Text type="supporting" color="secondary">{resetText(w.resetsAt)}</Text> : null}
+                                  {w.aside ? <Text type="supporting" color="secondary">用完不影响继续使用</Text> : null}
+                                </HStack>
+                                {w.used != null ? <ProgressBar label={w.name || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
+                                {(w.models && w.models.length) || (w.notModels && w.notModels.length) ? (
+                                  <Text type="supporting" color="secondary">
+                                    {w.models && w.models.length ? ('仅 ' + w.models.join(', ')) : ('不含 ' + (w.notModels || []).join(', '))}
+                                  </Text>
+                                ) : null}
+                              </VStack>
+                            ))}
+                          </>
+                        ) : null}
+                      </VStack>
+                    );
+                  })}
+                  {allModels.length > 0 ? (
+                    <VStack gap={1}>
+                      <Text weight="semibold">{'模型（' + allModels.length + '）'}</Text>
+                      <Text type="supporting" color="secondary">{allModels.slice(0, 16).join(' · ') + (allModels.length > 16 ? ' …' : '')}</Text>
+                    </VStack>
+                  ) : null}
+                </VStack>
+              ) : null}
+              <HStack gap={2} className="cuckoo-dialog-actions">
+                <Button label="关闭" variant="ghost" onClick={() => setProviderDetail(null)} />
+              </HStack>
+            </VStack>
+          </Dialog>
+        );
+      })() : null}
 
       {detail ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setDetail(null); }} purpose="form" width={720}>

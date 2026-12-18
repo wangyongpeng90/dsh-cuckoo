@@ -1501,7 +1501,7 @@ var require_react_dom_client_production = __commonJS({
     var cancelCallback$1 = Scheduler.unstable_cancelCallback;
     var shouldYield = Scheduler.unstable_shouldYield;
     var requestPaint = Scheduler.unstable_requestPaint;
-    var now3 = Scheduler.unstable_now;
+    var now4 = Scheduler.unstable_now;
     var getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel;
     var ImmediatePriority = Scheduler.unstable_ImmediatePriority;
     var UserBlockingPriority = Scheduler.unstable_UserBlockingPriority;
@@ -2089,18 +2089,18 @@ var require_react_dom_client_production = __commonJS({
       var isCustomProperty = 0 === styleName.indexOf("--");
       null == value || "boolean" === typeof value || "" === value ? isCustomProperty ? style2.setProperty(styleName, "") : "float" === styleName ? style2.cssFloat = "" : style2[styleName] = "" : isCustomProperty ? style2.setProperty(styleName, value) : "number" !== typeof value || 0 === value || unitlessNumbers.has(styleName) ? "float" === styleName ? style2.cssFloat = value : style2[styleName] = ("" + value).trim() : style2[styleName] = value + "px";
     }
-    function setValueForStyles(node, styles59, prevStyles) {
-      if (null != styles59 && "object" !== typeof styles59)
+    function setValueForStyles(node, styles61, prevStyles) {
+      if (null != styles61 && "object" !== typeof styles61)
         throw Error(formatProdErrorMessage(62));
       node = node.style;
       if (null != prevStyles) {
         for (var styleName in prevStyles)
-          !prevStyles.hasOwnProperty(styleName) || null != styles59 && styles59.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
-        for (var styleName$16 in styles59)
-          styleName = styles59[styleName$16], styles59.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
+          !prevStyles.hasOwnProperty(styleName) || null != styles61 && styles61.hasOwnProperty(styleName) || (0 === styleName.indexOf("--") ? node.setProperty(styleName, "") : "float" === styleName ? node.cssFloat = "" : node[styleName] = "", viewTransitionMutationContext = true);
+        for (var styleName$16 in styles61)
+          styleName = styles61[styleName$16], styles61.hasOwnProperty(styleName$16) && prevStyles[styleName$16] !== styleName && (setValueForStyle(node, styleName$16, styleName), viewTransitionMutationContext = true);
       } else
-        for (var styleName$17 in styles59)
-          styles59.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles59[styleName$17]);
+        for (var styleName$17 in styles61)
+          styles61.hasOwnProperty(styleName$17) && setValueForStyle(node, styleName$17, styles61[styleName$17]);
     }
     function isCustomElement(tagName) {
       if (-1 === tagName.indexOf("-")) return false;
@@ -3569,7 +3569,7 @@ var require_react_dom_client_production = __commonJS({
     }
     var prevOnStartTransitionFinish = ReactSharedInternals.S;
     ReactSharedInternals.S = function(transition, returnValue) {
-      globalMostRecentTransitionTime = now3();
+      globalMostRecentTransitionTime = now4();
       "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && entangleAsyncAction(transition, returnValue);
       if (null !== entangledTransitionTypes)
         for (var root$28 = firstScheduledRoot; null !== root$28; )
@@ -4550,7 +4550,7 @@ var require_react_dom_client_production = __commonJS({
       null === (null === workInProgressHook ? index2.memoizedState : workInProgressHook.next) && (index2 = index2.alternate, ReactSharedInternals.H = null === index2 || null === index2.memoizedState ? HooksDispatcherOnMount : HooksDispatcherOnUpdate);
       return thenable;
     }
-    function use50(usable) {
+    function use51(usable) {
       if (null !== usable && "object" === typeof usable) {
         if ("function" === typeof usable.then) return useThenable(usable);
         if (usable.$$typeof === REACT_RECOVERABLE_TYPE) return;
@@ -5317,7 +5317,7 @@ var require_react_dom_client_production = __commonJS({
     }
     var ContextOnlyDispatcher = {
       readContext,
-      use: use50,
+      use: use51,
       useCallback: throwInvalidHookError,
       useContext: throwInvalidHookError,
       useEffect: throwInvalidHookError,
@@ -5343,7 +5343,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnMount = {
       readContext,
-      use: use50,
+      use: use51,
       useCallback: function(callback, deps) {
         mountWorkInProgressHook().memoizedState = [
           callback,
@@ -5529,7 +5529,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnUpdate = {
       readContext,
-      use: use50,
+      use: use51,
       useCallback: updateCallback,
       useContext: readContext,
       useEffect: updateEffect,
@@ -5574,7 +5574,7 @@ var require_react_dom_client_production = __commonJS({
     };
     var HooksDispatcherOnRerender = {
       readContext,
-      use: use50,
+      use: use51,
       useCallback: updateCallback,
       useContext: readContext,
       useEffect: updateEffect,
@@ -7390,7 +7390,7 @@ var require_react_dom_client_production = __commonJS({
                   }
                   current = current.sibling;
                 }
-              null !== newProps.tail && now3() > workInProgressRootRenderTargetTime && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
+              null !== newProps.tail && now4() > workInProgressRootRenderTargetTime && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
             }
           else {
             if (!type)
@@ -7398,7 +7398,7 @@ var require_react_dom_client_production = __commonJS({
                 if (workInProgress2.flags |= 128, type = true, current = current.updateQueue, workInProgress2.updateQueue = current, scheduleRetryEffect(workInProgress2, current), cutOffTailIfNeeded(newProps, true), null === newProps.tail && "collapsed" !== newProps.tailMode && "visible" !== newProps.tailMode && !nextResource.alternate && !isHydrating)
                   return bubbleProperties(workInProgress2), null;
               } else
-                2 * now3() - newProps.renderingStartTime > workInProgressRootRenderTargetTime && 536870912 !== renderLanes2 && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
+                2 * now4() - newProps.renderingStartTime > workInProgressRootRenderTargetTime && 536870912 !== renderLanes2 && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
             newProps.isBackwards ? (nextResource.sibling = workInProgress2.child, workInProgress2.child = nextResource) : (current = newProps.last, null !== current ? current.sibling = nextResource : workInProgress2.child = nextResource, newProps.last = nextResource);
           }
           if (null !== newProps.tail) {
@@ -7415,7 +7415,7 @@ var require_react_dom_client_production = __commonJS({
             }
             newProps.rendering = current;
             newProps.tail = current.sibling;
-            newProps.renderingStartTime = now3();
+            newProps.renderingStartTime = now4();
             current.sibling = null;
             nextResource = suspenseStackCursor.current;
             nextResource = type ? nextResource & 1 | 2 : nextResource & 1;
@@ -8831,7 +8831,7 @@ var require_react_dom_client_production = __commonJS({
         case 13:
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           commitReconciliationEffects(finishedWork);
-          finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current && null !== current.memoizedState) && (globalMostRecentFallbackTime = now3());
+          finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current && null !== current.memoizedState) && (globalMostRecentFallbackTime = now4());
           flags & 4 && (root2 = finishedWork.updateQueue, null !== root2 && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root2)));
           break;
         case 22:
@@ -9866,7 +9866,7 @@ var require_react_dom_client_production = __commonJS({
               default:
                 throw Error(formatProdErrorMessage(329));
             }
-            if ((lanes & 62914560) === lanes && (exitStatus = globalMostRecentFallbackTime + 300 - now3(), 10 < exitStatus)) {
+            if ((lanes & 62914560) === lanes && (exitStatus = globalMostRecentFallbackTime + 300 - now4(), 10 < exitStatus)) {
               markRootSuspended(
                 shouldTimeSlice,
                 lanes,
@@ -9937,7 +9937,7 @@ var require_react_dom_client_production = __commonJS({
           finishedWork,
           lanes,
           suspendedCommitReason
-        ), isViewTransitionEligible && (subtreeFlags = suspendedCommitReason, isViewTransitionEligible = root2.containerInfo, isViewTransitionEligible = (9 === isViewTransitionEligible.nodeType ? isViewTransitionEligible : isViewTransitionEligible.ownerDocument).__reactViewTransition, null != isViewTransitionEligible && (subtreeFlags.count++, subtreeFlags.waitingForViewTransition = true, subtreeFlags = onUnsuspend.bind(subtreeFlags), isViewTransitionEligible.finished.then(subtreeFlags, subtreeFlags))), subtreeFlags = (lanes & 62914560) === lanes ? globalMostRecentFallbackTime - now3() : (lanes & 4194048) === lanes ? globalMostRecentTransitionTime - now3() : 0, subtreeFlags = waitForCommitToBeReady(
+        ), isViewTransitionEligible && (subtreeFlags = suspendedCommitReason, isViewTransitionEligible = root2.containerInfo, isViewTransitionEligible = (9 === isViewTransitionEligible.nodeType ? isViewTransitionEligible : isViewTransitionEligible.ownerDocument).__reactViewTransition, null != isViewTransitionEligible && (subtreeFlags.count++, subtreeFlags.waitingForViewTransition = true, subtreeFlags = onUnsuspend.bind(subtreeFlags), isViewTransitionEligible.finished.then(subtreeFlags, subtreeFlags))), subtreeFlags = (lanes & 62914560) === lanes ? globalMostRecentFallbackTime - now4() : (lanes & 4194048) === lanes ? globalMostRecentTransitionTime - now4() : 0, subtreeFlags = waitForCommitToBeReady(
           suspendedCommitReason,
           subtreeFlags
         ), null !== subtreeFlags) {
@@ -10151,7 +10151,7 @@ var require_react_dom_client_production = __commonJS({
       var prevExecutionContext = executionContext;
       executionContext |= 2;
       var prevDispatcher = pushDispatcher(), prevAsyncDispatcher = pushAsyncDispatcher();
-      workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now3() + 500, prepareFreshStack(root2, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
+      workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now4() + 500, prepareFreshStack(root2, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
         root2,
         lanes
       );
@@ -10700,7 +10700,7 @@ var require_react_dom_client_production = __commonJS({
       null !== pingCache && pingCache.delete(wakeable);
       root2.pingedLanes |= root2.suspendedLanes & pingedLanes;
       root2.warmLanes &= ~pingedLanes;
-      workInProgressRoot === root2 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && (4 === workInProgressRootExitStatus || 3 === workInProgressRootExitStatus && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now3() - globalMostRecentFallbackTime ? 0 === (executionContext & 2) ? prepareFreshStack(root2, 0) : workInProgressRootPingedLanes |= pingedLanes : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0));
+      workInProgressRoot === root2 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && (4 === workInProgressRootExitStatus || 3 === workInProgressRootExitStatus && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now4() - globalMostRecentFallbackTime ? 0 === (executionContext & 2) ? prepareFreshStack(root2, 0) : workInProgressRootPingedLanes |= pingedLanes : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0));
       ensureRootIsScheduled(root2);
     }
     function retryTimedOutBoundary(boundaryFiber, retryLane) {
@@ -10784,7 +10784,7 @@ var require_react_dom_client_production = __commonJS({
       mightHavePendingSyncWork = didScheduleMicrotask = false;
       var syncTransitionLanes = 0;
       0 !== currentEventTransitionLane && shouldAttemptEagerTransition() && (syncTransitionLanes = currentEventTransitionLane);
-      for (var currentTime = now3(), prev = null, root2 = firstScheduledRoot; null !== root2; ) {
+      for (var currentTime = now4(), prev = null, root2 = firstScheduledRoot; null !== root2; ) {
         var next = root2.next, nextLanes = scheduleTaskForRootDuringMicrotask(root2, currentTime);
         if (0 === nextLanes)
           root2.next = null, null === prev ? firstScheduledRoot = next : prev.next = next, null === next && (lastScheduledRoot = prev);
@@ -10857,7 +10857,7 @@ var require_react_dom_client_production = __commonJS({
       );
       if (0 === workInProgressRootRenderLanes$jscomp$0) return null;
       performWorkOnRoot(root2, workInProgressRootRenderLanes$jscomp$0, didTimeout);
-      scheduleTaskForRootDuringMicrotask(root2, now3());
+      scheduleTaskForRootDuringMicrotask(root2, now4());
       return null != root2.callbackNode && root2.callbackNode === originalCallbackNode ? performWorkOnRootViaSchedulerTask.bind(null, root2) : null;
     }
     function performSyncWorkOnRoot(root2, lanes) {
@@ -13365,9 +13365,9 @@ var require_react_dom_client_production = __commonJS({
       previousDispatcher.S(href, precedence, options2);
       var ownerDocument = globalDocument2;
       if (ownerDocument && href) {
-        var styles59 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
+        var styles61 = getResourcesFromRoot(ownerDocument).hoistableStyles, key = getStyleKey(href);
         precedence = precedence || "default";
-        var resource = styles59.get(key);
+        var resource = styles61.get(key);
         if (!resource) {
           var state4 = { loading: 0, preload: null };
           if (resource = ownerDocument.querySelector(
@@ -13402,7 +13402,7 @@ var require_react_dom_client_production = __commonJS({
             count: 1,
             state: state4
           };
-          styles59.set(key, resource);
+          styles61.set(key, resource);
         }
       }
     }
@@ -13959,7 +13959,7 @@ var require_react_dom_client_production = __commonJS({
                         lanes &= ~lane;
                       }
                       ensureRootIsScheduled(fiber);
-                      0 === (executionContext & 6) && (workInProgressRootRenderTargetTime = now3() + 500, flushSyncWorkAcrossRoots_impl(0, false));
+                      0 === (executionContext & 6) && (workInProgressRootRenderTargetTime = now4() + 500, flushSyncWorkAcrossRoots_impl(0, false));
                     }
                   }
                   break;
@@ -14579,18 +14579,18 @@ function requireStyleq() {
       var inlineStyle = null;
       var debugString = "";
       var nextCache = disableCache ? null : cache;
-      var styles59 = new Array(arguments.length);
+      var styles61 = new Array(arguments.length);
       for (var i = 0; i < arguments.length; i++) {
-        styles59[i] = arguments[i];
+        styles61[i] = arguments[i];
       }
-      while (styles59.length > 0) {
-        var possibleStyle = styles59.pop();
+      while (styles61.length > 0) {
+        var possibleStyle = styles61.pop();
         if (possibleStyle == null || possibleStyle === false) {
           continue;
         }
         if (Array.isArray(possibleStyle)) {
           for (var _i = 0; _i < possibleStyle.length; _i++) {
-            styles59.push(possibleStyle[_i]);
+            styles61.push(possibleStyle[_i]);
           }
           continue;
         }
@@ -14679,8 +14679,8 @@ function requireStyleq() {
   styleq$1.factory = createStyleq;
   return styleq;
 }
-function props(...styles59) {
-  const [className, style, dataStyleSrc] = styleqExports.styleq(styles59);
+function props(...styles61) {
+  const [className, style, dataStyleSrc] = styleqExports.styleq(styles61);
   const result = {};
   if (className != null && className !== "") {
     result.className = className;
@@ -21201,10 +21201,10 @@ function getLookup(locale, messages, overrides) {
   }
   return lookup;
 }
-function getResolve(locale, messages, overrides, english28 = englishFallback) {
+function getResolve(locale, messages, overrides, english29 = englishFallback) {
   const lookup = getLookup(locale, messages, overrides);
   return (key, values) => {
-    const result = lookup[key] ?? english28[key];
+    const result = lookup[key] ?? english29[key];
     if (result === void 0) {
       warnOnce(`astryx-i18n:${locale}::${key}`, "astryx-i18n", `missing key: ${key} (locale: ${locale})`);
       return key;
@@ -21483,7 +21483,7 @@ var init_composeEventHandlers = __esm({
 
 // node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
 function makeFocusOutlineProps(style) {
-  return (...styles59) => (
+  return (...styles61) => (
     // Caller styles LAST, so a component can deliberately re-color its ring —
     // destructive buttons ring in error red, not accent. StyleX is last-wins,
     // and reversing this to protect the ring silently ate that override.
@@ -21494,7 +21494,7 @@ function makeFocusOutlineProps(style) {
     // guard it — this file states the rule, and the ring is written as
     // LONGHANDS, so an override has to name `outlineStyle`/`outlineWidth`
     // explicitly rather than erasing them through the `outline` shorthand.
-    props(style, ...styles59)
+    props(style, ...styles61)
   );
 }
 var FOCUS_OUTLINE_WIDTH, FOCUS_OUTLINE_STYLE, FOCUS_OUTLINE_COLOR, FOCUS_OUTLINE_OFFSET, FOCUS_OUTLINE, FOCUS_OUTLINE_PARTS, FOCUS_OUTLINE_PARTS_NONE, focusOutlineStyles, focusOutlineProps;
@@ -21770,6 +21770,16 @@ function naturalFrequency(spring) {
 function dampingRatioOf(spring) {
   return spring.damping / (2 * Math.sqrt(spring.stiffness * spring.mass));
 }
+function responseOf(spring) {
+  return TAU / naturalFrequency(spring);
+}
+function durationBounceOf(spring) {
+  const zeta = dampingRatioOf(spring);
+  return {
+    duration: responseOf(spring),
+    bounce: zeta <= 1 ? 1 - zeta : 1 / zeta - 1
+  };
+}
 function toSpring(description) {
   if ("stiffness" in description) {
     return springFromPhysics(description);
@@ -21822,7 +21832,7 @@ function solveSpring(spring, {
     const absC2 = Math.abs(c2);
     envelope = (t) => absC1 * Math.exp(r1 * t) + absC2 * Math.exp(r2 * t);
   }
-  const settleTime2 = (threshold) => {
+  const settleTime3 = (threshold) => {
     if (!(threshold > 0)) {
       return Infinity;
     }
@@ -21863,7 +21873,7 @@ function solveSpring(spring, {
     initialVelocity,
     value: (t) => to + displacement(t),
     velocity: (t) => speed(t),
-    settleTime: settleTime2
+    settleTime: settleTime3
   };
 }
 function settlingDuration(spring, {
@@ -21904,9 +21914,41 @@ function isSpring(value) {
 function isCurve(value) {
   return Array.isArray(value) && value.length === 4 && value.every((n) => typeof n === "number");
 }
+function short(n) {
+  return String(Number(n.toPrecision(6)));
+}
+function formatMotionRoleValue(kind, value) {
+  if (kind === "spring") {
+    if (!isSpring(value)) {
+      throw new TypeError("a spring is {response, dampingRatio}, {duration, bounce} or {mass?, stiffness, damping}");
+    }
+    const {
+      duration,
+      bounce
+    } = durationBounceOf(toSpring(value));
+    if (!(bounce < 1)) {
+      throw new RangeError("a spring must settle: its bounce must be below 1 (a damping ratio above 0)");
+    }
+    return `${short(duration)}s ${short(bounce)}`;
+  }
+  if (kind === "duration") {
+    if (!(typeof value === "number" && Number.isFinite(value) && value >= 0)) {
+      throw new TypeError("a duration is a finite number of milliseconds \u2265 0");
+    }
+    return `${short(value)}ms`;
+  }
+  if (!isCurve(value) || !value.every(Number.isFinite)) {
+    throw new TypeError("a curve is four finite numbers [x1, y1, x2, y2]");
+  }
+  if (value[0] < 0 || value[0] > 1 || value[2] < 0 || value[2] > 1) {
+    throw new RangeError("a curve's x1 and x2 must lie in [0, 1]");
+  }
+  return `cubic-bezier(${value.map(short).join(", ")})`;
+}
 var ROLE_ID;
 var init_roleValue = __esm({
   "node_modules/@astryxdesign/core/dist/motion/roleValue.js"() {
+    init_spring();
     ROLE_ID = /^[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+$/;
   }
 });
@@ -22240,6 +22282,24 @@ function rubberBandSlope(overflow, dimension, coefficient = scroll.rubberBand.co
   const u = Math.abs(overflow) * coefficient / dimension + 1;
   return coefficient / (u * u);
 }
+function rubberBandClamp(value, min, max, dimension, coefficient = scroll.rubberBand.coefficient) {
+  if (value < min) {
+    return min + rubberBand(value - min, dimension, coefficient);
+  }
+  if (value > max) {
+    return max + rubberBand(value - max, dimension, coefficient);
+  }
+  return value;
+}
+function rubberBandUnclamp(displayed, min, max, dimension, coefficient = scroll.rubberBand.coefficient) {
+  if (displayed < min) {
+    return min + rubberBandInverse(displayed - min, dimension, coefficient);
+  }
+  if (displayed > max) {
+    return max + rubberBandInverse(displayed - max, dimension, coefficient);
+  }
+  return displayed;
+}
 var init_rubberBand = __esm({
   "node_modules/@astryxdesign/core/dist/motion/rubberBand.js"() {
     init_scroll();
@@ -22256,7 +22316,7 @@ var init_longPress = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js
-var UIKIT_TAP, UIKIT_LONG_PRESS, UIKIT_PAN, UIKIT_CONTROL, UIKIT_PRESS, UIKIT_VELOCITY;
+var UIKIT_TAP, UIKIT_LONG_PRESS, UIKIT_PAN, UIKIT_SWIPE, UIKIT_PINCH, UIKIT_ROTATION, UIKIT_SCREEN_EDGE_PAN, UIKIT_CONTROL, UIKIT_PRESS, UIKIT_MENU_PRESS, UIKIT_VELOCITY, UIKIT_GESTURES;
 var init_gestures = __esm({
   "node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js"() {
     init_scroll();
@@ -22347,6 +22407,99 @@ var init_gestures = __esm({
         unit: "px"
       }
     };
+    UIKIT_SWIPE = {
+      /**
+       * Travel along the swipe direction before a swipe is recognized.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: UISwipeGestureRecognizer minimum primary
+       *   movement 50; recognized during the motion; 40 pt does not
+       */
+      minimumDistance: {
+        value: 50,
+        unit: "px"
+      },
+      /**
+       * Longest a swipe may take before it fails.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: UISwipeGestureRecognizer maximum
+       *   duration 0.5 s
+       */
+      maximumDuration: {
+        value: 500,
+        unit: "ms"
+      },
+      /**
+       * Travel across the swipe direction that fails it.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: UISwipeGestureRecognizer maximum
+       *   secondary movement 50
+       */
+      maximumSecondaryMovement: {
+        value: 50,
+        unit: "px"
+      },
+      /**
+       * How the minimum movement relaxes over time. Read, not modelled: a
+       * 120 pt swipe over 0.8 s was recognized at 303 ms, below 50 pt of travel.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: UISwipeGestureRecognizer
+       *   rateOfMinimumMovementDecay 0.06 (not modelled)
+       */
+      minimumMovementDecay: {
+        value: 0.06,
+        unit: "ratio"
+      }
+    };
+    UIKIT_PINCH = {
+      /**
+       * Change of the distance between two fingers before a pinch begins. The
+       * scale is then measured against the starting span moved by this much,
+       * so it does not jump.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: UIPinchGestureRecognizer _hysteresis 8;
+       *   out from 120 began at 144 with scale 1.125 (= 144 / 128)
+       */
+      hysteresis: {
+        value: 8,
+        unit: "px"
+      }
+    };
+    UIKIT_ROTATION = {
+      /**
+       * Rotation of the two-finger vector before a rotation begins.
+       * @source GUESS — UIRotationGestureRecognizer has no scalar threshold among
+       *   its ivars; 5 degrees. The simulator HID cannot rotate two fingers: a
+       *   device run (or an XCUITest rotate) logging the angle at .began.
+       * @measure M-G10
+       */
+      // 5° in radians, written out so the group bundles alone.
+      hysteresis: {
+        value: 0.08726646259971647,
+        unit: "rad"
+      }
+    };
+    UIKIT_SCREEN_EDGE_PAN = {
+      /**
+       * Width of the band at the screen edge a touch must land in.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: UIScreenEdgePanGestureRecognizer
+       *   _edgeRegionSize 40.2 on a 402 pt wide screen (10 % of it); edge pans
+       *   cannot begin from simulator HID
+       */
+      edgeRegion: {
+        value: 40.2,
+        unit: "px"
+      },
+      /**
+       * Travel before an edge pan begins.
+       * @source measured: UIKit lab, iOS 26.2 simulator, ivar reads confirmed
+       *   with HID touches, Oct 23 2026: the screen-edge pan hysteresis ivar 15
+       */
+      hysteresis: {
+        value: 15,
+        unit: "px"
+      }
+    };
     UIKIT_CONTROL = {
       /**
        * How far outside its bounds a UIControl keeps a press inside: a finger
@@ -22415,6 +22568,40 @@ var init_gestures = __esm({
         unit: "ms"
       }
     };
+    UIKIT_MENU_PRESS = {
+      /**
+       * How far the finger may move on a button inside a scroll view during the
+       * content-touch delay and still open the menu. It is the trigger's drift
+       * allowance.
+       * @source GUESS — Between the 12 pt that opened and the 14 pt that did not.
+       *   UIKit lab, iOS 26.2 simulator, iPhone 17 Pro, gesture-state hook, Oct
+       *   23 2026 (M-MN1). On a button outside any scroll view, a 12 pt move
+       *   within 80 ms still opened the menu at about 151 ms. Moves of 14, 17, 20
+       *   and 25 pt opened nothing. The recognizer reads an allowableMovement of
+       *   10.
+       * @measure M-G21
+       */
+      holdOpenSlop: {
+        value: 13,
+        unit: "px"
+      },
+      /**
+       * After the menu opens under a still-held finger, the finger travels this
+       * far before it starts picking. The distance is a straight line from the
+       * first sample the menu receives after it opened. Until then nothing is
+       * lit, and lifting acts on nothing.
+       * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+       *   iPhone 17 Pro, gesture-state hook, steps 150 ms apart, Oct 23 2026
+       *   (M-MN2): with the menu open under a held finger and a 1 pt first step,
+       *   moves of (0, 9) and (7, 7) picked nothing; (0, 10), (0, 11), (10, 0),
+       *   (9, 9) and (10, 10) picked; a 9 pt step followed by 3 pt more picked
+       *   nothing
+       */
+      handoff: {
+        value: 10,
+        unit: "px"
+      }
+    };
     UIKIT_VELOCITY = {
       /**
        * UIPanGestureRecognizer.velocity(in:) is this times the newest event's
@@ -22458,6 +22645,19 @@ var init_gestures = __esm({
         value: 40,
         unit: "ms"
       }
+    };
+    UIKIT_GESTURES = {
+      tap: UIKIT_TAP,
+      longPress: UIKIT_LONG_PRESS,
+      pan: UIKIT_PAN,
+      swipe: UIKIT_SWIPE,
+      pinch: UIKIT_PINCH,
+      rotation: UIKIT_ROTATION,
+      screenEdgePan: UIKIT_SCREEN_EDGE_PAN,
+      control: UIKIT_CONTROL,
+      press: UIKIT_PRESS,
+      menuPress: UIKIT_MENU_PRESS,
+      velocity: UIKIT_VELOCITY
     };
   }
 });
@@ -23949,7 +24149,7 @@ function registerCustomProperty(name2, syntax) {
   }
 }
 function createMotionEngine(element, options = {}) {
-  const now3 = options.now ?? motionNow;
+  const now4 = options.now ?? motionNow;
   const frameSource = options.requestFrame ?? (typeof requestAnimationFrame === "function" ? (callback) => {
     requestAnimationFrame((frame3) => callback(frame3));
   } : null);
@@ -24083,7 +24283,7 @@ function createMotionEngine(element, options = {}) {
         const elapsed = Math.max(time, dated.latest) - dated.start;
         return elapsed >= segment.duration ? segment.target : segment.at(elapsed);
       }
-      if (time <= now3()) {
+      if (time <= now4()) {
         return segment.at(0);
       }
     }
@@ -24109,7 +24309,7 @@ function createMotionEngine(element, options = {}) {
     return segment?.group != null && !segment.group.resolved ? segment.at(0) : valueAt(property, time);
   };
   const presentedSource = {
-    offset: (time = now3()) => {
+    offset: (time = now4()) => {
       syncPending();
       return {
         x: drawnTranslate("x", time) - hitTested.x,
@@ -24121,7 +24321,7 @@ function createMotionEngine(element, options = {}) {
         return;
       }
       syncPending();
-      const time = now3();
+      const time = now4();
       writePresentedResolve(target);
       hitTested = {
         x: drawnTranslate("x", time),
@@ -24304,7 +24504,7 @@ function createMotionEngine(element, options = {}) {
     }
     const properties = [...stale].filter((channel2) => !heldForFrame.has(channel2)).flatMap((channel2) => CHANNELS[channel2]);
     stale.clear();
-    commit(properties, now3());
+    commit(properties, now4());
   };
   const rebuild = (channel2, time) => {
     commitWaitingNow(channel2);
@@ -24485,7 +24685,7 @@ function createMotionEngine(element, options = {}) {
       if (rebuiltAfterFirstFrame) {
         requestFrame3?.((frame3) => {
           if (!waiting.resolved && running.get(channel2) === animation && animation.startTime == null && animation.playState === "running") {
-            (waiting.latest ??= /* @__PURE__ */ new Map()).set(channel2, frameTime(frame3, now3));
+            (waiting.latest ??= /* @__PURE__ */ new Map()).set(channel2, frameTime(frame3, now4));
           }
         });
       }
@@ -24546,7 +24746,7 @@ function createMotionEngine(element, options = {}) {
       }
       const handsBack = channel2 === "opacity" && borrowedOpacity != null && ![...landings].some((landing) => landing.fadeIn?.isBorrowed === true);
       if (pseudoElement != null && !handsBack) {
-        hold2(channel2, now3());
+        hold2(channel2, now4());
       } else {
         writeInline(channel2, finalValue, false);
       }
@@ -24562,12 +24762,12 @@ function createMotionEngine(element, options = {}) {
       flushReleases();
     };
     curveEnds.set(animation, end);
-    retireTimers.set(channel2, setTimeout(retire, Math.max(0, end - now3())));
+    retireTimers.set(channel2, setTimeout(retire, Math.max(0, end - now4())));
     if (requestFrame3 != null) {
       retireLooks.set(channel2, setTimeout(() => {
         retireLooks.delete(channel2);
         lookAtFrame();
-      }, Math.max(0, end - now3() - END_RECHECK_MS)));
+      }, Math.max(0, end - now4() - END_RECHECK_MS)));
     }
   };
   const ownOpacity = () => {
@@ -24615,7 +24815,7 @@ function createMotionEngine(element, options = {}) {
         }
       }
     }
-    commit(changed, now3());
+    commit(changed, now4());
     if (handedBack) {
       releaseOwnOpacity();
     }
@@ -24779,20 +24979,20 @@ function createMotionEngine(element, options = {}) {
     if (demoteTimer != null) {
       clearTimeout(demoteTimer);
     }
-    let end = now3();
+    let end = now4();
     for (const segment of segments.values()) {
       end = Math.max(end, segment.start + segment.duration);
     }
     demoteTimer = setTimeout(() => {
       demoteTimer = null;
-      const time = now3();
+      const time = now4();
       const moving = [...segments.values()].some((segment) => time < segment.start + segment.duration);
       if (moving || pendingGroups.size > 0 || retireTimers.size > 0) {
         scheduleDemote();
         return;
       }
       demote();
-    }, Math.max(0, end - now3()) + PROMOTION_LINGER_MS);
+    }, Math.max(0, end - now4()) + PROMOTION_LINGER_MS);
   };
   const demote = () => {
     if (demoteTimer != null) {
@@ -24933,7 +25133,7 @@ function createMotionEngine(element, options = {}) {
     }
     pendingGroups.add(group);
     group.fresh = true;
-    group.task = markTask(now3(), now3);
+    group.task = markTask(now4(), now4);
     if (group.nextFrame === true) {
       group.task.nextFrame = true;
     }
@@ -24956,7 +25156,7 @@ function createMotionEngine(element, options = {}) {
       if (group.resolved) {
         return;
       }
-      const at = frameTime(frame3, now3);
+      const at = frameTime(frame3, now4);
       if (group.madeInFrame !== true && // A call made in an input event's own task says so with
       // `start: 'next-frame'`. This frame commits such a call however
       // late it comes. A later listener's block then holds the motion
@@ -25032,7 +25232,7 @@ function createMotionEngine(element, options = {}) {
       if (animation.playState !== "finished") {
         continue;
       }
-      const time = now3();
+      const time = now4();
       for (const property of CHANNELS[channel2]) {
         const segment = segments.get(property);
         if (segment == null || time >= segment.start + segment.duration) {
@@ -25051,11 +25251,11 @@ function createMotionEngine(element, options = {}) {
     const {
       task
     } = group;
-    const ended2 = task?.nextFrame === true ? now3() : task?.ended ?? now3();
+    const ended2 = task?.nextFrame === true ? now4() : task?.ended ?? now4();
     if (task == null || ended2 - task.first <= LATE_START_MS) {
       return start;
     }
-    const at = task.at ?? Math.max(now3(), timeline);
+    const at = task.at ?? Math.max(now4(), timeline);
     if (at - start <= LATE_START_MS) {
       return start;
     }
@@ -25102,7 +25302,7 @@ function createMotionEngine(element, options = {}) {
         }
         clearTimeout(owner.timer);
         const ends = group.segments.filter((segment) => segment.owner === owner).map((segment) => segment.start + segment.duration);
-        owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, Math.max(start, ...ends) - now3()));
+        owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, Math.max(start, ...ends) - now4()));
       }
     }
     group.resolve(start);
@@ -25161,7 +25361,7 @@ function createMotionEngine(element, options = {}) {
     } else if (properties.length === 0 || end <= time) {
       settle(owner, true);
     } else {
-      owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now3()));
+      owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now4()));
     }
     const curves = /* @__PURE__ */ new Map();
     for (const property of properties) {
@@ -25185,11 +25385,11 @@ function createMotionEngine(element, options = {}) {
           velocity: (t) => t * 1e3 >= segment.duration ? 0 : segment.speed(t * 1e3)
         };
       },
-      value: (property, at = now3()) => {
+      value: (property, at = now4()) => {
         syncPending();
         return valueAt(property, at);
       },
-      velocity: (property, at = now3()) => {
+      velocity: (property, at = now4()) => {
         syncPending();
         return velocityAt(property, at);
       },
@@ -25510,7 +25710,7 @@ function createMotionEngine(element, options = {}) {
     if (target == null) {
       return;
     }
-    const at = frameTime(frame3, now3);
+    const at = frameTime(frame3, now4);
     const late = at - firstCommitted(frame3, Math.min(...entries.map(([, entry]) => entry.since))) > LATE_START_MS;
     const changed = [];
     const owners2 = /* @__PURE__ */ new Set();
@@ -25550,7 +25750,7 @@ function createMotionEngine(element, options = {}) {
           end = Math.max(end, segment.start + segment.duration);
         }
       }
-      owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now3()));
+      owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now4()));
     }
   };
   const commit = (changed, time) => {
@@ -25590,7 +25790,7 @@ function createMotionEngine(element, options = {}) {
       changed.push(property);
     }
     if (changed.length > 0) {
-      commit(changed, now3());
+      commit(changed, now4());
     }
     for (const owner of [landing.owner, ...landing.carried]) {
       carriedOwners.delete(owner);
@@ -25687,13 +25887,13 @@ function createMotionEngine(element, options = {}) {
     if (landing.due != null && end <= landing.due) {
       return 0;
     }
-    const left = end - now3();
+    const left = end - now4();
     return left > 0 ? left : 0;
   };
   const landWhenFaded = (landing) => {
     const held3 = fadeHeldFor(landing);
     if (held3 > 0) {
-      landing.due = now3() + held3;
+      landing.due = now4() + held3;
       landing.timer = setTimeout(() => landWhenFaded(landing), held3);
       return;
     }
@@ -25722,13 +25922,13 @@ function createMotionEngine(element, options = {}) {
         return;
       }
       landing.due = start + landing.at;
-      landing.timer = setTimeout(() => landWhenFaded(landing), Math.max(0, landing.due - now3()));
+      landing.timer = setTimeout(() => landWhenFaded(landing), Math.max(0, landing.due - now4()));
     });
   };
   const land = (landing) => {
     landings.delete(landing);
     landing.timer = null;
-    const time = now3();
+    const time = now4();
     const changed = [];
     for (const [property, value] of landing.values) {
       segments.delete(property);
@@ -25782,7 +25982,7 @@ function createMotionEngine(element, options = {}) {
     if (end <= time) {
       settle(owner, true);
     } else {
-      owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now3()));
+      owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now4()));
     }
   };
   const takeOverLandings = (properties, namesOpacity) => {
@@ -25927,7 +26127,7 @@ function createMotionEngine(element, options = {}) {
               cancelSheetWillChangeRead();
             });
             lastDetached = null;
-            const time2 = now3();
+            const time2 = now4();
             for (const property of PROPERTIES) {
               interrupt(property, time2);
             }
@@ -25971,7 +26171,7 @@ function createMotionEngine(element, options = {}) {
         return;
       }
       heldIdentity = /* @__PURE__ */ new Set();
-      const time = now3();
+      const time = now4();
       const dip = segments.get("opacity");
       if (borrowedOpacity != null && (dip == null || time >= dip.start + dip.duration)) {
         borrowedOpacity = null;
@@ -25994,18 +26194,18 @@ function createMotionEngine(element, options = {}) {
       flushReleases();
       readSheetWillChangeLater();
     },
-    get(property, time = now3()) {
+    get(property, time = now4()) {
       syncPending();
       return valueAt(property === "scale" ? "scaleX" : property, time);
     },
-    getVelocity(property, time = now3()) {
+    getVelocity(property, time = now4()) {
       syncPending();
       return velocityAt(property === "scale" ? "scaleX" : property, time);
     },
     set(values, setOptions = {}) {
       syncPending();
       flushDeferred();
-      const time = now3();
+      const time = now4();
       const next = expand(values);
       for (const [property, value] of Object.entries(next)) {
         interrupt(property, time);
@@ -26025,7 +26225,7 @@ function createMotionEngine(element, options = {}) {
       if (animateOptions.start !== "presented") {
         flushDeferred();
       }
-      const time = animateOptions.at ?? callTime(now3);
+      const time = animateOptions.at ?? callTime(now4);
       const targets2 = expand(to);
       const velocities = expand(transition.velocity ?? {});
       const {
@@ -26092,7 +26292,7 @@ function createMotionEngine(element, options = {}) {
       if (playOptions.start !== "presented") {
         flushDeferred();
       }
-      const time = playOptions.at ?? callTime(now3);
+      const time = playOptions.at ?? callTime(now4);
       const {
         owner,
         finished
@@ -26176,7 +26376,7 @@ function createMotionEngine(element, options = {}) {
     decay(curves, decayOptions = {}) {
       syncPending();
       flushDeferred();
-      const time = decayOptions.at ?? callTime(now3);
+      const time = decayOptions.at ?? callTime(now4);
       const reduce = prefersReducedMotion();
       const transitions = {};
       for (const property of DECAY_PROPERTIES) {
@@ -26240,7 +26440,7 @@ function createMotionEngine(element, options = {}) {
     stop(properties) {
       syncPending();
       flushDeferred();
-      const time = now3();
+      const time = now4();
       const list = properties == null ? PROPERTIES : expandList(properties);
       const changed = [];
       const wasBorrowed = borrowedOpacity != null || [...landings].some((landing) => landing.restoreIsBorrowed === true);
@@ -26267,7 +26467,7 @@ function createMotionEngine(element, options = {}) {
     rebase(deltas, rebaseOptions = {}) {
       syncPending();
       flushDeferred();
-      const time = rebaseOptions.at ?? now3();
+      const time = rebaseOptions.at ?? now4();
       const towards = expand(rebaseOptions.towards ?? {});
       const changed = [];
       const owners2 = /* @__PURE__ */ new Set();
@@ -26426,7 +26626,7 @@ function createMotionEngine(element, options = {}) {
             end = Math.max(end, segment.start + segment.duration);
           }
         }
-        owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now3()));
+        owner.timer = setTimeout(() => settleAtEnd(owner), Math.max(0, end - now4()));
       }
     },
     async atRest(properties) {
@@ -26449,7 +26649,7 @@ function createMotionEngine(element, options = {}) {
         const check = () => {
           wait.timer = null;
           syncPending();
-          const time = now3();
+          const time = now4();
           let end = time;
           for (const property of list) {
             const segment = segments.get(property);
@@ -26479,7 +26679,7 @@ function createMotionEngine(element, options = {}) {
       for (const wait of [...restWaits]) {
         wait.settle();
       }
-      const time = now3();
+      const time = now4();
       for (const property of PROPERTIES) {
         interrupt(property, time);
       }
@@ -27693,9 +27893,9 @@ function attach(win, store) {
       if (stepTimer != null && Math.abs(height - stepHeight) < KEYBOARD_EPSILON) {
         return;
       }
-      const now3 = win.performance.now();
+      const now4 = win.performance.now();
       if (stepTimer == null) {
-        stepLimit = now3 + HIDE_STEP_LIMIT_MS;
+        stepLimit = now4 + HIDE_STEP_LIMIT_MS;
       } else {
         clearTimeout(stepTimer);
       }
@@ -27703,7 +27903,7 @@ function attach(win, store) {
       stepTimer = setTimeout(() => {
         stepTimer = null;
         deliver2(measureKeyboardHeight(win), win.performance.now());
-      }, Math.min(HIDE_STEP_WAIT_MS, stepLimit - now3));
+      }, Math.min(HIDE_STEP_WAIT_MS, stepLimit - now4));
       return;
     }
     if (stepTimer != null) {
@@ -32842,6 +33042,11 @@ var init_primaryClick = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js
+function pressHoldsDragProps(holdsDrag) {
+  return holdsDrag ? {
+    [PRESS_HOLDS_DRAG]: ""
+  } : {};
+}
 function holdsPressThroughDrag(element) {
   return element.hasAttribute(PRESS_HOLDS_DRAG);
 }
@@ -40728,22 +40933,22 @@ function armEntranceEnd(layer, endHold, until, entrance) {
       return;
     }
     const end = (typeof until === "object" ? curveEnds2.get(until) : void 0) ?? entranceEndOf(entrance, layer.ownerDocument);
-    const now3 = timeline.currentTime;
-    if (end == null || typeof now3 !== "number") {
+    const now4 = timeline.currentTime;
+    if (end == null || typeof now4 !== "number") {
       return;
     }
-    if (now3 >= end) {
+    if (now4 >= end) {
       endHold(end);
       return;
     }
     try {
       const marker = new Animation(new KeyframeEffect(null, null, {
-        delay: end - now3,
+        delay: end - now4,
         duration: 0
       }), timeline);
       marker.onfinish = look;
       marker.play();
-      marker.startTime = now3;
+      marker.startTime = now4;
     } catch {
     }
   };
@@ -40921,7 +41126,7 @@ function createPressHold(doc) {
   let frameBeforeAt = null;
   const frameGaps = [];
   let frameRequest = null;
-  const now3 = () => view2.performance.now();
+  const now4 = () => view2.performance.now();
   const isPressDown = () => pointers.size > 0 || touches.size > 0;
   const holdsPresentation = () => {
     for (const layer of heldDocuments.get(doc)?.layers ?? []) {
@@ -40949,7 +41154,7 @@ function createPressHold(doc) {
       if (!isListening || !holdsNewPress()) {
         return;
       }
-      const at = Math.min(frameTime2, now3());
+      const at = Math.min(frameTime2, now4());
       if (frameBeforeAt != null) {
         frameGaps.push(at - lastFrameAt);
         if (frameGaps.length > 8) {
@@ -40974,7 +41179,7 @@ function createPressHold(doc) {
   const isAfterLongTask = () => {
     const interval = frameInterval();
     const longest = LATE_RELEASE_FRAMES * interval;
-    const sinceFrame = now3() - lastFrameAt;
+    const sinceFrame = now4() - lastFrameAt;
     const endsLongGap = frameBeforeAt != null && sinceFrame <= interval && lastFrameAt - frameBeforeAt > longest;
     return sinceFrame > longest || endsLongGap;
   };
@@ -40996,14 +41201,14 @@ function createPressHold(doc) {
       return;
     }
     const lateUntil = Math.max(-Infinity, ...endedHolds.map((hold2) => hold2.until));
-    const wait = Math.max(clickUntil, lateUntil) - now3();
+    const wait = Math.max(clickUntil, lateUntil) - now4();
     if (wait > 0) {
       timer = setTimeout(stop, wait);
     } else {
       stop();
     }
   };
-  const timeOfInput = (event) => Math.min(timeOn(view2.performance, event.timeStamp) ?? now3(), now3());
+  const timeOfInput = (event) => Math.min(timeOn(view2.performance, event.timeStamp) ?? now4(), now4());
   const noteInputAt = (time) => {
     if (forgetEndedHolds((hold2) => time >= hold2.to)) {
       settle();
@@ -41013,7 +41218,7 @@ function createPressHold(doc) {
     const count2 = endedHolds.length;
     for (let index = count2 - 1; index >= 0; index--) {
       const hold2 = endedHolds[index];
-      if (isDone(hold2) || now3() > hold2.until || !hold2.layer.isConnected) {
+      if (isDone(hold2) || now4() > hold2.until || !hold2.layer.isConnected) {
         endedHolds.splice(index, 1);
       }
     }
@@ -41033,7 +41238,7 @@ function createPressHold(doc) {
       }
     });
   };
-  const wasHeldAt = (target, time) => endedHolds.some((hold2) => hold2.from <= time && time < hold2.to && now3() <= hold2.until && isPressHeldBy(hold2.scope, hold2.layer, target));
+  const wasHeldAt = (target, time) => endedHolds.some((hold2) => hold2.from <= time && time < hold2.to && now4() <= hold2.until && isPressHeldBy(hold2.scope, hold2.layer, target));
   const holdsNewPress = () => {
     if (isHolding) {
       liveLayers(doc);
@@ -41080,7 +41285,7 @@ function createPressHold(doc) {
     }
   };
   const pressEnded = () => {
-    clickUntil = now3() + CLICK_WINDOW_MS;
+    clickUntil = now4() + CLICK_WINDOW_MS;
     settle();
   };
   const followPointer2 = (pointerType) => {
@@ -41293,7 +41498,7 @@ function createPressHold(doc) {
       pointerType
     } = event;
     const isHeldPress = lastPress === "held" && (wasLastOutside || pointerType == null || pointerType === "" || HELD_POINTERS.has(pointerType));
-    if (isHeldPress && (isPressDown() || now3() <= clickUntil)) {
+    if (isHeldPress && (isPressDown() || now4() <= clickUntil)) {
       swallow2(event);
       return true;
     }
@@ -41331,7 +41536,7 @@ function createPressHold(doc) {
     if (!holdsPresentation()) {
       stopWatchingFrames();
     } else if (frameRequest == null) {
-      lastFrameAt = now3();
+      lastFrameAt = now4();
       frameBeforeAt = null;
       watchFrames();
     }
@@ -44474,10 +44679,10 @@ function lockDragSelection(elements, view2, kept, onReleased) {
     const before = atLift;
     atLift = null;
     const keepIfChanged = () => {
-      const now3 = selectionRangesOf(view2);
-      if (stage !== "done" && !sameRanges(now3, before)) {
-        keptRanges = now3;
-        roots = shadowRootsOfRanges(now3);
+      const now4 = selectionRangesOf(view2);
+      if (stage !== "done" && !sameRanges(now4, before)) {
+        keptRanges = now4;
+        roots = shadowRootsOfRanges(now4);
       }
     };
     keepIfChanged();
@@ -46096,9 +46301,9 @@ var init_GestureArena = __esm({
        * Whether input from before `deadline` reached the page late within the
        * last `LATE_INPUT_WAIT_MS`, so more of it may still be queued.
        */
-      hasLateInputBefore(deadline, now3) {
+      hasLateInputBefore(deadline, now4) {
         const input = this.lateInput;
-        return input != null && input.time < deadline && now3 - input.arrivedAt < LATE_INPUT_WAIT_MS;
+        return input != null && input.time < deadline && now4 - input.arrivedAt < LATE_INPUT_WAIT_MS;
       }
       /**
        * One external entry: run the timers due by `time`, then `body`, then
@@ -46211,21 +46416,21 @@ var init_GestureArena = __esm({
         const fire = (after2, dueAt) => {
           this.realTimer = null;
           this.realTimerDeadline = Number.POSITIVE_INFINITY;
-          const now3 = this.clock.now();
-          const lateBy = now3 - Math.max(dueAt, this.quietSince);
+          const now4 = this.clock.now();
+          const lateBy = now4 - Math.max(dueAt, this.quietSince);
           const isLateTimer = after2 === "deadline" && lateBy > LATE_TIMER_MS;
-          if (this.isLatestContactFingerOrPen && after2 !== "yield" && (isLateTimer || this.hasLateInputBefore(earliest, now3))) {
+          if (this.isLatestContactFingerOrPen && after2 !== "yield" && (isLateTimer || this.hasLateInputBefore(earliest, now4))) {
             this.realTimerDeadline = earliest;
-            const waitUntil = now3 + LATE_INPUT_WAIT_MS;
+            const waitUntil = now4 + LATE_INPUT_WAIT_MS;
             this.realTimer = this.clock.setTimeout(() => fire("wait", waitUntil), LATE_INPUT_WAIT_MS);
             return;
           }
           if (after2 === "wait") {
-            this.quietSince = now3;
+            this.quietSince = now4;
           }
-          if (after2 === "deadline" && now3 > earliest) {
+          if (after2 === "deadline" && now4 > earliest) {
             this.realTimerDeadline = earliest;
-            this.realTimer = this.clock.setTimeout(() => fire("yield", now3), 0);
+            this.realTimer = this.clock.setTimeout(() => fire("yield", now4), 0);
             return;
           }
           this.advanceTime(earliest);
@@ -47322,8 +47527,8 @@ var init_GestureHost = __esm({
             const then = presentedOffsetOf(mover, time);
             return Math.abs(then.x) >= 0.5 || Math.abs(then.y) >= 0.5 ? then : null;
           };
-          const now3 = hit;
-          const under = now3 == null ? void 0 : movers.find((mover) => containsAlongFlatTree(mover, now3));
+          const now4 = hit;
+          const under = now4 == null ? void 0 : movers.find((mover) => containsAlongFlatTree(mover, now4));
           let landedOnMover = false;
           for (const mover of movers) {
             const then = movedSince(mover);
@@ -49528,9 +49733,9 @@ var init_GestureHost = __esm({
         const due = this.claimedLifts[0].time + CLAIMED_LIFT_MS;
         this.claimedLiftTimer = this.clock.setTimeout(() => {
           this.claimedLiftTimer = null;
-          const now3 = this.clock.now();
+          const now4 = this.clock.now();
           for (let i = this.claimedLifts.length - 1; i >= 0; i--) {
-            if (now3 - this.claimedLifts[i].time >= CLAIMED_LIFT_MS) {
+            if (now4 - this.claimedLifts[i].time >= CLAIMED_LIFT_MS) {
               this.claimedLifts.splice(i, 1);
             }
           }
@@ -51338,17 +51543,17 @@ function sideFor(dx, inlineSign) {
 function physicalSign(side, inlineSign) {
   return side === "leading" ? inlineSign : inlineSign === 1 ? -1 : 1;
 }
-function leadNow(drag, now3) {
+function leadNow(drag, now4) {
   const motion = drag.leadMotion;
   if (motion == null) {
     return drag.lead;
   }
-  const t = (now3 - motion.start) / 1e3;
+  const t = (now4 - motion.start) / 1e3;
   return t < motion.curve.settleTime(LEAD_REST) ? motion.curve.value(t) : drag.lead;
 }
-function leadVelocity(drag, now3) {
+function leadVelocity(drag, now4) {
   const motion = drag.leadMotion;
-  return motion == null ? 0 : motion.curve.velocity((now3 - motion.start) / 1e3);
+  return motion == null ? 0 : motion.curve.velocity((now4 - motion.start) / 1e3);
 }
 function outTravel(layout) {
   return layout.rowWidth + swipeActions.slideOutOvershoot;
@@ -51764,10 +51969,10 @@ function useSwipeAction({
     const isArmed = drag.canConfirm && raw >= drag.confirmAt;
     const flipped = isArmed !== drag.isArmed;
     const fade = reducedMotionFade(rootRef.current);
-    const now3 = performance.now();
+    const now4 = performance.now();
     if (flipped) {
-      const from = leadNow(drag, now3);
-      const velocity = leadVelocity(drag, now3);
+      const from = leadNow(drag, now4);
+      const velocity = leadVelocity(drag, now4);
       drag.lead = isArmed ? Math.max(0, confirmedOffset(layout.rowWidth) - held3) : 0;
       drag.leadMotion = drag.isScroll || fade != null ? null : {
         curve: solveSpring(toSpring(resolveMotion(rootRef.current, swipeActions.tracking)), {
@@ -51775,7 +51980,7 @@ function useSwipeAction({
           to: drag.lead,
           velocity
         }),
-        start: now3
+        start: now4
       };
       if (drag.leadMotion != null && leadFrameRef.current == null) {
         leadFrameRef.current = requestAnimationFrame(drawLeadFrame);
@@ -51789,7 +51994,7 @@ function useSwipeAction({
         side: layout.side
       });
     }
-    const travel2 = drag.isScroll ? isArmed ? Math.max(raw, confirmedOffset(layout.rowWidth)) : raw : held3 + leadNow(drag, now3);
+    const travel2 = drag.isScroll ? isArmed ? Math.max(raw, confirmedOffset(layout.rowWidth)) : raw : held3 + leadNow(drag, now4);
     const offset = sign2 * travel2;
     if (fade == null) {
       return drag.isScroll && flipped ? {
@@ -51800,13 +52005,13 @@ function useSwipeAction({
       };
     }
     if (flipped) {
-      drag.dipUntil = now3 + fade.duration;
+      drag.dipUntil = now4 + fade.duration;
       return {
         offset,
         spring: swipeActions.tracking
       };
     }
-    if (drag.dipUntil != null && now3 < drag.dipUntil) {
+    if (drag.dipUntil != null && now4 < drag.dipUntil) {
       return null;
     }
     drag.dipUntil = void 0;
@@ -51831,12 +52036,12 @@ function useSwipeAction({
       layout,
       leadMotion
     } = drag;
-    const now3 = performance.now();
+    const now4 = performance.now();
     const sign2 = physicalSign(layout.side, layout.inlineSign);
     snap.animator.set({
-      x: sign2 * (drag.held + leadNow(drag, now3))
+      x: sign2 * (drag.held + leadNow(drag, now4))
     });
-    if ((now3 - leadMotion.start) / 1e3 < leadMotion.curve.settleTime(LEAD_REST)) {
+    if ((now4 - leadMotion.start) / 1e3 < leadMotion.curve.settleTime(LEAD_REST)) {
       leadFrameRef.current = requestAnimationFrame(drawLeadFrame);
     } else {
       drag.leadMotion = null;
@@ -52626,10 +52831,10 @@ function reveal(field, scroller, height, offset, win, canRise = true) {
   if (Math.abs(distance2) <= KEYBOARD_EPSILON) {
     return 0;
   }
-  const now3 = scrollTopOf(scroller, win);
-  const target = Math.min(Math.max(now3 + distance2, 0), scrollRangeOf(scroller, win));
-  const rises = canRise && height > KEYBOARD_EPSILON && Math.abs(target - now3 - distance2) <= KEYBOARD_EPSILON && sitsInBand(field, scroller, height, offset, win, -distance2) && risesSmoothly(field);
-  const before = keyboardScrollTarget(scroller, win) ?? now3;
+  const now4 = scrollTopOf(scroller, win);
+  const target = Math.min(Math.max(now4 + distance2, 0), scrollRangeOf(scroller, win));
+  const rises = canRise && height > KEYBOARD_EPSILON && Math.abs(target - now4 - distance2) <= KEYBOARD_EPSILON && sitsInBand(field, scroller, height, offset, win, -distance2) && risesSmoothly(field);
+  const before = keyboardScrollTarget(scroller, win) ?? now4;
   scrollBy(scroller, distance2, win, rises ? "smooth" : "instant");
   if (height > KEYBOARD_EPSILON) {
     noteKeyboardScroll(scroller, before, win, rises ? target : void 0);
@@ -53081,19 +53286,19 @@ function scrollTopTo(scroller, top, behavior, win) {
   }
 }
 function noteKeyboardScroll(scroller, before, win, after2 = scrollTopOf(scroller, win)) {
-  const now3 = after2;
+  const now4 = after2;
   const added = addedScrolls.get(win)?.get(scroller);
   if (added == null) {
-    if (Math.abs(now3 - before) >= 0.5) {
+    if (Math.abs(now4 - before) >= 0.5) {
       const scrolls = addedScrolls.get(win) ?? watchKeyboardGo(win);
       scrolls.set(scroller, {
         from: before,
-        at: now3,
+        at: now4,
         isBack: false
       });
     }
   } else if (added.at != null && Math.abs(before - added.at) <= KEYBOARD_EPSILON) {
-    added.at = now3;
+    added.at = now4;
   } else {
     added.at = null;
   }
@@ -53103,10 +53308,10 @@ function keyboardScrollTarget(scroller, win) {
   if (added?.at == null) {
     return null;
   }
-  const now3 = scrollTopOf(scroller, win);
+  const now4 = scrollTopOf(scroller, win);
   const low = Math.min(added.from, added.at) - KEYBOARD_EPSILON;
   const high = Math.max(added.from, added.at) + KEYBOARD_EPSILON;
-  return now3 >= low && now3 <= high ? added.at : null;
+  return now4 >= low && now4 <= high ? added.at : null;
 }
 function watchKeyboardGo(win) {
   const scrolls = /* @__PURE__ */ new Map();
@@ -58384,6 +58589,31 @@ var init_SelectorBottomSheetFrame = __esm({
   }
 });
 
+// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js
+var ProgressBarMarkTooltip_exports = {};
+__export(ProgressBarMarkTooltip_exports, {
+  default: () => ProgressBarMarkTooltip
+});
+function ProgressBarMarkTooltip({
+  content,
+  children
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Tooltip, {
+    content,
+    placement: "above",
+    focusTrigger: "always",
+    children
+  });
+}
+var import_jsx_runtime79;
+var init_ProgressBarMarkTooltip = __esm({
+  "node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js"() {
+    "use client";
+    init_Tooltip();
+    import_jsx_runtime79 = __toESM(require_jsx_runtime(), 1);
+  }
+});
+
 // src/client/entry.tsx
 var entry_exports = {};
 __export(entry_exports, {
@@ -62006,7 +62236,7 @@ function withoutUndefined(value, key) {
   return set === void 0 && !COLOR_MODE_KEYS.includes(key) ? {} : set;
 }
 function withoutUnsetComponents(map) {
-  return readEntries(map, (rules) => readEntries(rules, (styles59) => readEntries(styles59, withoutUndefined)));
+  return readEntries(map, (rules) => readEntries(rules, (styles61) => readEntries(styles61, withoutUndefined)));
 }
 function deepMergeComponents(inheritedMap, ownMap) {
   const base = withoutUnsetComponents(inheritedMap);
@@ -62032,14 +62262,14 @@ function deepMergeComponents(inheritedMap, ownMap) {
         ...rules
       };
     } else {
-      for (const [key, styles59] of Object.entries(rules)) {
+      for (const [key, styles61] of Object.entries(rules)) {
         const merged = {
           ...result[component][key],
-          ...styles59
+          ...styles61
         };
         for (const mode of COLOR_MODE_KEYS) {
           const inherited = result[component][key]?.[mode];
-          const own = styles59[mode];
+          const own = styles61[mode];
           if (typeof inherited === "object" && typeof own === "object") {
             merged[mode] = {
               ...inherited,
@@ -63395,8 +63625,8 @@ function omitRootTypeScaleDefaults(resolved, root, authored) {
   }
   const components = {};
   for (const [component, rules] of Object.entries(resolved)) {
-    for (const [key, styles59] of Object.entries(rules)) {
-      const writes = Object.fromEntries(Object.entries(styles59).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
+    for (const [key, styles61] of Object.entries(rules)) {
+      const writes = Object.fromEntries(Object.entries(styles61).filter(([property]) => root[component]?.[key]?.[property] === void 0 || Object.hasOwn(authored?.[component]?.[key] ?? {}, property)));
       if (Object.keys(writes).length > 0) {
         (components[component] ??= {})[key] = writes;
       }
@@ -64527,7 +64757,7 @@ function generateComponentRules(components, parts, {
   darkPageSides: darkPageSides2 = /* @__PURE__ */ new Set()
 } = {}) {
   for (const [component, rules] of Object.entries(components)) {
-    for (const [key, styles59] of Object.entries(rules)) {
+    for (const [key, styles61] of Object.entries(rules)) {
       const emit = (block, selector, location, wrap, withModes) => {
         const props2 = [];
         const nested = [];
@@ -64621,7 +64851,7 @@ ${rule2}
           }
         }
       };
-      emit(styles59, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
+      emit(styles61, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
     }
   }
 }
@@ -65655,7 +65885,7 @@ function writeThemeStyles(theme, id) {
     prose,
     component
   } = generateThemeCSS(theme);
-  const styles59 = [];
+  const styles61 = [];
   if (prose) {
     const proseStyle = document.createElement("style");
     proseStyle.setAttribute(dataAttr("theme-prose"), theme.name);
@@ -65665,7 +65895,7 @@ function writeThemeStyles(theme, id) {
 ${prose}
 }`;
     document.head.appendChild(proseStyle);
-    styles59.push(proseStyle);
+    styles61.push(proseStyle);
   }
   if (component) {
     const compStyle = document.createElement("style");
@@ -65676,9 +65906,9 @@ ${prose}
 ${component}
 }`;
     document.head.appendChild(compStyle);
-    styles59.push(compStyle);
+    styles61.push(compStyle);
   }
-  return styles59;
+  return styles61;
 }
 function rewriteThemeStyles(entry, theme, id) {
   for (const style of entry.styles) {
@@ -67808,7 +68038,7 @@ var cuckoo_default = '/*\n * @generated by `astryx theme build` \u2014 do not ed
 var cuckooFontCss = "@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}";
 
 // src/client/cuckoo.css
-var cuckoo_default2 = '/*\r\n * cuckoo \u7BA1\u7406\u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\r\n * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\r\n * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\r\n */\r\n\r\n.cuckoo-root {\r\n  width: 100%;\r\n  height: 100%;\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\r\n.cuckoo-root > .astryx-app-shell {\r\n  width: 100%;\r\n  height: 100% !important;\r\n  max-height: 100% !important;\r\n  max-width: none;\r\n  overflow: hidden;\r\n}\r\n\r\n.cuckoo-root .astryx-layout {\r\n  width: 100%;\r\n  max-width: none;\r\n}\r\n\r\n/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\r\n.cuckoo-root .astryx-layout-content {\r\n  padding-bottom: var(--spacing-10);\r\n}\r\n\r\n.cuckoo-root .cuckoo-column {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-content-max);\r\n  margin-inline: auto;\r\n  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\r\n     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\r\n  padding-inline: var(--spacing-3);\r\n  box-sizing: border-box;\r\n}\r\n\r\n/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\r\n  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\r\n.cuckoo-root .cuckoo-column .astryx-section {\r\n  box-sizing: border-box;\r\n  width: 100%;\r\n  max-width: 100%;\r\n}\r\n\r\n/* \u54C1\u724C\u5757 */\r\n.cuckoo-root .cuckoo-brand {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent);\r\n  color: var(--color-on-accent);\r\n}\r\n\r\n.cuckoo-root .cuckoo-brand svg {\r\n  width: 60%;\r\n  height: 60%;\r\n}\r\n\r\n/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\r\n.cuckoo-root .cuckoo-aside {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-3);\r\n  margin: 0 var(--spacing-2) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\r\n.cuckoo-root .cuckoo-page-head {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  justify-content: space-between;\r\n  flex-wrap: wrap;\r\n  gap: var(--spacing-4);\r\n  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  min-width: 0;\r\n  max-width: 62ch;\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\r\n.cuckoo-root .cuckoo-live {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  padding: var(--spacing-1) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-full);\r\n  background: var(--cuckoo-surface-raised);\r\n  color: var(--color-text-secondary);\r\n  max-width: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-live .astryx-status-dot {\r\n  flex: none;\r\n}\r\n\r\n/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\r\n.cuckoo-root .cuckoo-rows .astryx-item {\r\n  padding-inline: var(--spacing-2);\r\n}\r\n\r\n.cuckoo-root .cuckoo-rows .astryx-item:hover {\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\r\n.cuckoo-root .cuckoo-section-head {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-3);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  flex: none;\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-provider {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-sample {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\r\n.cuckoo-root .cuckoo-mark {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-mark-plum-bg);\r\n  color: var(--cuckoo-mark-plum-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\r\n  background: var(--cuckoo-mark-bohrium-bg);\r\n  color: var(--cuckoo-mark-bohrium-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\r\n  background: var(--cuckoo-mark-sensenova-bg);\r\n  color: var(--cuckoo-mark-sensenova-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-size="sm"] {\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark svg {\r\n  width: 50%;\r\n  height: 50%;\r\n}\r\n\r\n/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\r\n.cuckoo-root .cuckoo-provider-foot {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--spacing-3);\r\n  padding-top: var(--spacing-4);\r\n  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\r\n}\r\n\r\n/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\r\n.cuckoo-root .cuckoo-arrow {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--spacing-8);\r\n  height: var(--spacing-8);\r\n  flex: none;\r\n  border-radius: var(--radius-full);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r\n}\r\n\r\n.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n  transform: translateX(var(--spacing-1));\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\r\n.cuckoo-root .cuckoo-back {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-top: var(--spacing-1);\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\r\n.cuckoo-root .cuckoo-hero {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-4);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.cuckoo-root .cuckoo-hero-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  flex: 1 1 20rem;\r\n  min-width: 0;\r\n  max-width: 68ch;\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\r\n.cuckoo-root .cuckoo-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\r\n.cuckoo-root .cuckoo-form-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\r\n  gap: var(--spacing-4);\r\n  align-items: end;\r\n}\r\n\r\n.cuckoo-root .cuckoo-form-grid .astryx-text-input,\r\n.cuckoo-root .cuckoo-form-grid > * {\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-field {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-field-max);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat-value {\r\n  font-variant-numeric: tabular-nums;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--cuckoo-line-subtle);\r\n  background: var(--color-background-surface);\r\n  pointer-events: none;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview-lg {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height-lg);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--color-border);\r\n  background: var(--color-background-surface);\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\r\n.cuckoo-root .cuckoo-prompt-area {\r\n  width: 100%;\r\n  max-width: 56rem;\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\r\n.cuckoo-root .cuckoo-row-controls {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n  justify-content: flex-end;\r\n}\r\n\r\n/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\r\n.cuckoo-root .cuckoo-choice-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  align-items: stretch;\r\n}\r\n\r\n/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\r\n.cuckoo-root .cuckoo-provider-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-3);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-wash);\r\n}\r\n\r\n/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\r\n.cuckoo-root .cuckoo-dialog-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\r\n.cuckoo-root button:focus-visible,\r\n.cuckoo-root a:focus-visible,\r\n.cuckoo-root input:focus-visible,\r\n.cuckoo-root textarea:focus-visible,\r\n.cuckoo-root [tabindex]:focus-visible {\r\n  outline: 2px solid var(--focus-outline-color);\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Magpie \u5DF2\u5B89\u88C5\u9875\uFF1A\u63D2\u4EF6\u5757\u5185\u6BCF\u4E2A provider \u4E00\u884C\uFF0C\u8D26\u53F7\u5217\u8868\u53EF\u6298\u53E0\u5C55\u5F00 */\r\n.cuckoo-root .cuckoo-plugin-title {\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-plugin-actions {\r\n  margin-inline-start: auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-magpie-provider {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u8BA2\u9605\u5E02\u573A\u5361\u7247\uFF1A\u7B49\u9AD8\u3001\u7B80\u4ECB\u53EF\u4F38\u5C55\uFF0C\u64CD\u4F5C\u6309\u94AE\u8D34\u5E95\uFF1B\u6574\u5F20\u5361\u7247\u53EF\u70B9\u5F00\u8BE6\u60C5 */\r\n.cuckoo-root .cuckoo-market-card {\r\n  height: 100%;\r\n  cursor: pointer;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-body {\r\n  height: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-title {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-summary {\r\n  flex: 1 1 auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-footer {\r\n  margin-top: auto;\r\n}\r\n\r\n/* \u63D2\u4EF6\u8BE6\u60C5\u5F39\u7A97\u91CC\u7684 README \u539F\u6587\uFF08\u4FDD\u7559\u6362\u884C\uFF0C\u9650\u9AD8\u6EDA\u52A8\uFF09 */\r\n.cuckoo-root .cuckoo-readme {\r\n  white-space: pre-wrap;\r\n  overflow-wrap: anywhere;\r\n  max-height: 36vh;\r\n  overflow: auto;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n    transform: none;\r\n  }\r\n  .cuckoo-root .astryx-clickable-card {\r\n    transition-duration: 1ms;\r\n  }\r\n}\r\n';
+var cuckoo_default2 = '/*\r\n * cuckoo \u7BA1\u7406\u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\r\n * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\r\n * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\r\n */\r\n\r\n.cuckoo-root {\r\n  width: 100%;\r\n  height: 100%;\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\r\n.cuckoo-root > .astryx-app-shell {\r\n  width: 100%;\r\n  height: 100% !important;\r\n  max-height: 100% !important;\r\n  max-width: none;\r\n  overflow: hidden;\r\n}\r\n\r\n.cuckoo-root .astryx-layout {\r\n  width: 100%;\r\n  max-width: none;\r\n}\r\n\r\n/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\r\n.cuckoo-root .astryx-layout-content {\r\n  padding-bottom: var(--spacing-10);\r\n}\r\n\r\n.cuckoo-root .cuckoo-column {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-content-max);\r\n  margin-inline: auto;\r\n  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\r\n     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\r\n  padding-inline: var(--spacing-3);\r\n  box-sizing: border-box;\r\n}\r\n\r\n/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\r\n  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\r\n.cuckoo-root .cuckoo-column .astryx-section {\r\n  box-sizing: border-box;\r\n  width: 100%;\r\n  max-width: 100%;\r\n}\r\n\r\n/* \u54C1\u724C\u5757 */\r\n.cuckoo-root .cuckoo-brand {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent);\r\n  color: var(--color-on-accent);\r\n}\r\n\r\n.cuckoo-root .cuckoo-brand svg {\r\n  width: 60%;\r\n  height: 60%;\r\n}\r\n\r\n/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\r\n.cuckoo-root .cuckoo-aside {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-3);\r\n  margin: 0 var(--spacing-2) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\r\n.cuckoo-root .cuckoo-page-head {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  justify-content: space-between;\r\n  flex-wrap: wrap;\r\n  gap: var(--spacing-4);\r\n  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  min-width: 0;\r\n  max-width: 62ch;\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\r\n.cuckoo-root .cuckoo-live {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  padding: var(--spacing-1) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-full);\r\n  background: var(--cuckoo-surface-raised);\r\n  color: var(--color-text-secondary);\r\n  max-width: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-live .astryx-status-dot {\r\n  flex: none;\r\n}\r\n\r\n/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\r\n.cuckoo-root .cuckoo-rows .astryx-item {\r\n  padding-inline: var(--spacing-2);\r\n}\r\n\r\n.cuckoo-root .cuckoo-rows .astryx-item:hover {\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\r\n.cuckoo-root .cuckoo-section-head {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-3);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  flex: none;\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-provider {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-sample {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\r\n.cuckoo-root .cuckoo-mark {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-mark-plum-bg);\r\n  color: var(--cuckoo-mark-plum-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\r\n  background: var(--cuckoo-mark-bohrium-bg);\r\n  color: var(--cuckoo-mark-bohrium-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\r\n  background: var(--cuckoo-mark-sensenova-bg);\r\n  color: var(--cuckoo-mark-sensenova-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-size="sm"] {\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark svg {\r\n  width: 50%;\r\n  height: 50%;\r\n}\r\n\r\n/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\r\n.cuckoo-root .cuckoo-provider-foot {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--spacing-3);\r\n  padding-top: var(--spacing-4);\r\n  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\r\n}\r\n\r\n/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\r\n.cuckoo-root .cuckoo-arrow {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--spacing-8);\r\n  height: var(--spacing-8);\r\n  flex: none;\r\n  border-radius: var(--radius-full);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r\n}\r\n\r\n.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n  transform: translateX(var(--spacing-1));\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\r\n.cuckoo-root .cuckoo-back {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-top: var(--spacing-1);\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\r\n.cuckoo-root .cuckoo-hero {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-4);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.cuckoo-root .cuckoo-hero-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  flex: 1 1 20rem;\r\n  min-width: 0;\r\n  max-width: 68ch;\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\r\n.cuckoo-root .cuckoo-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\r\n.cuckoo-root .cuckoo-form-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\r\n  gap: var(--spacing-4);\r\n  align-items: end;\r\n}\r\n\r\n.cuckoo-root .cuckoo-form-grid .astryx-text-input,\r\n.cuckoo-root .cuckoo-form-grid > * {\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-field {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-field-max);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat-value {\r\n  font-variant-numeric: tabular-nums;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--cuckoo-line-subtle);\r\n  background: var(--color-background-surface);\r\n  pointer-events: none;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview-lg {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height-lg);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--color-border);\r\n  background: var(--color-background-surface);\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\r\n.cuckoo-root .cuckoo-prompt-area {\r\n  width: 100%;\r\n  max-width: 56rem;\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\r\n.cuckoo-root .cuckoo-row-controls {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n  justify-content: flex-end;\r\n}\r\n\r\n/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\r\n.cuckoo-root .cuckoo-choice-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  align-items: stretch;\r\n}\r\n\r\n/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\r\n.cuckoo-root .cuckoo-provider-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-3);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-wash);\r\n}\r\n\r\n/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\r\n.cuckoo-root .cuckoo-dialog-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\r\n.cuckoo-root button:focus-visible,\r\n.cuckoo-root a:focus-visible,\r\n.cuckoo-root input:focus-visible,\r\n.cuckoo-root textarea:focus-visible,\r\n.cuckoo-root [tabindex]:focus-visible {\r\n  outline: 2px solid var(--focus-outline-color);\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Magpie \u5DF2\u5B89\u88C5\u9875\uFF1A\u63D2\u4EF6\u5757\u5185\u6BCF\u4E2A provider \u4E00\u884C\uFF0C\u8D26\u53F7\u5217\u8868\u53EF\u6298\u53E0\u5C55\u5F00 */\r\n.cuckoo-root .cuckoo-plugin-title {\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-plugin-actions {\r\n  margin-inline-start: auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-magpie-provider {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u4F9B\u5E94\u5546\u8BE6\u60C5\u5F39\u7A97\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u4E00\u5757\uFF0C\u4E0A\u9762\u4E00\u6761\u5206\u9694\u7EBF */\r\n.cuckoo-root .cuckoo-provider-detail-account {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u8BA2\u9605\u5E02\u573A\u5361\u7247\uFF1A\u7B49\u9AD8\u3001\u7B80\u4ECB\u53EF\u4F38\u5C55\uFF0C\u64CD\u4F5C\u6309\u94AE\u8D34\u5E95\uFF1B\u6574\u5F20\u5361\u7247\u53EF\u70B9\u5F00\u8BE6\u60C5 */\r\n.cuckoo-root .cuckoo-market-card {\r\n  height: 100%;\r\n  cursor: pointer;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-body {\r\n  height: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-title {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-summary {\r\n  flex: 1 1 auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-footer {\r\n  margin-top: auto;\r\n}\r\n\r\n/* \u63D2\u4EF6\u8BE6\u60C5\u5F39\u7A97\u91CC\u7684 README \u539F\u6587\uFF08\u4FDD\u7559\u6362\u884C\uFF0C\u9650\u9AD8\u6EDA\u52A8\uFF09 */\r\n.cuckoo-root .cuckoo-readme {\r\n  white-space: pre-wrap;\r\n  overflow-wrap: anywhere;\r\n  max-height: 36vh;\r\n  overflow: auto;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n    transform: none;\r\n  }\r\n  .cuckoo-root .astryx-clickable-card {\r\n    transition-duration: 1ms;\r\n  }\r\n}\r\n';
 
 // src/client/icons.tsx
 var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
@@ -67836,7 +68066,7 @@ function CuckooBirdIcon(props2) {
 }
 
 // src/client/CuckooPage.tsx
-var import_react155 = __toESM(require_react19(), 1);
+var import_react159 = __toESM(require_react19(), 1);
 
 // node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 var import_react71 = __toESM(require_react19(), 1);
@@ -69523,11 +69753,11 @@ function settledOffset(keyframes) {
   if (last == null) {
     return null;
   }
-  const styles59 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
+  const styles61 = Object.keys(last).filter((key) => !KEYFRAME_TIMING.has(key));
   let from = null;
   for (let index = keyframes.length - 2; index >= 0; index -= 1) {
     const frame3 = keyframes[index];
-    if (!styles59.every((key) => isNearEnd(frame3[key], last[key]))) {
+    if (!styles61.every((key) => isNearEnd(frame3[key], last[key]))) {
       break;
     }
     from = frame3.offset ?? index / (keyframes.length - 1);
@@ -69623,7 +69853,7 @@ function presentGlide(element, animation, keyframes, options, scale) {
     return void 0;
   }
   const styled = element;
-  const now3 = () => view2.performance.now();
+  const now4 = () => view2.performance.now();
   const drawnAt2 = (time) => {
     const start = animation.startTime;
     const progress = start == null ? 0 : Math.min(1, Math.max(0, (time - Number(start)) / durationMs));
@@ -69640,14 +69870,14 @@ function presentGlide(element, animation, keyframes, options, scale) {
       y: (from.y + (to.y - from.y) * part) * scale.y
     };
   };
-  let hitTested = drawnAt2(now3());
+  let hitTested = drawnAt2(now4());
   let isEnded = false;
   let isRemoved = false;
   const glide = {};
   presentedGlides.set(element, glide);
   const unregister = registerPresentedOffset(element, {
     // At its end the engine hit-tests the element at its layout again.
-    offset: (time = now3()) => {
+    offset: (time = now4()) => {
       if (isEnded) {
         return {
           x: 0,
@@ -69663,7 +69893,7 @@ function presentGlide(element, animation, keyframes, options, scale) {
     resolve: () => {
       if (!isEnded) {
         writePresentedResolve(styled);
-        hitTested = drawnAt2(now3());
+        hitTested = drawnAt2(now4());
       }
     }
   });
@@ -69695,7 +69925,7 @@ function presentGlide(element, animation, keyframes, options, scale) {
   animation.addEventListener?.("cancel", end);
   return () => {
     if (!isEnded && presentedGlides.get(element) === glide) {
-      hitTested = drawnAt2(now3());
+      hitTested = drawnAt2(now4());
     }
   };
 }
@@ -69714,15 +69944,15 @@ function safeAnimate(element, keyframes, options, change, scale = {
   }
   ours.add(animation);
   const doc = element.ownerDocument;
-  const now3 = doc.timeline?.currentTime;
-  if (now3 != null) {
-    const start = change != null && change.frame === Number(now3) ? change : startFor(doc, Number(now3));
+  const now4 = doc.timeline?.currentTime;
+  if (now4 != null) {
+    const start = change != null && change.frame === Number(now4) ? change : startFor(doc, Number(now4));
     start.last = clockOf(doc);
     if (start.waiting != null) {
-      holdForFirstFrame(animation, Number(now3));
+      holdForFirstFrame(animation, Number(now4));
       start.waiting.add(animation);
     } else {
-      startAt(animation, start.at, Number(now3));
+      startAt(animation, start.at, Number(now4));
     }
   }
   trackRunning(doc, animation);
@@ -69774,9 +70004,9 @@ function startAt(animation, at, frame3) {
 }
 var HOLD_AHEAD_MS = 1e9;
 var holds = sharedWeakMap("motion/animated-layout/holds", 1);
-function holdForFirstFrame(animation, now3) {
+function holdForFirstFrame(animation, now4) {
   const fill = animation.effect?.getTiming?.().fill;
-  const startTime = now3 + HOLD_AHEAD_MS;
+  const startTime = now4 + HOLD_AHEAD_MS;
   holds.set(animation, {
     startTime,
     fill
@@ -69805,8 +70035,8 @@ function startWaiting(doc, start) {
   }
   const timeline = doc.timeline?.currentTime;
   const frame3 = timeline == null ? start.at : Number(timeline);
-  const now3 = clockOf(doc);
-  start.at = now3 - frame3 <= LATE_START_MS ? frame3 : now3;
+  const now4 = clockOf(doc);
+  start.at = now4 - frame3 <= LATE_START_MS ? frame3 : now4;
   for (const animation of waiting) {
     const hold2 = holds.get(animation);
     holds.delete(animation);
@@ -69826,18 +70056,18 @@ function clockOf(doc) {
   return (doc.defaultView?.performance ?? performance).now();
 }
 function startFor(doc, frame3) {
-  const now3 = clockOf(doc);
+  const now4 = clockOf(doc);
   const held3 = changeStarts.get(doc);
   if (held3 != null && (held3.frame === frame3 || held3.waiting != null)) {
-    held3.last = now3;
+    held3.last = now4;
     return held3;
   }
   const view2 = doc.defaultView;
   const isFromRest = typeof view2?.requestAnimationFrame === "function" && !isMotionRunning(doc);
   const start = {
     frame: frame3,
-    at: now3 - frame3 <= LATE_START_MS ? frame3 : now3,
-    last: now3,
+    at: now4 - frame3 <= LATE_START_MS ? frame3 : now4,
+    last: now4,
     waiting: isFromRest ? /* @__PURE__ */ new Set() : null
   };
   changeStarts.set(doc, start);
@@ -69858,15 +70088,15 @@ function beginChange(doc) {
   }
 }
 function layoutStartFor(document2) {
-  const now3 = document2.timeline?.currentTime;
-  return now3 == null ? 0 : startFor(document2, Number(now3)).at;
+  const now4 = document2.timeline?.currentTime;
+  return now4 == null ? 0 : startFor(document2, Number(now4)).at;
 }
 function layoutStartReaderFor(document2) {
-  const now3 = document2.timeline?.currentTime;
-  if (now3 == null) {
+  const now4 = document2.timeline?.currentTime;
+  if (now4 == null) {
     return () => 0;
   }
-  const start = startFor(document2, Number(now3));
+  const start = startFor(document2, Number(now4));
   return () => start.at;
 }
 var ours = sharedWeakSet("motion/animated-layout/ours", 1);
@@ -70212,12 +70442,12 @@ function batchFor(area) {
 }
 function changeStartOf(batch) {
   const doc = batch.area.ownerDocument;
-  const now3 = doc.timeline?.currentTime;
-  if (now3 == null) {
+  const now4 = doc.timeline?.currentTime;
+  if (now4 == null) {
     return void 0;
   }
-  if (batch.start == null || batch.start.frame !== Number(now3)) {
-    batch.start = startFor(doc, Number(now3));
+  if (batch.start == null || batch.start.frame !== Number(now4)) {
+    batch.start = startFor(doc, Number(now4));
   }
   return batch.start;
 }
@@ -70226,8 +70456,8 @@ function changeStartIn(area, doc) {
   if (batch != null) {
     return changeStartOf(batch);
   }
-  const now3 = doc.timeline?.currentTime;
-  return now3 == null ? void 0 : startFor(doc, Number(now3));
+  const now4 = doc.timeline?.currentTime;
+  return now4 == null ? void 0 : startFor(doc, Number(now4));
 }
 function intersects(a, b) {
   return a.width > 0 && a.height > 0 && a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
@@ -70671,10 +70901,10 @@ function rideOn(glide, t, travel2) {
       y: -travel2.y
     };
   }
-  const now3 = glide.offsetAt(t);
+  const now4 = glide.offsetAt(t);
   return {
-    x: now3.x - glide.shownBefore.x,
-    y: now3.y - glide.shownBefore.y
+    x: now4.x - glide.shownBefore.x,
+    y: now4.y - glide.shownBefore.y
   };
 }
 function holdLayoutSwap(handle, element, {
@@ -70899,7 +71129,7 @@ function playLayoutEdge(hold2, current, handle, {
   const towards = (ride) => sign2 * (isInline ? rtl ? -ride.x : ride.x : ride.y);
   const extentAt = (p, ride) => rides ? from + towards(ride) : from + (to - from) * p;
   const clip = (hidden) => pxClip(edge, hidden, rtl);
-  const now3 = () => Number(element.ownerDocument.timeline?.currentTime ?? 0);
+  const now4 = () => Number(element.ownerDocument.timeline?.currentTime ?? 0);
   const changeStart = changeStartIn(areaOf(handle, element), element.ownerDocument);
   const startedAt = () => changeStart?.at ?? 0;
   const durationMs = motion.kind === "glide" ? motion.progress.durationMs : motion.durationMs;
@@ -70917,7 +71147,7 @@ function playLayoutEdge(hold2, current, handle, {
     isCopyMoved: false
   } : void 0;
   const shown = () => {
-    const elapsed = Math.max(0, now3() - startedAt());
+    const elapsed = Math.max(0, now4() - startedAt());
     if (elapsed >= durationMs) {
       return null;
     }
@@ -73450,11 +73680,11 @@ function playRail(snapshot, current, handle, column = null) {
   return {
     end: motion.end,
     shown: () => {
-      const now3 = motion.shown();
-      return now3 == null ? null : {
-        width: now3.extent,
-        labels: labelsAt(now3.progress),
-        collapsed: collapsedAt(now3.progress)
+      const now4 = motion.shown();
+      return now4 == null ? null : {
+        width: now4.extent,
+        labels: labelsAt(now4.progress),
+        collapsed: collapsedAt(now4.progress)
       };
     }
   };
@@ -75629,8 +75859,8 @@ function focusFirstContentControl(container2) {
   }
   return false;
 }
-function surfaceEdgeProps(...styles59) {
-  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles59);
+function surfaceEdgeProps(...styles61) {
+  return props(surfaceEdgeStyles.edgeWithFocusRing, ...styles61);
 }
 var PRESS_SCALE_PROPERTY = "--_astryx-press-scale";
 var anchorHolds = sharedWeakMap("popover/use-popover/anchor-holds", 1);
@@ -77670,7 +77900,7 @@ function edgeAutoscroll(options) {
     immediate = false,
     catchUp = false
   } = options;
-  const now3 = options.now ?? (() => performance.now());
+  const now4 = options.now ?? (() => performance.now());
   let timer = null;
   let base = 0;
   let ticks = 0;
@@ -77688,7 +77918,7 @@ function edgeAutoscroll(options) {
     }
     let count2 = 1;
     if (catchUp && onClock) {
-      const due = Math.floor((now3() - base) / intervalMs);
+      const due = Math.floor((now4() - base) / intervalMs);
       count2 = Math.max(1, Math.min(2, due - ticks));
       ticks = Math.max(ticks + count2, due);
     }
@@ -77705,7 +77935,7 @@ function edgeAutoscroll(options) {
       if (timer != null) {
         return;
       }
-      base = now3();
+      base = now4();
       ticks = 0;
       timer = setInterval(() => tick(true), intervalMs);
       if (immediate) {
@@ -80318,7 +80548,7 @@ function settleTranslation({
     child.style.setProperty("transform", moved.toString());
   });
 }
-function markCrossings(measured, now3) {
+function markCrossings(measured, now4) {
   const {
     near,
     order,
@@ -80331,7 +80561,7 @@ function markCrossings(measured, now3) {
   for (let index = near[0]; index <= near[1]; index++) {
     const key = order[index];
     const from = tops.get(key);
-    const element = now3.get(key);
+    const element = now4.get(key);
     if (from != null && element != null) {
       rows.push({
         element,
@@ -80474,12 +80704,12 @@ function useListLayoutUpdates(listRef, animatedLayout) {
       landLayoutGlideSideways,
       playLayoutChange
     } = calls;
-    const now3 = keyedRows(list);
-    const order = [...now3.keys()];
+    const now4 = keyedRows(list);
+    const order = [...now4.keys()];
     if (order.length === measured.order.length && order.every((key, index) => key === measured.order[index])) {
       return;
     }
-    const current = [...now3.values()];
+    const current = [...now4.values()];
     const staying = new Set(current);
     const places = /* @__PURE__ */ new Map();
     const leaving = [];
@@ -80538,7 +80768,7 @@ function useListLayoutUpdates(listRef, animatedLayout) {
         }
       }
     }
-    markCrossings(measured, now3);
+    markCrossings(measured, now4);
   });
   return measure2;
 }
@@ -81801,6 +82031,14 @@ init_inputStream();
 init_pressFeedback();
 init_selectionLock();
 var waits = /* @__PURE__ */ new Map();
+function lockPressedRow(elements, target) {
+  const held3 = /* @__PURE__ */ new Set();
+  for (const element of elements) {
+    held3.add(element);
+    held3.add(element.closest(`[${PRESSABLE_ATTRIBUTE}]`) ?? element);
+  }
+  return lockSelection(held3, target);
+}
 function holdBox(surface, target) {
   const box = pressBoxAt(target, surface);
   if (box == null) {
@@ -90810,7 +91048,7 @@ var PELICAN_HTML = {
 };
 
 // src/client/MagpieView.tsx
-var import_react154 = __toESM(require_react19(), 1);
+var import_react158 = __toESM(require_react19(), 1);
 
 // node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
 var import_react133 = __toESM(require_react19(), 1);
@@ -93198,15 +93436,15 @@ var SegmentedSelectionMotion = class {
     let opacity = 1;
     const previous = this.carried;
     if (previous != null) {
-      const now3 = this.now();
-      const presented3 = this.presented(previous.box, now3);
+      const now4 = this.now();
+      const presented3 = this.presented(previous.box, now4);
       leaving = {
         x: presented3.center - presented3.width / 2,
         y: previous.box.y,
         width: presented3.width,
         height: previous.box.height
       };
-      opacity = this.animator.get("opacity", now3);
+      opacity = this.animator.get("opacity", now4);
     } else if (from != null) {
       leaving = from;
     }
@@ -96410,8 +96648,2012 @@ function Selector(props2) {
 }
 Selector.displayName = "Selector";
 
-// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
 var import_react153 = __toESM(require_react19(), 1);
+init_stylex();
+init_tokens_stylex();
+init_tokens_stylex();
+
+// node_modules/@astryxdesign/core/dist/Switch/switch.markers.stylex.js
+var switchScope = {
+  x1iwu4tg: "x1iwu4tg",
+  $$css: true
+};
+var switchFocusInput = {
+  x7rrw3w: "x7rrw3w",
+  $$css: true
+};
+
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
+init_themeProps();
+init_useAnnounce();
+init_useMergedRefs();
+init_usePressFeedback();
+init_useComponentTranslator();
+
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Switch/Switch.generated.js
+var english27 = {
+  "@astryx.switch.loading": "Loading"
+};
+var Switch_generated_default = english27;
+
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
+init_reducedMotion_stylex2();
+init_reducedMotion_stylex2();
+init_interactionOverlay_stylex();
+init_interactionOverlay_stylex();
+init_pressHoldsDrag_stylex();
+
+// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+var import_react152 = __toESM(require_react19(), 1);
+init_GestureHost();
+init_isRtlElement();
+init_useIsomorphicLayoutEffect();
+init_animator();
+init_spring();
+init_gestures();
+
+// node_modules/@astryxdesign/core/dist/motion/uikit/switch.js
+init_roles();
+init_springs();
+var switchControl = {
+  /**
+   * The control's size (width × height): the track.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, `UISwitch` frame 63 × 28 (intrinsic 61 × 28), track view
+   *   63 × 28 with corner radius 14, Oct 23 2026
+   */
+  trackSize: [63, 28],
+  /**
+   * The thumb at rest (width × height), inset equally from the track's top,
+   * bottom and nearer end; it never changes size between off and on.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, `_UILiquidLensView` frame 37 × 24 at x 2 (off) and
+   *   x 24 (on) inside the 63 × 28 track, Oct 23 2026
+   */
+  thumbSize: [37, 24],
+  /**
+   * The thumb lifted under a finger (width × height). The lens grows about
+   * its own center, past the track, and holds this size while the finger
+   * stays down.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, lens bounds settled at 58 × 38.33 during a 1 s hold
+   *   (center unmoved), Oct 23 2026
+   */
+  liftedThumbSize: [58, 38.333],
+  /**
+   * The lift: the thumb growing to `liftedThumbSize` while its white fill
+   * fades out and the clear glass fades in (one spring drives all three).
+   * Starts with the touch outside a scroll view, after its content delay
+   * inside one. UISwitch keeps it under Reduce Motion; core's Switch does not
+   * lift then.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, per-frame lens bounds during a 1 s hold fitted with one
+   *   spring for width and height (rms 0.29 pt; the fill's and the glass's
+   *   opacity overshoot by the same 13 %; the lens's settings read on a tap
+   *   say damping 0.625, response 0.27, whose 8 % overshoot is short of the
+   *   frames' 12 %), Oct 23 2026
+   */
+  lift: {
+    response: 0.23,
+    dampingRatio: 0.55
+  },
+  /**
+   * The settle after the finger lifts: the lens shrinking back to
+   * `thumbSize` while the white fill returns over the glass.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, the lens's spring settings read on a tap (damping 0.7,
+   *   response 0.5); per-frame lens bounds after the lift of a 1 s hold fit
+   *   one spring at 0.49 / 0.70 (rms 0.065 pt; the opacities undershoot by
+   *   the same 4.5 %), Oct 23 2026
+   */
+  settle: {
+    response: 0.5,
+    dampingRatio: 0.7
+  },
+  /**
+   * The settle never starts sooner than this after the lift began, so a
+   * quick tap still shows the lifted lens, in ms.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, a 50 ms tap: the lift→settle hand-off fitted at 235 ms
+   *   after the lift began (rms 0.33 pt), Oct 23 2026
+   * @measure M-SW07
+   */
+  minimumLiftMs: 235,
+  /**
+   * The thumb travelling to the committed end after a release or a
+   * programmatic change. It starts from the thumb's own velocity.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, the lens's position behavior read on a tap (damping 1,
+   *   response 0.3); the lens center after a 50 ms tap and after a 1 s hold
+   *   fits one spring at 0.31 / 1 (rms 0.11 pt), Oct 23 2026; the springs
+   *   table's `SWITCH_THUMB_MOVE_SPRING` holds the one value
+   */
+  travel: SWITCH_THUMB_MOVE_SPRING,
+  /**
+   * During a drag the thumb chases the finger: each move retargets this
+   * spring at the finger's position, rubber-banded past either end.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, a 4 s drag off → on → past both ends: the lens center
+   *   simulated as this spring chasing the rubber-banded finger fits every
+   *   frame (rms 0.21 pt), Oct 23 2026
+   */
+  tracking: {
+    response: 0.36,
+    dampingRatio: 1
+  },
+  /**
+   * The drag's rubber band past either end: UIScrollView's
+   * `(1 − 1 ÷ (x·c ÷ d + 1))·d`. The coefficient c and the dimension d are in
+   * pt for the 28 pt control. Scale d with the track height.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, the same drag fit: c 0.55, d 11.75–12 pt, the
+   *   translation measured from where the finger landed, Oct 23 2026
+   */
+  rubberBand: {
+    coefficient: 0.55,
+    dimension: 12
+  },
+  /**
+   * A drag flips the switch by the finger, not the thumb. Once the finger is
+   * this far from where it landed, toward the other end, the switch shows
+   * the other side. The distance is the track width minus the thumb width
+   * (63 − 37 pt). Back past where it landed, the starting side shows again.
+   * Flips happen on touch events only, so a fast swipe flips on the lift.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, `UISwitchModernVisualElement` ivars per frame and the
+   *   "SwitchWellPosition" springs during 1 pt-step drags: the same 26 pt for
+   *   presses at x 8, 20.5 and 45, with and without a 400 ms hold, mirrored
+   *   on an on switch; flipping back at the press point, Oct 23 2026
+   */
+  flipDistance: 26,
+  /**
+   * The track color turning on: the well image sliding in on a critically
+   * damped spring, starting when the switch flips (the lift of a tap).
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, `CASpringAnimation` "SwitchWellPosition" read: mass 1,
+   *   stiffness 85.377, damping 18.480 (response 0.68 s), Oct 23 2026
+   */
+  wellOn: {
+    mass: 1,
+    stiffness: 85.37720070146501,
+    damping: 18.47995678582231
+  },
+  /**
+   * The track color turning off: the same well sliding back, faster.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, `CASpringAnimation` "SwitchWellPosition" read: mass 1,
+   *   stiffness 246.740, damping 31.416 (response 0.40 s), Oct 23 2026
+   */
+  wellOff: {
+    mass: 1,
+    stiffness: 246.74011002723395,
+    damping: 31.41592653589793
+  },
+  /**
+   * The lifted lens's drop shadow: y offset and radius in pt, then black
+   * alpha; none at rest.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, the lens layer's presented `shadowOffset` (0, 7),
+   *   `shadowRadius` 3, `shadowOpacity` 0.12 once lifted, 0 at rest,
+   *   Oct 23 2026
+   */
+  liftedShadow: [7, 3, 0.12],
+  /**
+   * UISwitch plays no haptic on a tap, a hold or a drag.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, every `UIFeedbackGenerator` entry point hooked: no call
+   *   on tap, hold, drag or flip, Oct 23 2026
+   */
+  haptic: "none"
+};
+function registerSwitchTable() {
+  registerMotionTable("switchControl", switchControl, {
+    roles: ["lift", "settle", "travel", "tracking", "wellOn", "wellOff", "minimumLiftMs"]
+  });
+}
+
+// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+init_resolveMotion();
+init_touchPresentation();
+init_browserClickWait();
+init_clickGuard();
+
+// node_modules/@astryxdesign/core/dist/Switch/switchTouch.js
+init_rubberBand();
+var [UIKIT_TRACK_WIDTH, UIKIT_TRACK_HEIGHT] = switchControl.trackSize;
+var [UIKIT_THUMB_WIDTH, UIKIT_THUMB_HEIGHT] = switchControl.thumbSize;
+var [LIFTED_WIDTH, LIFTED_HEIGHT] = switchControl.liftedThumbSize;
+function switchTouchGeometry(trackWidth, trackHeight, thumb) {
+  const thumbHeight = thumb?.height ?? trackHeight * UIKIT_THUMB_HEIGHT / UIKIT_TRACK_HEIGHT;
+  const thumbWidth = thumb?.width ?? trackWidth * UIKIT_THUMB_WIDTH / UIKIT_TRACK_WIDTH;
+  const inset = Math.max(0, (trackHeight - thumbHeight) / 2);
+  const liftScale = Math.max(1, Math.min(LIFTED_WIDTH / UIKIT_THUMB_WIDTH, LIFTED_HEIGHT / UIKIT_THUMB_HEIGHT, thumbWidth > 0 ? 1 + inset / thumbWidth : 1, thumbHeight > 0 ? 1 + inset / thumbHeight : 1));
+  const liftGrowth = thumbWidth * (liftScale - 1) / 2;
+  return {
+    trackWidth,
+    trackHeight,
+    thumbWidth,
+    thumbHeight,
+    inset,
+    travel: Math.max(0, trackWidth - thumbWidth - 2 * inset),
+    liftScaleX: liftScale,
+    liftScaleY: liftScale,
+    rubberBandDimension: Math.max(0, Math.min(switchControl.rubberBand.dimension * trackHeight / UIKIT_TRACK_HEIGHT, inset - liftGrowth)),
+    flipDistance: Math.max(0, trackWidth - thumbWidth)
+  };
+}
+function dragTarget(start, translation, geometry) {
+  const {
+    travel: travel2,
+    rubberBandDimension
+  } = geometry;
+  const coefficient = switchControl.rubberBand.coefficient;
+  const raw = rubberBandUnclamp(start, 0, travel2, rubberBandDimension, coefficient) + translation;
+  return rubberBandClamp(raw, 0, travel2, rubberBandDimension, coefficient);
+}
+function startFlip(isOn) {
+  return {
+    startedOn: isOn,
+    isVisuallyOn: isOn,
+    isArmed: false,
+    didFlip: false
+  };
+}
+function stepFlip(flip, translation, geometry) {
+  const toward = flip.startedOn ? -translation : translation;
+  if (flip.isVisuallyOn !== flip.startedOn) {
+    return toward < 0 ? {
+      ...flip,
+      isVisuallyOn: flip.startedOn,
+      isArmed: false
+    } : flip;
+  }
+  const isPast = toward >= geometry.flipDistance;
+  if (flip.isArmed && isPast) {
+    return {
+      ...flip,
+      isVisuallyOn: !flip.startedOn,
+      isArmed: false,
+      didFlip: true
+    };
+  }
+  return isPast === flip.isArmed ? flip : {
+    ...flip,
+    isArmed: isPast
+  };
+}
+function commitOnRelease(flip, isOn) {
+  return flip?.didFlip === true ? flip.isVisuallyOn : !isOn;
+}
+function settleTime2(releaseTime, liftTime, minimumLiftMs = switchControl.minimumLiftMs) {
+  return Math.max(releaseTime, liftTime + minimumLiftMs);
+}
+
+// node_modules/@astryxdesign/core/dist/Switch/switchFill.js
+function sameTrackState(a, b) {
+  if (a === b) {
+    return true;
+  }
+  if (a == null || b == null || a.className !== b.className) {
+    return false;
+  }
+  const names = Object.keys(a.attributes);
+  return names.length === Object.keys(b.attributes).length && names.every((name2) => a.attributes[name2] === b.attributes[name2]);
+}
+function trackStateOf(props2) {
+  const attributes = {};
+  let className = "";
+  for (const [name2, value] of Object.entries(props2)) {
+    if (name2 === "className" && typeof value === "string") {
+      className = value;
+    } else if (name2.startsWith("data-") && value != null) {
+      attributes[name2] = String(value);
+    }
+  }
+  return {
+    className,
+    attributes
+  };
+}
+function stateOf(element) {
+  const attributes = {};
+  for (const attribute of Array.from(element.attributes)) {
+    if (attribute.name.startsWith("data-")) {
+      attributes[attribute.name] = attribute.value;
+    }
+  }
+  return {
+    className: element.className,
+    attributes
+  };
+}
+function readInState(element, state4, read) {
+  const names = new Set(Object.keys(state4.attributes));
+  for (const attribute of Array.from(element.attributes)) {
+    if (attribute.name.startsWith("data-")) {
+      names.add(attribute.name);
+    }
+  }
+  const savedClass = element.className;
+  const saved = /* @__PURE__ */ new Map();
+  for (const name2 of names) {
+    saved.set(name2, element.getAttribute(name2));
+  }
+  const apply3 = (className, valueOf) => {
+    element.className = className;
+    for (const name2 of names) {
+      const value = valueOf(name2);
+      if (value == null) {
+        element.removeAttribute(name2);
+      } else {
+        element.setAttribute(name2, value);
+      }
+    }
+  };
+  apply3(state4.className, (name2) => state4.attributes[name2] ?? null);
+  try {
+    return read(element);
+  } finally {
+    apply3(savedClass, (name2) => saved.get(name2) ?? null);
+  }
+}
+function readFillOf(track, state4) {
+  return readInState(track, state4, (element) => getComputedStyle(element).backgroundColor);
+}
+
+// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+var FADE_FILL = "--_switch-fade-fill";
+var BASE_FILL = "background-color";
+var TRAVEL = switchControl.travel;
+var TRACKING = switchControl.tracking;
+var PAN_HYSTERESIS = UIKIT_GESTURES.pan.hysteresis.value;
+function now3() {
+  return typeof performance === "undefined" ? Date.now() : performance.now();
+}
+function liftThenSettle({
+  from,
+  velocity,
+  lifted,
+  rest,
+  holdSeconds,
+  threshold,
+  lift,
+  settle
+}) {
+  const hold2 = Math.max(0, holdSeconds);
+  const first = solveSpring(toSpring(lift), {
+    from,
+    to: lifted,
+    velocity
+  });
+  const second = solveSpring(toSpring(settle), {
+    from: first.value(hold2),
+    to: rest,
+    velocity: first.velocity(hold2)
+  });
+  return {
+    duration: hold2 + second.settleTime(threshold),
+    at: (t) => t < hold2 ? first.value(t) : second.value(t - hold2),
+    velocity: (t) => t < hold2 ? first.velocity(t) : second.velocity(t - hold2)
+  };
+}
+var SwitchTouchController = class {
+  elements = null;
+  /** Whether `geometry` holds the rendered boxes since the last attach. */
+  isGeometryMeasured = false;
+  /** The thumb's default diameter in each state, for the first change. */
+  defaultThumb = null;
+  /**
+   * The track's and the thumb's states when the switch attached. The first
+   * value change reads the theme's thumb size in them (attachedThumbSize).
+   */
+  attachedStates = null;
+  isInteractive = true;
+  /** The side the visuals show or head to. */
+  /** +1 left-to-right, −1 right-to-left; null until read after an attach. */
+  writingDirection = null;
+  thumb = null;
+  /** The fade layer: its opacity is how far the visuals are from the value. */
+  fade = null;
+  /** The lifted shadow: the thumb's `::after`, faded in with the lift. */
+  shadow = null;
+  /** When the thumb lifted (document timeline, ms); null while at rest. */
+  liftTime = null;
+  /** When the running settle leaves the lift (settleTime), ms. */
+  settleAt = null;
+  otherTrack = null;
+  /**
+   * A change landed mid-fade, and the fade already heads to it. The track's
+   * own fill stays the previous value's (inline) until the fade lands. So the
+   * change's frame builds no curve and repaints nothing. `baseHold` counts
+   * holds, so a settled one ignores its late landing.
+   */
+  baseHeld = false;
+  baseHold = 0;
+  detachers = [];
+  /** When the press began (document timeline, ms); null with no press. */
+  pressTime = null;
+  /** The thumb's offset when the current finger landed. */
+  downOffset = 0;
+  drag = null;
+  /** The finger's last travel along x, for a lift that reports none. */
+  lastTravel = 0;
+  /**
+   * The press and the pan both report every touch event; the first report
+   * takes the step and this skips the second (cleared after the event).
+   */
+  isStepping = false;
+  /** The current touch already ended in a release. */
+  released = false;
+  /**
+   * Reduced motion: a release changed the value. The thumb's travel waits for
+   * the value to commit, so its one cross-fade lands in the new frame.
+   */
+  pendingTravel = false;
+  /** Passive: a finger is down on the switch. */
+  isTracking = false;
+  /** Which presentation the switch has: the touch one, or its own. */
+  presentation = "touch";
+  /** Passive: a lift is waiting for the browser's own click; this ends it. */
+  endBrowserClickWait = null;
+  reconcileTimer = null;
+  constructor(isOn, geometry) {
+    this.isOn = isOn;
+    this.isVisuallyOn = isOn;
+    this.geometry = geometry;
+  }
+  get isAttached() {
+    return this.elements != null;
+  }
+  attach(elements, presentation) {
+    this.detach();
+    this.elements = elements;
+    this.presentation = presentation;
+    this.isGeometryMeasured = false;
+    this.writingDirection = null;
+    this.isVisuallyOn = this.isOn;
+    const host = getGestureHost(elements.surface.ownerDocument);
+    if (presentation === "pointer") {
+      this.detachers = this.attachPassive(host, elements);
+      return;
+    }
+    registerSwitchTable();
+    this.attachedStates = {
+      track: stateOf(elements.track),
+      thumb: stateOf(elements.thumb)
+    };
+    this.thumb = createMotionEngine(elements.thumb);
+    this.fade = createMotionEngine(elements.track, {
+      pseudoElement: "::after",
+      initial: {
+        opacity: 0
+      },
+      base: {
+        opacity: 0
+      }
+    });
+    this.fade.set({
+      opacity: 0
+    }, {
+      promote: false
+    });
+    this.shadow = createMotionEngine(elements.thumb, {
+      pseudoElement: "::after",
+      initial: {
+        opacity: 0
+      },
+      base: {
+        opacity: 0
+      }
+    });
+    this.shadow.set({
+      opacity: 0
+    }, {
+      promote: false
+    });
+    this.detachers = this.attachPassive(host, elements);
+  }
+  /**
+   * Passive: UIControl's tracking, which never blocks a scroll. The press
+   * begins with the touch, or with the first horizontal move a pan would
+   * begin on. Inside a scroller the touch waits for the content delay. Every
+   * move steps the flip rule, and the release commits. A touch the browser
+   * takes for its scroll yields with no toggle.
+   */
+  attachPassive(host, elements) {
+    const {
+      surface
+    } = elements;
+    const tracker = createPressTracker({
+      view: surface,
+      getBounds: () => surface.getBoundingClientRect(),
+      isEnabled: () => this.isInteractive,
+      isBraking: () => host.isScrollBraking(surface),
+      // A held finger selects no text beside the switch.
+      selectionLock: lockPressedRow,
+      // A held switch opens no menu (UISwitch shows none).
+      holdsContextMenu: () => this.pressTime != null,
+      onControlEvent: (event, touch) => this.onControlEvent(event, touch),
+      onHighlightChange: (isHighlighted) => {
+        if (isHighlighted && this.isTracking && this.pressTime == null) {
+          this.pressBegan(now3());
+        }
+      }
+    });
+    return [host.attachConsumer(surface, tracker), () => tracker.dispose()];
+  }
+  /** Undo everything: listeners, timers, animations and inline styles. */
+  detach() {
+    for (const detach of this.detachers) {
+      detach();
+    }
+    this.detachers = [];
+    this.clearTimers();
+    for (const animator of [this.thumb, this.fade, this.shadow]) {
+      const element = animator?.element;
+      animator?.dispose();
+      if (element != null) {
+        for (const property of ["translate", "scale", "opacity"]) {
+          element.style.removeProperty(property);
+        }
+      }
+    }
+    this.elements?.track.style.removeProperty(FADE_FILL);
+    this.elements?.track.style.removeProperty(BASE_FILL);
+    this.baseHeld = false;
+    this.baseHold++;
+    this.thumb = this.fade = this.shadow = null;
+    this.liftTime = null;
+    this.elements = null;
+    this.pressTime = null;
+    this.drag = null;
+    this.isTracking = false;
+  }
+  setInteractive(isInteractive) {
+    this.isInteractive = isInteractive;
+    if (!isInteractive && this.pressTime != null) {
+      this.abandon(now3());
+    }
+  }
+  /** The track's other state, re-rendered with each value. */
+  setOtherTrack(otherTrack) {
+    const previous = this.otherTrack;
+    this.otherTrack = otherTrack;
+    if (this.baseHeld && !sameTrackState(previous, otherTrack)) {
+      this.landBase(now3());
+    }
+  }
+  setDefaultThumb(thumb) {
+    this.defaultThumb = thumb;
+  }
+  /** +1 left-to-right, −1 right-to-left, read at its first use. */
+  get direction() {
+    this.writingDirection ??= isRtlElement(this.elements?.surface ?? null) ? -1 : 1;
+    return this.writingDirection;
+  }
+  /**
+   * The thumb's diameter a theme sets for the state the switch attached in
+   * (`--_switch-thumb-width`), or null where the theme sets none. The track
+   * and the thumb are read in those states and put back in the same task, so
+   * nothing paints between.
+   */
+  attachedThumbSize() {
+    const elements = this.elements;
+    const states = this.attachedStates;
+    if (elements == null || states == null) {
+      return null;
+    }
+    const value = readInState(elements.track, states.track, () => readInState(elements.thumb, states.thumb, (thumb) => getComputedStyle(thumb).getPropertyValue("--_switch-thumb-width")));
+    const themed = /^\s*(\d*\.?\d+)px\s*$/.exec(value);
+    return themed ? Number(themed[1]) : null;
+  }
+  setGeometry(geometry) {
+    this.geometry = geometry;
+    this.isGeometryMeasured = false;
+    this.thumb?.set({
+      x: 0,
+      scaleX: 1,
+      scaleY: 1
+    }, {
+      promote: false
+    });
+  }
+  /**
+   * The thumb geometry from the rendered boxes. The track's box lets a theme
+   * resize the track. The thumb's box is the circle of the current value. It
+   * rests by insets from the track's padding box, so padding does not move it.
+   */
+  measureGeometry() {
+    const track = this.elements?.track;
+    const thumb = this.elements?.thumb;
+    if (track == null) {
+      return;
+    }
+    const box = track.getBoundingClientRect();
+    const trackWidth = box.width - 2 * track.clientLeft;
+    const trackHeight = box.height - 2 * track.clientTop;
+    if (trackWidth <= 0 || trackHeight <= 0) {
+      return;
+    }
+    this.isGeometryMeasured = true;
+    const style = thumb == null ? null : getComputedStyle(thumb);
+    const thumbWidth = style == null ? NaN : parseFloat(style.width);
+    const thumbHeight = style == null ? NaN : parseFloat(style.height);
+    this.geometry = switchTouchGeometry(trackWidth, trackHeight, thumbWidth > 0 && thumbHeight > 0 ? {
+      width: thumbWidth,
+      height: thumbHeight
+    } : void 0);
+  }
+  /**
+   * The rendered value changed. The CSS has already moved the thumb's
+   * resting place. So the thumb's delta is rebased first, and nothing moves on
+   * screen. Then the visuals head for the new value.
+   */
+  setValue(isOn) {
+    if (isOn === this.isOn) {
+      return;
+    }
+    const previous = this.isOn;
+    this.isOn = isOn;
+    const thumb = this.thumb;
+    if (thumb == null) {
+      this.isVisuallyOn = isOn;
+      return;
+    }
+    const time = now3();
+    let measured = null;
+    if (!this.isGeometryMeasured && this.defaultThumb != null) {
+      this.measureGeometry();
+      measured = this.geometry;
+      const size = this.attachedThumbSize() ?? this.defaultThumb[previous ? "on" : "off"];
+      this.geometry = switchTouchGeometry(measured.trackWidth, measured.trackHeight, {
+        width: size,
+        height: size
+      });
+    }
+    const springs2 = thumb.reducedMotion() === "off";
+    thumb.rebase({
+      x: this.direction * (this.rest(previous) - this.rest(isOn))
+    }, springs2 ? {
+      towards: {
+        x: this.toX(this.rest(isOn))
+      }
+    } : {});
+    const before = this.geometry;
+    if (measured == null) {
+      this.measureGeometry();
+    } else {
+      this.geometry = measured;
+    }
+    if (springs2) {
+      this.rescaleThumb(before, this.geometry, time);
+    }
+    const fade = this.fade;
+    if (fade != null) {
+      this.landBase(time);
+      if (this.isVisuallyOn !== isOn || !this.holdBase()) {
+        this.swapFade(time);
+      }
+    }
+    const wasDragging = this.drag != null && !this.released;
+    if (wasDragging) {
+      this.drag = null;
+      this.released = true;
+      this.pressEnded();
+    }
+    if (springs2 || wasDragging || this.pendingTravel || this.isVisuallyOn !== isOn) {
+      const touchRelease = this.pendingTravel;
+      this.pendingTravel = false;
+      this.showSide(isOn, time, thumb.getVelocity("x", time), touchRelease);
+    }
+  }
+  // --- Touches ---------------------------------------------------------------
+  touchDown(time) {
+    this.measureGeometry();
+    this.landBase(time);
+    this.released = false;
+    this.pendingTravel = false;
+    this.drag = null;
+    this.lastTravel = 0;
+    this.downOffset = this.offsetAt(time);
+  }
+  /** Passive: a mouse, a pen or a finger on the switch, UIControl's events. */
+  onControlEvent(event, touch) {
+    const travel2 = touch.x - touch.startX;
+    const time = now3();
+    switch (event) {
+      case "touchDown":
+        this.isTracking = true;
+        this.touchDown(time);
+        return;
+      case "touchDragInside":
+      case "touchDragOutside":
+        if (this.released || !this.isInteractive) {
+          return;
+        }
+        if (this.pressTime == null) {
+          if (Math.abs(travel2) < PAN_HYSTERESIS) {
+            return;
+          }
+          this.pressBegan(time);
+        }
+        this.move(time, travel2);
+        return;
+      case "touchUpInside":
+      case "touchUpOutside":
+        this.isTracking = false;
+        if (this.released || !this.isInteractive) {
+          return;
+        }
+        this.move(time, travel2);
+        if (this.drag?.flip.didFlip !== true && event === "touchUpInside") {
+          this.release(time, {
+            byBrowserClick: true,
+            clicksIfNoBrowserClick: touch.pointerType === "touch"
+          });
+          return;
+        }
+        if (touch.pointerType !== "touch" && (event === "touchUpOutside" || this.drag?.flip.didFlip !== true)) {
+          this.released = true;
+          this.abandon(time);
+          return;
+        }
+        if (this.elements != null) {
+          armClickGuard(this.elements.input.ownerDocument);
+        }
+        this.release(time);
+        return;
+      case "touchCancel":
+        this.isTracking = false;
+        if (!this.released) {
+          this.released = true;
+          this.abandon(time);
+        }
+        return;
+      case "touchDragEnter":
+      case "touchDragExit":
+        return;
+    }
+  }
+  /**
+   * One touch event of a held or dragged switch. It retargets the thumb at the
+   * finger (one style write) and steps the flip rule.
+   */
+  move(time, travel2) {
+    const thumb = this.thumb;
+    if (this.isStepping) {
+      return;
+    }
+    this.isStepping = true;
+    queueMicrotask(() => {
+      this.isStepping = false;
+    });
+    const x = this.direction * (travel2 ?? this.lastTravel);
+    this.lastTravel = travel2 ?? this.lastTravel;
+    const drag = this.drag ??= {
+      start: this.downOffset,
+      flip: startFlip(this.isOn)
+    };
+    if (thumb != null) {
+      const target = this.toX(dragTarget(drag.start, x, this.geometry));
+      if (thumb.reducedMotion() === "off") {
+        thumb.animate({
+          x: target
+        }, {
+          spring: TRACKING
+        });
+      } else {
+        thumb.set({
+          x: target
+        });
+      }
+    }
+    drag.flip = stepFlip(drag.flip, x, this.geometry);
+    if (drag.flip.isVisuallyOn !== this.isVisuallyOn) {
+      this.showWell(drag.flip.isVisuallyOn, time);
+    }
+  }
+  /**
+   * The finger lifted after a tap, a hold or a drag. `byBrowserClick`: the
+   * browser's own click activates the input, and the switch clicks it only
+   * if that click never comes.
+   */
+  release(time, {
+    byBrowserClick = false,
+    clicksIfNoBrowserClick = true
+  } = {}) {
+    if (this.released) {
+      return;
+    }
+    this.released = true;
+    this.clearTimers();
+    const commit = commitOnRelease(this.drag?.flip ?? null, this.isOn);
+    this.drag = null;
+    if (this.pressTime == null) {
+      this.pressBegan(time);
+    }
+    if (commit !== this.isOn && this.thumb != null && this.thumb.reducedMotion({
+      touchRelease: true
+    }) !== "off") {
+      this.pendingTravel = true;
+      this.showWell(commit, time, true);
+    } else {
+      this.showSide(commit, time, void 0, true);
+    }
+    this.pressEnded(time, true);
+    const surface = this.elements?.surface;
+    if (byBrowserClick && surface != null) {
+      this.endBrowserClickWait = awaitBrowserClick(surface, {
+        onClicked: () => {
+          this.endBrowserClickWait = null;
+          this.scheduleReconcile();
+        },
+        onNoClick: () => {
+          this.endBrowserClickWait = null;
+          if (clicksIfNoBrowserClick && commit !== this.isOn) {
+            this.clickInput();
+          }
+          this.scheduleReconcile();
+        }
+      });
+      return;
+    }
+    if (commit !== this.isOn) {
+      this.clickInput();
+    }
+    this.scheduleReconcile();
+  }
+  /**
+   * The switch's own click on its input. The shared click guard then swallows
+   * the browser's late click for the same lift, so the switch toggles once.
+   */
+  clickInput() {
+    const input = this.elements?.input;
+    if (input != null) {
+      clickForLift(input);
+    }
+  }
+  /** If the owner kept the old value, the visuals go back to it. */
+  scheduleReconcile() {
+    if (this.reconcileTimer != null) {
+      clearTimeout(this.reconcileTimer);
+    }
+    this.reconcileTimer = setTimeout(() => {
+      this.reconcileTimer = null;
+      if (this.drag == null && this.isVisuallyOn !== this.isOn) {
+        this.pendingTravel = false;
+        this.showSide(this.isOn, now3(), void 0, true);
+      }
+    }, 0);
+  }
+  /** The touch ended without a release (cancelled, or the switch turned off). */
+  abandon(time) {
+    this.drag = null;
+    this.showSide(this.isOn, time, void 0, true);
+    this.pressEnded(time, true);
+  }
+  // --- Visuals ---------------------------------------------------------------
+  rest(isOn) {
+    return isOn ? this.geometry.travel : 0;
+  }
+  /** The animator's x for a thumb offset, relative to its CSS place. */
+  toX(offset) {
+    return this.direction * (offset - this.rest(this.isOn));
+  }
+  /** The thumb's offset on screen at `time`, from the curve. */
+  offsetAt(time) {
+    const x = this.thumb?.get("x", time) ?? 0;
+    return this.rest(this.isOn) + this.direction * x;
+  }
+  showWell(isOn, time, touchRelease = false) {
+    this.isVisuallyOn = isOn;
+    this.paintFade();
+    this.animateFade(time, void 0, touchRelease);
+  }
+  /**
+   * The fade layer heads for the visuals, on UIKit's well springs (on:
+   * 0.68 s, off: 0.40 s). It is clear when they show the value. It is opaque,
+   * the other fill, when they show the other side.
+   */
+  animateFade(time, velocity, touchRelease = false) {
+    this.fade?.animate({
+      opacity: this.isVisuallyOn === this.isOn ? 0 : 1
+    }, {
+      spring: this.isVisuallyOn ? switchControl.wellOn : switchControl.wellOff,
+      velocity: velocity == null ? void 0 : {
+        opacity: velocity
+      }
+    }, {
+      touchRelease
+    });
+  }
+  /**
+   * The track now shows the new value's fill. The fade layer swaps to the
+   * other fill and to the complement of its opacity, so nothing changes on
+   * screen. It keeps heading where the visuals head, on the running clock.
+   */
+  swapFade(time) {
+    const fade = this.fade;
+    if (fade == null) {
+      return;
+    }
+    const opacity = fade.get("opacity", time);
+    const fadeVelocity = fade.getVelocity("opacity", time);
+    this.paintFade();
+    fade.rebase({
+      opacity: 1 - 2 * opacity
+    });
+    this.animateFade(time, -fadeVelocity);
+  }
+  /**
+   * Holds the track's own fill at the previous value's (the other state's,
+   * now) until the fade lands. False when there is nothing to read it from.
+   */
+  holdBase() {
+    const track = this.elements?.track;
+    const fade = this.fade;
+    if (track == null || fade == null || this.otherTrack == null) {
+      return false;
+    }
+    track.style.setProperty(BASE_FILL, readFillOf(track, this.otherTrack));
+    this.baseHeld = true;
+    const hold2 = ++this.baseHold;
+    void fade.atRest(["opacity"]).then(() => {
+      if (hold2 === this.baseHold) {
+        this.landBase(now3());
+      }
+    });
+    return true;
+  }
+  /**
+   * Ends a held fill: the track shows its value's fill again and the fade
+   * layer swaps under it. Once the fade has landed, the layer is opaque and
+   * nothing changes on screen. Called early, by a new touch, value or other
+   * state, the swap keeps the picture where it is.
+   */
+  landBase(time) {
+    if (!this.baseHeld) {
+      return;
+    }
+    this.baseHeld = false;
+    this.baseHold++;
+    this.elements?.track.style.removeProperty(BASE_FILL);
+    this.swapFade(time);
+  }
+  /** The fade layer's colour: the track's fill in its other state. */
+  paintFade() {
+    const track = this.elements?.track;
+    if (track == null || this.fade == null || this.otherTrack == null) {
+      return;
+    }
+    track.style.setProperty(FADE_FILL, readFillOf(track, this.otherTrack));
+  }
+  /** Track color and thumb head for one side. */
+  showSide(isOn, time, velocity, touchRelease = false) {
+    if (isOn !== this.isVisuallyOn) {
+      this.showWell(isOn, time, touchRelease);
+    }
+    this.thumb?.animate({
+      x: this.toX(this.rest(isOn))
+    }, {
+      spring: TRAVEL,
+      velocity: velocity == null ? void 0 : {
+        x: velocity
+      }
+    }, {
+      touchRelease
+    });
+  }
+  /** The press began: the switch holds the touch and the thumb lifts. */
+  pressBegan(time) {
+    this.pressTime = time;
+    this.lift(time);
+  }
+  /** The press ended (a release, a cancel or the switch turning off). */
+  pressEnded(time = now3(), touchRelease = false) {
+    this.pressTime = null;
+    this.settle(time, touchRelease);
+  }
+  /**
+   * The thumb grows about its center into half the gap around it, and its
+   * lifted shadow fades in. Under reduced motion nothing lifts: the lift is
+   * feedback with no fade of its own.
+   */
+  lift(time) {
+    if (this.thumb == null || this.thumb.reducedMotion() !== "off") {
+      return;
+    }
+    this.liftTime = time;
+    const lift = this.thumb.animate({
+      scaleX: this.geometry.liftScaleX,
+      scaleY: this.geometry.liftScaleY
+    }, {
+      spring: switchControl.lift
+    });
+    this.shadow?.animate({
+      opacity: 1
+    }, {
+      spring: switchControl.lift
+    });
+    void lift.started.then((start) => {
+      if (this.liftTime === time) {
+        this.liftTime = start;
+      }
+    });
+  }
+  /**
+   * The thumb settles back after the press, no sooner than the minimum lift
+   * time after it lifted. One curve per property, built now, starts the
+   * settle on the compositor's clock.
+   */
+  settle(time, touchRelease) {
+    const liftTime = this.liftTime;
+    if (liftTime == null) {
+      return;
+    }
+    this.liftTime = null;
+    const element = this.thumb?.element;
+    const lift = resolveMotion(element, switchControl.lift);
+    const settle = resolveMotion(element, switchControl.settle);
+    this.settleAt = settleTime2(time, liftTime, resolveMotion(element, switchControl, "minimumLiftMs"));
+    const hold2 = (this.settleAt - time) / 1e3;
+    const play = (animator, property, lifted, rest, threshold) => {
+      if (animator == null) {
+        return;
+      }
+      animator.play({
+        [property]: liftThenSettle({
+          from: animator.get(property, time),
+          velocity: animator.getVelocity(property, time),
+          lifted,
+          rest,
+          holdSeconds: hold2,
+          threshold,
+          lift,
+          settle
+        })
+      }, {
+        touchRelease
+      });
+    };
+    play(this.thumb, "scaleX", this.geometry.liftScaleX, 1, 1e-4);
+    play(this.thumb, "scaleY", this.geometry.liftScaleY, 1, 1e-4);
+    play(this.shadow, "opacity", 1, 0, 1e-3);
+  }
+  /**
+   * The thumb's box changed size with the value: the on circle is larger.
+   * Its scale carries the size it showed, so nothing jumps. Then it heads for
+   * the new box through the settle, or to the lift a held press keeps.
+   */
+  rescaleThumb(before, after2, time) {
+    const thumb = this.thumb;
+    if (thumb == null || !(before.thumbWidth > 0 && before.thumbHeight > 0) || !(after2.thumbWidth > 0 && after2.thumbHeight > 0) || before.thumbWidth === after2.thumbWidth && before.thumbHeight === after2.thumbHeight) {
+      return;
+    }
+    const held3 = this.liftTime != null;
+    const hold2 = this.settleAt == null ? 0 : Math.max(0, this.settleAt - time) / 1e3;
+    for (const [property, factor, lifted] of [["scaleX", before.thumbWidth / after2.thumbWidth, before.liftScaleX], ["scaleY", before.thumbHeight / after2.thumbHeight, before.liftScaleY]]) {
+      const keep = lifted * factor;
+      thumb.play({
+        [property]: liftThenSettle({
+          from: thumb.get(property, time) * factor,
+          velocity: thumb.getVelocity(property, time) * factor,
+          lifted: keep,
+          rest: held3 ? keep : 1,
+          holdSeconds: held3 ? 0 : hold2,
+          threshold: 1e-4,
+          lift: resolveMotion(thumb.element, switchControl.lift),
+          settle: resolveMotion(thumb.element, switchControl.settle)
+        })
+      });
+    }
+  }
+  clearTimers() {
+    this.endBrowserClickWait?.();
+    this.endBrowserClickWait = null;
+    if (this.reconcileTimer != null) {
+      clearTimeout(this.reconcileTimer);
+      this.reconcileTimer = null;
+    }
+  }
+};
+function useSwitchTouch(parts, {
+  isOn,
+  isInteractive,
+  isDisabled: isDisabled2,
+  trackSize,
+  thumbSize,
+  otherTrackProps
+}) {
+  const {
+    isTouch
+  } = useTouchPresentation();
+  const [trackWidth, trackHeight] = trackSize;
+  const geometry = (0, import_react152.useMemo)(() => switchTouchGeometry(trackWidth, trackHeight), [trackWidth, trackHeight]);
+  const otherTrack = trackStateOf(otherTrackProps);
+  const [controller] = (0, import_react152.useState)(() => new SwitchTouchController(isOn, geometry));
+  useIsomorphicLayoutEffect(() => {
+    controller.setOtherTrack(otherTrack);
+    controller.setValue(isOn);
+  });
+  useIsomorphicLayoutEffect(() => {
+    controller.setGeometry(geometry);
+  }, [controller, geometry]);
+  const thumbOff = thumbSize?.off;
+  const thumbOn = thumbSize?.on;
+  useIsomorphicLayoutEffect(() => {
+    controller.setDefaultThumb(thumbOff == null || thumbOn == null ? null : {
+      off: thumbOff,
+      on: thumbOn
+    });
+  }, [controller, thumbOff, thumbOn]);
+  useIsomorphicLayoutEffect(() => {
+    controller.setInteractive(isInteractive);
+  }, [controller, isInteractive]);
+  useIsomorphicLayoutEffect(() => {
+    const surface = parts.surface.current;
+    const input = parts.input.current;
+    const thumb = parts.thumb.current;
+    const track = parts.track.current;
+    if (isDisabled2 || surface == null || input == null || thumb == null || track == null) {
+      return void 0;
+    }
+    controller.attach({
+      surface,
+      input,
+      thumb,
+      track
+    }, isTouch ? "touch" : "pointer");
+    return () => controller.detach();
+  }, [controller, isTouch, isDisabled2, parts]);
+}
+
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
+init_useIsomorphicLayoutEffect();
+init_hitArea();
+var import_jsx_runtime78 = __toESM(require_jsx_runtime(), 1);
+registerEnglishFallback(Switch_generated_default);
+var TRACK_SIZE = {
+  sm: [32, 20],
+  md: [40, 24]
+};
+var THUMB_SIZE = {
+  sm: {
+    off: 14,
+    on: 16
+  },
+  md: {
+    off: 16,
+    on: 20
+  }
+};
+var PRESS_RELEASE_DURATION2 = durationVars["--duration-exit"];
+var PRESS_RELEASE_DURATION_REDUCED2 = `min(${durationVars["--duration-exit"]}, ${reducedMotionFadeConsts.duration})`;
+var PRESS_RELEASE_EASE = easeVars["--ease-exit"];
+var trackSizeStyles = {
+  sm: {
+    kzqmXN: "x1td3qas",
+    kZKoxP: "x1qx5ct2",
+    kmVPX3: "x1i3ajwb xng8syq",
+    $$css: true
+  },
+  md: {
+    kzqmXN: "x100vrsf",
+    kZKoxP: "xxk0z11",
+    kmVPX3: "xfawy5m xng8syq",
+    $$css: true
+  }
+};
+var thumbOffSizeStyles = {
+  sm: {
+    kzqmXN: "xyrsh3w",
+    kZKoxP: "xic3na1",
+    kLqNvP: "x1mhib4p",
+    k3aq6I: "x1qqjn1x x820w0f x1pxz8w1 xhyyqqw",
+    $$css: true
+  },
+  md: {
+    kzqmXN: "xhxthyc",
+    kZKoxP: "xpg3hxr",
+    kLqNvP: "x1nnvw05",
+    k3aq6I: "x1qqjn1x x820w0f x1pxz8w1 xhyyqqw",
+    $$css: true
+  }
+};
+var thumbOnSizeStyles = {
+  sm: {
+    kzqmXN: "xhxthyc",
+    kZKoxP: "xpg3hxr",
+    kLqNvP: "xskqmzm",
+    kt4wiu: "x16m5fjt",
+    k3aq6I: "x1gpo2fo x1pcv4gy x1pxz8w1 xhyyqqw",
+    $$css: true
+  },
+  md: {
+    kzqmXN: "x1adlmfu",
+    kZKoxP: "xnu8iqd",
+    kLqNvP: "xskqmzm",
+    kt4wiu: "xwqqzpe",
+    k3aq6I: "x1gpo2fo x1pcv4gy x1pxz8w1 xhyyqqw",
+    $$css: true
+  }
+};
+var pressedImage3 = `linear-gradient(${colorVars["--color-overlay-pressed"]}, ${colorVars["--color-overlay-pressed"]})`;
+var PRESS_ALPHA3 = pressVars["--astryx-press-alpha"];
+var pressOwnerStyles = {
+  pressedAlphaLayered: {
+    kKVMdj: "x14e4jsf xxsp3er x6su2wr",
+    $$css: true
+  }
+};
+var labelWrapperSizeStyles = {
+  sm: {
+    kAzted: "xisnujt",
+    $$css: true
+  },
+  md: {
+    kAzted: "xjwf9q1",
+    $$css: true
+  }
+};
+var styles58 = {
+  container: {
+    k1xSpc: "x78zum5",
+    kGNEyG: "x6s0dn4",
+    kOIVth: "x1ht6rs",
+    $$css: true
+  },
+  containerLabelHidden: {
+    kOIVth: "xxhr3t",
+    $$css: true
+  },
+  containerSpread: {
+    kjj79g: "x1qughib",
+    kzqmXN: "xh8yej3",
+    $$css: true
+  },
+  statusGap: {
+    keoZOQ: "xtbrsbv",
+    $$css: true
+  },
+  input: {
+    kVAEAm: "x10l6tqk",
+    k87sOh: "xwa60dl",
+    kogj98: "x1ghz6dp",
+    kmVPX3: "x1717udv",
+    kSiTet: "xg01cxk",
+    kkrTdU: "x1ypdohk x16khyan",
+    kY2c9j: "x1vjfegm",
+    $$css: true
+  },
+  inputCoarse: {
+    kzqmXN: "xh8yej3 x1uj43hb",
+    kZKoxP: "x5yr21d xgjkl26",
+    k3aq6I: "x11lhmoz x1xdvw9q",
+    $$css: true
+  },
+  inputDisabled: {
+    kkrTdU: "xt0e3qv",
+    $$css: true
+  },
+  inputBusy: {
+    kfzvcC: "x47corl",
+    $$css: true
+  },
+  track: {
+    k1xSpc: "x78zum5",
+    kGNEyG: "x6s0dn4",
+    k9g6sI: "xpqogu8",
+    kVAEAm: "xrxqdxo",
+    kHBbk8: "xsmms64",
+    kaIpWk: "xjspbzw",
+    k1ekBW: "x15406qy",
+    kIyJzY: "xuedmi6 xouc37c xzwa1y6 xuh6ohu",
+    kAMwcw: "xlr8y92",
+    kB7OPa: "x9f619",
+    kMzoRj: "xc342km x13rsnn2",
+    ksu8eU: "xng3xce xx61lck",
+    kVAM5u: "x1w1tqly",
+    kKwaWg: "x1xm682w xowtp19",
+    kgeoSG: "xpxppvc x15cra4q",
+    kEoFBp: "x1hmns74",
+    kFcpXp: "xxx281p",
+    kxmVGU: "x12maryy",
+    kPB484: "xxyica1",
+    km8f2m: "xkk1bqk",
+    kLkRvE: "x1my3e5g",
+    k5QlbN: "x2huugr x1ccaw7f",
+    k7EzDT: "xxhzo2e",
+    kQZAMR: "xs8z9ty x1e7l4zx",
+    kZiNAr: "x15baseh",
+    k8Tatv: "xq2jpp1",
+    k5JduY: "x1s928wv",
+    kc3QkE: "x1h1zc6f x1ep27e9",
+    kwXMNM: "x1j6awrg",
+    kv0HGH: "xarstr8",
+    kDVEDD: "x1r0yslu",
+    kUfP38: "x1k48kgn",
+    kloYau: "x2q1x1w",
+    kypkao: "xmf22ne",
+    ks3ayO: "x1uc2128",
+    kWkaDd: "x177mwkx",
+    $$css: true
+  },
+  trackFocus: {
+    kI3sdo: "x1a2a7pz x1hn17kp",
+    kInvED: "xa7ti9",
+    $$css: true
+  },
+  trackOff: {
+    kWkggS: "xspzpui x1a8ae7b x9yvj25",
+    $$css: true
+  },
+  trackOn: {
+    kWkggS: "x1ewilqj xcgwt1n x1jzqe4",
+    $$css: true
+  },
+  trackDisabled: {
+    kSiTet: "xbyyjgo",
+    kVAM5u: "xmnqt3w",
+    $$css: true
+  },
+  trackDisabledOff: {
+    kWkggS: "xspzpui",
+    $$css: true
+  },
+  thumb: {
+    k1xSpc: "x78zum5",
+    kGNEyG: "x6s0dn4",
+    kjj79g: "xl56j7k",
+    kaIpWk: "x16rqkct",
+    kVAEAm: "x8imsj1",
+    kYYq5F: "x1s6gw0t",
+    kqGvvJ: "xfmjvo4",
+    kY2c9j: "x1e8ofxz",
+    kfzvcC: "x1bjav06",
+    k1ekBW: "xh3q6i0 xiz4dsw",
+    kIyJzY: "x1e8gyo7 xzwa1y6 xuh6ohu",
+    kAMwcw: "xlr8y92",
+    kgeoSG: "xpxppvc x15cra4q",
+    kEoFBp: "x1hmns74",
+    kFcpXp: "xxx281p",
+    kPB484: "xxyica1",
+    km8f2m: "xkk1bqk",
+    kLkRvE: "x1my3e5g",
+    k5QlbN: "x2huugr x1ccaw7f",
+    k7EzDT: "xxhzo2e",
+    kQZAMR: "xs8z9ty x1e7l4zx",
+    kZiNAr: "x15baseh",
+    k8Tatv: "xq2jpp1",
+    k5JduY: "x1s928wv",
+    kc3QkE: "x1h1zc6f x1ep27e9",
+    kwXMNM: "x1j6awrg",
+    kv0HGH: "xarstr8",
+    kUfP38: "x1k48kgn",
+    kloYau: "x2q1x1w",
+    kypkao: "xmf22ne",
+    kbMawA: "xoca22b",
+    kWkaDd: "x177mwkx",
+    kKwaWg: "x1xm682w xowtp19",
+    $$css: true
+  },
+  thumbOff: {
+    kWkggS: "x10xzikg xwvh9j7",
+    $$css: true
+  },
+  thumbOn: {
+    kWkggS: "x10xzikg x1sir5s4",
+    $$css: true
+  },
+  labelWrapper: {
+    k1xSpc: "x78zum5",
+    kXwgrk: "xdt5ytf",
+    kjj79g: "xl56j7k",
+    $$css: true
+  }
+};
+var dynamicWidthStyles2 = {
+  width: (width) => [{
+    kzqmXN: width != null ? "x5lhr3w" : width,
+    $$css: true
+  }, {
+    "--x-width": ((val) => typeof val === "number" ? val + "px" : val != null ? val : void 0)(width)
+  }]
+};
+function Switch({
+  label,
+  isLabelHidden = false,
+  description,
+  onChange,
+  changeAction,
+  isLoading = false,
+  value,
+  isDisabled: isDisabled2 = false,
+  htmlName,
+  disabledMessage,
+  isOptional = false,
+  isRequired = false,
+  onFocus,
+  onBlur: onBlur2,
+  labelIcon,
+  labelTooltip,
+  labelPosition = "end",
+  labelSpacing = "hug",
+  status,
+  size = "md",
+  width,
+  xstyle,
+  className,
+  style,
+  ref,
+  "aria-describedby": ariaDescribedByProp,
+  "aria-labelledby": ariaLabelledByProp,
+  ...rest
+}) {
+  const t = useComponentTranslator();
+  const id = (0, import_react153.useId)();
+  const pressable = usePressFeedback();
+  const descriptionID = (0, import_react153.useId)();
+  const statusMessageID = (0, import_react153.useId)();
+  const [, startTransition2] = (0, import_react153.useTransition)();
+  const [optimisticValue, setOptimisticValue] = (0, import_react153.useOptimistic)(value);
+  const isBusy = isLoading || optimisticValue !== value;
+  const announce = useAnnounce();
+  const announcedBusyRef = (0, import_react153.useRef)(false);
+  (0, import_react153.useEffect)(() => {
+    if (!isBusy) {
+      announcedBusyRef.current = false;
+      return;
+    }
+    if (announcedBusyRef.current) {
+      return;
+    }
+    announcedBusyRef.current = true;
+    announce(t("@astryx.switch.loading"));
+  }, [announce, isBusy, t]);
+  const isOn = optimisticValue === true;
+  const showsDisabledMessage = isDisabled2 && !!disabledMessage;
+  const disabledMessageTooltip = useTooltip({
+    placement: "above",
+    // The container row is not naturally focusable; focusin bubbles up from the
+    // native input, so always attach focus listeners.
+    focusTrigger: "always",
+    isEnabled: showsDisabledMessage
+  });
+  const describedByParts = [];
+  if (ariaDescribedByProp) {
+    describedByParts.push(ariaDescribedByProp);
+  }
+  if (description) {
+    describedByParts.push(descriptionID);
+  }
+  if (status?.message) {
+    describedByParts.push(statusMessageID);
+  }
+  if (showsDisabledMessage && disabledMessageTooltip.describedBy) {
+    describedByParts.push(disabledMessageTooltip.describedBy);
+  }
+  const ariaDescribedBy = describedByParts.length > 0 ? describedByParts.join(" ") : void 0;
+  const surfaceRef = (0, import_react153.useRef)(null);
+  const inputRef = (0, import_react153.useRef)(null);
+  const thumbRef = (0, import_react153.useRef)(null);
+  const trackRef = (0, import_react153.useRef)(null);
+  const touchParts = (0, import_react153.useMemo)(() => ({
+    surface: surfaceRef,
+    input: inputRef,
+    thumb: thumbRef,
+    track: trackRef
+  }), []);
+  const trackPropsFor = (on) => mergeProps(themeProps("switch", {
+    checked: on ? "checked" : null,
+    disabled: isDisabled2 ? "disabled" : null,
+    size
+  }), props(styles58.track, trackSizeStyles[size], on ? styles58.trackOn : styles58.trackOff, styles58.trackFocus, isDisabled2 && styles58.trackDisabled, isDisabled2 && !on && styles58.trackDisabledOff));
+  useIsomorphicLayoutEffect(() => {
+    const surface = surfaceRef.current;
+    if (surface == null || isDisabled2) {
+      return;
+    }
+    return watchHitArea(surface, (insets) => writeHitInsets(surface, insets));
+  }, [isDisabled2]);
+  useSwitchTouch(touchParts, {
+    isOn,
+    isInteractive: !isDisabled2 && !isBusy,
+    isDisabled: isDisabled2,
+    trackSize: TRACK_SIZE[size],
+    thumbSize: THUMB_SIZE[size],
+    otherTrackProps: trackPropsFor(!isOn)
+  });
+  const switchElement = /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", {
+    ref: surfaceRef,
+    ...{
+      0: {
+        className: "x1n2onr6 x78zum5 x6s0dn4 x2lah0s xc8icb0"
+      },
+      1: {
+        className: "x1n2onr6 x78zum5 x6s0dn4 x2lah0s xc8icb0 xge0x1e"
+      }
+    }[!!(!isDisabled2 && !isBusy) << 0],
+    children: [/* @__PURE__ */ (0, import_jsx_runtime78.jsx)("input", {
+      ref: useMergedRefs(ref, disabledMessageTooltip.positionRef, inputRef),
+      id,
+      type: "checkbox",
+      role: "switch",
+      name: isDisabled2 ? void 0 : htmlName,
+      checked: isOn,
+      "aria-disabled": isDisabled2 ? "true" : void 0,
+      form: isDisabled2 ? "" : void 0,
+      required: isRequired,
+      "aria-required": isRequired ? "true" : void 0,
+      onChange: (e) => {
+        if (isDisabled2 || isBusy) {
+          return;
+        }
+        const checked = e.target.checked;
+        onChange?.(checked, e);
+        if (changeAction && !e.defaultPrevented) {
+          startTransition2(async () => {
+            setOptimisticValue(checked);
+            await changeAction(checked, e);
+          });
+        }
+      },
+      onFocus,
+      onBlur: onBlur2,
+      "aria-labelledby": ariaLabelledByProp,
+      "aria-describedby": ariaDescribedBy,
+      "aria-invalid": status?.type === "error" ? true : isRequired ? false : void 0,
+      "aria-busy": isBusy || void 0,
+      ...props(styles58.input, rtlStyles.centerInline("-50%"), styles58.inputCoarse, isDisabled2 && styles58.inputDisabled, isBusy && styles58.inputBusy, switchFocusInput)
+    }), /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", {
+      ref: trackRef,
+      "aria-hidden": "true",
+      ...trackPropsFor(isOn),
+      children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", {
+        ref: thumbRef,
+        ...mergeProps(themeProps("switch-thumb", {
+          checked: isOn ? "checked" : null,
+          size
+        }), props(styles58.thumb, isOn ? thumbOnSizeStyles[size] : thumbOffSizeStyles[size], isOn ? styles58.thumbOn : styles58.thumbOff)),
+        children: isBusy && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(Spinner, {
+          size: "sm"
+        })
+      })
+    })]
+  });
+  const labelElement = /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", {
+    ...props(styles58.labelWrapper, labelWrapperSizeStyles[size]),
+    children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(
+      FieldLabel,
+      {
+        ...themeProps("switch-label"),
+        label,
+        inputID: id,
+        isLabelHidden,
+        isDisabled: isDisabled2,
+        isOptional,
+        isRequired,
+        labelIcon,
+        labelTooltip,
+        description,
+        descriptionID
+      }
+    )
+  });
+  return /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", {
+    ...mergeProps(themeProps("switch-field", {
+      labelPosition: labelPosition !== "end" ? labelPosition : void 0,
+      labelSpacing: labelSpacing !== "hug" ? labelSpacing : void 0
+    }), props(width != null && dynamicWidthStyles2.width(width), xstyle), className, style),
+    ...rest,
+    // Native `disabled` suppressed clicks and key events on the switch; the
+    // switch is no longer natively disabled, so withhold the caller's
+    // handlers while disabled (spec:AST-085 FR2).
+    onClick: isDisabled2 ? void 0 : rest.onClick,
+    onKeyDown: isDisabled2 ? void 0 : rest.onKeyDown,
+    onKeyUp: isDisabled2 ? void 0 : rest.onKeyUp,
+    children: [/* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", {
+      ref: (el) => {
+        disabledMessageTooltip.interactionRef(el);
+      },
+      ...isDisabled2 ? void 0 : pressable,
+      ...pressHoldsDragProps(!isDisabled2),
+      ...props(
+        styles58.container,
+        isLabelHidden && styles58.containerLabelHidden,
+        labelSpacing === "spread" && styles58.containerSpread,
+        !isDisabled2 && switchScope,
+        // The touch press's strength and release live on the row the
+        // controller writes to; the track and thumb inherit and paint it.
+        !isDisabled2 && interactionOverlayStyles.pressedAlpha,
+        !isDisabled2 && pressOwnerStyles.pressedAlphaLayered
+      ),
+      children: [" ", labelPosition === "start" ? [/* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_react153.Fragment, {
+        children: labelElement
+      }, "label"), /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_react153.Fragment, {
+        children: switchElement
+      }, "switch")] : [/* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_react153.Fragment, {
+        children: switchElement
+      }, "switch"), /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(import_react153.Fragment, {
+        children: labelElement
+      }, "label")]]
+    }), status?.message && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(FieldStatus, {
+      type: status.type,
+      message: status.message,
+      id: statusMessageID,
+      variant: "detached",
+      xstyle: styles58.statusGap
+    }), showsDisabledMessage && disabledMessageTooltip.renderTooltip(disabledMessage)]
+  });
+}
+Switch.displayName = "Switch";
+
+// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
+var import_react155 = __toESM(require_react19(), 1);
+init_stylex();
+init_tokens_stylex();
+init_tokens_stylex();
+init_focusOutline_stylex();
+init_themeProps();
+init_roles();
+init_resolveMotion();
+
+// node_modules/@astryxdesign/core/dist/i18n/useLocale.js
+var import_react154 = __toESM(require_react19(), 1);
+init_InternationalizationContext();
+function useLocale() {
+  const ctx = (0, import_react154.use)(InternationalizationContext);
+  return ctx.locale;
+}
+
+// node_modules/@astryxdesign/core/dist/NumberInput/numberParser.js
+var CURRENCY = new RegExp("\\p{Sc}", "u");
+var SEPARATOR_CHARS = ",.' \u2019\u066B\u066C";
+var NUMBER_BODY = new RegExp(`^[0-9${SEPARATOR_CHARS}]+$`);
+function formatPercent(percent, locale) {
+  return new Intl.NumberFormat(locale, {
+    style: "percent",
+    maximumFractionDigits: 0
+  }).format(percent / 100);
+}
+
+// node_modules/@astryxdesign/core/dist/motion/uikit/progressBar.js
+var progressBar = {
+  /**
+   * setProgress(_:animated: true) runs this long for a change of the whole
+   * track (0 → 1). A smaller change runs in proportion, measured on the model
+   * values: 0.2 → 0.8 takes 0.6 s. A retargeted fill starts from wherever it
+   * is drawn.
+   * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+   *   iPhone 17 Pro, UIView animation on the fill's frame (duration,
+   *   beginFromCurrentState) for jumps of 0.6, 0.4 and 0.6, Oct 23 2026
+   */
+  fillTrackMs: 1e3,
+  curves: {
+    /**
+     * That animation's curve: linear, and Reduce Motion leaves it unchanged.
+     * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+     *   iPhone 17 Pro, the fill's position animation (timing function
+     *   linear), with Reduce Motion off and on, Oct 23 2026
+     */
+    fill: [0, 0, 1, 1]
+  },
+  /**
+   * Under reduced motion the indeterminate fill stops travelling and pulses
+   * its opacity in place. Each way takes this long, on the `timing.curves.move`
+   * curve. A busy loop, so tempo does not scale it.
+   * @source GUESS — An owner value, not a UIKit number. iOS Safari pulses its
+   *   indeterminate bar for 1 s between 0.30 and 0.60 opacity. ProgressBar
+   *   pulses slower, at a floor that keeps the bar visible.
+   * @measure M-PB1
+   */
+  reducedMotionPulseMs: 2e3,
+  /**
+   * That pulse's lowest opacity. It is the lowest at which every tone that
+   * reaches 3:1 against the track at full opacity still does. That holds in
+   * the light and dark default themes.
+   * @source GUESS — An owner value, not a UIKit number.
+   * @measure M-PB1
+   */
+  reducedMotionPulseFloor: 0.84,
+  progressView: {
+    /**
+     * The track's height in the `.default` style; the fill is as tall.
+     * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+     *   iPhone 17 Pro, intrinsic size of UIProgressView(progressViewStyle:
+     *   .default), Oct 23 2026
+     */
+    heightPt: 4,
+    /**
+     * Above zero progress, the fill is never narrower than this many track
+     * heights: 8 pt on the 4 pt track. At 0.005 of a 300 pt track it is 8 pt
+     * wide; at 0.05 it is 15 pt.
+     * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+     *   iPhone 17 Pro, the fill image view's frame at progress 0, 0.005,
+     *   0.01, 0.05, 0.5 and 1, Oct 23 2026
+     */
+    minimumFillHeights: 2,
+    /**
+     * At progress 0 the fill is transparent (alpha 0, still at its minimum
+     * width).
+     * @source measured: UIKit lab (injected host app), iOS 26.2 simulator,
+     *   iPhone 17 Pro, the fill image view's alpha at progress 0, Oct 23 2026
+     */
+    emptyFillAlpha: 0
+  }
+};
+
+// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
+init_timing();
+init_reducedMotion_stylex2();
+init_reducedMotion_stylex2();
+var import_jsx_runtime80 = __toESM(require_jsx_runtime(), 1);
+var LazyProgressBarMarkTooltip = /* @__PURE__ */ (0, import_react155.lazy)(async () => Promise.resolve().then(() => (init_ProgressBarMarkTooltip(), ProgressBarMarkTooltip_exports)));
+var styles59 = {
+  container: {
+    k1xSpc: "x78zum5",
+    kXwgrk: "xdt5ytf",
+    kOIVth: "xzye2dw",
+    kzqmXN: "xh8yej3",
+    k7Eaqz: "x900493",
+    $$css: true
+  },
+  fillDisabled: {
+    kjBf7l: "xryqv0t",
+    $$css: true
+  },
+  fill: {
+    kzqmXN: "xh8yej3 xtyencx",
+    kZKoxP: "x5yr21d",
+    kMeerF: "xcthrzx",
+    k3XXqK: "x815t2r",
+    kjBf7l: "x3teovq",
+    kInvED: "xvr1dqx",
+    kaIpWk: "xjspbzw",
+    k3aq6I: "x8mk83g x13s8k5t x1xwfpud x10rjfdt",
+    k6sLGO: "x1so62im x1mfxj9n",
+    k1ekBW: "x11xpdln x18hto2h",
+    kIyJzY: "xo1noqr x12w9bfk",
+    kAMwcw: "xlr8y92",
+    $$css: true
+  },
+  indeterminateFill: {
+    kZKoxP: "x5yr21d",
+    kMeerF: "xcthrzx",
+    k3XXqK: "x815t2r",
+    kjBf7l: "x3teovq",
+    kInvED: "xvr1dqx",
+    kzqmXN: "xz84dc7 xie2s74",
+    kaIpWk: "xjspbzw",
+    kKVMdj: "xozk8ic xw39qp0 xcp3dgq xfqa98z",
+    k44tkh: "xmg6eyc x1p2ibn3",
+    kyAemX: "x4hg4is x10xcq22",
+    kILWW9: "x4q6aw4",
+    ko0y90: "xa4qsjk",
+    $$css: true
+  },
+  mark: {
+    kVAEAm: "x10l6tqk",
+    k87sOh: "xwa60dl",
+    kzqmXN: "x63cpjl",
+    kZKoxP: "xhovv34",
+    k3aq6I: "x11lhmoz xxk0uts",
+    $$css: true
+  }
+};
+var variantStyles3 = {
+  accent: {
+    kWkggS: "x1ewilqj",
+    $$css: true
+  },
+  success: {
+    kWkggS: "xnqi5zy",
+    $$css: true
+  },
+  warning: {
+    kWkggS: "x1glq4pb",
+    $$css: true
+  },
+  error: {
+    kWkggS: "x1q1zeae",
+    $$css: true
+  },
+  neutral: {
+    kWkggS: "xdomwnj",
+    $$css: true
+  },
+  disabled: {
+    kWkggS: "xdomwnj",
+    $$css: true
+  }
+};
+var markOnFillStyles = {
+  accent: {
+    kWkggS: "x1azo05",
+    $$css: true
+  },
+  success: {
+    kWkggS: "x10xzikg",
+    $$css: true
+  },
+  warning: {
+    kWkggS: "x10xzikg",
+    $$css: true
+  },
+  error: {
+    kWkggS: "x10xzikg",
+    $$css: true
+  },
+  neutral: {
+    kWkggS: "x10xzikg",
+    $$css: true
+  },
+  disabled: {
+    kWkggS: "x10xzikg",
+    $$css: true
+  }
+};
+var markOnTrackStyles = {
+  track: {
+    kWkggS: "x19aspcf",
+    $$css: true
+  },
+  trackDisabled: {
+    kWkggS: "xdomwnj",
+    $$css: true
+  }
+};
+function pulseStyle(element) {
+  const pulseMs = resolveMotion(element, progressBar, "reducedMotionPulseMs");
+  const curve = resolveMotion(element, timing.curves.move);
+  return {
+    "--_progress-bar-pulse": `${pulseMs}ms`,
+    "--_progress-bar-pulse-curve": formatMotionRoleValue("curve", curve),
+    "--_progress-bar-pulse-floor": String(progressBar.reducedMotionPulseFloor)
+  };
+}
+function ProgressBar({
+  value = 0,
+  max = 100,
+  label,
+  isLabelHidden = false,
+  hasValueLabel = false,
+  formatValueLabel,
+  variant = "accent",
+  isIndeterminate = false,
+  isDisabled: isDisabled2 = false,
+  marks: marks2,
+  xstyle,
+  className,
+  style,
+  "data-testid": dataTestId,
+  ref,
+  ...rest
+}) {
+  const labelId = (0, import_react155.useId)();
+  const safeValue = Number.isFinite(value) ? value : 0;
+  const safeMax = Number.isFinite(max) ? max : 0;
+  const clampedValue = Math.min(Math.max(0, safeValue), safeMax);
+  const percentage = safeMax > 0 ? clampedValue / safeMax * 100 : 0;
+  const locale = useLocale();
+  const valueText = formatValueLabel ? formatValueLabel(clampedValue, safeMax) : formatPercent(Math.round(percentage), locale);
+  const showValueLabel = hasValueLabel && !isIndeterminate;
+  const fillVariant = isDisabled2 ? "disabled" : variant;
+  const fillStyleKey = Object.hasOwn(variantStyles3, fillVariant) ? fillVariant : "accent";
+  const fillStyle = {
+    "--_progress-bar-fill": `${percentage}%`
+  };
+  const resolvedMarks = !isIndeterminate && marks2 ? marks2.filter((mark2) => Number.isFinite(mark2.value)).map((mark2) => {
+    const clamped = Math.min(Math.max(0, mark2.value), safeMax);
+    const pct = safeMax > 0 ? clamped / safeMax * 100 : 0;
+    return {
+      value: mark2.value,
+      label: mark2.label,
+      pct,
+      isOnFill: percentage > 0 && pct <= percentage
+    };
+  }) : [];
+  return /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("div", {
+    ...rest,
+    ref,
+    ...mergeProps(themeProps("progress-bar", {
+      variant
+    }), props(styles59.container, xstyle), className, style),
+    "data-testid": dataTestId,
+    children: [!isLabelHidden || showValueLabel ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("div", {
+      ...{
+        className: "x78zum5 x1qughib x1pha0wt"
+      },
+      children: [/* @__PURE__ */ (0, import_jsx_runtime80.jsx)("span", {
+        id: labelId,
+        ...{
+          0: {
+            className: "xjm74w1 xw6l6zx x1e4wzip x1tgivj0"
+          },
+          2: {
+            className: "xjm74w1 xw6l6zx x1e4wzip x1tgivj0 x10l6tqk x1i1rx1s xjm9jq1 x1717udv xkdpibf xb3r6kr xzpqnlu xuxw1ft xc342km"
+          },
+          1: {
+            className: "xjm74w1 xw6l6zx x1e4wzip xnbbluu"
+          },
+          3: {
+            className: "xjm74w1 xw6l6zx x1e4wzip x10l6tqk x1i1rx1s xjm9jq1 x1717udv xkdpibf xb3r6kr xzpqnlu xuxw1ft xc342km xnbbluu"
+          }
+        }[!!isLabelHidden << 1 | !!isDisabled2 << 0],
+        children: label
+      }), showValueLabel && /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("span", {
+        ...{
+          0: {
+            className: "xjm74w1 xw6l6zx x1sodnla xv1l7n4"
+          },
+          1: {
+            className: "xjm74w1 xw6l6zx x1sodnla xnbbluu"
+          }
+        }[!!isDisabled2 << 0],
+        children: valueText
+      })]
+    }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(VisuallyHidden, {
+      id: labelId,
+      children: label
+    }), /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("div", {
+      ...{
+        className: "x1n2onr6 xh8yej3"
+      },
+      children: [/* @__PURE__ */ (0, import_jsx_runtime80.jsx)("div", {
+        role: "progressbar",
+        "aria-valuenow": isIndeterminate ? void 0 : clampedValue,
+        "aria-valuemin": isIndeterminate ? void 0 : 0,
+        "aria-valuemax": isIndeterminate ? void 0 : safeMax,
+        "aria-labelledby": labelId,
+        "aria-valuetext": isIndeterminate ? void 0 : valueText,
+        ...mergeProps(themeProps("progress-bar-track"), {
+          0: {
+            className: "xh8yej3 xdk7pt xwmxj5m xjspbzw xb3r6kr"
+          },
+          1: {
+            className: "xh8yej3 xdk7pt xwmxj5m xjspbzw xb3r6kr xbyyjgo"
+          }
+        }[!!isDisabled2 << 0]),
+        children: isIndeterminate ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("div", {
+          ...mergeProps(themeProps("progress-bar-fill", {
+            variant: fillVariant
+          }), props(styles59.indeterminateFill, variantStyles3[fillStyleKey], isDisabled2 && styles59.fillDisabled)),
+          style: pulseStyle(null)
+        }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("div", {
+          ...mergeProps(themeProps("progress-bar-fill", {
+            variant: fillVariant
+          }), props(styles59.fill, variantStyles3[fillStyleKey], isDisabled2 && styles59.fillDisabled)),
+          style: fillStyle
+        })
+      }), resolvedMarks.map((mark2) => {
+        const markEl = /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("span", {
+          role: "img",
+          "aria-label": mark2.label,
+          tabIndex: 0,
+          ...mergeProps(themeProps("progress-bar-mark", {
+            variant: fillVariant,
+            placement: mark2.isOnFill ? "fill" : "track"
+          }), props(focusOutlineStyles.focusVisible, styles59.mark, mark2.isOnFill ? markOnFillStyles[fillStyleKey] : isDisabled2 ? markOnTrackStyles.trackDisabled : markOnTrackStyles.track)),
+          style: {
+            insetInlineStart: `${mark2.pct}%`
+          }
+        });
+        return /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(import_react155.Suspense, {
+          fallback: markEl,
+          children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(LazyProgressBarMarkTooltip, {
+            content: mark2.label,
+            children: markEl
+          })
+        }, `${mark2.value}:${mark2.label}`);
+      })]
+    })]
+  });
+}
+ProgressBar.displayName = "ProgressBar";
+
+// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+var import_react157 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -96427,12 +98669,12 @@ var AvatarStatusLabelContext = createSharedContext("AvatarStatusLabelContext", 1
 AvatarStatusLabelContext.displayName = "AvatarStatusLabelContext";
 
 // node_modules/@astryxdesign/core/dist/AvatarGroup/AvatarGroupContext.js
-var import_react152 = __toESM(require_react19(), 1);
+var import_react156 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var AvatarGroupContext = createLayerScopedContext("AvatarGroupContext", 1, null);
 AvatarGroupContext.displayName = "AvatarGroupContext";
 function useAvatarGroup() {
-  return (0, import_react152.use)(AvatarGroupContext);
+  return (0, import_react156.use)(AvatarGroupContext);
 }
 
 // node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
@@ -96445,13 +98687,13 @@ init_useLinkComponent();
 init_useComponentTranslator();
 
 // node_modules/@astryxdesign/core/dist/i18n/generated-english/Avatar/Avatar.generated.js
-var english27 = {
+var english28 = {
   "@astryx.avatar.nameWithStatus": "{name}, {status}"
 };
-var Avatar_generated_default = english27;
+var Avatar_generated_default = english28;
 
 // node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
-var import_jsx_runtime78 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime81 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Avatar_generated_default);
 var CIRCLE_EDGE_OFFSET_RATIO = (1 - 1 / Math.SQRT2) / 2;
 var INITIALS_FONT_SIZE_RATIO = 0.4;
@@ -96486,7 +98728,7 @@ var shapeStyles = {
     $$css: true
   }
 };
-var styles58 = {
+var styles60 = {
   wrapper: {
     kVAEAm: "x1n2onr6",
     k1xSpc: "x3nfvp2",
@@ -96613,7 +98855,7 @@ function getInitials(name2) {
   return (initials[0] + initials[initials.length - 1]).toUpperCase();
 }
 function getStatusLabel(status) {
-  if (!/* @__PURE__ */ (0, import_react153.isValidElement)(status)) {
+  if (!/* @__PURE__ */ (0, import_react157.isValidElement)(status)) {
     return void 0;
   }
   const {
@@ -96652,13 +98894,13 @@ function setAttributeOrRemove(element, name2, value) {
 function DefaultIcon({
   size
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("svg", {
+  return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("svg", {
     width: size * 0.6,
     height: size * 0.6,
     viewBox: "0 0 24 24",
     fill: "currentColor",
     "aria-hidden": "true",
-    children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("path", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("path", {
       d: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
     })
   });
@@ -96684,8 +98926,8 @@ function Avatar({
   ref,
   ...props2
 }) {
-  const [erroredSrc, setErroredSrc] = (0, import_react153.useState)(void 0);
-  const [erroredFallbackSrc, setErroredFallbackSrc] = (0, import_react153.useState)(void 0);
+  const [erroredSrc, setErroredSrc] = (0, import_react157.useState)(void 0);
+  const [erroredFallbackSrc, setErroredFallbackSrc] = (0, import_react157.useState)(void 0);
   const showImage = src && erroredSrc !== src;
   const showFallbackImage = !showImage && fallbackSrc && erroredFallbackSrc !== fallbackSrc;
   const meaningfulName = meaningful(name2);
@@ -96703,7 +98945,7 @@ function Avatar({
   const avatarGroup = useAvatarGroup();
   const resolvedSize = avatarGroup?.size ?? size;
   const resolvedShape = avatarGroup?.shape ?? shape;
-  const numericSize = (0, import_react153.useMemo)(() => resolveSize(resolvedSize), [resolvedSize]);
+  const numericSize = (0, import_react157.useMemo)(() => resolveSize(resolvedSize), [resolvedSize]);
   const tooltipContent = tooltip === false ? void 0 : typeof tooltip === "string" ? tooltip : meaningfulName;
   const trimmedTooltip = tooltipContent?.trim();
   const showTooltip = trimmedTooltip != null && trimmedTooltip !== "";
@@ -96721,7 +98963,7 @@ function Avatar({
   const LinkComponent = useLinkComponent(as);
   const consumerName = meaningful(props2["aria-label"]) ?? meaningful(props2["aria-labelledby"]);
   useDevWarning("Avatar", "an interactive avatar (with `href` or `onClick`) needs a meaningful accessible name. Pass `alt` or `name`.", isInteractive && !nameLabel && consumerName == null);
-  const statusLabelRef = (0, import_react153.useRef)({
+  const statusLabelRef = (0, import_react157.useRef)({
     label: void 0,
     update: null
   });
@@ -96730,7 +98972,7 @@ function Avatar({
     "aria-label": consumerAriaLabel,
     role: consumerRole
   } = props2;
-  const nameRef = (0, import_react153.useCallback)((element) => {
+  const nameRef = (0, import_react157.useCallback)((element) => {
     if (element == null) {
       return;
     }
@@ -96755,30 +98997,30 @@ function Avatar({
     };
   }, [consumerAriaHidden, consumerAriaLabel, consumerRole, isInteractive, nameLabel, status, t]);
   const rootRef = useMergedRefs(ref, showTooltip ? tooltipHook.ref : void 0, nameRef);
-  const visualContent = /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, {
-    children: [/* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", {
+  const visualContent = /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, {
+    children: [/* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", {
       ...{
         className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d xb3r6kr x87ps6o xbc78cj"
       },
-      children: [showImage && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("img", {
+      children: [showImage && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("img", {
         src,
         alt: "",
         onError: () => setErroredSrc(src),
         ...{
           className: "xh8yej3 x5yr21d xl1xv1r"
         }
-      }), showFallbackImage && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("img", {
+      }), showFallbackImage && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("img", {
         src: fallbackSrc,
         alt: "",
         onError: () => setErroredFallbackSrc(fallbackSrc),
         ...{
           className: "xh8yej3 x5yr21d xl1xv1r"
         }
-      }), showInitials && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", {
+      }), showInitials && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", {
         ...mergeProps(themeProps("avatar-fallback", {
           size: resolvedSize
-        }), props(styles58.fallback, avatarGroup == null && styles58.loneFallback, dynamicStyles14.fontSize(numericSize), dynamicStyles14.initials(cssString(initials))))
-      }), showIcon && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", {
+        }), props(styles60.fallback, avatarGroup == null && styles60.loneFallback, dynamicStyles14.fontSize(numericSize), dynamicStyles14.initials(cssString(initials))))
+      }), showIcon && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", {
         ...mergeProps(themeProps("avatar-fallback", {
           size: resolvedSize
         }), {
@@ -96789,23 +99031,23 @@ function Avatar({
             className: "x78zum5 x6s0dn4 xl56j7k xh8yej3 x5yr21d x17x4s8c x9ynric x1e4wzip xtvhhri x1tgivj0 x1xt8qih"
           }
         }[!!(avatarGroup == null) << 0]),
-        children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(DefaultIcon, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(DefaultIcon, {
           size: numericSize
         })
       })]
-    }), Boolean(status) && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", {
-      ...props(styles58.status, resolvedShape === "circle" ? dynamicStyles14.statusPositionCircle(numericSize) : dynamicStyles14.statusPositionCorner),
+    }), Boolean(status) && /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", {
+      ...props(styles60.status, resolvedShape === "circle" ? dynamicStyles14.statusPositionCircle(numericSize) : dynamicStyles14.statusPositionCorner),
       children: status
     })]
   });
   const rootStylexProps = mergeProps(themeProps("avatar", {
     size: resolvedSize,
     shape: resolvedShape
-  }), focusOutlineProps.focusVisible(styles58.wrapper, dynamicStyles14.size(numericSize), isInteractive && styles58.interactive, avatarGroup && groupStyles3.ring, avatarGroup && groupStyles3.overlap, avatarGroup && groupDynamicStyles.overlap(-avatarGroup.overlap), shapeStyles[resolvedShape], xstyle), className, style);
+  }), focusOutlineProps.focusVisible(styles60.wrapper, dynamicStyles14.size(numericSize), isInteractive && styles60.interactive, avatarGroup && groupStyles3.ring, avatarGroup && groupStyles3.overlap, avatarGroup && groupDynamicStyles.overlap(-avatarGroup.overlap), shapeStyles[resolvedShape], xstyle), className, style);
   let rootElement;
   const interactivePassthrough = props2;
   if (renderAsLink) {
-    rootElement = /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(LinkComponent, {
+    rootElement = /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(LinkComponent, {
       ...a11yLabelProps,
       ...interactivePassthrough,
       ...describedByProp,
@@ -96820,7 +99062,7 @@ function Avatar({
       children: visualContent
     });
   } else if (renderAsButton) {
-    rootElement = /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("button", {
+    rootElement = /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("button", {
       ...a11yLabelProps,
       ...interactivePassthrough,
       ...describedByProp,
@@ -96833,7 +99075,7 @@ function Avatar({
       children: visualContent
     });
   } else {
-    rootElement = /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", {
+    rootElement = /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", {
       ...a11yProps,
       ...props2,
       ref: rootRef,
@@ -96844,28 +99086,28 @@ function Avatar({
       children: visualContent
     });
   }
-  const avatarElement = /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(AvatarSizeContext, {
+  const avatarElement = /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(AvatarSizeContext, {
     value: numericSize,
-    children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(AvatarStatusLabelContext, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(AvatarStatusLabelContext, {
       value: statusLabelRef,
       children: rootElement
     })
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, {
+  return /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(import_jsx_runtime81.Fragment, {
     children: [avatarElement, showTooltip ? tooltipHook.renderTooltip(trimmedTooltip) : null]
   });
 }
 Avatar.displayName = "Avatar";
 
 // src/client/ui.tsx
-var import_jsx_runtime79 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime82 = __toESM(require_jsx_runtime(), 1);
 function BrandMark() {
-  return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(HStack, { className: "cuckoo-brand", gap: 0, vAlign: "center", hAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Icon2, { icon: CuckooBirdIcon }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(HStack, { className: "cuckoo-brand", gap: 0, vAlign: "center", hAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Icon2, { icon: CuckooBirdIcon }) });
 }
 function StatusPill({ variant, label }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-live", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StatusDot, { variant, label }),
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: label })
+  return /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-live", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(StatusDot, { variant, label }),
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: label })
   ] });
 }
 function PageHeader({
@@ -96878,21 +99120,21 @@ function PageHeader({
   backLabel,
   onBack
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(HStack, { className: "cuckoo-page-head", gap: 4, vAlign: "end", wrap: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(VStack, { gap: 1, className: "cuckoo-page-head-text", children: [
-      backLabel && onBack ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-back", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Button, { label: backLabel, variant: "ghost", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Icon2, { icon: ArrowLeftIcon_default, size: "sm" }), onClick: onBack }) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Heading, { level: 1, type: "display-2", children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { color: "secondary", children: description })
+  return /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(HStack, { className: "cuckoo-page-head", gap: 4, vAlign: "end", wrap: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(VStack, { gap: 1, className: "cuckoo-page-head-text", children: [
+      backLabel && onBack ? /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-back", children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Button, { label: backLabel, variant: "ghost", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Icon2, { icon: ArrowLeftIcon_default, size: "sm" }), onClick: onBack }) }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Heading, { level: 1, type: "display-2", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Text, { color: "secondary", children: description })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-page-head-actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(StatusPill, { variant: statusVariant, label: statusLabel }),
-      onRefresh ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-page-head-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(StatusPill, { variant: statusVariant, label: statusLabel }),
+      onRefresh ? /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(
         Button,
         {
           label: "\u5237\u65B0",
           variant: "secondary",
           size: "sm",
-          icon: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
           isLoading: isRefreshing,
           onClick: onRefresh
         }
@@ -96906,23 +99148,23 @@ function SectionHead({
   description,
   meta
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", className: "cuckoo-section-head", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-section-icon", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Icon2, { icon, size: "sm" }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(VStack, { gap: 1, className: "cuckoo-section-head-text", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Heading, { level: 2, children: title }),
-        meta ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { type: "supporting", color: "secondary", children: meta }) : null
+  return /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", className: "cuckoo-section-head", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-section-icon", children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Icon2, { icon, size: "sm" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(VStack, { gap: 1, className: "cuckoo-section-head-text", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Heading, { level: 2, children: title }),
+        meta ? /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Text, { type: "supporting", color: "secondary", children: meta }) : null
       ] }),
-      description ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { type: "supporting", color: "secondary", children: description }) : null
+      description ? /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Text, { type: "supporting", color: "secondary", children: description }) : null
     ] })
   ] });
 }
 function ProviderMark({ tone, icon, size = "md" }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-mark", "data-tone": tone, "data-size": size, children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Icon2, { icon, size: size === "sm" ? "sm" : "lg" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-mark", "data-tone": tone, "data-size": size, children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Icon2, { icon, size: size === "sm" ? "sm" : "lg" }) });
 }
 
 // src/client/MagpieView.tsx
-var import_jsx_runtime80 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime83 = __toESM(require_jsx_runtime(), 1);
 async function api(path, init) {
   const res = await fetch(path, init);
   let data = null;
@@ -96963,6 +99205,39 @@ function formatCount(n) {
   if (v >= 1e3) return (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + "k";
   return String(v);
 }
+function resetText(iso) {
+  if (!iso) return "";
+  const ms = new Date(iso).getTime() - Date.now();
+  if (!Number.isFinite(ms)) return "";
+  if (ms <= 0) return "\u5373\u5C06\u91CD\u7F6E";
+  const mins = Math.round(ms / 6e4);
+  if (mins < 60) return mins + " \u5206\u949F\u540E\u91CD\u7F6E";
+  const hours = Math.round(mins / 60);
+  if (hours < 48) return hours + " \u5C0F\u65F6\u540E\u91CD\u7F6E";
+  return Math.round(hours / 24) + " \u5929\u540E\u91CD\u7F6E";
+}
+function checkinSummary(result, today) {
+  if (!result) return { text: "\u4ECA\u5929\u8FD8\u6CA1\u6709\u7B7E\u5230\u8BB0\u5F55", tone: "neutral" };
+  if (result.day !== today) return { text: "\u4ECA\u5929\u8FD8\u6CA1\u6709\u7B7E\u5230\u8BB0\u5F55\uFF08\u4E0A\u6B21 " + result.day + "\uFF09", tone: "neutral" };
+  const msg = result.message ? "\uFF1A" + result.message : "";
+  const streak = result.streak ? " \xB7 \u8FDE\u7EED " + result.streak + " \u5929" : "";
+  switch (result.outcome) {
+    case "claimed":
+      return { text: "\u4ECA\u65E5\u5DF2\u7B7E\u5230" + (result.credit ? " +" + result.credit : "") + streak, tone: "success" };
+    case "done":
+      return { text: "\u4ECA\u65E5\u5DF2\u7B7E\u5230" + (result.credit ? " \xB7 +" + result.credit : "") + streak, tone: "success" };
+    case "ineligible":
+      return { text: "\u4E0D\u7B26\u5408\u7B7E\u5230\u6761\u4EF6" + msg, tone: "neutral" };
+    case "inactive":
+      return { text: "\u73B0\u5728\u6CA1\u6709\u7B7E\u5230\u6D3B\u52A8" + msg, tone: "neutral" };
+    case "captcha":
+      return { text: "\u9700\u8981\u9A8C\u8BC1\u7801\uFF0C\u8BF7\u5230\u5B98\u65B9 App \u7B7E\u5230" + msg, tone: "warning" };
+    case "action_required":
+      return { text: "\u9700\u8981\u4F60\u5904\u7406" + msg, tone: "warning" };
+    default:
+      return { text: "\u7B7E\u5230\u5931\u8D25" + msg, tone: "error" };
+  }
+}
 function repoUrl(value) {
   let v = String(value || "").trim();
   if (!v) return "";
@@ -96973,42 +99248,46 @@ function repoUrl(value) {
   return v;
 }
 function MagpieView({ sub, onNavigate, onInstalledCount }) {
-  const [status, setStatus] = (0, import_react154.useState)(null);
-  const [market, setMarket] = (0, import_react154.useState)(null);
-  const [query, setQuery] = (0, import_react154.useState)("");
-  const [filter, setFilter] = (0, import_react154.useState)("all");
-  const [source, setSource] = (0, import_react154.useState)("all");
-  const [sort, setSort] = (0, import_react154.useState)("hot");
-  const [marketLoading, setMarketLoading] = (0, import_react154.useState)(false);
-  const [limit, setLimit] = (0, import_react154.useState)(30);
-  const [spec, setSpec] = (0, import_react154.useState)("");
-  const [directOpen, setDirectOpen] = (0, import_react154.useState)(false);
-  const [directSpec, setDirectSpec] = (0, import_react154.useState)("");
-  const [busy, setBusy] = (0, import_react154.useState)("");
-  const [error, setError] = (0, import_react154.useState)("");
-  const [notice, setNotice] = (0, import_react154.useState)("");
-  const [login, setLogin] = (0, import_react154.useState)(null);
-  const [chooser, setChooser] = (0, import_react154.useState)(null);
-  const [expanded, setExpanded] = (0, import_react154.useState)({});
-  const [detail, setDetail] = (0, import_react154.useState)(null);
-  const [confirm, setConfirm] = (0, import_react154.useState)(null);
-  const [copied, setCopied] = (0, import_react154.useState)(false);
-  const pollRef = (0, import_react154.useRef)(null);
-  const sessionProviders = (0, import_react154.useRef)({});
-  const stopPolling = (0, import_react154.useCallback)(() => {
+  const [status, setStatus] = (0, import_react158.useState)(null);
+  const [market, setMarket] = (0, import_react158.useState)(null);
+  const [query, setQuery] = (0, import_react158.useState)("");
+  const [filter, setFilter] = (0, import_react158.useState)("all");
+  const [source, setSource] = (0, import_react158.useState)("all");
+  const [sort, setSort] = (0, import_react158.useState)("hot");
+  const [marketLoading, setMarketLoading] = (0, import_react158.useState)(false);
+  const [limit, setLimit] = (0, import_react158.useState)(30);
+  const [spec, setSpec] = (0, import_react158.useState)("");
+  const [directOpen, setDirectOpen] = (0, import_react158.useState)(false);
+  const [directSpec, setDirectSpec] = (0, import_react158.useState)("");
+  const [busy, setBusy] = (0, import_react158.useState)("");
+  const [error, setError] = (0, import_react158.useState)("");
+  const [notice, setNotice] = (0, import_react158.useState)("");
+  const [login, setLogin] = (0, import_react158.useState)(null);
+  const [chooser, setChooser] = (0, import_react158.useState)(null);
+  const [expanded, setExpanded] = (0, import_react158.useState)({});
+  const [detail, setDetail] = (0, import_react158.useState)(null);
+  const [providerDetail, setProviderDetail] = (0, import_react158.useState)(null);
+  const [checkinBusy, setCheckinBusy] = (0, import_react158.useState)("");
+  const [checkinNote, setCheckinNote] = (0, import_react158.useState)(null);
+  const [autoBusy, setAutoBusy] = (0, import_react158.useState)("");
+  const [confirm, setConfirm] = (0, import_react158.useState)(null);
+  const [copied, setCopied] = (0, import_react158.useState)(false);
+  const pollRef = (0, import_react158.useRef)(null);
+  const sessionProviders = (0, import_react158.useRef)({});
+  const stopPolling = (0, import_react158.useCallback)(() => {
     if (pollRef.current) {
       clearInterval(pollRef.current);
       pollRef.current = null;
     }
   }, []);
-  const refreshStatus = (0, import_react154.useCallback)(async () => {
+  const refreshStatus = (0, import_react158.useCallback)(async () => {
     try {
       setStatus(await api("/cuckoo/magpie/status"));
     } catch (e) {
       setError(message(e));
     }
   }, []);
-  const loadMarket = (0, import_react154.useCallback)(async (force) => {
+  const loadMarket = (0, import_react158.useCallback)(async (force) => {
     setMarketLoading(true);
     try {
       setMarket(await api("/cuckoo/magpie/market" + (force ? "?force=1" : "")));
@@ -97018,23 +99297,23 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setMarketLoading(false);
     }
   }, []);
-  (0, import_react154.useEffect)(() => {
+  (0, import_react158.useEffect)(() => {
     void refreshStatus();
     void loadMarket();
     return () => stopPolling();
   }, [refreshStatus, loadMarket, stopPolling]);
   const isReady = Boolean(status && status.ready);
-  (0, import_react154.useEffect)(() => {
+  (0, import_react158.useEffect)(() => {
     if (isReady) return void 0;
     const timer = setInterval(() => {
       void refreshStatus();
     }, 2e3);
     return () => clearInterval(timer);
   }, [isReady, refreshStatus]);
-  (0, import_react154.useEffect)(() => {
+  (0, import_react158.useEffect)(() => {
     if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
   }, [status, onInstalledCount]);
-  (0, import_react154.useEffect)(() => {
+  (0, import_react158.useEffect)(() => {
     setLimit(30);
   }, [query, filter, source, sort]);
   const run = async (key, action) => {
@@ -97120,6 +99399,45 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       else setDetail({ name: name2, loading: false, data: out });
     } catch (e) {
       setDetail({ name: name2, loading: false, error: message(e) });
+    }
+  };
+  const openProviderDetail = async (id) => {
+    setCheckinNote(null);
+    setProviderDetail({ id, loading: true });
+    try {
+      const out = await post("/cuckoo/magpie/usage", { provider: id });
+      if (out && out.ok === false) setProviderDetail({ id, loading: false, error: out.error || "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25" });
+      else setProviderDetail({ id, loading: false, data: out });
+    } catch (e) {
+      setProviderDetail({ id, loading: false, error: message(e) });
+    }
+  };
+  const doCheckin = async (providerId, account) => {
+    setCheckinBusy(account);
+    setCheckinNote(null);
+    try {
+      const out = await post("/cuckoo/magpie/checkin", { provider: providerId, account });
+      if (out && out.ok === false) setCheckinNote({ account, text: "\u7B7E\u5230\u5931\u8D25\uFF1A" + (out.error || "") });
+      else {
+        const cs = checkinSummary(out, new Date(Date.now() + 8 * 3600 * 1e3).toISOString().slice(0, 10));
+        setCheckinNote({ account, text: cs.text });
+      }
+      await refreshStatus();
+    } catch (e) {
+      setCheckinNote({ account, text: "\u7B7E\u5230\u5931\u8D25\uFF1A" + message(e) });
+    } finally {
+      setCheckinBusy("");
+    }
+  };
+  const toggleAutoCheckin = async (providerId, on) => {
+    setAutoBusy(providerId);
+    try {
+      await post("/cuckoo/magpie/checkin-auto", { provider: providerId, on });
+      await refreshStatus();
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setAutoBusy("");
     }
   };
   const pollLogin = (session) => {
@@ -97305,8 +99623,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     const item = items.find((x) => x.package === pkg);
     return item && item.iconUrl ? String(item.iconUrl) : "";
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 5, children: [
-    sub === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 5, children: [
+    sub === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
       PageHeader,
       {
         title: "\u5DF2\u5B89\u88C5\u63D2\u4EF6",
@@ -97316,7 +99634,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         onRefresh: refreshAll,
         isRefreshing: busy === "refresh"
       }
-    ) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+    ) : /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
       PageHeader,
       {
         title: "\u8BA2\u9605\u5E02\u573A",
@@ -97327,17 +99645,17 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         isRefreshing: busy === "refresh"
       }
     ),
-    error ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
-    notice ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+    error ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
+    notice ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
       Banner,
       {
         status: "success",
         title: notice,
-        endContent: sub === "market" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u5DF2\u5B89\u88C5", variant: "ghost", size: "sm", onClick: () => onNavigate("installed") }) : void 0
+        endContent: sub === "market" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5DF2\u5B89\u88C5", variant: "ghost", size: "sm", onClick: () => onNavigate("installed") }) : void 0
       }
     ) : null,
-    sub === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 4, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+    sub === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         SectionHead,
         {
           icon: PuzzlePieceIcon_default,
@@ -97346,80 +99664,81 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           description: "\u63D2\u4EF6\u7531 DSH \u81EA\u5E26\u7684 pnpm \u5B89\u88C5\uFF1B\u505C\u7528\u4F1A\u91CA\u653E\u5B83\u6CE8\u518C\u7684\u6A21\u578B\u8DEF\u7531\u3002"
         }
       ),
-      installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      installed.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         EmptyState,
         {
           isCompact: true,
           headingLevel: 3,
           title: "\u8FD8\u6CA1\u6709\u5B89\u88C5\u63D2\u4EF6",
           description: "\u5230\u8BA2\u9605\u5E02\u573A\u91CC\u6311\u4E00\u4E2A\u63D2\u4EF6\uFF0C\u88C5\u597D\u540E\u5728\u8FD9\u91CC\u767B\u5F55\u8D26\u53F7\u3002",
-          actions: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u53BB\u8BA2\u9605\u5E02\u573A", variant: "primary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }), onClick: () => onNavigate("market") })
+          actions: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u53BB\u8BA2\u9605\u5E02\u573A", variant: "primary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }), onClick: () => onNavigate("market") })
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(VStack, { gap: 4, children: installed.map((pl) => {
+      ) : /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(VStack, { gap: 4, children: installed.map((pl) => {
         const provs = providers.filter((p) => p.spec === pl.name);
         const loadFailure = failedLoads.find((x) => x.spec === pl.name);
         const display = displayNameOf(pl.name);
-        return /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, className: "cuckoo-provider-block", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", children: [
-            iconOf(pl.name) ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Avatar, { src: iconOf(pl.name), name: display, alt: display + " logo", size: 36, shape: "rounded" }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(ProviderMark, { tone: pl.enabled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 1, className: "cuckoo-plugin-title", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { weight: "semibold", children: display }),
-                /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "v" + pl.version }),
-                /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(StatusDot, { variant: pl.enabled ? "success" : "neutral", label: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" })
+        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, className: "cuckoo-provider-block", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 3, vAlign: "start", wrap: "wrap", children: [
+            iconOf(pl.name) ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Avatar, { src: iconOf(pl.name), name: display, alt: display + " logo", size: 36, shape: "rounded" }) : /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(ProviderMark, { tone: pl.enabled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, className: "cuckoo-plugin-title", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: display }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "v" + pl.version }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StatusDot, { variant: pl.enabled ? "success" : "neutral", label: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "code", color: "secondary", children: pl.name })
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "code", color: "secondary", children: pl.name })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u8BE6\u60C5", variant: "secondary", size: "sm", onClick: () => void openDetail(pl.name) }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: pl.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + pl.name, onClick: () => void togglePlugin(pl.name, !pl.enabled) }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", onClick: () => setConfirm({ kind: "uninstall", name: pl.name, title: display }) })
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u8BE6\u60C5", variant: "secondary", size: "sm", onClick: () => void openDetail(pl.name) }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: pl.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + pl.name, onClick: () => void togglePlugin(pl.name, !pl.enabled) }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", onClick: () => setConfirm({ kind: "uninstall", name: pl.name, title: display }) })
             ] })
           ] }),
-          loadFailure ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+          loadFailure ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
             Banner,
             {
               status: "error",
               title: "\u63D2\u4EF6\u52A0\u8F7D\u5931\u8D25",
               description: String(loadFailure.error || "").slice(0, 500),
-              endContent: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u91CD\u8BD5", variant: "ghost", size: "sm", onClick: refreshAll })
+              endContent: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u91CD\u8BD5", variant: "ghost", size: "sm", onClick: refreshAll })
             }
           ) : null,
-          provs.length === 0 && !loadFailure ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: pl.enabled ? "\u8FD9\u4E2A\u63D2\u4EF6\u6CA1\u6709\u63D0\u4F9B\u53EF\u7528\u7684 provider\u3002" : "\u63D2\u4EF6\u5DF2\u505C\u7528\uFF0C\u542F\u7528\u540E\u4F1A\u663E\u793A\u5B83\u63D0\u4F9B\u7684 provider\u3002" }) : null,
+          provs.length === 0 && !loadFailure ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: pl.enabled ? "\u8FD9\u4E2A\u63D2\u4EF6\u6CA1\u6709\u63D0\u4F9B\u53EF\u7528\u7684 provider\u3002" : "\u63D2\u4EF6\u5DF2\u505C\u7528\uFF0C\u542F\u7528\u540E\u4F1A\u663E\u793A\u5B83\u63D0\u4F9B\u7684 provider\u3002" }) : null,
           provs.map((p) => {
             const accounts = p.accounts || [];
             const pModels = new Set(accounts.flatMap((a) => (a.models || []).map((m) => m.id))).size;
             const isOpen = expanded[p.id] === true;
             const loggedIn = accounts.length > 0;
-            return /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 2, className: "cuckoo-magpie-provider", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 0, className: "cuckoo-plugin-title", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { weight: "medium", children: p.name }),
-                    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "code", color: "secondary", children: p.id })
+            return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 2, className: "cuckoo-magpie-provider", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 0, className: "cuckoo-plugin-title", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "medium", children: p.name }),
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "code", color: "secondary", children: p.id })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
                   ] })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u6DFB\u52A0\u8D26\u53F7", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setChooser(p) }),
-                  loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: isOpen ? "\u6536\u8D77\u8D26\u53F7" : "\u7BA1\u7406\u8D26\u53F7", variant: "ghost", size: "sm", onClick: () => setExpanded((prev) => ({ ...prev, [p.id]: !isOpen })) }) : null
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u8BE6\u60C5", variant: "ghost", size: "sm", onClick: () => void openProviderDetail(p.id) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6DFB\u52A0\u8D26\u53F7", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setChooser(p) }),
+                  loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: isOpen ? "\u6536\u8D77\u8D26\u53F7" : "\u7BA1\u7406\u8D26\u53F7", variant: "ghost", size: "sm", onClick: () => setExpanded((prev) => ({ ...prev, [p.id]: !isOpen })) }) : null
                 ] })
               ] }),
-              isOpen && loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+              isOpen && loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
                 ListItem,
                 {
-                  label: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { weight: "medium", children: a.label || a.key }),
-                  description: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 0, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: typeLabel(a.type) + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "code", color: "secondary", children: a.routeId })
+                  label: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "medium", children: a.label || a.key }),
+                  description: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 0, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: typeLabel(a.type) + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "code", color: "secondary", children: a.routeId })
                   ] }),
-                  endContent: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u79FB\u9664", variant: "ghost", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => setConfirm({ kind: "account", provider: p.id, account: a.key, label: a.label || a.key }) })
+                  endContent: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u79FB\u9664", variant: "ghost", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => setConfirm({ kind: "account", provider: p.id, account: a.key, label: a.label || a.key }) })
                 },
                 a.key
               )) }) : null
@@ -97427,10 +99746,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           })
         ] }, pl.name);
       }) }),
-      failedLoads.filter((x) => !installed.some((p) => p.name === x.spec)).map((x) => /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Banner, { status: "error", title: "\u52A0\u8F7D\u5931\u8D25 " + x.spec, description: String(x.error || "").slice(0, 500) }, x.spec))
+      failedLoads.filter((x) => !installed.some((p) => p.name === x.spec)).map((x) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "error", title: "\u52A0\u8F7D\u5931\u8D25 " + x.spec, description: String(x.error || "").slice(0, 500) }, x.spec))
     ] }) }) : null,
-    sub === "market" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 4, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+    sub === "market" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         SectionHead,
         {
           icon: ShoppingBagIcon_default,
@@ -97439,8 +99758,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           description: "\u6765\u6E90\uFF1Amagpie \u793E\u533A registry.json\u3001\u7B2C\u4E09\u65B9\u4F5C\u8005\u7684\u6761\u76EE\uFF0C\u4EE5\u53CA GitHub \u4E0A topic:magpie-plugin \u7684 provider \u63D2\u4EF6\u3002\u9ED8\u8BA4\u6309\u4F7F\u7528\u4EBA\u6570\uFF08\u6700\u70ED\uFF09\u6392\u5E8F\u3002"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
           TextInput,
           {
             type: "search",
@@ -97448,16 +99767,16 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             value: query,
             width: "var(--cuckoo-field-max)",
             placeholder: "\u540D\u5B57 / provider / \u7B80\u4ECB",
-            startIcon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: MagnifyingGlassIcon_default, size: "sm" }),
+            startIcon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: MagnifyingGlassIcon_default, size: "sm" }),
             hasClear: true,
             onChange: (value) => setQuery(value)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(SegmentedControl, { value: filter, onChange: (value) => setFilter(value === "installed" ? "installed" : "all"), label: "\u7B5B\u9009\u63D2\u4EF6", size: "sm", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(SegmentedControlItem, { value: "all", label: "\u5168\u90E8" }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(SegmentedControlItem, { value: "installed", label: "\u5DF2\u5B89\u88C5" })
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(SegmentedControl, { value: filter, onChange: (value) => setFilter(value === "installed" ? "installed" : "all"), label: "\u7B5B\u9009\u63D2\u4EF6", size: "sm", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(SegmentedControlItem, { value: "all", label: "\u5168\u90E8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(SegmentedControlItem, { value: "installed", label: "\u5DF2\u5B89\u88C5" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
           Selector,
           {
             label: "\u6765\u6E90",
@@ -97474,7 +99793,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
           Selector,
           {
             label: "\u6392\u5E8F",
@@ -97490,60 +99809,60 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u5237\u65B0\u5E02\u573A", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "market", onClick: refreshMarket }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u76F4\u63A5\u5B89\u88C5 npm \u5305\u2026", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setDirectOpen(true) })
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5237\u65B0\u5E02\u573A", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "market", onClick: refreshMarket }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u76F4\u63A5\u5B89\u88C5 npm \u5305\u2026", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setDirectOpen(true) })
       ] }),
-      market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
-      market && market.at ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u6570\u636E\uFF1A" + new Date(market.at).toLocaleString() }) : null,
-      marketLoading && !market ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u52A0\u8F7D\u5E02\u573A\u6570\u636E\u2026" }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
+      market && market.at ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u6570\u636E\uFF1A" + new Date(market.at).toLocaleString() }) : null,
+      marketLoading && !market ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u52A0\u8F7D\u5E02\u573A\u6570\u636E\u2026" }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         EmptyState,
         {
           isCompact: true,
           headingLevel: 3,
           title: needle ? "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6" : filter === "installed" ? "\u8FD8\u6CA1\u6709\u5DF2\u5B89\u88C5\u7684\u63D2\u4EF6" : "\u5E02\u573A\u6682\u65F6\u662F\u7A7A\u7684",
           description: needle ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u770B\u5168\u90E8\u63D2\u4EF6\u3002" : filter === "installed" ? "\u5207\u5230\u300C\u5168\u90E8\u300D\u6311\u4E00\u4E2A\u88C5\uFF0C\u6216\u76F4\u63A5\u586B npm \u5305\u540D\u5B89\u88C5\u3002" : "\u70B9\u300C\u5237\u65B0\u300D\u91CD\u65B0\u62C9\u53D6\u5217\u8868\uFF1B\u4E5F\u53EF\u4EE5\u76F4\u63A5\u5B89\u88C5 npm \u5305\u3002",
-          actions: needle ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u6E05\u7A7A\u641C\u7D22", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: XMarkIcon_default, size: "sm" }), onClick: () => setQuery("") }) : void 0
+          actions: needle ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6E05\u7A7A\u641C\u7D22", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: XMarkIcon_default, size: "sm" }), onClick: () => setQuery("") }) : void 0
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Grid, { columns: { minWidth: 300, max: 3 }, gap: 4, align: "stretch", children: shownItems.map((item) => {
+      ) : /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Grid, { columns: { minWidth: 300, max: 3 }, gap: 4, align: "stretch", children: shownItems.map((item) => {
         const isInstalled = installedNames.has(item.package);
         const isLogged = providers.some((p) => p.spec === item.package && (p.accounts || []).length > 0);
-        return /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Card, { padding: 4, className: "cuckoo-market-card", onClick: () => void openDetail(item.package), children: /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, className: "cuckoo-market-card-body", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 3, vAlign: "start", children: [
-            item.iconUrl ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Avatar, { src: item.iconUrl, name: item.name, alt: item.name + " logo", size: 40, shape: "rounded" }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(ProviderMark, { tone: isInstalled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 0, className: "cuckoo-market-card-title", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { weight: "semibold", children: item.name }),
-                isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: CheckCircleIcon_default, size: "sm", color: "success" }) : null
+        return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Card, { padding: 4, className: "cuckoo-market-card", onClick: () => void openDetail(item.package), children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, className: "cuckoo-market-card-body", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 3, vAlign: "start", children: [
+            item.iconUrl ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Avatar, { src: item.iconUrl, name: item.name, alt: item.name + " logo", size: 40, shape: "rounded" }) : /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(ProviderMark, { tone: isInstalled ? "plum" : "bohrium", icon: PuzzlePieceIcon_default, size: "sm" }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 0, className: "cuckoo-market-card-title", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: item.name }),
+                isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: CheckCircleIcon_default, size: "sm", color: "success" }) : null
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: sourceLabel(item.source) + (isInstalled ? isLogged ? " \xB7 \u5DF2\u767B\u5F55" : " \xB7 \u5DF2\u5B89\u88C5\u672A\u767B\u5F55" : "") })
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: sourceLabel(item.source) + (isInstalled ? isLogged ? " \xB7 \u5DF2\u767B\u5F55" : " \xB7 \u5DF2\u5B89\u88C5\u672A\u767B\u5F55" : "") })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 3, className: "cuckoo-market-card-summary", children: item.summary && (item.summary.zh || item.summary.en) || "\u6682\u65E0\u7B80\u4ECB" }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 1, className: "cuckoo-market-card-meta", children: [
-            (item.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "code", color: "secondary", maxLines: 1, children: "provider: " + (item.providers || []).join(", ") }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-              (Number(item.users) || 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(item.users) + " \u4EBA\u5728\u7528" }) : null,
-              (Number(item.likes) || 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(item.likes) + " \u8D5E" }) : null,
-              item.source === "github" && item.github ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u2605 " + formatCount(item.github.stars) }) : null,
-              item.version ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "v" + item.version }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 3, className: "cuckoo-market-card-summary", children: item.summary && (item.summary.zh || item.summary.en) || "\u6682\u65E0\u7B80\u4ECB" }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, className: "cuckoo-market-card-meta", children: [
+            (item.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "code", color: "secondary", maxLines: 1, children: "provider: " + (item.providers || []).join(", ") }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+              (Number(item.users) || 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(item.users) + " \u4EBA\u5728\u7528" }) : null,
+              (Number(item.likes) || 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(item.likes) + " \u8D5E" }) : null,
+              item.source === "github" && item.github ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u2605 " + formatCount(item.github.stars) }) : null,
+              item.version ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "v" + item.version }) : null
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-market-card-footer", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u8BE6\u60C5", variant: "ghost", size: "sm", onClick: (ev) => {
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-market-card-footer", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u8BE6\u60C5", variant: "ghost", size: "sm", onClick: (ev) => {
               ev.stopPropagation();
               void openDetail(item.package);
             } }),
-            isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u5DF2\u5B89\u88C5", variant: "secondary", size: "sm", onClick: (ev) => {
+            isInstalled ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5DF2\u5B89\u88C5", variant: "secondary", size: "sm", onClick: (ev) => {
               ev.stopPropagation();
               onNavigate("installed");
-            } }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u5B89\u88C5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "install:" + (item.installSpec || item.package), onClick: (ev) => {
+            } }) : /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5B89\u88C5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "install:" + (item.installSpec || item.package), onClick: (ev) => {
               ev.stopPropagation();
               void installSpec(item.installSpec || item.package);
             } })
           ] })
         ] }) }, item.package);
       }) }),
-      filtered.length > limit ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(HStack, { hAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      filtered.length > limit ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(HStack, { hAlign: "center", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         Button,
         {
           label: "\u52A0\u8F7D\u66F4\u591A\uFF08\u8FD8\u6709 " + (filtered.length - limit) + " \u4E2A\uFF09",
@@ -97553,10 +99872,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         }
       ) }) : null
     ] }) }) : null,
-    chooser ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+    chooser ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setChooser(null);
     }, purpose: "form", width: 620, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         DialogHeader,
         {
           title: "\u7528\u54EA\u79CD\u65B9\u5F0F\u767B\u5F55 " + (chooser.name || chooser.id) + "\uFF1F",
@@ -97564,8 +99883,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           onOpenChange: () => setChooser(null)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (chooser.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (chooser.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
           Button,
           {
             label: methodLabel(m) + "\uFF08" + methodKind(m) + "\uFF09",
@@ -97578,18 +99897,18 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           },
           m.index
         )) }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setChooser(null) }) })
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setChooser(null) }) })
       ] })
     ] }) : null,
-    directOpen ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+    directOpen ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setDirectOpen(false);
     }, purpose: "form", width: 560, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(DialogHeader, { title: "\u76F4\u63A5\u5B89\u88C5 npm \u5305", subtitle: "\u5E02\u573A\u91CC\u6CA1\u6709\u7684\u5305\u53EF\u4EE5\u76F4\u63A5\u586B npm \u5305\u540D\u6216 name@version", onOpenChange: () => setDirectOpen(false) }),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(TextInput, { label: "npm \u5305\u540D", value: directSpec, placeholder: "@magpie-community/opencode-kiro-auth", onChange: (value) => setDirectSpec(value) }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F7F\u7528 DSH \u81EA\u5E26\u7684 pnpm \u5B89\u88C5\u5230 ~/.dsh/cuckoo/magpie/plugins\u3002" }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(DialogHeader, { title: "\u76F4\u63A5\u5B89\u88C5 npm \u5305", subtitle: "\u5E02\u573A\u91CC\u6CA1\u6709\u7684\u5305\u53EF\u4EE5\u76F4\u63A5\u586B npm \u5305\u540D\u6216 name@version", onOpenChange: () => setDirectOpen(false) }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "npm \u5305\u540D", value: directSpec, placeholder: "@magpie-community/opencode-kiro-auth", onChange: (value) => setDirectSpec(value) }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F7F\u7528 DSH \u81EA\u5E26\u7684 pnpm \u5B89\u88C5\u5230 ~/.dsh/cuckoo/magpie/plugins\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
             Button,
             {
               label: "\u5B89\u88C5",
@@ -97605,64 +99924,159 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setDirectOpen(false) })
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setDirectOpen(false) })
         ] })
       ] })
     ] }) : null,
-    detail ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+    providerDetail ? (() => {
+      const pd = providerDetail;
+      const prov = providers.find((x) => x.id === pd.id);
+      if (!prov) return null;
+      const pdAccounts = prov.accounts || [];
+      const modelMap = /* @__PURE__ */ new Map();
+      for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
+      const allModels = Array.from(modelMap.values());
+      const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
+      const today = new Date(Date.now() + 8 * 3600 * 1e3).toISOString().slice(0, 10);
+      const usageByAccount = {};
+      for (const u of pd.data && pd.data.accounts || []) usageByAccount[u.account] = u;
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+        if (!open) setProviderDetail(null);
+      }, purpose: "form", width: 760, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(DialogHeader, { title: prov.name, subtitle: prov.id + (prov.spec ? " \xB7 " + prov.spec : ""), onOpenChange: () => setProviderDetail(null) }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 4, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StatusDot, { variant: pdAccounts.length > 0 ? "success" : "neutral", label: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55 \xB7 " + pdAccounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + modelMap.size + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
+            ] }),
+            prov.usage ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5237\u65B0\u7528\u91CF", variant: "secondary", size: "sm", isLoading: pd.loading, onClick: () => void openProviderDetail(pd.id) }) : null,
+            prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              Switch,
+              {
+                label: "\u6BCF\u5929\u81EA\u52A8\u7B7E\u5230",
+                value: autoOn,
+                isLoading: autoBusy === pd.id,
+                onChange: (checked) => void toggleAutoCheckin(pd.id, checked),
+                description: "\u5F00\u542F\u540E\u6BCF\u5929\u81EA\u52A8\u4E3A\u8FD9\u4E2A provider \u7684\u8D26\u53F7\u7B7E\u5230\u4E00\u6B21\uFF08\u4E0E magpie \u7684\u81EA\u52A8\u7B7E\u5230\u76F8\u540C\uFF09\u3002"
+              }
+            ) : null
+          ] }),
+          pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" }) : null,
+          pd.error ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null,
+          !pd.loading && !pd.error && pd.data ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 4, children: [
+            pdAccounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u5148\u300C\u6DFB\u52A0\u8D26\u53F7\u300D\u3002" }) : null,
+            pdAccounts.map((a) => {
+              const ua = usageByAccount[a.key] || null;
+              const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
+              const usage = ua && ua.ok ? ua.usage : null;
+              return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 2, className: "cuckoo-provider-detail-account", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: a.label || a.key }),
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "code", color: "secondary", children: a.key }),
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StatusDot, { variant: cs.tone, label: cs.text }),
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: cs.text })
+                  ] }),
+                  prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                    Button,
+                    {
+                      label: cs.tone === "success" ? "\u5DF2\u7B7E\u5230" : "\u7B7E\u5230",
+                      variant: "secondary",
+                      size: "sm",
+                      isDisabled: cs.tone === "success",
+                      isLoading: checkinBusy === a.key,
+                      onClick: () => void doCheckin(pd.id, a.key)
+                    }
+                  ) : null
+                ] }),
+                checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
+                !ua && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u8BFB\u5230\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u3002" }) : null,
+                ua && !ua.ok ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "error", title: "\u7528\u91CF\u8BFB\u53D6\u5931\u8D25", description: ua.error || "" }) : null,
+                usage ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+                    usage.plan ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5957\u9910\uFF1A" + usage.plan }) : null,
+                    usage.until ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6709\u6548\u671F\u81F3 " + new Date(usage.until).toLocaleDateString() }) : null,
+                    usage.balance ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F59\u989D\uFF1A" + usage.balance }) : null
+                  ] }),
+                  usage.error ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "warning", title: "\u7528\u91CF\u6CA1\u6709\u8BFB\u5230", description: usage.error }) : null,
+                  (usage.windows || []).map((w, wi) => /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "medium", children: w.name || "\u7528\u91CF\u7A97\u53E3" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: w.display || (w.limit > 0 ? w.amount + " / " + w.limit + (w.unit ? " " + w.unit : "") : "") }),
+                      w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u7528 " + Math.round(w.used) + "%" }) : null,
+                      w.resetsAt ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: resetText(w.resetsAt) }) : null,
+                      w.aside ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7528\u5B8C\u4E0D\u5F71\u54CD\u7EE7\u7EED\u4F7F\u7528" }) : null
+                    ] }),
+                    w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(ProgressBar, { label: w.name || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null,
+                    w.models && w.models.length || w.notModels && w.notModels.length ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: w.models && w.models.length ? "\u4EC5 " + w.models.join(", ") : "\u4E0D\u542B " + (w.notModels || []).join(", ") }) : null
+                  ] }, wi))
+                ] }) : null
+              ] }, a.key);
+            }),
+            allModels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: "\u6A21\u578B\uFF08" + allModels.length + "\uFF09" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: allModels.slice(0, 16).join(" \xB7 ") + (allModels.length > 16 ? " \u2026" : "") })
+            ] }) : null
+          ] }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", onClick: () => setProviderDetail(null) }) })
+        ] })
+      ] });
+    })() : null,
+    detail ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setDetail(null);
     }, purpose: "form", width: 720, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(DialogHeader, { title: displayNameOf(detail.name), subtitle: detail.name, onOpenChange: () => setDetail(null) }),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, children: [
-        detail.loading ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BFB\u53D6\u4E2D\u2026" }) : detail.error ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u63D2\u4EF6\u4FE1\u606F\u5931\u8D25", description: detail.error }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
-          detail.data.source ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u6E90\uFF1A" + sourceLabel(detail.data.source) + (detail.data.installed ? " \xB7 \u5DF2\u5B89\u88C5" : "") }) : null,
-          detail.data.description ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: detail.data.description }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7248\u672C" }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: detail.data.version || "\u2014" })
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(DialogHeader, { title: displayNameOf(detail.name), subtitle: detail.name, onOpenChange: () => setDetail(null) }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+        detail.loading ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BFB\u53D6\u4E2D\u2026" }) : detail.error ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u63D2\u4EF6\u4FE1\u606F\u5931\u8D25", description: detail.error }) : /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          detail.data.source ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u6E90\uFF1A" + sourceLabel(detail.data.source) + (detail.data.installed ? " \xB7 \u5DF2\u5B89\u88C5" : "") }) : null,
+          detail.data.description ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: detail.data.description }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7248\u672C" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: detail.data.version || "\u2014" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BB8\u53EF\u8BC1" }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: detail.data.license || "\u2014" })
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BB8\u53EF\u8BC1" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: detail.data.license || "\u2014" })
             ] }),
-            detail.data.updated ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u66F4\u65B0\u4E8E" }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: new Date(detail.data.updated).toLocaleDateString() })
+            detail.data.updated ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u66F4\u65B0\u4E8E" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: new Date(detail.data.updated).toLocaleDateString() })
             ] }) : null,
-            detail.data.weekly ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5468\u4E0B\u8F7D" }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: formatCount(detail.data.weekly) })
+            detail.data.weekly ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5468\u4E0B\u8F7D" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: formatCount(detail.data.weekly) })
             ] }) : null,
-            Number(detail.data.users) > 0 || Number(detail.data.likes) > 0 || detail.data.github && detail.data.github.stars > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70ED\u5EA6" }),
-              Number(detail.data.users) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(detail.data.users) + " \u4EBA\u5728\u7528" }) : null,
-              Number(detail.data.likes) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(detail.data.likes) + " \u8D5E" }) : null,
-              detail.data.github && detail.data.github.stars > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u2605 " + formatCount(detail.data.github.stars) }) : null
+            Number(detail.data.users) > 0 || Number(detail.data.likes) > 0 || detail.data.github && detail.data.github.stars > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70ED\u5EA6" }),
+              Number(detail.data.users) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(detail.data.users) + " \u4EBA\u5728\u7528" }) : null,
+              Number(detail.data.likes) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(detail.data.likes) + " \u8D5E" }) : null,
+              detail.data.github && detail.data.github.stars > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u2605 " + formatCount(detail.data.github.stars) }) : null
             ] }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u94FE\u63A5" }),
-              /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "npm", variant: "secondary", size: "sm", href: "https://www.npmjs.com/package/" + detail.name, target: "_blank", rel: "noreferrer" }),
-              detail.data.repository ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u6E90\u7801", variant: "secondary", size: "sm", href: repoUrl(detail.data.repository), target: "_blank", rel: "noreferrer" }) : null,
-              detail.data.homepage ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u4E3B\u9875", variant: "secondary", size: "sm", href: detail.data.homepage, target: "_blank", rel: "noreferrer" }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u94FE\u63A5" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "npm", variant: "secondary", size: "sm", href: "https://www.npmjs.com/package/" + detail.name, target: "_blank", rel: "noreferrer" }),
+              detail.data.repository ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6E90\u7801", variant: "secondary", size: "sm", href: repoUrl(detail.data.repository), target: "_blank", rel: "noreferrer" }) : null,
+              detail.data.homepage ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u4E3B\u9875", variant: "secondary", size: "sm", href: detail.data.homepage, target: "_blank", rel: "noreferrer" }) : null
             ] })
           ] }),
-          (detail.data.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { weight: "semibold", children: "\u63D0\u4F9B\u7684 provider" }),
-            detail.data.providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: (p.name && p.name !== p.id ? p.name + " (" + p.id + ")" : p.id) + (typeof p.accounts === "number" ? " \xB7 " + p.accounts + " \u4E2A\u8D26\u53F7" : "") }, p.id))
+          (detail.data.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: "\u63D0\u4F9B\u7684 provider" }),
+            detail.data.providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: (p.name && p.name !== p.id ? p.name + " (" + p.id + ")" : p.id) + (typeof p.accounts === "number" ? " \xB7 " + p.accounts + " \u4E2A\u8D26\u53F7" : "") }, p.id))
           ] }) : null,
-          detail.data.readme ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { weight: "semibold", children: "README" }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-readme", children: detail.data.readme })
+          detail.data.readme ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: "README" }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-readme", children: detail.data.readme })
           ] }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", onClick: () => setDetail(null) }) })
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", onClick: () => setDetail(null) }) })
       ] })
     ] }) : null,
-    confirm ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+    confirm ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setConfirm(null);
     }, purpose: "form", width: 520, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         DialogHeader,
         {
           title: confirm.kind === "uninstall" ? "\u5378\u8F7D " + confirm.title + "\uFF1F" : "\u79FB\u9664\u8D26\u53F7 " + confirm.label + "\uFF1F",
@@ -97670,10 +100084,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           onOpenChange: () => setConfirm(null)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: confirm.kind === "uninstall" ? "\u4F1A\u79FB\u9664\u63D2\u4EF6\u6587\u4EF6\u4EE5\u53CA\u5B83\u7684 provider\u3001\u8D26\u53F7\u548C\u6A21\u578B\u8DEF\u7531\uFF1B\u9700\u8981\u91CD\u65B0\u5B89\u88C5\u624D\u80FD\u6062\u590D\u3002" : "\u8FD9\u4E2A\u8D26\u53F7\u7684\u767B\u5F55\u51ED\u636E\u4F1A\u88AB\u5220\u9664\uFF0C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u4E5F\u4F1A\u91CA\u653E\u3002" }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: confirm.kind === "uninstall" ? "\u4F1A\u79FB\u9664\u63D2\u4EF6\u6587\u4EF6\u4EE5\u53CA\u5B83\u7684 provider\u3001\u8D26\u53F7\u548C\u6A21\u578B\u8DEF\u7531\uFF1B\u9700\u8981\u91CD\u65B0\u5B89\u88C5\u624D\u80FD\u6062\u590D\u3002" : "\u8FD9\u4E2A\u8D26\u53F7\u7684\u767B\u5F55\u51ED\u636E\u4F1A\u88AB\u5220\u9664\uFF0C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u4E5F\u4F1A\u91CA\u653E\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
             Button,
             {
               label: confirm.kind === "uninstall" ? "\u5378\u8F7D" : "\u79FB\u9664",
@@ -97685,14 +100099,14 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setConfirm(null) })
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setConfirm(null) })
         ] })
       ] })
     ] }) : null,
-    login ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+    login ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) closeLogin();
     }, purpose: "form", width: 620, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
         DialogHeader,
         {
           title: "\u767B\u5F55 " + login.providerName + (login.label ? " \xB7 " + login.label : ""),
@@ -97700,60 +100114,60 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           onOpenChange: () => closeLogin()
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 4, children: [
-        login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(VStack, { gap: 3, children: login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: login.prompt.message }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 4, children: [
+        login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(VStack, { gap: 3, children: login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: login.prompt.message }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
             const next = { ...login, inputs: { ...login.inputs, [login.prompt.key]: o.value }, prompt: null, value: "" };
             setLogin(next);
             void advancePrompt(next);
           } }, o.value)) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(TextInput, { label: login.prompt.message || login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: login.prompt.message || login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
         ] }) }) : null,
-        login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: "\u8BF7\u8F93\u5165 API Key\u3002" }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(TextInput, { label: "API Key", value: login.keyValue, onChange: (value) => setLogin({ ...login, keyValue: value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.keyValue === "", onClick: () => void submitApiKey(login, login.keyValue) })
+        login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: "\u8BF7\u8F93\u5165 API Key\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "API Key", value: login.keyValue, onChange: (value) => setLogin({ ...login, keyValue: value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.keyValue === "", onClick: () => void submitApiKey(login, login.keyValue) })
           ] })
         ] }) : null,
-        login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
-        login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
-          login.url ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })
+        login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
+        login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })
           ] }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(TextInput, { label: "\u767B\u5F55\u540E\u56DE\u8C03\u5730\u5740\u6216\u6388\u6743\u7801", value: login.value, onChange: (value) => setLogin({ ...login, value }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.value === "", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "\u767B\u5F55\u540E\u56DE\u8C03\u5730\u5740\u6216\u6388\u6743\u7801", value: login.value, onChange: (value) => setLogin({ ...login, value }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u63D0\u4EA4", variant: "primary", isDisabled: login.value === "", onClick: () => {
               void beginCallback(login, login.session, login.value);
             } })
           ] })
         ] }) : null,
-        login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
-          login.url ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }),
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })
+        login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 3, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
+          login.url ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })
           ] }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
         ] }) : null,
-        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
-        login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(VStack, { gap: 2, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }),
-          login.retry ? /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: "\u91CD\u8BD5", variant: "secondary", size: "sm", onClick: retryLogin }) : null
+        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
+        login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 2, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }),
+          login.retry ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u91CD\u8BD5", variant: "secondary", size: "sm", onClick: retryLogin }) : null
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
       ] })
     ] }) : null
   ] });
 }
 
 // src/client/CuckooPage.tsx
-var import_jsx_runtime81 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime84 = __toESM(require_jsx_runtime(), 1);
 var FIXED_SECTIONS = [
   { name: "tools:sdk", order: 1, chars: 0, dynamic: false, description: "run_code \u7528\u6CD5\u4E0E SDK \u58F0\u660E" },
   { name: "tools:ptc-only", order: 2, chars: 0, dynamic: false, description: "\u53EA\u80FD\u7528 run_code \u7684\u786C\u89C4\u5219" },
@@ -97851,37 +100265,37 @@ function tunnelVariant(tunnel) {
   return tunnel === "ready" ? "success" : tunnel === "error" ? "error" : "neutral";
 }
 function CuckooPage() {
-  const [view2, setView] = (0, import_react155.useState)("jifen");
-  const [magpieSub, setMagpieSub] = (0, import_react155.useState)("installed");
-  const [magpieOpen, setMagpieOpen] = (0, import_react155.useState)(true);
-  const [magpieInstalled, setMagpieInstalled] = (0, import_react155.useState)(0);
-  const [data, setData] = (0, import_react155.useState)(null);
-  const [error, setError] = (0, import_react155.useState)("");
-  const [busy, setBusy] = (0, import_react155.useState)("");
-  const [egress, setEgress] = (0, import_react155.useState)(null);
-  const [proxy, setProxy] = (0, import_react155.useState)("");
-  const [proxyMsg, setProxyMsg] = (0, import_react155.useState)("");
-  const [gwName, setGwName] = (0, import_react155.useState)("");
-  const [gwUrl, setGwUrl] = (0, import_react155.useState)("");
-  const [gwToken, setGwToken] = (0, import_react155.useState)("");
-  const [sections, setSections] = (0, import_react155.useState)(null);
-  const [scenarioText, setScenarioText] = (0, import_react155.useState)("");
-  const [sectionDraft, setSectionDraft] = (0, import_react155.useState)({ name: "", text: "" });
-  const [policy, setPolicy] = (0, import_react155.useState)({});
-  const [updateClosed, setUpdateClosed] = (0, import_react155.useState)(() => {
+  const [view2, setView] = (0, import_react159.useState)("jifen");
+  const [magpieSub, setMagpieSub] = (0, import_react159.useState)("installed");
+  const [magpieOpen, setMagpieOpen] = (0, import_react159.useState)(true);
+  const [magpieInstalled, setMagpieInstalled] = (0, import_react159.useState)(0);
+  const [data, setData] = (0, import_react159.useState)(null);
+  const [error, setError] = (0, import_react159.useState)("");
+  const [busy, setBusy] = (0, import_react159.useState)("");
+  const [egress, setEgress] = (0, import_react159.useState)(null);
+  const [proxy, setProxy] = (0, import_react159.useState)("");
+  const [proxyMsg, setProxyMsg] = (0, import_react159.useState)("");
+  const [gwName, setGwName] = (0, import_react159.useState)("");
+  const [gwUrl, setGwUrl] = (0, import_react159.useState)("");
+  const [gwToken, setGwToken] = (0, import_react159.useState)("");
+  const [sections, setSections] = (0, import_react159.useState)(null);
+  const [scenarioText, setScenarioText] = (0, import_react159.useState)("");
+  const [sectionDraft, setSectionDraft] = (0, import_react159.useState)({ name: "", text: "" });
+  const [policy, setPolicy] = (0, import_react159.useState)({});
+  const [updateClosed, setUpdateClosed] = (0, import_react159.useState)(() => {
     try {
       return localStorage.getItem("cuckoo-update-dismissed") || "";
     } catch (e) {
       return "";
     }
   });
-  const [updateMsg, setUpdateMsg] = (0, import_react155.useState)("");
-  const [pelicanModel, setPelicanModel] = (0, import_react155.useState)("");
-  const [senseMsg, setSenseMsg] = (0, import_react155.useState)("");
-  const [jifenProvider, setJifenProvider] = (0, import_react155.useState)("");
-  const scenarioLoaded = (0, import_react155.useRef)(false);
-  const proxyDirty = (0, import_react155.useRef)(false);
-  const refresh = (0, import_react155.useCallback)(async () => {
+  const [updateMsg, setUpdateMsg] = (0, import_react159.useState)("");
+  const [pelicanModel, setPelicanModel] = (0, import_react159.useState)("");
+  const [senseMsg, setSenseMsg] = (0, import_react159.useState)("");
+  const [jifenProvider, setJifenProvider] = (0, import_react159.useState)("");
+  const scenarioLoaded = (0, import_react159.useRef)(false);
+  const proxyDirty = (0, import_react159.useRef)(false);
+  const refresh = (0, import_react159.useCallback)(async () => {
     try {
       const next = await api2("/cuckoo/status");
       setData(next);
@@ -97891,7 +100305,7 @@ function CuckooPage() {
       setError(message2(e));
     }
   }, []);
-  const loadSections = (0, import_react155.useCallback)(async () => {
+  const loadSections = (0, import_react159.useCallback)(async () => {
     try {
       setSections(await api2("/cuckoo/prompt-sections"));
     } catch (e) {
@@ -97903,7 +100317,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  const loadScenario = (0, import_react155.useCallback)(async () => {
+  const loadScenario = (0, import_react159.useCallback)(async () => {
     try {
       const out = await api2("/cuckoo/scenario");
       if (!scenarioLoaded.current) {
@@ -97913,7 +100327,7 @@ function CuckooPage() {
     } catch (e) {
     }
   }, []);
-  (0, import_react155.useEffect)(() => {
+  (0, import_react159.useEffect)(() => {
     refresh();
     loadSections();
     loadScenario();
@@ -98054,46 +100468,46 @@ function CuckooPage() {
   const currentCopy = VIEW_COPY[view2];
   const headerTitle = view2 === "jifen" && jifenProvider === "bohrium" ? "\u73BB\u5C14\u79D1\u5B66\u7A7A\u95F4" : view2 === "jifen" && jifenProvider === "sensenova" ? "\u5546\u6C64\u65E5\u65E5\u65B0" : currentCopy.title;
   const headerDescription = view2 === "jifen" && jifenProvider === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1\u3002\u5148\u6CE8\u518C\u8D26\u53F7\u3001\u83B7\u53D6 API Key\uFF0C\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002" : view2 === "jifen" && jifenProvider === "sensenova" ? "\u5546\u6C64\u65E5\u65E5\u65B0 Token Plan\uFF1A\u6309\u79EF\u5206\u8BA1\u8D39\uFF0C\u7528\u540C\u4E00\u4E2A\u8D26\u53F7\u63A5\u5165\u591A\u4E2A\u6A21\u578B\u3002" : currentCopy.description;
-  return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
     AppShell,
     {
       contentPadding: 3,
       variant: "section",
-      sideNav: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      sideNav: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
         SideNav,
         {
           collapsible: true,
           resizable: { defaultWidth: 248, minWidth: 208, maxWidth: 320 },
-          header: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406", subheading: "\u6A21\u578B\u63A7\u5236\u53F0", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(BrandMark, {}) }),
-          footer: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 1, className: "cuckoo-aside", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StatusDot, { variant: flowVariant, label: flowLabel }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: flowLabel })
+          header: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SideNavHeading, { heading: "cuckoo \u7BA1\u7406", subheading: "\u6A21\u578B\u63A7\u5236\u53F0", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(BrandMark, {}) }),
+          footer: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, className: "cuckoo-aside", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: flowVariant, label: flowLabel }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: flowLabel })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: versionLabel })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: versionLabel })
           ] }),
-          children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => item.id === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: VIEWS.map((item) => item.id === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(
             SideNavItem,
             {
               label: item.label,
-              icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: item.icon }),
-              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: item.selectedIcon }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: item.icon }),
+              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: item.selectedIcon }),
               isSelected: view2 === "magpie",
               collapsible: { isCollapsed: !magpieOpen, onCollapsedChange: (collapsed) => setMagpieOpen(!collapsed) },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                   SideNavItem,
                   {
                     label: "\u5DF2\u5B89\u88C5",
                     isSelected: view2 === "magpie" && magpieSub === "installed",
-                    endContent: magpieInstalled > 0 ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: String(magpieInstalled) }) : void 0,
+                    endContent: magpieInstalled > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: String(magpieInstalled) }) : void 0,
                     onClick: () => {
                       setView("magpie");
                       setMagpieSub("installed");
                     }
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                   SideNavItem,
                   {
                     label: "\u8BA2\u9605\u5E02\u573A",
@@ -98107,12 +100521,12 @@ function CuckooPage() {
               ]
             },
             item.id
-          ) : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+          ) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
             SideNavItem,
             {
               label: item.label,
-              icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: item.icon }),
-              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: item.selectedIcon }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: item.icon }),
+              selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: item.selectedIcon }),
               isSelected: view2 === item.id,
               onClick: () => {
                 setView(item.id);
@@ -98123,8 +100537,8 @@ function CuckooPage() {
           )) })
         }
       ),
-      children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 6, className: "cuckoo-column", children: [
-        view2 === "magpie" ? null : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 6, className: "cuckoo-column", children: [
+        view2 === "magpie" ? null : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
           PageHeader,
           {
             title: headerTitle,
@@ -98137,15 +100551,15 @@ function CuckooPage() {
             onBack: view2 === "jifen" && jifenProvider !== "" ? () => goProvider("") : void 0
           }
         ),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
-        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SectionHead, { icon: ChatBubbleBottomCenterTextIcon_default, title: "cuk api \u63D0\u793A\u8BCD", description: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 3, className: "cuckoo-prompt-area", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, rows: 8, onChange: (value) => setScenarioText(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
+        error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
+        view2 === "prompts" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SectionHead, { icon: ChatBubbleBottomCenterTextIcon_default, title: "cuk api \u63D0\u793A\u8BCD", description: "\u62FC\u5728\u3010\u7CFB\u7EDF\u6307\u4EE4\u3011\u91CC\u3001DSH \u63D0\u793A\u8BCD\u4E4B\u540E\uFF1B\u7559\u7A7A\u5219\u7528\u5185\u7F6E\u9ED8\u8BA4\u6587\u6848\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, className: "cuckoo-prompt-area", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextArea, { label: "\u540E\u7BA1\u573A\u666F", value: scenarioText, rows: 8, onChange: (value) => setScenarioText(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u4FDD\u5B58\u8FD9\u6BB5\u63D0\u793A\u8BCD", variant: "primary", isLoading: busy === "scenario", onClick: saveScenario }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6062\u590D\u5185\u7F6E\u9ED8\u8BA4", variant: "ghost", onClick: () => run("scenario", async () => {
                   await post2("/cuckoo/scenario", { text: "" });
                   scenarioLoaded.current = false;
                   await loadScenario();
@@ -98153,44 +100567,44 @@ function CuckooPage() {
               ] })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               SectionHead,
               {
                 icon: AdjustmentsHorizontalIcon_default,
                 title: "\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u6BB5\u5F00\u5173",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: sectionRows.length + " \u6BB5" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: sectionRows.length + " \u6BB5" }),
                 description: "\u53EA\u6709\u52FE\u9009\u7684\u6BB5\u4F1A\u8FDB\u8BF7\u6C42\uFF0C\u987A\u5E8F\u4E0E\u5185\u5BB9\u4ECD\u6309 DSH \u539F\u6837\uFF1B\u56FA\u5B9A\u6BB5\u53EF\u4EE5\u70B9\u300C\u7F16\u8F91\u300D\u6539\u6587\u672C\u3002"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: sectionRows.map((s) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "code", color: "secondary", children: String(s.order) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { weight: "medium", children: s.name })
+                label: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: String(s.order) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: s.name })
                 ] }),
-                description: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 ") }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", className: "cuckoo-row-controls", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StatusDot, { variant: s.dynamic ? "accent" : "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" })
+                description: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: [s.description, s.dynamic === false ? String(s.chars) + " \u5B57\u7B26" : ""].filter(Boolean).join(" \xB7 ") }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", className: "cuckoo-row-controls", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: s.dynamic ? "accent" : "neutral", label: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: s.dynamic ? "\u52A8\u6001\u751F\u6210" : "\u56FA\u5B9A" })
                     ] }),
-                    s.edited ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StatusDot, { variant: "success", label: "\u5DF2\u8986\u76D6" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u8986\u76D6" })
+                    s.edited ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "success", label: "\u5DF2\u8986\u76D6" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u8986\u76D6" })
                     ] }) : null
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
-                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(CheckboxInput, { label: s.name, isLabelHidden: true, value: policy[s.name] === true, onChange: () => toggleSection(s.name) }),
+                  s.dynamic || s.context || typeof s.text !== "string" ? null : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u7F16\u8F91", variant: "ghost", size: "sm", onClick: () => setSectionDraft({ name: s.name, text: s.text || "" }) })
                 ] })
               },
               s.name
             )) }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u4FDD\u5B58\u5F00\u5173", variant: "primary", isLoading: busy === "policy", onClick: savePolicy }) })
           ] }) }),
-          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(
+          sectionDraft.name !== "" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -98200,7 +100614,7 @@ function CuckooPage() {
               purpose: "form",
               width: 760,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                   DialogHeader,
                   {
                     title: sectionDraft.name,
@@ -98208,54 +100622,54 @@ function CuckooPage() {
                     onOpenChange: () => setSectionDraft({ name: "", text: "" })
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, rows: 14, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextArea, { label: "\u63D0\u793A\u8BCD\u5185\u5BB9", value: sectionDraft.text, rows: 14, onChange: (value) => setSectionDraft({ name: sectionDraft.name, text: value }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u4FDD\u5B58\u672C\u6BB5", variant: "primary", isLoading: busy === "section:" + sectionDraft.name, onClick: () => saveSection(sectionDraft.name, sectionDraft.text) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setSectionDraft({ name: "", text: "" }) })
                   ] })
                 ] })
               ]
             }
           ) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               SectionHead,
               {
                 icon: CircleStackIcon_default,
                 title: "\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: contextRows.length + " \u6BB5" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: contextRows.length + " \u6BB5" }),
                 description: "\u6309\u5F53\u524D\u4F1A\u8BDD\u7684\u5DE5\u5177\u96C6\u4E0E\u670D\u52A1\u5B9E\u65F6\u6E32\u67D3\uFF0C\u4E0D\u63D0\u4F9B\u7F16\u8F91\u3002"
               }
             ),
-            contextRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u6682\u65E0\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587", description: "\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u8FDE\u63A5\u5DE5\u5177\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B9E\u65F6\u6E32\u67D3\u7684\u4E0A\u4E0B\u6587\u6BB5\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: contextRows.map((c) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+            contextRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u6682\u65E0\u8FD0\u884C\u65F6\u4E0A\u4E0B\u6587", description: "\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u8FDE\u63A5\u5DE5\u5177\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B9E\u65F6\u6E32\u67D3\u7684\u4E0A\u4E0B\u6587\u6BB5\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: contextRows.map((c) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "code", children: c.name }),
-                description: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: c.description }),
-                startContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "code", color: "secondary", children: String(c.order) }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" })
+                label: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", children: c.name }),
+                description: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: c.description }),
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: String(c.order) }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: String(c.chars) + " \u5B57\u7B26" })
               },
               "ctx:" + c.name
             )) })
           ] }) })
         ] }) : null,
-        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+        view2 === "free" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               SectionHead,
               {
                 icon: UserGroupIcon_default,
                 title: "capy \u8D26\u53F7",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: accounts.length + " \u4E2A" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: accounts.length + " \u4E2A" }),
                 description: "\u767B\u5F55\u7A97\u53E3\u5F00\u5728\u5BBF\u4E3B\u673A\u4E0A\uFF1B\u767B\u5F55\u5B8C\u6210\u540E\u4F1A\u7B49\u7F51\u9875 onboarding\uFF0C\u518D\u6CE8\u518C\u865A\u62DF\u8BBE\u5907\u3002"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "login", onClick: login }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "reconnect", onClick: reconnect })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u767B\u5F55 capy / \u6DFB\u52A0\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "login", onClick: login }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u5237\u65B0\u8BBE\u5907\u72B6\u6001", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "reconnect", onClick: reconnect })
             ] }),
-            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+            accounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               EmptyState,
               {
                 isCompact: true,
@@ -98263,176 +100677,176 @@ function CuckooPage() {
                 title: "\u8FD8\u6CA1\u6709 capy \u8D26\u53F7",
                 description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u5B83\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\uFF0C\u5E76\u6CE8\u518C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u3002"
               }
-            ) : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+            ) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               ListItem,
               {
                 label: a.alias || a.userId,
                 description: [a.email || "\u65E0\u90AE\u7BB1", a.orgId ? "org " + String(a.orgId).slice(0, 10) : "", a.device ? "\u8BBE\u5907 " + String(a.device.deviceId).slice(0, 12) : "\u672A\u6CE8\u518C\u8BBE\u5907"].filter(Boolean).join(" \xB7 "),
-                startContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ProviderMark, { tone: "plum", icon: CuckooBirdIcon, size: "sm" }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StatusDot, { variant: tunnelVariant(a.tunnel), label: a.tunnel || "\u672A\u77E5" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: a.tunnel || "\u672A\u77E5" })
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProviderMark, { tone: "plum", icon: CuckooBirdIcon, size: "sm" }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: tunnelVariant(a.tunnel), label: a.tunnel || "\u672A\u77E5" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: a.tunnel || "\u672A\u77E5" })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
                 ] })
               },
               a.userId
             )) }),
-            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
+            flow.detail ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: flow.detail }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SectionHead, { icon: GlobeAltIcon_default, title: "\u51FA\u53E3\u4E0E\u4EE3\u7406", description: "\u68C0\u6D4B\u5F53\u524D\u51FA\u53E3 IP\uFF0C\u6216\u6307\u5B9A capy \u8BF7\u6C42\u4F7F\u7528\u7684\u4EE3\u7406\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDC IP", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: SignalIcon_default, size: "sm" }), isLoading: busy === "egress", onClick: checkEgress }),
-              egress ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-live", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StatusDot, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? "\u51FA\u53E3\u68C0\u6D4B\u7ED3\u679C" : "\u68C0\u6D4B\u5931\u8D25" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") })
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SectionHead, { icon: GlobeAltIcon_default, title: "\u51FA\u53E3\u4E0E\u4EE3\u7406", description: "\u68C0\u6D4B\u5F53\u524D\u51FA\u53E3 IP\uFF0C\u6216\u6307\u5B9A capy \u8BF7\u6C42\u4F7F\u7528\u7684\u4EE3\u7406\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "capy \u514D\u8D39\u6A21\u578B\u53EA\u652F\u6301\u7F8E\u56FD\u3001\u52A0\u62FF\u5927\u3001\u82F1\u56FD\u3001\u6FB3\u5927\u5229\u4E9A\u3001\u65B0\u897F\u5170\u3001\u7231\u5C14\u5170\u7684 IP \u4F7F\u7528\uFF0C\u9700\u8981\u4F7F\u7528 VPN \u5207\u6362\u5230\u8FD9\u4E9B\u5730\u533A\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u68C0\u6D4B\u5F53\u524D\u7F51\u7EDC IP", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: SignalIcon_default, size: "sm" }), isLoading: busy === "egress", onClick: checkEgress }),
+              egress ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-live", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: egress.ok ? egress.supported ? "success" : "warning" : "error", label: egress.ok ? "\u51FA\u53E3\u68C0\u6D4B\u7ED3\u679C" : "\u68C0\u6D4B\u5931\u8D25" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: egress.ok ? egress.ip + " \xB7 " + (egress.countryName || egress.country || "?") + (egress.supported ? "\uFF08\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09" : "\uFF08\u4E0D\u652F\u6301\u514D\u8D39\u6A21\u578B\uFF09") : "\u68C0\u6D4B\u5931\u8D25\uFF1A" + (egress.error || "\u672A\u77E5") })
               ] }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 2, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", width: "var(--cuckoo-field-max)", onChange: (value) => {
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextInput, { label: "\u4EE3\u7406\u5730\u5740", value: proxy, placeholder: "http://127.0.0.1:7890 \u6216 socks5://\u2026", width: "var(--cuckoo-field-max)", onChange: (value) => {
                   proxyDirty.current = true;
                   setProxy(value);
                 } }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u4FDD\u5B58", variant: "primary", isLoading: busy === "proxy", onClick: saveProxy }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u4F7F\u7528\u7CFB\u7EDF\u4EE3\u7406", variant: "secondary", isLoading: busy === "system-proxy", onClick: useSystemProxy })
               ] }),
-              proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
+              proxyMsg ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: proxyMsg }) : null,
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u652F\u6301 http:// \u4E0E socks5://\uFF1B\u4FDD\u5B58\u540E capy \u7684\u8BF7\u6C42\u4E0E\u51FA\u53E3\u68C0\u6D4B\u90FD\u8D70\u5B83\u3002" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               SectionHead,
               {
                 icon: CircleStackIcon_default,
                 title: "\u6A21\u578B",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: models.length + " \u4E2A" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: models.length + " \u4E2A" }),
                 description: "\u8FD9\u4E9B\u6A21\u578B\u6CE8\u518C\u7ED9 DSH \u7684 cukoo provider\uFF0C\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u76F4\u63A5\u9009\u3002"
               }
             ),
-            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u53EF\u7528\u6A21\u578B", description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
+            models.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u53EF\u7528\u6A21\u578B", description: "\u767B\u5F55\u4E00\u4E2A\u8D26\u53F7\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0 cukoo/\u522B\u540D/\u6A21\u578B \u7684 id\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", children: m.id }), description: m.name }, m.id)) })
           ] }) })
         ] }) : null,
-        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+        view2 === "api" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               SectionHead,
               {
                 icon: ArrowsRightLeftIcon_default,
                 title: "\u5DF2\u914D\u7F6E\u7684\u7F51\u5173",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: gateways.length + " \u4E2A" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: gateways.length + " \u4E2A" }),
                 description: "\u534F\u8BAE\u662F Cuko API v1\uFF1AGET /v1/models \u4E0E POST /v1/responses \u7684 SSE\u3002\u6BCF\u4E2A\u7F51\u5173\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\u662F\u72EC\u7ACB provider\u3002"
               }
             ),
-            gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173", description: "\u5728\u4E0B\u9762\u586B\u5199\u540D\u79F0\u3001\u670D\u52A1\u5730\u5740\u548C\u4EE4\u724C\u5373\u53EF\u6DFB\u52A0\uFF1B\u6BCF\u4E2A\u7F51\u5173\u4F1A\u6210\u4E3A\u72EC\u7ACB\u7684 provider\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+            gateways.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(EmptyState, { isCompact: true, headingLevel: 3, title: "\u8FD8\u6CA1\u6709\u914D\u7F6E\u7F51\u5173", description: "\u5728\u4E0B\u9762\u586B\u5199\u540D\u79F0\u3001\u670D\u52A1\u5730\u5740\u548C\u4EE4\u724C\u5373\u53EF\u6DFB\u52A0\uFF1B\u6BCF\u4E2A\u7F51\u5173\u4F1A\u6210\u4E3A\u72EC\u7ACB\u7684 provider\u3002" }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: gateways.map((g) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               ListItem,
               {
-                label: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { weight: "semibold", children: g.name }),
-                  g.enabled === false ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u505C\u7528" }) : null
+                label: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: g.name }),
+                  g.enabled === false ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u505C\u7528" }) : null
                 ] }),
-                description: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 1, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "code", color: "secondary", children: g.baseUrl }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id })
+                description: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: g.baseUrl }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6A21\u578B " + String((g.models || []).length) + " \u4E2A \xB7 provider cuko-" + g.id })
                 ] }),
-                startContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ProviderMark, { tone: "plum", icon: ArrowsRightLeftIcon_default, size: "sm" }),
-                endContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
+                startContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProviderMark, { tone: "plum", icon: ArrowsRightLeftIcon_default, size: "sm" }),
+                endContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u62C9\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "pull:" + g.id, onClick: () => pullModels(g.id) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "drop:" + g.id, onClick: () => dropGateway(g.id) })
                 ] })
               },
               g.id
             )) })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SectionHead, { icon: PlusIcon_default, title: "\u6DFB\u52A0\u7F51\u5173", description: "\u6DFB\u52A0\u540E\u7ACB\u5373\u6CE8\u518C\u4E3A\u72EC\u7ACB provider\uFF0C\u65E0\u9700\u91CD\u542F DSH\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, className: "cuckoo-form-grid", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", width: "100%", onChange: (value) => setGwName(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", width: "100%", onChange: (value) => setGwUrl(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", width: "100%", onChange: (value) => setGwToken(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "gateway", onClick: addGateway }) })
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SectionHead, { icon: PlusIcon_default, title: "\u6DFB\u52A0\u7F51\u5173", description: "\u6DFB\u52A0\u540E\u7ACB\u5373\u6CE8\u518C\u4E3A\u72EC\u7ACB provider\uFF0C\u65E0\u9700\u91CD\u542F DSH\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, className: "cuckoo-form-grid", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextInput, { label: "\u540D\u79F0", value: gwName, placeholder: "\u4F8B\u5982 infinall", width: "100%", onChange: (value) => setGwName(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextInput, { label: "\u670D\u52A1\u5730\u5740", value: gwUrl, placeholder: "http://127.0.0.1:3000", width: "100%", onChange: (value) => setGwUrl(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextInput, { label: "\u4EE4\u724C", value: gwToken, placeholder: "\u53EF\u7559\u7A7A", width: "100%", onChange: (value) => setGwToken(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(HStack, { gap: 2, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6DFB\u52A0\u7F51\u5173", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), isLoading: busy === "gateway", onClick: addGateway }) })
             ] })
           ] }) })
         ] }) : null,
-        view2 === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(MagpieView, { sub: magpieSub, onNavigate: setMagpieSub, onInstalledCount: setMagpieInstalled }) : null,
-        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(VStack, { gap: 5, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+        view2 === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(MagpieView, { sub: magpieSub, onNavigate: setMagpieSub, onInstalledCount: setMagpieInstalled }) : null,
+        view2 === "jifen" ? jifenProvider === "" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 5, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
             SectionHead,
             {
               icon: Squares2X2Icon_default,
               title: "\u670D\u52A1\u5546",
-              meta: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: JIFEN_PROVIDERS.length + " \u4E2A" }),
+              meta: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: JIFEN_PROVIDERS.length + " \u4E2A" }),
               description: "\u70B9\u5F00\u4E00\u4E2A\u670D\u52A1\uFF0C\u67E5\u770B\u53EF\u7528\u6A21\u578B\u3001\u989D\u5EA6\u8BF4\u660E\u548C\u4E0A\u624B\u6B65\u9AA4\u3002"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Grid, { columns: { minWidth: 300, max: 2 }, gap: 5, children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ClickableCard, { label: "\u67E5\u770B " + p.name, className: "cuckoo-provider", padding: 6, onClick: () => setJifenProvider(p.id), children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 4, vAlign: "center", wrap: "wrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ProviderMark, { tone: p.tone, icon: p.icon }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 1, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Heading, { level: 3, children: p.name }),
-                p.warning ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StatusDot, { variant: "warning", label: p.warning }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning })
-                ] }) : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: p.id === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39" : "Token Plan \xB7 \u79EF\u5206\u5236" })
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Grid, { columns: { minWidth: 300, max: 2 }, gap: 5, children: JIFEN_PROVIDERS.map((p) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ClickableCard, { label: "\u67E5\u770B " + p.name, className: "cuckoo-provider", padding: 6, onClick: () => setJifenProvider(p.id), children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 4, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProviderMark, { tone: p.tone, icon: p.icon }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Heading, { level: 3, children: p.name }),
+                p.warning ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "warning", label: p.warning }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: p.warning })
+                ] }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: p.id === "bohrium" ? "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39" : "Token Plan \xB7 \u79EF\u5206\u5236" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { color: "secondary", children: p.description }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 3, vAlign: "center", hAlign: "between", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: p.meta }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-arrow", children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }) })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { color: "secondary", children: p.description }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 3, vAlign: "center", hAlign: "between", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: p.meta }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-arrow", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowRightIcon_default, size: "sm" }) })
             ] })
           ] }) }, p.id)) })
-        ] }) }) }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ProviderMark, { tone: "bohrium", icon: BeakerIcon_default }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { color: "secondary", children: "\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF1B\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002\u6309\u4E0B\u9762\u7684\u987A\u5E8F\u5B8C\u6210\uFF0C\u4E09\u6B65\u5C31\u80FD\u5F00\u59CB\u7528\u6A21\u578B\u3002" })
+        ] }) }) }) : jifenProvider === "bohrium" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProviderMark, { tone: "bohrium", icon: BeakerIcon_default }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\uFF08\u5149\u5B50\uFF09\u8BA1\u8D39\u7684\u6A21\u578B\u670D\u52A1" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { color: "secondary", children: "\u5148\u6CE8\u518C\u8D26\u53F7\uFF0C\u518D\u83B7\u53D6 API Key\uFF1B\u6BCF\u5929\u8FD8\u80FD\u9886\u53D6\u79EF\u5206\u3002\u6309\u4E0B\u9762\u7684\u987A\u5E8F\u5B8C\u6210\uFF0C\u4E09\u6B65\u5C31\u80FD\u5F00\u59CB\u7528\u6A21\u578B\u3002" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: KeyIcon_default, size: "sm" }), href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: GiftIcon_default, size: "sm" }), href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6CE8\u518C", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), href: BOHRIUM_LINKS.register, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u83B7\u53D6 apikey", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: KeyIcon_default, size: "sm" }), href: BOHRIUM_LINKS.apiKey, target: "_blank", rel: "noreferrer" }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6BCF\u65E5\u9886\u79EF\u5206", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: GiftIcon_default, size: "sm" }), href: BOHRIUM_LINKS.daily, target: "_blank", rel: "noreferrer" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u81EA\u52A8\u9886\u79EF\u5206 \u5F00\u53D1\u4E2D" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SectionHead, { icon: DocumentTextIcon_default, title: "\u7B2C\u4E00\u6B21\u4F7F\u7528", description: "\u4E09\u4E2A\u5165\u53E3\u5206\u522B\u5BF9\u5E94\u4E0B\u9762\u4E09\u6B65\uFF0C\u6309\u94AE\u90FD\u5728\u4E0A\u9762\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(List, { hasDividers: true, edge: "flush", listStyle: "decimal", className: "cuckoo-rows", children: BOHRIUM_STEPS.map((step3, index) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { children: step3 }), startContent: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "code", color: "secondary", children: String(index + 1) }) }, step3)) })
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SectionHead, { icon: DocumentTextIcon_default, title: "\u7B2C\u4E00\u6B21\u4F7F\u7528", description: "\u4E09\u4E2A\u5165\u53E3\u5206\u522B\u5BF9\u5E94\u4E0B\u9762\u4E09\u6B65\uFF0C\u6309\u94AE\u90FD\u5728\u4E0A\u9762\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(List, { hasDividers: true, edge: "flush", listStyle: "decimal", className: "cuckoo-rows", children: BOHRIUM_STEPS.map((step3, index) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ListItem, { label: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: step3 }), startContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: String(index + 1) }) }, step3)) })
           ] }) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ProviderMark, { tone: "sensenova", icon: SparklesIcon_default }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\u8BA1\u8D39 \xB7 \u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { color: "secondary", children: "\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { className: "cuckoo-hero", gap: 4, vAlign: "start", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProviderMark, { tone: "sensenova", icon: SparklesIcon_default }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { className: "cuckoo-hero-text", gap: 2, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: "\u6309\u79EF\u5206\u8BA1\u8D39 \xB7 \u6BCF 5 \u5C0F\u65F6\u4E00\u6BB5\u6EDA\u52A8\u989D\u5EA6\uFF0C\u53E6\u6709\u5468\u989D\u5EA6" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { color: "secondary", children: "\u6240\u6709\u514D\u8D39\u6A21\u578B\u5171\u7528\u540C\u4E00\u4EFD\u989D\u5EA6\u3002\u4E0B\u9762\u662F\u5404\u6A21\u578B\u81EA\u5DF1\u753B\u7684\u300C\u9A91\u81EA\u884C\u8F66\u7684\u9E48\u9E55\u300D\uFF0C\u53EF\u636E\u6B64\u5224\u65AD\u5B83\u7684\u5B9E\u9645\u80FD\u529B\uFF0C\u518D\u9488\u5BF9\u6027\u4F7F\u7528\u3002" })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "sensenova", onClick: startSensenova }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6DFB\u52A0\u5546\u6C64\u8D26\u53F7", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: UserPlusIcon_default, size: "sm" }), isLoading: busy === "sensenova", onClick: startSensenova }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: senseMsg || "\u767B\u5F55\u540E\u81EA\u52A8\u521B\u5EFA API Key \u5E76\u5199\u5165 DSH \u51ED\u636E" })
             ] })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               SectionHead,
               {
                 icon: ChatBubbleBottomCenterTextIcon_default,
                 title: "\u6D4B\u8BD5\u63D0\u793A\u8BCD",
-                meta: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Badge, { variant: "neutral", label: JIFEN_MODELS.length + " \u5F20\u6837\u56FE" }),
+                meta: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Badge, { variant: "neutral", label: JIFEN_MODELS.length + " \u5F20\u6837\u56FE" }),
                 description: "\u6BCF\u4E2A\u6A21\u578B\u62FF\u5230\u540C\u4E00\u53E5\u8BDD\uFF0C\u81EA\u5DF1\u5199\u4E00\u4E2A HTML \u52A8\u753B\u3002\u70B9\u5F00\u5361\u7247\u53EF\u4EE5\u653E\u5927\u770B\u7EC6\u8282\u3002"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Blockquote, { cite: "\u53D1\u7ED9\u6BCF\u4E2A\u6A21\u578B\u7684\u539F\u59CB\u63D0\u793A\u8BCD", children: "Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Grid, { columns: { minWidth: 300, max: 3 }, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(ClickableCard, { label: m.id + "\uFF1A\u653E\u5927\u67E5\u770B\u9E48\u9E55\u6837\u56FE", className: "cuckoo-sample", padding: 4, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 3, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Blockquote, { cite: "\u53D1\u7ED9\u6BCF\u4E2A\u6A21\u578B\u7684\u539F\u59CB\u63D0\u793A\u8BCD", children: "Create a self-contained HTML file with a 2D SVG animation of a pelican riding a bicycle. You do not need to write any tests. Do not call any tools." }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Grid, { columns: { minWidth: 300, max: 3 }, gap: 5, children: JIFEN_MODELS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ClickableCard, { label: m.id + "\uFF1A\u653E\u5927\u67E5\u770B\u9E48\u9E55\u6837\u56FE", className: "cuckoo-sample", padding: 4, onClick: () => setPelicanModel(m.id), children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                 "iframe",
                 {
                   className: "cuckoo-preview",
@@ -98440,17 +100854,17 @@ function CuckooPage() {
                   title: m.id + " \u7684\u9A91\u81EA\u884C\u8F66\u9E48\u9E55\u6837\u56FE"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 1, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "code", children: m.id }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", children: m.id }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: m.note })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 2, vAlign: "center", hAlign: "between", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u5F00\u770B\u5927\u56FE" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: ArrowsPointingOutIcon_default, size: "sm", color: "secondary" })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { className: "cuckoo-provider-foot", gap: 2, vAlign: "center", hAlign: "between", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u5F00\u770B\u5927\u56FE" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowsPointingOutIcon_default, size: "sm", color: "secondary" })
               ] })
             ] }) }, m.id)) })
           ] }),
-          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(
+          pelicanModel !== "" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(
             Dialog,
             {
               isOpen: true,
@@ -98460,7 +100874,7 @@ function CuckooPage() {
               purpose: "form",
               width: 860,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                   DialogHeader,
                   {
                     title: pelicanModel,
@@ -98468,43 +100882,43 @@ function CuckooPage() {
                     onOpenChange: () => setPelicanModel("")
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("iframe", { className: "cuckoo-preview-lg", srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel })
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("iframe", { className: "cuckoo-preview-lg", srcDoc: PELICAN_HTML[pelicanModel], title: pelicanModel })
               ]
             }
           ) : null
         ] }) : null,
-        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 5, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SectionHead, { icon: ArrowDownTrayIcon_default, title: "\u7248\u672C\u4E0E\u66F4\u65B0", description: "\u68C0\u67E5 npm \u4E0A\u7684\u6700\u65B0\u7248\u672C\uFF1B\u66F4\u65B0\u4F1A\u5728\u4E0B\u6B21\u91CD\u542F DSH \u540E\u751F\u6548\u3002" }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(Grid, { columns: { minWidth: 180, max: 3 }, gap: 4, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5F53\u524D\u7248\u672C" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update2 && update2.current ? "v" + update2.current : "\u672A\u77E5" })
+        view2 === "about" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SectionHead, { icon: ArrowDownTrayIcon_default, title: "\u7248\u672C\u4E0E\u66F4\u65B0", description: "\u68C0\u67E5 npm \u4E0A\u7684\u6700\u65B0\u7248\u672C\uFF1B\u66F4\u65B0\u4F1A\u5728\u4E0B\u6B21\u91CD\u542F DSH \u540E\u751F\u6548\u3002" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(Grid, { columns: { minWidth: 180, max: 3 }, gap: 4, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5F53\u524D\u7248\u672C" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update2 && update2.current ? "v" + update2.current : "\u672A\u77E5" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "npm \u6700\u65B0\u7248" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update2 && update2.latest ? "v" + update2.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "npm \u6700\u65B0\u7248" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Heading, { level: 3, className: "cuckoo-stat-value", children: update2 && update2.latest ? "v" + update2.latest : "\u8FD8\u6CA1\u68C0\u67E5\u8FC7" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 2, className: "cuckoo-stat", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: "\u72B6\u6001" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(StatusDot, { variant: update2 && update2.available ? "accent" : "success", label: update2 && update2.available ? "\u6709\u65B0\u7248\u672C" : "\u5DF2\u662F\u6700\u65B0" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { weight: "semibold", children: update2 && update2.available ? "\u6709\u65B0\u7248\u672C v" + update2.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, className: "cuckoo-stat", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u72B6\u6001" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: update2 && update2.available ? "accent" : "success", label: update2 && update2.available ? "\u6709\u65B0\u7248\u672C" : "\u5DF2\u662F\u6700\u65B0" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: update2 && update2.available ? "\u6709\u65B0\u7248\u672C v" + update2.latest + " \u53EF\u4EE5\u66F4\u65B0" : "\u5DF2\u662F\u6700\u65B0" })
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "update-check", onClick: checkUpdateNow }),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Icon2, { icon: ArrowDownTrayIcon_default, size: "sm" }), isLoading: busy === "update", isDisabled: !update2 || !update2.available, onClick: applyUpdateNow })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u68C0\u67E5\u66F4\u65B0", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "update-check", onClick: checkUpdateNow }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowDownTrayIcon_default, size: "sm" }), isLoading: busy === "update", isDisabled: !update2 || !update2.available, onClick: applyUpdateNow })
             ] }),
-            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+            updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 3, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(SectionHead, { icon: InformationCircleIcon_default, title: "\u66F4\u65B0\u8BF4\u660E" }),
-            /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(SectionHead, { icon: InformationCircleIcon_default, title: "\u66F4\u65B0\u8BF4\u660E" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
           ] }) })
         ] }) : null,
-        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(
+        showUpdate ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(
           Dialog,
           {
             isOpen: true,
@@ -98514,7 +100928,7 @@ function CuckooPage() {
             purpose: "form",
             width: 560,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                 DialogHeader,
                 {
                   title: pendingUpdate ? "\u65B0\u7248\u672C v" + pendingUpdate.version + " \u5DF2\u4E0B\u8F7D" : "\u53D1\u73B0\u65B0\u7248\u672C v" + String(update2.latest || ""),
@@ -98522,13 +100936,13 @@ function CuckooPage() {
                   onOpenChange: () => dismissUpdate()
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(VStack, { gap: 4, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
-                /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
-                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
-                  /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: pendingUpdate ? "\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u901A\u8FC7\u6821\u9A8C\uFF0C\u91CD\u542F\u4E00\u6B21\u5C31\u4F1A\u6362\u6210\u65B0\u7248\u672C\u3002" : "dsh-cuckoo \u6709\u65B0\u7248\u672C\u53EF\u7528\uFF0C\u70B9\u4E00\u4E0B\u5C31\u80FD\u66F4\u65B0\u3002" }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", className: "cuckoo-dialog-actions", children: [
+                  pendingUpdate ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u4E22\u5F03\u8FD9\u6B21\u66F4\u65B0", variant: "secondary", isLoading: busy === "update-discard", onClick: dropUpdate }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u7ACB\u5373\u66F4\u65B0", variant: "primary", isLoading: busy === "update", onClick: applyUpdateNow }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u7A0D\u540E", variant: "ghost", onClick: dismissUpdate })
                 ] }),
-                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
+                updateMsg ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: updateMsg }) : null
               ] })
             ]
           }

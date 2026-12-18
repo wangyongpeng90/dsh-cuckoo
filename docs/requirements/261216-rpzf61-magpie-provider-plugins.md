@@ -183,3 +183,20 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 卡片「去已安装」文案改为「已安装」，点击进入已安装子页。
 - 列表分页改为「加载更多」按钮：默认 30 条，每次 +30，按钮显示剩余数量；筛选/搜索/排序变更时回到 30。选它而非无限滚动，简单稳妥。
 - 实测：加载更多 30→60；点 ZCode 卡片打开详情（来源 / 版本 0.1.84 / 许可证 / 更新于 / 周下载 88k / 热度 / README）；关闭；「已安装」按钮切到已安装子页。
+
+## 供应商详情：用量 / 签到 / 自动签到（2026-12-18）
+
+参考 magpie「供应商 → WorkBuddy AI」详情页，provider 行加了「详情」按钮，弹窗展示：账号列表与每个账号的套餐、用量窗口（进度条 + 已用 % + display + 重置时间 + 不含模型 + aside 提示）、模型列表（按 id 去重，显示前 16 个名字）、签到状态 +「签到」按钮、每个 provider 的「每天自动签到」Switch 和「刷新用量」按钮。
+
+后端：
+- `loader-host.js` 新增 usage / checkin 两种调用：`auth.usage(getAuth, provider, {signal, asked})`、`auth.checkin(getAuth, provider)`；结果按 magpie host.js 的字段规范化（plan / until / windows[...]；outcome / credit / streak / message / until）。providers 列表带上 `usage` / `checkin` 能力标记 → `status.providers[].usage/checkin`。
+- `service.js`：`usage(provider)` 并发读每个账号；`checkin(provider, account)` 写 `checkin-state.json` 的 `results[account] = {day, at, outcome, credit, streak, message, until}`；`checkinAuto(provider, on)` 写 `auto[provider]`；`runCheckins()` / `scheduleCheckins()`（启动后 5 秒 + 每 30 分钟，只对 auto 开着、今天未成功或 failed / action_required 的账号签到，refresh 后也跑一次）；`status` 带 `checkins`。
+- `routes.js`：POST `/cuckoo/magpie/usage` {provider}、`/cuckoo/magpie/checkin` {provider, account}、`/cuckoo/magpie/checkin-auto` {provider, on}。
+- 数据文件 `~/.dsh/cuckoo/magpie/checkin-state.json`（auto 开关 + 最近一次结果，日期用北京时间）。
+
+实测：
+- usage：workbuddy-ai 2 个账号 → Free plan，Credits 100/100 100%、Extra credits 0/25 0%、Total credits 100/125 80%，14 天后重置。
+- 签到：第一个账号 outcome done、credit 25；第二个账号在弹窗点「签到」→ done、+25。
+- 自动签到：Switch 打开 → auto.workbuddy-ai=true；清空今日 results 后打开自动 → 800ms 后 runCheckins 为两个账号写入结果（done）。测完已把开关关掉（默认关）。
+- 模型 47 个（按 id 去重）。
+- 尚未做：每个窗口的「上限」设置、设为首选账号、模型勾选 / 测试、从文件导入账号等 magpie 的进阶设置。

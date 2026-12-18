@@ -11,7 +11,9 @@ import { Banner } from '@astryxdesign/core/Banner';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { Icon } from '@astryxdesign/core/Icon';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
+import { Selector } from '@astryxdesign/core/Selector';
 import {
+  ArrowPathIcon,
   ArrowRightIcon,
   CheckCircleIcon,
   ClipboardIcon,
@@ -53,6 +55,18 @@ function methodLabel(method: any) {
 function methodKind(method: any) {
   if (method.keyless) return '免密钥';
   return method.type === 'api' ? 'API Key' : 'OAuth';
+}
+
+function sourceLabel(source: string) {
+  if (source === 'github') return 'GitHub 非官方';
+  if (source === 'third') return '第三方';
+  return 'magpie 社区';
+}
+
+function formatCount(n: any) {
+  const v = Number(n) || 0;
+  if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1) + 'k';
+  return String(v);
 }
 
 function repoUrl(value: string) {
@@ -97,7 +111,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [market, setMarket] = useState<any>(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'installed'>('all');
-  const [asc, setAsc] = useState(true);
+  const [source, setSource] = useState<'all' | 'community' | 'third' | 'github'>('all');
+  const [sort, setSort] = useState<'hot' | 'liked' | 'name'>('hot');
+  const [marketLoading, setMarketLoading] = useState(false);
   const [spec, setSpec] = useState('');
   const [directOpen, setDirectOpen] = useState(false);
   const [directSpec, setDirectSpec] = useState('');
@@ -122,7 +138,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   }, []);
 
   const loadMarket = useCallback(async (force?: boolean) => {
+    setMarketLoading(true);
     try { setMarket(await api('/cuckoo/magpie/market' + (force ? '?force=1' : ''))); } catch (e) { setError(message(e)); }
+    finally { setMarketLoading(false); }
   }, []);
 
   useEffect(() => {
@@ -188,7 +206,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const refreshAll = () => run('refresh', async () => {
     const out = await post('/cuckoo/magpie/refresh');
     if (out && out.ok === false) setError(out.error || '刷新失败');
-    await refreshStatus(); await loadMarket(true);
+    await refreshStatus(); await loadMarket();
+  });
+
+  const refreshMarket = () => run('market', async () => {
+    await loadMarket(true);
   });
 
   const openDetail = async (name: string) => {
@@ -319,11 +341,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const needle = query.trim().toLowerCase();
   const filtered = items.filter((item: any) => {
     if (filter === 'installed' && !installedNames.has(item.package)) return false;
+    if (source !== 'all' && item.source !== source) return false;
     if (!needle) return true;
     return [item.name, item.package, (item.providers || []).join(' '), item.summary && item.summary.zh, item.summary && item.summary.en].join(' ').toLowerCase().includes(needle);
   });
-  const sorted = [...filtered].sort((a: any, b: any) => String(a.name || '').localeCompare(String(b.name || '')));
-  if (!asc) sorted.reverse();
+  const byName = (a: any, b: any) => String(a.name || '').localeCompare(String(b.name || ''));
+  const byHot = (a: any, b: any) => (Number(b.users) || 0) - (Number(a.users) || 0)
+    || ((b.github && b.github.stars) || 0) - ((a.github && a.github.stars) || 0)
+    || byName(a, b);
+  const sorted = [...filtered].sort(sort === 'name' ? byName
+    : sort === 'liked' ? ((a: any, b: any) => (Number(b.likes) || 0) - (Number(a.likes) || 0) || byHot(a, b))
+      : byHot);
   const shownItems = sorted.slice(0, 30);
   const accountCount = providers.reduce((sum: number, p: any) => sum + ((p.accounts || []).length), 0);
   const modelCount = new Set(providers.flatMap((p: any) => (p.accounts || []).flatMap((a: any) => (a.models || []).map((m: any) => m.id)))).size;
@@ -350,7 +378,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       ) : (
         <PageHeader
           title="订阅市场"
-          description="来自 magpie 社区 registry.json 的「订阅」插件：装好后由插件负责登录、模型清单和请求转发。"
+          description="订阅 provider 插件：来自 magpie 社区、第三方作者和 GitHub（topic: magpie-plugin）。装好后由插件负责登录、模型清单和请求转发。"
           statusVariant={statusVariant}
           statusLabel={statusLabel}
           onRefresh={refreshAll}
@@ -487,7 +515,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               icon={ShoppingBagIcon}
               title="全部插件"
               meta={'共 ' + items.length + ' 个 · 显示 ' + shownItems.length + ' 个'}
-              description="来自 magpie-community/plugins 的 registry.json，只列带 provider 的「订阅」插件（反代）。"
+              description="来源：magpie 社区 registry.json、第三方作者的条目，以及 GitHub 上 topic:magpie-plugin 的 provider 插件。默认按使用人数（最热）排序。"
             />
             <HStack gap={2} wrap="wrap" vAlign="end">
               <TextInput
@@ -504,14 +532,43 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 <SegmentedControlItem value="all" label="全部" />
                 <SegmentedControlItem value="installed" label="已安装" />
               </SegmentedControl>
-              <Button label={asc ? '名称 A→Z' : '名称 Z→A'} variant="secondary" size="sm" onClick={() => setAsc(!asc)} />
+              <Selector
+                label="来源"
+                isLabelHidden
+                size="sm"
+                variant="secondary"
+                value={source}
+                onChange={(value: string) => setSource(value === 'community' || value === 'third' || value === 'github' ? value : 'all')}
+                options={[
+                  { value: 'all', label: '全部来源' },
+                  { value: 'community', label: 'magpie 社区' },
+                  { value: 'third', label: '第三方' },
+                  { value: 'github', label: 'GitHub 非官方' },
+                ]}
+              />
+              <Selector
+                label="排序"
+                isLabelHidden
+                size="sm"
+                variant="secondary"
+                value={sort}
+                onChange={(value: string) => setSort(value === 'liked' || value === 'name' ? value : 'hot')}
+                options={[
+                  { value: 'hot', label: '最热' },
+                  { value: 'liked', label: '最受好评' },
+                  { value: 'name', label: '名称' },
+                ]}
+              />
+              <Button label="刷新市场" variant="secondary" size="sm" icon={<Icon icon={ArrowPathIcon} size="sm" />} isLoading={busy === 'market'} onClick={refreshMarket} />
               <Button label="直接安装 npm 包…" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => setDirectOpen(true)} />
             </HStack>
             {market && market.stale ? (
               <Text type="supporting" color="secondary">{'市场列表来自缓存' + (market.error ? ('（' + market.error + '）') : '')}</Text>
             ) : null}
             {market && market.at ? <Text type="supporting" color="secondary">{'市场数据：' + new Date(market.at).toLocaleString()}</Text> : null}
-            {filtered.length === 0 ? (
+            {marketLoading && !market ? (
+              <Text type="supporting" color="secondary">正在加载市场数据…</Text>
+            ) : filtered.length === 0 ? (
               <EmptyState
                 isCompact
                 headingLevel={3}
@@ -541,13 +598,19 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       description={(
                         <VStack gap={1}>
                           <Text type="supporting" color="secondary" maxLines={2}>{(item.summary && (item.summary.zh || item.summary.en)) || '暂无简介'}</Text>
-                          <Text type="code" color="secondary">{'provider: ' + (item.providers || []).join(', ')}</Text>
+                          <HStack gap={2} wrap="wrap" vAlign="center">
+                            <Text type="supporting" color="secondary">{sourceLabel(item.source)}</Text>
+                            {(item.providers || []).length > 0 ? <Text type="code" color="secondary">{'provider: ' + (item.providers || []).join(', ')}</Text> : null}
+                            {(Number(item.users) || 0) > 0 ? <Text type="supporting" color="secondary">{formatCount(item.users) + ' 人在用'}</Text> : null}
+                            {(Number(item.likes) || 0) > 0 ? <Text type="supporting" color="secondary">{formatCount(item.likes) + ' 赞'}</Text> : null}
+                            {item.source === 'github' && item.github ? <Text type="supporting" color="secondary">{'★ ' + formatCount(item.github.stars)}</Text> : null}
+                          </HStack>
                         </VStack>
                       )}
                       startContent={<ProviderMark tone={isInstalled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />}
                       endContent={isInstalled
                         ? <Button label="去已安装" variant="secondary" size="sm" onClick={() => onNavigate('installed')} />
-                        : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + item.package} onClick={() => void installSpec(item.package)} />}
+                        : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + (item.installSpec || item.package)} onClick={() => void installSpec(item.installSpec || item.package)} />}
                     />
                   );
                 })}

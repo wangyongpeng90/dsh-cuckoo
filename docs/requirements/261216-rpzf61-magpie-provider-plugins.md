@@ -151,3 +151,15 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - **后端**：`GET /cuckoo/magpie/detail?name=`（已安装插件的 package.json + README 前 4000 字）；账号显示名去重（同名账号加 ` (2)` 后缀，路由显示名同步）；刷新强制更新市场。
 - **CSS**：`cuckoo.css` 新增 `.cuckoo-plugin-title` / `.cuckoo-plugin-actions` / `.cuckoo-magpie-provider` / `.cuckoo-readme`。
 - 实测：子菜单展开/选中、账号折叠与去重显示、详情弹窗、登录方式选择弹窗、卸载确认、移除账号确认（均取消不执行）、市场已安装筛选、无结果空状态与清空搜索、直接安装弹窗，均在实时 DSH 面板通过。
+
+## 订阅市场：来源与排序 + 字号（2026-12-18）
+
+参考 magpie Discover 的「来源」「排序」两个菜单：
+
+- **来源**：全部来源 / magpie 社区 / 第三方 / GitHub 非官方。判定与 magpie 一致：registry.json 的 community=true → magpie 社区，community=false → 第三方；GitHub 上 topic:magpie-plugin 的仓库 → GitHub 非官方。
+- **排序**：最热（默认）/ 最受好评 / 名称。最热 = 7 天使用人数（usemagpie.ai 的 /api/plugins/stats，同 magpie）→ GitHub stars → 名称；最受好评 = likes → 最热。市场行显示来源、provider 标签、N 人在用、N 赞、GitHub ★。
+- **数据（lib/magpie/market.js 重写）**：registry.json 的 provider 条目（76 社区 + 20 第三方）+ GitHub topic:magpie-plugin 仓库（stars 前 120 个仓库读 package.json，按 magpie 的分类规则排除 middleware/agent/hooks/page/privacy，得到 66 个 provider 项）；热度来自 usemagpie.ai/api/plugins/stats。GitHub 仓库项的安装 spec 是 `github:owner/repo`。缓存 CACHE_VERSION=2、TTL 6h；GitHub / 热度失败时降级用旧缓存（errors 记录）。
+- **刷新**：页头刷新刷新状态并用市场缓存；市场区新增「刷新市场」按钮强制重拉（约 6s，GitHub 120 个 package.json 并发 16）。加载中显示「正在加载市场数据…」。
+- **字号**：`cuckooTheme` 的 `typography.scale.base` 15 → 14（ratio 1.2，窄屏 1.18），六个视图字号统一下调一档；`theme build --check` 通过。
+- 实测（live DSH）：162 条（社区 76 / 第三方 20 / GitHub 66），默认最热排序 WorkBuddy 96k → ZCode → Qoder…；来源筛 GitHub 后显示带 ★ 的条目；切「最受好评」生效。
+- 未验证：从 GitHub 仓库 spec 安装（`github:owner/repo`，需 pnpm 走 git）。

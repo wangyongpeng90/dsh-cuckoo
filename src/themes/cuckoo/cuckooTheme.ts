@@ -34,7 +34,8 @@ export const cuckooTheme = defineTheme({
   name: 'cuckoo',
   // Figtree 仅含拉丁字形，中文回退到系统 UI 字体。字体文件在 src/themes/cuckoo/ 本地自托管。
   typography: {
-    scale: { base: 15, ratio: 1.2 },
+    // 整体字号比 neutral 基准略小一档：管理页信息密度高，14px 正文读起来更紧凑。
+    scale: { base: 14, ratio: 1.2 },
     body: { family: 'Cuckoo Figtree', fallbacks: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' },
     heading: { weight: 'semibold', weights: { 1: 'semibold', 2: 'semibold', 3: 'semibold' } },
     code: { family: 'ui-monospace', fallbacks: '"SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace' },
@@ -188,7 +189,7 @@ export const cuckooTheme = defineTheme({
       {
         when: { width: { below: 'md' } },
         value: {
-          typography: { scale: { base: 15, ratio: 1.18 } },
+          typography: { scale: { base: 14, ratio: 1.18 } },
           tokens: { '--text-display-2-size': 'var(--font-size-2xl)' },
         },
       },

@@ -99270,6 +99270,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [checkinBusy, setCheckinBusy] = (0, import_react158.useState)("");
   const [checkinNote, setCheckinNote] = (0, import_react158.useState)(null);
   const [autoBusy, setAutoBusy] = (0, import_react158.useState)("");
+  const [modelQuery, setModelQuery] = (0, import_react158.useState)("");
+  const [modelBusy, setModelBusy] = (0, import_react158.useState)("");
+  const [optionBusy, setOptionBusy] = (0, import_react158.useState)("");
   const [confirm, setConfirm] = (0, import_react158.useState)(null);
   const [copied, setCopied] = (0, import_react158.useState)(false);
   const pollRef = (0, import_react158.useRef)(null);
@@ -99427,6 +99430,30 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setCheckinNote({ account, text: "\u7B7E\u5230\u5931\u8D25\uFF1A" + message(e) });
     } finally {
       setCheckinBusy("");
+    }
+  };
+  const setModels = async (providerId, ids) => {
+    setModelBusy(providerId);
+    try {
+      const out = await post("/cuckoo/magpie/models", { provider: providerId, ids });
+      if (out && out.ok === false) setError(out.error || "\u4FDD\u5B58\u6A21\u578B\u9009\u62E9\u5931\u8D25");
+      await refreshStatus();
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setModelBusy("");
+    }
+  };
+  const toggleOption = async (providerId, key, value) => {
+    setOptionBusy(key);
+    try {
+      const out = await post("/cuckoo/magpie/option", { provider: providerId, key, value });
+      if (out && out.ok === false) setError(out.error || "\u4FDD\u5B58\u9009\u9879\u5931\u8D25");
+      await refreshStatus();
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setOptionBusy("");
     }
   };
   const toggleAutoCheckin = async (providerId, on) => {
@@ -99936,6 +99963,11 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       const modelMap = /* @__PURE__ */ new Map();
       for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
       const allModels = Array.from(modelMap.values());
+      const catalog = Array.isArray(prov.allModels) && prov.allModels.length > 0 ? prov.allModels : Array.from(modelMap.entries()).map(([id, name2]) => ({ id, name: name2 }));
+      const selectedModels = Array.isArray(prov.selectedModels) ? prov.selectedModels : null;
+      const selectedSet = new Set(selectedModels === null ? catalog.map((m) => m.id) : selectedModels);
+      const mq = modelQuery.trim().toLowerCase();
+      const shownModels = catalog.filter((m) => !mq || String(m.name || "").toLowerCase().includes(mq) || String(m.id || "").toLowerCase().includes(mq));
       const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
       const today = new Date(Date.now() + 8 * 3600 * 1e3).toISOString().slice(0, 10);
       const usageByAccount = {};
@@ -99948,7 +99980,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
               /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(StatusDot, { variant: pdAccounts.length > 0 ? "success" : "neutral", label: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55 \xB7 " + pdAccounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + modelMap.size + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55 \xB7 " + pdAccounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + catalog.length + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
             ] }),
             prov.usage ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5237\u65B0\u7528\u91CF", variant: "secondary", size: "sm", isLoading: pd.loading, onClick: () => void openProviderDetail(pd.id) }) : null,
             prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
@@ -100014,9 +100046,47 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ] }) : null
               ] }, a.key);
             }),
-            allModels.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: "\u6A21\u578B\uFF08" + allModels.length + "\uFF09" }),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: allModels.slice(0, 16).join(" \xB7 ") + (allModels.length > 16 ? " \u2026" : "") })
+            catalog.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 2, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: "\u6A21\u578B\uFF08" + catalog.length + "\uFF09" }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: selectedModels === null ? "\u5168\u90E8\u542F\u7528" : "\u5DF2\u542F\u7528 " + selectedModels.length + " \u4E2A" }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5168\u9009", variant: "ghost", size: "sm", isDisabled: modelBusy === pd.id, onClick: () => void setModels(pd.id, catalog.map((m) => m.id)) }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5168\u4E0D\u9009", variant: "ghost", size: "sm", isDisabled: modelBusy === pd.id, onClick: () => void setModels(pd.id, []) }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u91CD\u65B0\u83B7\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: refreshAll })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "\u7B5B\u9009\u6A21\u578B", value: modelQuery, placeholder: "\u6A21\u578B\u540D / id", hasClear: true, onChange: (value) => setModelQuery(value) }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Grid, { columns: { minWidth: 210, max: 3 }, gap: 2, children: shownModels.map((m) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                CheckboxInput,
+                {
+                  size: "sm",
+                  label: m.name || m.id,
+                  value: selectedSet.has(m.id),
+                  isDisabled: modelBusy === pd.id,
+                  onChange: (checked) => {
+                    const next = new Set(selectedSet);
+                    if (checked) next.add(m.id);
+                    else next.delete(m.id);
+                    void setModels(pd.id, Array.from(next));
+                  }
+                },
+                m.id
+              )) }),
+              shownModels.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u5339\u914D\u7684\u6A21\u578B\u3002" }) : null
+            ] }) : null,
+            (prov.options || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 2, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "semibold", children: "\u9AD8\u7EA7\u9009\u9879" }),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u81EA\u63D2\u4EF6\u81EA\u5DF1\u7684 auth.options\uFF1B\u4EFB\u4F55\u5E26\u9009\u9879\u7684\u63D2\u4EF6\u90FD\u4F1A\u5728\u8FD9\u91CC\u663E\u793A\u6210\u5F00\u5173\u3002" }),
+              (prov.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                Switch,
+                {
+                  label: o.labels && (o.labels.zh || o.labels["zh-CN"]) || o.label || o.key,
+                  description: o.descriptions && (o.descriptions.zh || o.descriptions["zh-CN"]) || o.description || "",
+                  value: typeof (prov.optionValues || {})[o.key] === "boolean" ? prov.optionValues[o.key] : o.default === true,
+                  isLoading: optionBusy === o.key,
+                  onChange: (checked) => void toggleOption(pd.id, o.key, checked)
+                },
+                o.key
+              ))
             ] }) : null
           ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", onClick: () => setProviderDetail(null) }) })

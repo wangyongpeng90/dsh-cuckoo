@@ -15,6 +15,7 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Switch } from '@astryxdesign/core/Switch';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
+import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { Card } from '@astryxdesign/core/Card';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import {
@@ -162,6 +163,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [checkinBusy, setCheckinBusy] = useState('');
   const [checkinNote, setCheckinNote] = useState<{ account: string; text: string } | null>(null);
   const [autoBusy, setAutoBusy] = useState('');
+  const [modelQuery, setModelQuery] = useState('');
+  const [modelBusy, setModelBusy] = useState('');
+  const [optionBusy, setOptionBusy] = useState('');
   const [confirm, setConfirm] = useState<any | null>(null);
   const [copied, setCopied] = useState(false);
   const pollRef = useRef<any>(null);
@@ -285,6 +289,26 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       await refreshStatus();
     } catch (e) { setCheckinNote({ account, text: '签到失败：' + message(e) }); }
     finally { setCheckinBusy(''); }
+  };
+
+  const setModels = async (providerId: string, ids: string[]) => {
+    setModelBusy(providerId);
+    try {
+      const out = await post('/cuckoo/magpie/models', { provider: providerId, ids });
+      if (out && out.ok === false) setError(out.error || '保存模型选择失败');
+      await refreshStatus();
+    } catch (e) { setError(message(e)); }
+    finally { setModelBusy(''); }
+  };
+
+  const toggleOption = async (providerId: string, key: string, value: boolean) => {
+    setOptionBusy(key);
+    try {
+      const out = await post('/cuckoo/magpie/option', { provider: providerId, key, value });
+      if (out && out.ok === false) setError(out.error || '保存选项失败');
+      await refreshStatus();
+    } catch (e) { setError(message(e)); }
+    finally { setOptionBusy(''); }
   };
 
   const toggleAutoCheckin = async (providerId: string, on: boolean) => {
@@ -768,6 +792,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const modelMap = new Map<string, string>();
         for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
         const allModels = Array.from(modelMap.values());
+        const catalog: any[] = Array.isArray(prov.allModels) && prov.allModels.length > 0 ? prov.allModels : Array.from(modelMap.entries()).map(([id, name]) => ({ id, name }));
+        const selectedModels: string[] | null = Array.isArray(prov.selectedModels) ? prov.selectedModels : null;
+        const selectedSet = new Set(selectedModels === null ? catalog.map((m: any) => m.id) : selectedModels);
+        const mq = modelQuery.trim().toLowerCase();
+        const shownModels = catalog.filter((m: any) => !mq || String(m.name || '').toLowerCase().includes(mq) || String(m.id || '').toLowerCase().includes(mq));
         const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
         const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
         const usageByAccount: Record<string, any> = {};
@@ -780,7 +809,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 <HStack gap={1} vAlign="center">
                   <StatusDot variant={pdAccounts.length > 0 ? 'success' : 'neutral'} label={pdAccounts.length > 0 ? '已登录' : '未登录'} />
                   <Text type="supporting" color="secondary">
-                    {pdAccounts.length > 0 ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + modelMap.size + ' 个模型') : '未登录'}
+                    {pdAccounts.length > 0 ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + catalog.length + ' 个模型') : '未登录'}
                   </Text>
                 </HStack>
                 {prov.usage ? <Button label="刷新用量" variant="secondary" size="sm" isLoading={pd.loading} onClick={() => void openProviderDetail(pd.id)} /> : null}
@@ -856,10 +885,49 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       </VStack>
                     );
                   })}
-                  {allModels.length > 0 ? (
-                    <VStack gap={1}>
-                      <Text weight="semibold">{'模型（' + allModels.length + '）'}</Text>
-                      <Text type="supporting" color="secondary">{allModels.slice(0, 16).join(' · ') + (allModels.length > 16 ? ' …' : '')}</Text>
+                  {catalog.length > 0 ? (
+                    <VStack gap={2}>
+                      <HStack gap={2} vAlign="center" wrap="wrap">
+                        <Text weight="semibold">{'模型（' + catalog.length + '）'}</Text>
+                        <Text type="supporting" color="secondary">{selectedModels === null ? '全部启用' : ('已启用 ' + selectedModels.length + ' 个')}</Text>
+                        <Button label="全选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
+                        <Button label="全不选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, [])} />
+                        <Button label="重新获取模型" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={refreshAll} />
+                      </HStack>
+                      <TextInput label="筛选模型" value={modelQuery} placeholder="模型名 / id" hasClear onChange={(value: string) => setModelQuery(value)} />
+                      <Grid columns={{ minWidth: 210, max: 3 }} gap={2}>
+                        {shownModels.map((m: any) => (
+                          <CheckboxInput
+                            key={m.id}
+                            size="sm"
+                            label={m.name || m.id}
+                            value={selectedSet.has(m.id)}
+                            isDisabled={modelBusy === pd.id}
+                            onChange={(checked: boolean) => {
+                              const next = new Set(selectedSet);
+                              if (checked) next.add(m.id); else next.delete(m.id);
+                              void setModels(pd.id, Array.from(next));
+                            }}
+                          />
+                        ))}
+                      </Grid>
+                      {shownModels.length === 0 ? <Text type="supporting" color="secondary">没有匹配的模型。</Text> : null}
+                    </VStack>
+                  ) : null}
+                  {(prov.options || []).length > 0 ? (
+                    <VStack gap={2}>
+                      <Text weight="semibold">高级选项</Text>
+                      <Text type="supporting" color="secondary">来自插件自己的 auth.options；任何带选项的插件都会在这里显示成开关。</Text>
+                      {(prov.options || []).map((o: any) => (
+                        <Switch
+                          key={o.key}
+                          label={(o.labels && (o.labels.zh || o.labels['zh-CN'])) || o.label || o.key}
+                          description={(o.descriptions && (o.descriptions.zh || o.descriptions['zh-CN'])) || o.description || ''}
+                          value={typeof (prov.optionValues || {})[o.key] === 'boolean' ? prov.optionValues[o.key] : o.default === true}
+                          isLoading={optionBusy === o.key}
+                          onChange={(checked: boolean) => void toggleOption(pd.id, o.key, checked)}
+                        />
+                      ))}
                     </VStack>
                   ) : null}
                 </VStack>

@@ -201,3 +201,18 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 模型 47 个（按 id 去重）。
 - 尚未做：每个窗口的「上限」设置、设为首选账号、模型勾选 / 测试、从文件导入账号等 magpie 的进阶设置。
 - 修复：供应商详情弹窗内容超过 Dialog 的 max-height（75dvh）后被外层 `overflow: hidden` 裁掉、没有滚动条 —— 给内容 VStack 加 `.cuckoo-dialog-scroll`（`flex: 1 1 auto; min-height: 0; overflow-y: auto`），头部固定、内容区滚动（实测 scrollHeight 775 / clientHeight 671，可滚到底部的模型列表）。
+
+## 模型选择 + 插件高级选项（2026-12-18）
+
+参考 magpie 供应商详情里的「模型」区和「高级选项」，都按插件通用约定实现，不写死 WorkBuddy AI：
+
+- **模型**：供应商详情弹窗里列出全部模型（CheckboxInput 勾选）、筛选输入、全选 / 全不选、重新获取模型。取消勾选的模型不会注册进 DSH 的模型路由（rebuild 时按勾选过滤），「已启用 N 个」会显示。
+  - `status.providers[]` 新增 `allModels`（全量目录，不受勾选影响）、`selectedModels`（null=全部启用）、`options`、`optionValues`。
+  - `service.setModelSelection(provider, ids)` → 写 `prefs.json` 的 `modelSelection` → 用 `modelCache` 直接 `rebuild(this.providers)`（不再打网络）→ 路由的 models 与 meta 的 accounts[].models 按勾选过滤。
+  - 路由：POST `/cuckoo/magpie/models` {provider, ids}。
+- **高级选项**：来自插件自己的 `auth.options`（magpie 的插件选项约定：key/label/description/default/labels/descriptions/filtersModels/placement）。任何带 options 的插件都会显示成开关，中文取 labels.zh / descriptions.zh；没有 options 的插件不显示这一节。
+  - loader-host：`input.magpie.option(provider,key)` / `options(provider)` 读 `chosenOptions`（load 消息的 `optionValues`）；providers 响应带 `options`（清洗后的定义）。
+  - `service.setOption(provider,key,value)` → 写 `prefs.json` 的 `options` → `refresh()` 重新 load 插件（选项生效、模型列表随 filtersModels 重列）。
+  - 路由：POST `/cuckoo/magpie/option` {provider, key, value}；存储：`~/.dsh/cuckoo/magpie/prefs.json`（modelSelection、options）。
+- 实测（live DSH）：workbuddy-ai 有 free_only（仅免费模型，filtersModels）和 hide_dsh（隐去 DeepSeek Harness 的名字，默认 true）；取消勾选 Default → selectedModels 46 → 两条路由 models 都 46；全选 → 47；hide_dsh 关→开成功；free_only 开 → allModels 20 → 关 → 47；模型筛选「gemini」50 → 8 个复选框。opencode-zen-free 没有 options → 不显示高级选项（通用，不硬编码）。
+- 未做：模型测试（发请求）、模型设置（改名 / 价格 / 推理档位）、添加模型 id、每系最新 / 仅免费 / 仅看用量 这几种 served 模式、magpie 网关自己的 routing / 上限设置。

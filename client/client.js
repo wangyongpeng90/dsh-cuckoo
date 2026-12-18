@@ -100420,7 +100420,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     usage.balance ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F59\u989D\uFF1A" + usage.balance }) : null
                   ] }),
                   usage.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "warning", title: "\u7528\u91CF\u6CA1\u6709\u8BFB\u5230", description: usage.error }) : null,
-                  (usage.windows || []).map((w, wi) => /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Grid, { columns: 3, gap: 2, children: (usage.windows || []).map((w, wi) => /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: windowName(w.name) || "\u7528\u91CF\u7A97\u53E3" }),
                       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: w.display || (w.limit > 0 ? w.amount + " / " + w.limit + (w.unit ? " " + w.unit : "") : "") }),
@@ -100430,7 +100430,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     ] }),
                     w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProgressBar, { label: windowName(w.name) || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null,
                     w.models && w.models.length || w.notModels && w.notModels.length ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: w.models && w.models.length ? "\u4EC5 " + w.models.join(", ") : "\u4E0D\u542B " + (w.notModels || []).join(", ") }) : null
-                  ] }, wi))
+                  ] }, wi)) })
                 ] }) : null
               ] }, a.key);
             }),
@@ -100478,7 +100478,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     ),
                     t && t.state === "ok" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", title: "\u901A\u8FC7 \xB7 " + (t.ms ? (t.ms / 1e3).toFixed(1) + "s" : ""), children: "\u2713 " + (t.ms ? (t.ms / 1e3).toFixed(1) + "s" : "\u901A\u8FC7") }) : null,
                     t && t.state === "error" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", title: String(t.error || "\u5931\u8D25"), children: "\u2717 \u5931\u8D25" }) : null,
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-model-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 0, vAlign: "center", className: "cuckoo-model-actions", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { isIconOnly: true, label: "\u6D4B\u8BD5\u8FD9\u4E2A\u6A21\u578B", tooltip: "\u6D4B\u8BD5\u8FD9\u4E2A\u6A21\u578B", variant: "ghost", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: BeakerIcon_default, size: "sm" }), isLoading: !!t && t.state === "testing", onClick: () => void runModelTest(pd.id, [m.id]) }),
                       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { isIconOnly: true, label: "\u6A21\u578B\u8BBE\u7F6E", tooltip: "\u6A21\u578B\u8BBE\u7F6E", variant: "ghost", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: Cog6ToothIcon_default, size: "sm" }), onClick: () => openModelEdit(m) })
                     ] })

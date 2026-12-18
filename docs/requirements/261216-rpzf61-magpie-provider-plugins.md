@@ -255,3 +255,9 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 改法：`setModels` 乐观更新（`setStatus` 里直接改 selectedModels 和 accounts[].models），去掉 `setModelBusy`（不再 disabled 闪一下），成功后不再 `refreshStatus()`（只有返回长度和本地不一致才刷新）；`notifyModels` 去重（只用 ctx.root 发一次），rebuild 只发一次。
 - 实测：click→pressed 61ms，没有 longtask；全选 → 45、全不选 → 0 正常。4 次 catalog 请求还在（一个事件仍会让多个消费者刷新），但长任务没了。
 
+### 用量窗口三列 + 操作图标间距（2026-12-18）
+
+- 用量窗口（积分 / 额外积分 / 总积分 / token 窗口）从每个占一行改成 `Grid columns={3}`：每行 3 个、满了自动换行（当前账号 3 个窗口正好一行；4 个时 3+1）。
+- 模型行尾的测试 / 设置两个图标按钮：`HStack gap` 1 → 0（实测两按钮间隙 4px → 0）。
+- 验证：Dialog 宽 820 下三列各 253px，文字/进度条不挤；图标仍 hover 才出现。
+

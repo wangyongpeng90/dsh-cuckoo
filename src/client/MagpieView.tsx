@@ -1027,6 +1027,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               {usage.balance ? <Text type="supporting" color="secondary">{'余额：' + usage.balance}</Text> : null}
                             </HStack>
                             {usage.error ? <Banner status="warning" title="用量没有读到" description={usage.error} /> : null}
+                            <Grid columns={3} gap={2}>
                             {(usage.windows || []).map((w: any, wi: number) => (
                               <VStack key={wi} gap={1}>
                                 <HStack gap={2} wrap="wrap" vAlign="center">
@@ -1044,6 +1045,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                 ) : null}
                               </VStack>
                             ))}
+                            </Grid>
                           </>
                         ) : null}
                       </VStack>
@@ -1092,7 +1094,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   </ToggleButton>
                                   {t && t.state === 'ok' ? <Text type="supporting" color="secondary" title={'通过 · ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '')}>{'✓ ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '通过')}</Text> : null}
                                   {t && t.state === 'error' ? <Text type="supporting" color="secondary" title={String(t.error || '失败')}>{'✗ 失败'}</Text> : null}
-                                  <HStack gap={1} vAlign="center" className="cuckoo-model-actions">
+                                  <HStack gap={0} vAlign="center" className="cuckoo-model-actions">
                                     <Button isIconOnly label="测试这个模型" tooltip="测试这个模型" variant="ghost" size="sm" icon={<Icon icon={BeakerIcon} size="sm" />} isLoading={!!t && t.state === 'testing'} onClick={() => void runModelTest(pd.id, [m.id])} />
                                     <Button isIconOnly label="模型设置" tooltip="模型设置" variant="ghost" size="sm" icon={<Icon icon={Cog6ToothIcon} size="sm" />} onClick={() => openModelEdit(m)} />
                                   </HStack>

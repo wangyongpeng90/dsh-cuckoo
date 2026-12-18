@@ -248,3 +248,10 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 测试结果文案缩短为 `✓ 0.8s` / `✗ 失败`（完整信息在 title）→ 长名字模型（DeepSeek-V4.1-Flash (SG)）加结果后行仍 30px 单行、无溢出。
 - 验证：hover 后点齿轮 → 模型设置弹窗能开；点烧瓶 → ✓ 0.8s；验证后已点「全不选」回到 0 个。
 
+### 模型列表改平铺 + 选中卡顿修复（2026-12-18）
+
+- 模型列表从两列 Grid 改成 `HStack wrap` 的平铺流（和 magpie 的 chip 换行一样）；每个 item = chip + 测试结果 + 两个操作图标（opacity 0 也占位 → 预留了按钮空间，hover 出现时布局不位移）。
+- 选中卡顿的根因：点击 → `setModelBusy` 把 45 个 chip 全部 disabled → POST → `refreshStatus()` 拉整份 status 再重渲染 → 另外 rebuild 的 `llm/models-updated` 发 4 次（2 个 route × ctx.root/ctx）→ DSH 的 model catalog 刷新 4 次。实测 click→pressed 412ms，longtask 76/74/78ms。
+- 改法：`setModels` 乐观更新（`setStatus` 里直接改 selectedModels 和 accounts[].models），去掉 `setModelBusy`（不再 disabled 闪一下），成功后不再 `refreshStatus()`（只有返回长度和本地不一致才刷新）；`notifyModels` 去重（只用 ctx.root 发一次），rebuild 只发一次。
+- 实测：click→pressed 61ms，没有 longtask；全选 → 45、全不选 → 0 正常。4 次 catalog 请求还在（一个事件仍会让多个消费者刷新），但长任务没了。
+

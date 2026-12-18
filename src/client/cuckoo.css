@@ -470,11 +470,7 @@
 }
 
 /* 测试 / 设置：改成行尾的小图标按钮，平时隐形，悬停、聚焦或测试中才出现 */
-.cuckoo-root .cuckoo-model-row {
-  width: 100%;
-}
 .cuckoo-root .cuckoo-model-actions {
-  margin-left: auto;
   opacity: 0;
   transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
 }

@@ -258,7 +258,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [checkinNote, setCheckinNote] = useState<{ account: string; text: string } | null>(null);
   const [autoBusy, setAutoBusy] = useState('');
   const [modelQuery, setModelQuery] = useState('');
-  const [modelBusy, setModelBusy] = useState('');
   const [optionBusy, setOptionBusy] = useState('');
   const [modelTests, setModelTests] = useState<Record<string, any>>({});
   const [modelEdit, setModelEdit] = useState<any | null>(null);
@@ -389,13 +388,24 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   };
 
   const setModels = async (providerId: string, ids: string[]) => {
-    setModelBusy(providerId);
+    // 乐观更新：先把本地选中态（和派生的 accounts[].models）改掉，不等网络；
+    // 之前每次点击都要等 POST + 整份 status 回来再重渲染，页面像卡住刷新了一下。
+    setStatus((prev: any) => {
+      if (!prev) return prev;
+      return { ...prev, providers: prev.providers.map((p: any) => {
+        if (p.id !== providerId) return p;
+        const pick = new Set(ids);
+        const models = (p.allModels || []).filter((m: any) => pick.has(m.id)).map((m: any) => ({ id: m.id, name: m.name, contextWindow: m.contextWindow || 0 }));
+        return { ...p, selectedModels: ids, accounts: (p.accounts || []).map((a: any) => ({ ...a, models })) };
+      }) };
+    });
     try {
       const out = await post('/cuckoo/magpie/models', { provider: providerId, ids });
-      if (out && out.ok === false) setError(out.error || '保存模型选择失败');
-      await refreshStatus();
-    } catch (e) { setError(message(e)); }
-    finally { setModelBusy(''); }
+      if (out && out.ok === false) { setError(out.error || '保存模型选择失败'); await refreshStatus(); return; }
+      if (out && Array.isArray(out.selectedModels) && out.selectedModels.length !== ids.length) {
+        await refreshStatus();
+      }
+    } catch (e) { setError(message(e)); await refreshStatus(); }
   };
 
   const runModelTest = async (providerId: string, ids: string[]) => {
@@ -1044,8 +1054,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       <HStack gap={2} vAlign="center" wrap="wrap">
                         <Text weight="semibold">{'模型（' + catalog.length + '）'}</Text>
                         <Text type="supporting" color="secondary">{'已启用 ' + selectedModels.length + ' 个'}</Text>
-                        <Button label="全选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
-                        <Button label="全不选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, [])} />
+                        <Button label="全选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
+                        <Button label="全不选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, [])} />
                         <Button label="重新获取模型" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={refreshAll} />
                         <Button label="测试模型" variant="secondary" size="sm" isLoading={testingAny} onClick={() => void runModelTest(pd.id, catalog.filter((m: any) => selectedSet.has(m.id)).map((m: any) => m.id))} />
                         {failedTested.length > 0 ? (
@@ -1056,7 +1066,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       {groupModelsByMaker(shownModels).map((group: any) => (
                         <VStack key={group.key} gap={1}>
                           <Text type="supporting" weight="semibold">{group.label + ' · ' + group.models.length}</Text>
-                          <Grid columns={{ minWidth: 330, max: 2 }} gap={2}>
+                          <HStack gap={2} wrap="wrap" vAlign="center">
                             {group.models.map((m: any) => {
                               const t = modelTests[m.id];
                               const on = selectedSet.has(m.id);
@@ -1068,7 +1078,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                     size="sm"
                                     className="cuckoo-model-chip"
                                     isPressed={on}
-                                    isDisabled={modelBusy === pd.id}
                                     onPressedChange={(pressed: boolean) => {
                                       const next = new Set(selectedSet);
                                       if (pressed) next.add(m.id); else next.delete(m.id);
@@ -1090,7 +1099,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                 </HStack>
                               );
                             })}
-                          </Grid>
+                          </HStack>
                         </VStack>
                       ))}
                       {shownModels.length === 0 ? <Text type="supporting" color="secondary">没有匹配的模型。</Text> : null}

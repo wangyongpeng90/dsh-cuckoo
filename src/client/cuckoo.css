@@ -438,3 +438,17 @@
     transition-duration: 1ms;
   }
 }
+
+/* 模型选择：仿 magpie 的胶囊（✓ + 名字 + 徽标），测试/设置按钮跟在同一行 */
+.cuckoo-root .cuckoo-model-chip {
+  border-radius: var(--radius-full);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-background-surface);
+  padding-inline: var(--spacing-2);
+}
+.cuckoo-root .cuckoo-model-chip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+  color: var(--color-text-accent);
+}
+

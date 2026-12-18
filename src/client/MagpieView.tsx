@@ -18,10 +18,13 @@ import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { Card } from '@astryxdesign/core/Card';
 import { Avatar } from '@astryxdesign/core/Avatar';
+import { ToggleButton } from '@astryxdesign/core/ToggleButton';
+import { Badge } from '@astryxdesign/core/Badge';
 import {
   ArrowPathIcon,
   ArrowRightIcon,
   CheckCircleIcon,
+  CheckIcon,
   ClipboardIcon,
   MagnifyingGlassIcon,
   PlusIcon,
@@ -940,8 +943,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
         const allModels = Array.from(modelMap.values());
         const catalog: any[] = Array.isArray(prov.allModels) && prov.allModels.length > 0 ? prov.allModels : Array.from(modelMap.entries()).map(([id, name]) => ({ id, name }));
-        const selectedModels: string[] | null = Array.isArray(prov.selectedModels) ? prov.selectedModels : null;
-        const selectedSet = new Set(selectedModels === null ? catalog.map((m: any) => m.id) : selectedModels);
+        const selectedModels: string[] = Array.isArray(prov.selectedModels) ? prov.selectedModels : [];
+        const selectedSet = new Set(selectedModels);
         const mq = modelQuery.trim().toLowerCase();
         const shownModels = catalog.filter((m: any) => !mq || String(m.name || '').toLowerCase().includes(mq) || String(m.id || '').toLowerCase().includes(mq));
         const failedTested = catalog.filter((m: any) => modelTests[m.id] && modelTests[m.id].state === 'error').map((m: any) => m.id);
@@ -951,7 +954,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const usageByAccount: Record<string, any> = {};
         for (const u of (pd.data && pd.data.accounts) || []) usageByAccount[u.account] = u;
         return (
-          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={760}>
+          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={820}>
             <DialogHeader title={prov.name} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
             <VStack gap={4} className="cuckoo-dialog-scroll">
               <HStack gap={3} vAlign="center" wrap="wrap">
@@ -1038,7 +1041,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     <VStack gap={2}>
                       <HStack gap={2} vAlign="center" wrap="wrap">
                         <Text weight="semibold">{'模型（' + catalog.length + '）'}</Text>
-                        <Text type="supporting" color="secondary">{selectedModels === null ? '全部启用' : ('已启用 ' + selectedModels.length + ' 个')}</Text>
+                        <Text type="supporting" color="secondary">{'已启用 ' + selectedModels.length + ' 个'}</Text>
                         <Button label="全选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
                         <Button label="全不选" variant="ghost" size="sm" isDisabled={modelBusy === pd.id} onClick={() => void setModels(pd.id, [])} />
                         <Button label="重新获取模型" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={refreshAll} />
@@ -1051,31 +1054,36 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       {groupModelsByMaker(shownModels).map((group: any) => (
                         <VStack key={group.key} gap={1}>
                           <Text type="supporting" weight="semibold">{group.label + ' · ' + group.models.length}</Text>
-                          <Grid columns={{ minWidth: 210, max: 3 }} gap={2}>
+                          <Grid columns={{ minWidth: 330, max: 2 }} gap={2}>
                             {group.models.map((m: any) => {
                               const t = modelTests[m.id];
-                              const badges = modelBadges(m).join(' · ');
+                              const on = selectedSet.has(m.id);
+                              const badges = modelBadges(m);
                               return (
-                                <VStack key={m.id} gap={1}>
-                                  <CheckboxInput
-                                    size="sm"
+                                <HStack key={m.id} gap={1} vAlign="center" wrap="wrap">
+                                  <ToggleButton
                                     label={m.name || m.id}
-                                    description={badges || undefined}
-                                    value={selectedSet.has(m.id)}
+                                    size="sm"
+                                    className="cuckoo-model-chip"
+                                    isPressed={on}
                                     isDisabled={modelBusy === pd.id}
-                                    onChange={(checked: boolean) => {
+                                    onPressedChange={(pressed: boolean) => {
                                       const next = new Set(selectedSet);
-                                      if (checked) next.add(m.id); else next.delete(m.id);
+                                      if (pressed) next.add(m.id); else next.delete(m.id);
                                       void setModels(pd.id, Array.from(next));
                                     }}
-                                  />
-                                  <HStack gap={1} vAlign="center" wrap="wrap">
-                                    <Button label="测试" variant="ghost" size="sm" isLoading={!!t && t.state === 'testing'} onClick={() => void runModelTest(pd.id, [m.id])} />
-                                    <Button label="设置" variant="ghost" size="sm" onClick={() => openModelEdit(m)} />
-                                    {t && t.state === 'ok' ? <Text type="supporting" color="secondary">{'✓ 通过' + (t.ms ? ' · ' + (t.ms / 1000).toFixed(1) + 's' : '')}</Text> : null}
-                                    {t && t.state === 'error' ? <Text type="supporting" color="secondary">{'✗ ' + String(t.error || '失败').slice(0, 140)}</Text> : null}
-                                  </HStack>
-                                </VStack>
+                                  >
+                                    <HStack gap={1} vAlign="center">
+                                      {on ? <Icon icon={CheckIcon} size="sm" /> : null}
+                                      <Text type="supporting" weight={on ? 'semibold' : undefined}>{m.name || m.id}</Text>
+                                      {badges.map((b: string) => <Badge key={b} label={b} variant={b === '免费' ? 'success' : 'neutral'} />)}
+                                    </HStack>
+                                  </ToggleButton>
+                                  <Button label="测试" variant="ghost" size="sm" isLoading={!!t && t.state === 'testing'} onClick={() => void runModelTest(pd.id, [m.id])} />
+                                  <Button label="设置" variant="ghost" size="sm" onClick={() => openModelEdit(m)} />
+                                  {t && t.state === 'ok' ? <Text type="supporting" color="secondary">{'✓ 通过' + (t.ms ? ' · ' + (t.ms / 1000).toFixed(1) + 's' : '')}</Text> : null}
+                                  {t && t.state === 'error' ? <Text type="supporting" color="secondary">{'✗ ' + String(t.error || '失败').slice(0, 140)}</Text> : null}
+                                </HStack>
                               );
                             })}
                           </Grid>

@@ -232,3 +232,11 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 - **模型按厂商分组**：同 magpie `modelorder.js` 的 `MAKERS` / `byFamily` 前缀规则，按模型 id（小写，带 `/` 时取后半）认厂商：claude→Anthropic；gpt/o1/o3/o4/codex→OpenAI；gemini/gemma→Google；deepseek→DeepSeek；grok→xAI；qwen/qwq→Qwen；kimi/moonshot→Moonshot AI；glm→Zhipu；minimax→MiniMax；mistral/codestral/devstral/magistral→Mistral；mimo/xiaomi→Xiaomi；step→StepFun；其余归「其他」放最后。每组建一个小标题（厂商 · 数量）+ 自己的 3 列 Checkbox 网格；筛选后按剩余模型分组。workbuddy-ai 的 47 个模型：OpenAI 14、Google 5、DeepSeek 2、xAI 1、Moonshot AI 4、Zhipu 4、MiniMax 3、StepFun 1、其他 13。
 - **用量窗口中文名**：插件（auth.usage）返回的窗口名是英文（`Credits` / `Extra credits` / `Total credits`），插件里没有中文映射；magpie 是在显示时用 i18n 翻的（i18n.js: "Credits": "积分"、"Extra credits": "额外积分"、"Total credits": "总积分" 等，plugins' usage windows 那一组）。我们在 UI 里加了同样的显示映射 `WINDOW_NAME_ZH`（含 Prepaid/Add-on/Dedicated/Shared/Monthly/Purchased/Promotional credits、Free model tokens、Daily/Weekly/Monthly 等），未收录的名字原样显示。
+
+## 模型选择改成 magpie 胶囊样式（2026-12-18）
+
+- 模型列表从 CheckboxInput（description 里放徽标）改成 ToggleButton 胶囊：选中时 ✓ + 强调色边 + accent-muted 底，未选时普通边框；徽标用 Badge（免费 success，1M / 倍率 neutral）。
+- 「测试」「设置」按钮放到胶囊后面同一行；Dialog 宽 760 → 820，胶囊 padding-inline 用 spacing-2，Grid minWidth 330 max 2；45 个模型的行全部单行不折行。
+- 默认全部不选中：service.rebuild 里没有保存过 modelSelection 的 provider 从 null（= 全选）改成 []（= 全不选）；前端 selectedModels 不再有 null 语义，只显示「已启用 N 个」。已把 workbuddy-ai 的旧选择清空成 0 个，验证 全选 → 45、全不选 → 0、点胶囊 → selectedModels 里出现对应 id。
+- 深色模式检查过，对比度正常。
+

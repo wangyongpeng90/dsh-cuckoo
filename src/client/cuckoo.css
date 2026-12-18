@@ -385,6 +385,28 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
+/* 订阅市场卡片：等高、简介可伸展，操作按钮贴底 */
+.cuckoo-root .cuckoo-market-card {
+  height: 100%;
+}
+
+.cuckoo-root .cuckoo-market-card-body {
+  height: 100%;
+}
+
+.cuckoo-root .cuckoo-market-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-market-card-summary {
+  flex: 1 1 auto;
+}
+
+.cuckoo-root .cuckoo-market-card-footer {
+  margin-top: auto;
+}
+
 /* 插件详情弹窗里的 README 原文（保留换行，限高滚动） */
 .cuckoo-root .cuckoo-readme {
   white-space: pre-wrap;

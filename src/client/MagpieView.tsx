@@ -12,6 +12,9 @@ import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { Icon } from '@astryxdesign/core/Icon';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { Selector } from '@astryxdesign/core/Selector';
+import { Grid } from '@astryxdesign/core/Grid';
+import { Card } from '@astryxdesign/core/Card';
+import { Avatar } from '@astryxdesign/core/Avatar';
 import {
   ArrowPathIcon,
   ArrowRightIcon,
@@ -363,6 +366,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     const prov = providers.find((x: any) => x.spec === pkg);
     return prov ? prov.name : pkg;
   };
+  const iconOf = (pkg: string) => {
+    const item = items.find((x: any) => x.package === pkg);
+    return item && item.iconUrl ? String(item.iconUrl) : '';
+  };
 
   return (
     <VStack gap={5}>
@@ -420,7 +427,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   return (
                     <VStack key={pl.name} gap={3} className="cuckoo-provider-block">
                       <HStack gap={3} vAlign="start" wrap="wrap">
-                        <ProviderMark tone={pl.enabled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />
+                        {iconOf(pl.name)
+                          ? <Avatar src={iconOf(pl.name)} name={display} alt={display + ' logo'} size={36} shape="rounded" />
+                          : <ProviderMark tone={pl.enabled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />}
                         <VStack gap={1} className="cuckoo-plugin-title">
                           <HStack gap={2} vAlign="center" wrap="wrap">
                             <Text weight="semibold">{display}</Text>
@@ -577,44 +586,49 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 actions={needle ? <Button label="清空搜索" variant="secondary" size="sm" icon={<Icon icon={XMarkIcon} size="sm" />} onClick={() => setQuery('')} /> : undefined}
               />
             ) : (
-              <List hasDividers edge="flush" className="cuckoo-rows">
+              <Grid columns={{ minWidth: 300, max: 3 }} gap={4} align="stretch">
                 {shownItems.map((item: any) => {
                   const isInstalled = installedNames.has(item.package);
                   const isLogged = providers.some((p: any) => p.spec === item.package && (p.accounts || []).length > 0);
                   return (
-                    <ListItem
-                      key={item.package}
-                      label={(
-                        <HStack gap={2} vAlign="center" wrap="wrap">
-                          <Text weight="semibold">{item.name}</Text>
-                          {isInstalled ? (
-                            <HStack gap={1} vAlign="center">
-                              <Icon icon={CheckCircleIcon} size="sm" color="success" />
-                              <Text type="supporting" color="secondary">{isLogged ? '已安装 · 已登录' : '已安装 · 未登录'}</Text>
+                    <Card key={item.package} padding={4} className="cuckoo-market-card">
+                      <VStack gap={3} className="cuckoo-market-card-body">
+                        <HStack gap={3} vAlign="start">
+                          {item.iconUrl
+                            ? <Avatar src={item.iconUrl} name={item.name} alt={item.name + ' logo'} size={40} shape="rounded" />
+                            : <ProviderMark tone={isInstalled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />}
+                          <VStack gap={0} className="cuckoo-market-card-title">
+                            <HStack gap={2} vAlign="center" wrap="wrap">
+                              <Text weight="semibold">{item.name}</Text>
+                              {isInstalled ? <Icon icon={CheckCircleIcon} size="sm" color="success" /> : null}
                             </HStack>
-                          ) : null}
+                            <Text type="supporting" color="secondary">
+                              {sourceLabel(item.source) + (isInstalled ? (isLogged ? ' · 已登录' : ' · 已安装未登录') : '')}
+                            </Text>
+                          </VStack>
                         </HStack>
-                      )}
-                      description={(
-                        <VStack gap={1}>
-                          <Text type="supporting" color="secondary" maxLines={2}>{(item.summary && (item.summary.zh || item.summary.en)) || '暂无简介'}</Text>
+                        <Text type="supporting" color="secondary" maxLines={3} className="cuckoo-market-card-summary">
+                          {(item.summary && (item.summary.zh || item.summary.en)) || '暂无简介'}
+                        </Text>
+                        <VStack gap={1} className="cuckoo-market-card-meta">
+                          {(item.providers || []).length > 0 ? <Text type="code" color="secondary" maxLines={1}>{'provider: ' + (item.providers || []).join(', ')}</Text> : null}
                           <HStack gap={2} wrap="wrap" vAlign="center">
-                            <Text type="supporting" color="secondary">{sourceLabel(item.source)}</Text>
-                            {(item.providers || []).length > 0 ? <Text type="code" color="secondary">{'provider: ' + (item.providers || []).join(', ')}</Text> : null}
                             {(Number(item.users) || 0) > 0 ? <Text type="supporting" color="secondary">{formatCount(item.users) + ' 人在用'}</Text> : null}
                             {(Number(item.likes) || 0) > 0 ? <Text type="supporting" color="secondary">{formatCount(item.likes) + ' 赞'}</Text> : null}
                             {item.source === 'github' && item.github ? <Text type="supporting" color="secondary">{'★ ' + formatCount(item.github.stars)}</Text> : null}
+                            {item.version ? <Text type="supporting" color="secondary">{'v' + item.version}</Text> : null}
                           </HStack>
                         </VStack>
-                      )}
-                      startContent={<ProviderMark tone={isInstalled ? 'plum' : 'bohrium'} icon={PuzzlePieceIcon} size="sm" />}
-                      endContent={isInstalled
-                        ? <Button label="去已安装" variant="secondary" size="sm" onClick={() => onNavigate('installed')} />
-                        : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + (item.installSpec || item.package)} onClick={() => void installSpec(item.installSpec || item.package)} />}
-                    />
+                        <HStack gap={2} vAlign="center" className="cuckoo-market-card-footer">
+                          {isInstalled
+                            ? <Button label="去已安装" variant="secondary" size="sm" onClick={() => onNavigate('installed')} />
+                            : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + (item.installSpec || item.package)} onClick={() => void installSpec(item.installSpec || item.package)} />}
+                        </HStack>
+                      </VStack>
+                    </Card>
                   );
                 })}
-              </List>
+              </Grid>
             )}
             {filtered.length > 30 ? <Text type="supporting" color="secondary">{'还有 ' + (filtered.length - 30) + ' 个，搜索可缩小范围'}</Text> : null}
           </VStack>

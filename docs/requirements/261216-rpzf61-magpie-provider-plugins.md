@@ -163,3 +163,13 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - **字号**：`cuckooTheme` 的 `typography.scale.base` 15 → 14（ratio 1.2，窄屏 1.18），六个视图字号统一下调一档；`theme build --check` 通过。
 - 实测（live DSH）：162 条（社区 76 / 第三方 20 / GitHub 66），默认最热排序 WorkBuddy 96k → ZCode → Qoder…；来源筛 GitHub 后显示带 ★ 的条目；切「最受好评」生效。
 - 未验证：从 GitHub 仓库 spec 安装（`github:owner/repo`，需 pnpm 走 git）。
+
+## 订阅市场卡片化 + 插件 logo（2026-12-18）
+
+- 订阅市场的结果从 List 行改为响应式卡片网格：`Grid columns={{ minWidth: 300, max: 3 }}` + `Card`（等高、简介 3 行截断、按钮贴底）。卡片包含 logo、名字、来源 + 登录状态、简介、provider 标签、人在用 / 赞 / ★ / 版本，以及「安装 / 去已安装」按钮。
+- logo 图片：market 项新增 `iconUrl`（`CACHE_VERSION` → 3）。
+  - icon 是 https / data URI → 原样使用；
+  - icon 是 slug（如 gemini-color、zcode）→ 拼到 magpie 的图标集：`https://raw.githubusercontent.com/yetone/magpie/main/internal/gui/assets/icons/<slug>.svg`（pngIcons 列表用 .png，同 magpie 的 pngIcons）；
+  - 无 icon / 加载失败 → `Avatar` 的 initials 回退（market 卡片）或原来的 ProviderMark（已安装块）。
+  - 已安装页插件块也用 `Avatar` 展示 logo（`iconOf(pl.name)`）。
+- 实测：30 张卡片、28 张 logo 图全部加载（其余走回退）；已安装页两块 logo 显示正常；深色模式 logo 可见；1100px 视口下网格收成 1 列、无横向溢出（scrollWidth = innerWidth）。

@@ -200,3 +200,4 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 自动签到：Switch 打开 → auto.workbuddy-ai=true；清空今日 results 后打开自动 → 800ms 后 runCheckins 为两个账号写入结果（done）。测完已把开关关掉（默认关）。
 - 模型 47 个（按 id 去重）。
 - 尚未做：每个窗口的「上限」设置、设为首选账号、模型勾选 / 测试、从文件导入账号等 magpie 的进阶设置。
+- 修复：供应商详情弹窗内容超过 Dialog 的 max-height（75dvh）后被外层 `overflow: hidden` 裁掉、没有滚动条 —— 给内容 VStack 加 `.cuckoo-dialog-scroll`（`flex: 1 1 auto; min-height: 0; overflow-y: auto`），头部固定、内容区滚动（实测 scrollHeight 775 / clientHeight 671，可滚到底部的模型列表）。

@@ -775,7 +775,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         return (
           <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={760}>
             <DialogHeader title={prov.name} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
-            <VStack gap={4}>
+            <VStack gap={4} className="cuckoo-dialog-scroll">
               <HStack gap={3} vAlign="center" wrap="wrap">
                 <HStack gap={1} vAlign="center">
                   <StatusDot variant={pdAccounts.length > 0 ? 'success' : 'neutral'} label={pdAccounts.length > 0 ? '已登录' : '未登录'} />

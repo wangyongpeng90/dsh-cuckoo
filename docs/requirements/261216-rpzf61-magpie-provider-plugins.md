@@ -266,3 +266,11 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 插件 usage 的 window 有 `aside: true` 字段（WorkBuddy 的 Credits、Extra credits 为 true，Total credits 为 false）。它只是说该窗口不算额度、不参与路由（plugin README: "set aside … never counts"），magpie GUI 并不为它显示任何文案（app.js 里 aside 没参与 usage 窗口渲染）。
 - 之前我们把 `aside` 硬编码成了「用完不影响继续使用」，是自己编的文案 → 已删掉，和 magpie 一致。loader-host 仍保留 aside 字段（数据本身是真的）。
 
+### 账号行文案清理 + 「deepseek-v4.1-flash token（估算）」窗口（2026-12-18）
+
+- 账号行：套餐名（Free plan）挪到账号名前面，去掉「套餐：」前缀；不再显示 a.key（workbuddy-ai#3mpdjz 是 auth 里的账号 key，不是 provider id）；删掉「不含 … / 仅 …」文案（notModels / models 是插件返回的真字段，但 magpie 不显示）。
+- 调研：`deepseek-v4.1-flash tokens (est.)` 是 WorkBuddy 插件从 magpie 的 usage 账本（usage.jsonl）算的 24h 滚动窗口：cap 1e8，按 in + cache_read + out 求和；窗口从 24h 内第一条 answered（status 200）行开始，隔 ≥24h 开新窗口；resetsAt = start + 24h，aside=true；只在账号的模型列表里 deepseek-v4.1-flash 还是 free 时出现。账本查找顺序：cwd → $XDG_CONFIG_HOME/magpie → ~/.config/magpie。
+- 我们的 DSH 请求走 loader-host fetch（不经 magpie 网关），没人往账本写 → 窗口永远不出现。新增 `lib/magpie/ledger.js`：generate.js 收到 usage chunk 时把一行（t, provider, providerAccount=auth.accountId, model, status 200, in, out, cache_read, cache_write, reasoning）append 到 `~/.dsh/cuckoo/magpie/usage.jsonl`（loader-host 的 cwd，插件最先读这个）。
+- 实测：用 cuckoo-magpie-workbuddy-ai 的 deepseek-v4.1-flash 发一条消息 → 账本写入 164/50 与 30202/15 两行 → usage 出现 `deepseek-v4.1-flash token（估算）` 30k / ~100M · 已用 0% · 24 小时后重置。
+- 注意：DSH 主会话一直用的是 gateway 的 `magpie` provider（模型 id `workbuddy-ai/deepseek-v4.1-flash`），不是 cuckoo-magpie-* 路由 → 那些请求不会进我们的账本。要触发这个窗口，要用「WorkBuddy AI · wangyongpeng90」分组下的模型（data-provider-id=cuckoo-magpie-workbuddy-ai）。测试时曾把主会话切到 cuckoo 路由（compaction 失败）→ 已把主会话切回原 gateway 模型 + 推理等级 Max。
+

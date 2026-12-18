@@ -100392,8 +100392,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               const usage = ua && ua.ok ? ua.usage : null;
               return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, className: "cuckoo-provider-detail-account", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  usage && usage.plan ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: usage.plan }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: a.label || a.key }),
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: a.key }),
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: cs.tone, label: cs.text }),
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: cs.text })
@@ -100415,7 +100415,6 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ua && !ua.ok ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u7528\u91CF\u8BFB\u53D6\u5931\u8D25", description: ua.error || "" }) : null,
                 usage ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-                    usage.plan ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5957\u9910\uFF1A" + usage.plan }) : null,
                     usage.until ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6709\u6548\u671F\u81F3 " + new Date(usage.until).toLocaleDateString() }) : null,
                     usage.balance ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F59\u989D\uFF1A" + usage.balance }) : null
                   ] }),
@@ -100427,8 +100426,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                       w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u7528 " + Math.round(w.used) + "%" }) : null,
                       w.resetsAt ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: resetText(w.resetsAt) }) : null
                     ] }),
-                    w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProgressBar, { label: windowName(w.name) || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null,
-                    w.models && w.models.length || w.notModels && w.notModels.length ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: w.models && w.models.length ? "\u4EC5 " + w.models.join(", ") : "\u4E0D\u542B " + (w.notModels || []).join(", ") }) : null
+                    w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProgressBar, { label: windowName(w.name) || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null
                   ] }, wi)) })
                 ] }) : null
               ] }, a.key);

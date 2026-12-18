@@ -999,8 +999,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     return (
                       <VStack key={a.key} gap={2} className="cuckoo-provider-detail-account">
                         <HStack gap={2} vAlign="center" wrap="wrap">
+                          {usage && usage.plan ? <Text type="supporting" color="secondary">{usage.plan}</Text> : null}
                           <Text weight="semibold">{a.label || a.key}</Text>
-                          <Text type="code" color="secondary">{a.key}</Text>
                           <HStack gap={1} vAlign="center">
                             <StatusDot variant={cs.tone} label={cs.text} />
                             <Text type="supporting" color="secondary">{cs.text}</Text>
@@ -1022,7 +1022,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         {usage ? (
                           <>
                             <HStack gap={2} wrap="wrap" vAlign="center">
-                              {usage.plan ? <Text type="supporting" color="secondary">{'套餐：' + usage.plan}</Text> : null}
                               {usage.until ? <Text type="supporting" color="secondary">{'有效期至 ' + new Date(usage.until).toLocaleDateString()}</Text> : null}
                               {usage.balance ? <Text type="supporting" color="secondary">{'余额：' + usage.balance}</Text> : null}
                             </HStack>
@@ -1037,11 +1036,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   {w.resetsAt ? <Text type="supporting" color="secondary">{resetText(w.resetsAt)}</Text> : null}
                                 </HStack>
                                 {w.used != null ? <ProgressBar label={windowName(w.name) || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
-                                {(w.models && w.models.length) || (w.notModels && w.notModels.length) ? (
-                                  <Text type="supporting" color="secondary">
-                                    {w.models && w.models.length ? ('仅 ' + w.models.join(', ')) : ('不含 ' + (w.notModels || []).join(', '))}
-                                  </Text>
-                                ) : null}
                               </VStack>
                             ))}
                             </Grid>

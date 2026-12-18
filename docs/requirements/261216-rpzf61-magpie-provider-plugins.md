@@ -216,3 +216,8 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
   - 路由：POST `/cuckoo/magpie/option` {provider, key, value}；存储：`~/.dsh/cuckoo/magpie/prefs.json`（modelSelection、options）。
 - 实测（live DSH）：workbuddy-ai 有 free_only（仅免费模型，filtersModels）和 hide_dsh（隐去 DeepSeek Harness 的名字，默认 true）；取消勾选 Default → selectedModels 46 → 两条路由 models 都 46；全选 → 47；hide_dsh 关→开成功；free_only 开 → allModels 20 → 关 → 47；模型筛选「gemini」50 → 8 个复选框。opencode-zen-free 没有 options → 不显示高级选项（通用，不硬编码）。
 - 未做：模型测试（发请求）、模型设置（改名 / 价格 / 推理档位）、添加模型 id、每系最新 / 仅免费 / 仅看用量 这几种 served 模式、magpie 网关自己的 routing / 上限设置。
+
+## 模型按厂商分组 + 用量窗口中文名（2026-12-18）
+
+- **模型按厂商分组**：同 magpie `modelorder.js` 的 `MAKERS` / `byFamily` 前缀规则，按模型 id（小写，带 `/` 时取后半）认厂商：claude→Anthropic；gpt/o1/o3/o4/codex→OpenAI；gemini/gemma→Google；deepseek→DeepSeek；grok→xAI；qwen/qwq→Qwen；kimi/moonshot→Moonshot AI；glm→Zhipu；minimax→MiniMax；mistral/codestral/devstral/magistral→Mistral；mimo/xiaomi→Xiaomi；step→StepFun；其余归「其他」放最后。每组建一个小标题（厂商 · 数量）+ 自己的 3 列 Checkbox 网格；筛选后按剩余模型分组。workbuddy-ai 的 47 个模型：OpenAI 14、Google 5、DeepSeek 2、xAI 1、Moonshot AI 4、Zhipu 4、MiniMax 3、StepFun 1、其他 13。
+- **用量窗口中文名**：插件（auth.usage）返回的窗口名是英文（`Credits` / `Extra credits` / `Total credits`），插件里没有中文映射；magpie 是在显示时用 i18n 翻的（i18n.js: "Credits": "积分"、"Extra credits": "额外积分"、"Total credits": "总积分" 等，plugins' usage windows 那一组）。我们在 UI 里加了同样的显示映射 `WINDOW_NAME_ZH`（含 Prepaid/Add-on/Dedicated/Shared/Monthly/Purchased/Promotional credits、Free model tokens、Daily/Weekly/Monthly 等），未收录的名字原样显示。

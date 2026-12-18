@@ -99205,6 +99205,70 @@ function formatCount(n) {
   if (v >= 1e3) return (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + "k";
   return String(v);
 }
+var WINDOW_NAME_ZH = {
+  "Credits": "\u79EF\u5206",
+  "Extra credits": "\u989D\u5916\u79EF\u5206",
+  "Prepaid credits": "\u9884\u4ED8\u79EF\u5206",
+  "Add-on credits": "\u52A0\u8D2D\u79EF\u5206",
+  "Dedicated credits": "\u4E13\u5C5E\u79EF\u5206",
+  "Shared credits": "\u5171\u4EAB\u79EF\u5206",
+  "Total credits": "\u603B\u79EF\u5206",
+  "Monthly credits": "\u6BCF\u6708\u79EF\u5206",
+  "Purchased credits": "\u5DF2\u8D2D\u79EF\u5206",
+  "Promotional Credits": "\u4FC3\u9500\u79EF\u5206",
+  "Free model tokens": "\u514D\u8D39\u6A21\u578B token",
+  "deepseek-v4.1-flash tokens (est.)": "deepseek-v4.1-flash token\uFF08\u4F30\u7B97\uFF09",
+  "deepseek-v4.1-flash tokens": "deepseek-v4.1-flash token",
+  "Free models": "\u514D\u8D39\u6A21\u578B",
+  "Free usage": "\u514D\u8D39\u7528\u91CF",
+  "Free trial": "\u514D\u8D39\u8BD5\u7528",
+  "Monthly": "\u6BCF\u6708",
+  "Included": "\u5957\u9910\u5185",
+  "5-hour window": "5 \u5C0F\u65F6\u7A97\u53E3",
+  "Daily": "\u6BCF\u65E5",
+  "Weekly": "\u6BCF\u5468"
+};
+function windowName(name2) {
+  const s = String(name2 || "");
+  return WINDOW_NAME_ZH[s] || s;
+}
+var MODEL_MAKERS = [
+  { key: "anthropic", label: "Anthropic", prefixes: ["claude"] },
+  { key: "openai", label: "OpenAI", prefixes: ["gpt", "o1", "o3", "o4", "codex"] },
+  { key: "google", label: "Google", prefixes: ["gemini", "gemma"] },
+  { key: "deepseek", label: "DeepSeek", prefixes: ["deepseek"] },
+  { key: "xai", label: "xAI", prefixes: ["grok"] },
+  { key: "qwen", label: "Qwen", prefixes: ["qwen", "qwq"] },
+  { key: "moonshot", label: "Moonshot AI", prefixes: ["kimi", "moonshot"] },
+  { key: "zhipu", label: "Zhipu", prefixes: ["glm"] },
+  { key: "minimax", label: "MiniMax", prefixes: ["minimax"] },
+  { key: "mistral", label: "Mistral", prefixes: ["mistral", "codestral", "devstral", "magistral"] },
+  { key: "xiaomi", label: "Xiaomi", prefixes: ["mimo", "xiaomi"] },
+  { key: "stepfun", label: "StepFun", prefixes: ["step"] }
+];
+function modelMaker(id) {
+  let s = String(id || "").toLowerCase();
+  const slash = s.indexOf("/");
+  if (slash >= 0) s = s.slice(slash + 1);
+  for (const maker of MODEL_MAKERS) for (const prefix of maker.prefixes) if (s.startsWith(prefix)) return maker.key;
+  return "";
+}
+function groupModelsByMaker(models) {
+  const map = /* @__PURE__ */ new Map();
+  for (const m of models) {
+    const k = modelMaker(m.id || m.name || "");
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(m);
+  }
+  const out = [];
+  for (const maker of MODEL_MAKERS) {
+    const list = map.get(maker.key);
+    if (list && list.length) out.push({ key: maker.key, label: maker.label, models: list });
+  }
+  const other = map.get("");
+  if (other && other.length) out.push({ key: "other", label: "\u5176\u4ED6", models: other });
+  return out;
+}
 function resetText(iso) {
   if (!iso) return "";
   const ms = new Date(iso).getTime() - Date.now();
@@ -100034,13 +100098,13 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                   usage.error ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Banner, { status: "warning", title: "\u7528\u91CF\u6CA1\u6709\u8BFB\u5230", description: usage.error }) : null,
                   (usage.windows || []).map((w, wi) => /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
                     /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "medium", children: w.name || "\u7528\u91CF\u7A97\u53E3" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { weight: "medium", children: windowName(w.name) || "\u7528\u91CF\u7A97\u53E3" }),
                       /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: w.display || (w.limit > 0 ? w.amount + " / " + w.limit + (w.unit ? " " + w.unit : "") : "") }),
                       w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u7528 " + Math.round(w.used) + "%" }) : null,
                       w.resetsAt ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: resetText(w.resetsAt) }) : null,
                       w.aside ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7528\u5B8C\u4E0D\u5F71\u54CD\u7EE7\u7EED\u4F7F\u7528" }) : null
                     ] }),
-                    w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(ProgressBar, { label: w.name || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null,
+                    w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(ProgressBar, { label: windowName(w.name) || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null,
                     w.models && w.models.length || w.notModels && w.notModels.length ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: w.models && w.models.length ? "\u4EC5 " + w.models.join(", ") : "\u4E0D\u542B " + (w.notModels || []).join(", ") }) : null
                   ] }, wi))
                 ] }) : null
@@ -100055,22 +100119,25 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Button, { label: "\u91CD\u65B0\u83B7\u53D6\u6A21\u578B", variant: "secondary", size: "sm", isLoading: busy === "refresh", onClick: refreshAll })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(TextInput, { label: "\u7B5B\u9009\u6A21\u578B", value: modelQuery, placeholder: "\u6A21\u578B\u540D / id", hasClear: true, onChange: (value) => setModelQuery(value) }),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Grid, { columns: { minWidth: 210, max: 3 }, gap: 2, children: shownModels.map((m) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                CheckboxInput,
-                {
-                  size: "sm",
-                  label: m.name || m.id,
-                  value: selectedSet.has(m.id),
-                  isDisabled: modelBusy === pd.id,
-                  onChange: (checked) => {
-                    const next = new Set(selectedSet);
-                    if (checked) next.add(m.id);
-                    else next.delete(m.id);
-                    void setModels(pd.id, Array.from(next));
-                  }
-                },
-                m.id
-              )) }),
+              groupModelsByMaker(shownModels).map((group) => /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", weight: "semibold", children: group.label + " \xB7 " + group.models.length }),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Grid, { columns: { minWidth: 210, max: 3 }, gap: 2, children: group.models.map((m) => /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                  CheckboxInput,
+                  {
+                    size: "sm",
+                    label: m.name || m.id,
+                    value: selectedSet.has(m.id),
+                    isDisabled: modelBusy === pd.id,
+                    onChange: (checked) => {
+                      const next = new Set(selectedSet);
+                      if (checked) next.add(m.id);
+                      else next.delete(m.id);
+                      void setModels(pd.id, Array.from(next));
+                    }
+                  },
+                  m.id
+                )) })
+              ] }, group.key)),
               shownModels.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u5339\u914D\u7684\u6A21\u578B\u3002" }) : null
             ] }) : null,
             (prov.options || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 2, children: [

@@ -75,6 +75,77 @@ function formatCount(n: any) {
   return String(v);
 }
 
+// 用量窗口名的中文（magpie i18n 里 plugins' usage windows 的那一组；插件自己返回的是英文名）
+const WINDOW_NAME_ZH: Record<string, string> = {
+  'Credits': '积分',
+  'Extra credits': '额外积分',
+  'Prepaid credits': '预付积分',
+  'Add-on credits': '加购积分',
+  'Dedicated credits': '专属积分',
+  'Shared credits': '共享积分',
+  'Total credits': '总积分',
+  'Monthly credits': '每月积分',
+  'Purchased credits': '已购积分',
+  'Promotional Credits': '促销积分',
+  'Free model tokens': '免费模型 token',
+  'deepseek-v4.1-flash tokens (est.)': 'deepseek-v4.1-flash token（估算）',
+  'deepseek-v4.1-flash tokens': 'deepseek-v4.1-flash token',
+  'Free models': '免费模型',
+  'Free usage': '免费用量',
+  'Free trial': '免费试用',
+  'Monthly': '每月',
+  'Included': '套餐内',
+  '5-hour window': '5 小时窗口',
+  'Daily': '每日',
+  'Weekly': '每周',
+};
+
+function windowName(name: string) {
+  const s = String(name || '');
+  return WINDOW_NAME_ZH[s] || s;
+}
+
+// 模型的厂商分组：同 magpie modelorder.js 的 MAKERS / byFamily（按模型 id 前缀认，未知归「其他」）
+const MODEL_MAKERS: Array<{ key: string; label: string; prefixes: string[] }> = [
+  { key: 'anthropic', label: 'Anthropic', prefixes: ['claude'] },
+  { key: 'openai', label: 'OpenAI', prefixes: ['gpt', 'o1', 'o3', 'o4', 'codex'] },
+  { key: 'google', label: 'Google', prefixes: ['gemini', 'gemma'] },
+  { key: 'deepseek', label: 'DeepSeek', prefixes: ['deepseek'] },
+  { key: 'xai', label: 'xAI', prefixes: ['grok'] },
+  { key: 'qwen', label: 'Qwen', prefixes: ['qwen', 'qwq'] },
+  { key: 'moonshot', label: 'Moonshot AI', prefixes: ['kimi', 'moonshot'] },
+  { key: 'zhipu', label: 'Zhipu', prefixes: ['glm'] },
+  { key: 'minimax', label: 'MiniMax', prefixes: ['minimax'] },
+  { key: 'mistral', label: 'Mistral', prefixes: ['mistral', 'codestral', 'devstral', 'magistral'] },
+  { key: 'xiaomi', label: 'Xiaomi', prefixes: ['mimo', 'xiaomi'] },
+  { key: 'stepfun', label: 'StepFun', prefixes: ['step'] },
+];
+
+function modelMaker(id: string) {
+  let s = String(id || '').toLowerCase();
+  const slash = s.indexOf('/');
+  if (slash >= 0) s = s.slice(slash + 1);
+  for (const maker of MODEL_MAKERS) for (const prefix of maker.prefixes) if (s.startsWith(prefix)) return maker.key;
+  return '';
+}
+
+function groupModelsByMaker(models: any[]) {
+  const map = new Map<string, any[]>();
+  for (const m of models) {
+    const k = modelMaker(m.id || m.name || '');
+    if (!map.has(k)) map.set(k, []);
+    map.get(k)!.push(m);
+  }
+  const out: Array<{ key: string; label: string; models: any[] }> = [];
+  for (const maker of MODEL_MAKERS) {
+    const list = map.get(maker.key);
+    if (list && list.length) out.push({ key: maker.key, label: maker.label, models: list });
+  }
+  const other = map.get('');
+  if (other && other.length) out.push({ key: 'other', label: '其他', models: other });
+  return out;
+}
+
 function resetText(iso: string) {
   if (!iso) return '';
   const ms = new Date(iso).getTime() - Date.now();
@@ -866,13 +937,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                             {(usage.windows || []).map((w: any, wi: number) => (
                               <VStack key={wi} gap={1}>
                                 <HStack gap={2} wrap="wrap" vAlign="center">
-                                  <Text weight="medium">{w.name || '用量窗口'}</Text>
+                                  <Text weight="medium">{windowName(w.name) || '用量窗口'}</Text>
                                   <Text type="supporting" color="secondary">{w.display || (w.limit > 0 ? (w.amount + ' / ' + w.limit + (w.unit ? ' ' + w.unit : '')) : '')}</Text>
                                   {w.used != null ? <Text type="supporting" color="secondary">{'已用 ' + Math.round(w.used) + '%'}</Text> : null}
                                   {w.resetsAt ? <Text type="supporting" color="secondary">{resetText(w.resetsAt)}</Text> : null}
                                   {w.aside ? <Text type="supporting" color="secondary">用完不影响继续使用</Text> : null}
                                 </HStack>
-                                {w.used != null ? <ProgressBar label={w.name || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
+                                {w.used != null ? <ProgressBar label={windowName(w.name) || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
                                 {(w.models && w.models.length) || (w.notModels && w.notModels.length) ? (
                                   <Text type="supporting" color="secondary">
                                     {w.models && w.models.length ? ('仅 ' + w.models.join(', ')) : ('不含 ' + (w.notModels || []).join(', '))}
@@ -895,22 +966,27 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         <Button label="重新获取模型" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={refreshAll} />
                       </HStack>
                       <TextInput label="筛选模型" value={modelQuery} placeholder="模型名 / id" hasClear onChange={(value: string) => setModelQuery(value)} />
-                      <Grid columns={{ minWidth: 210, max: 3 }} gap={2}>
-                        {shownModels.map((m: any) => (
-                          <CheckboxInput
-                            key={m.id}
-                            size="sm"
-                            label={m.name || m.id}
-                            value={selectedSet.has(m.id)}
-                            isDisabled={modelBusy === pd.id}
-                            onChange={(checked: boolean) => {
-                              const next = new Set(selectedSet);
-                              if (checked) next.add(m.id); else next.delete(m.id);
-                              void setModels(pd.id, Array.from(next));
-                            }}
-                          />
-                        ))}
-                      </Grid>
+                      {groupModelsByMaker(shownModels).map((group: any) => (
+                        <VStack key={group.key} gap={1}>
+                          <Text type="supporting" weight="semibold">{group.label + ' · ' + group.models.length}</Text>
+                          <Grid columns={{ minWidth: 210, max: 3 }} gap={2}>
+                            {group.models.map((m: any) => (
+                              <CheckboxInput
+                                key={m.id}
+                                size="sm"
+                                label={m.name || m.id}
+                                value={selectedSet.has(m.id)}
+                                isDisabled={modelBusy === pd.id}
+                                onChange={(checked: boolean) => {
+                                  const next = new Set(selectedSet);
+                                  if (checked) next.add(m.id); else next.delete(m.id);
+                                  void setModels(pd.id, Array.from(next));
+                                }}
+                              />
+                            ))}
+                          </Grid>
+                        </VStack>
+                      ))}
                       {shownModels.length === 0 ? <Text type="supporting" color="secondary">没有匹配的模型。</Text> : null}
                     </VStack>
                   ) : null}

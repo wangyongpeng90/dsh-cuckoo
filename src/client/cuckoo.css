@@ -452,3 +452,40 @@
   color: var(--color-text-accent);
 }
 
+/* 胶囊里的文字 / 徽标垂直居中（ToggleButton 的 children 包装层默认顶对齐），徽标做小 */
+.cuckoo-root .cuckoo-model-chip > span > span {
+  display: flex;
+  align-items: center;
+}
+.cuckoo-root .cuckoo-model-chip .astryx-badge {
+  height: 16px;
+  min-height: 0;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 1;
+}
+.cuckoo-root .cuckoo-model-chip .astryx-badge > span {
+  line-height: 1;
+  font-size: 10px;
+}
+
+/* 测试 / 设置：改成行尾的小图标按钮，平时隐形，悬停、聚焦或测试中才出现 */
+.cuckoo-root .cuckoo-model-row {
+  width: 100%;
+}
+.cuckoo-root .cuckoo-model-actions {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
+}
+.cuckoo-root .cuckoo-model-row:hover .cuckoo-model-actions,
+.cuckoo-root .cuckoo-model-row:focus-within .cuckoo-model-actions,
+.cuckoo-root .cuckoo-model-row-busy .cuckoo-model-actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .cuckoo-root .cuckoo-model-actions {
+    opacity: 1;
+  }
+}
+

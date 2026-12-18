@@ -240,3 +240,11 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 默认全部不选中：service.rebuild 里没有保存过 modelSelection 的 provider 从 null（= 全选）改成 []（= 全不选）；前端 selectedModels 不再有 null 语义，只显示「已启用 N 个」。已把 workbuddy-ai 的旧选择清空成 0 个，验证 全选 → 45、全不选 → 0、点胶囊 → selectedModels 里出现对应 id。
 - 深色模式检查过，对比度正常。
 
+### 胶囊对齐、徽标缩小、测试/设置改图标（2026-12-18）
+
+- 选中后文字/徽标偏上 2px：ToggleButton 的 children 包装层默认顶对齐 → 加 `.cuckoo-model-chip > span > span { display:flex; align-items:center }` 后 text/badge 中心与 chip 中心一致（1365 = 1365）。
+- 徽标缩小：`.cuckoo-model-chip .astryx-badge` 高 16px、字号 10px、padding 0 5px（原 20px / 12px）。
+- 「测试」「设置」文字按钮太突兀 → 改成行尾的两个小图标按钮（烧瓶 = 测试这个模型，齿轮 = 模型设置，带 tooltip），`margin-left:auto` 靠右；默认 opacity 0，行 hover / focus-within / 测试中才出现（hover:none 时一直显示）。
+- 测试结果文案缩短为 `✓ 0.8s` / `✗ 失败`（完整信息在 title）→ 长名字模型（DeepSeek-V4.1-Flash (SG)）加结果后行仍 30px 单行、无溢出。
+- 验证：hover 后点齿轮 → 模型设置弹窗能开；点烧瓶 → ✓ 0.8s；验证后已点「全不选」回到 0 个。
+

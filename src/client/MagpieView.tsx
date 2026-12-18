@@ -23,8 +23,10 @@ import { Badge } from '@astryxdesign/core/Badge';
 import {
   ArrowPathIcon,
   ArrowRightIcon,
+  BeakerIcon,
   CheckCircleIcon,
   CheckIcon,
+  Cog6ToothIcon,
   ClipboardIcon,
   MagnifyingGlassIcon,
   PlusIcon,
@@ -1060,7 +1062,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               const on = selectedSet.has(m.id);
                               const badges = modelBadges(m);
                               return (
-                                <HStack key={m.id} gap={1} vAlign="center" wrap="wrap">
+                                <HStack key={m.id} gap={1} vAlign="center" className={'cuckoo-model-row' + (t && t.state === 'testing' ? ' cuckoo-model-row-busy' : '')}>
                                   <ToggleButton
                                     label={m.name || m.id}
                                     size="sm"
@@ -1079,10 +1081,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                       {badges.map((b: string) => <Badge key={b} label={b} variant={b === '免费' ? 'success' : 'neutral'} />)}
                                     </HStack>
                                   </ToggleButton>
-                                  <Button label="测试" variant="ghost" size="sm" isLoading={!!t && t.state === 'testing'} onClick={() => void runModelTest(pd.id, [m.id])} />
-                                  <Button label="设置" variant="ghost" size="sm" onClick={() => openModelEdit(m)} />
-                                  {t && t.state === 'ok' ? <Text type="supporting" color="secondary">{'✓ 通过' + (t.ms ? ' · ' + (t.ms / 1000).toFixed(1) + 's' : '')}</Text> : null}
-                                  {t && t.state === 'error' ? <Text type="supporting" color="secondary">{'✗ ' + String(t.error || '失败').slice(0, 140)}</Text> : null}
+                                  {t && t.state === 'ok' ? <Text type="supporting" color="secondary" title={'通过 · ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '')}>{'✓ ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '通过')}</Text> : null}
+                                  {t && t.state === 'error' ? <Text type="supporting" color="secondary" title={String(t.error || '失败')}>{'✗ 失败'}</Text> : null}
+                                  <HStack gap={1} vAlign="center" className="cuckoo-model-actions">
+                                    <Button isIconOnly label="测试这个模型" tooltip="测试这个模型" variant="ghost" size="sm" icon={<Icon icon={BeakerIcon} size="sm" />} isLoading={!!t && t.state === 'testing'} onClick={() => void runModelTest(pd.id, [m.id])} />
+                                    <Button isIconOnly label="模型设置" tooltip="模型设置" variant="ghost" size="sm" icon={<Icon icon={Cog6ToothIcon} size="sm" />} onClick={() => openModelEdit(m)} />
+                                  </HStack>
                                 </HStack>
                               );
                             })}

@@ -56,6 +56,7 @@ import MagpieView from './MagpieView';
 import { BrandMark, PageHeader, ProviderMark, SectionHead } from './ui';
 import type { SvgIcon } from './ui';
 import { CuckooBirdIcon } from './icons';
+import qqGroupQr from '../../docs/assets/qq-group.jpg';
 
 /** DSH sections this adapter always ships, kept visible even before the host lists them. */
 const FIXED_SECTIONS = [
@@ -119,12 +120,16 @@ const BOHRIUM_STEPS = [
 type ViewId = 'prompts' | 'free' | 'api' | 'jifen' | 'about' | 'magpie';
 
 const VIEWS: Array<{ id: ViewId; label: string; icon: SvgIcon; selectedIcon: SvgIcon }> = [
-  { id: 'jifen', label: '积分模型', icon: SparklesIcon, selectedIcon: SparklesSolid },
-  { id: 'prompts', label: '系统提示词设置', icon: DocumentTextIcon, selectedIcon: DocumentTextSolid },
-  { id: 'free', label: '客户端免费模型', icon: BoltIcon, selectedIcon: BoltSolid },
+  { id: 'free', label: 'capy免费模型', icon: BoltIcon, selectedIcon: BoltSolid },
   { id: 'magpie', label: 'Magpie 插件', icon: PuzzlePieceIcon, selectedIcon: PuzzlePieceSolid },
-  { id: 'api', label: 'cuko api', icon: ArrowsRightLeftIcon, selectedIcon: ArrowsRightLeftSolid },
   { id: 'about', label: '关于 / 更新', icon: InformationCircleIcon, selectedIcon: InformationCircleSolid },
+];
+
+/** capy免费模型 折叠组里的子视图：免费模型 / 系统提示词设置 / cuko api。 */
+const CAPY_VIEWS: Array<{ id: ViewId; label: string }> = [
+  { id: 'free', label: '免费模型' },
+  { id: 'prompts', label: '系统提示词设置' },
+  { id: 'api', label: 'cuko api' },
 ];
 
 const VIEW_COPY: Record<ViewId, { title: string; description: string }> = {
@@ -137,7 +142,7 @@ const VIEW_COPY: Record<ViewId, { title: string; description: string }> = {
     description: '管理发给 capy / 网关的系统指令与上下文段，改动在新建会话时生效。',
   },
   free: {
-    title: '客户端免费模型',
+    title: 'capy免费模型',
     description: '用 capy 账号换取免费模型额度，并在这里管理出口与代理。',
   },
   magpie: {
@@ -175,9 +180,10 @@ function tunnelVariant(tunnel: string) {
 }
 
 export default function CuckooPage() {
-  const [view, setView] = useState<ViewId>('jifen');
+  const [view, setView] = useState<ViewId>('free');
   const [magpieSub, setMagpieSub] = useState<'installed' | 'market'>('installed');
   const [magpieOpen, setMagpieOpen] = useState(true);
+  const [capyOpen, setCapyOpen] = useState(true);
   const [magpieInstalled, setMagpieInstalled] = useState(0);
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
@@ -348,6 +354,7 @@ export default function CuckooPage() {
   const versionLabel = update && update.current ? 'v' + update.current : 'cuckoo';
   const refreshNow = () => run('refresh', refresh);
   const goProvider = (id: JifenProviderId | '') => setJifenProvider(id);
+  const capyView = view === 'free' || view === 'prompts' || view === 'api';
 
   // 页头标题：积分模型详情页用服务名，其余用当前视图名。
   const currentCopy = VIEW_COPY[view];
@@ -382,7 +389,23 @@ export default function CuckooPage() {
           )}
         >
           <SideNavSection title="设置" isHeaderHidden>
-            {VIEWS.map(item => item.id === 'magpie' ? (
+            <SideNavItem
+              label="capy免费模型"
+              icon={<Icon icon={BoltIcon} />}
+              selectedIcon={<Icon icon={BoltSolid} />}
+              isSelected={capyView && !capyOpen}
+              collapsible={{ isCollapsed: !capyOpen, onCollapsedChange: (collapsed: boolean) => setCapyOpen(!collapsed) }}
+            >
+              {CAPY_VIEWS.map((sub) => (
+                <SideNavItem
+                  key={sub.id}
+                  label={sub.label}
+                  isSelected={view === sub.id}
+                  onClick={() => setView(sub.id)}
+                />
+              ))}
+            </SideNavItem>
+            {VIEWS.filter(item => item.id !== 'free').map(item => item.id === 'magpie' ? (
               <SideNavItem
                 key={item.id}
                 label={item.label}
@@ -875,6 +898,20 @@ export default function CuckooPage() {
               <VStack gap={3}>
                 <SectionHead icon={InformationCircleIcon} title="更新说明" />
                 <Text color="secondary">插件只做版本检查，发现新版本时在管理页弹出提示。点「立即更新」会调用当前 profile 的包管理器安装 dsh-cuckoo 最新版，装完重启 DSH 生效。</Text>
+              </VStack>
+            </Section>
+
+            <Section padding={6}>
+              <VStack gap={4}>
+                <SectionHead icon={UserGroupIcon} title="QQ 群" description="扫码进群交流 · 群号 250383183" />
+                <HStack gap={5} vAlign="center" wrap="wrap">
+                  <img className="cuckoo-qq-qr" src={qqGroupQr} alt="cuckoo QQ 群二维码，群号 250383183" />
+                  <VStack gap={2}>
+                    <Text weight="semibold">cuckoo QQ 群</Text>
+                    <Text type="supporting" color="secondary">群号：250383183</Text>
+                    <Text type="supporting" color="secondary">用 QQ 扫一扫，或搜群号加群。</Text>
+                  </VStack>
+                </HStack>
               </VStack>
             </Section>
           </VStack>

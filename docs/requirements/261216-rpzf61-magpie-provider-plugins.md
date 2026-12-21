@@ -385,3 +385,9 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 工具调用轮内：turn2 step2 pick how=within（turn=2 within=true）→ 同一个 2zox34 → 200。
 - 最终：3 个账号的 rest 时间恢复原样（16:34 / 08:45 / 11:15），pool=[2zox34] → 请求直达 lotus。
 
+### 菜单调整 + QQ 群二维码（2026-12-21 13:3x）
+
+- 侧栏：隐藏「积分模型」入口（VIEWS 里去掉 jifen，view 代码保留）；「客户端免费模型」改名「capy免费模型」，改成可折叠组，子项：免费模型 / 系统提示词设置 / cuko api；顶层只剩 capy免费模型、Magpie 插件、关于 / 更新。默认 view 从 jifen 改成 free。
+- 关于 / 更新：加 QQ 群 Section（docs/assets/qq-group.jpg，群号 250383183），esbuild 加 .jpg dataurl loader 内嵌进 client.js；新增 .cuckoo-qq-qr 样式。
+- 验证：浅/深色截图；三个子菜单都能切到对应视图。
+

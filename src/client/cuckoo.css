@@ -485,3 +485,14 @@
   }
 }
 
+
+
+/* 关于页：QQ 群二维码 */
+.cuckoo-root .cuckoo-qq-qr {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-element);
+}

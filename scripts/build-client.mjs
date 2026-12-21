@@ -29,7 +29,7 @@ await build({
   target: 'es2022',
   jsx: 'automatic',
   external: ['react'],
-  loader: { '.css': 'text' },
+  loader: { '.css': 'text', '.jpg': 'dataurl' },
   define: { 'process.env.NODE_ENV': '\"production\"' },
   logLevel: 'info',
   plugins: [react19Alias],

@@ -307,3 +307,9 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 账号管理：去掉「管理账号 / 收起账号」按钮和展开的账号 List（连带 expanded state / setExpanded 调用、typeLabel、List 导入都删了）；每个账号的「移除」挪到 provider「详情」弹窗的账号行（签到按钮后面），点了仍弹确认框（移除账号 xxx？/ 移除 / 取消）。
 - 已安装页 provider 行保留：详情、添加账号。
 
+### 字号再小一档 + 按钮统一主色线框（2026-12-21）
+
+- typography.scale base 14 → 13（ratio 1.2 不变；窄屏 adaptation 也 14→13），所有字号跟着 --font-size-* 一起小一档。
+- button 组件主题覆盖：base 统一 color / border 用 accent（梅子主色）、1px 实线、透明底；primary / secondary / ghost / destructive 都统一成线框（primary 的 boxShadow / backgroundImage 去掉；destructive 不再 error 实心）；:hover 用 accent-muted 底。深色下为浅梅子描边（对比度够）。
+- theme build + client 重建；浅色/深色、已安装页、provider 详情弹窗、积分模型详情页都看过。
+

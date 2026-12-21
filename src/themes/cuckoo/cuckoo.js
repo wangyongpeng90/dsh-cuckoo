@@ -19,18 +19,18 @@ export const cuckooTheme = {
   name: 'cuckoo',
   __built: true,
   tokens: {
-    "--font-size-4xs": "0.375rem",
-    "--font-size-3xs": "0.4375rem",
+    "--font-size-4xs": "0.3125rem",
+    "--font-size-3xs": "0.375rem",
     "--font-size-2xs": "0.5rem",
-    "--font-size-xs": "0.625rem",
-    "--font-size-sm": "0.75rem",
-    "--font-size-base": "0.875rem",
-    "--font-size-lg": "1.0625rem",
-    "--font-size-xl": "1.25rem",
-    "--font-size-2xl": "1.5rem",
-    "--font-size-3xl": "1.8125rem",
-    "--font-size-4xl": "2.1875rem",
-    "--font-size-5xl": "2.625rem",
+    "--font-size-xs": "0.5625rem",
+    "--font-size-sm": "0.6875rem",
+    "--font-size-base": "0.8125rem",
+    "--font-size-lg": "1rem",
+    "--font-size-xl": "1.1875rem",
+    "--font-size-2xl": "1.375rem",
+    "--font-size-3xl": "1.6875rem",
+    "--font-size-4xl": "2rem",
+    "--font-size-5xl": "2.4375rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
     "--text-heading-1-weight": "var(--font-weight-semibold)",
     "--text-heading-1-leading": "1.25",
@@ -42,22 +42,22 @@ export const cuckooTheme = {
     "--text-heading-3-leading": "1.45",
     "--text-heading-4-size": "var(--font-size-base)",
     "--text-heading-4-weight": "var(--font-weight-semibold)",
-    "--text-heading-4-leading": "1.4286",
+    "--text-heading-4-leading": "1.5385",
     "--text-heading-5-size": "var(--font-size-sm)",
     "--text-heading-5-weight": "var(--font-weight-semibold)",
-    "--text-heading-5-leading": "1.6667",
+    "--text-heading-5-leading": "1.4545",
     "--text-heading-6-size": "var(--font-size-xs)",
     "--text-heading-6-weight": "var(--font-weight-semibold)",
-    "--text-heading-6-leading": "1.6",
+    "--text-heading-6-leading": "1.7778",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
     "--text-body-leading": "1.55",
     "--text-large-size": "var(--font-size-lg)",
     "--text-large-weight": "var(--font-weight-semibold)",
-    "--text-large-leading": "1.4118",
+    "--text-large-leading": "1.5",
     "--text-label-size": "var(--font-size-base)",
     "--text-label-weight": "var(--font-weight-medium)",
-    "--text-label-leading": "1.4286",
+    "--text-label-leading": "1.5385",
     "--text-code-size": "var(--font-size-sm)",
     "--text-code-weight": "var(--font-weight-normal)",
     "--text-code-leading": "1.6",
@@ -66,7 +66,7 @@ export const cuckooTheme = {
     "--text-supporting-leading": "1.6",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "1.2381",
+    "--text-display-1-leading": "1.2308",
     "--text-display-2-size": "var(--font-size-3xl)",
     "--text-display-2-weight": "var(--font-weight-semibold)",
     "--text-display-2-leading": "1.16",
@@ -392,27 +392,47 @@ export const cuckooTheme = {
     },
     "button": {
       "variant:destructive": {
-        "backgroundColor": "var(--color-error-muted)",
-        "color": "var(--color-on-error-muted)"
+        "backgroundColor": "transparent",
+        "color": "var(--color-text-accent)",
+        "borderColor": "var(--color-accent)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-width)"
       },
       "base": {
         "borderRadius": "var(--radius-element)",
         "fontWeight": "var(--font-weight-medium)",
+        "color": "var(--color-text-accent)",
+        "borderColor": "var(--color-accent)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-width)",
+        "backgroundColor": "transparent",
+        "backgroundImage": "none",
         "transitionProperty": "transform, background-color, color, border-color, box-shadow",
         "transitionDuration": "var(--cuckoo-motion-press)",
         "transitionTimingFunction": "var(--cuckoo-ease-out)",
+        ":hover": {
+          "backgroundColor": "var(--color-accent-muted)"
+        },
         ":active": {
           "transform": "scale(0.97)"
         }
       },
       "variant:primary": {
-        "boxShadow": "0 1px 2px var(--color-shadow)"
+        "boxShadow": "none",
+        "backgroundColor": "transparent",
+        "backgroundImage": "none"
       },
       "variant:secondary": {
-        "borderColor": "var(--color-border-emphasized)",
+        "borderColor": "var(--color-accent)",
         "borderStyle": "solid",
         "borderWidth": "var(--border-width)",
-        "backgroundColor": "var(--color-background-surface)"
+        "backgroundColor": "transparent"
+      },
+      "variant:ghost": {
+        "borderColor": "var(--color-accent)",
+        "borderStyle": "solid",
+        "borderWidth": "var(--border-width)",
+        "backgroundColor": "transparent"
       }
     },
     "badge": {
@@ -695,7 +715,7 @@ export const cuckooTheme = {
         "value": {
           "typography": {
             "scale": {
-              "base": 14,
+              "base": 13,
               "ratio": 1.18
             }
           },
@@ -709,7 +729,7 @@ export const cuckooTheme = {
   __axes: {
     "typography": {
       "scale": {
-        "base": 14,
+        "base": 13,
         "ratio": 1.2
       },
       "body": {

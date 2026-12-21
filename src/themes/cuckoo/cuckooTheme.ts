@@ -34,8 +34,8 @@ export const cuckooTheme = defineTheme({
   name: 'cuckoo',
   // Figtree 仅含拉丁字形，中文回退到系统 UI 字体。字体文件在 src/themes/cuckoo/ 本地自托管。
   typography: {
-    // 整体字号比 neutral 基准略小一档：管理页信息密度高，14px 正文读起来更紧凑。
-    scale: { base: 14, ratio: 1.2 },
+    // 整体字号比 neutral 基准略小一档：管理页信息密度高，13px 正文读起来更紧凑。
+    scale: { base: 13, ratio: 1.2 },
     body: { family: 'Cuckoo Figtree', fallbacks: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' },
     heading: { weight: 'semibold', weights: { 1: 'semibold', 2: 'semibold', 3: 'semibold' } },
     code: { family: 'ui-monospace', fallbacks: '"SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace' },
@@ -144,17 +144,27 @@ export const cuckooTheme = defineTheme({
       selected: { backgroundColor: 'var(--color-accent-muted)', color: 'var(--color-text-accent)', fontWeight: 'var(--font-weight-semibold)' },
     },
     section: { base: { borderColor: 'var(--color-border)', borderStyle: 'solid', borderWidth: 'var(--border-width)', borderRadius: 'var(--radius-container)' }, 'variant:muted': { backgroundColor: 'var(--color-background-muted)' } },
+    // 按钮统一走「线框」：透明底 + 主色（梅子）描边与文字，不用实心/黑色。
     button: {
       base: {
         borderRadius: 'var(--radius-element)',
         fontWeight: 'var(--font-weight-medium)',
+        color: 'var(--color-text-accent)',
+        borderColor: 'var(--color-accent)',
+        borderStyle: 'solid',
+        borderWidth: 'var(--border-width)',
+        backgroundColor: 'transparent',
+        backgroundImage: 'none',
         transitionProperty: 'transform, background-color, color, border-color, box-shadow',
         transitionDuration: 'var(--cuckoo-motion-press)',
         transitionTimingFunction: 'var(--cuckoo-ease-out)',
+        ':hover': { backgroundColor: 'var(--color-accent-muted)' },
         ':active': { transform: 'scale(0.97)' },
       },
-      'variant:primary': { boxShadow: '0 1px 2px var(--color-shadow)' },
-      'variant:secondary': { borderColor: 'var(--color-border-emphasized)', borderStyle: 'solid', borderWidth: 'var(--border-width)', backgroundColor: 'var(--color-background-surface)' },
+      'variant:primary': { boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none' },
+      'variant:secondary': { borderColor: 'var(--color-accent)', borderStyle: 'solid', borderWidth: 'var(--border-width)', backgroundColor: 'transparent' },
+      'variant:ghost': { borderColor: 'var(--color-accent)', borderStyle: 'solid', borderWidth: 'var(--border-width)', backgroundColor: 'transparent' },
+      'variant:destructive': { borderColor: 'var(--color-accent)', borderStyle: 'solid', borderWidth: 'var(--border-width)', backgroundColor: 'transparent', color: 'var(--color-text-accent)' },
     },
     'clickable-card': {
       base: {
@@ -189,7 +199,7 @@ export const cuckooTheme = defineTheme({
       {
         when: { width: { below: 'md' } },
         value: {
-          typography: { scale: { base: 14, ratio: 1.18 } },
+          typography: { scale: { base: 13, ratio: 1.18 } },
           tokens: { '--text-display-2-size': 'var(--font-size-2xl)' },
         },
       },

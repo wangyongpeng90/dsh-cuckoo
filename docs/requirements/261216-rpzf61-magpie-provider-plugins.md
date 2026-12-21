@@ -274,3 +274,10 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 实测：用 cuckoo-magpie-workbuddy-ai 的 deepseek-v4.1-flash 发一条消息 → 账本写入 164/50 与 30202/15 两行 → usage 出现 `deepseek-v4.1-flash token（估算）` 30k / ~100M · 已用 0% · 24 小时后重置。
 - 注意：DSH 主会话一直用的是 gateway 的 `magpie` provider（模型 id `workbuddy-ai/deepseek-v4.1-flash`），不是 cuckoo-magpie-* 路由 → 那些请求不会进我们的账本。要触发这个窗口，要用「WorkBuddy AI · wangyongpeng90」分组下的模型（data-provider-id=cuckoo-magpie-workbuddy-ai）。测试时曾把主会话切到 cuckoo 路由（compaction 失败）→ 已把主会话切回原 gateway 模型 + 推理等级 Max。
 
+### 预估窗口改用 magpie 同一份账本（2026-12-21）
+
+- 之前写自己的 `~/.dsh/cuckoo/magpie/usage.jsonl`（插件 cwd 优先读它）→ 只看到 cuckoo 路由的账号 wangyongpeng90 的行（500k）；magpie 程序读的是它自己的 `~/.config/magpie/usage.jsonl`（wangtunan90 有 16.2M 的行）→ 所以 magpie 有预估、我们这边 wangtunan90 没有。
+- 这个窗口是「用时才算」的：每次 auth.usage 读账本，freeWindowOf 现算（24h 滚动、cap 1e8、in+cache_read+out 求和）；账本里该账号（providerAccount = accountId）有 24h 内的 200 行才会出现。
+- 改：删掉自己的 usage.jsonl（备份在 tmp），ledger.js 改为 append 到 `~/.config/magpie/usage.jsonl`（magpie 自己的账本）。插件 cwd 没有账本后会读到 ~/.config/magpie 的。
+- 结果：wangtunan90 现在有 deepseek-v4.1-flash token（估算）22.3M / ~100M · 已用 22% · 23 小时后重置（和 magpie 程序一致，随使用增长）；wangyongpeng90 没了这个窗口（magpie 也没有）。DSH 走 cuckoo 路由的用量也会 append 到这份共享账本（写当前时间，保持时间顺序）。
+

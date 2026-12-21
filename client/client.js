@@ -99957,6 +99957,19 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setAutoBusy("");
     }
   };
+  const setRouting = async (providerId, routing) => {
+    setBusy("routing:" + providerId);
+    setError("");
+    try {
+      const out = await post("/cuckoo/magpie/routing", { provider: providerId, routing });
+      if (out && out.ok === false) setError(out.error || "\u4FDD\u5B58\u8D26\u53F7\u8DEF\u7531\u5931\u8D25");
+      await refreshStatus();
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setBusy("");
+    }
+  };
   const pollLogin = (session) => {
     stopPolling();
     let count2 = 0;
@@ -100501,6 +100514,25 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               }
             ) : null
           ] }),
+          pdAccounts.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: "\u8D26\u53F7\u8DEF\u7531" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+              Selector,
+              {
+                label: "\u8D26\u53F7\u8DEF\u7531",
+                isLabelHidden: true,
+                size: "sm",
+                variant: "secondary",
+                value: prov.routing === "rotate" ? "rotate" : "order",
+                onChange: (value) => void setRouting(pd.id, value === "rotate" ? "rotate" : "order"),
+                options: [
+                  { value: "order", label: "\u6309\u987A\u5E8F\uFF08\u9ED8\u8BA4\uFF09" },
+                  { value: "rotate", label: "\u8F6E\u8BE2\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7" }
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: prov.routing === "rotate" ? "\u8F6E\u8BE2\u4E2D\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\uFF0C\u540C\u4E00\u8F6E\u7684\u5DE5\u5177\u8C03\u7528\u7559\u5728\u540C\u4E00\u8D26\u53F7\uFF1B429 / 5xx \u4F1A\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" : "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u5404\u662F\u4E00\u6761\u8DEF\u7531\uFF0C\u5728\u6A21\u578B\u83DC\u5355\u91CC\u5206\u5F00\u9009\u3002" })
+          ] }) : null,
           pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" }) : null,
           pd.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null,
           !pd.loading && !pd.error && pd.data ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [

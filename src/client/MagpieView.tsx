@@ -476,6 +476,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     finally { setAutoBusy(''); }
   };
 
+  const setRouting = async (providerId: string, routing: string) => {
+    setBusy('routing:' + providerId); setError('');
+    try {
+      const out = await post('/cuckoo/magpie/routing', { provider: providerId, routing });
+      if (out && out.ok === false) setError(out.error || '保存账号路由失败');
+      await refreshStatus();
+    } catch (e) { setError(message(e)); }
+    finally { setBusy(''); }
+  };
+
   const pollLogin = (session: string) => {
     stopPolling();
     let count = 0;
@@ -981,6 +991,28 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   />
                 ) : null}
               </HStack>
+              {pdAccounts.length > 1 ? (
+                <HStack gap={2} vAlign="center" wrap="wrap">
+                  <Text weight="medium">账号路由</Text>
+                  <Selector
+                    label="账号路由"
+                    isLabelHidden
+                    size="sm"
+                    variant="secondary"
+                    value={prov.routing === 'rotate' ? 'rotate' : 'order'}
+                    onChange={(value: string) => void setRouting(pd.id, value === 'rotate' ? 'rotate' : 'order')}
+                    options={[
+                      { value: 'order', label: '按顺序（默认）' },
+                      { value: 'rotate', label: '轮询：每条消息换下一个账号' },
+                    ]}
+                  />
+                  <Text type="supporting" color="secondary">
+                    {prov.routing === 'rotate'
+                      ? '轮询中：每条消息换下一个账号，同一轮的工具调用留在同一账号；429 / 5xx 会换下一个账号重试。'
+                      : '按顺序：每个账号各是一条路由，在模型菜单里分开选。'}
+                  </Text>
+                </HStack>
+              ) : null}
               {pd.loading ? <Text type="supporting" color="secondary">正在读取用量…</Text> : null}
               {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
               {!pd.loading && !pd.error && pd.data ? (

@@ -342,3 +342,12 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 - 按钮 hover 底色从 accent-muted 改成 --color-overlay-hover（浅色 #0536590C ≈ rgba(5,54,89,0.047)，深色 #FFFFFF0C）；文字仍主色。
 
+### 账号轮询（In turn）+ 失败换号（2026-12-21）
+
+- 背景：magpie 的路由策略（plugins/rotation → routes.Builtin）：rotate = In turn（每条消息换下一个账号，工具调用留在同一账号），order = In order（默认）。我们原来每个账号一条 DSH 路由、固定账号，无轮询无 failover。
+- 新增 prefs.routing（provider → 'rotate'；缺省 order），POST /cuckoo/magpie/routing 设置。
+- rebuild：routing=rotate 且账号 >1 → 合成一条路由 routeId=magpieRouteId(p.id, accounts[0])，name「… · 账号轮询」，带 accounts[] / routing:'rotate'，models = catalog ∩ selected；账号各自的 DSH 路由不再注册。
+- generate：rotating 时 pickRotatingAccount（turn 键 = sessionId + user 消息条数）；同一 turn 内同账号（tool loop）；purpose 辅助请求（如 session-title）走当前轮询账号、不占轮次；429/5xx → 换下一个账号重试（candidates = picked + 其余账号），成功后 noteRotatingAccount；429/5xx 账号 rest（能解析 resetAt 就用到那时，否则 60s），pick 时跳过 rest 的账号。
+- UI：provider 详情弹窗加「账号路由」Selector：按顺序（默认）/ 轮询。
+- 测试：单测 pickRotatingAccount（A,A,B,C,A,B,A,B,C,C）；实际会话 hi → 429(workbuddy-ai) → 429(4ga93v) → 200(vq7yqy)，之后因 rest 直接走 vq7yqy（临时日志确认 pickFrom 从 3 个降到 [vq7yqy]）。当前已切到 rotate（详情弹窗里可切回按顺序）。
+

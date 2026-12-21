@@ -9,25 +9,28 @@
 import { defineTheme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 
-// 浅色 / 深色成对给出。正文、次要文字、主按钮与强调色文字均 ≥ 4.5:1。
-const INK_LIGHT = '#201926';
-const INK_DARK = '#F5F0F7';
-const PAPER_LIGHT = '#F5F2F8';
-const PAPER_DARK = '#151217';
+// 浅色 / 深色成对给出，跟 DSH 宿主同一套钢蓝色系：主色 #0064E0、浅蓝灰底 #F1F4F7、正文 #0A1317。
+// 正文、次要文字、强调色文字均 ≥ 4.5:1。
+const INK_LIGHT = '#0A1317';
+const INK_DARK = '#DFE2E5';
+const PAPER_LIGHT = '#F1F4F7';
+const PAPER_DARK = '#111112';
 const SURFACE_LIGHT = '#FFFFFF';
-const SURFACE_DARK = '#211B29';
-const MUTED_LIGHT = '#EFE9F3';
-const MUTED_DARK = '#2A2233';
-const MUTED_TEXT_LIGHT = '#5F5568';
-const MUTED_TEXT_DARK = '#C0B4CA';
-const PLUM_LIGHT = '#74395B';
-const PLUM_DARK = '#D5A3C1';
-const ON_PLUM_LIGHT = '#FFFFFF';
-const ON_PLUM_DARK = '#24121F';
-const PLUM_TINT_LIGHT = '#F4E4EE';
-const PLUM_TINT_DARK = '#3C2938';
-const LINE_LIGHT = '#E2D9E8';
-const LINE_DARK = '#392F45';
+const SURFACE_DARK = '#1F1F22';
+const MUTED_LIGHT = '#0536590C';
+const MUTED_DARK = '#1111127F';
+const MUTED_TEXT_LIGHT = '#445564';
+const MUTED_TEXT_DARK = '#B0B5BB';
+const ACCENT_LIGHT = '#0064E0';
+const ACCENT_DARK = '#3E9EFB';
+const ACCENT_FILL_DARK = '#0171E3';
+const ACCENT_ICON_DARK = '#2694FE';
+const ON_ACCENT_LIGHT = '#FFFFFF';
+const ON_ACCENT_DARK = '#FFFFFF';
+const ACCENT_TINT_LIGHT = '#0082FB33';
+const ACCENT_TINT_DARK = '#0082FB3F';
+const LINE_LIGHT = '#05365919';
+const LINE_DARK = '#F2F4F619';
 
 export const cuckooTheme = defineTheme({
   extends: neutralTheme,
@@ -50,22 +53,22 @@ export const cuckooTheme = defineTheme({
     '--color-background-muted': [MUTED_LIGHT, MUTED_DARK],
     '--color-text-primary': [INK_LIGHT, INK_DARK],
     '--color-text-secondary': [MUTED_TEXT_LIGHT, MUTED_TEXT_DARK],
-    '--color-text-accent': [PLUM_LIGHT, PLUM_DARK],
+    '--color-text-accent': [ACCENT_LIGHT, ACCENT_DARK],
     '--color-icon-primary': [INK_LIGHT, INK_DARK],
     '--color-icon-secondary': [MUTED_TEXT_LIGHT, MUTED_TEXT_DARK],
-    '--color-icon-accent': [PLUM_LIGHT, PLUM_DARK],
-    '--color-accent': [PLUM_LIGHT, PLUM_DARK],
-    '--color-on-accent': [ON_PLUM_LIGHT, ON_PLUM_DARK],
-    '--color-accent-muted': [PLUM_TINT_LIGHT, PLUM_TINT_DARK],
+    '--color-icon-accent': [ACCENT_LIGHT, ACCENT_ICON_DARK],
+    '--color-accent': [ACCENT_LIGHT, ACCENT_FILL_DARK],
+    '--color-on-accent': [ON_ACCENT_LIGHT, ON_ACCENT_DARK],
+    '--color-accent-muted': [ACCENT_TINT_LIGHT, ACCENT_TINT_DARK],
     '--color-border': [LINE_LIGHT, LINE_DARK],
-    '--color-border-emphasized': ['#CFC2D9', '#514163'],
-    '--color-border-control': ['#86758F', '#9786A6'],
-    '--color-neutral': ['#2019260A', '#F5F0F70D'],
-    '--color-tint-hover': ['#74395B', '#D5A3C1'],
-    '--color-overlay-hover': ['#74395B0D', '#D5A3C10F'],
-    '--color-overlay-pressed': ['#74395B1A', '#D5A3C11A'],
-    '--color-overlay': ['#20192666', '#0B0810B3'],
-    '--focus-outline-color': [PLUM_LIGHT, PLUM_DARK],
+    '--color-border-emphasized': ['#CCD3DB', '#494D53'],
+    '--color-border-control': ['#878D95', '#666A70'],
+    '--color-neutral': ['rgba(5, 54, 89, 0.1)', 'rgba(223, 226, 229, 0.2)'],
+    '--color-tint-hover': ['#0A1317', '#FFFFFF'],
+    '--color-overlay-hover': ['#0536590C', '#FFFFFF0C'],
+    '--color-overlay-pressed': ['#05365919', '#FFFFFF19'],
+    '--color-overlay': ['#01122866', '#11111299'],
+    '--focus-outline-color': [ACCENT_LIGHT, ACCENT_ICON_DARK],
     '--font-family-body': 'Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
     '--font-family-heading': 'Cuckoo Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif',
     '--font-family-code': 'ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
@@ -99,17 +102,17 @@ export const cuckooTheme = defineTheme({
     '--size-element-md': '2.25rem',
     '--size-element-lg': '2.5rem',
     // 浮层阴影用主题色，而不是中性黑。
-    '--shadow-low': '0 1px 2px light-dark(rgb(32 25 38 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(32 25 38 / 5%), rgb(0 0 0 / 30%))',
-    '--shadow-med': '0 2px 6px light-dark(rgb(32 25 38 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(32 25 38 / 12%), rgb(0 0 0 / 45%))',
-    '--shadow-high': '0 4px 10px light-dark(rgb(32 25 38 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(32 25 38 / 16%), rgb(0 0 0 / 60%))',
+    '--shadow-low': '0 1px 2px light-dark(rgb(5 54 89 / 6%), rgb(0 0 0 / 35%)), 0 2px 6px light-dark(rgb(5 54 89 / 5%), rgb(0 0 0 / 30%))',
+    '--shadow-med': '0 2px 6px light-dark(rgb(5 54 89 / 8%), rgb(0 0 0 / 40%)), 0 12px 28px light-dark(rgb(5 54 89 / 12%), rgb(0 0 0 / 45%))',
+    '--shadow-high': '0 4px 10px light-dark(rgb(5 54 89 / 10%), rgb(0 0 0 / 50%)), 0 24px 48px light-dark(rgb(5 54 89 / 16%), rgb(0 0 0 / 60%))',
   },
   // 管理页专用的主题局部变量；只在本主题作用域生效。
   localTokens: {
-    '--cuckoo-line-subtle': ['#ECE5F1', '#2E2638'],
-    '--cuckoo-plum-soft': [PLUM_TINT_LIGHT, PLUM_TINT_DARK],
-    '--cuckoo-on-plum-soft': [PLUM_LIGHT, '#EDBFD8'],
-    '--cuckoo-surface-raised': ['#FFFFFF', '#261F30'],
-    '--cuckoo-wash': ['#F9F6FB', '#1B1620'],
+    '--cuckoo-line-subtle': ['#E6ECF2', '#2B2D31'],
+    '--cuckoo-plum-soft': [ACCENT_TINT_LIGHT, ACCENT_TINT_DARK],
+    '--cuckoo-on-plum-soft': [ACCENT_LIGHT, ACCENT_DARK],
+    '--cuckoo-surface-raised': ['#FFFFFF', '#28292C'],
+    '--cuckoo-wash': ['#F9FAFB', '#17181B'],
     '--cuckoo-motion-press': '140ms',
     '--cuckoo-motion-hover': '160ms',
     '--cuckoo-ease-out': 'cubic-bezier(0.23, 1, 0.32, 1)',
@@ -126,8 +129,8 @@ export const cuckooTheme = defineTheme({
     '--cuckoo-mark-bohrium-fg': ['#234B86', '#BBD7FF'],
     '--cuckoo-mark-sensenova-bg': ['#FBE8D7', '#42291B'],
     '--cuckoo-mark-sensenova-fg': ['#86401A', '#FFC89F'],
-    '--cuckoo-mark-plum-bg': [PLUM_TINT_LIGHT, PLUM_TINT_DARK],
-    '--cuckoo-mark-plum-fg': [PLUM_LIGHT, '#EDBFD8'],
+    '--cuckoo-mark-plum-bg': [ACCENT_TINT_LIGHT, ACCENT_TINT_DARK],
+    '--cuckoo-mark-plum-fg': [ACCENT_LIGHT, ACCENT_DARK],
   },
   components: {
     'app-shell': { base: { backgroundColor: 'var(--color-background-body)' } },
@@ -144,7 +147,7 @@ export const cuckooTheme = defineTheme({
       selected: { backgroundColor: 'var(--color-accent-muted)', color: 'var(--color-text-accent)', fontWeight: 'var(--font-weight-semibold)' },
     },
     section: { base: { borderColor: 'var(--color-border)', borderStyle: 'solid', borderWidth: 'var(--border-width)', borderRadius: 'var(--radius-container)' }, 'variant:muted': { backgroundColor: 'var(--color-background-muted)' } },
-    // 按钮统一：无边框、透明底 + 主色（梅子）文字，hover 给 accent-muted 底，不用实心/黑色。
+    // 按钮统一：无边框、透明底 + 主色（DSH 蓝）文字，hover 给 accent-muted 底，不用实心/黑色。
     button: {
       base: {
         borderRadius: 'var(--radius-element)',

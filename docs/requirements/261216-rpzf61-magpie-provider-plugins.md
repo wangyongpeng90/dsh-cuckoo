@@ -317,3 +317,19 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 - 按用户要求，按钮统一去掉边框（borderWidth 0 / borderStyle none），保留主色文字、透明底、hover accent-muted 底；四个 variant 都一样。
 
+### 配色改成跟 DSH 宿主一致（2026-12-21）
+
+- 用户不喜欢梅子/酒红 → 换成 DSH 宿主同一套钢蓝色系（从 DSH 页面 :root 的 color token 取样）：
+  - accent #0064E0（浅）/ #3E9EFB（深，文字）；--color-accent 深色 #0171E3；icon-accent 深 #2694FE
+  - accent-muted #0082FB33 / #0082FB3F
+  - 文字 #0A1317 / #DFE2E5；次要 #445564 / #B0B5BB
+  - body #F1F4F7 / #111112；surface #FFFFFF / #1F1F22；popover #FFFFFF / #28292C
+  - muted #0536590C / #1111127F
+  - border #05365919 / #F2F4F619；emphasized #CCD3DB / #494D53；control #878D95 / #666A70
+  - overlay-hover #0536590C / #FFFFFF0C；overlay-pressed #05365919 / #FFFFFF19；overlay #01122866 / #11111299
+  - wash #F9FAFB（DSH 侧栏取样）/ #17181B
+  - 阴影从紫调改蓝灰调（rgb(5 54 89 / ...)）
+  - --cuckoo-on-plum-soft → #0064E0 / #3E9EFB；mark-plum-* 用 accent 系；名字里带 plum 的 token 保留，避免大改
+- 对比度（on surface）：浅色 文字 17.01 / 次要 7.69 / accent 5.39；深色 14.51 / 7.96 / 5.86。
+- 浅/深色、已安装页、provider 详情弹窗都看过。
+

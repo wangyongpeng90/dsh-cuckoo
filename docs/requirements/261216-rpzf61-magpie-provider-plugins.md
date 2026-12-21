@@ -351,3 +351,16 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - UI：provider 详情弹窗加「账号路由」Selector：按顺序（默认）/ 轮询。
 - 测试：单测 pickRotatingAccount（A,A,B,C,A,B,A,B,C,C）；实际会话 hi → 429(workbuddy-ai) → 429(4ga93v) → 200(vq7yqy)，之后因 rest 直接走 vq7yqy（临时日志确认 pickFrom 从 3 个降到 [vq7yqy]）。当前已切到 rotate（详情弹窗里可切回按顺序）。
 
+### 轮询改成 magpie 的 In turn 语义 + 热重载竞态（2026-12-21 晚）
+
+- 上一版写错了：用「sessionId + user 消息条数」当 turn 键做全局计数。user 消息条数把注入的 system-reminder（time-context 每 step 一条）也算进去 → 同一轮里 step 的 reminder 会让 userCount 变 → 轮换跑到一半就换账号。
+- 读 magpie 源码（internal/gateway/affinity.go 的 affine / after / leastHeld / turnOf；internal/routes/strategies.go 的 Rotate）：In turn 是「跟着对话走」的，不是全局计数：
+  - turnOf(messages) 算 turn（只有真用户说的才开新 turn）和 within（工具结果回来 = mid-turn）；
+  - within → 留在上一个回答的账号（why=turn）；
+  - 新一轮 → after(cs,pl,at)：上一个回答账号后面的下一个（绕回，跳过 resting）；
+  - 新会话 → leastHeld：选当前「占着会话最少」的账号；
+  - resting 账号跳过。
+- 改：service.js 用 sticks（providerId → sessionId → {account,at}）+ turnInfoOf(options)（source.kind === 'user' 的 user 消息才 turn++；assistant 之后还没新用户消息 → within；role tool → within）；pickRotatingAccount 按上面规则；noteRotatingAccount 成功时记 stick（purpose 的 aux 不记、走 currentRotatingAccount）。
+- 另修了 hot reload 竞态：rebuild 在 await 模型列表期间被 dispose 后还会继续 → 用旧 closure 注册 adapter（getMagpieService() 返回 null →「Magpie 插件服务未启动」；之后的 reload 报 already registered）。加了 this.disposed 检查（refresh 各 await 后、rebuild 循环后）；catch already registered 时把我们的 ids 从 llm.adapters 删掉再注册一次。
+- 验证：单测（A,A,B,C,A,B）；真实请求日志 turn=1 within=false；adapter 恢复后请求能到上游（当前 3 个账号都 429，resetAt 明天 11:15）。
+

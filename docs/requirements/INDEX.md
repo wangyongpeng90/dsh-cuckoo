@@ -10,5 +10,5 @@
 | 261214-07jqi1 | 上下文被 capy 压缩后重新注入完整系统提示词 | done | main |
 | 261214-wf5j6r | 引入需求建档与注释规范 | active | main |
 | 261214-cleyon | 积分模型：商汤账号接入与模型列表 | done | feat/261214-cleyon-jifen-models |
-| 261216-rpzf61 | 兼容 magpie 社区反代 provider 插件（Magpie 插件页） | active | feat/261216-rpzf61-magpie-provider-plugins |
+| 261216-rpzf61 | 兼容 magpie 社区反代 provider 插件（Magpie 插件页） | done | feat/261216-rpzf61-magpie-provider-plugins |
 | 261217-8vbb17 | 管理页视觉与交互刷新（cuckoo 主题） | active | feat/261217-8vbb17-ui-refresh |

@@ -2,10 +2,10 @@
 id: 261216-rpzf61
 type: feat
 title: 兼容 magpie 社区反代 provider 插件（Magpie 插件页）
-status: active
+status: done
 branch: feat/261216-rpzf61-magpie-provider-plugins
 created: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-21
 ---
 
 ## 背景
@@ -394,4 +394,6 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 ### 菜单改名（2026-12-21 13:4x）
 
 - 折叠组名 capy免费模型 → 客户端免费模型；子菜单 免费模型 → capy 免费模型（页面标题同）。其余不变。
+
+发布：0.0.14
 

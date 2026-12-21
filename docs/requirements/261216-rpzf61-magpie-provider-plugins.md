@@ -397,3 +397,10 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 发布：0.0.14
 
+### 429 全账号限流时的换号补全（2026-12-21 15:20）
+
+- 用户报：用 cuckoo-magpie 模型收到 429，觉得没有自动换号。
+- 查 session 事件 + rests.json：15:13:53 2zox34 → 15:13:55 4ga93v → 15:13:57 vq7yqy 都是 429（换号确实发生了，3 个都 429）；第 4 个 workbuddy-ai 因为在休息（16:34:38 恢复）没进候选。4 个账号现在全部 429。
+- 改：service.rotatingCandidates(route, picked) —— picked → 可用池其它 → 还在休息的账号（按恢复时间早的在前），全 429 时也把每个账号都试过；generate 收集 attempts，全部失败时抛聚合错误「所有 Magpie 账号都被限流（429），已自动依次尝试 N 个账号：…各自恢复时间… 最早 … 恢复」+ 最后一次上游原文。
+- 实测：新会话发 hi → workbuddy-ai → 2zox34 → 4ga93v → vq7yqy 依次 4 次 429 → 聚合错误正确显示。
+

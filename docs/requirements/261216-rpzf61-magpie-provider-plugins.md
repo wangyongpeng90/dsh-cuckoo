@@ -399,6 +399,14 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 ### 429 全账号限流时的换号补全（2026-12-21 15:20）
 
+### 对话头部左侧的 magpie 账号卡片（2026-12-21 17:1x）
+
+- 用户：当前 DSH 对话用我们 magpie 订阅模型时，在对话左侧显示当前账号 + 额度 + 状态。
+- 后端：generate 一进来就 noteSessionUse（sessionId → provider），成功后 noteServingAccount（→ 实际回答账号）；serving.json 落盘；accountUsage(provider, account) 60s 缓存；sessionAccount(sessionId) 返回 provider/账号/额度 windows/rest 状态；路由 GET /cuckoo/magpie/session-account?session=…
+- 前端：src/client/MagpieAccountBadge.tsx，注册到 conversation.session.header.actions（order 50，PTC 模式旁边）→「● wangyongpeng90 · 61k / ~100M · 正常」，title 里有套餐和各额度窗口，15s 轮询；会话没用过 magpie 路由时返回 found:false → 不显示。
+- 修：noteServingAccount 只加了调用没加方法 → service.noteServingAccount is not a function（已补）；rebuild 时 llm 未就绪会重试 5 次（热重载后 NO_ADAPTER）。
+- 实测：新会话用 cuckoo-magpie-workbuddy-ai 发消息 → 头部出现账号卡片；其他会话不显示。
+
 - 用户报：用 cuckoo-magpie 模型收到 429，觉得没有自动换号。
 - 查 session 事件 + rests.json：15:13:53 2zox34 → 15:13:55 4ga93v → 15:13:57 vq7yqy 都是 429（换号确实发生了，3 个都 429）；第 4 个 workbuddy-ai 因为在休息（16:34:38 恢复）没进候选。4 个账号现在全部 429。
 - 改：service.rotatingCandidates(route, picked) —— picked → 可用池其它 → 还在休息的账号（按恢复时间早的在前），全 429 时也把每个账号都试过；generate 收集 attempts，全部失败时抛聚合错误「所有 Magpie 账号都被限流（429），已自动依次尝试 N 个账号：…各自恢复时间… 最早 … 恢复」+ 最后一次上游原文。

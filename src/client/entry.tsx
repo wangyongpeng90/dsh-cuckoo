@@ -10,6 +10,7 @@ import { cuckooFontCss } from '../themes/cuckoo/fonts.generated';
 import cuckooLayoutCss from './cuckoo.css';
 import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
+import MagpieAccountBadge from './MagpieAccountBadge';
 
 const PANEL_ID = 'cuckoo';
 const STYLE_ID = 'cuckoo-astryx';
@@ -58,4 +59,10 @@ export function apply(ctx: any) {
     name: 'sidebar.panellist', id: PANEL_ID, order: 20,
     label: () => 'cuckoo 管理',
   }, CuckooIcon));
+  // 对话头部左侧的 magpie 账号卡片：只有当前会话用过 magpie 路由时才显示（数据来自 /cuckoo/magpie/session-account）。
+  ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
+    name: 'conversation.session.header.actions',
+    id: 'cuckoo-magpie-account',
+    order: 50,
+  }, MagpieAccountBadge));
 }

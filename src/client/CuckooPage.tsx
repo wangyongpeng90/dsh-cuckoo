@@ -120,14 +120,14 @@ const BOHRIUM_STEPS = [
 type ViewId = 'prompts' | 'free' | 'api' | 'jifen' | 'about' | 'magpie';
 
 const VIEWS: Array<{ id: ViewId; label: string; icon: SvgIcon; selectedIcon: SvgIcon }> = [
-  { id: 'free', label: 'capy免费模型', icon: BoltIcon, selectedIcon: BoltSolid },
+  { id: 'free', label: 'capy 免费模型', icon: BoltIcon, selectedIcon: BoltSolid },
   { id: 'magpie', label: 'Magpie 插件', icon: PuzzlePieceIcon, selectedIcon: PuzzlePieceSolid },
   { id: 'about', label: '关于 / 更新', icon: InformationCircleIcon, selectedIcon: InformationCircleSolid },
 ];
 
-/** capy免费模型 折叠组里的子视图：免费模型 / 系统提示词设置 / cuko api。 */
+/** 客户端免费模型 折叠组里的子视图：capy 免费模型 / 系统提示词设置 / cuko api。 */
 const CAPY_VIEWS: Array<{ id: ViewId; label: string }> = [
-  { id: 'free', label: '免费模型' },
+  { id: 'free', label: 'capy 免费模型' },
   { id: 'prompts', label: '系统提示词设置' },
   { id: 'api', label: 'cuko api' },
 ];
@@ -142,7 +142,7 @@ const VIEW_COPY: Record<ViewId, { title: string; description: string }> = {
     description: '管理发给 capy / 网关的系统指令与上下文段，改动在新建会话时生效。',
   },
   free: {
-    title: 'capy免费模型',
+    title: 'capy 免费模型',
     description: '用 capy 账号换取免费模型额度，并在这里管理出口与代理。',
   },
   magpie: {
@@ -390,7 +390,7 @@ export default function CuckooPage() {
         >
           <SideNavSection title="设置" isHeaderHidden>
             <SideNavItem
-              label="capy免费模型"
+              label="客户端免费模型"
               icon={<Icon icon={BoltIcon} />}
               selectedIcon={<Icon icon={BoltSolid} />}
               isSelected={capyView && !capyOpen}

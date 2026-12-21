@@ -391,3 +391,7 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 关于 / 更新：加 QQ 群 Section（docs/assets/qq-group.jpg，群号 250383183），esbuild 加 .jpg dataurl loader 内嵌进 client.js；新增 .cuckoo-qq-qr 样式。
 - 验证：浅/深色截图；三个子菜单都能切到对应视图。
 
+### 菜单改名（2026-12-21 13:4x）
+
+- 折叠组名 capy免费模型 → 客户端免费模型；子菜单 免费模型 → capy 免费模型（页面标题同）。其余不变。
+

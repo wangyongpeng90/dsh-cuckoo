@@ -100832,12 +100832,12 @@ var BOHRIUM_STEPS = [
   "\u6BCF\u65E5\u9886\u79EF\u5206\uFF1A\u5149\u5B50\u6309\u5929\u9886\u53D6\uFF0C\u9886\u5B8C\u540E\u56DE\u5230 DSH \u4F7F\u7528\u6A21\u578B\u3002"
 ];
 var VIEWS = [
-  { id: "free", label: "capy\u514D\u8D39\u6A21\u578B", icon: BoltIcon_default, selectedIcon: BoltIcon_default2 },
+  { id: "free", label: "capy \u514D\u8D39\u6A21\u578B", icon: BoltIcon_default, selectedIcon: BoltIcon_default2 },
   { id: "magpie", label: "Magpie \u63D2\u4EF6", icon: PuzzlePieceIcon_default, selectedIcon: PuzzlePieceIcon_default2 },
   { id: "about", label: "\u5173\u4E8E / \u66F4\u65B0", icon: InformationCircleIcon_default, selectedIcon: InformationCircleIcon_default2 }
 ];
 var CAPY_VIEWS = [
-  { id: "free", label: "\u514D\u8D39\u6A21\u578B" },
+  { id: "free", label: "capy \u514D\u8D39\u6A21\u578B" },
   { id: "prompts", label: "\u7CFB\u7EDF\u63D0\u793A\u8BCD\u8BBE\u7F6E" },
   { id: "api", label: "cuko api" }
 ];
@@ -100851,7 +100851,7 @@ var VIEW_COPY = {
     description: "\u7BA1\u7406\u53D1\u7ED9 capy / \u7F51\u5173\u7684\u7CFB\u7EDF\u6307\u4EE4\u4E0E\u4E0A\u4E0B\u6587\u6BB5\uFF0C\u6539\u52A8\u5728\u65B0\u5EFA\u4F1A\u8BDD\u65F6\u751F\u6548\u3002"
   },
   free: {
-    title: "capy\u514D\u8D39\u6A21\u578B",
+    title: "capy \u514D\u8D39\u6A21\u578B",
     description: "\u7528 capy \u8D26\u53F7\u6362\u53D6\u514D\u8D39\u6A21\u578B\u989D\u5EA6\uFF0C\u5E76\u5728\u8FD9\u91CC\u7BA1\u7406\u51FA\u53E3\u4E0E\u4EE3\u7406\u3002"
   },
   magpie: {
@@ -101115,7 +101115,7 @@ function CuckooPage() {
             /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
               SideNavItem,
               {
-                label: "capy\u514D\u8D39\u6A21\u578B",
+                label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B",
                 icon: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Icon2, { icon: BoltIcon_default }),
                 selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Icon2, { icon: BoltIcon_default2 }),
                 isSelected: capyView && !capyOpen,

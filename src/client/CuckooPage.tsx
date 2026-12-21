@@ -388,7 +388,7 @@ export default function CuckooPage() {
                 label={item.label}
                 icon={<Icon icon={item.icon} />}
                 selectedIcon={<Icon icon={item.selectedIcon} />}
-                isSelected={view === 'magpie'}
+                isSelected={view === 'magpie' && !magpieOpen}
                 collapsible={{ isCollapsed: !magpieOpen, onCollapsedChange: (collapsed: boolean) => setMagpieOpen(!collapsed) }}
               >
                 <SideNavItem

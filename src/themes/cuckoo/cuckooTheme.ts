@@ -163,10 +163,10 @@ export const cuckooTheme = defineTheme({
         ':hover': { backgroundColor: 'var(--color-accent-muted)' },
         ':active': { transform: 'scale(0.97)' },
       },
-      'variant:primary': { boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none', borderWidth: '0' },
-      'variant:secondary': { backgroundColor: 'transparent', borderWidth: '0' },
-      'variant:ghost': { backgroundColor: 'transparent', borderWidth: '0' },
-      'variant:destructive': { backgroundColor: 'transparent', color: 'var(--color-text-accent)', borderWidth: '0' },
+      'variant:primary': { boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
+      'variant:secondary': { backgroundColor: 'transparent', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
+      'variant:ghost': { backgroundColor: 'transparent', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
+      'variant:destructive': { backgroundColor: 'transparent', color: 'var(--color-text-accent)', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
     },
     'clickable-card': {
       base: {

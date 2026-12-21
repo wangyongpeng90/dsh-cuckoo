@@ -333,3 +333,8 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 对比度（on surface）：浅色 文字 17.01 / 次要 7.69 / accent 5.39；深色 14.51 / 7.96 / 5.86。
 - 浅/深色、已安装页、provider 详情弹窗都看过。
 
+### 按钮 hover + 侧栏子菜单选中态（2026-12-21）
+
+- 之前 button 的 :hover 写在 base 里，但 variant 的 background-color: transparent 规则排在后面且同权重 → hover 不生效。现在把 ':hover' 加到 4 个 variant 块里（.astryx-button[data-variant="..."]:hover，权重更高）→ hover 背景 accent-muted（#0082FB33）+ 原 transition；CDP forcePseudoState 验证 刷新 按钮 bg 从 transparent → rgba(0,130,251,0.2)。
+- 侧栏：选中子菜单（已安装/订阅市场）时，父项「Magpie 插件」也 isSelected → 两块 accent-muted 粘成一大块。改成 isSelected={view === 'magpie' && !magpieOpen}（收起时才高亮父项），展开时只高亮子项。
+

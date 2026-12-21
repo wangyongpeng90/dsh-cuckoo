@@ -470,6 +470,10 @@
     border-width: 0;
   }
 
+  .astryx-button[data-variant="destructive"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
+    background-color: var(--color-accent-muted);
+  }
+
   .astryx-button {
     border-radius: var(--radius-element);
     font-weight: var(--font-weight-medium);
@@ -507,14 +511,26 @@
     border-width: 0;
   }
 
+  .astryx-button[data-variant="primary"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
+    background-color: var(--color-accent-muted);
+  }
+
   .astryx-button[data-variant="secondary"] {
     background-color: transparent;
     border-width: 0;
   }
 
+  .astryx-button[data-variant="secondary"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
+    background-color: var(--color-accent-muted);
+  }
+
   .astryx-button[data-variant="ghost"] {
     background-color: transparent;
     border-width: 0;
+  }
+
+  .astryx-button[data-variant="ghost"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
+    background-color: var(--color-accent-muted);
   }
 
   .astryx-badge[data-variant="neutral"] {

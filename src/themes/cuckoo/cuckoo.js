@@ -394,7 +394,10 @@ export const cuckooTheme = {
       "variant:destructive": {
         "backgroundColor": "transparent",
         "color": "var(--color-text-accent)",
-        "borderWidth": "0"
+        "borderWidth": "0",
+        ":hover": {
+          "backgroundColor": "var(--color-accent-muted)"
+        }
       },
       "base": {
         "borderRadius": "var(--radius-element)",
@@ -418,15 +421,24 @@ export const cuckooTheme = {
         "boxShadow": "none",
         "backgroundColor": "transparent",
         "backgroundImage": "none",
-        "borderWidth": "0"
+        "borderWidth": "0",
+        ":hover": {
+          "backgroundColor": "var(--color-accent-muted)"
+        }
       },
       "variant:secondary": {
         "backgroundColor": "transparent",
-        "borderWidth": "0"
+        "borderWidth": "0",
+        ":hover": {
+          "backgroundColor": "var(--color-accent-muted)"
+        }
       },
       "variant:ghost": {
         "backgroundColor": "transparent",
-        "borderWidth": "0"
+        "borderWidth": "0",
+        ":hover": {
+          "backgroundColor": "var(--color-accent-muted)"
+        }
       }
     },
     "badge": {

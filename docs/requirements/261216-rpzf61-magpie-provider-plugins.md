@@ -371,3 +371,17 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - UI：详情弹窗账号行加「⚠ 429 限流中 · 16:34 恢复 · 还有 4 小时」，下面一行 vendor 的 429 原文（maxLines 1）；provider 行加「· 3 个 429 限流中」；openProviderDetail 时也 refreshStatus。
 - 落盘：~/.dsh/cuckoo/magpie/rests.json（跨热重载/重启保留；已验证 touch 触发热重载后 restCount 还是 3）。
 
+### 轮询联调 + 失败换号只走可用池（2026-12-21 13:2x，新账号 lotus-reef-cq5）
+
+- 用户新加账号 workbuddy-ai#2zox34（lotus-reef-cq5），另外 3 个账号还在 429 休息中。
+- 实测：新会话 hi → leastHeld → pool 只有 lotus → 200（ledger 的 providerAccount=lotus-reef-cq5）。
+- 把 rests 清空模拟全可用，看真实 pick 日志：
+  - turn1 新会话：leastHeld → workbuddy-ai → 429 → 2zox34 200；
+  - turn2：after → 4ga93v → 429 → workbuddy-ai（已 rest，白撞）→ 429 → 2zox34 200；
+  - turn3：after → vq7yqy → 429 → workbuddy-ai 429 → 2zox34 200。
+- 两个修复：
+  - 失败换号的候选原来用 route.accounts 全量（会把已经休息的账号再撞一次 429）→ 抽出 service.rotatingPool(route)（非 resting 的账号，全休息时退回全部），candidates = [picked, ...rotatingPool 里除 picked 的其余]（顺序同 magpie after()：chosen 放第一、其余保持原顺序）；
+  - 标题等 aux 请求和主请求并发，此时 stick 还没记 → currentRotatingAccount 为 "" → 原来 fallback route.account（已 429）→ 改成 fallback rotatingPool(route)[0] → 直接 2zox34 200，不再白撞。
+- 工具调用轮内：turn2 step2 pick how=within（turn=2 within=true）→ 同一个 2zox34 → 200。
+- 最终：3 个账号的 rest 时间恢复原样（16:34 / 08:45 / 11:15），pool=[2zox34] → 请求直达 lotus。
+

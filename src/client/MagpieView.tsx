@@ -55,14 +55,49 @@ function message(error: unknown) {
   return error && (error as Error).message ? (error as Error).message : String(error);
 }
 
+/**
+ * magpie 订阅插件的登录方式/提示文案是插件自带的英文（插件没有给中文 labels）。
+ * 这里按常见句式做一层中文展示：认识的句式翻译，不认识的保留原文，避免乱翻。
+ */
+function zhText(text: any): string {
+  const s = String(text || '').trim();
+  if (!s) return '';
+  // 已经是中文（含中文标点/汉字）就不动
+  if (/[\u4e00-\u9fff]/.test(s)) return s;
+  const rules: Array<[RegExp, string]> = [
+    [/^Sign in to (.+?) in the browser; this finishes by itself\.$/i, '在浏览器里登录 $1，完成后这里会自动继续'],
+    [/^Sign in to (.+?) in the browser and allow the sign-in\. It finishes here by itself\.$/i, '在浏览器里登录 $1 并允许登录，完成后这里会自动继续'],
+    [/^Sign in to (.+?) in the browser and authorize this device$/i, '在浏览器里登录 $1 并授权此设备'],
+    [/^Uses the account (.+?) desktop is signed in to\.$/i, '使用 $1 桌面版已登录的账号'],
+    [/^Create a PAT at (.+?) if you don't have one$/i, '还没有 PAT？到 $1 创建一个'],
+    [/^Your (.+?) Personal Access Token \(from (.+?)\)$/i, '你的 $1 个人访问令牌（Personal Access Token，来自 $2）'],
+    [/^Your enterprise's VPC instance: its name, or its address \(<instance>\.(.+?)\)$/i, '你所在企业的 VPC 实例：填名称或地址（<实例名>.$1）'],
+    [/^Sign in to (.+?) in the browser$/i, '在浏览器里登录 $1'],
+  ];
+  for (const [re, to] of rules) if (re.test(s)) return s.replace(re, to);
+  return s;
+}
+
 function methodLabel(method: any) {
-  if (method.label) return method.label;
-  return method.type === 'api' ? 'API Key' : 'OAuth 登录';
+  const raw = method.label || (method.type === 'api' ? 'API Key' : 'OAuth 登录');
+  const s = String(raw).trim();
+  // 插件自带的英文登录方式标签 → 中文
+  const rules: Array<[RegExp, string]> = [
+    [/^(.+?) account \(browser\)$/i, '$1 · 浏览器登录'],
+    [/^(.+?) desktop's sign-in$/i, '$1 · 桌面版登录'],
+    [/^(.+?) API key$/i, '$1 · API Key'],
+    [/^Sign in with (.+?) PAT$/i, '使用 $1 个人访问令牌（PAT）登录'],
+    [/^Sign in with (.+?) Enterprise \(VPC\)$/i, '使用 $1 企业版（VPC）登录'],
+    [/^Sign in with (.+?) Enterprise dedicated domain(?: \(.+\))?$/i, '使用 $1 企业版专属域登录'],
+    [/^Sign in with (.+)$/i, '使用 $1 登录'],
+  ];
+  for (const [re, to] of rules) if (re.test(s)) return s.replace(re, to);
+  return raw;
 }
 
 function methodKind(method: any) {
   if (method.keyless) return '免密钥';
-  return method.type === 'api' ? 'API Key' : 'OAuth';
+  return method.type === 'api' ? 'API Key' : 'OAuth 登录';
 }
 
 function sourceLabel(source: string) {
@@ -1399,7 +1434,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       {login ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeLogin(); }} purpose="form" width={620}>
           <DialogHeader
-            title={'登录 ' + login.providerName + (login.label ? ' · ' + login.label : '')}
+            title={'登录 ' + login.providerName + (login.label ? ' · ' + methodLabel({ label: login.label, type: login.type }) : '')}
             subtitle={login.stage === 'done' ? '登录成功' : '按插件的登录流程完成'}
             onOpenChange={() => closeLogin()}
           />
@@ -1408,7 +1443,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               <VStack gap={3}>
                 {login.prompt.type === 'select' ? (
                   <>
-                    <Text>{login.prompt.message}</Text>
+                    <Text>{zhText(login.prompt.message)}</Text>
                     <VStack gap={2} className="cuckoo-choice-list">
                       {(login.prompt.options || []).map((o: any) => (
                         <Button key={o.value} label={o.label + (o.hint ? ' — ' + o.hint : '')} variant="secondary" onClick={() => {
@@ -1420,7 +1455,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   </>
                 ) : (
                   <HStack gap={2} vAlign="end" wrap="wrap">
-                    <TextInput label={login.prompt.message || login.prompt.key} value={login.value} placeholder={login.prompt.placeholder || ''} onChange={(value: string) => setLogin({ ...login, value })} />
+                    <TextInput label={zhText(login.prompt.message) || login.prompt.key} value={login.value} placeholder={login.prompt.placeholder || ''} onChange={(value: string) => setLogin({ ...login, value })} />
                     <Button label="下一步" variant="primary" isDisabled={login.value === ''} onClick={answerPrompt} />
                   </HStack>
                 )}
@@ -1438,7 +1473,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
             {login.stage === 'authorizing' ? <Text type="supporting" color="secondary">正在准备登录…</Text> : null}
             {login.stage === 'url' ? (
               <VStack gap={3}>
-                <Text>{login.instructions || '请在浏览器里完成登录。'}</Text>
+                <Text>{zhText(login.instructions) || '请在浏览器里完成登录。'}</Text>
                 {login.url ? (
                   <HStack gap={2} wrap="wrap">
                     <Button label="打开登录页" variant="primary" href={login.url} target="_blank" rel="noreferrer" />
@@ -1453,7 +1488,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
             ) : null}
             {login.stage === 'waiting' ? (
               <VStack gap={3}>
-                <Text>{login.instructions || '请在浏览器里完成登录，完成后这里会自动继续。'}</Text>
+                <Text>{zhText(login.instructions) || '请在浏览器里完成登录，完成后这里会自动继续。'}</Text>
                 {login.url ? (
                   <HStack gap={2} wrap="wrap">
                     <Button label="打开登录页" variant="secondary" href={login.url} target="_blank" rel="noreferrer" />

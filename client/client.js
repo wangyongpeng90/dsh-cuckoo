@@ -99439,13 +99439,41 @@ function post(path, body) {
 function message(error) {
   return error && error.message ? error.message : String(error);
 }
+function zhText(text) {
+  const s = String(text || "").trim();
+  if (!s) return "";
+  if (/[\u4e00-\u9fff]/.test(s)) return s;
+  const rules = [
+    [/^Sign in to (.+?) in the browser; this finishes by itself\.$/i, "\u5728\u6D4F\u89C8\u5668\u91CC\u767B\u5F55 $1\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED"],
+    [/^Sign in to (.+?) in the browser and allow the sign-in\. It finishes here by itself\.$/i, "\u5728\u6D4F\u89C8\u5668\u91CC\u767B\u5F55 $1 \u5E76\u5141\u8BB8\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED"],
+    [/^Sign in to (.+?) in the browser and authorize this device$/i, "\u5728\u6D4F\u89C8\u5668\u91CC\u767B\u5F55 $1 \u5E76\u6388\u6743\u6B64\u8BBE\u5907"],
+    [/^Uses the account (.+?) desktop is signed in to\.$/i, "\u4F7F\u7528 $1 \u684C\u9762\u7248\u5DF2\u767B\u5F55\u7684\u8D26\u53F7"],
+    [/^Create a PAT at (.+?) if you don't have one$/i, "\u8FD8\u6CA1\u6709 PAT\uFF1F\u5230 $1 \u521B\u5EFA\u4E00\u4E2A"],
+    [/^Your (.+?) Personal Access Token \(from (.+?)\)$/i, "\u4F60\u7684 $1 \u4E2A\u4EBA\u8BBF\u95EE\u4EE4\u724C\uFF08Personal Access Token\uFF0C\u6765\u81EA $2\uFF09"],
+    [/^Your enterprise's VPC instance: its name, or its address \(<instance>\.(.+?)\)$/i, "\u4F60\u6240\u5728\u4F01\u4E1A\u7684 VPC \u5B9E\u4F8B\uFF1A\u586B\u540D\u79F0\u6216\u5730\u5740\uFF08<\u5B9E\u4F8B\u540D>.$1\uFF09"],
+    [/^Sign in to (.+?) in the browser$/i, "\u5728\u6D4F\u89C8\u5668\u91CC\u767B\u5F55 $1"]
+  ];
+  for (const [re, to] of rules) if (re.test(s)) return s.replace(re, to);
+  return s;
+}
 function methodLabel(method) {
-  if (method.label) return method.label;
-  return method.type === "api" ? "API Key" : "OAuth \u767B\u5F55";
+  const raw = method.label || (method.type === "api" ? "API Key" : "OAuth \u767B\u5F55");
+  const s = String(raw).trim();
+  const rules = [
+    [/^(.+?) account \(browser\)$/i, "$1 \xB7 \u6D4F\u89C8\u5668\u767B\u5F55"],
+    [/^(.+?) desktop's sign-in$/i, "$1 \xB7 \u684C\u9762\u7248\u767B\u5F55"],
+    [/^(.+?) API key$/i, "$1 \xB7 API Key"],
+    [/^Sign in with (.+?) PAT$/i, "\u4F7F\u7528 $1 \u4E2A\u4EBA\u8BBF\u95EE\u4EE4\u724C\uFF08PAT\uFF09\u767B\u5F55"],
+    [/^Sign in with (.+?) Enterprise \(VPC\)$/i, "\u4F7F\u7528 $1 \u4F01\u4E1A\u7248\uFF08VPC\uFF09\u767B\u5F55"],
+    [/^Sign in with (.+?) Enterprise dedicated domain(?: \(.+\))?$/i, "\u4F7F\u7528 $1 \u4F01\u4E1A\u7248\u4E13\u5C5E\u57DF\u767B\u5F55"],
+    [/^Sign in with (.+)$/i, "\u4F7F\u7528 $1 \u767B\u5F55"]
+  ];
+  for (const [re, to] of rules) if (re.test(s)) return s.replace(re, to);
+  return raw;
 }
 function methodKind(method) {
   if (method.keyless) return "\u514D\u5BC6\u94A5";
-  return method.type === "api" ? "API Key" : "OAuth";
+  return method.type === "api" ? "API Key" : "OAuth \u767B\u5F55";
 }
 function sourceLabel(source) {
   if (source === "github") return "GitHub \u975E\u5B98\u65B9";
@@ -100841,21 +100869,21 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
         DialogHeader,
         {
-          title: "\u767B\u5F55 " + login.providerName + (login.label ? " \xB7 " + login.label : ""),
+          title: "\u767B\u5F55 " + login.providerName + (login.label ? " \xB7 " + methodLabel({ label: login.label, type: login.type }) : ""),
           subtitle: login.stage === "done" ? "\u767B\u5F55\u6210\u529F" : "\u6309\u63D2\u4EF6\u7684\u767B\u5F55\u6D41\u7A0B\u5B8C\u6210",
           onOpenChange: () => closeLogin()
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
         login.stage === "prompt" && login.prompt ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 3, children: login.prompt.type === "select" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: login.prompt.message }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: zhText(login.prompt.message) }),
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (login.prompt.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: o.label + (o.hint ? " \u2014 " + o.hint : ""), variant: "secondary", onClick: () => {
             const next = { ...login, inputs: { ...login.inputs, [login.prompt.key]: o.value }, prompt: null, value: "" };
             setLogin(next);
             void advancePrompt(next);
           } }, o.value)) })
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextInput, { label: login.prompt.message || login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(TextInput, { label: zhText(login.prompt.message) || login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
         ] }) }) : null,
         login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
@@ -100867,7 +100895,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         ] }) : null,
         login.stage === "authorizing" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u51C6\u5907\u767B\u5F55\u2026" }) : null,
         login.stage === "url" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: zhText(login.instructions) || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\u3002" }),
           login.url ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "primary", href: login.url, target: "_blank", rel: "noreferrer" }),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })
@@ -100880,7 +100908,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           ] })
         ] }) : null,
         login.stage === "waiting" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: login.instructions || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: zhText(login.instructions) || "\u8BF7\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u767B\u5F55\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002" }),
           login.url ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6253\u5F00\u767B\u5F55\u9875", variant: "secondary", href: login.url, target: "_blank", rel: "noreferrer" }),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: copied ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u94FE\u63A5", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ClipboardIcon_default, size: "sm" }), onClick: () => void copyLoginUrl() })

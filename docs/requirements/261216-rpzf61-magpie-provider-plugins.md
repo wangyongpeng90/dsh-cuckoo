@@ -399,6 +399,14 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 ### 429 全账号限流时的换号补全（2026-12-21 15:20）
 
+### 登录方式 / 提示文案中文化（2026-12-21 20:5x）
+
+- 现象：订阅插件的登录方式标签（WorkBuddy AI account (browser) / Sign in with Qoder CN PAT …）和登录提示（Sign in to … in the browser; this finishes by itself.）都是插件自带的英文；magpie 客户端也是英文原样显示，插件没有提供中文 labels。
+- 处理：前端 MagpieView 加一层展示翻译（不改插件、不改协议）：
+  - methodLabel：account (browser) → · 浏览器登录；desktop's sign-in → · 桌面版登录；API key → · API Key；Sign in with X PAT → 使用 X 个人访问令牌（PAT）登录；Enterprise (VPC) / dedicated domain / Sign in with X → 使用 X… 登录。
+  - zhText：登录弹窗里的 instructions / prompt.message（Sign in to X in the browser…、Uses the account X desktop is signed in to.、Create a PAT at … 等）翻译成中文；不认识的句式原样保留；已含中文的不动。
+- 实测：WorkBuddy AI → WorkBuddy AI · 浏览器登录 / · 桌面版登录 / · API Key；Qoder CN → 使用 Qoder CN 登录 / 个人访问令牌（PAT）登录 / 企业版（VPC）登录 / 企业版专属域登录；选 PAT 后提示「你的 Qoder CN 个人访问令牌（…来自 https://qoder.cn/account/integrations）」。
+
 ### 安装后的账号引导流程（2026-12-21 20:3x）
 
 - 安装插件成功后自动切到「已安装」页，并开始引导：

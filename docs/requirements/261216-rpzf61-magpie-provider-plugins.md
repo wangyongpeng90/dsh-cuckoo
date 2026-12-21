@@ -338,3 +338,7 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 之前 button 的 :hover 写在 base 里，但 variant 的 background-color: transparent 规则排在后面且同权重 → hover 不生效。现在把 ':hover' 加到 4 个 variant 块里（.astryx-button[data-variant="..."]:hover，权重更高）→ hover 背景 accent-muted（#0082FB33）+ 原 transition；CDP forcePseudoState 验证 刷新 按钮 bg 从 transparent → rgba(0,130,251,0.2)。
 - 侧栏：选中子菜单（已安装/订阅市场）时，父项「Magpie 插件」也 isSelected → 两块 accent-muted 粘成一大块。改成 isSelected={view === 'magpie' && !magpieOpen}（收起时才高亮父项），展开时只高亮子项。
 
+### 按钮 hover 底色改浅灰（2026-12-21）
+
+- 按钮 hover 底色从 accent-muted 改成 --color-overlay-hover（浅色 #0536590C ≈ rgba(5,54,89,0.047)，深色 #FFFFFF0C）；文字仍主色。
+

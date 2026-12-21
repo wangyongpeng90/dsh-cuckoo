@@ -471,7 +471,7 @@
   }
 
   .astryx-button[data-variant="destructive"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
-    background-color: var(--color-accent-muted);
+    background-color: var(--color-overlay-hover);
   }
 
   .astryx-button {
@@ -489,7 +489,7 @@
   }
 
   .astryx-button:hover:where(:not(:disabled,[aria-disabled="true"])) {
-    background-color: var(--color-accent-muted);
+    background-color: var(--color-overlay-hover);
   }
 
   @media not all and (pointer: coarse) {
@@ -512,7 +512,7 @@
   }
 
   .astryx-button[data-variant="primary"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
-    background-color: var(--color-accent-muted);
+    background-color: var(--color-overlay-hover);
   }
 
   .astryx-button[data-variant="secondary"] {
@@ -521,7 +521,7 @@
   }
 
   .astryx-button[data-variant="secondary"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
-    background-color: var(--color-accent-muted);
+    background-color: var(--color-overlay-hover);
   }
 
   .astryx-button[data-variant="ghost"] {
@@ -530,7 +530,7 @@
   }
 
   .astryx-button[data-variant="ghost"]:hover:where(:not(:disabled,[aria-disabled="true"])) {
-    background-color: var(--color-accent-muted);
+    background-color: var(--color-overlay-hover);
   }
 
   .astryx-badge[data-variant="neutral"] {

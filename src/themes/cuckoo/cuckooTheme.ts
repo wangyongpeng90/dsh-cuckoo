@@ -160,13 +160,13 @@ export const cuckooTheme = defineTheme({
         transitionProperty: 'transform, background-color, color, border-color, box-shadow',
         transitionDuration: 'var(--cuckoo-motion-press)',
         transitionTimingFunction: 'var(--cuckoo-ease-out)',
-        ':hover': { backgroundColor: 'var(--color-accent-muted)' },
+        ':hover': { backgroundColor: 'var(--color-overlay-hover)' },
         ':active': { transform: 'scale(0.97)' },
       },
-      'variant:primary': { boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
-      'variant:secondary': { backgroundColor: 'transparent', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
-      'variant:ghost': { backgroundColor: 'transparent', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
-      'variant:destructive': { backgroundColor: 'transparent', color: 'var(--color-text-accent)', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-accent-muted)' } },
+      'variant:primary': { boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-overlay-hover)' } },
+      'variant:secondary': { backgroundColor: 'transparent', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-overlay-hover)' } },
+      'variant:ghost': { backgroundColor: 'transparent', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-overlay-hover)' } },
+      'variant:destructive': { backgroundColor: 'transparent', color: 'var(--color-text-accent)', borderWidth: '0', ':hover': { backgroundColor: 'var(--color-overlay-hover)' } },
     },
     'clickable-card': {
       base: {

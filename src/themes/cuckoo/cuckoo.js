@@ -396,7 +396,7 @@ export const cuckooTheme = {
         "color": "var(--color-text-accent)",
         "borderWidth": "0",
         ":hover": {
-          "backgroundColor": "var(--color-accent-muted)"
+          "backgroundColor": "var(--color-overlay-hover)"
         }
       },
       "base": {
@@ -411,7 +411,7 @@ export const cuckooTheme = {
         "transitionDuration": "var(--cuckoo-motion-press)",
         "transitionTimingFunction": "var(--cuckoo-ease-out)",
         ":hover": {
-          "backgroundColor": "var(--color-accent-muted)"
+          "backgroundColor": "var(--color-overlay-hover)"
         },
         ":active": {
           "transform": "scale(0.97)"
@@ -423,21 +423,21 @@ export const cuckooTheme = {
         "backgroundImage": "none",
         "borderWidth": "0",
         ":hover": {
-          "backgroundColor": "var(--color-accent-muted)"
+          "backgroundColor": "var(--color-overlay-hover)"
         }
       },
       "variant:secondary": {
         "backgroundColor": "transparent",
         "borderWidth": "0",
         ":hover": {
-          "backgroundColor": "var(--color-accent-muted)"
+          "backgroundColor": "var(--color-overlay-hover)"
         }
       },
       "variant:ghost": {
         "backgroundColor": "transparent",
         "borderWidth": "0",
         ":hover": {
-          "backgroundColor": "var(--color-accent-muted)"
+          "backgroundColor": "var(--color-overlay-hover)"
         }
       }
     },

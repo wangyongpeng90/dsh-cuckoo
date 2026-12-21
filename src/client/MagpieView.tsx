@@ -261,6 +261,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [notice, setNotice] = useState('');
   const [login, setLogin] = useState<LoginState | null>(null);
   const [chooser, setChooser] = useState<any | null>(null);
+  // 安装完成后的引导流程：pick-provider（多种 provider）→ pick-method（多种登录方式）→ login → detail（登录成功打开账号详情）
+  const [onboarding, setOnboarding] = useState<any | null>(null);
   const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
   const [providerDetail, setProviderDetail] = useState<{ id: string; loading: boolean; data?: any; error?: string } | null>(null);
   const [checkinBusy, setCheckinBusy] = useState('');
@@ -315,16 +317,38 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     try { await action(); } catch (e) { setError(message(e)); } finally { setBusy(''); }
   };
 
-  const installSpec = async (value: string) => {
+  /** 插件装好之后：自动进入「已安装」页；有多种账号类型/登录方式就让用户先选，再引导登录。 */
+  const beginOnboarding = (before: Set<string>, st: any, pluginName: string) => {
+    const inst = ((st && st.installed) || []).map((x: any) => x.name);
+    const matched = inst.find((x: string) => x === pluginName || pluginName.startsWith(x + '@'))
+      || inst.find((x: string) => !before.has(x));
+    if (!matched) { setOnboarding(null); return; }
+    const provs = ((st && st.providers) || []).filter((p: any) => p.spec === matched);
+    if (provs.length === 0) { setOnboarding(null); return; }
+    if (provs.length > 1) { setOnboarding({ stage: 'pick-provider', plugin: matched, providers: provs.map((p: any) => ({ id: p.id, name: p.name || p.id, methods: p.methods || [] })) }); return; }
+    const p = provs[0];
+    const methods = p.methods || [];
+    if (methods.length > 1) { setOnboarding({ stage: 'pick-method', plugin: matched, provider: { id: p.id, name: p.name || p.id, methods } }); return; }
+    if (methods.length === 1) { setOnboarding({ stage: 'login', plugin: matched, providerId: p.id, providerName: p.name || p.id }); void startLogin(p, methods[0]); return; }
+    setOnboarding(null);
+  };
+
+  const installSpec = async (value: string): Promise<{ ok: boolean; spec?: string }> => {
     setBusy('install:' + value); setError(''); setNotice('');
     try {
+      const before = new Set(((status && status.installed) || []).map((x: any) => x.name));
       const out = await post('/cuckoo/magpie/install', { spec: value });
-      if (!out.ok) { setError(out.error || '安装失败'); return false; }
+      if (!out.ok) { setError(out.error || '安装失败'); return { ok: false }; }
       setNotice('已安装 ' + value);
       if (value === spec.trim()) setSpec('');
       await refreshStatus(); await loadMarket();
-      return true;
-    } catch (e) { setError(message(e)); return false; }
+      // 装好就自动切到「已安装」并开始账号引导（等状态刷新后再判断有哪些 provider / 登录方式）
+      onNavigate('installed');
+      let st = await api('/cuckoo/magpie/status').catch(() => null);
+      if (!st) st = await api('/cuckoo/magpie/status').catch(() => null);
+      beginOnboarding(before, st || status, value);
+      return { ok: true, spec: value };
+    } catch (e) { setError(message(e)); return { ok: false }; }
     finally { setBusy(''); }
   };
 
@@ -513,6 +537,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           const prov = sessionProviders.current[session];
           setLogin((l) => l ? { ...l, stage: 'done', account: r.account || '', retry: '' } : l);
           void refreshStatus();
+          void finishOnboardingLogin(prov);
         } else if (r.status === 'error') {
           stopPolling();
           setLogin((l) => l ? { ...l, stage: 'error', error: r.error || '登录失败', retry: 'authorize' } : l);
@@ -539,6 +564,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '登录失败', keyValue: key, retry: 'key' }); return; }
       setLogin({ ...state, stage: 'done', account: out.account || '', retry: '' });
       void refreshStatus();
+      void finishOnboardingLogin(state.provider);
     } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), keyValue: key, retry: 'key' }); }
   };
 
@@ -568,8 +594,21 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), retry: 'prompt' }); }
   };
 
+  /** 安装后的引导：登录成功 → 关掉登录弹窗 → 自动打开该 provider 的账号详情页。 */
+  const finishOnboardingLogin = async (providerId: string) => {
+    if (!onboarding) return;
+    const pid = providerId || onboarding.providerId;
+    if (!pid) return;
+    setOnboarding({ stage: 'detail', providerId: pid, plugin: onboarding.plugin });
+    await new Promise((r) => setTimeout(r, 500));
+    stopPolling();
+    setLogin(null);
+    void openProviderDetail(pid);
+  };
+
   const startLogin = async (provider: any, method: any) => {
     setError(''); setNotice(''); setCopied(false);
+    setOnboarding((o: any) => o ? { ...o, stage: 'login', providerId: provider.id, providerName: provider.name || provider.id } : o);
     const state: LoginState = {
       provider: provider.id, providerName: provider.name || provider.id, method: method.index, type: method.type, label: method.label || '',
       inputs: {}, prompt: null, stage: 'authorizing', value: '', keyValue: '', session: '', url: '', instructions: '', flow: '', error: '', account: '',
@@ -921,6 +960,63 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         </Section>
       ) : null}
 
+      {onboarding && onboarding.stage === 'pick-provider' ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setOnboarding(null); }} purpose="form" width={620}>
+          <DialogHeader
+            title={'选择账号类型'}
+            subtitle={'插件 ' + (displayNameOf(onboarding.plugin) || onboarding.plugin) + ' 提供多种账号，选一种来登录。'}
+            onOpenChange={() => setOnboarding(null)}
+          />
+          <VStack gap={3}>
+            <Text type="supporting" color="secondary">选好之后会引导你登录，登录成功自动打开该账号的详情页。</Text>
+            <VStack gap={2} className="cuckoo-choice-list">
+              {(onboarding.providers || []).map((p: any) => (
+                <Button
+                  key={p.id}
+                  label={p.name + (p.name !== p.id ? '（' + p.id + '）' : '') + ' · ' + (p.methods || []).length + ' 种登录方式'}
+                  variant="secondary"
+                  onClick={() => {
+                    const methods = p.methods || [];
+                    if (methods.length > 1) { setOnboarding({ ...onboarding, stage: 'pick-method', providerId: p.id, providerName: p.name, methods }); return; }
+                    if (methods.length === 1) { setOnboarding({ ...onboarding, stage: 'login', providerId: p.id, providerName: p.name }); void startLogin({ id: p.id, name: p.name }, methods[0]); return; }
+                    setOnboarding(null);
+                  }}
+                />
+              ))}
+            </VStack>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button label="稍后再说" variant="ghost" onClick={() => setOnboarding(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
+
+      {onboarding && onboarding.stage === 'pick-method' ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setOnboarding(null); }} purpose="form" width={620}>
+          <DialogHeader
+            title={'用哪种方式登录 ' + (onboarding.providerName || onboarding.providerId) + '？'}
+            subtitle="选一种登录方式，接下来按插件的流程完成登录。"
+            onOpenChange={() => setOnboarding(null)}
+          />
+          <VStack gap={3}>
+            <VStack gap={2} className="cuckoo-choice-list">
+              {(onboarding.methods || []).map((m: any) => (
+                <Button
+                  key={m.index}
+                  label={methodLabel(m) + '（' + methodKind(m) + '）'}
+                  variant="secondary"
+                  onClick={() => { void startLogin({ id: onboarding.providerId, name: onboarding.providerName }, m); }}
+                />
+              ))}
+            </VStack>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button label="返回" variant="ghost" onClick={() => setOnboarding((o: any) => o ? { ...o, stage: 'pick-provider' } : o)} />
+              <Button label="稍后再说" variant="ghost" onClick={() => setOnboarding(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
+
       {chooser ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setChooser(null); }} purpose="form" width={620}>
           <DialogHeader
@@ -958,7 +1054,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 variant="primary"
                 isDisabled={directSpec.trim() === ''}
                 isLoading={busy === 'install:' + directSpec.trim()}
-                onClick={async () => { const ok = await installSpec(directSpec.trim()); if (ok) { setDirectOpen(false); setDirectSpec(''); } }}
+                onClick={async () => { const res = await installSpec(directSpec.trim()); if (res.ok) { setDirectOpen(false); setDirectSpec(''); } }}
               />
               <Button label="取消" variant="ghost" onClick={() => setDirectOpen(false)} />
             </HStack>
@@ -1375,7 +1471,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               </VStack>
             ) : null}
             <HStack gap={2} className="cuckoo-dialog-actions">
-              <Button label={login.stage === 'done' ? '完成' : '取消'} variant="ghost" onClick={() => closeLogin()} />
+              <Button label={login.stage === 'done' ? '完成' : '取消'} variant="ghost" onClick={() => {
+                if (login.stage === 'done' && onboarding && onboarding.stage === 'detail') { stopPolling(); setLogin(null); void openProviderDetail(onboarding.providerId); return; }
+                closeLogin();
+              }} />
             </HStack>
           </VStack>
         </Dialog>

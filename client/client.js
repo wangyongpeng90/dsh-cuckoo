@@ -99608,6 +99608,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [notice, setNotice] = (0, import_react160.useState)("");
   const [login, setLogin] = (0, import_react160.useState)(null);
   const [chooser, setChooser] = (0, import_react160.useState)(null);
+  const [onboarding, setOnboarding] = (0, import_react160.useState)(null);
   const [detail, setDetail] = (0, import_react160.useState)(null);
   const [providerDetail, setProviderDetail] = (0, import_react160.useState)(null);
   const [checkinBusy, setCheckinBusy] = (0, import_react160.useState)("");
@@ -99676,24 +99677,58 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setBusy("");
     }
   };
+  const beginOnboarding = (before, st, pluginName) => {
+    const inst = (st && st.installed || []).map((x) => x.name);
+    const matched = inst.find((x) => x === pluginName || pluginName.startsWith(x + "@")) || inst.find((x) => !before.has(x));
+    if (!matched) {
+      setOnboarding(null);
+      return;
+    }
+    const provs = (st && st.providers || []).filter((p2) => p2.spec === matched);
+    if (provs.length === 0) {
+      setOnboarding(null);
+      return;
+    }
+    if (provs.length > 1) {
+      setOnboarding({ stage: "pick-provider", plugin: matched, providers: provs.map((p2) => ({ id: p2.id, name: p2.name || p2.id, methods: p2.methods || [] })) });
+      return;
+    }
+    const p = provs[0];
+    const methods = p.methods || [];
+    if (methods.length > 1) {
+      setOnboarding({ stage: "pick-method", plugin: matched, provider: { id: p.id, name: p.name || p.id, methods } });
+      return;
+    }
+    if (methods.length === 1) {
+      setOnboarding({ stage: "login", plugin: matched, providerId: p.id, providerName: p.name || p.id });
+      void startLogin(p, methods[0]);
+      return;
+    }
+    setOnboarding(null);
+  };
   const installSpec = async (value) => {
     setBusy("install:" + value);
     setError("");
     setNotice("");
     try {
+      const before = new Set((status && status.installed || []).map((x) => x.name));
       const out = await post("/cuckoo/magpie/install", { spec: value });
       if (!out.ok) {
         setError(out.error || "\u5B89\u88C5\u5931\u8D25");
-        return false;
+        return { ok: false };
       }
       setNotice("\u5DF2\u5B89\u88C5 " + value);
       if (value === spec.trim()) setSpec("");
       await refreshStatus();
       await loadMarket();
-      return true;
+      onNavigate("installed");
+      let st = await api("/cuckoo/magpie/status").catch(() => null);
+      if (!st) st = await api("/cuckoo/magpie/status").catch(() => null);
+      beginOnboarding(before, st || status, value);
+      return { ok: true, spec: value };
     } catch (e) {
       setError(message(e));
-      return false;
+      return { ok: false };
     } finally {
       setBusy("");
     }
@@ -99920,6 +99955,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           const prov = sessionProviders.current[session];
           setLogin((l) => l ? { ...l, stage: "done", account: r.account || "", retry: "" } : l);
           void refreshStatus();
+          void finishOnboardingLogin(prov);
         } else if (r.status === "error") {
           stopPolling();
           setLogin((l) => l ? { ...l, stage: "error", error: r.error || "\u767B\u5F55\u5931\u8D25", retry: "authorize" } : l);
@@ -99948,6 +99984,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       }
       setLogin({ ...state4, stage: "done", account: out.account || "", retry: "" });
       void refreshStatus();
+      void finishOnboardingLogin(state4.provider);
     } catch (e) {
       setLogin({ ...state4, stage: "error", error: message(e), keyValue: key, retry: "key" });
     }
@@ -99989,10 +100026,21 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setLogin({ ...state4, stage: "error", error: message(e), retry: "prompt" });
     }
   };
+  const finishOnboardingLogin = async (providerId) => {
+    if (!onboarding) return;
+    const pid = providerId || onboarding.providerId;
+    if (!pid) return;
+    setOnboarding({ stage: "detail", providerId: pid, plugin: onboarding.plugin });
+    await new Promise((r) => setTimeout(r, 500));
+    stopPolling();
+    setLogin(null);
+    void openProviderDetail(pid);
+  };
   const startLogin = async (provider, method) => {
     setError("");
     setNotice("");
     setCopied(false);
+    setOnboarding((o) => o ? { ...o, stage: "login", providerId: provider.id, providerName: provider.name || provider.id } : o);
     const state4 = {
       provider: provider.id,
       providerName: provider.name || provider.id,
@@ -100352,6 +100400,72 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         }
       ) }) : null
     ] }) }) : null,
+    onboarding && onboarding.stage === "pick-provider" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setOnboarding(null);
+    }, purpose: "form", width: 620, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+        DialogHeader,
+        {
+          title: "\u9009\u62E9\u8D26\u53F7\u7C7B\u578B",
+          subtitle: "\u63D2\u4EF6 " + (displayNameOf(onboarding.plugin) || onboarding.plugin) + " \u63D0\u4F9B\u591A\u79CD\u8D26\u53F7\uFF0C\u9009\u4E00\u79CD\u6765\u767B\u5F55\u3002",
+          onOpenChange: () => setOnboarding(null)
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u9009\u597D\u4E4B\u540E\u4F1A\u5F15\u5BFC\u4F60\u767B\u5F55\uFF0C\u767B\u5F55\u6210\u529F\u81EA\u52A8\u6253\u5F00\u8BE5\u8D26\u53F7\u7684\u8BE6\u60C5\u9875\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (onboarding.providers || []).map((p) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+          Button,
+          {
+            label: p.name + (p.name !== p.id ? "\uFF08" + p.id + "\uFF09" : "") + " \xB7 " + (p.methods || []).length + " \u79CD\u767B\u5F55\u65B9\u5F0F",
+            variant: "secondary",
+            onClick: () => {
+              const methods = p.methods || [];
+              if (methods.length > 1) {
+                setOnboarding({ ...onboarding, stage: "pick-method", providerId: p.id, providerName: p.name, methods });
+                return;
+              }
+              if (methods.length === 1) {
+                setOnboarding({ ...onboarding, stage: "login", providerId: p.id, providerName: p.name });
+                void startLogin({ id: p.id, name: p.name }, methods[0]);
+                return;
+              }
+              setOnboarding(null);
+            }
+          },
+          p.id
+        )) }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u7A0D\u540E\u518D\u8BF4", variant: "ghost", onClick: () => setOnboarding(null) }) })
+      ] })
+    ] }) : null,
+    onboarding && onboarding.stage === "pick-method" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setOnboarding(null);
+    }, purpose: "form", width: 620, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+        DialogHeader,
+        {
+          title: "\u7528\u54EA\u79CD\u65B9\u5F0F\u767B\u5F55 " + (onboarding.providerName || onboarding.providerId) + "\uFF1F",
+          subtitle: "\u9009\u4E00\u79CD\u767B\u5F55\u65B9\u5F0F\uFF0C\u63A5\u4E0B\u6765\u6309\u63D2\u4EF6\u7684\u6D41\u7A0B\u5B8C\u6210\u767B\u5F55\u3002",
+          onOpenChange: () => setOnboarding(null)
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (onboarding.methods || []).map((m) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+          Button,
+          {
+            label: methodLabel(m) + "\uFF08" + methodKind(m) + "\uFF09",
+            variant: "secondary",
+            onClick: () => {
+              void startLogin({ id: onboarding.providerId, name: onboarding.providerName }, m);
+            }
+          },
+          m.index
+        )) }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u8FD4\u56DE", variant: "ghost", onClick: () => setOnboarding((o) => o ? { ...o, stage: "pick-provider" } : o) }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u7A0D\u540E\u518D\u8BF4", variant: "ghost", onClick: () => setOnboarding(null) })
+        ] })
+      ] })
+    ] }) : null,
     chooser ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setChooser(null);
     }, purpose: "form", width: 620, children: [
@@ -100396,8 +100510,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               isDisabled: directSpec.trim() === "",
               isLoading: busy === "install:" + directSpec.trim(),
               onClick: async () => {
-                const ok = await installSpec(directSpec.trim());
-                if (ok) {
+                const res = await installSpec(directSpec.trim());
+                if (res.ok) {
                   setDirectOpen(false);
                   setDirectSpec("");
                 }
@@ -100778,7 +100892,15 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }),
           login.retry ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u91CD\u8BD5", variant: "secondary", size: "sm", onClick: retryLogin }) : null
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => closeLogin() }) })
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => {
+          if (login.stage === "done" && onboarding && onboarding.stage === "detail") {
+            stopPolling();
+            setLogin(null);
+            void openProviderDetail(onboarding.providerId);
+            return;
+          }
+          closeLogin();
+        } }) })
       ] })
     ] }) : null
   ] });

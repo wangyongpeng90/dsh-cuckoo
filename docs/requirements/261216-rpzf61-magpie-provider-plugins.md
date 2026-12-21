@@ -281,3 +281,12 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 改：删掉自己的 usage.jsonl（备份在 tmp），ledger.js 改为 append 到 `~/.config/magpie/usage.jsonl`（magpie 自己的账本）。插件 cwd 没有账本后会读到 ~/.config/magpie 的。
 - 结果：wangtunan90 现在有 deepseek-v4.1-flash token（估算）22.3M / ~100M · 已用 22% · 23 小时后重置（和 magpie 程序一致，随使用增长）；wangyongpeng90 没了这个窗口（magpie 也没有）。DSH 走 cuckoo 路由的用量也会 append 到这份共享账本（写当前时间，保持时间顺序）。
 
+### 账本回到我们自己的文件 + 每天 0 点重置（2026-12-21）
+
+- 读账本是 **WorkBuddy 插件** 里的功能（@magpie-community/opencode-workbuddy-auth index.mjs：freeWindowLedger → freeWindowRows → freeWindowOf / ledgerBack / freeWindowIndex）；magpie（Go 宿主/GUI）只是调用 auth.usage 并把 windows 显示出来，不自己算这个预估。
+- 用户要求用自己的账本 → ledger.js 改回 `~/.dsh/cuckoo/magpie/usage.jsonl`（不再写 magpie 的 ~/.config/magpie/usage.jsonl）。
+- 每天（北京时间 0 点）重置：ledger.js 的 ensureLedgerDay() 读 `usage-state.json` 的 day，换日时把 usage.jsonl 重写成「每个账号一行 0 用量」（t=当天 0 点, status 200, in/out/cache_read=0, reset:true）→ 窗口 start=当天 0 点、used 0、resetsAt=24h 后（次日 0 点）。
+  - 不能把文件清空：插件 freeWindowLedger 对 size===0 的文件 continue 跳过 → 会落到 ~/.config/magpie/usage.jsonl（magpie 的账本），又变成 magpie 的数据。写零行可以让文件非空且窗口 = 0。
+- service.start() 调 ensureLedgerDay() + 60s 定时器；usage() 读前、recordUsageLedger() 写前也调用；dispose 清定时器。
+- 第一次运行（没有 usage-state.json）也做了重置：现在 3 个账号（wangyongpeng90 / wangtunan90 / wangyongpeng90 (2)）都显示 deepseek-v4.1-flash token（估算）0 / ~100M · 已用 0% · 24 小时后重置（resetsAt 2026-12-22T01:23Z）。下次换日会在 00:00 触发。
+

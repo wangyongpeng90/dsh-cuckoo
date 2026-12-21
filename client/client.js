@@ -100058,6 +100058,17 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         isRefreshing: busy === "refresh"
       }
     ),
+    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+      Banner,
+      {
+        status: "info",
+        title: "\u672C\u63D2\u4EF6\u53EA\u662F\u65B9\u4FBF DSH \u7528\u6237\u5FEB\u901F\u4F7F\u7528 magpie \u63D2\u4EF6",
+        description: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          "\u5B8C\u6574\u529F\u80FD\u8BF7\u4E0B\u8F7D magpie \u5BA2\u6237\u7AEF\uFF1A",
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Link, { href: "https://github.com/yetone/magpie", isExternalLink: true, children: "https://github.com/yetone/magpie" })
+        ] })
+      }
+    ),
     error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
     notice ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
       Banner,

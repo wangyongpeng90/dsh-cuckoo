@@ -20,6 +20,7 @@ import { Card } from '@astryxdesign/core/Card';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { Badge } from '@astryxdesign/core/Badge';
+import { Link } from '@astryxdesign/core/Link';
 import {
   ArrowPathIcon,
   ArrowRightIcon,
@@ -647,6 +648,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           isRefreshing={busy === 'refresh'}
         />
       )}
+      <Banner
+        status="info"
+        title="本插件只是方便 DSH 用户快速使用 magpie 插件"
+        description={<>完整功能请下载 magpie 客户端：<Link href="https://github.com/yetone/magpie" isExternalLink>https://github.com/yetone/magpie</Link></>}
+      />
       {error ? <Banner status="error" title="操作没有完成" description={error} /> : null}
       {notice ? (
         <Banner

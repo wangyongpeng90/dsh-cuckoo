@@ -296,3 +296,8 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 改：loader-host 增加 sameAccount（oauth 比 accountId / uid / email / user / login；api 比 key；refresh 相同也算）与 storeSignIn：登录成功后若同账号已存在（且不是当前 key）→ 覆盖已有的那条，不再新增 key，返回已有 key（callback / apiKey 的返回值一致）。apiKey 无 authorize 分支也走 storeSignIn。
 - 清掉当前重复：删除 workbuddy-ai#yy17dq（与 workbuddy-ai 同 accountId+uid，base 的 expires 更新）；auth.json.bak-dup 留了备份；/cuckoo/magpie/refresh 后 accounts = 2（wangyongpeng90 / wangtunan90），routes 3 条（含 zen-free）。
 
+### Magpie 页面顶部提示（2026-12-21）
+
+- MagpieView 在 PageHeader 后加了一个 `Banner status="info"`：title 「本插件只是方便 DSH 用户快速使用 magpie 插件」，description「完整功能请下载 magpie 客户端：」+ Astryx `Link isExternalLink` → https://github.com/yetone/magpie（新标签页打开）。
+- 已安装 / 订阅市场两个子页共用同一处，都会显示。
+

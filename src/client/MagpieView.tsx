@@ -260,7 +260,7 @@ type LoginState = {
   label: string;
   inputs: Record<string, string>;
   prompt: any;
-  stage: 'prompt' | 'key' | 'authorizing' | 'url' | 'waiting' | 'done' | 'error';
+  stage: 'prompt' | 'key' | 'authorizing' | 'url' | 'waiting' | 'refreshing' | 'done' | 'error';
   value: string;
   keyValue: string;
   session: string;
@@ -433,7 +433,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   const openProviderDetail = async (id: string) => {
     setCheckinNote(null);
-    setProviderDetail({ id, loading: true });
+    // 用量读取可能要好几秒：先保留上次读到的数据（同一 provider 再次打开/刷新时），账号列表则立刻用 status 渲染，不闪空
+    setProviderDetail((prev: any) => (prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true }));
     void refreshStatus(); // 刷新 status.rests，让 429 限流标记是最新的
     try {
       const out = await post('/cuckoo/magpie/usage', { provider: id });
@@ -567,11 +568,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       if (count > 600) { stopPolling(); setLogin((l) => l ? { ...l, stage: 'error', error: '等待登录超时', retry: 'authorize' } : l); return; }
       try {
         const r = await api('/cuckoo/magpie/login/result?session=' + encodeURIComponent(session));
+        if (r.status === 'pending' && r.stage === 'refreshing') {
+          // 插件已经拿到凭据、后端正在把新账号/模型同步进 status：先告诉用户「登录成功，正在同步」，别让他干等
+          setLogin((l) => l && l.stage !== 'refreshing' ? { ...l, stage: 'refreshing', account: r.account || '', retry: '' } : l);
+          return;
+        }
         if (r.status === 'ok') {
           stopPolling();
           const prov = sessionProviders.current[session];
+          // 后端在 loginResult 报 ok 之前已经 refresh 完；这里再拉一次 status，等新账号进了页面状态再打开详情
+          await refreshStatus();
           setLogin((l) => l ? { ...l, stage: 'done', account: r.account || '', retry: '' } : l);
-          void refreshStatus();
           void finishOnboardingLogin(prov);
         } else if (r.status === 'error') {
           stopPolling();
@@ -597,8 +604,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     try {
       const out = await post('/cuckoo/magpie/login/apikey', { provider: state.provider, method: state.method, inputs: state.inputs, key });
       if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '登录失败', keyValue: key, retry: 'key' }); return; }
+      await refreshStatus(); // 后端在返回 ok 之前已经 refresh 完；等页面 status 拿到新账号再继续
       setLogin({ ...state, stage: 'done', account: out.account || '', retry: '' });
-      void refreshStatus();
       void finishOnboardingLogin(state.provider);
     } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), keyValue: key, retry: 'key' }); }
   };
@@ -635,7 +642,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     const pid = providerId || onboarding.providerId;
     if (!pid) return;
     setOnboarding({ stage: 'detail', providerId: pid, plugin: onboarding.plugin });
-    await new Promise((r) => setTimeout(r, 500));
+    await new Promise((r) => setTimeout(r, 250));
     stopPolling();
     setLogin(null);
     void openProviderDetail(pid);
@@ -1160,11 +1167,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   </Text>
                 </HStack>
               ) : null}
-              {pd.loading ? <Text type="supporting" color="secondary">正在读取用量…</Text> : null}
+              {pd.loading ? <Text type="supporting" color="secondary">正在读取用量…（账号已显示，用量稍后补齐）</Text> : null}
               {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
-              {!pd.loading && !pd.error && pd.data ? (
+              {(pdAccounts.length > 0 || pd.data || pd.error) ? (
                 <VStack gap={4}>
-                  {pdAccounts.length === 0 ? <Text type="supporting" color="secondary">还没有账号，先「添加账号」。</Text> : null}
+                  {pdAccounts.length === 0 && !pd.loading ? <Text type="supporting" color="secondary">还没有账号，先「添加账号」。</Text> : null}
                   {pdAccounts.map((a: any) => {
                     const ua = usageByAccount[a.key] || null;
                     const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
@@ -1206,6 +1213,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         </HStack>
                         {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1}>{rest.error}</Text> : null}
                         {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
+                        {!ua && pd.loading ? <Text type="supporting" color="secondary">正在读取这个账号的用量…</Text> : null}
                         {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
                         {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}
                         {usage ? (
@@ -1435,7 +1443,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeLogin(); }} purpose="form" width={620}>
           <DialogHeader
             title={'登录 ' + login.providerName + (login.label ? ' · ' + methodLabel({ label: login.label, type: login.type }) : '')}
-            subtitle={login.stage === 'done' ? '登录成功' : '按插件的登录流程完成'}
+            subtitle={login.stage === 'done' ? '登录成功' : login.stage === 'refreshing' ? '登录成功 · 正在同步账号' : '按插件的登录流程完成'}
             onOpenChange={() => closeLogin()}
           />
           <VStack gap={4}>
@@ -1498,7 +1506,24 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 <Text type="supporting" color="secondary">等待登录完成…</Text>
               </VStack>
             ) : null}
-            {login.stage === 'done' ? <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text> : null}
+            {login.stage === 'refreshing' ? (
+              <VStack gap={2}>
+                <HStack gap={1} vAlign="center">
+                  <StatusDot variant="success" label="登录成功" />
+                  <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text>
+                </HStack>
+                <Text type="supporting" color="secondary">正在把账号和可用模型同步到页面…</Text>
+              </VStack>
+            ) : null}
+            {login.stage === 'done' ? (
+              <VStack gap={2}>
+                <HStack gap={1} vAlign="center">
+                  <StatusDot variant="success" label="登录成功" />
+                  <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text>
+                </HStack>
+                {onboarding ? <Text type="supporting" color="secondary">正在打开账号详情…</Text> : null}
+              </VStack>
+            ) : null}
             {login.stage === 'error' ? (
               <VStack gap={2}>
                 <Banner status="error" title="登录没有完成" description={login.error || '登录失败'} />

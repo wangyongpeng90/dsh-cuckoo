@@ -99814,7 +99814,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   };
   const openProviderDetail = async (id) => {
     setCheckinNote(null);
-    setProviderDetail({ id, loading: true });
+    setProviderDetail((prev) => prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true });
     void refreshStatus();
     try {
       const out = await post("/cuckoo/magpie/usage", { provider: id });
@@ -99978,11 +99978,15 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       }
       try {
         const r = await api("/cuckoo/magpie/login/result?session=" + encodeURIComponent(session));
+        if (r.status === "pending" && r.stage === "refreshing") {
+          setLogin((l) => l && l.stage !== "refreshing" ? { ...l, stage: "refreshing", account: r.account || "", retry: "" } : l);
+          return;
+        }
         if (r.status === "ok") {
           stopPolling();
           const prov = sessionProviders.current[session];
+          await refreshStatus();
           setLogin((l) => l ? { ...l, stage: "done", account: r.account || "", retry: "" } : l);
-          void refreshStatus();
           void finishOnboardingLogin(prov);
         } else if (r.status === "error") {
           stopPolling();
@@ -100010,8 +100014,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         setLogin({ ...state4, stage: "error", error: out.error || "\u767B\u5F55\u5931\u8D25", keyValue: key, retry: "key" });
         return;
       }
+      await refreshStatus();
       setLogin({ ...state4, stage: "done", account: out.account || "", retry: "" });
-      void refreshStatus();
       void finishOnboardingLogin(state4.provider);
     } catch (e) {
       setLogin({ ...state4, stage: "error", error: message(e), keyValue: key, retry: "key" });
@@ -100059,7 +100063,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     const pid = providerId || onboarding.providerId;
     if (!pid) return;
     setOnboarding({ stage: "detail", providerId: pid, plugin: onboarding.plugin });
-    await new Promise((r) => setTimeout(r, 500));
+    await new Promise((r) => setTimeout(r, 250));
     stopPolling();
     setLogin(null);
     void openProviderDetail(pid);
@@ -100610,10 +100614,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             ),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: prov.routing === "rotate" ? "\u8F6E\u8BE2\u4E2D\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\uFF0C\u540C\u4E00\u8F6E\u7684\u5DE5\u5177\u8C03\u7528\u7559\u5728\u540C\u4E00\u8D26\u53F7\uFF1B429 / 5xx \u4F1A\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" : "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u5404\u662F\u4E00\u6761\u8DEF\u7531\uFF0C\u5728\u6A21\u578B\u83DC\u5355\u91CC\u5206\u5F00\u9009\u3002" })
           ] }) : null,
-          pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" }) : null,
+          pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026\uFF08\u8D26\u53F7\u5DF2\u663E\u793A\uFF0C\u7528\u91CF\u7A0D\u540E\u8865\u9F50\uFF09" }) : null,
           pd.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null,
-          !pd.loading && !pd.error && pd.data ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
-            pdAccounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u5148\u300C\u6DFB\u52A0\u8D26\u53F7\u300D\u3002" }) : null,
+          pdAccounts.length > 0 || pd.data || pd.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
+            pdAccounts.length === 0 && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u5148\u300C\u6DFB\u52A0\u8D26\u53F7\u300D\u3002" }) : null,
             pdAccounts.map((a) => {
               const ua = usageByAccount[a.key] || null;
               const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
@@ -100656,6 +100660,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ] }),
                 rest && rest.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: rest.error }) : null,
                 checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
+                !ua && pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u2026" }) : null,
                 !ua && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u8BFB\u5230\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u3002" }) : null,
                 ua && !ua.ok ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u7528\u91CF\u8BFB\u53D6\u5931\u8D25", description: ua.error || "" }) : null,
                 usage ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
@@ -100870,7 +100875,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         DialogHeader,
         {
           title: "\u767B\u5F55 " + login.providerName + (login.label ? " \xB7 " + methodLabel({ label: login.label, type: login.type }) : ""),
-          subtitle: login.stage === "done" ? "\u767B\u5F55\u6210\u529F" : "\u6309\u63D2\u4EF6\u7684\u767B\u5F55\u6D41\u7A0B\u5B8C\u6210",
+          subtitle: login.stage === "done" ? "\u767B\u5F55\u6210\u529F" : login.stage === "refreshing" ? "\u767B\u5F55\u6210\u529F \xB7 \u6B63\u5728\u540C\u6B65\u8D26\u53F7" : "\u6309\u63D2\u4EF6\u7684\u767B\u5F55\u6D41\u7A0B\u5B8C\u6210",
           onOpenChange: () => closeLogin()
         }
       ),
@@ -100915,7 +100920,20 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7B49\u5F85\u767B\u5F55\u5B8C\u6210\u2026" })
         ] }) : null,
-        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" }) : null,
+        login.stage === "refreshing" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "success", label: "\u767B\u5F55\u6210\u529F" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u628A\u8D26\u53F7\u548C\u53EF\u7528\u6A21\u578B\u540C\u6B65\u5230\u9875\u9762\u2026" })
+        ] }) : null,
+        login.stage === "done" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "success", label: "\u767B\u5F55\u6210\u529F" }),
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" })
+          ] }),
+          onboarding ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u6253\u5F00\u8D26\u53F7\u8BE6\u60C5\u2026" }) : null
+        ] }) : null,
         login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, children: [
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }),
           login.retry ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u91CD\u8BD5", variant: "secondary", size: "sm", onClick: retryLogin }) : null

@@ -399,6 +399,18 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 ### 429 全账号限流时的换号补全（2026-12-21 15:20）
 
+### 登录成功后账号立即出现（2026-12-21 22:4x）
+
+- 现象：登录成功后要等一会页面才出现新账号。原因：
+  1. 后端 loginCallback 一拿到插件凭据就把 loginResult 置 ok，然后在后台 refresh（reload 全部插件 + 重建路由 + 拉模型），前端拿到 ok 立刻刷新 status，看到的还是旧的 accounts；要等下一次刷新或重新打开详情才出现。
+  2. 详情弹窗原先要等 usage 全部读完（每个账号去插件查用量，可能好几秒）才渲染账号列表；打开时还先把旧数据清空 → 先显示「正在读取用量…」空白，再一次性出现。
+  3. 账号列表要等 refreshStatus 返回才更新；安装引导的 finishOnboardingLogin 用固定 500ms 延时。
+- 修复：
+  - 后端 service.loginCallback：拿到凭据后先置 { status:'pending', stage:'refreshing', provider, account }，await this.refresh() 完成后才置 { status:'ok' }（loginApiKey 本来就在 refresh 后才返回，不变）。
+  - 前端 LoginState 加 'refreshing' 阶段：弹窗显示「登录成功，账号 xxx 已保存。正在把账号和可用模型同步到页面…」；轮询到 ok 后先 await refreshStatus() 再显示「登录成功 / 正在打开账号详情…」并 finishOnboardingLogin（250ms）。
+  - 详情弹窗：账号列表立即用 status.providers 渲染，不等 usage；用量区域在加载时显示「正在读取这个账号的用量…」，读到后原地补齐；同一 provider 再次打开/刷新用量时保留上次数据不清空。
+- 实测：把 usage 接口人为延迟 3s，打开 WorkBuddy AI 详情 → 0.0s 账号列表已显示，2.4s 用量补齐；模拟 loginResult 序列 pending → refreshing → ok，弹窗依次显示「正在同步账号…」→「正在打开账号详情…」→ 自动打开 Trae CN 详情，账号 demo@trae.cn 立刻在列表里。测完已卸载 Trae。
+
 ### 登录方式 / 提示文案中文化（2026-12-21 20:5x）
 
 - 现象：订阅插件的登录方式标签（WorkBuddy AI account (browser) / Sign in with Qoder CN PAT …）和登录提示（Sign in to … in the browser; this finishes by itself.）都是插件自带的英文；magpie 客户端也是英文原样显示，插件没有提供中文 labels。

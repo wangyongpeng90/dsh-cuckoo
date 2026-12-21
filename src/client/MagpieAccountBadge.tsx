@@ -67,7 +67,7 @@ export default function MagpieAccountBadge(props: any) {
   const tipLines = [
     String(data.providerName || data.provider || '') + ' · ' + label,
     '状态：' + statusText,
-    data.usage && data.usage.plan ? '套餐：' + data.usage.plan : '',
+    data.usage && data.usage.plan ? '套餐：' + (/^free( plan)?$/i.test(String(data.usage.plan).trim()) ? '免费版' : data.usage.plan) : '',
     quota.tip,
   ].filter(Boolean);
   const text = quota.text && !resting && !usageError ? quota.text : '';

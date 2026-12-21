@@ -214,6 +214,32 @@ function resetText(iso: string) {
   return Math.round(hours / 24) + ' 天后重置';
 }
 
+/** 额度余额里的英文单位/周期（如 375.64 credits (monthly 80.63 · long-term 300)）翻成中文；已含中文的保持原样。 */
+function zhBalance(text: any) {
+  const s = String(text || '');
+  if (!s || /[\u4e00-\u9fff]/.test(s)) return s;
+  // 「0 credits left」/「12.5 credits left」→ 积分已用完 / 剩余 12.5 积分
+  const left = s.match(/^([0-9]+(?:\.[0-9]+)?)\s*credits?\s+left$/i);
+  if (left) return Number(left[1]) === 0 ? '积分已用完' : ('剩余 ' + left[1] + ' 积分');
+  return s.replace(/\bcredits?\b/gi, '积分').replace(/\bmonthly\b/gi, '每月').replace(/\blong-term\b/gi, '长期');
+}
+
+/** 套餐名：插件的英文 Free / Free plan → 免费版；其余原样（如「个人免费版」）。 */
+function planLabel(plan: any) {
+  const s = String(plan || '').trim();
+  if (/^free( plan)?$/i.test(s)) return '免费版';
+  return s;
+}
+
+/** 429 休息里存的 error 往往是「上游 HTTP 429：{json}」，直接显示太吓人；提炼成一句中文，原始信息放悬停 title。 */
+function restReason(error: any) {
+  const raw = String(error || '');
+  if (!raw) return '';
+  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return '上游限流（HTTP 429）：使用频率超限，到恢复时间后会自动换回这个账号。';
+  if (/HTTP 429/.test(raw)) return '上游限流（HTTP 429），到恢复时间后会自动换回这个账号。';
+  return raw.length > 120 ? raw.slice(0, 120) + '…' : raw;
+}
+
 function restText(until: number) {
   const ms = Number(until) - Date.now();
   if (!Number.isFinite(ms) || ms <= 0) return '即将恢复';
@@ -227,19 +253,23 @@ function restText(until: number) {
   return day + hh + ':' + mm + ' 恢复 · 还有 ' + left;
 }
 
-function checkinSummary(result: any, today: string): { text: string; tone: 'success' | 'warning' | 'error' | 'neutral' } {
+function checkinSummary(result: any, today: string): { text: string; tone: 'success' | 'warning' | 'error' | 'neutral'; detail?: string } {
   if (!result) return { text: '今天还没有签到记录', tone: 'neutral' };
   if (result.day !== today) return { text: '今天还没有签到记录（上次 ' + result.day + '）', tone: 'neutral' };
-  const msg = result.message ? '：' + result.message : '';
+  const raw = String(result.message || '');
+  // 插件给的失败原因常常是一大段英文：行内只留短句，完整原因放到悬停提示里，别把账号行撑成一大坨
+  const readable = raw && (/[\u4e00-\u9fff]/.test(raw) || raw.length <= 30);
+  const msg = readable ? '：' + raw : '';
+  const detail = raw && !readable ? raw : undefined;
   const streak = result.streak ? ' · 连续 ' + result.streak + ' 天' : '';
   switch (result.outcome) {
     case 'claimed': return { text: '今日已签到' + (result.credit ? ' +' + result.credit : '') + streak, tone: 'success' };
     case 'done': return { text: '今日已签到' + (result.credit ? ' · +' + result.credit : '') + streak, tone: 'success' };
-    case 'ineligible': return { text: '不符合签到条件' + msg, tone: 'neutral' };
-    case 'inactive': return { text: '现在没有签到活动' + msg, tone: 'neutral' };
-    case 'captcha': return { text: '需要验证码，请到官方 App 签到' + msg, tone: 'warning' };
-    case 'action_required': return { text: '需要你处理' + msg, tone: 'warning' };
-    default: return { text: '签到失败' + msg, tone: 'error' };
+    case 'ineligible': return { text: '不符合签到条件' + msg, tone: 'neutral', detail };
+    case 'inactive': return { text: '现在没有签到活动' + msg, tone: 'neutral', detail };
+    case 'captcha': return { text: '需要验证码，请到官方 App 签到' + msg, tone: 'warning', detail };
+    case 'action_required': return { text: '需要你处理' + msg, tone: 'warning', detail };
+    default: return { text: '签到失败' + msg, tone: 'error', detail };
   }
 }
 
@@ -637,12 +667,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), retry: 'prompt' }); }
   };
 
-  /** 安装后的引导：登录成功 → 关掉登录弹窗 → 自动打开该 provider 的账号详情页。 */
+  /** 登录成功（安装引导或手动「添加账号」都算）→ 关掉登录弹窗 → 自动打开该 provider 的账号详情页。 */
   const finishOnboardingLogin = async (providerId: string) => {
-    if (!onboarding) return;
-    const pid = providerId || onboarding.providerId;
+    const pid = providerId || (onboarding && onboarding.providerId) || '';
     if (!pid) return;
-    setOnboarding({ stage: 'detail', providerId: pid, plugin: onboarding.plugin });
+    if (onboarding) setOnboarding({ stage: 'detail', providerId: pid, plugin: onboarding.plugin });
     await new Promise((r) => setTimeout(r, 250));
     stopPolling();
     setLogin(null);
@@ -837,6 +866,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       {provs.map((p: any) => {
                         const accounts = p.accounts || [];
                         const pModels = new Set(accounts.flatMap((a: any) => (a.models || []).map((m: any) => m.id))).size;
+                        // 可用模型 = 插件给这个 provider 的全部模型；已启用 = 用户在详情里勾选的。只算已启用会把「有模型但还没勾选」显示成「0 个模型」，容易误解。
+                        const availableCount = Array.isArray(p.allModels) ? p.allModels.length : pModels;
+                        const modelText = availableCount > 0
+                          ? (pModels > 0 ? ('已启用 ' + pModels + ' / ' + availableCount + ' 个模型') : ('可用 ' + availableCount + ' 个模型 · 未启用'))
+                          : '0 个模型';
                         const loggedIn = accounts.length > 0;
                         const restMap = (status && status.rests && status.rests[p.id]) || {};
                         const restingCount = accounts.filter((a: any) => restMap[a.key] && Number(restMap[a.key].until) > Date.now()).length;
@@ -851,7 +885,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                 <HStack gap={1} vAlign="center" wrap="wrap">
                                   <StatusDot variant={loggedIn ? 'success' : 'neutral'} label={loggedIn ? '已登录' : '未登录'} />
                                   <Text type="supporting" color="secondary">
-                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + pModels + ' 个模型' + (restingCount > 0 ? ' · ' + restingCount + ' 个 429 限流中' : '')) : '未登录'}
+                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + modelText + (restingCount > 0 ? ' · ' + restingCount + ' 个 429 限流中' : '')) : '未登录'}
                                   </Text>
                                 </HStack>
                               </VStack>
@@ -1132,10 +1166,20 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 <HStack gap={1} vAlign="center">
                   <StatusDot variant={pdAccounts.length > 0 ? 'success' : 'neutral'} label={pdAccounts.length > 0 ? '已登录' : '未登录'} />
                   <Text type="supporting" color="secondary">
-                    {pdAccounts.length > 0 ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + catalog.length + ' 个模型') : '未登录'}
+                    {pdAccounts.length > 0
+                      ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + catalog.length + ' 个模型 · 已启用 ' + selectedModels.length + ' 个')
+                      : '未登录'}
                   </Text>
                 </HStack>
                 {prov.usage ? <Button label="刷新用量" variant="secondary" size="sm" isLoading={pd.loading} onClick={() => void openProviderDetail(pd.id)} /> : null}
+                {/* 详情弹窗里原本没有添加入口，未登录时提示「先添加账号」却没有按钮可点——这里补上 */}
+                <Button
+                  label="添加账号"
+                  variant="secondary"
+                  size="sm"
+                  icon={<Icon icon={PlusIcon} size="sm" />}
+                  onClick={() => { setProviderDetail(null); setChooser(prov); }}
+                />
                 {prov.checkin ? (
                   <Switch
                     label="每天自动签到"
@@ -1168,11 +1212,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   </Text>
                 </HStack>
               ) : null}
-              {pd.loading ? <Text type="supporting" color="secondary">正在读取用量…（账号已显示，用量稍后补齐）</Text> : null}
+              {pd.loading ? <Text type="supporting" color="secondary">{pdAccounts.length > 0 ? '正在读取用量…（账号已显示，用量稍后补齐）' : '正在读取用量…'}</Text> : null}
               {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
               {(pdAccounts.length > 0 || pd.data || pd.error) ? (
                 <VStack gap={4}>
-                  {pdAccounts.length === 0 && !pd.loading ? <Text type="supporting" color="secondary">还没有账号，先「添加账号」。</Text> : null}
+                  {pdAccounts.length === 0 && !pd.loading ? <Text type="supporting" color="secondary">还没有账号，点上面的「添加账号」登录后就会出现在这里。</Text> : null}
                   {pdAccounts.map((a: any) => {
                     const ua = usageByAccount[a.key] || null;
                     const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
@@ -1182,11 +1226,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     return (
                       <VStack key={a.key} gap={2} className="cuckoo-provider-detail-account">
                         <HStack gap={2} vAlign="center" wrap="wrap">
-                          {usage && usage.plan ? <Text type="supporting" color="secondary">{usage.plan}</Text> : null}
                           <Text weight="semibold">{a.label || a.key}</Text>
+                          {usage && usage.plan ? <Text type="supporting" color="secondary">{planLabel(usage.plan)}</Text> : null}
                           <HStack gap={1} vAlign="center">
                             <StatusDot variant={cs.tone} label={cs.text} />
-                            <Text type="supporting" color="secondary">{cs.text}</Text>
+                            <Text type="supporting" color="secondary" title={cs.detail || cs.text}>{cs.text}</Text>
                           </HStack>
                           {rest ? (
                             <HStack gap={1} vAlign="center">
@@ -1212,7 +1256,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                             onClick={() => setConfirm({ kind: 'account', provider: pd.id, account: a.key, label: a.label || a.key })}
                           />
                         </HStack>
-                        {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1}>{rest.error}</Text> : null}
+                        {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1} title={String(rest.error)}>{restReason(rest.error)}</Text> : null}
                         {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
                         {!ua && pd.loading ? <Text type="supporting" color="secondary">正在读取这个账号的用量…</Text> : null}
                         {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
@@ -1220,8 +1264,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         {usage ? (
                           <>
                             <HStack gap={2} wrap="wrap" vAlign="center">
-                              {usage.until ? <Text type="supporting" color="secondary">{'有效期至 ' + new Date(usage.until).toLocaleDateString()}</Text> : null}
-                              {usage.balance ? <Text type="supporting" color="secondary">{'余额：' + usage.balance}</Text> : null}
+                              {usage.until && new Date(usage.until).getFullYear() < 9000 ? <Text type="supporting" color="secondary">{'有效期至 ' + new Date(usage.until).toLocaleDateString()}</Text> : null}
+                              {usage.balance ? <Text type="supporting" color="secondary">{'余额：' + zhBalance(usage.balance)}</Text> : null}
                             </HStack>
                             {usage.error ? <Banner status="warning" title="用量没有读到" description={usage.error} /> : null}
                             <Grid columns={3} gap={2}>
@@ -1229,11 +1273,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               <VStack key={wi} gap={1}>
                                 <HStack gap={2} wrap="wrap" vAlign="center">
                                   <Text weight="medium">{windowName(w.name) || '用量窗口'}</Text>
-                                  <Text type="supporting" color="secondary">{w.display || (w.limit > 0 ? (w.amount + ' / ' + w.limit + (w.unit ? ' ' + w.unit : '')) : '')}</Text>
-                                  {w.used != null ? <Text type="supporting" color="secondary">{'已用 ' + Math.round(w.used) + '%'}</Text> : null}
+                                  <Text type="supporting" color="secondary">{zhBalance(w.display) || (w.limit > 0 ? (w.amount + ' / ' + w.limit + (w.unit ? ' ' + w.unit : '')) : '')}</Text>
+                                  {w.used != null && Number(w.limit) > 0 ? <Text type="supporting" color="secondary">{'已用 ' + Math.round(w.used) + '%'}</Text> : null}
                                   {w.resetsAt ? <Text type="supporting" color="secondary">{resetText(w.resetsAt)}</Text> : null}
                                 </HStack>
-                                {w.used != null ? <ProgressBar label={windowName(w.name) || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
+                                {w.used != null && Number(w.limit) > 0 ? <ProgressBar label={windowName(w.name) || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
                               </VStack>
                             ))}
                             </Grid>
@@ -1528,12 +1572,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   <StatusDot variant="success" label="登录成功" />
                   <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text>
                 </HStack>
-                {onboarding ? (
-                  <HStack gap={2} vAlign="center" className="cuckoo-sync-hint" role="status" aria-live="polite">
-                    <Spinner size="md" aria-label="正在打开账号详情" />
-                    <Text type="body" weight="medium">正在打开账号详情…</Text>
-                  </HStack>
-                ) : null}
+                <HStack gap={2} vAlign="center" className="cuckoo-sync-hint" role="status" aria-live="polite">
+                  <Spinner size="md" aria-label="正在打开账号详情" />
+                  <Text type="body" weight="medium">正在打开账号详情…</Text>
+                </HStack>
               </VStack>
             ) : null}
             {login.stage === 'error' ? (
@@ -1544,7 +1586,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
             ) : null}
             <HStack gap={2} className="cuckoo-dialog-actions">
               <Button label={login.stage === 'done' ? '完成' : '取消'} variant="ghost" onClick={() => {
-                if (login.stage === 'done' && onboarding && onboarding.stage === 'detail') { stopPolling(); setLogin(null); void openProviderDetail(onboarding.providerId); return; }
+                if (login.stage === 'done') { stopPolling(); setLogin(null); void openProviderDetail(login.provider); return; }
                 closeLogin();
               }} />
             </HStack>

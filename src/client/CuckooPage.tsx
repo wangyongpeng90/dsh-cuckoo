@@ -179,6 +179,17 @@ function tunnelVariant(tunnel: string) {
   return tunnel === 'ready' ? 'success' as const : tunnel === 'error' ? 'error' as const : 'neutral' as const;
 }
 
+/** capy 设备隧道的内部状态值 → 给人看的中文。 */
+function tunnelLabel(tunnel: string) {
+  switch (String(tunnel || '').toLowerCase()) {
+    case 'ready': return '在线';
+    case 'connecting': return '连接中';
+    case 'error': return '连接出错';
+    case 'offline': return '离线';
+    default: return tunnel || '未知';
+  }
+}
+
 export default function CuckooPage() {
   const [view, setView] = useState<ViewId>('free');
   const [magpieSub, setMagpieSub] = useState<'installed' | 'market'>('installed');
@@ -598,13 +609,13 @@ export default function CuckooPage() {
                       <ListItem
                         key={a.userId}
                         label={a.alias || a.userId}
-                        description={[a.email || '无邮箱', a.orgId ? 'org ' + String(a.orgId).slice(0, 10) : '', a.device ? '设备 ' + String(a.device.deviceId).slice(0, 12) : '未注册设备'].filter(Boolean).join(' · ')}
+                        description={[a.email || '无邮箱', a.device ? '设备已注册' : '未注册设备'].filter(Boolean).join(' · ')}
                         startContent={<ProviderMark tone="plum" icon={CuckooBirdIcon} size="sm" />}
                         endContent={(
                           <HStack gap={3} vAlign="center" wrap="wrap" hAlign="end">
                             <HStack gap={1} vAlign="center">
-                              <StatusDot variant={tunnelVariant(a.tunnel)} label={a.tunnel || '未知'} />
-                              <Text type="supporting" color="secondary">{a.tunnel || '未知'}</Text>
+                              <StatusDot variant={tunnelVariant(a.tunnel)} label={tunnelLabel(a.tunnel)} />
+                              <Text type="supporting" color="secondary">{tunnelLabel(a.tunnel)}</Text>
                             </HStack>
                             <Button label="删除" variant="destructive" size="sm" isLoading={busy === 'delete:' + a.userId} onClick={() => removeAccount(a.userId)} />
                           </HStack>

@@ -99576,6 +99576,25 @@ function resetText(iso) {
   if (hours < 48) return hours + " \u5C0F\u65F6\u540E\u91CD\u7F6E";
   return Math.round(hours / 24) + " \u5929\u540E\u91CD\u7F6E";
 }
+function zhBalance(text) {
+  const s = String(text || "");
+  if (!s || /[\u4e00-\u9fff]/.test(s)) return s;
+  const left = s.match(/^([0-9]+(?:\.[0-9]+)?)\s*credits?\s+left$/i);
+  if (left) return Number(left[1]) === 0 ? "\u79EF\u5206\u5DF2\u7528\u5B8C" : "\u5269\u4F59 " + left[1] + " \u79EF\u5206";
+  return s.replace(/\bcredits?\b/gi, "\u79EF\u5206").replace(/\bmonthly\b/gi, "\u6BCF\u6708").replace(/\blong-term\b/gi, "\u957F\u671F");
+}
+function planLabel(plan) {
+  const s = String(plan || "").trim();
+  if (/^free( plan)?$/i.test(s)) return "\u514D\u8D39\u7248";
+  return s;
+}
+function restReason(error) {
+  const raw = String(error || "");
+  if (!raw) return "";
+  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF1A\u4F7F\u7528\u9891\u7387\u8D85\u9650\uFF0C\u5230\u6062\u590D\u65F6\u95F4\u540E\u4F1A\u81EA\u52A8\u6362\u56DE\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  if (/HTTP 429/.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF0C\u5230\u6062\u590D\u65F6\u95F4\u540E\u4F1A\u81EA\u52A8\u6362\u56DE\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  return raw.length > 120 ? raw.slice(0, 120) + "\u2026" : raw;
+}
 function restText(until) {
   const ms = Number(until) - Date.now();
   if (!Number.isFinite(ms) || ms <= 0) return "\u5373\u5C06\u6062\u590D";
@@ -99591,7 +99610,10 @@ function restText(until) {
 function checkinSummary(result, today) {
   if (!result) return { text: "\u4ECA\u5929\u8FD8\u6CA1\u6709\u7B7E\u5230\u8BB0\u5F55", tone: "neutral" };
   if (result.day !== today) return { text: "\u4ECA\u5929\u8FD8\u6CA1\u6709\u7B7E\u5230\u8BB0\u5F55\uFF08\u4E0A\u6B21 " + result.day + "\uFF09", tone: "neutral" };
-  const msg = result.message ? "\uFF1A" + result.message : "";
+  const raw = String(result.message || "");
+  const readable = raw && (/[\u4e00-\u9fff]/.test(raw) || raw.length <= 30);
+  const msg = readable ? "\uFF1A" + raw : "";
+  const detail = raw && !readable ? raw : void 0;
   const streak = result.streak ? " \xB7 \u8FDE\u7EED " + result.streak + " \u5929" : "";
   switch (result.outcome) {
     case "claimed":
@@ -99599,15 +99621,15 @@ function checkinSummary(result, today) {
     case "done":
       return { text: "\u4ECA\u65E5\u5DF2\u7B7E\u5230" + (result.credit ? " \xB7 +" + result.credit : "") + streak, tone: "success" };
     case "ineligible":
-      return { text: "\u4E0D\u7B26\u5408\u7B7E\u5230\u6761\u4EF6" + msg, tone: "neutral" };
+      return { text: "\u4E0D\u7B26\u5408\u7B7E\u5230\u6761\u4EF6" + msg, tone: "neutral", detail };
     case "inactive":
-      return { text: "\u73B0\u5728\u6CA1\u6709\u7B7E\u5230\u6D3B\u52A8" + msg, tone: "neutral" };
+      return { text: "\u73B0\u5728\u6CA1\u6709\u7B7E\u5230\u6D3B\u52A8" + msg, tone: "neutral", detail };
     case "captcha":
-      return { text: "\u9700\u8981\u9A8C\u8BC1\u7801\uFF0C\u8BF7\u5230\u5B98\u65B9 App \u7B7E\u5230" + msg, tone: "warning" };
+      return { text: "\u9700\u8981\u9A8C\u8BC1\u7801\uFF0C\u8BF7\u5230\u5B98\u65B9 App \u7B7E\u5230" + msg, tone: "warning", detail };
     case "action_required":
-      return { text: "\u9700\u8981\u4F60\u5904\u7406" + msg, tone: "warning" };
+      return { text: "\u9700\u8981\u4F60\u5904\u7406" + msg, tone: "warning", detail };
     default:
-      return { text: "\u7B7E\u5230\u5931\u8D25" + msg, tone: "error" };
+      return { text: "\u7B7E\u5230\u5931\u8D25" + msg, tone: "error", detail };
   }
 }
 function repoUrl(value) {
@@ -100059,10 +100081,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     }
   };
   const finishOnboardingLogin = async (providerId) => {
-    if (!onboarding) return;
-    const pid = providerId || onboarding.providerId;
+    const pid = providerId || onboarding && onboarding.providerId || "";
     if (!pid) return;
-    setOnboarding({ stage: "detail", providerId: pid, plugin: onboarding.plugin });
+    if (onboarding) setOnboarding({ stage: "detail", providerId: pid, plugin: onboarding.plugin });
     await new Promise((r) => setTimeout(r, 250));
     stopPolling();
     setLogin(null);
@@ -100284,6 +100305,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           provs.map((p) => {
             const accounts = p.accounts || [];
             const pModels = new Set(accounts.flatMap((a) => (a.models || []).map((m) => m.id))).size;
+            const availableCount = Array.isArray(p.allModels) ? p.allModels.length : pModels;
+            const modelText = availableCount > 0 ? pModels > 0 ? "\u5DF2\u542F\u7528 " + pModels + " / " + availableCount + " \u4E2A\u6A21\u578B" : "\u53EF\u7528 " + availableCount + " \u4E2A\u6A21\u578B \xB7 \u672A\u542F\u7528" : "0 \u4E2A\u6A21\u578B";
             const loggedIn = accounts.length > 0;
             const restMap = status && status.rests && status.rests[p.id] || {};
             const restingCount = accounts.filter((a) => restMap[a.key] && Number(restMap[a.key].until) > Date.now()).length;
@@ -100295,7 +100318,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" + (restingCount > 0 ? " \xB7 " + restingCount + " \u4E2A 429 \u9650\u6D41\u4E2D" : "") : "\u672A\u767B\u5F55" })
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + modelText + (restingCount > 0 ? " \xB7 " + restingCount + " \u4E2A 429 \u9650\u6D41\u4E2D" : "") : "\u672A\u767B\u5F55" })
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
@@ -100581,9 +100604,22 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: pdAccounts.length > 0 ? "success" : "neutral", label: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55 \xB7 " + pdAccounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + catalog.length + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u5DF2\u767B\u5F55 \xB7 " + pdAccounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + catalog.length + " \u4E2A\u6A21\u578B \xB7 \u5DF2\u542F\u7528 " + selectedModels.length + " \u4E2A" : "\u672A\u767B\u5F55" })
             ] }),
             prov.usage ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u5237\u65B0\u7528\u91CF", variant: "secondary", size: "sm", isLoading: pd.loading, onClick: () => void openProviderDetail(pd.id) }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+              Button,
+              {
+                label: "\u6DFB\u52A0\u8D26\u53F7",
+                variant: "secondary",
+                size: "sm",
+                icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }),
+                onClick: () => {
+                  setProviderDetail(null);
+                  setChooser(prov);
+                }
+              }
+            ),
             prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
               Switch,
               {
@@ -100614,10 +100650,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             ),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: prov.routing === "rotate" ? "\u8F6E\u8BE2\u4E2D\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\uFF0C\u540C\u4E00\u8F6E\u7684\u5DE5\u5177\u8C03\u7528\u7559\u5728\u540C\u4E00\u8D26\u53F7\uFF1B429 / 5xx \u4F1A\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" : "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u5404\u662F\u4E00\u6761\u8DEF\u7531\uFF0C\u5728\u6A21\u578B\u83DC\u5355\u91CC\u5206\u5F00\u9009\u3002" })
           ] }) : null,
-          pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026\uFF08\u8D26\u53F7\u5DF2\u663E\u793A\uFF0C\u7528\u91CF\u7A0D\u540E\u8865\u9F50\uFF09" }) : null,
+          pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026\uFF08\u8D26\u53F7\u5DF2\u663E\u793A\uFF0C\u7528\u91CF\u7A0D\u540E\u8865\u9F50\uFF09" : "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" }) : null,
           pd.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null,
           pdAccounts.length > 0 || pd.data || pd.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, children: [
-            pdAccounts.length === 0 && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u5148\u300C\u6DFB\u52A0\u8D26\u53F7\u300D\u3002" }) : null,
+            pdAccounts.length === 0 && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD8\u6CA1\u6709\u8D26\u53F7\uFF0C\u70B9\u4E0A\u9762\u7684\u300C\u6DFB\u52A0\u8D26\u53F7\u300D\u767B\u5F55\u540E\u5C31\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002" }) : null,
             pdAccounts.map((a) => {
               const ua = usageByAccount[a.key] || null;
               const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
@@ -100626,11 +100662,11 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               const rest = restEntry && Number(restEntry.until) > Date.now() ? restEntry : null;
               return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, className: "cuckoo-provider-detail-account", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                  usage && usage.plan ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: usage.plan }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: a.label || a.key }),
+                  usage && usage.plan ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: planLabel(usage.plan) }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: cs.tone, label: cs.text }),
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: cs.text })
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", title: cs.detail || cs.text, children: cs.text })
                   ] }),
                   rest ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "warning", label: "429 \u9650\u6D41\u4E2D" }),
@@ -100658,25 +100694,25 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     }
                   )
                 ] }),
-                rest && rest.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: rest.error }) : null,
+                rest && rest.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, title: String(rest.error), children: restReason(rest.error) }) : null,
                 checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
                 !ua && pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u2026" }) : null,
                 !ua && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u8BFB\u5230\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u3002" }) : null,
                 ua && !ua.ok ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u7528\u91CF\u8BFB\u53D6\u5931\u8D25", description: ua.error || "" }) : null,
                 usage ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-                    usage.until ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6709\u6548\u671F\u81F3 " + new Date(usage.until).toLocaleDateString() }) : null,
-                    usage.balance ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F59\u989D\uFF1A" + usage.balance }) : null
+                    usage.until && new Date(usage.until).getFullYear() < 9e3 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6709\u6548\u671F\u81F3 " + new Date(usage.until).toLocaleDateString() }) : null,
+                    usage.balance ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F59\u989D\uFF1A" + zhBalance(usage.balance) }) : null
                   ] }),
                   usage.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "warning", title: "\u7528\u91CF\u6CA1\u6709\u8BFB\u5230", description: usage.error }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Grid, { columns: 3, gap: 2, children: (usage.windows || []).map((w, wi) => /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: windowName(w.name) || "\u7528\u91CF\u7A97\u53E3" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: w.display || (w.limit > 0 ? w.amount + " / " + w.limit + (w.unit ? " " + w.unit : "") : "") }),
-                      w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u7528 " + Math.round(w.used) + "%" }) : null,
+                      /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: zhBalance(w.display) || (w.limit > 0 ? w.amount + " / " + w.limit + (w.unit ? " " + w.unit : "") : "") }),
+                      w.used != null && Number(w.limit) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5DF2\u7528 " + Math.round(w.used) + "%" }) : null,
                       w.resetsAt ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: resetText(w.resetsAt) }) : null
                     ] }),
-                    w.used != null ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProgressBar, { label: windowName(w.name) || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null
+                    w.used != null && Number(w.limit) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(ProgressBar, { label: windowName(w.name) || "\u7528\u91CF", isLabelHidden: true, value: Math.min(100, Math.max(0, w.used)), max: 100 }) : null
                   ] }, wi)) })
                 ] }) : null
               ] }, a.key);
@@ -100938,20 +100974,20 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "success", label: "\u767B\u5F55\u6210\u529F" }),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u767B\u5F55\u6210\u529F\uFF0C\u8D26\u53F7 " + (login.account || "") + " \u5DF2\u4FDD\u5B58\u3002" })
           ] }),
-          onboarding ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-sync-hint", role: "status", "aria-live": "polite", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-sync-hint", role: "status", "aria-live": "polite", children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Spinner, { size: "md", "aria-label": "\u6B63\u5728\u6253\u5F00\u8D26\u53F7\u8BE6\u60C5" }),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "body", weight: "medium", children: "\u6B63\u5728\u6253\u5F00\u8D26\u53F7\u8BE6\u60C5\u2026" })
-          ] }) : null
+          ] })
         ] }) : null,
         login.stage === "error" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, children: [
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210", description: login.error || "\u767B\u5F55\u5931\u8D25" }),
           login.retry ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u91CD\u8BD5", variant: "secondary", size: "sm", onClick: retryLogin }) : null
         ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: login.stage === "done" ? "\u5B8C\u6210" : "\u53D6\u6D88", variant: "ghost", onClick: () => {
-          if (login.stage === "done" && onboarding && onboarding.stage === "detail") {
+          if (login.stage === "done") {
             stopPolling();
             setLogin(null);
-            void openProviderDetail(onboarding.providerId);
+            void openProviderDetail(login.provider);
             return;
           }
           closeLogin();
@@ -101063,6 +101099,20 @@ function message2(error) {
 }
 function tunnelVariant(tunnel) {
   return tunnel === "ready" ? "success" : tunnel === "error" ? "error" : "neutral";
+}
+function tunnelLabel(tunnel) {
+  switch (String(tunnel || "").toLowerCase()) {
+    case "ready":
+      return "\u5728\u7EBF";
+    case "connecting":
+      return "\u8FDE\u63A5\u4E2D";
+    case "error":
+      return "\u8FDE\u63A5\u51FA\u9519";
+    case "offline":
+      return "\u79BB\u7EBF";
+    default:
+      return tunnel || "\u672A\u77E5";
+  }
 }
 function CuckooPage() {
   const [view2, setView] = (0, import_react161.useState)("free");
@@ -101504,12 +101554,12 @@ function CuckooPage() {
               ListItem,
               {
                 label: a.alias || a.userId,
-                description: [a.email || "\u65E0\u90AE\u7BB1", a.orgId ? "org " + String(a.orgId).slice(0, 10) : "", a.device ? "\u8BBE\u5907 " + String(a.device.deviceId).slice(0, 12) : "\u672A\u6CE8\u518C\u8BBE\u5907"].filter(Boolean).join(" \xB7 "),
+                description: [a.email || "\u65E0\u90AE\u7BB1", a.device ? "\u8BBE\u5907\u5DF2\u6CE8\u518C" : "\u672A\u6CE8\u518C\u8BBE\u5907"].filter(Boolean).join(" \xB7 "),
                 startContent: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(ProviderMark, { tone: "plum", icon: CuckooBirdIcon, size: "sm" }),
                 endContent: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", hAlign: "end", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(StatusDot, { variant: tunnelVariant(a.tunnel), label: a.tunnel || "\u672A\u77E5" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: a.tunnel || "\u672A\u77E5" })
+                    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(StatusDot, { variant: tunnelVariant(a.tunnel), label: tunnelLabel(a.tunnel) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: tunnelLabel(a.tunnel) })
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u5220\u9664", variant: "destructive", size: "sm", isLoading: busy === "delete:" + a.userId, onClick: () => removeAccount(a.userId) })
                 ] })
@@ -101856,7 +101906,7 @@ function MagpieAccountBadge(props2) {
   const tipLines = [
     String(data.providerName || data.provider || "") + " \xB7 " + label,
     "\u72B6\u6001\uFF1A" + statusText,
-    data.usage && data.usage.plan ? "\u5957\u9910\uFF1A" + data.usage.plan : "",
+    data.usage && data.usage.plan ? "\u5957\u9910\uFF1A" + (/^free( plan)?$/i.test(String(data.usage.plan).trim()) ? "\u514D\u8D39\u7248" : data.usage.plan) : "",
     quota.tip
   ].filter(Boolean);
   const text = quota.text && !resting && !usageError ? quota.text : "";

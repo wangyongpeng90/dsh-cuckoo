@@ -99628,6 +99628,18 @@ function resetText(iso) {
   if (hours < 48) return hours + " \u5C0F\u65F6\u540E\u91CD\u7F6E";
   return Math.round(hours / 24) + " \u5929\u540E\u91CD\u7F6E";
 }
+function restText(until) {
+  const ms = Number(until) - Date.now();
+  if (!Number.isFinite(ms) || ms <= 0) return "\u5373\u5C06\u6062\u590D";
+  const d = new Date(until);
+  const now4 = /* @__PURE__ */ new Date();
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  const day = d.toDateString() === now4.toDateString() ? "" : d.getMonth() + 1 + "-" + d.getDate() + " ";
+  const mins = Math.round(ms / 6e4);
+  const left = mins < 60 ? mins + " \u5206\u949F" : Math.round(mins / 60) + " \u5C0F\u65F6";
+  return day + hh + ":" + mm + " \u6062\u590D \xB7 \u8FD8\u6709 " + left;
+}
 function checkinSummary(result, today) {
   if (!result) return { text: "\u4ECA\u5929\u8FD8\u6CA1\u6709\u7B7E\u5230\u8BB0\u5F55", tone: "neutral" };
   if (result.day !== today) return { text: "\u4ECA\u5929\u8FD8\u6CA1\u6709\u7B7E\u5230\u8BB0\u5F55\uFF08\u4E0A\u6B21 " + result.day + "\uFF09", tone: "neutral" };
@@ -99820,6 +99832,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const openProviderDetail = async (id) => {
     setCheckinNote(null);
     setProviderDetail({ id, loading: true });
+    void refreshStatus();
     try {
       const out = await post("/cuckoo/magpie/usage", { provider: id });
       if (out && out.ok === false) setProviderDetail({ id, loading: false, error: out.error || "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25" });
@@ -100272,6 +100285,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             const accounts = p.accounts || [];
             const pModels = new Set(accounts.flatMap((a) => (a.models || []).map((m) => m.id))).size;
             const loggedIn = accounts.length > 0;
+            const restMap = status && status.rests && status.rests[p.id] || {};
+            const restingCount = accounts.filter((a) => restMap[a.key] && Number(restMap[a.key].until) > Date.now()).length;
             return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 2, className: "cuckoo-magpie-provider", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
               /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 0, className: "cuckoo-plugin-title", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
@@ -100280,7 +100295,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" + (restingCount > 0 ? " \xB7 " + restingCount + " \u4E2A 429 \u9650\u6D41\u4E2D" : "") : "\u672A\u767B\u5F55" })
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
@@ -100541,6 +100556,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               const ua = usageByAccount[a.key] || null;
               const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
               const usage = ua && ua.ok ? ua.usage : null;
+              const restEntry = status && status.rests && status.rests[pd.id] ? status.rests[pd.id][a.key] : null;
+              const rest = restEntry && Number(restEntry.until) > Date.now() ? restEntry : null;
               return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, className: "cuckoo-provider-detail-account", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
                   usage && usage.plan ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: usage.plan }) : null,
@@ -100549,6 +100566,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: cs.tone, label: cs.text }),
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: cs.text })
                   ] }),
+                  rest ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "warning", label: "429 \u9650\u6D41\u4E2D" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "429 \u9650\u6D41\u4E2D \xB7 " + restText(rest.until) })
+                  ] }) : null,
                   prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                     Button,
                     {
@@ -100571,6 +100592,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     }
                   )
                 ] }),
+                rest && rest.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: rest.error }) : null,
                 checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
                 !ua && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u8BFB\u5230\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u3002" }) : null,
                 ua && !ua.ok ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u7528\u91CF\u8BFB\u53D6\u5931\u8D25", description: ua.error || "" }) : null,

@@ -364,3 +364,10 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 另修了 hot reload 竞态：rebuild 在 await 模型列表期间被 dispose 后还会继续 → 用旧 closure 注册 adapter（getMagpieService() 返回 null →「Magpie 插件服务未启动」；之后的 reload 报 already registered）。加了 this.disposed 检查（refresh 各 await 后、rebuild 循环后）；catch already registered 时把我们的 ids 从 llm.adapters 删掉再注册一次。
 - 验证：单测（A,A,B,C,A,B）；真实请求日志 turn=1 within=false；adapter 恢复后请求能到上游（当前 3 个账号都 429，resetAt 明天 11:15）。
 
+### 429 限流标记（2026-12-21 晚）
+
+- magpie 的账号行对 resting 账号显示 restSay(rest)：「rate limited · back at 16:34 · in 3h 20m」，hover 是 vendor 的 429 原文；它把 429 记成 rest（why=rate，until=resetAt）。
+- 我们：service.rest 值改成对象 { until, status, error, at }；status() 新增 rests（过滤过期）；generate 429/5xx 时把 status 与 error 写进去。
+- UI：详情弹窗账号行加「⚠ 429 限流中 · 16:34 恢复 · 还有 4 小时」，下面一行 vendor 的 429 原文（maxLines 1）；provider 行加「· 3 个 429 限流中」；openProviderDetail 时也 refreshStatus。
+- 落盘：~/.dsh/cuckoo/magpie/rests.json（跨热重载/重启保留；已验证 touch 触发热重载后 restCount 还是 3）。
+

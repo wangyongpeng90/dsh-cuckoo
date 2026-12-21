@@ -178,6 +178,19 @@ function resetText(iso: string) {
   return Math.round(hours / 24) + ' 天后重置';
 }
 
+function restText(until: number) {
+  const ms = Number(until) - Date.now();
+  if (!Number.isFinite(ms) || ms <= 0) return '即将恢复';
+  const d = new Date(until);
+  const now = new Date();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const day = d.toDateString() === now.toDateString() ? '' : (d.getMonth() + 1) + '-' + d.getDate() + ' ';
+  const mins = Math.round(ms / 60000);
+  const left = mins < 60 ? (mins + ' 分钟') : (Math.round(mins / 60) + ' 小时');
+  return day + hh + ':' + mm + ' 恢复 · 还有 ' + left;
+}
+
 function checkinSummary(result: any, today: string): { text: string; tone: 'success' | 'warning' | 'error' | 'neutral' } {
   if (!result) return { text: '今天还没有签到记录', tone: 'neutral' };
   if (result.day !== today) return { text: '今天还没有签到记录（上次 ' + result.day + '）', tone: 'neutral' };
@@ -362,6 +375,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const openProviderDetail = async (id: string) => {
     setCheckinNote(null);
     setProviderDetail({ id, loading: true });
+    void refreshStatus(); // 刷新 status.rests，让 429 限流标记是最新的
     try {
       const out = await post('/cuckoo/magpie/usage', { provider: id });
       if (out && out.ok === false) setProviderDetail({ id, loading: false, error: out.error || '读取用量失败' });
@@ -742,6 +756,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         const accounts = p.accounts || [];
                         const pModels = new Set(accounts.flatMap((a: any) => (a.models || []).map((m: any) => m.id))).size;
                         const loggedIn = accounts.length > 0;
+                        const restMap = (status && status.rests && status.rests[p.id]) || {};
+                        const restingCount = accounts.filter((a: any) => restMap[a.key] && Number(restMap[a.key].until) > Date.now()).length;
                         return (
                           <VStack key={p.id} gap={2} className="cuckoo-magpie-provider">
                             <HStack gap={2} vAlign="center" wrap="wrap">
@@ -753,7 +769,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                 <HStack gap={1} vAlign="center" wrap="wrap">
                                   <StatusDot variant={loggedIn ? 'success' : 'neutral'} label={loggedIn ? '已登录' : '未登录'} />
                                   <Text type="supporting" color="secondary">
-                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + pModels + ' 个模型') : '未登录'}
+                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + pModels + ' 个模型' + (restingCount > 0 ? ' · ' + restingCount + ' 个 429 限流中' : '')) : '未登录'}
                                   </Text>
                                 </HStack>
                               </VStack>
@@ -1022,6 +1038,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     const ua = usageByAccount[a.key] || null;
                     const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
                     const usage = ua && ua.ok ? ua.usage : null;
+                    const restEntry = status && status.rests && status.rests[pd.id] ? status.rests[pd.id][a.key] : null;
+                    const rest = restEntry && Number(restEntry.until) > Date.now() ? restEntry : null;
                     return (
                       <VStack key={a.key} gap={2} className="cuckoo-provider-detail-account">
                         <HStack gap={2} vAlign="center" wrap="wrap">
@@ -1031,6 +1049,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                             <StatusDot variant={cs.tone} label={cs.text} />
                             <Text type="supporting" color="secondary">{cs.text}</Text>
                           </HStack>
+                          {rest ? (
+                            <HStack gap={1} vAlign="center">
+                              <StatusDot variant="warning" label="429 限流中" />
+                              <Text type="supporting" color="secondary">{'429 限流中 · ' + restText(rest.until)}</Text>
+                            </HStack>
+                          ) : null}
                           {prov.checkin ? (
                             <Button
                               label={cs.tone === 'success' ? '已签到' : '签到'}
@@ -1049,6 +1073,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                             onClick={() => setConfirm({ kind: 'account', provider: pd.id, account: a.key, label: a.label || a.key })}
                           />
                         </HStack>
+                        {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1}>{rest.error}</Text> : null}
                         {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
                         {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
                         {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}

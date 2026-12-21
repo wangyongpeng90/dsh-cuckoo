@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Section } from '@astryxdesign/core/Section';
-import { List, ListItem } from '@astryxdesign/core/List';
 import { Button } from '@astryxdesign/core/Button';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { Text } from '@astryxdesign/core/Text';
@@ -30,9 +29,12 @@ import {
   Cog6ToothIcon,
   ClipboardIcon,
   MagnifyingGlassIcon,
+  PauseIcon,
+  PlayIcon,
   PlusIcon,
   PuzzlePieceIcon,
   ShoppingBagIcon,
+  TrashIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
@@ -51,12 +53,6 @@ function post(path: string, body?: unknown) {
 
 function message(error: unknown) {
   return error && (error as Error).message ? (error as Error).message : String(error);
-}
-
-function typeLabel(type: string) {
-  if (type === 'oauth') return 'OAuth';
-  if (type === 'api') return 'API Key';
-  return type || '凭据';
 }
 
 function methodLabel(method: any) {
@@ -252,7 +248,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [notice, setNotice] = useState('');
   const [login, setLogin] = useState<LoginState | null>(null);
   const [chooser, setChooser] = useState<any | null>(null);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
   const [providerDetail, setProviderDetail] = useState<{ id: string; loading: boolean; data?: any; error?: string } | null>(null);
   const [checkinBusy, setCheckinBusy] = useState('');
@@ -493,7 +488,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           stopPolling();
           const prov = sessionProviders.current[session];
           setLogin((l) => l ? { ...l, stage: 'done', account: r.account || '', retry: '' } : l);
-          if (prov) setExpanded((prev) => ({ ...prev, [prov]: true }));
           void refreshStatus();
         } else if (r.status === 'error') {
           stopPolling();
@@ -520,7 +514,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       const out = await post('/cuckoo/magpie/login/apikey', { provider: state.provider, method: state.method, inputs: state.inputs, key });
       if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '登录失败', keyValue: key, retry: 'key' }); return; }
       setLogin({ ...state, stage: 'done', account: out.account || '', retry: '' });
-      setExpanded((prev) => ({ ...prev, [state.provider]: true }));
       void refreshStatus();
     } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), keyValue: key, retry: 'key' }); }
   };
@@ -703,9 +696,25 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           <Text type="code" color="secondary">{pl.name}</Text>
                         </VStack>
                         <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
-                          <Button label="详情" variant="secondary" size="sm" onClick={() => void openDetail(pl.name)} />
-                          <Button label={pl.enabled ? '停用' : '启用'} variant="secondary" size="sm" isLoading={busy === 'toggle:' + pl.name} onClick={() => void togglePlugin(pl.name, !pl.enabled)} />
-                          <Button label="卸载" variant="destructive" size="sm" onClick={() => setConfirm({ kind: 'uninstall', name: pl.name, title: display })} />
+                          <Button
+                            isIconOnly
+                            label={pl.enabled ? '停用' : '启用'}
+                            tooltip={pl.enabled ? '停用插件' : '启用插件'}
+                            variant="secondary"
+                            size="sm"
+                            icon={<Icon icon={pl.enabled ? PauseIcon : PlayIcon} size="sm" />}
+                            isLoading={busy === 'toggle:' + pl.name}
+                            onClick={() => void togglePlugin(pl.name, !pl.enabled)}
+                          />
+                          <Button
+                            isIconOnly
+                            label="卸载"
+                            tooltip="卸载插件"
+                            variant="destructive"
+                            size="sm"
+                            icon={<Icon icon={TrashIcon} size="sm" />}
+                            onClick={() => setConfirm({ kind: 'uninstall', name: pl.name, title: display })}
+                          />
                         </HStack>
                       </HStack>
                       {loadFailure ? (
@@ -722,7 +731,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       {provs.map((p: any) => {
                         const accounts = p.accounts || [];
                         const pModels = new Set(accounts.flatMap((a: any) => (a.models || []).map((m: any) => m.id))).size;
-                        const isOpen = expanded[p.id] === true;
                         const loggedIn = accounts.length > 0;
                         return (
                           <VStack key={p.id} gap={2} className="cuckoo-magpie-provider">
@@ -742,28 +750,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
                                 <Button label="详情" variant="ghost" size="sm" onClick={() => void openProviderDetail(p.id)} />
                                 <Button label="添加账号" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => setChooser(p)} />
-                                {loggedIn ? (
-                                  <Button label={isOpen ? '收起账号' : '管理账号'} variant="ghost" size="sm" onClick={() => setExpanded((prev) => ({ ...prev, [p.id]: !isOpen }))} />
-                                ) : null}
                               </HStack>
                             </HStack>
-                            {isOpen && loggedIn ? (
-                              <List hasDividers edge="flush" className="cuckoo-rows">
-                                {accounts.map((a: any) => (
-                                  <ListItem
-                                    key={a.key}
-                                    label={<Text weight="medium">{a.label || a.key}</Text>}
-                                    description={(
-                                      <VStack gap={0}>
-                                        <Text type="supporting" color="secondary">{typeLabel(a.type) + ' · ' + ((a.models || []).length) + ' 个模型'}</Text>
-                                        <Text type="code" color="secondary">{a.routeId}</Text>
-                                      </VStack>
-                                    )}
-                                    endContent={<Button label="移除" variant="ghost" size="sm" isLoading={busy === 'account:' + a.key} onClick={() => setConfirm({ kind: 'account', provider: p.id, account: a.key, label: a.label || a.key })} />}
-                                  />
-                                ))}
-                              </List>
-                            ) : null}
                           </VStack>
                         );
                       })}
@@ -1021,6 +1009,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               onClick={() => void doCheckin(pd.id, a.key)}
                             />
                           ) : null}
+                          <Button
+                            label="移除"
+                            variant="ghost"
+                            size="sm"
+                            isLoading={busy === 'account:' + a.key}
+                            onClick={() => setConfirm({ kind: 'account', provider: pd.id, account: a.key, label: a.label || a.key })}
+                          />
                         </HStack>
                         {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
                         {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}

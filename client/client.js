@@ -795,7 +795,7 @@ var require_scheduler = __commonJS({
 var require_react_dom_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
     "use strict";
-    var React53 = require_react19();
+    var React56 = require_react19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
       if (1 < arguments.length) {
@@ -837,7 +837,7 @@ var require_react_dom_production = __commonJS({
         implementation
       };
     }
-    var ReactSharedInternals = React53.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React56.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     function getCrossOriginStringAs(as, input) {
       if ("font" === as) return "";
       if ("string" === typeof input)
@@ -979,7 +979,7 @@ var require_react_dom_client_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
     "use strict";
     var Scheduler = require_scheduler();
-    var React53 = require_react19();
+    var React56 = require_react19();
     var ReactDOM = require_react_dom19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
@@ -1270,7 +1270,7 @@ var require_react_dom_client_production = __commonJS({
       return null;
     }
     var isArrayImpl = Array.isArray;
-    var ReactSharedInternals = React53.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React56.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var sharedNotPendingObject = {
       pending: false,
@@ -14419,7 +14419,7 @@ var require_react_dom_client_production = __commonJS({
         0 === i && attemptExplicitHydrationTarget(target);
       }
     };
-    var isomorphicReactPackageVersion$jscomp$inline_2043 = React53.version;
+    var isomorphicReactPackageVersion$jscomp$inline_2043 = React56.version;
     if ("19.3.1" !== isomorphicReactPackageVersion$jscomp$inline_2043)
       throw Error(
         formatProdErrorMessage(
@@ -87701,9 +87701,9 @@ function MagnifyingGlassIcon({
 var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(MagnifyingGlassIcon);
 var MagnifyingGlassIcon_default = ForwardRef21;
 
-// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PauseIcon.js
 var React32 = __toESM(require_react19(), 1);
-function PlusIcon({
+function PauseIcon({
   title,
   titleId,
   ...props2
@@ -87723,15 +87723,15 @@ function PlusIcon({
   }, title) : null, /* @__PURE__ */ React32.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M12 4.5v15m7.5-7.5h-15"
+    d: "M15.75 5.25v13.5m-7.5-13.5v13.5"
   }));
 }
-var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(PlusIcon);
-var PlusIcon_default = ForwardRef22;
+var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(PauseIcon);
+var PauseIcon_default = ForwardRef22;
 
-// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PlayIcon.js
 var React33 = __toESM(require_react19(), 1);
-function PuzzlePieceIcon({
+function PlayIcon({
   title,
   titleId,
   ...props2
@@ -87751,15 +87751,15 @@ function PuzzlePieceIcon({
   }, title) : null, /* @__PURE__ */ React33.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"
+    d: "M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
   }));
 }
-var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(PuzzlePieceIcon);
-var PuzzlePieceIcon_default = ForwardRef23;
+var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(PlayIcon);
+var PlayIcon_default = ForwardRef23;
 
-// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
 var React34 = __toESM(require_react19(), 1);
-function ShoppingBagIcon({
+function PlusIcon({
   title,
   titleId,
   ...props2
@@ -87779,15 +87779,15 @@ function ShoppingBagIcon({
   }, title) : null, /* @__PURE__ */ React34.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+    d: "M12 4.5v15m7.5-7.5h-15"
   }));
 }
-var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(ShoppingBagIcon);
-var ShoppingBagIcon_default = ForwardRef24;
+var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(PlusIcon);
+var PlusIcon_default = ForwardRef24;
 
-// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
 var React35 = __toESM(require_react19(), 1);
-function SignalIcon({
+function PuzzlePieceIcon({
   title,
   titleId,
   ...props2
@@ -87807,15 +87807,15 @@ function SignalIcon({
   }, title) : null, /* @__PURE__ */ React35.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+    d: "M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"
   }));
 }
-var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(SignalIcon);
-var SignalIcon_default = ForwardRef25;
+var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(PuzzlePieceIcon);
+var PuzzlePieceIcon_default = ForwardRef25;
 
-// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
 var React36 = __toESM(require_react19(), 1);
-function SparklesIcon({
+function ShoppingBagIcon({
   title,
   titleId,
   ...props2
@@ -87835,15 +87835,15 @@ function SparklesIcon({
   }, title) : null, /* @__PURE__ */ React36.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
+    d: "M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
   }));
 }
-var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(SparklesIcon);
-var SparklesIcon_default = ForwardRef26;
+var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(ShoppingBagIcon);
+var ShoppingBagIcon_default = ForwardRef26;
 
-// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
+// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
 var React37 = __toESM(require_react19(), 1);
-function Squares2X2Icon({
+function SignalIcon({
   title,
   titleId,
   ...props2
@@ -87863,15 +87863,15 @@ function Squares2X2Icon({
   }, title) : null, /* @__PURE__ */ React37.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
+    d: "M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
   }));
 }
-var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(Squares2X2Icon);
-var Squares2X2Icon_default = ForwardRef27;
+var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(SignalIcon);
+var SignalIcon_default = ForwardRef27;
 
-// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
+// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
 var React38 = __toESM(require_react19(), 1);
-function UserGroupIcon({
+function SparklesIcon({
   title,
   titleId,
   ...props2
@@ -87891,15 +87891,15 @@ function UserGroupIcon({
   }, title) : null, /* @__PURE__ */ React38.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+    d: "M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
   }));
 }
-var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(UserGroupIcon);
-var UserGroupIcon_default = ForwardRef28;
+var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(SparklesIcon);
+var SparklesIcon_default = ForwardRef28;
 
-// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
 var React39 = __toESM(require_react19(), 1);
-function UserPlusIcon({
+function Squares2X2Icon({
   title,
   titleId,
   ...props2
@@ -87919,15 +87919,15 @@ function UserPlusIcon({
   }, title) : null, /* @__PURE__ */ React39.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
+    d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
   }));
 }
-var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(UserPlusIcon);
-var UserPlusIcon_default = ForwardRef29;
+var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(Squares2X2Icon);
+var Squares2X2Icon_default = ForwardRef29;
 
-// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
+// node_modules/@heroicons/react/24/outline/esm/TrashIcon.js
 var React40 = __toESM(require_react19(), 1);
-function XMarkIcon({
+function TrashIcon({
   title,
   titleId,
   ...props2
@@ -87947,23 +87947,25 @@ function XMarkIcon({
   }, title) : null, /* @__PURE__ */ React40.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M6 18 18 6M6 6l12 12"
+    d: "m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
   }));
 }
-var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(XMarkIcon);
-var XMarkIcon_default = ForwardRef30;
+var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(TrashIcon);
+var TrashIcon_default = ForwardRef30;
 
-// node_modules/@heroicons/react/24/solid/esm/ArrowsRightLeftIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
 var React41 = __toESM(require_react19(), 1);
-function ArrowsRightLeftIcon2({
+function UserGroupIcon({
   title,
   titleId,
   ...props2
 }, svgRef) {
   return /* @__PURE__ */ React41.createElement("svg", Object.assign({
     xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
     viewBox: "0 0 24 24",
-    fill: "currentColor",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
     "aria-hidden": "true",
     "data-slot": "icon",
     ref: svgRef,
@@ -87971,25 +87973,27 @@ function ArrowsRightLeftIcon2({
   }, props2), title ? /* @__PURE__ */ React41.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React41.createElement("path", {
-    fillRule: "evenodd",
-    d: "M15.97 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06l3.22-3.22H7.5a.75.75 0 0 1 0-1.5h11.69l-3.22-3.22a.75.75 0 0 1 0-1.06Zm-7.94 9a.75.75 0 0 1 0 1.06l-3.22 3.22H16.5a.75.75 0 0 1 0 1.5H4.81l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 0Z",
-    clipRule: "evenodd"
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
   }));
 }
-var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(ArrowsRightLeftIcon2);
-var ArrowsRightLeftIcon_default2 = ForwardRef31;
+var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(UserGroupIcon);
+var UserGroupIcon_default = ForwardRef31;
 
-// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
 var React42 = __toESM(require_react19(), 1);
-function BoltIcon2({
+function UserPlusIcon({
   title,
   titleId,
   ...props2
 }, svgRef) {
   return /* @__PURE__ */ React42.createElement("svg", Object.assign({
     xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
     viewBox: "0 0 24 24",
-    fill: "currentColor",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
     "aria-hidden": "true",
     "data-slot": "icon",
     ref: svgRef,
@@ -87997,25 +88001,27 @@ function BoltIcon2({
   }, props2), title ? /* @__PURE__ */ React42.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React42.createElement("path", {
-    fillRule: "evenodd",
-    d: "M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z",
-    clipRule: "evenodd"
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
   }));
 }
-var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(BoltIcon2);
-var BoltIcon_default2 = ForwardRef32;
+var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(UserPlusIcon);
+var UserPlusIcon_default = ForwardRef32;
 
-// node_modules/@heroicons/react/24/solid/esm/DocumentTextIcon.js
+// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
 var React43 = __toESM(require_react19(), 1);
-function DocumentTextIcon2({
+function XMarkIcon({
   title,
   titleId,
   ...props2
 }, svgRef) {
   return /* @__PURE__ */ React43.createElement("svg", Object.assign({
     xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
     viewBox: "0 0 24 24",
-    fill: "currentColor",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
     "aria-hidden": "true",
     "data-slot": "icon",
     ref: svgRef,
@@ -88023,19 +88029,17 @@ function DocumentTextIcon2({
   }, props2), title ? /* @__PURE__ */ React43.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React43.createElement("path", {
-    fillRule: "evenodd",
-    d: "M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z",
-    clipRule: "evenodd"
-  }), /* @__PURE__ */ React43.createElement("path", {
-    d: "M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M6 18 18 6M6 6l12 12"
   }));
 }
-var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(DocumentTextIcon2);
-var DocumentTextIcon_default2 = ForwardRef33;
+var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(XMarkIcon);
+var XMarkIcon_default = ForwardRef33;
 
-// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+// node_modules/@heroicons/react/24/solid/esm/ArrowsRightLeftIcon.js
 var React44 = __toESM(require_react19(), 1);
-function InformationCircleIcon2({
+function ArrowsRightLeftIcon2({
   title,
   titleId,
   ...props2
@@ -88052,16 +88056,16 @@ function InformationCircleIcon2({
     id: titleId
   }, title) : null, /* @__PURE__ */ React44.createElement("path", {
     fillRule: "evenodd",
-    d: "M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
+    d: "M15.97 2.47a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06l3.22-3.22H7.5a.75.75 0 0 1 0-1.5h11.69l-3.22-3.22a.75.75 0 0 1 0-1.06Zm-7.94 9a.75.75 0 0 1 0 1.06l-3.22 3.22H16.5a.75.75 0 0 1 0 1.5H4.81l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 0Z",
     clipRule: "evenodd"
   }));
 }
-var ForwardRef34 = /* @__PURE__ */ React44.forwardRef(InformationCircleIcon2);
-var InformationCircleIcon_default2 = ForwardRef34;
+var ForwardRef34 = /* @__PURE__ */ React44.forwardRef(ArrowsRightLeftIcon2);
+var ArrowsRightLeftIcon_default2 = ForwardRef34;
 
-// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
 var React45 = __toESM(require_react19(), 1);
-function PuzzlePieceIcon2({
+function BoltIcon2({
   title,
   titleId,
   ...props2
@@ -88077,15 +88081,17 @@ function PuzzlePieceIcon2({
   }, props2), title ? /* @__PURE__ */ React45.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React45.createElement("path", {
-    d: "M11.25 5.337c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.036 1.007-1.875 2.25-1.875S15 2.34 15 3.375c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959 0 .332.278.598.61.578 1.91-.114 3.79-.342 5.632-.676a.75.75 0 0 1 .878.645 49.17 49.17 0 0 1 .376 5.452.657.657 0 0 1-.66.664c-.354 0-.675-.186-.958-.401a1.647 1.647 0 0 0-1.003-.349c-1.035 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401.31 0 .557.262.534.571a48.774 48.774 0 0 1-.595 4.845.75.75 0 0 1-.61.61c-1.82.317-3.673.533-5.555.642a.58.58 0 0 1-.611-.581c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.035-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959a.641.641 0 0 1-.658.643 49.118 49.118 0 0 1-4.708-.36.75.75 0 0 1-.645-.878c.293-1.614.504-3.257.629-4.924A.53.53 0 0 0 5.337 15c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.036 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.369 0 .713.128 1.003.349.283.215.604.401.959.401a.656.656 0 0 0 .659-.663 47.703 47.703 0 0 0-.31-4.82.75.75 0 0 1 .83-.832c1.343.155 2.703.254 4.077.294a.64.64 0 0 0 .657-.642Z"
+    fillRule: "evenodd",
+    d: "M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z",
+    clipRule: "evenodd"
   }));
 }
-var ForwardRef35 = /* @__PURE__ */ React45.forwardRef(PuzzlePieceIcon2);
-var PuzzlePieceIcon_default2 = ForwardRef35;
+var ForwardRef35 = /* @__PURE__ */ React45.forwardRef(BoltIcon2);
+var BoltIcon_default2 = ForwardRef35;
 
-// node_modules/@heroicons/react/24/solid/esm/SparklesIcon.js
+// node_modules/@heroicons/react/24/solid/esm/DocumentTextIcon.js
 var React46 = __toESM(require_react19(), 1);
-function SparklesIcon2({
+function DocumentTextIcon2({
   title,
   titleId,
   ...props2
@@ -88102,12 +88108,90 @@ function SparklesIcon2({
     id: titleId
   }, title) : null, /* @__PURE__ */ React46.createElement("path", {
     fillRule: "evenodd",
+    d: "M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z",
+    clipRule: "evenodd"
+  }), /* @__PURE__ */ React46.createElement("path", {
+    d: "M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"
+  }));
+}
+var ForwardRef36 = /* @__PURE__ */ React46.forwardRef(DocumentTextIcon2);
+var DocumentTextIcon_default2 = ForwardRef36;
+
+// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+var React47 = __toESM(require_react19(), 1);
+function InformationCircleIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React47.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React47.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React47.createElement("path", {
+    fillRule: "evenodd",
+    d: "M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
+    clipRule: "evenodd"
+  }));
+}
+var ForwardRef37 = /* @__PURE__ */ React47.forwardRef(InformationCircleIcon2);
+var InformationCircleIcon_default2 = ForwardRef37;
+
+// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+var React48 = __toESM(require_react19(), 1);
+function PuzzlePieceIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React48.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React48.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React48.createElement("path", {
+    d: "M11.25 5.337c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.036 1.007-1.875 2.25-1.875S15 2.34 15 3.375c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959 0 .332.278.598.61.578 1.91-.114 3.79-.342 5.632-.676a.75.75 0 0 1 .878.645 49.17 49.17 0 0 1 .376 5.452.657.657 0 0 1-.66.664c-.354 0-.675-.186-.958-.401a1.647 1.647 0 0 0-1.003-.349c-1.035 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401.31 0 .557.262.534.571a48.774 48.774 0 0 1-.595 4.845.75.75 0 0 1-.61.61c-1.82.317-3.673.533-5.555.642a.58.58 0 0 1-.611-.581c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.035-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959a.641.641 0 0 1-.658.643 49.118 49.118 0 0 1-4.708-.36.75.75 0 0 1-.645-.878c.293-1.614.504-3.257.629-4.924A.53.53 0 0 0 5.337 15c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.036 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.369 0 .713.128 1.003.349.283.215.604.401.959.401a.656.656 0 0 0 .659-.663 47.703 47.703 0 0 0-.31-4.82.75.75 0 0 1 .83-.832c1.343.155 2.703.254 4.077.294a.64.64 0 0 0 .657-.642Z"
+  }));
+}
+var ForwardRef38 = /* @__PURE__ */ React48.forwardRef(PuzzlePieceIcon2);
+var PuzzlePieceIcon_default2 = ForwardRef38;
+
+// node_modules/@heroicons/react/24/solid/esm/SparklesIcon.js
+var React49 = __toESM(require_react19(), 1);
+function SparklesIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React49.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React49.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React49.createElement("path", {
+    fillRule: "evenodd",
     d: "M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z",
     clipRule: "evenodd"
   }));
 }
-var ForwardRef36 = /* @__PURE__ */ React46.forwardRef(SparklesIcon2);
-var SparklesIcon_default2 = ForwardRef36;
+var ForwardRef39 = /* @__PURE__ */ React49.forwardRef(SparklesIcon2);
+var SparklesIcon_default2 = ForwardRef39;
 
 // src/client/pelicanAssets.ts
 var PELICAN_HTML = {
@@ -99409,11 +99493,6 @@ function post(path, body) {
 function message(error) {
   return error && error.message ? error.message : String(error);
 }
-function typeLabel(type) {
-  if (type === "oauth") return "OAuth";
-  if (type === "api") return "API Key";
-  return type || "\u51ED\u636E";
-}
 function methodLabel(method) {
   if (method.label) return method.label;
   return method.type === "api" ? "API Key" : "OAuth \u767B\u5F55";
@@ -99571,7 +99650,6 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [notice, setNotice] = (0, import_react160.useState)("");
   const [login, setLogin] = (0, import_react160.useState)(null);
   const [chooser, setChooser] = (0, import_react160.useState)(null);
-  const [expanded, setExpanded] = (0, import_react160.useState)({});
   const [detail, setDetail] = (0, import_react160.useState)(null);
   const [providerDetail, setProviderDetail] = (0, import_react160.useState)(null);
   const [checkinBusy, setCheckinBusy] = (0, import_react160.useState)("");
@@ -99869,7 +99947,6 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           stopPolling();
           const prov = sessionProviders.current[session];
           setLogin((l) => l ? { ...l, stage: "done", account: r.account || "", retry: "" } : l);
-          if (prov) setExpanded((prev) => ({ ...prev, [prov]: true }));
           void refreshStatus();
         } else if (r.status === "error") {
           stopPolling();
@@ -99898,7 +99975,6 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         return;
       }
       setLogin({ ...state4, stage: "done", account: out.account || "", retry: "" });
-      setExpanded((prev) => ({ ...prev, [state4.provider]: true }));
       void refreshStatus();
     } catch (e) {
       setLogin({ ...state4, stage: "error", error: message(e), keyValue: key, retry: "key" });
@@ -100116,9 +100192,31 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: pl.name })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u8BE6\u60C5", variant: "secondary", size: "sm", onClick: () => void openDetail(pl.name) }),
-              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: pl.enabled ? "\u505C\u7528" : "\u542F\u7528", variant: "secondary", size: "sm", isLoading: busy === "toggle:" + pl.name, onClick: () => void togglePlugin(pl.name, !pl.enabled) }),
-              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u5378\u8F7D", variant: "destructive", size: "sm", onClick: () => setConfirm({ kind: "uninstall", name: pl.name, title: display }) })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+                Button,
+                {
+                  isIconOnly: true,
+                  label: pl.enabled ? "\u505C\u7528" : "\u542F\u7528",
+                  tooltip: pl.enabled ? "\u505C\u7528\u63D2\u4EF6" : "\u542F\u7528\u63D2\u4EF6",
+                  variant: "secondary",
+                  size: "sm",
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: pl.enabled ? PauseIcon_default : PlayIcon_default, size: "sm" }),
+                  isLoading: busy === "toggle:" + pl.name,
+                  onClick: () => void togglePlugin(pl.name, !pl.enabled)
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+                Button,
+                {
+                  isIconOnly: true,
+                  label: "\u5378\u8F7D",
+                  tooltip: "\u5378\u8F7D\u63D2\u4EF6",
+                  variant: "destructive",
+                  size: "sm",
+                  icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: TrashIcon_default, size: "sm" }),
+                  onClick: () => setConfirm({ kind: "uninstall", name: pl.name, title: display })
+                }
+              )
             ] })
           ] }),
           loadFailure ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
@@ -100134,39 +100232,23 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           provs.map((p) => {
             const accounts = p.accounts || [];
             const pModels = new Set(accounts.flatMap((a) => (a.models || []).map((m) => m.id))).size;
-            const isOpen = expanded[p.id] === true;
             const loggedIn = accounts.length > 0;
-            return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 2, className: "cuckoo-magpie-provider", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 0, className: "cuckoo-plugin-title", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: p.name }),
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: p.id })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
-                  ] })
+            return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 2, className: "cuckoo-magpie-provider", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 0, className: "cuckoo-plugin-title", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: p.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: p.id })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u8BE6\u60C5", variant: "ghost", size: "sm", onClick: () => void openProviderDetail(p.id) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6DFB\u52A0\u8D26\u53F7", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setChooser(p) }),
-                  loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: isOpen ? "\u6536\u8D77\u8D26\u53F7" : "\u7BA1\u7406\u8D26\u53F7", variant: "ghost", size: "sm", onClick: () => setExpanded((prev) => ({ ...prev, [p.id]: !isOpen })) }) : null
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + pModels + " \u4E2A\u6A21\u578B" : "\u672A\u767B\u5F55" })
                 ] })
               ] }),
-              isOpen && loggedIn ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(List, { hasDividers: true, edge: "flush", className: "cuckoo-rows", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
-                ListItem,
-                {
-                  label: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: a.label || a.key }),
-                  description: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 0, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: typeLabel(a.type) + " \xB7 " + (a.models || []).length + " \u4E2A\u6A21\u578B" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: a.routeId })
-                  ] }),
-                  endContent: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u79FB\u9664", variant: "ghost", size: "sm", isLoading: busy === "account:" + a.key, onClick: () => setConfirm({ kind: "account", provider: p.id, account: a.key, label: a.label || a.key }) })
-                },
-                a.key
-              )) }) : null
-            ] }, p.id);
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u8BE6\u60C5", variant: "ghost", size: "sm", onClick: () => void openProviderDetail(p.id) }),
+                /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u6DFB\u52A0\u8D26\u53F7", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setChooser(p) })
+              ] })
+            ] }) }, p.id);
           })
         ] }, pl.name);
       }) }),
@@ -100419,7 +100501,17 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                       isLoading: checkinBusy === a.key,
                       onClick: () => void doCheckin(pd.id, a.key)
                     }
-                  ) : null
+                  ) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+                    Button,
+                    {
+                      label: "\u79FB\u9664",
+                      variant: "ghost",
+                      size: "sm",
+                      isLoading: busy === "account:" + a.key,
+                      onClick: () => setConfirm({ kind: "account", provider: pd.id, account: a.key, label: a.label || a.key })
+                    }
+                  )
                 ] }),
                 checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
                 !ua && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u8BFB\u5230\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u3002" }) : null,

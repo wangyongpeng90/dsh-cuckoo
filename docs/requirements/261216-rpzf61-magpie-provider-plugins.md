@@ -301,3 +301,9 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - MagpieView 在 PageHeader 后加了一个 `Banner status="info"`：title 「本插件只是方便 DSH 用户快速使用 magpie 插件」，description「完整功能请下载 magpie 客户端：」+ Astryx `Link isExternalLink` → https://github.com/yetone/magpie（新标签页打开）。
 - 已安装 / 订阅市场两个子页共用同一处，都会显示。
 
+### 已安装页按钮精简（2026-12-21）
+
+- 插件块：去掉插件级「详情」（README 弹窗入口；市场卡片的 详情 仍保留）；「停用 / 启用」和「卸载」改成 isIconOnly 图标按钮（PauseIcon / PlayIcon、TrashIcon，tooltip 写「停用插件」「启用插件」「卸载插件」）。
+- 账号管理：去掉「管理账号 / 收起账号」按钮和展开的账号 List（连带 expanded state / setExpanded 调用、typeLabel、List 导入都删了）；每个账号的「移除」挪到 provider「详情」弹窗的账号行（签到按钮后面），点了仍弹确认框（移除账号 xxx？/ 移除 / 取消）。
+- 已安装页 provider 行保留：详情、添加账号。
+

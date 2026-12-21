@@ -12,13 +12,27 @@ function fmtTime(ms: number) {
   return d.toDateString() === today.toDateString() ? hh + ':' + mm : (d.getMonth() + 1) + '-' + d.getDate() + ' ' + hh + ':' + mm;
 }
 
+function pctOf(w: any) {
+  const limit = Number(w && w.limit);
+  const amount = Number(w && (w.amount != null ? w.amount : w.used));
+  if (!Number.isFinite(limit) || limit <= 0 || !Number.isFinite(amount)) return '';
+  const p = Math.max(0, Math.min(100, (amount / limit) * 100));
+  const digits = p >= 10 ? 0 : p >= 1 ? 1 : 2;
+  return p.toFixed(digits) + '%';
+}
+
 function quotaOf(usage: any) {
   const wins = (usage && usage.windows) || [];
   if (!wins.length) return { text: '', tip: '' };
   const token = wins.find((w: any) => /token/i.test(String(w.name || '')));
   const main = token || wins.find((w: any) => w.aside) || wins[0];
-  const text = String(main.display || ((main.amount != null ? main.amount : main.used) + ' / ' + (main.limit != null ? main.limit : '?')));
-  const lines = wins.slice(0, 8).map((w: any) => '  · ' + String(w.name || '') + '  ' + String(w.display || ''));
+  const base = String(main.display || ((main.amount != null ? main.amount : main.used) + ' / ' + (main.limit != null ? main.limit : '?')));
+  const pct = pctOf(main);
+  const text = pct ? base + ' · ' + pct : base;
+  const lines = wins.slice(0, 8).map((w: any) => {
+    const p = pctOf(w);
+    return '  · ' + String(w.name || '') + '  ' + String(w.display || '') + (p ? '  ' + p : '');
+  });
   return { text, tip: lines.join('\n') };
 }
 

@@ -313,3 +313,7 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - button 组件主题覆盖：base 统一 color / border 用 accent（梅子主色）、1px 实线、透明底；primary / secondary / ghost / destructive 都统一成线框（primary 的 boxShadow / backgroundImage 去掉；destructive 不再 error 实心）；:hover 用 accent-muted 底。深色下为浅梅子描边（对比度够）。
 - theme build + client 重建；浅色/深色、已安装页、provider 详情弹窗、积分模型详情页都看过。
 
+### 按钮去边框（2026-12-21）
+
+- 按用户要求，按钮统一去掉边框（borderWidth 0 / borderStyle none），保留主色文字、透明底、hover accent-muted 底；四个 variant 都一样。
+

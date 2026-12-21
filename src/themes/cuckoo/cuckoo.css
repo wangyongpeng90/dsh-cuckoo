@@ -467,18 +467,15 @@
   .astryx-button[data-variant="destructive"] {
     background-color: transparent;
     color: var(--color-text-accent);
-    border-color: var(--color-accent);
-    border-style: solid;
-    border-width: var(--border-width);
+    border-width: 0;
   }
 
   .astryx-button {
     border-radius: var(--radius-element);
     font-weight: var(--font-weight-medium);
     color: var(--color-text-accent);
-    border-color: var(--color-accent);
-    border-style: solid;
-    border-width: var(--border-width);
+    border-width: 0;
+    border-style: none;
     background-color: transparent;
     background-image: none;
     transition-property: transform, background-color, color, border-color, box-shadow;
@@ -507,20 +504,17 @@
     box-shadow: none;
     background-color: transparent;
     background-image: none;
+    border-width: 0;
   }
 
   .astryx-button[data-variant="secondary"] {
-    border-color: var(--color-accent);
-    border-style: solid;
-    border-width: var(--border-width);
     background-color: transparent;
+    border-width: 0;
   }
 
   .astryx-button[data-variant="ghost"] {
-    border-color: var(--color-accent);
-    border-style: solid;
-    border-width: var(--border-width);
     background-color: transparent;
+    border-width: 0;
   }
 
   .astryx-badge[data-variant="neutral"] {

@@ -144,15 +144,14 @@ export const cuckooTheme = defineTheme({
       selected: { backgroundColor: 'var(--color-accent-muted)', color: 'var(--color-text-accent)', fontWeight: 'var(--font-weight-semibold)' },
     },
     section: { base: { borderColor: 'var(--color-border)', borderStyle: 'solid', borderWidth: 'var(--border-width)', borderRadius: 'var(--radius-container)' }, 'variant:muted': { backgroundColor: 'var(--color-background-muted)' } },
-    // 按钮统一走「线框」：透明底 + 主色（梅子）描边与文字，不用实心/黑色。
+    // 按钮统一：无边框、透明底 + 主色（梅子）文字，hover 给 accent-muted 底，不用实心/黑色。
     button: {
       base: {
         borderRadius: 'var(--radius-element)',
         fontWeight: 'var(--font-weight-medium)',
         color: 'var(--color-text-accent)',
-        borderColor: 'var(--color-accent)',
-        borderStyle: 'solid',
-        borderWidth: 'var(--border-width)',
+        borderWidth: '0',
+        borderStyle: 'none',
         backgroundColor: 'transparent',
         backgroundImage: 'none',
         transitionProperty: 'transform, background-color, color, border-color, box-shadow',
@@ -161,10 +160,10 @@ export const cuckooTheme = defineTheme({
         ':hover': { backgroundColor: 'var(--color-accent-muted)' },
         ':active': { transform: 'scale(0.97)' },
       },
-      'variant:primary': { boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none' },
-      'variant:secondary': { borderColor: 'var(--color-accent)', borderStyle: 'solid', borderWidth: 'var(--border-width)', backgroundColor: 'transparent' },
-      'variant:ghost': { borderColor: 'var(--color-accent)', borderStyle: 'solid', borderWidth: 'var(--border-width)', backgroundColor: 'transparent' },
-      'variant:destructive': { borderColor: 'var(--color-accent)', borderStyle: 'solid', borderWidth: 'var(--border-width)', backgroundColor: 'transparent', color: 'var(--color-text-accent)' },
+      'variant:primary': { boxShadow: 'none', backgroundColor: 'transparent', backgroundImage: 'none', borderWidth: '0' },
+      'variant:secondary': { backgroundColor: 'transparent', borderWidth: '0' },
+      'variant:ghost': { backgroundColor: 'transparent', borderWidth: '0' },
+      'variant:destructive': { backgroundColor: 'transparent', color: 'var(--color-text-accent)', borderWidth: '0' },
     },
     'clickable-card': {
       base: {

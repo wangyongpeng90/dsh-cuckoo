@@ -394,17 +394,14 @@ export const cuckooTheme = {
       "variant:destructive": {
         "backgroundColor": "transparent",
         "color": "var(--color-text-accent)",
-        "borderColor": "var(--color-accent)",
-        "borderStyle": "solid",
-        "borderWidth": "var(--border-width)"
+        "borderWidth": "0"
       },
       "base": {
         "borderRadius": "var(--radius-element)",
         "fontWeight": "var(--font-weight-medium)",
         "color": "var(--color-text-accent)",
-        "borderColor": "var(--color-accent)",
-        "borderStyle": "solid",
-        "borderWidth": "var(--border-width)",
+        "borderWidth": "0",
+        "borderStyle": "none",
         "backgroundColor": "transparent",
         "backgroundImage": "none",
         "transitionProperty": "transform, background-color, color, border-color, box-shadow",
@@ -420,19 +417,16 @@ export const cuckooTheme = {
       "variant:primary": {
         "boxShadow": "none",
         "backgroundColor": "transparent",
-        "backgroundImage": "none"
+        "backgroundImage": "none",
+        "borderWidth": "0"
       },
       "variant:secondary": {
-        "borderColor": "var(--color-accent)",
-        "borderStyle": "solid",
-        "borderWidth": "var(--border-width)",
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "borderWidth": "0"
       },
       "variant:ghost": {
-        "borderColor": "var(--color-accent)",
-        "borderStyle": "solid",
-        "borderWidth": "var(--border-width)",
-        "backgroundColor": "transparent"
+        "backgroundColor": "transparent",
+        "borderWidth": "0"
       }
     },
     "badge": {

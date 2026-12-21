@@ -14,6 +14,7 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Switch } from '@astryxdesign/core/Switch';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
+import { Spinner } from '@astryxdesign/core/Spinner';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { Card } from '@astryxdesign/core/Card';
 import { Avatar } from '@astryxdesign/core/Avatar';
@@ -1507,12 +1508,18 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               </VStack>
             ) : null}
             {login.stage === 'refreshing' ? (
-              <VStack gap={2}>
+              <VStack gap={3}>
                 <HStack gap={1} vAlign="center">
                   <StatusDot variant="success" label="登录成功" />
                   <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text>
                 </HStack>
-                <Text type="supporting" color="secondary">正在把账号和可用模型同步到页面…</Text>
+                <HStack gap={3} vAlign="center" className="cuckoo-sync-hint" role="status" aria-live="polite">
+                  <Spinner size="xl" aria-label="正在同步账号" />
+                  <VStack gap={1}>
+                    <Text type="body" size="lg" weight="semibold">{'正在同步账号「' + (login.account || '') + '」到页面…'}</Text>
+                    <Text type="body" color="secondary">正在刷新账号列表和可用模型，请稍等几秒，马上就好。</Text>
+                  </VStack>
+                </HStack>
               </VStack>
             ) : null}
             {login.stage === 'done' ? (
@@ -1521,7 +1528,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   <StatusDot variant="success" label="登录成功" />
                   <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text>
                 </HStack>
-                {onboarding ? <Text type="supporting" color="secondary">正在打开账号详情…</Text> : null}
+                {onboarding ? (
+                  <HStack gap={2} vAlign="center" className="cuckoo-sync-hint" role="status" aria-live="polite">
+                    <Spinner size="md" aria-label="正在打开账号详情" />
+                    <Text type="body" weight="medium">正在打开账号详情…</Text>
+                  </HStack>
+                ) : null}
               </VStack>
             ) : null}
             {login.stage === 'error' ? (

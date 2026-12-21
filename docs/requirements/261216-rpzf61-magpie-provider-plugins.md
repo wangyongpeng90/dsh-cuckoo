@@ -399,6 +399,13 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 ### 429 全账号限流时的换号补全（2026-12-21 15:20）
 
+### 同步提示更醒目（2026-12-21 22:5x）
+
+- 用户反馈「正在同步到页面」太小、看不出在加载。
+- 登录弹窗 refreshing 阶段改为一个提示块（cuckoo-sync-hint：浅色底 + 主题边框 + 圆角）：左侧 Spinner xl（28px 环形，aria-label「正在同步账号」），右侧标题「正在同步账号「xxx」到页面…」body lg 半粗 16px + 说明「正在刷新账号列表和可用模型，请稍等几秒，马上就好。」；容器 role=status aria-live=polite。
+- done 阶段引导打开详情时也配了 Spinner md +「正在打开账号详情…」。
+- 颜色用主题 token（--color-accent-muted / --color-border），实测浅色与深色都可读；测完恢复 colorScheme 与 fetch。
+
 ### 登录成功后账号立即出现（2026-12-21 22:4x）
 
 - 现象：登录成功后要等一会页面才出现新账号。原因：

@@ -341,6 +341,17 @@
   align-items: stretch;
 }
 
+/* 登录成功后「正在同步到页面」的提示块：浅色底 + 主题边框，配 Spinner 图标更醒目 */
+.cuckoo-root .cuckoo-sync-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--color-accent-muted);
+}
+
 /* 账号卡片（Provider 与账号）：每个 provider 一张浅底内嵌块 */
 .cuckoo-root .cuckoo-provider-block {
   display: flex;

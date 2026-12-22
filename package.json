@@ -1,6 +1,6 @@
 {
   "name": "dsh-cuckoo",
-  "version": "0.0.16",
+  "version": "0.0.17",
   "description": "A lightweight agent for DSH that provides free models and a Cuckoo management page.",
   "type": "module",
   "main": "lib/index.js",

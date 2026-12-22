@@ -52,3 +52,5 @@ updated: 2026-12-22
 - `node tmp/video-v2/mock/test-drain.mjs`（走 generate.js 的 drain 分支）：picked 成功 → 只调 a 并 noteDrainAccount(a)；a 429 → 依次 a,b → 成功并 noteDrainAccount(b)；全 429 → 聚合错误「所有 Magpie 账号都被限流（429）…」；另一个 session 仍按 drain 指针取 b（不跟会话走）。
 - `node tmp/test-drain-persist.mjs`：`DSH_CUCKOO_DATA` 临时目录里 pickDrainAccount → 写出 `magpie/drains.json` → 新建 MagpieService 能读回指针继续用 A。
 - 实时 DSH（0.3.0-rc.2）热重载后 `/cuckoo/magpie/status` 带 `drains: {}`；WorkBuddy AI 详情弹窗的账号路由下拉出现第三项「用尽再换：一个账号用到 429 再换下一个」；通过 `/cuckoo/magpie/routing` 切到 drain 后 routes 名为「WorkBuddy AI · 账号轮询（用尽再换）」，随后已切回原值 rotate。
+
+发布：0.0.16

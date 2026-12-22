@@ -57,7 +57,7 @@ export function apply(ctx: any) {
   ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL_ID, locale: 'cuckoo' }, CuckooHost));
   ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
     name: 'sidebar.panellist', id: PANEL_ID, order: 20,
-    label: () => 'cuckoo 管理',
+    label: () => 'cuckoo',
   }, CuckooIcon));
   // 对话头部左侧的 magpie 账号卡片：只有当前会话用过 magpie 路由时才显示（数据来自 /cuckoo/magpie/session-account）。
   ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({

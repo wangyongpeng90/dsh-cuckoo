@@ -388,7 +388,7 @@ export default function CuckooPage() {
         <SideNav
           collapsible
           resizable={{ defaultWidth: 248, minWidth: 208, maxWidth: 320 }}
-          header={<SideNavHeading heading="cuckoo 管理" subheading="模型控制台" icon={<BrandMark />} />}
+          header={<SideNavHeading heading="cuckoo" subheading="模型控制台" icon={<BrandMark />} />}
           footer={(
             <VStack gap={1} className="cuckoo-aside">
               <HStack gap={2} vAlign="center">

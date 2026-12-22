@@ -1,5 +1,5 @@
 /**
- * Cuckoo 管理页的 Astryx 主题。
+ * Cuckoo 页的 Astryx 主题。
  *
  * 只覆盖差异：色板、圆角、组件状态与动效，其余继承 neutral。
  * 页面代码不写 hex / px，全部通过这里的 token 和组件覆盖表达。

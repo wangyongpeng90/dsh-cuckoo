@@ -1,5 +1,5 @@
 /*
- * cuckoo 管理页的布局骨架。
+ * cuckoo 页的布局骨架。
  * 颜色、字体、圆角、组件态一律来自 src/themes/cuckoo/cuckooTheme.ts 编译出的主题；
  * 这里只负责 Astryx 没有直接提供的页面级布局（根高度、内容列宽、品牌块）。
  */

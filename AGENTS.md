@@ -136,3 +136,11 @@ To remove this block, run `astryx init --remove-agents`, which removes it from t
 # 注释
 
 状态机与生命周期、并发竞态、超时重试、协议与流式解析、缓存落盘、安全降级这类位置必须写注释。写「为什么」，有取舍就写清另一个方案为何没选。涉及档案的带 id，例如 `// 见 docs/requirements/<id>-<slug>.md：原因`。注释与代码不同步视为未完成。
+
+
+# 教程视频 / 旁白配音
+
+- 以后所有教程视频的旁白统一用 edge-tts 的 **晓伊** 声音：`zh-CN-XiaoyiNeural`（女声，活泼）。默认语速 `-4%`，需要调整时在文案脚本里显式写 `rate`。
+- 不要再换回 `zh-CN-XiaoxiaoNeural`（晓晓）或 Windows 自带的 SAPI 语音（慧慧）；除非用户明确指定换声音。
+- 生成方式：`edge_tts.Communicate(text, "zh-CN-XiaoyiNeural", rate="-4%")`，每段文案单独合成一个 mp3，字幕时间戳用 edge-tts 自带输出；视频流水线脚本见 `tmp/video-v2/`（临时目录，不入库）。
+- 分镜设计稿在 `docs/video/magpie-tutorial-v2-storyboard.md`。

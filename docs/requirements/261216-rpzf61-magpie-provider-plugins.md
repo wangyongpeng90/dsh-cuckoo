@@ -399,6 +399,12 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 
 ### 429 全账号限流时的换号补全（2026-12-21 15:20）
 
+### 账号与用量移到输入框下方状态栏（2026-12-22 09:2x）
+
+- 用户要求：把头部左侧的 magpie 账号/用量显示，移到输入框下方那一排（轮次·步数、token·缓存命中、上下文占比圆环）的右侧。
+- 实现：MagpieAccountBadge 的注册插槽由 conversation.session.header.actions 改为 conversation.composer.dock（同样 session-scoped，自动拿到 sessionId）；样式对齐宿主原生胶囊：13px 次要文字、透明底、高 23px、圆角 8px；用 inline order:1 让它排在宿主上下文圆环（order:0）之后、状态栏最右侧；hover 给宿主 --dsw-alias-interactive-bg-hover 浅底。
+- 实测：字节-magpie 会话底部显示「124 轮 2553 步·247 tok/s | 918M tok·缓存命中 73% | wangtunan90 | 43.2M / ~100M · 43% | 正常 | 31%」，头部不再有卡片；切到没有 magpie 路由记录的「问候」会话不显示；1280 / 1000 宽视口无溢出。
+
 ### 入口改名 cuckoo（2026-12-22 09:0x）
 
 - 侧栏入口与页面侧栏标题由「cuckoo 管理」改为「cuckoo」；仅文案改动。

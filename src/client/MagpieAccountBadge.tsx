@@ -1,4 +1,4 @@
-/** 会话头部左侧的 magpie 账号卡片：当前账号 + 额度 + 状态。 */
+/** 输入框下方状态栏里的 magpie 账号卡片：当前账号 + 额度 + 状态（挂在 conversation.composer.dock 插槽）。 */
 import * as HostReact from 'host-react';
 
 const h = HostReact.createElement;
@@ -71,12 +71,15 @@ export default function MagpieAccountBadge(props: any) {
     quota.tip,
   ].filter(Boolean);
   const text = quota.text && !resting && !usageError ? quota.text : '';
+  // 外观对齐输入框下方状态栏自带的胶囊（轮次/步数、token、缓存命中）：13px 次要文字、无底色、圆角 hover 反馈
   return h('span', {
     title: tipLines.join('\n'),
-    style: { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '22px', padding: '0 8px', borderRadius: '6px', fontSize: '12px', lineHeight: '22px', whiteSpace: 'nowrap', color: 'var(--dsw-alias-label-secondary)', background: 'color-mix(in srgb, currentColor 8%, transparent)' },
+    className: 'cuckoo-account-pill',
+    // order:1 让它在宿主自带的上下文占比圆环（order:0）之后，落在状态栏最右侧
+    style: { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '23px', padding: '1px 8px', borderRadius: '8px', fontSize: '13px', lineHeight: '21px', whiteSpace: 'nowrap', color: 'var(--dsw-alias-label-secondary)', cursor: 'default', flex: '0 0 auto', order: 1 },
   }, [
-    h('span', { key: 'dot', style: { width: '8px', height: '8px', borderRadius: '50%', background: dot, flex: 'none' } }),
-    h('span', { key: 'name', style: { fontWeight: 600, color: 'var(--dsw-alias-label-primary)' } }, label),
+    h('span', { key: 'dot', 'aria-hidden': 'true', style: { width: '7px', height: '7px', borderRadius: '50%', background: dot, flex: 'none' } }),
+    h('span', { key: 'name', style: { fontWeight: 500, color: 'var(--dsw-alias-label-primary)' } }, label),
     text ? h('span', { key: 'quota' }, text) : null,
     h('span', { key: 'st' }, statusText),
   ]);

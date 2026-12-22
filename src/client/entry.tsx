@@ -59,9 +59,9 @@ export function apply(ctx: any) {
     name: 'sidebar.panellist', id: PANEL_ID, order: 20,
     label: () => 'cuckoo',
   }, CuckooIcon));
-  // 对话头部左侧的 magpie 账号卡片：只有当前会话用过 magpie 路由时才显示（数据来自 /cuckoo/magpie/session-account）。
-  ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
-    name: 'conversation.session.header.actions',
+  // 输入框下方状态栏（轮次/步数、token、缓存命中、上下文占比那一排）里的 magpie 账号与用量：只有当前会话用过 magpie 路由时才显示（数据来自 /cuckoo/magpie/session-account）。
+  ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
+    name: 'conversation.composer.dock',
     id: 'cuckoo-magpie-account',
     order: 50,
   }, MagpieAccountBadge));

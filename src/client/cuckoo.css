@@ -507,3 +507,12 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-element);
 }
+
+/* 输入框下方状态栏里的 magpie 账号胶囊：排在宿主自带的上下文占比圆环后面（order 大于圆环默认的 0），hover 时给一点浅底 */
+.cuckoo-account-pill {
+  order: 1;
+}
+
+.cuckoo-account-pill:hover {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+}

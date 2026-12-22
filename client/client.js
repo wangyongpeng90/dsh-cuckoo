@@ -100642,12 +100642,12 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 isLabelHidden: true,
                 size: "sm",
                 variant: "secondary",
-                value: prov.routing === "rotate" || prov.routing === "drain" ? prov.routing : "order",
-                onChange: (value) => void setRouting(pd.id, value === "rotate" || value === "drain" ? value : "order"),
+                value: prov.routing === "rotate" || prov.routing === "order" ? prov.routing : "drain",
+                onChange: (value) => void setRouting(pd.id, value),
                 options: [
-                  { value: "order", label: "\u6309\u987A\u5E8F\uFF08\u9ED8\u8BA4\uFF09" },
+                  { value: "drain", label: "\u7528\u5C3D\u518D\u6362\uFF08\u9ED8\u8BA4\uFF09\uFF1A\u4E00\u4E2A\u8D26\u53F7\u7528\u5230 429 \u518D\u6362\u4E0B\u4E00\u4E2A" },
                   { value: "rotate", label: "\u8F6E\u8BE2\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7" },
-                  { value: "drain", label: "\u7528\u5C3D\u518D\u6362\uFF1A\u4E00\u4E2A\u8D26\u53F7\u7528\u5230 429 \u518D\u6362\u4E0B\u4E00\u4E2A" }
+                  { value: "order", label: "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u4E00\u6761\u8DEF\u7531" }
                 ]
               }
             ),

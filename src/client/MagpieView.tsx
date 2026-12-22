@@ -1201,12 +1201,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     isLabelHidden
                     size="sm"
                     variant="secondary"
-                    value={prov.routing === 'rotate' || prov.routing === 'drain' ? prov.routing : 'order'}
-                    onChange={(value: string) => void setRouting(pd.id, value === 'rotate' || value === 'drain' ? value : 'order')}
+                    value={prov.routing === 'rotate' || prov.routing === 'order' ? prov.routing : 'drain'}
+                    onChange={(value: string) => void setRouting(pd.id, value)}
                     options={[
-                      { value: 'order', label: '按顺序（默认）' },
+                      { value: 'drain', label: '用尽再换（默认）：一个账号用到 429 再换下一个' },
                       { value: 'rotate', label: '轮询：每条消息换下一个账号' },
-                      { value: 'drain', label: '用尽再换：一个账号用到 429 再换下一个' },
+                      { value: 'order', label: '按顺序：每个账号一条路由' },
                     ]}
                   />
                   <Text type="supporting" color="secondary">

@@ -54,3 +54,11 @@ updated: 2026-12-22
 - 实时 DSH（0.3.0-rc.2）热重载后 `/cuckoo/magpie/status` 带 `drains: {}`；WorkBuddy AI 详情弹窗的账号路由下拉出现第三项「用尽再换：一个账号用到 429 再换下一个」；通过 `/cuckoo/magpie/routing` 切到 drain 后 routes 名为「WorkBuddy AI · 账号轮询（用尽再换）」，随后已切回原值 rotate。
 
 发布：0.0.16
+
+### 默认改为「用尽再换」+ 热重载 NO_ADAPTER 缩短（2026-12-22 15:5x）
+
+- 用户：账号路由默认改成「用尽再换」（drain）。
+- `rebuild`：没存过 `prefs.routing[provider]` 的 → `drain`（原来 `order`）；显式存过 rotate / order / drain 的按所选取。`setRouting` 现在会显式保存所选的 order（以前 order 是删 key，会跟新的默认值冲突）；`routes.js` 缺省值改 drain；`sessionAccount` 的 routing fallback 改 drain。
+- UI：下拉第一项改为「用尽再换（默认）：一个账号用到 429 再换下一个」，order 去掉「默认」；Selector 的缺省值改 drain。
+- 热重载 NO_ADAPTER：每次改 `lib/` 触发 swap —— 旧一代 dispose（注销 adapter、清空 snapshot）→ 新一代重新 spawn 加载器 → load 插件 → 拉 7 个账号模型 → rebuild → 才重新注册 adapter；实测 ~14s 窗口，期间请求都报 `no adapter registered for provider "cuckoo-magpie-workbuddy-ai"`。修复：rebuild 结束时把 snapshot 存到 `globalThis.__dshCuckooMagpieCarry`；新一代 `start()` 一开始（`host.start()` 之前）`restoreCarryOver()` 恢复 snapshot 并同步注册 adapter，之后 refresh 的 rebuild 再 `handle.replace(ids)`。实测：触发热重载后 1.5s 路由恢复（原 16s），`ready` 仍约 13s 后为 true。
+- 验证：`node tmp/test-routing-default.mjs` —— 无 prefs → drain；prefs order → 拆路由；rotate → 账号轮询；drain → 用尽再换；`setRouting('order')` 后 prefs.routing.wb === 'order'（不是删 key）。

@@ -1144,6 +1144,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const prov = providers.find((x: any) => x.id === pd.id);
         if (!prov) return null;
         const pdAccounts = prov.accounts || [];
+        // 「用尽再换」当前正在用的账号（status.drains[pd.id].account → 账号 label）
+        const drainKey = status && status.drains && status.drains[pd.id] ? status.drains[pd.id].account : '';
+        const drainAcct = drainKey ? pdAccounts.find((a: any) => a.key === drainKey) : null;
         const modelMap = new Map<string, string>();
         for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
         const allModels = Array.from(modelMap.values());
@@ -1198,17 +1201,20 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     isLabelHidden
                     size="sm"
                     variant="secondary"
-                    value={prov.routing === 'rotate' ? 'rotate' : 'order'}
-                    onChange={(value: string) => void setRouting(pd.id, value === 'rotate' ? 'rotate' : 'order')}
+                    value={prov.routing === 'rotate' || prov.routing === 'drain' ? prov.routing : 'order'}
+                    onChange={(value: string) => void setRouting(pd.id, value === 'rotate' || value === 'drain' ? value : 'order')}
                     options={[
                       { value: 'order', label: '按顺序（默认）' },
                       { value: 'rotate', label: '轮询：每条消息换下一个账号' },
+                      { value: 'drain', label: '用尽再换：一个账号用到 429 再换下一个' },
                     ]}
                   />
                   <Text type="supporting" color="secondary">
                     {prov.routing === 'rotate'
                       ? '轮询中：每条消息换下一个账号，同一轮的工具调用留在同一账号；429 / 5xx 会换下一个账号重试。'
-                      : '按顺序：每个账号各是一条路由，在模型菜单里分开选。'}
+                      : prov.routing === 'drain'
+                        ? '用尽再换：固定用一个账号，429 / 5xx 后换下一个（按列表顺序）；之前的账号恢复了也不回头。' + (drainAcct ? ' 当前：' + (drainAcct.label || drainAcct.key) : '')
+                        : '按顺序：每个账号各是一条路由，在模型菜单里分开选。'}
                   </Text>
                 </HStack>
               ) : null}

@@ -100582,6 +100582,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       const prov = providers.find((x) => x.id === pd.id);
       if (!prov) return null;
       const pdAccounts = prov.accounts || [];
+      const drainKey = status && status.drains && status.drains[pd.id] ? status.drains[pd.id].account : "";
+      const drainAcct = drainKey ? pdAccounts.find((a) => a.key === drainKey) : null;
       const modelMap = /* @__PURE__ */ new Map();
       for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
       const allModels = Array.from(modelMap.values());
@@ -100640,15 +100642,16 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 isLabelHidden: true,
                 size: "sm",
                 variant: "secondary",
-                value: prov.routing === "rotate" ? "rotate" : "order",
-                onChange: (value) => void setRouting(pd.id, value === "rotate" ? "rotate" : "order"),
+                value: prov.routing === "rotate" || prov.routing === "drain" ? prov.routing : "order",
+                onChange: (value) => void setRouting(pd.id, value === "rotate" || value === "drain" ? value : "order"),
                 options: [
                   { value: "order", label: "\u6309\u987A\u5E8F\uFF08\u9ED8\u8BA4\uFF09" },
-                  { value: "rotate", label: "\u8F6E\u8BE2\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7" }
+                  { value: "rotate", label: "\u8F6E\u8BE2\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7" },
+                  { value: "drain", label: "\u7528\u5C3D\u518D\u6362\uFF1A\u4E00\u4E2A\u8D26\u53F7\u7528\u5230 429 \u518D\u6362\u4E0B\u4E00\u4E2A" }
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: prov.routing === "rotate" ? "\u8F6E\u8BE2\u4E2D\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\uFF0C\u540C\u4E00\u8F6E\u7684\u5DE5\u5177\u8C03\u7528\u7559\u5728\u540C\u4E00\u8D26\u53F7\uFF1B429 / 5xx \u4F1A\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" : "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u5404\u662F\u4E00\u6761\u8DEF\u7531\uFF0C\u5728\u6A21\u578B\u83DC\u5355\u91CC\u5206\u5F00\u9009\u3002" })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: prov.routing === "rotate" ? "\u8F6E\u8BE2\u4E2D\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\uFF0C\u540C\u4E00\u8F6E\u7684\u5DE5\u5177\u8C03\u7528\u7559\u5728\u540C\u4E00\u8D26\u53F7\uFF1B429 / 5xx \u4F1A\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" : prov.routing === "drain" ? "\u7528\u5C3D\u518D\u6362\uFF1A\u56FA\u5B9A\u7528\u4E00\u4E2A\u8D26\u53F7\uFF0C429 / 5xx \u540E\u6362\u4E0B\u4E00\u4E2A\uFF08\u6309\u5217\u8868\u987A\u5E8F\uFF09\uFF1B\u4E4B\u524D\u7684\u8D26\u53F7\u6062\u590D\u4E86\u4E5F\u4E0D\u56DE\u5934\u3002" + (drainAcct ? " \u5F53\u524D\uFF1A" + (drainAcct.label || drainAcct.key) : "") : "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u5404\u662F\u4E00\u6761\u8DEF\u7531\uFF0C\u5728\u6A21\u578B\u83DC\u5355\u91CC\u5206\u5F00\u9009\u3002" })
           ] }) : null,
           pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026\uFF08\u8D26\u53F7\u5DF2\u663E\u793A\uFF0C\u7528\u91CF\u7A0D\u540E\u8865\u9F50\uFF09" : "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" }) : null,
           pd.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null,

@@ -488,3 +488,10 @@ dsh-cuckoo 目前只有 capy 直连（`capy-<别名>`）与 Cuko API 网关（`c
 - 改：service.rotatingCandidates(route, picked) —— picked → 可用池其它 → 还在休息的账号（按恢复时间早的在前），全 429 时也把每个账号都试过；generate 收集 attempts，全部失败时抛聚合错误「所有 Magpie 账号都被限流（429），已自动依次尝试 N 个账号：…各自恢复时间… 最早 … 恢复」+ 最后一次上游原文。
 - 实测：新会话发 hi → workbuddy-ai → 2zox34 → 4ga93v → vq7yqy 依次 4 次 429 → 聚合错误正确显示。
 
+### 发布 0.0.15：去掉 DSH 版本/宿主包耦合（2026-12-22 14:3x）
+
+- 用户另一台机器升级 0.0.14 后侧栏「cuckoo 管理」按钮消失，怀疑是对 DSH 版本有要求。
+- 处理：package.json 移除 `peerDependencies`（`@deepseek-ai/cordis: ^4.0.1`）——运行时代码没有任何地方 import cordis；同时移除 `dsh.client.inject` 里的三个宿主包名（client-connection / client-locale / client-ui-settings），客户端只依赖宿主注入的 react 与 slots/layout 服务，不绑定特定 DSH 宿主包版本；package.json/lock 版本升到 0.0.15。
+- 打包：新增 `docs/.npmignore`（`video/`），npm 包不再夹带 docs/video 下的视频（0.0.14 曾带入旧 jifen 视频），包体积约 2.9 MB。
+- 本轮包含 0.0.14 之后 main 上全部 11 个提交：入口改名 cuckoo、账号/用量移到输入框下方状态栏右侧、登录后同步提示、登录方式中文化、安装后账号引导、套餐位置与产品细节打磨、429 异常账号修复等。
+

@@ -453,6 +453,15 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     await loadMarket(true);
   });
 
+  /** 手动切换市场数据源：保存后立即用新源强制重拉市场。 */
+  const setMarketSource = (value: string) => run('market-source', async () => {
+    const next = value === 'mirror' ? 'mirror' : 'official';
+    const out = await post('/cuckoo/magpie/market-source', { source: next });
+    if (!out || out.ok === false) { setError((out && out.error) || '切换数据源失败'); return; }
+    await refreshStatus();
+    await loadMarket(true);
+  });
+
   const openDetail = async (name: string) => {
     setDetail({ name, loading: true });
     try {
@@ -960,11 +969,31 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   { value: 'name', label: '名称' },
                 ]}
               />
+              <Selector
+                label="数据源"
+                isLabelHidden
+                size="sm"
+                variant="secondary"
+                value={market && market.source === 'mirror' ? 'mirror' : 'official'}
+                onChange={(value: string) => void setMarketSource(value)}
+                options={[
+                  { value: 'official', label: '数据源：官方源（默认）' },
+                  { value: 'mirror', label: '数据源：国内镜像' },
+                ]}
+              />
               <Button label="刷新市场" variant="secondary" size="sm" icon={<Icon icon={ArrowPathIcon} size="sm" />} isLoading={busy === 'market'} onClick={refreshMarket} />
               <Button label="直接安装 npm 包…" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => setDirectOpen(true)} />
             </HStack>
+            {market && market.source === 'mirror' ? (
+              <Text type="supporting" color="secondary">{market.officialFallback ? '当前数据源：国内镜像（镜像访问不了，已回退官方源）' : '当前数据源：国内镜像'}</Text>
+            ) : market && market.mirrored ? (
+              <Text type="supporting" color="secondary">官方源访问不了，已自动切换到国内镜像</Text>
+            ) : null}
             {market && market.stale ? (
               <Text type="supporting" color="secondary">{'市场列表来自缓存' + (market.error ? ('（' + market.error + '）') : '')}</Text>
+            ) : null}
+            {market && market.stale && market.source !== 'mirror' ? (
+              <Text type="supporting" color="secondary">官方源访问不了时可以切到「国内镜像」试试（数据源下拉框）。</Text>
             ) : null}
             {market && market.at ? <Text type="supporting" color="secondary">{'市场数据：' + new Date(market.at).toLocaleString()}</Text> : null}
             {marketLoading && !market ? (

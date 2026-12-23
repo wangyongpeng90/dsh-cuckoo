@@ -99824,6 +99824,16 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const refreshMarket = () => run("market", async () => {
     await loadMarket(true);
   });
+  const setMarketSource = (value) => run("market-source", async () => {
+    const next = value === "mirror" ? "mirror" : "official";
+    const out = await post("/cuckoo/magpie/market-source", { source: next });
+    if (!out || out.ok === false) {
+      setError(out && out.error || "\u5207\u6362\u6570\u636E\u6E90\u5931\u8D25");
+      return;
+    }
+    await refreshStatus();
+    await loadMarket(true);
+  });
   const openDetail = async (name2) => {
     setDetail({ name: name2, loading: true });
     try {
@@ -100392,10 +100402,27 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             ]
           }
         ),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+          Selector,
+          {
+            label: "\u6570\u636E\u6E90",
+            isLabelHidden: true,
+            size: "sm",
+            variant: "secondary",
+            value: market && market.source === "mirror" ? "mirror" : "official",
+            onChange: (value) => void setMarketSource(value),
+            options: [
+              { value: "official", label: "\u6570\u636E\u6E90\uFF1A\u5B98\u65B9\u6E90\uFF08\u9ED8\u8BA4\uFF09" },
+              { value: "mirror", label: "\u6570\u636E\u6E90\uFF1A\u56FD\u5185\u955C\u50CF" }
+            ]
+          }
+        ),
         /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u5237\u65B0\u5E02\u573A", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }), isLoading: busy === "market", onClick: refreshMarket }),
         /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Button, { label: "\u76F4\u63A5\u5B89\u88C5 npm \u5305\u2026", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }), onClick: () => setDirectOpen(true) })
       ] }),
+      market && market.source === "mirror" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: market.officialFallback ? "\u5F53\u524D\u6570\u636E\u6E90\uFF1A\u56FD\u5185\u955C\u50CF\uFF08\u955C\u50CF\u8BBF\u95EE\u4E0D\u4E86\uFF0C\u5DF2\u56DE\u9000\u5B98\u65B9\u6E90\uFF09" : "\u5F53\u524D\u6570\u636E\u6E90\uFF1A\u56FD\u5185\u955C\u50CF" }) : market && market.mirrored ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5B98\u65B9\u6E90\u8BBF\u95EE\u4E0D\u4E86\uFF0C\u5DF2\u81EA\u52A8\u5207\u6362\u5230\u56FD\u5185\u955C\u50CF" }) : null,
       market && market.stale ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u5217\u8868\u6765\u81EA\u7F13\u5B58" + (market.error ? "\uFF08" + market.error + "\uFF09" : "") }) : null,
+      market && market.stale && market.source !== "mirror" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5B98\u65B9\u6E90\u8BBF\u95EE\u4E0D\u4E86\u65F6\u53EF\u4EE5\u5207\u5230\u300C\u56FD\u5185\u955C\u50CF\u300D\u8BD5\u8BD5\uFF08\u6570\u636E\u6E90\u4E0B\u62C9\u6846\uFF09\u3002" }) : null,
       market && market.at ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E02\u573A\u6570\u636E\uFF1A" + new Date(market.at).toLocaleString() }) : null,
       marketLoading && !market ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u52A0\u8F7D\u5E02\u573A\u6570\u636E\u2026" }) : filtered.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
         EmptyState,

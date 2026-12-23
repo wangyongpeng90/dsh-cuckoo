@@ -13,3 +13,4 @@
 | 261216-rpzf61 | 兼容 magpie 社区反代 provider 插件（Magpie 插件页） | done | feat/261216-rpzf61-magpie-provider-plugins |
 | 261217-8vbb17 | 管理页视觉与交互刷新（cuckoo 主题） | active | feat/261217-8vbb17-ui-refresh |
 | 261222-gjehl9 | Magpie 账号路由新增「用尽再换」（drain）轮询 | active | feat/261222-gjehl9-magpie-drain-routing |
+| 261223-nt69it | Magpie 市场增加国内镜像：官方源优先、失败自动切镜像、可手动切换 | active | feat/261223-nt69it-magpie-market-mirror |

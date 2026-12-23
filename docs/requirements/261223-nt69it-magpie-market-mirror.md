@@ -73,3 +73,5 @@ Magpie 插件市场（订阅市场）现在的数据全部从国外官方源拉�
 - `node tmp/test-install-network.mjs`：`looksLikeNetworkFailure` 对 ETIMEDOUT / fetch failed / 超时 / 503 等判 true，对 404 / 版本不存在判 false。
 - 实时 DSH：`/cuckoo/magpie/status` 返回 `marketSource: "official"`；`GET /cuckoo/magpie/market?force=1` → `source official, mirrored false, items 131`；`POST /cuckoo/magpie/market-source {source:"mirror"}` → 强制刷新 `source mirror, mirrored true, items 129`（community 66 + github 63）；切回 official 恢复 131；`prefs.json` 落盘 `marketSource`，`registry-cache.json` 带 `source` 与 `version: 4`。
 - 实时 UI：订阅市场工具条出现「数据源」下拉（官方源（默认）/ 国内镜像）；用真实点击选「国内镜像」后下拉变为「数据源：国内镜像」，列表变 129 个并显示「当前数据源：国内镜像」；点「刷新市场」切回官方源显示 131 个。
+
+发布：0.0.18

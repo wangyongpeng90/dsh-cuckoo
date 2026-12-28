@@ -101145,8 +101145,8 @@ function tunnelLabel(tunnel) {
   }
 }
 function CuckooPage() {
-  const [view2, setView] = (0, import_react161.useState)("free");
-  const [magpieSub, setMagpieSub] = (0, import_react161.useState)("installed");
+  const [view2, setView] = (0, import_react161.useState)("magpie");
+  const [magpieSub, setMagpieSub] = (0, import_react161.useState)("market");
   const [magpieOpen, setMagpieOpen] = (0, import_react161.useState)(true);
   const [capyOpen, setCapyOpen] = (0, import_react161.useState)(true);
   const [magpieInstalled, setMagpieInstalled] = (0, import_react161.useState)(0);

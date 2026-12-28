@@ -191,8 +191,8 @@ function tunnelLabel(tunnel: string) {
 }
 
 export default function CuckooPage() {
-  const [view, setView] = useState<ViewId>('free');
-  const [magpieSub, setMagpieSub] = useState<'installed' | 'market'>('installed');
+  const [view, setView] = useState<ViewId>('magpie');
+  const [magpieSub, setMagpieSub] = useState<'installed' | 'market'>('market');
   const [magpieOpen, setMagpieOpen] = useState(true);
   const [capyOpen, setCapyOpen] = useState(true);
   const [magpieInstalled, setMagpieInstalled] = useState(0);

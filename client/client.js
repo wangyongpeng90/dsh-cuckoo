@@ -100348,7 +100348,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           icon: ShoppingBagIcon_default,
           title: "\u5168\u90E8\u63D2\u4EF6",
           meta: "\u5171 " + items.length + " \u4E2A \xB7 \u663E\u793A " + shownItems.length + " \u4E2A",
-          description: "\u6765\u6E90\uFF1Amagpie \u793E\u533A registry.json\u3001\u7B2C\u4E09\u65B9\u4F5C\u8005\u7684\u6761\u76EE\uFF0C\u4EE5\u53CA GitHub \u4E0A topic:magpie-plugin \u7684 provider \u63D2\u4EF6\u3002\u9ED8\u8BA4\u6309\u4F7F\u7528\u4EBA\u6570\uFF08\u6700\u70ED\uFF09\u6392\u5E8F\u3002"
+          description: "\u6765\u6E90\uFF1Amagpie \u793E\u533A registry.json \u7684\u8BA2\u9605\u63D2\u4EF6\uFF0C\u4EE5\u53CA magpie \u5B98\u65B9 tagged \u76EE\u5F55\u4E2D GitHub \u4E0A\u6253\u4E86 topic:magpie-plugin \u7684 provider \u63D2\u4EF6\uFF08\u4E0E magpie \u53D1\u73B0\u9875\u540C\u6E90\uFF09\u3002\u9ED8\u8BA4\u6309\u4F7F\u7528\u4EBA\u6570\uFF08\u6700\u70ED\uFF09\u6392\u5E8F\u3002"
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "end", children: [

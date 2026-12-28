@@ -925,7 +925,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               icon={ShoppingBagIcon}
               title="全部插件"
               meta={'共 ' + items.length + ' 个 · 显示 ' + shownItems.length + ' 个'}
-              description="来源：magpie 社区 registry.json、第三方作者的条目，以及 GitHub 上 topic:magpie-plugin 的 provider 插件。默认按使用人数（最热）排序。"
+              description="来源：magpie 社区 registry.json 的订阅插件，以及 magpie 官方 tagged 目录中 GitHub 上打了 topic:magpie-plugin 的 provider 插件（与 magpie 发现页同源）。默认按使用人数（最热）排序。"
             />
             <HStack gap={2} wrap="wrap" vAlign="end">
               <TextInput

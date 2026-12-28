@@ -11,6 +11,7 @@ import cuckooLayoutCss from './cuckoo.css';
 import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
 import MagpieAccountBadge from './MagpieAccountBadge';
+import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
 
 const PANEL_ID = 'cuckoo';
 const STYLE_ID = 'cuckoo-astryx';
@@ -49,6 +50,17 @@ function CuckooIcon(props: { size?: number }) {
   return HostReact.createElement(CuckooBirdIcon, { width: size, height: size });
 }
 
+// 宿主侧栏里的 cuckoo 面板入口：有可更新的已安装 magpie 插件时亮一个小红点。
+// 这一段渲染在宿主自己的 React 树里（不是 #cuckoo-astryx 下的 Astryx 主题），所以只用宿主原生 span + 全局布局 CSS，
+// 数字来自与面板共享的 pluginUpdateSignal（同一份后端缓存状态，30s 轮询一次）。
+function CuckooTrailing() {
+  const [count, setCount] = HostReact.useState(() => getPluginUpdateCount());
+  HostReact.useEffect(() => subscribePluginUpdateState(() => setCount(getPluginUpdateCount())), []);
+  if (!(count > 0)) return null;
+  const label = '有 ' + count + ' 个插件可更新';
+  return HostReact.createElement('span', { className: 'cuckoo-update-dot', role: 'img', 'aria-label': label, title: label });
+}
+
 export const name = 'dsh-cuckoo';
 export const inject = ['slots', 'layout'];
 
@@ -59,6 +71,10 @@ export function apply(ctx: any) {
     name: 'sidebar.panellist', id: PANEL_ID, order: 20,
     label: () => 'cuckoo',
   }, CuckooIcon));
+  // 面板行尾的行内内容（非交互）：用同一个面板 id 挂上可更新红点，折叠成图标栏时宿主会把它叠在图标右上角。
+  ctx.slots.inject('sidebar.panellist.trailing', () => ctx.slots.register({
+    name: 'sidebar.panellist.trailing', id: PANEL_ID, order: 20,
+  }, CuckooTrailing));
   // 输入框下方状态栏（轮次/步数、token、缓存命中、上下文占比那一排）里的 magpie 账号与用量：只有当前会话用过 magpie 路由时才显示（数据来自 /cuckoo/magpie/session-account）。
   ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
     name: 'conversation.composer.dock',

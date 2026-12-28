@@ -30,6 +30,27 @@ export function StatusPill({ variant, label }: { variant: StatusTone; label: str
   );
 }
 
+/**
+ * 可更新提醒红点：纯信号，不单独承载文字。
+ * 旁边的可见文案（如「有 N 个插件可更新」）负责说明含义，这里再用 title / aria-label 给悬停与读屏补上同一句话。
+ */
+export function UpdateDot({ count }: { count: number }) {
+  if (!(count > 0)) return null;
+  const label = '有 ' + count + ' 个插件可更新';
+  return (
+    <HStack
+      as="span"
+      gap={0}
+      vAlign="center"
+      hAlign="center"
+      className="cuckoo-update-dot"
+      role="img"
+      aria-label={label}
+      title={label}
+    />
+  );
+}
+
 /** 每个视图唯一的 h1 + 一句说明 + 全局状态 / 刷新。详情视图可在标题上方加返回按钮。 */
 export function PageHeader({
   title,

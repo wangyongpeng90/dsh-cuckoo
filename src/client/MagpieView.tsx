@@ -40,6 +40,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
+import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateState } from './pluginUpdateSignal';
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, init);
@@ -313,7 +314,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   onInstalledCount?: (count: number) => void;
 }) {
   const [status, setStatus] = useState<any>(null);
-  const [pluginUpdates, setPluginUpdates] = useState<any>(null);
+  // 更新状态放共享 store（pluginUpdateSignal.ts）：侧栏入口与「已安装」红点、以及这里的三处更新 UI 读同一份快照。
+  const [pluginUpdates, setPluginUpdates] = useState<any>(() => getPluginUpdateState());
   const [market, setMarket] = useState<any>(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'installed'>('all');
@@ -354,7 +356,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     try {
       const next = await api('/cuckoo/magpie/status');
       setStatus(next);
-      if (next && next.pluginUpdates) setPluginUpdates(next.pluginUpdates);
+      if (next && next.pluginUpdates) reportPluginUpdateState(next.pluginUpdates);
     } catch (e) { setError(message(e)); }
   }, []);
 
@@ -380,6 +382,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   useEffect(() => {
     if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
   }, [status, onInstalledCount]);
+
+  // 订阅共享 store：面板挂载时 store 可能已有后台轮询 / 其他实例写入的快照；之后的查询更新、单个更新、status 刷新都经 store 同步到两处红点。
+  useEffect(() => subscribePluginUpdateState(setPluginUpdates), []);
 
   // 换了搜索词 / 筛选 / 排序，就从第一页重新开始
   useEffect(() => { setLimit(30); }, [query, filter, source, sort]);
@@ -462,7 +467,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const checkPluginUpdates = () => run('plugin-updates:check', async () => {
     const out = await post('/cuckoo/magpie/plugin-updates/check');
     if (out && out.ok === false) { setError(out.error || '查询更新失败'); return; }
-    setPluginUpdates({ ok: true, checkedAt: out.checkedAt || Date.now(), updates: out.updates || [], updatable: (out.updates || []).filter((u: any) => u.hasUpdate) });
+    reportPluginUpdateState({ ok: true, checkedAt: out.checkedAt || Date.now(), updates: out.updates || [], updatable: (out.updates || []).filter((u: any) => u.hasUpdate) });
     const n = (out.updates || []).filter((u: any) => u.hasUpdate).length;
     setNotice(n > 0 ? ('有 ' + n + ' 个插件可更新') : '全部插件已是最新版本');
   });
@@ -472,20 +477,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (out && out.ok === false) { setError(out.error || ('更新 ' + display + ' 失败')); return; }
     setNotice(out.stillBehind ? ('已安装 ' + display + ' v' + out.to + '，但 npm 最新为 v' + out.latest + '，可再点一次更新') : ('已更新 ' + display + '：v' + out.from + ' → v' + out.to));
     await refreshStatus();
-    try { const st = await api('/cuckoo/magpie/plugin-updates'); if (st) setPluginUpdates(st); } catch (_) { /* ignore */ }
-  });
-
-  const updateAllPlugins = () => run('plugin-updates:all', async () => {
-    const out = await post('/cuckoo/magpie/plugin-updates/update-all');
-    if (!out) return;
-    if (out.results && out.results.some((r: any) => !r.ok)) {
-      const failed = out.results.filter((r: any) => !r.ok);
-      setError('有 ' + failed.length + ' 个插件更新失败：' + failed.map((r: any) => r.name + '（' + (r.error || '失败') + '）').join('；'));
-    }
-    if (out.updated > 0) setNotice('已更新 ' + out.updated + ' 个插件' + (out.failed ? '，' + out.failed + ' 个失败' : ''));
-    else if (!out.failed) setNotice('全部插件已是最新版本');
-    await refreshStatus();
-    try { const st = await api('/cuckoo/magpie/plugin-updates'); if (st) setPluginUpdates(st); } catch (_) { /* ignore */ }
+    try { const st = await api('/cuckoo/magpie/plugin-updates'); if (st) reportPluginUpdateState(st); } catch (_) { /* ignore */ }
   });
 
   /** 手动切换市场数据源：保存后立即用新源强制重拉市场。 */
@@ -856,16 +848,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     isLoading={busy === 'plugin-updates:check'}
                     onClick={() => void checkPluginUpdates()}
                   />
-                  {updatable.length > 0 ? (
-                    <Button
-                      label={'全部更新（' + updatable.length + '）'}
-                      variant="primary"
-                      size="sm"
-                      icon={<Icon icon={ArrowUpTrayIcon} size="sm" />}
-                      isLoading={busy === 'plugin-updates:all'}
-                      onClick={() => void updateAllPlugins()}
-                    />
-                  ) : null}
                   <Text type="supporting" color="secondary">
                     {checkedAt
                       ? (updatable.length > 0

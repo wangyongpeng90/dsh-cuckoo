@@ -53,8 +53,9 @@ import {
 } from '@heroicons/react/24/solid';
 import { PELICAN_HTML } from './pelicanAssets';
 import MagpieView from './MagpieView';
-import { BrandMark, PageHeader, ProviderMark, SectionHead } from './ui';
+import { BrandMark, PageHeader, ProviderMark, SectionHead, UpdateDot } from './ui';
 import type { SvgIcon } from './ui';
+import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
 import { CuckooBirdIcon } from './icons';
 import qqGroupQr from '../../docs/assets/qq-group.jpg';
 
@@ -196,6 +197,8 @@ export default function CuckooPage() {
   const [magpieOpen, setMagpieOpen] = useState(true);
   const [capyOpen, setCapyOpen] = useState(true);
   const [magpieInstalled, setMagpieInstalled] = useState(0);
+  // 有可更新的已安装插件时，侧栏「已安装」和宿主侧栏的 cuckoo 入口都要亮红点；数字来自共享 store（见 pluginUpdateSignal.ts）。
+  const [magpieUpdatable, setMagpieUpdatable] = useState(() => getPluginUpdateCount());
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
@@ -250,6 +253,9 @@ export default function CuckooPage() {
     const timer = setInterval(refresh, 4000);
     return () => clearInterval(timer);
   }, [refresh, loadSections, loadScenario]);
+
+  // 订阅可更新插件数：首次订阅会立刻拉一次后端缓存状态并开始 30s 轮询，卸载时退订。
+  useEffect(() => subscribePluginUpdateState(() => setMagpieUpdatable(getPluginUpdateCount())), []);
 
   const run = async (key: string, action: () => Promise<void>) => {
     setBusy(key);
@@ -412,7 +418,12 @@ export default function CuckooPage() {
                 <SideNavItem
                   label="已安装"
                   isSelected={view === 'magpie' && magpieSub === 'installed'}
-                  endContent={magpieInstalled > 0 ? <Badge variant="neutral" label={String(magpieInstalled)} /> : undefined}
+                  endContent={magpieUpdatable > 0 || magpieInstalled > 0 ? (
+                    <HStack as="span" gap={2} vAlign="center">
+                      <UpdateDot count={magpieUpdatable} />
+                      {magpieInstalled > 0 ? <Badge variant="neutral" label={String(magpieInstalled)} /> : null}
+                    </HStack>
+                  ) : undefined}
                   onClick={() => { setView('magpie'); setMagpieSub('installed'); }}
                 />
                 <SideNavItem

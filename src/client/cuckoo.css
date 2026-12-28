@@ -516,3 +516,21 @@
 .cuckoo-account-pill:hover {
   background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
 }
+
+/*
+ * 可更新提醒红点：两处共用同一形状。
+ * 1) 宿主侧栏的 cuckoo 面板入口（entry.tsx 的 CuckooTrailing，渲染在宿主 React 树里，不在 .cuckoo-root 内）；
+ * 2) 面板内导航「Magpie 插件 → 已安装」（ui.tsx 的 UpdateDot）。
+ * 所以这一条不能限定在 .cuckoo-root 下。颜色取注入到 :root 的 Astryx --color-error（light-dark 跟随宿主 color-scheme），
+ * 尺寸 --spacing-2（0.5rem）与宿主自己的侧栏提示点同一量级；纯装饰信号，含义由旁边可见文案 + aria-label 承载。
+ */
+.cuckoo-update-dot {
+  display: inline-block;
+  flex: none;
+  width: var(--spacing-2);
+  height: var(--spacing-2);
+  border-radius: var(--radius-full);
+  background: var(--color-error);
+  box-sizing: border-box;
+}
+

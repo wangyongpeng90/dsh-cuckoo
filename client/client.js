@@ -571,12 +571,12 @@ var require_scheduler_production = __commonJS({
     var localClearTimeout = "function" === typeof clearTimeout ? clearTimeout : null;
     var localSetImmediate = "undefined" !== typeof setImmediate ? setImmediate : null;
     function advanceTimers(currentTime) {
-      for (var timer = peek(timerQueue); null !== timer; ) {
-        if (null === timer.callback) pop(timerQueue);
-        else if (timer.startTime <= currentTime)
-          pop(timerQueue), timer.sortIndex = timer.expirationTime, push(taskQueue, timer);
+      for (var timer2 = peek(timerQueue); null !== timer2; ) {
+        if (null === timer2.callback) pop(timerQueue);
+        else if (timer2.startTime <= currentTime)
+          pop(timerQueue), timer2.sortIndex = timer2.expirationTime, push(taskQueue, timer2);
         else break;
-        timer = peek(timerQueue);
+        timer2 = peek(timerQueue);
       }
     }
     function handleTimeout(currentTime) {
@@ -2989,33 +2989,33 @@ var require_react_dom_client_production = __commonJS({
       Component2 = Component2.prototype;
       return !(!Component2 || !Component2.isReactComponent);
     }
-    function createWorkInProgress(current, pendingProps) {
-      var workInProgress2 = current.alternate;
+    function createWorkInProgress(current2, pendingProps) {
+      var workInProgress2 = current2.alternate;
       null === workInProgress2 ? (workInProgress2 = createFiberImplClass(
-        current.tag,
+        current2.tag,
         pendingProps,
-        current.key,
-        current.mode
-      ), workInProgress2.elementType = current.elementType, workInProgress2.type = current.type, workInProgress2.stateNode = current.stateNode, workInProgress2.alternate = current, current.alternate = workInProgress2) : (workInProgress2.pendingProps = pendingProps, workInProgress2.type = current.type, workInProgress2.flags = 0, workInProgress2.subtreeFlags = 0, workInProgress2.deletions = null);
-      workInProgress2.flags = current.flags & 1206910976;
-      workInProgress2.childLanes = current.childLanes;
-      workInProgress2.lanes = current.lanes;
-      workInProgress2.child = current.child;
-      workInProgress2.memoizedProps = current.memoizedProps;
-      workInProgress2.memoizedState = current.memoizedState;
-      workInProgress2.updateQueue = current.updateQueue;
-      pendingProps = current.dependencies;
+        current2.key,
+        current2.mode
+      ), workInProgress2.elementType = current2.elementType, workInProgress2.type = current2.type, workInProgress2.stateNode = current2.stateNode, workInProgress2.alternate = current2, current2.alternate = workInProgress2) : (workInProgress2.pendingProps = pendingProps, workInProgress2.type = current2.type, workInProgress2.flags = 0, workInProgress2.subtreeFlags = 0, workInProgress2.deletions = null);
+      workInProgress2.flags = current2.flags & 1206910976;
+      workInProgress2.childLanes = current2.childLanes;
+      workInProgress2.lanes = current2.lanes;
+      workInProgress2.child = current2.child;
+      workInProgress2.memoizedProps = current2.memoizedProps;
+      workInProgress2.memoizedState = current2.memoizedState;
+      workInProgress2.updateQueue = current2.updateQueue;
+      pendingProps = current2.dependencies;
       workInProgress2.dependencies = null === pendingProps ? null : { lanes: pendingProps.lanes, firstContext: pendingProps.firstContext };
-      workInProgress2.sibling = current.sibling;
-      workInProgress2.index = current.index;
-      workInProgress2.ref = current.ref;
-      workInProgress2.refCleanup = current.refCleanup;
+      workInProgress2.sibling = current2.sibling;
+      workInProgress2.index = current2.index;
+      workInProgress2.ref = current2.ref;
+      workInProgress2.refCleanup = current2.refCleanup;
       return workInProgress2;
     }
     function resetWorkInProgress(workInProgress2, renderLanes2) {
       workInProgress2.flags &= 1206910978;
-      var current = workInProgress2.alternate;
-      null === current ? (workInProgress2.childLanes = 0, workInProgress2.lanes = renderLanes2, workInProgress2.child = null, workInProgress2.subtreeFlags = 0, workInProgress2.memoizedProps = null, workInProgress2.memoizedState = null, workInProgress2.updateQueue = null, workInProgress2.dependencies = null, workInProgress2.stateNode = null) : (workInProgress2.childLanes = current.childLanes, workInProgress2.lanes = current.lanes, workInProgress2.child = current.child, workInProgress2.subtreeFlags = 0, workInProgress2.deletions = null, workInProgress2.memoizedProps = current.memoizedProps, workInProgress2.memoizedState = current.memoizedState, workInProgress2.updateQueue = current.updateQueue, workInProgress2.type = current.type, renderLanes2 = current.dependencies, workInProgress2.dependencies = null === renderLanes2 ? null : {
+      var current2 = workInProgress2.alternate;
+      null === current2 ? (workInProgress2.childLanes = 0, workInProgress2.lanes = renderLanes2, workInProgress2.child = null, workInProgress2.subtreeFlags = 0, workInProgress2.memoizedProps = null, workInProgress2.memoizedState = null, workInProgress2.updateQueue = null, workInProgress2.dependencies = null, workInProgress2.stateNode = null) : (workInProgress2.childLanes = current2.childLanes, workInProgress2.lanes = current2.lanes, workInProgress2.child = current2.child, workInProgress2.subtreeFlags = 0, workInProgress2.deletions = null, workInProgress2.memoizedProps = current2.memoizedProps, workInProgress2.memoizedState = current2.memoizedState, workInProgress2.updateQueue = current2.updateQueue, workInProgress2.type = current2.type, renderLanes2 = current2.dependencies, workInProgress2.dependencies = null === renderLanes2 ? null : {
         lanes: renderLanes2.lanes,
         firstContext: renderLanes2.firstContext
       });
@@ -3393,8 +3393,8 @@ var require_react_dom_client_production = __commonJS({
         fiber = nextFiber;
       }
     }
-    function propagateParentContextChanges(current, workInProgress2, renderLanes2, forcePropagateEntireTree) {
-      current = null;
+    function propagateParentContextChanges(current2, workInProgress2, renderLanes2, forcePropagateEntireTree) {
+      current2 = null;
       for (var parent = workInProgress2, isInsidePropagationBailout = false; null !== parent; ) {
         if (!isInsidePropagationBailout) {
           if (0 !== (parent.flags & 524288)) isInsidePropagationBailout = true;
@@ -3406,23 +3406,23 @@ var require_react_dom_client_production = __commonJS({
           currentParent = currentParent.memoizedProps;
           if (null !== currentParent) {
             var context = parent.type;
-            objectIs(parent.pendingProps.value, currentParent.value) || (null !== current ? current.push(context) : current = [context]);
+            objectIs(parent.pendingProps.value, currentParent.value) || (null !== current2 ? current2.push(context) : current2 = [context]);
           }
         } else if (parent === hostTransitionProviderCursor.current) {
           currentParent = parent.alternate;
           if (null === currentParent) throw Error(formatProdErrorMessage(387));
-          currentParent.memoizedState.memoizedState !== parent.memoizedState.memoizedState && (null !== current ? current.push(HostTransitionContext) : current = [HostTransitionContext]);
+          currentParent.memoizedState.memoizedState !== parent.memoizedState.memoizedState && (null !== current2 ? current2.push(HostTransitionContext) : current2 = [HostTransitionContext]);
         }
         parent = parent.return;
       }
-      null !== current && propagateContextChanges(
+      null !== current2 && propagateContextChanges(
         workInProgress2,
-        current,
+        current2,
         renderLanes2,
         forcePropagateEntireTree
       );
       workInProgress2.flags |= 262144;
-      return null !== current;
+      return null !== current2;
     }
     function checkIfContextChanged(currentDependencies) {
       for (currentDependencies = currentDependencies.firstContext; null !== currentDependencies; ) {
@@ -3460,15 +3460,15 @@ var require_react_dom_client_production = __commonJS({
       return value;
     }
     var AbortControllerLocal = "undefined" !== typeof AbortController ? AbortController : function() {
-      var listeners2 = [], signal = this.signal = {
+      var listeners3 = [], signal = this.signal = {
         aborted: false,
         addEventListener: function(type, listener) {
-          listeners2.push(listener);
+          listeners3.push(listener);
         }
       };
       this.abort = function() {
         signal.aborted = true;
-        listeners2.forEach(function(listener) {
+        listeners3.forEach(function(listener) {
           return listener();
         });
       };
@@ -3536,33 +3536,33 @@ var require_react_dom_client_production = __commonJS({
     function pingEngtangledActionScope() {
       if (0 === --currentEntangledPendingCount && (entangledTransitionTypes = null, null !== currentEntangledListeners)) {
         null !== currentEntangledActionThenable && (currentEntangledActionThenable.status = "fulfilled");
-        var listeners2 = currentEntangledListeners;
+        var listeners3 = currentEntangledListeners;
         currentEntangledListeners = null;
         currentEntangledLane = 0;
         currentEntangledActionThenable = null;
-        for (var i = 0; i < listeners2.length; i++) (0, listeners2[i])();
+        for (var i = 0; i < listeners3.length; i++) (0, listeners3[i])();
       }
     }
     function chainThenableValue(thenable, result) {
-      var listeners2 = [], thenableWithOverride = {
+      var listeners3 = [], thenableWithOverride = {
         status: "pending",
         value: null,
         reason: null,
         then: function(resolve3) {
-          listeners2.push(resolve3);
+          listeners3.push(resolve3);
         }
       };
       thenable.then(
         function() {
           thenableWithOverride.status = "fulfilled";
           thenableWithOverride.value = result;
-          for (var i = 0; i < listeners2.length; i++) (0, listeners2[i])(result);
+          for (var i = 0; i < listeners3.length; i++) (0, listeners3[i])(result);
         },
         function(error) {
           thenableWithOverride.status = "rejected";
           thenableWithOverride.reason = error;
-          for (error = 0; error < listeners2.length; error++)
-            (0, listeners2[error])(void 0);
+          for (error = 0; error < listeners3.length; error++)
+            (0, listeners3[error])(void 0);
         }
       );
       return thenableWithOverride;
@@ -3739,26 +3739,26 @@ var require_react_dom_client_production = __commonJS({
         shouldTrackSideEffects && null === newFiber.alternate && (newFiber.flags |= 134217730);
         return newFiber;
       }
-      function updateTextNode(returnFiber, current, textContent, lanes) {
-        if (null === current || 6 !== current.tag)
-          return current = createFiberFromText(textContent, returnFiber.mode, lanes), current.return = returnFiber, current;
-        current = useFiber(current, textContent);
-        current.return = returnFiber;
-        return current;
+      function updateTextNode(returnFiber, current2, textContent, lanes) {
+        if (null === current2 || 6 !== current2.tag)
+          return current2 = createFiberFromText(textContent, returnFiber.mode, lanes), current2.return = returnFiber, current2;
+        current2 = useFiber(current2, textContent);
+        current2.return = returnFiber;
+        return current2;
       }
-      function updateElement(returnFiber, current, element, lanes) {
+      function updateElement(returnFiber, current2, element, lanes) {
         var elementType = element.type;
         if (elementType === REACT_FRAGMENT_TYPE)
           return returnFiber = updateFragment(
             returnFiber,
-            current,
+            current2,
             element.props.children,
             lanes,
             element.key
           ), coerceRef(returnFiber, element), returnFiber;
-        if (null !== current && (current.elementType === elementType || "object" === typeof elementType && null !== elementType && elementType.$$typeof === REACT_LAZY_TYPE && resolveLazy(elementType) === current.type))
-          return current = useFiber(current, element.props), coerceRef(current, element), current.return = returnFiber, current;
-        current = createFiberFromTypeAndProps(
+        if (null !== current2 && (current2.elementType === elementType || "object" === typeof elementType && null !== elementType && elementType.$$typeof === REACT_LAZY_TYPE && resolveLazy(elementType) === current2.type))
+          return current2 = useFiber(current2, element.props), coerceRef(current2, element), current2.return = returnFiber, current2;
+        current2 = createFiberFromTypeAndProps(
           element.type,
           element.key,
           element.props,
@@ -3766,28 +3766,28 @@ var require_react_dom_client_production = __commonJS({
           returnFiber.mode,
           lanes
         );
-        coerceRef(current, element);
-        current.return = returnFiber;
-        return current;
+        coerceRef(current2, element);
+        current2.return = returnFiber;
+        return current2;
       }
-      function updatePortal(returnFiber, current, portal, lanes) {
-        if (null === current || 4 !== current.tag || current.stateNode.containerInfo !== portal.containerInfo || current.stateNode.implementation !== portal.implementation)
-          return current = createFiberFromPortal(portal, returnFiber.mode, lanes), current.return = returnFiber, current;
-        current = useFiber(current, portal.children || []);
-        current.return = returnFiber;
-        return current;
+      function updatePortal(returnFiber, current2, portal, lanes) {
+        if (null === current2 || 4 !== current2.tag || current2.stateNode.containerInfo !== portal.containerInfo || current2.stateNode.implementation !== portal.implementation)
+          return current2 = createFiberFromPortal(portal, returnFiber.mode, lanes), current2.return = returnFiber, current2;
+        current2 = useFiber(current2, portal.children || []);
+        current2.return = returnFiber;
+        return current2;
       }
-      function updateFragment(returnFiber, current, fragment, lanes, key) {
-        if (null === current || 7 !== current.tag)
-          return current = createFiberFromFragment(
+      function updateFragment(returnFiber, current2, fragment, lanes, key) {
+        if (null === current2 || 7 !== current2.tag)
+          return current2 = createFiberFromFragment(
             fragment,
             returnFiber.mode,
             lanes,
             key
-          ), current.return = returnFiber, current;
-        current = useFiber(current, fragment);
-        current.return = returnFiber;
-        return current;
+          ), current2.return = returnFiber, current2;
+        current2 = useFiber(current2, fragment);
+        current2.return = returnFiber;
+        return current2;
       }
       function createChild(returnFiber, newChild, lanes) {
         if ("string" === typeof newChild && "" !== newChild || "number" === typeof newChild || "bigint" === typeof newChild)
@@ -4151,13 +4151,13 @@ var require_react_dom_client_production = __commonJS({
         callbacks: null
       };
     }
-    function cloneUpdateQueue(current, workInProgress2) {
-      current = current.updateQueue;
-      workInProgress2.updateQueue === current && (workInProgress2.updateQueue = {
-        baseState: current.baseState,
-        firstBaseUpdate: current.firstBaseUpdate,
-        lastBaseUpdate: current.lastBaseUpdate,
-        shared: current.shared,
+    function cloneUpdateQueue(current2, workInProgress2) {
+      current2 = current2.updateQueue;
+      workInProgress2.updateQueue === current2 && (workInProgress2.updateQueue = {
+        baseState: current2.baseState,
+        firstBaseUpdate: current2.firstBaseUpdate,
+        lastBaseUpdate: current2.lastBaseUpdate,
+        shared: current2.shared,
         callbacks: null
       });
     }
@@ -4190,8 +4190,8 @@ var require_react_dom_client_production = __commonJS({
       }
     }
     function enqueueCapturedUpdate(workInProgress2, capturedUpdate) {
-      var queue = workInProgress2.updateQueue, current = workInProgress2.alternate;
-      if (null !== current && (current = current.updateQueue, queue === current)) {
+      var queue = workInProgress2.updateQueue, current2 = workInProgress2.alternate;
+      if (null !== current2 && (current2 = current2.updateQueue, queue === current2)) {
         var newFirst = null, newLast = null;
         queue = queue.firstBaseUpdate;
         if (null !== queue) {
@@ -4209,11 +4209,11 @@ var require_react_dom_client_production = __commonJS({
           null === newLast ? newFirst = newLast = capturedUpdate : newLast = newLast.next = capturedUpdate;
         } else newFirst = newLast = capturedUpdate;
         queue = {
-          baseState: current.baseState,
+          baseState: current2.baseState,
           firstBaseUpdate: newFirst,
           lastBaseUpdate: newLast,
-          shared: current.shared,
-          callbacks: current.callbacks
+          shared: current2.shared,
+          callbacks: current2.callbacks
         };
         workInProgress2.updateQueue = queue;
         return;
@@ -4240,19 +4240,19 @@ var require_react_dom_client_production = __commonJS({
         lastPendingUpdate.next = null;
         null === lastBaseUpdate ? firstBaseUpdate = firstPendingUpdate : lastBaseUpdate.next = firstPendingUpdate;
         lastBaseUpdate = lastPendingUpdate;
-        var current = workInProgress$jscomp$0.alternate;
-        null !== current && (current = current.updateQueue, pendingQueue = current.lastBaseUpdate, pendingQueue !== lastBaseUpdate && (null === pendingQueue ? current.firstBaseUpdate = firstPendingUpdate : pendingQueue.next = firstPendingUpdate, current.lastBaseUpdate = lastPendingUpdate));
+        var current2 = workInProgress$jscomp$0.alternate;
+        null !== current2 && (current2 = current2.updateQueue, pendingQueue = current2.lastBaseUpdate, pendingQueue !== lastBaseUpdate && (null === pendingQueue ? current2.firstBaseUpdate = firstPendingUpdate : pendingQueue.next = firstPendingUpdate, current2.lastBaseUpdate = lastPendingUpdate));
       }
       if (null !== firstBaseUpdate) {
         var newState = queue.baseState;
         lastBaseUpdate = 0;
-        current = firstPendingUpdate = lastPendingUpdate = null;
+        current2 = firstPendingUpdate = lastPendingUpdate = null;
         pendingQueue = firstBaseUpdate;
         do {
           var updateLane = pendingQueue.lane & -536870913, isHiddenUpdate = updateLane !== pendingQueue.lane;
           if (isHiddenUpdate ? (workInProgressRootRenderLanes & updateLane) === updateLane : (renderLanes2 & updateLane) === updateLane) {
             0 !== updateLane && updateLane === currentEntangledLane && (didReadFromEntangledAsyncAction = true);
-            null !== current && (current = current.next = {
+            null !== current2 && (current2 = current2.next = {
               lane: 0,
               tag: pendingQueue.tag,
               payload: pendingQueue.payload,
@@ -4293,7 +4293,7 @@ var require_react_dom_client_production = __commonJS({
               payload: pendingQueue.payload,
               callback: pendingQueue.callback,
               next: null
-            }, null === current ? (firstPendingUpdate = current = isHiddenUpdate, lastPendingUpdate = newState) : current = current.next = isHiddenUpdate, lastBaseUpdate |= updateLane;
+            }, null === current2 ? (firstPendingUpdate = current2 = isHiddenUpdate, lastPendingUpdate = newState) : current2 = current2.next = isHiddenUpdate, lastBaseUpdate |= updateLane;
           pendingQueue = pendingQueue.next;
           if (null === pendingQueue)
             if (pendingQueue = queue.shared.pending, null === pendingQueue)
@@ -4301,10 +4301,10 @@ var require_react_dom_client_production = __commonJS({
             else
               isHiddenUpdate = pendingQueue, pendingQueue = isHiddenUpdate.next, isHiddenUpdate.next = null, queue.lastBaseUpdate = isHiddenUpdate, queue.shared.pending = null;
         } while (1);
-        null === current && (lastPendingUpdate = newState);
+        null === current2 && (lastPendingUpdate = newState);
         queue.baseState = lastPendingUpdate;
         queue.firstBaseUpdate = firstPendingUpdate;
-        queue.lastBaseUpdate = current;
+        queue.lastBaseUpdate = current2;
         null === firstBaseUpdate && (queue.shared.lanes = 0);
         workInProgressRootSkippedLanes |= lastBaseUpdate;
         workInProgress$jscomp$0.lanes = lastBaseUpdate;
@@ -4342,10 +4342,10 @@ var require_react_dom_client_production = __commonJS({
     var suspenseHandlerStackCursor = createCursor(null);
     var shellBoundary = null;
     function pushPrimaryTreeSuspenseHandler(handler) {
-      var current = handler.alternate;
+      var current2 = handler.alternate;
       push(suspenseStackCursor, suspenseStackCursor.current & 1);
       push(suspenseHandlerStackCursor, handler);
-      null === shellBoundary && (null === current || null !== currentTreeHiddenStackCursor.current ? shellBoundary = handler : null !== current.memoizedState && (shellBoundary = handler));
+      null === shellBoundary && (null === current2 || null !== currentTreeHiddenStackCursor.current ? shellBoundary = handler : null !== current2.memoizedState && (shellBoundary = handler));
     }
     function pushDehydratedActivitySuspenseHandler(fiber) {
       push(suspenseStackCursor, suspenseStackCursor.current);
@@ -4417,13 +4417,13 @@ var require_react_dom_client_production = __commonJS({
         if (!objectIs(nextDeps[i], prevDeps[i])) return false;
       return true;
     }
-    function renderWithHooks(current, workInProgress2, Component2, props2, secondArg, nextRenderLanes) {
+    function renderWithHooks(current2, workInProgress2, Component2, props2, secondArg, nextRenderLanes) {
       renderLanes = nextRenderLanes;
       currentlyRenderingFiber = workInProgress2;
       workInProgress2.memoizedState = null;
       workInProgress2.updateQueue = null;
       workInProgress2.lanes = 0;
-      ReactSharedInternals.H = null === current || null === current.memoizedState ? HooksDispatcherOnMount : HooksDispatcherOnUpdate;
+      ReactSharedInternals.H = null === current2 || null === current2.memoizedState ? HooksDispatcherOnMount : HooksDispatcherOnUpdate;
       shouldDoubleInvokeUserFnsInHooksDEV = false;
       nextRenderLanes = Component2(props2, secondArg);
       shouldDoubleInvokeUserFnsInHooksDEV = false;
@@ -4433,10 +4433,10 @@ var require_react_dom_client_production = __commonJS({
         props2,
         secondArg
       ));
-      finishRenderingHooks(current);
+      finishRenderingHooks(current2);
       return nextRenderLanes;
     }
-    function finishRenderingHooks(current) {
+    function finishRenderingHooks(current2) {
       ReactSharedInternals.H = ContextOnlyDispatcher;
       var didRenderTooFewHooks = null !== currentHook && null !== currentHook.next;
       renderLanes = 0;
@@ -4445,7 +4445,7 @@ var require_react_dom_client_production = __commonJS({
       thenableIndexCounter = 0;
       thenableState = null;
       if (didRenderTooFewHooks) throw Error(formatProdErrorMessage(300));
-      null === current || didReceiveUpdate || (current = current.dependencies, null !== current && checkIfContextChanged(current) && (didReceiveUpdate = true));
+      null === current2 || didReceiveUpdate || (current2 = current2.dependencies, null !== current2 && checkIfContextChanged(current2) && (didReceiveUpdate = true));
     }
     function renderWithHooksAgain(workInProgress2, Component2, props2, secondArg) {
       currentlyRenderingFiber = workInProgress2;
@@ -4481,10 +4481,10 @@ var require_react_dom_client_production = __commonJS({
       localIdCounter = 0;
       return didRenderIdHook;
     }
-    function bailoutHooks(current, workInProgress2, lanes) {
-      workInProgress2.updateQueue = current.updateQueue;
+    function bailoutHooks(current2, workInProgress2, lanes) {
+      workInProgress2.updateQueue = current2.updateQueue;
       workInProgress2.flags &= -2053;
-      current.lanes &= ~lanes;
+      current2.lanes &= ~lanes;
     }
     function resetHooksOnUnwind(workInProgress2) {
       if (didScheduleRenderPhaseUpdate) {
@@ -4562,9 +4562,9 @@ var require_react_dom_client_production = __commonJS({
       var memoCache = null, updateQueue = currentlyRenderingFiber.updateQueue;
       null !== updateQueue && (memoCache = updateQueue.memoCache);
       if (null == memoCache) {
-        var current = currentlyRenderingFiber.alternate;
-        null !== current && (current = current.updateQueue, null !== current && (current = current.memoCache, null != current && (memoCache = {
-          data: current.data.map(function(array) {
+        var current2 = currentlyRenderingFiber.alternate;
+        null !== current2 && (current2 = current2.updateQueue, null !== current2 && (current2 = current2.memoCache, null != current2 && (memoCache = {
+          data: current2.data.map(function(array) {
             return array.slice();
           }),
           index: 0
@@ -4575,8 +4575,8 @@ var require_react_dom_client_production = __commonJS({
       updateQueue.memoCache = memoCache;
       updateQueue = memoCache.data[memoCache.index];
       if (void 0 === updateQueue)
-        for (updateQueue = memoCache.data[memoCache.index] = Array(size), current = 0; current < size; current++)
-          updateQueue[current] = REACT_MEMO_CACHE_SENTINEL;
+        for (updateQueue = memoCache.data[memoCache.index] = Array(size), current2 = 0; current2 < size; current2++)
+          updateQueue[current2] = REACT_MEMO_CACHE_SENTINEL;
       memoCache.index++;
       return updateQueue;
     }
@@ -4587,7 +4587,7 @@ var require_react_dom_client_production = __commonJS({
       var hook = updateWorkInProgressHook();
       return updateReducerImpl(hook, currentHook, reducer);
     }
-    function updateReducerImpl(hook, current, reducer) {
+    function updateReducerImpl(hook, current2, reducer) {
       var queue = hook.queue;
       if (null === queue) throw Error(formatProdErrorMessage(311));
       queue.lastRenderedReducer = reducer;
@@ -4598,14 +4598,14 @@ var require_react_dom_client_production = __commonJS({
           baseQueue.next = pendingQueue.next;
           pendingQueue.next = baseFirst;
         }
-        current.baseQueue = baseQueue = pendingQueue;
+        current2.baseQueue = baseQueue = pendingQueue;
         queue.pending = null;
       }
       pendingQueue = hook.baseState;
       if (null === baseQueue) hook.memoizedState = pendingQueue;
       else {
-        current = baseQueue.next;
-        var newBaseQueueFirst = baseFirst = null, newBaseQueueLast = null, update2 = current, didReadFromEntangledAsyncAction$64 = false;
+        current2 = baseQueue.next;
+        var newBaseQueueFirst = baseFirst = null, newBaseQueueLast = null, update2 = current2, didReadFromEntangledAsyncAction$64 = false;
         do {
           var updateLane = update2.lane & -536870913;
           if (updateLane !== update2.lane ? (workInProgressRootRenderLanes & updateLane) === updateLane : (renderLanes & updateLane) === updateLane) {
@@ -4648,7 +4648,7 @@ var require_react_dom_client_production = __commonJS({
               next: null
             }, null === newBaseQueueLast ? (newBaseQueueFirst = newBaseQueueLast = revertLane, baseFirst = pendingQueue) : newBaseQueueLast = newBaseQueueLast.next = revertLane, currentlyRenderingFiber.lanes |= updateLane, workInProgressRootSkippedLanes |= updateLane;
           update2 = update2.next;
-        } while (null !== update2 && update2 !== current);
+        } while (null !== update2 && update2 !== current2);
         null === newBaseQueueLast ? baseFirst = pendingQueue : newBaseQueueLast.next = newBaseQueueFirst;
         if (!objectIs(pendingQueue, hook.memoizedState) && (didReceiveUpdate = true, didReadFromEntangledAsyncAction$64 && (reducer = currentEntangledActionThenable, null !== reducer)))
           throw reducer;
@@ -4761,7 +4761,7 @@ var require_react_dom_client_production = __commonJS({
       };
       return hook;
     }
-    function updateOptimisticImpl(hook, current, passthrough, reducer) {
+    function updateOptimisticImpl(hook, current2, passthrough, reducer) {
       hook.baseState = passthrough;
       return updateReducerImpl(
         hook,
@@ -5817,15 +5817,15 @@ var require_react_dom_client_production = __commonJS({
     }
     var SelectiveHydrationException = Error(formatProdErrorMessage(461));
     var didReceiveUpdate = false;
-    function reconcileChildren(current, workInProgress2, nextChildren, renderLanes2) {
-      workInProgress2.child = null === current ? mountChildFibers(workInProgress2, null, nextChildren, renderLanes2) : reconcileChildFibers(
+    function reconcileChildren(current2, workInProgress2, nextChildren, renderLanes2) {
+      workInProgress2.child = null === current2 ? mountChildFibers(workInProgress2, null, nextChildren, renderLanes2) : reconcileChildFibers(
         workInProgress2,
-        current.child,
+        current2.child,
         nextChildren,
         renderLanes2
       );
     }
-    function updateForwardRef(current, workInProgress2, Component2, nextProps, renderLanes2) {
+    function updateForwardRef(current2, workInProgress2, Component2, nextProps, renderLanes2) {
       Component2 = Component2.render;
       var ref = workInProgress2.ref;
       if ("ref" in nextProps) {
@@ -5835,7 +5835,7 @@ var require_react_dom_client_production = __commonJS({
       } else propsWithoutRef = nextProps;
       prepareToReadContext(workInProgress2);
       nextProps = renderWithHooks(
-        current,
+        current2,
         workInProgress2,
         Component2,
         propsWithoutRef,
@@ -5843,25 +5843,25 @@ var require_react_dom_client_production = __commonJS({
         renderLanes2
       );
       key = checkDidRenderIdHook();
-      if (null !== current && !didReceiveUpdate)
-        return bailoutHooks(current, workInProgress2, renderLanes2), bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2);
+      if (null !== current2 && !didReceiveUpdate)
+        return bailoutHooks(current2, workInProgress2, renderLanes2), bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
       isHydrating && key && pushMaterializedTreeId(workInProgress2);
       workInProgress2.flags |= 1;
-      reconcileChildren(current, workInProgress2, nextProps, renderLanes2);
+      reconcileChildren(current2, workInProgress2, nextProps, renderLanes2);
       return workInProgress2.child;
     }
-    function updateMemoComponent(current, workInProgress2, Component2, nextProps, renderLanes2) {
-      if (null === current) {
+    function updateMemoComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
+      if (null === current2) {
         var type = Component2.type;
         if ("function" === typeof type && !shouldConstruct(type) && void 0 === type.defaultProps && null === Component2.compare)
           return workInProgress2.tag = 15, workInProgress2.type = type, updateSimpleMemoComponent(
-            current,
+            current2,
             workInProgress2,
             type,
             nextProps,
             renderLanes2
           );
-        current = createFiberFromTypeAndProps(
+        current2 = createFiberFromTypeAndProps(
           Component2.type,
           null,
           nextProps,
@@ -5869,44 +5869,44 @@ var require_react_dom_client_production = __commonJS({
           workInProgress2.mode,
           renderLanes2
         );
-        current.ref = workInProgress2.ref;
-        current.return = workInProgress2;
-        return workInProgress2.child = current;
+        current2.ref = workInProgress2.ref;
+        current2.return = workInProgress2;
+        return workInProgress2.child = current2;
       }
-      type = current.child;
-      if (!checkScheduledUpdateOrContext(current, renderLanes2)) {
+      type = current2.child;
+      if (!checkScheduledUpdateOrContext(current2, renderLanes2)) {
         var prevProps = type.memoizedProps;
         Component2 = Component2.compare;
         Component2 = null !== Component2 ? Component2 : shallowEqual;
-        if (Component2(prevProps, nextProps) && current.ref === workInProgress2.ref)
-          return bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2);
+        if (Component2(prevProps, nextProps) && current2.ref === workInProgress2.ref)
+          return bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
       }
       workInProgress2.flags |= 1;
-      current = createWorkInProgress(type, nextProps);
-      current.ref = workInProgress2.ref;
-      current.return = workInProgress2;
-      return workInProgress2.child = current;
+      current2 = createWorkInProgress(type, nextProps);
+      current2.ref = workInProgress2.ref;
+      current2.return = workInProgress2;
+      return workInProgress2.child = current2;
     }
-    function updateSimpleMemoComponent(current, workInProgress2, Component2, nextProps, renderLanes2) {
-      if (null !== current) {
-        var prevProps = current.memoizedProps;
-        if (shallowEqual(prevProps, nextProps) && current.ref === workInProgress2.ref)
-          if (didReceiveUpdate = false, workInProgress2.pendingProps = nextProps = prevProps, checkScheduledUpdateOrContext(current, renderLanes2))
-            0 !== (current.flags & 131072) && (didReceiveUpdate = true);
+    function updateSimpleMemoComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
+      if (null !== current2) {
+        var prevProps = current2.memoizedProps;
+        if (shallowEqual(prevProps, nextProps) && current2.ref === workInProgress2.ref)
+          if (didReceiveUpdate = false, workInProgress2.pendingProps = nextProps = prevProps, checkScheduledUpdateOrContext(current2, renderLanes2))
+            0 !== (current2.flags & 131072) && (didReceiveUpdate = true);
           else
-            return workInProgress2.lanes = current.lanes, bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2);
+            return workInProgress2.lanes = current2.lanes, bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
       }
       return updateFunctionComponent(
-        current,
+        current2,
         workInProgress2,
         Component2,
         nextProps,
         renderLanes2
       );
     }
-    function updateOffscreenComponent(current, workInProgress2, renderLanes2, nextProps) {
-      var nextChildren = nextProps.children, prevState = null !== current ? current.memoizedState : null;
-      null === current && null === workInProgress2.stateNode && (workInProgress2.stateNode = {
+    function updateOffscreenComponent(current2, workInProgress2, renderLanes2, nextProps) {
+      var nextChildren = nextProps.children, prevState = null !== current2 ? current2.memoizedState : null;
+      null === current2 && null === workInProgress2.stateNode && (workInProgress2.stateNode = {
         _visibility: 1,
         _pendingMarkers: null,
         _retryCache: null,
@@ -5915,14 +5915,14 @@ var require_react_dom_client_production = __commonJS({
       if ("hidden" === nextProps.mode) {
         if (0 !== (workInProgress2.flags & 128)) {
           prevState = null !== prevState ? prevState.baseLanes | renderLanes2 : renderLanes2;
-          if (null !== current) {
-            nextProps = workInProgress2.child = current.child;
+          if (null !== current2) {
+            nextProps = workInProgress2.child = current2.child;
             for (nextChildren = 0; null !== nextProps; )
               nextChildren = nextChildren | nextProps.lanes | nextProps.childLanes, nextProps = nextProps.sibling;
             nextProps = nextChildren & ~prevState;
           } else nextProps = 0, workInProgress2.child = null;
           return deferHiddenOffscreenComponent(
-            current,
+            current2,
             workInProgress2,
             prevState,
             renderLanes2,
@@ -5930,25 +5930,25 @@ var require_react_dom_client_production = __commonJS({
           );
         }
         if (0 !== (renderLanes2 & 536870912))
-          workInProgress2.memoizedState = { baseLanes: 0, cachePool: null }, null !== current && pushTransition(
+          workInProgress2.memoizedState = { baseLanes: 0, cachePool: null }, null !== current2 && pushTransition(
             workInProgress2,
             null !== prevState ? prevState.cachePool : null
           ), null !== prevState ? pushHiddenContext(workInProgress2, prevState) : reuseHiddenContextOnStack(), pushOffscreenSuspenseHandler(workInProgress2);
         else
           return nextProps = workInProgress2.lanes = 536870912, deferHiddenOffscreenComponent(
-            current,
+            current2,
             workInProgress2,
             null !== prevState ? prevState.baseLanes | renderLanes2 : renderLanes2,
             renderLanes2,
             nextProps
           );
       } else
-        null !== prevState ? (pushTransition(workInProgress2, prevState.cachePool), pushHiddenContext(workInProgress2, prevState), reuseSuspenseHandlerOnStack(), workInProgress2.memoizedState = null) : (null !== current && pushTransition(workInProgress2, null), reuseHiddenContextOnStack(), reuseSuspenseHandlerOnStack());
-      reconcileChildren(current, workInProgress2, nextChildren, renderLanes2);
+        null !== prevState ? (pushTransition(workInProgress2, prevState.cachePool), pushHiddenContext(workInProgress2, prevState), reuseSuspenseHandlerOnStack(), workInProgress2.memoizedState = null) : (null !== current2 && pushTransition(workInProgress2, null), reuseHiddenContextOnStack(), reuseSuspenseHandlerOnStack());
+      reconcileChildren(current2, workInProgress2, nextChildren, renderLanes2);
       return workInProgress2.child;
     }
-    function bailoutOffscreenComponent(current, workInProgress2) {
-      null !== current && 22 === current.tag || null !== workInProgress2.stateNode || (workInProgress2.stateNode = {
+    function bailoutOffscreenComponent(current2, workInProgress2) {
+      null !== current2 && 22 === current2.tag || null !== workInProgress2.stateNode || (workInProgress2.stateNode = {
         _visibility: 1,
         _pendingMarkers: null,
         _retryCache: null,
@@ -5956,17 +5956,17 @@ var require_react_dom_client_production = __commonJS({
       });
       return workInProgress2.sibling;
     }
-    function deferHiddenOffscreenComponent(current, workInProgress2, nextBaseLanes, renderLanes2, remainingChildLanes) {
+    function deferHiddenOffscreenComponent(current2, workInProgress2, nextBaseLanes, renderLanes2, remainingChildLanes) {
       var JSCompiler_inline_result = peekCacheFromPool();
       JSCompiler_inline_result = null === JSCompiler_inline_result ? null : { parent: CacheContext._currentValue, pool: JSCompiler_inline_result };
       workInProgress2.memoizedState = {
         baseLanes: nextBaseLanes,
         cachePool: JSCompiler_inline_result
       };
-      null !== current && pushTransition(workInProgress2, null);
+      null !== current2 && pushTransition(workInProgress2, null);
       reuseHiddenContextOnStack();
       pushOffscreenSuspenseHandler(workInProgress2);
-      null !== current && propagateParentContextChanges(current, workInProgress2, renderLanes2, true);
+      null !== current2 && propagateParentContextChanges(current2, workInProgress2, renderLanes2, true);
       workInProgress2.childLanes = remainingChildLanes;
       return null;
     }
@@ -5980,91 +5980,91 @@ var require_react_dom_client_production = __commonJS({
       nextProps.return = workInProgress2;
       return nextProps;
     }
-    function retryActivityComponentWithoutHydrating(current, workInProgress2, renderLanes2) {
-      reconcileChildFibers(workInProgress2, current.child, null, renderLanes2);
-      current = mountActivityChildren(workInProgress2, workInProgress2.pendingProps);
-      current.flags |= 2;
+    function retryActivityComponentWithoutHydrating(current2, workInProgress2, renderLanes2) {
+      reconcileChildFibers(workInProgress2, current2.child, null, renderLanes2);
+      current2 = mountActivityChildren(workInProgress2, workInProgress2.pendingProps);
+      current2.flags |= 2;
       popSuspenseHandler(workInProgress2);
       workInProgress2.memoizedState = null;
-      return current;
+      return current2;
     }
-    function updateActivityComponent(current, workInProgress2, renderLanes2) {
+    function updateActivityComponent(current2, workInProgress2, renderLanes2) {
       var nextProps = workInProgress2.pendingProps, didSuspend = 0 !== (workInProgress2.flags & 128);
       workInProgress2.flags &= -129;
-      if (null === current) {
+      if (null === current2) {
         if (isHydrating) {
           if ("hidden" === nextProps.mode)
-            return current = mountActivityChildren(workInProgress2, nextProps), workInProgress2.lanes = 536870912, current.memoizedState = { baseLanes: 0, cachePool: null }, bailoutOffscreenComponent(null, current);
+            return current2 = mountActivityChildren(workInProgress2, nextProps), workInProgress2.lanes = 536870912, current2.memoizedState = { baseLanes: 0, cachePool: null }, bailoutOffscreenComponent(null, current2);
           pushDehydratedActivitySuspenseHandler(workInProgress2);
-          (current = nextHydratableInstance) ? (current = canHydrateHydrationBoundary(
-            current,
+          (current2 = nextHydratableInstance) ? (current2 = canHydrateHydrationBoundary(
+            current2,
             rootOrSingletonContext
-          ), current = null !== current && "&" === current.data ? current : null, null !== current && (workInProgress2.memoizedState = {
-            dehydrated: current,
+          ), current2 = null !== current2 && "&" === current2.data ? current2 : null, null !== current2 && (workInProgress2.memoizedState = {
+            dehydrated: current2,
             treeContext: null !== treeContextProvider ? { id: treeContextId, overflow: treeContextOverflow } : null,
             retryLane: 536870912,
             hydrationErrors: null
-          }, renderLanes2 = createFiberFromDehydratedFragment(current), renderLanes2.return = workInProgress2, workInProgress2.child = renderLanes2, hydrationParentFiber = workInProgress2, nextHydratableInstance = null)) : current = null;
-          if (null === current) throw throwOnHydrationMismatch(workInProgress2);
+          }, renderLanes2 = createFiberFromDehydratedFragment(current2), renderLanes2.return = workInProgress2, workInProgress2.child = renderLanes2, hydrationParentFiber = workInProgress2, nextHydratableInstance = null)) : current2 = null;
+          if (null === current2) throw throwOnHydrationMismatch(workInProgress2);
           workInProgress2.lanes = 536870912;
           return null;
         }
         return mountActivityChildren(workInProgress2, nextProps);
       }
-      var prevState = current.memoizedState;
+      var prevState = current2.memoizedState;
       if (null !== prevState) {
         var dehydrated = prevState.dehydrated;
         pushDehydratedActivitySuspenseHandler(workInProgress2);
         if (didSuspend)
           if (workInProgress2.flags & 256)
             workInProgress2.flags &= -257, workInProgress2 = retryActivityComponentWithoutHydrating(
-              current,
+              current2,
               workInProgress2,
               renderLanes2
             );
           else if (null !== workInProgress2.memoizedState)
-            workInProgress2.child = current.child, workInProgress2.flags |= 128, workInProgress2 = null;
+            workInProgress2.child = current2.child, workInProgress2.flags |= 128, workInProgress2 = null;
           else throw Error(formatProdErrorMessage(558));
-        else if (didReceiveUpdate || propagateParentContextChanges(current, workInProgress2, renderLanes2, false), didSuspend = 0 !== (renderLanes2 & current.childLanes), didReceiveUpdate || didSuspend) {
+        else if (didReceiveUpdate || propagateParentContextChanges(current2, workInProgress2, renderLanes2, false), didSuspend = 0 !== (renderLanes2 & current2.childLanes), didReceiveUpdate || didSuspend) {
           if (null === currentTreeHiddenStackCursor.current) {
             nextProps = workInProgressRoot;
             if (null !== nextProps && (dehydrated = getBumpedLaneForHydration(nextProps, renderLanes2), 0 !== dehydrated && dehydrated !== prevState.retryLane))
-              throw prevState.retryLane = dehydrated, enqueueConcurrentRenderForLane(current, dehydrated), scheduleUpdateOnFiber(nextProps, current, dehydrated), SelectiveHydrationException;
+              throw prevState.retryLane = dehydrated, enqueueConcurrentRenderForLane(current2, dehydrated), scheduleUpdateOnFiber(nextProps, current2, dehydrated), SelectiveHydrationException;
             renderDidSuspendDelayIfPossible();
           }
           workInProgress2 = retryActivityComponentWithoutHydrating(
-            current,
+            current2,
             workInProgress2,
             renderLanes2
           );
         } else
-          current = prevState.treeContext, nextHydratableInstance = getNextHydratable(dehydrated.nextSibling), hydrationParentFiber = workInProgress2, isHydrating = true, hydrationErrors = null, rootOrSingletonContext = false, null !== current && restoreSuspendedTreeContext(workInProgress2, current), workInProgress2 = mountActivityChildren(workInProgress2, nextProps), workInProgress2.flags |= 134221824;
+          current2 = prevState.treeContext, nextHydratableInstance = getNextHydratable(dehydrated.nextSibling), hydrationParentFiber = workInProgress2, isHydrating = true, hydrationErrors = null, rootOrSingletonContext = false, null !== current2 && restoreSuspendedTreeContext(workInProgress2, current2), workInProgress2 = mountActivityChildren(workInProgress2, nextProps), workInProgress2.flags |= 134221824;
         return workInProgress2;
       }
-      current = createWorkInProgress(current.child, {
+      current2 = createWorkInProgress(current2.child, {
         mode: nextProps.mode,
         children: nextProps.children
       });
-      current.ref = workInProgress2.ref;
-      workInProgress2.child = current;
-      current.return = workInProgress2;
-      return current;
+      current2.ref = workInProgress2.ref;
+      workInProgress2.child = current2;
+      current2.return = workInProgress2;
+      return current2;
     }
-    function markRef(current, workInProgress2) {
+    function markRef(current2, workInProgress2) {
       var ref = workInProgress2.ref;
       if (null === ref)
-        null !== current && null !== current.ref && (workInProgress2.flags |= 4194816);
+        null !== current2 && null !== current2.ref && (workInProgress2.flags |= 4194816);
       else {
         if ("function" !== typeof ref && "object" !== typeof ref)
           throw Error(formatProdErrorMessage(284));
-        if (null === current || current.ref !== ref)
+        if (null === current2 || current2.ref !== ref)
           workInProgress2.flags |= 4194816;
       }
     }
-    function updateFunctionComponent(current, workInProgress2, Component2, nextProps, renderLanes2) {
+    function updateFunctionComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
       prepareToReadContext(workInProgress2);
       Component2 = renderWithHooks(
-        current,
+        current2,
         workInProgress2,
         Component2,
         nextProps,
@@ -6072,14 +6072,14 @@ var require_react_dom_client_production = __commonJS({
         renderLanes2
       );
       nextProps = checkDidRenderIdHook();
-      if (null !== current && !didReceiveUpdate)
-        return bailoutHooks(current, workInProgress2, renderLanes2), bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2);
+      if (null !== current2 && !didReceiveUpdate)
+        return bailoutHooks(current2, workInProgress2, renderLanes2), bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
       isHydrating && nextProps && pushMaterializedTreeId(workInProgress2);
       workInProgress2.flags |= 1;
-      reconcileChildren(current, workInProgress2, Component2, renderLanes2);
+      reconcileChildren(current2, workInProgress2, Component2, renderLanes2);
       return workInProgress2.child;
     }
-    function replayFunctionComponent(current, workInProgress2, nextProps, Component2, secondArg, renderLanes2) {
+    function replayFunctionComponent(current2, workInProgress2, nextProps, Component2, secondArg, renderLanes2) {
       prepareToReadContext(workInProgress2);
       workInProgress2.updateQueue = null;
       nextProps = renderWithHooksAgain(
@@ -6088,16 +6088,16 @@ var require_react_dom_client_production = __commonJS({
         nextProps,
         secondArg
       );
-      finishRenderingHooks(current);
+      finishRenderingHooks(current2);
       Component2 = checkDidRenderIdHook();
-      if (null !== current && !didReceiveUpdate)
-        return bailoutHooks(current, workInProgress2, renderLanes2), bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2);
+      if (null !== current2 && !didReceiveUpdate)
+        return bailoutHooks(current2, workInProgress2, renderLanes2), bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
       isHydrating && Component2 && pushMaterializedTreeId(workInProgress2);
       workInProgress2.flags |= 1;
-      reconcileChildren(current, workInProgress2, nextProps, renderLanes2);
+      reconcileChildren(current2, workInProgress2, nextProps, renderLanes2);
       return workInProgress2.child;
     }
-    function updateClassComponent(current, workInProgress2, Component2, nextProps, renderLanes2) {
+    function updateClassComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
       prepareToReadContext(workInProgress2);
       if (null === workInProgress2.stateNode) {
         var context = emptyContextObject, contextType = Component2.contextType;
@@ -6125,7 +6125,7 @@ var require_react_dom_client_production = __commonJS({
         "function" === typeof Component2.getDerivedStateFromProps || "function" === typeof context.getSnapshotBeforeUpdate || "function" !== typeof context.UNSAFE_componentWillMount && "function" !== typeof context.componentWillMount || (contextType = context.state, "function" === typeof context.componentWillMount && context.componentWillMount(), "function" === typeof context.UNSAFE_componentWillMount && context.UNSAFE_componentWillMount(), contextType !== context.state && classComponentUpdater.enqueueReplaceState(context, context.state, null), processUpdateQueue(workInProgress2, nextProps, context, renderLanes2), suspendIfUpdateReadFromEntangledAsyncAction(), context.state = workInProgress2.memoizedState);
         "function" === typeof context.componentDidMount && (workInProgress2.flags |= 4194308);
         nextProps = true;
-      } else if (null === current) {
+      } else if (null === current2) {
         context = workInProgress2.stateNode;
         var unresolvedOldProps = workInProgress2.memoizedProps, oldProps = resolveClassComponentProps(Component2, unresolvedOldProps);
         context.props = oldProps;
@@ -6163,7 +6163,7 @@ var require_react_dom_client_production = __commonJS({
         )) ? (contextType$jscomp$0 || "function" !== typeof context.UNSAFE_componentWillMount && "function" !== typeof context.componentWillMount || ("function" === typeof context.componentWillMount && context.componentWillMount(), "function" === typeof context.UNSAFE_componentWillMount && context.UNSAFE_componentWillMount()), "function" === typeof context.componentDidMount && (workInProgress2.flags |= 4194308)) : ("function" === typeof context.componentDidMount && (workInProgress2.flags |= 4194308), workInProgress2.memoizedProps = nextProps, workInProgress2.memoizedState = oldContext), context.props = nextProps, context.state = oldContext, context.context = contextType, nextProps = oldProps) : ("function" === typeof context.componentDidMount && (workInProgress2.flags |= 4194308), nextProps = false);
       } else {
         context = workInProgress2.stateNode;
-        cloneUpdateQueue(current, workInProgress2);
+        cloneUpdateQueue(current2, workInProgress2);
         contextType = workInProgress2.memoizedProps;
         contextType$jscomp$0 = resolveClassComponentProps(Component2, contextType);
         context.props = contextType$jscomp$0;
@@ -6185,7 +6185,7 @@ var require_react_dom_client_production = __commonJS({
         processUpdateQueue(workInProgress2, nextProps, context, renderLanes2);
         suspendIfUpdateReadFromEntangledAsyncAction();
         var newState = workInProgress2.memoizedState;
-        contextType !== getDerivedStateFromProps || oldState !== newState || hasForceUpdate || null !== current && null !== current.dependencies && checkIfContextChanged(current.dependencies) ? ("function" === typeof unresolvedOldProps && (applyDerivedStateFromProps(
+        contextType !== getDerivedStateFromProps || oldState !== newState || hasForceUpdate || null !== current2 && null !== current2.dependencies && checkIfContextChanged(current2.dependencies) ? ("function" === typeof unresolvedOldProps && (applyDerivedStateFromProps(
           workInProgress2,
           Component2,
           unresolvedOldProps,
@@ -6198,18 +6198,18 @@ var require_react_dom_client_production = __commonJS({
           oldState,
           newState,
           oldProps
-        ) || null !== current && null !== current.dependencies && checkIfContextChanged(current.dependencies)) ? (oldContext || "function" !== typeof context.UNSAFE_componentWillUpdate && "function" !== typeof context.componentWillUpdate || ("function" === typeof context.componentWillUpdate && context.componentWillUpdate(nextProps, newState, oldProps), "function" === typeof context.UNSAFE_componentWillUpdate && context.UNSAFE_componentWillUpdate(
+        ) || null !== current2 && null !== current2.dependencies && checkIfContextChanged(current2.dependencies)) ? (oldContext || "function" !== typeof context.UNSAFE_componentWillUpdate && "function" !== typeof context.componentWillUpdate || ("function" === typeof context.componentWillUpdate && context.componentWillUpdate(nextProps, newState, oldProps), "function" === typeof context.UNSAFE_componentWillUpdate && context.UNSAFE_componentWillUpdate(
           nextProps,
           newState,
           oldProps
-        )), "function" === typeof context.componentDidUpdate && (workInProgress2.flags |= 4), "function" === typeof context.getSnapshotBeforeUpdate && (workInProgress2.flags |= 1024)) : ("function" !== typeof context.componentDidUpdate || contextType === current.memoizedProps && oldState === current.memoizedState || (workInProgress2.flags |= 4), "function" !== typeof context.getSnapshotBeforeUpdate || contextType === current.memoizedProps && oldState === current.memoizedState || (workInProgress2.flags |= 1024), workInProgress2.memoizedProps = nextProps, workInProgress2.memoizedState = newState), context.props = nextProps, context.state = newState, context.context = oldProps, nextProps = contextType$jscomp$0) : ("function" !== typeof context.componentDidUpdate || contextType === current.memoizedProps && oldState === current.memoizedState || (workInProgress2.flags |= 4), "function" !== typeof context.getSnapshotBeforeUpdate || contextType === current.memoizedProps && oldState === current.memoizedState || (workInProgress2.flags |= 1024), nextProps = false);
+        )), "function" === typeof context.componentDidUpdate && (workInProgress2.flags |= 4), "function" === typeof context.getSnapshotBeforeUpdate && (workInProgress2.flags |= 1024)) : ("function" !== typeof context.componentDidUpdate || contextType === current2.memoizedProps && oldState === current2.memoizedState || (workInProgress2.flags |= 4), "function" !== typeof context.getSnapshotBeforeUpdate || contextType === current2.memoizedProps && oldState === current2.memoizedState || (workInProgress2.flags |= 1024), workInProgress2.memoizedProps = nextProps, workInProgress2.memoizedState = newState), context.props = nextProps, context.state = newState, context.context = oldProps, nextProps = contextType$jscomp$0) : ("function" !== typeof context.componentDidUpdate || contextType === current2.memoizedProps && oldState === current2.memoizedState || (workInProgress2.flags |= 4), "function" !== typeof context.getSnapshotBeforeUpdate || contextType === current2.memoizedProps && oldState === current2.memoizedState || (workInProgress2.flags |= 1024), nextProps = false);
       }
       context = nextProps;
-      markRef(current, workInProgress2);
+      markRef(current2, workInProgress2);
       nextProps = 0 !== (workInProgress2.flags & 128);
-      context || nextProps ? (context = workInProgress2.stateNode, Component2 = nextProps && "function" !== typeof Component2.getDerivedStateFromError ? null : context.render(), workInProgress2.flags |= 1, null !== current && nextProps ? (workInProgress2.child = reconcileChildFibers(
+      context || nextProps ? (context = workInProgress2.stateNode, Component2 = nextProps && "function" !== typeof Component2.getDerivedStateFromError ? null : context.render(), workInProgress2.flags |= 1, null !== current2 && nextProps ? (workInProgress2.child = reconcileChildFibers(
         workInProgress2,
-        current.child,
+        current2.child,
         null,
         renderLanes2
       ), workInProgress2.child = reconcileChildFibers(
@@ -6217,17 +6217,17 @@ var require_react_dom_client_production = __commonJS({
         null,
         Component2,
         renderLanes2
-      )) : reconcileChildren(current, workInProgress2, Component2, renderLanes2), workInProgress2.memoizedState = context.state, current = workInProgress2.child) : current = bailoutOnAlreadyFinishedWork(
-        current,
+      )) : reconcileChildren(current2, workInProgress2, Component2, renderLanes2), workInProgress2.memoizedState = context.state, current2 = workInProgress2.child) : current2 = bailoutOnAlreadyFinishedWork(
+        current2,
         workInProgress2,
         renderLanes2
       );
-      return current;
+      return current2;
     }
-    function mountHostRootWithoutHydrating(current, workInProgress2, nextChildren, renderLanes2) {
+    function mountHostRootWithoutHydrating(current2, workInProgress2, nextChildren, renderLanes2) {
       resetHydrationState();
       workInProgress2.flags |= 256;
-      reconcileChildren(current, workInProgress2, nextChildren, renderLanes2);
+      reconcileChildren(current2, workInProgress2, nextChildren, renderLanes2);
       return workInProgress2.child;
     }
     var SUSPENDED_MARKER = {
@@ -6239,31 +6239,31 @@ var require_react_dom_client_production = __commonJS({
     function mountSuspenseOffscreenState(renderLanes2) {
       return { baseLanes: renderLanes2, cachePool: getSuspendedCache() };
     }
-    function getRemainingWorkInPrimaryTree(current, primaryTreeDidDefer, renderLanes2) {
-      current = null !== current ? current.childLanes & ~renderLanes2 : 0;
-      primaryTreeDidDefer && (current |= workInProgressDeferredLane);
-      return current;
+    function getRemainingWorkInPrimaryTree(current2, primaryTreeDidDefer, renderLanes2) {
+      current2 = null !== current2 ? current2.childLanes & ~renderLanes2 : 0;
+      primaryTreeDidDefer && (current2 |= workInProgressDeferredLane);
+      return current2;
     }
-    function updateSuspenseComponent(current, workInProgress2, renderLanes2) {
+    function updateSuspenseComponent(current2, workInProgress2, renderLanes2) {
       var nextProps = workInProgress2.pendingProps, showFallback = false, didSuspend = 0 !== (workInProgress2.flags & 128), JSCompiler_temp;
-      (JSCompiler_temp = didSuspend) || (JSCompiler_temp = null !== current && null === current.memoizedState ? false : 0 !== (suspenseStackCursor.current & 2));
+      (JSCompiler_temp = didSuspend) || (JSCompiler_temp = null !== current2 && null === current2.memoizedState ? false : 0 !== (suspenseStackCursor.current & 2));
       JSCompiler_temp && (showFallback = true, workInProgress2.flags &= -129);
       JSCompiler_temp = 0 !== (workInProgress2.flags & 32);
       workInProgress2.flags &= -33;
-      if (null === current) {
+      if (null === current2) {
         if (isHydrating) {
           showFallback ? pushPrimaryTreeSuspenseHandler(workInProgress2) : reuseSuspenseHandlerOnStack();
-          (current = nextHydratableInstance) ? (current = canHydrateHydrationBoundary(
-            current,
+          (current2 = nextHydratableInstance) ? (current2 = canHydrateHydrationBoundary(
+            current2,
             rootOrSingletonContext
-          ), current = null !== current && "&" !== current.data ? current : null, null !== current && (workInProgress2.memoizedState = {
-            dehydrated: current,
+          ), current2 = null !== current2 && "&" !== current2.data ? current2 : null, null !== current2 && (workInProgress2.memoizedState = {
+            dehydrated: current2,
             treeContext: null !== treeContextProvider ? { id: treeContextId, overflow: treeContextOverflow } : null,
             retryLane: 536870912,
             hydrationErrors: null
-          }, renderLanes2 = createFiberFromDehydratedFragment(current), renderLanes2.return = workInProgress2, workInProgress2.child = renderLanes2, hydrationParentFiber = workInProgress2, nextHydratableInstance = null)) : current = null;
-          if (null === current) throw throwOnHydrationMismatch(workInProgress2);
-          isSuspenseInstanceFallback(current) ? workInProgress2.lanes = 32 : workInProgress2.lanes = 536870912;
+          }, renderLanes2 = createFiberFromDehydratedFragment(current2), renderLanes2.return = workInProgress2, workInProgress2.child = renderLanes2, hydrationParentFiber = workInProgress2, nextHydratableInstance = null)) : current2 = null;
+          if (null === current2) throw throwOnHydrationMismatch(workInProgress2);
+          isSuspenseInstanceFallback(current2) ? workInProgress2.lanes = 32 : workInProgress2.lanes = 536870912;
           return null;
         }
         didSuspend = nextProps.children;
@@ -6278,19 +6278,19 @@ var require_react_dom_client_production = __commonJS({
             renderLanes2,
             null
           ), didSuspend.return = workInProgress2, nextProps.return = workInProgress2, didSuspend.sibling = nextProps, workInProgress2.child = didSuspend, nextProps = workInProgress2.child, nextProps.memoizedState = mountSuspenseOffscreenState(renderLanes2), nextProps.childLanes = getRemainingWorkInPrimaryTree(
-            current,
+            current2,
             JSCompiler_temp,
             renderLanes2
           ), workInProgress2.memoizedState = SUSPENDED_MARKER, bailoutOffscreenComponent(null, nextProps);
         pushPrimaryTreeSuspenseHandler(workInProgress2);
         return mountSuspensePrimaryChildren(workInProgress2, didSuspend);
       }
-      var prevState = current.memoizedState;
+      var prevState = current2.memoizedState;
       if (null !== prevState) {
         var dehydrated$96 = prevState.dehydrated;
         if (null !== dehydrated$96)
           return updateDehydratedSuspenseComponent(
-            current,
+            current2,
             workInProgress2,
             didSuspend,
             JSCompiler_temp,
@@ -6301,7 +6301,7 @@ var require_react_dom_client_production = __commonJS({
           );
       }
       if (showFallback)
-        return reuseSuspenseHandlerOnStack(), showFallback = nextProps.fallback, didSuspend = workInProgress2.mode, prevState = current.child, dehydrated$96 = prevState.sibling, nextProps = createWorkInProgress(prevState, {
+        return reuseSuspenseHandlerOnStack(), showFallback = nextProps.fallback, didSuspend = workInProgress2.mode, prevState = current2.child, dehydrated$96 = prevState.sibling, nextProps = createWorkInProgress(prevState, {
           mode: "hidden",
           children: nextProps.children
         }), nextProps.subtreeFlags = prevState.subtreeFlags & 1206910976, null !== dehydrated$96 ? showFallback = createWorkInProgress(dehydrated$96, showFallback) : (showFallback = createFiberFromFragment(
@@ -6309,24 +6309,24 @@ var require_react_dom_client_production = __commonJS({
           didSuspend,
           renderLanes2,
           null
-        ), showFallback.flags |= 2), showFallback.return = workInProgress2, nextProps.return = workInProgress2, nextProps.sibling = showFallback, workInProgress2.child = nextProps, bailoutOffscreenComponent(null, nextProps), nextProps = workInProgress2.child, showFallback = current.child.memoizedState, null === showFallback ? showFallback = mountSuspenseOffscreenState(renderLanes2) : (didSuspend = showFallback.cachePool, null !== didSuspend ? (prevState = CacheContext._currentValue, didSuspend = didSuspend.parent !== prevState ? { parent: prevState, pool: prevState } : didSuspend) : didSuspend = getSuspendedCache(), showFallback = {
+        ), showFallback.flags |= 2), showFallback.return = workInProgress2, nextProps.return = workInProgress2, nextProps.sibling = showFallback, workInProgress2.child = nextProps, bailoutOffscreenComponent(null, nextProps), nextProps = workInProgress2.child, showFallback = current2.child.memoizedState, null === showFallback ? showFallback = mountSuspenseOffscreenState(renderLanes2) : (didSuspend = showFallback.cachePool, null !== didSuspend ? (prevState = CacheContext._currentValue, didSuspend = didSuspend.parent !== prevState ? { parent: prevState, pool: prevState } : didSuspend) : didSuspend = getSuspendedCache(), showFallback = {
           baseLanes: showFallback.baseLanes | renderLanes2,
           cachePool: didSuspend
         }), nextProps.memoizedState = showFallback, nextProps.childLanes = getRemainingWorkInPrimaryTree(
-          current,
+          current2,
           JSCompiler_temp,
           renderLanes2
-        ), workInProgress2.memoizedState = SUSPENDED_MARKER, bailoutOffscreenComponent(current.child, nextProps);
+        ), workInProgress2.memoizedState = SUSPENDED_MARKER, bailoutOffscreenComponent(current2.child, nextProps);
       pushPrimaryTreeSuspenseHandler(workInProgress2);
-      renderLanes2 = current.child;
-      current = renderLanes2.sibling;
+      renderLanes2 = current2.child;
+      current2 = renderLanes2.sibling;
       renderLanes2 = createWorkInProgress(renderLanes2, {
         mode: "visible",
         children: nextProps.children
       });
       renderLanes2.return = workInProgress2;
       renderLanes2.sibling = null;
-      null !== current && (JSCompiler_temp = workInProgress2.deletions, null === JSCompiler_temp ? (workInProgress2.deletions = [current], workInProgress2.flags |= 16) : JSCompiler_temp.push(current));
+      null !== current2 && (JSCompiler_temp = workInProgress2.deletions, null === JSCompiler_temp ? (workInProgress2.deletions = [current2], workInProgress2.flags |= 16) : JSCompiler_temp.push(current2));
       workInProgress2.child = renderLanes2;
       workInProgress2.memoizedState = null;
       return renderLanes2;
@@ -6344,26 +6344,26 @@ var require_react_dom_client_production = __commonJS({
       offscreenProps.lanes = 0;
       return offscreenProps;
     }
-    function retrySuspenseComponentWithoutHydrating(current, workInProgress2, renderLanes2) {
-      reconcileChildFibers(workInProgress2, current.child, null, renderLanes2);
-      current = mountSuspensePrimaryChildren(
+    function retrySuspenseComponentWithoutHydrating(current2, workInProgress2, renderLanes2) {
+      reconcileChildFibers(workInProgress2, current2.child, null, renderLanes2);
+      current2 = mountSuspensePrimaryChildren(
         workInProgress2,
         workInProgress2.pendingProps.children
       );
-      current.flags |= 2;
+      current2.flags |= 2;
       workInProgress2.memoizedState = null;
-      return current;
+      return current2;
     }
-    function updateDehydratedSuspenseComponent(current, workInProgress2, didSuspend, didPrimaryChildrenDefer, nextProps, suspenseInstance, suspenseState, renderLanes2) {
+    function updateDehydratedSuspenseComponent(current2, workInProgress2, didSuspend, didPrimaryChildrenDefer, nextProps, suspenseInstance, suspenseState, renderLanes2) {
       if (didSuspend) {
         if (workInProgress2.flags & 256)
           return pushPrimaryTreeSuspenseHandler(workInProgress2), workInProgress2.flags &= -257, retrySuspenseComponentWithoutHydrating(
-            current,
+            current2,
             workInProgress2,
             renderLanes2
           );
         if (null !== workInProgress2.memoizedState)
-          return reuseSuspenseHandlerOnStack(), workInProgress2.child = current.child, workInProgress2.flags |= 128, null;
+          return reuseSuspenseHandlerOnStack(), workInProgress2.child = current2.child, workInProgress2.flags |= 128, null;
         reuseSuspenseHandlerOnStack();
         suspenseInstance = nextProps.fallback;
         suspenseState = workInProgress2.mode;
@@ -6382,11 +6382,11 @@ var require_react_dom_client_production = __commonJS({
         suspenseInstance.return = workInProgress2;
         nextProps.sibling = suspenseInstance;
         workInProgress2.child = nextProps;
-        reconcileChildFibers(workInProgress2, current.child, null, renderLanes2);
+        reconcileChildFibers(workInProgress2, current2.child, null, renderLanes2);
         nextProps = workInProgress2.child;
         nextProps.memoizedState = mountSuspenseOffscreenState(renderLanes2);
         nextProps.childLanes = getRemainingWorkInPrimaryTree(
-          current,
+          current2,
           didPrimaryChildrenDefer,
           renderLanes2
         );
@@ -6400,17 +6400,17 @@ var require_react_dom_client_production = __commonJS({
         didPrimaryChildrenDefer = digest;
         "" !== didPrimaryChildrenDefer && (nextProps = Error(formatProdErrorMessage(419)), nextProps.stack = "", nextProps.digest = didPrimaryChildrenDefer, queueHydrationError({ value: nextProps, source: null, stack: null }));
         return retrySuspenseComponentWithoutHydrating(
-          current,
+          current2,
           workInProgress2,
           renderLanes2
         );
       }
-      didReceiveUpdate || propagateParentContextChanges(current, workInProgress2, renderLanes2, false);
-      didPrimaryChildrenDefer = 0 !== (renderLanes2 & current.childLanes);
+      didReceiveUpdate || propagateParentContextChanges(current2, workInProgress2, renderLanes2, false);
+      didPrimaryChildrenDefer = 0 !== (renderLanes2 & current2.childLanes);
       if (didReceiveUpdate || didPrimaryChildrenDefer) {
         if (null !== currentTreeHiddenStackCursor.current)
           return retrySuspenseComponentWithoutHydrating(
-            current,
+            current2,
             workInProgress2,
             renderLanes2
           );
@@ -6419,23 +6419,23 @@ var require_react_dom_client_production = __commonJS({
           didPrimaryChildrenDefer,
           renderLanes2
         ), 0 !== nextProps && nextProps !== suspenseState.retryLane))
-          throw suspenseState.retryLane = nextProps, enqueueConcurrentRenderForLane(current, nextProps), scheduleUpdateOnFiber(didPrimaryChildrenDefer, current, nextProps), SelectiveHydrationException;
+          throw suspenseState.retryLane = nextProps, enqueueConcurrentRenderForLane(current2, nextProps), scheduleUpdateOnFiber(didPrimaryChildrenDefer, current2, nextProps), SelectiveHydrationException;
         isSuspenseInstancePending(suspenseInstance) || renderDidSuspendDelayIfPossible();
         return retrySuspenseComponentWithoutHydrating(
-          current,
+          current2,
           workInProgress2,
           renderLanes2
         );
       }
       if (isSuspenseInstancePending(suspenseInstance))
-        return workInProgress2.flags |= 192, workInProgress2.child = current.child, null;
-      current = suspenseState.treeContext;
+        return workInProgress2.flags |= 192, workInProgress2.child = current2.child, null;
+      current2 = suspenseState.treeContext;
       nextHydratableInstance = getNextHydratable(suspenseInstance.nextSibling);
       hydrationParentFiber = workInProgress2;
       isHydrating = true;
       hydrationErrors = null;
       rootOrSingletonContext = false;
-      null !== current && restoreSuspendedTreeContext(workInProgress2, current);
+      null !== current2 && restoreSuspendedTreeContext(workInProgress2, current2);
       workInProgress2 = mountSuspensePrimaryChildren(
         workInProgress2,
         nextProps.children
@@ -6478,7 +6478,7 @@ var require_react_dom_client_production = __commonJS({
         row = nextRow;
       }
     }
-    function updateSuspenseListComponent(current, workInProgress2, renderLanes2) {
+    function updateSuspenseListComponent(current2, workInProgress2, renderLanes2) {
       var nextProps = workInProgress2.pendingProps, revealOrder = nextProps.revealOrder, tailMode = nextProps.tail;
       nextProps = nextProps.children;
       var suspenseContext = suspenseStackCursor.current;
@@ -6487,27 +6487,27 @@ var require_react_dom_client_production = __commonJS({
       var shouldForceFallback = 0 !== (suspenseContext & 2);
       shouldForceFallback ? (suspenseContext = suspenseContext & 1 | 2, workInProgress2.flags |= 128) : suspenseContext &= 1;
       pushSuspenseListContext(workInProgress2, suspenseContext);
-      "backwards" === revealOrder && null !== current ? (reverseChildren(current), reconcileChildren(current, workInProgress2, nextProps, renderLanes2), reverseChildren(current)) : reconcileChildren(current, workInProgress2, nextProps, renderLanes2);
+      "backwards" === revealOrder && null !== current2 ? (reverseChildren(current2), reconcileChildren(current2, workInProgress2, nextProps, renderLanes2), reverseChildren(current2)) : reconcileChildren(current2, workInProgress2, nextProps, renderLanes2);
       nextProps = isHydrating ? treeForkCount : 0;
-      if (!shouldForceFallback && null !== current && 0 !== (current.flags & 128))
-        a: for (current = workInProgress2.child; null !== current; ) {
-          if (13 === current.tag)
-            null !== current.memoizedState && scheduleSuspenseWorkOnFiber(current, renderLanes2, workInProgress2);
-          else if (19 === current.tag)
-            scheduleSuspenseWorkOnFiber(current, renderLanes2, workInProgress2);
-          else if (null !== current.child) {
-            current.child.return = current;
-            current = current.child;
+      if (!shouldForceFallback && null !== current2 && 0 !== (current2.flags & 128))
+        a: for (current2 = workInProgress2.child; null !== current2; ) {
+          if (13 === current2.tag)
+            null !== current2.memoizedState && scheduleSuspenseWorkOnFiber(current2, renderLanes2, workInProgress2);
+          else if (19 === current2.tag)
+            scheduleSuspenseWorkOnFiber(current2, renderLanes2, workInProgress2);
+          else if (null !== current2.child) {
+            current2.child.return = current2;
+            current2 = current2.child;
             continue;
           }
-          if (current === workInProgress2) break a;
-          for (; null === current.sibling; ) {
-            if (null === current.return || current.return === workInProgress2)
+          if (current2 === workInProgress2) break a;
+          for (; null === current2.sibling; ) {
+            if (null === current2.return || current2.return === workInProgress2)
               break a;
-            current = current.return;
+            current2 = current2.return;
           }
-          current.sibling.return = current.return;
-          current = current.sibling;
+          current2.sibling.return = current2.return;
+          current2 = current2.sibling;
         }
       switch (revealOrder) {
         case "backwards":
@@ -6526,15 +6526,15 @@ var require_react_dom_client_production = __commonJS({
           renderLanes2 = null;
           revealOrder = workInProgress2.child;
           for (workInProgress2.child = null; null !== revealOrder; ) {
-            current = revealOrder.alternate;
-            if (null !== current && null === findFirstSuspended(current)) {
+            current2 = revealOrder.alternate;
+            if (null !== current2 && null === findFirstSuspended(current2)) {
               workInProgress2.child = revealOrder;
               break;
             }
-            current = revealOrder.sibling;
+            current2 = revealOrder.sibling;
             revealOrder.sibling = renderLanes2;
             renderLanes2 = revealOrder;
-            revealOrder = current;
+            revealOrder = current2;
           }
           initSuspenseListRenderState(
             workInProgress2,
@@ -6570,47 +6570,47 @@ var require_react_dom_client_production = __commonJS({
       }
       return workInProgress2.child;
     }
-    function updateContextProvider(current, workInProgress2, renderLanes2) {
+    function updateContextProvider(current2, workInProgress2, renderLanes2) {
       var newProps = workInProgress2.pendingProps;
       pushProvider(workInProgress2, workInProgress2.type, newProps.value);
-      reconcileChildren(current, workInProgress2, newProps.children, renderLanes2);
+      reconcileChildren(current2, workInProgress2, newProps.children, renderLanes2);
       return workInProgress2.child;
     }
-    function bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2) {
-      null !== current && (workInProgress2.dependencies = current.dependencies);
+    function bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2) {
+      null !== current2 && (workInProgress2.dependencies = current2.dependencies);
       workInProgressRootSkippedLanes |= workInProgress2.lanes;
       if (0 === (renderLanes2 & workInProgress2.childLanes))
-        if (null !== current) {
+        if (null !== current2) {
           if (propagateParentContextChanges(
-            current,
+            current2,
             workInProgress2,
             renderLanes2,
             false
           ), 0 === (renderLanes2 & workInProgress2.childLanes))
             return null;
         } else return null;
-      if (null !== current && workInProgress2.child !== current.child)
+      if (null !== current2 && workInProgress2.child !== current2.child)
         throw Error(formatProdErrorMessage(153));
       if (null !== workInProgress2.child) {
-        current = workInProgress2.child;
-        renderLanes2 = createWorkInProgress(current, current.pendingProps);
+        current2 = workInProgress2.child;
+        renderLanes2 = createWorkInProgress(current2, current2.pendingProps);
         workInProgress2.child = renderLanes2;
-        for (renderLanes2.return = workInProgress2; null !== current.sibling; )
-          current = current.sibling, renderLanes2 = renderLanes2.sibling = createWorkInProgress(current, current.pendingProps), renderLanes2.return = workInProgress2;
+        for (renderLanes2.return = workInProgress2; null !== current2.sibling; )
+          current2 = current2.sibling, renderLanes2 = renderLanes2.sibling = createWorkInProgress(current2, current2.pendingProps), renderLanes2.return = workInProgress2;
         renderLanes2.sibling = null;
       }
       return workInProgress2.child;
     }
-    function checkScheduledUpdateOrContext(current, renderLanes2) {
-      if (0 !== (current.lanes & renderLanes2)) return true;
-      current = current.dependencies;
-      return null !== current && checkIfContextChanged(current) ? true : false;
+    function checkScheduledUpdateOrContext(current2, renderLanes2) {
+      if (0 !== (current2.lanes & renderLanes2)) return true;
+      current2 = current2.dependencies;
+      return null !== current2 && checkIfContextChanged(current2) ? true : false;
     }
-    function attemptEarlyBailoutIfNoScheduledUpdate(current, workInProgress2, renderLanes2) {
+    function attemptEarlyBailoutIfNoScheduledUpdate(current2, workInProgress2, renderLanes2) {
       switch (workInProgress2.tag) {
         case 3:
           pushHostContainer(workInProgress2, workInProgress2.stateNode.containerInfo);
-          pushProvider(workInProgress2, CacheContext, current.memoizedState.cache);
+          pushProvider(workInProgress2, CacheContext, current2.memoizedState.cache);
           resetHydrationState();
           break;
         case 27:
@@ -6637,35 +6637,35 @@ var require_react_dom_client_production = __commonJS({
             if (null !== state$108.dehydrated)
               return pushPrimaryTreeSuspenseHandler(workInProgress2), workInProgress2.flags |= 128, null;
             state$108 = propagateParentContextChanges(
-              current,
+              current2,
               workInProgress2,
               renderLanes2,
               false
             );
             var primaryChildLanes = workInProgress2.child.childLanes;
             if (state$108 || 0 !== (renderLanes2 & primaryChildLanes))
-              return updateSuspenseComponent(current, workInProgress2, renderLanes2);
+              return updateSuspenseComponent(current2, workInProgress2, renderLanes2);
             pushPrimaryTreeSuspenseHandler(workInProgress2);
-            current = bailoutOnAlreadyFinishedWork(
-              current,
+            current2 = bailoutOnAlreadyFinishedWork(
+              current2,
               workInProgress2,
               renderLanes2
             );
-            return null !== current ? current.sibling : null;
+            return null !== current2 ? current2.sibling : null;
           }
           pushPrimaryTreeSuspenseHandler(workInProgress2);
           break;
         case 19:
           if (workInProgress2.flags & 128)
             return updateSuspenseListComponent(
-              current,
+              current2,
               workInProgress2,
               renderLanes2
             );
-          primaryChildLanes = 0 !== (current.flags & 128);
+          primaryChildLanes = 0 !== (current2.flags & 128);
           state$108 = 0 !== (renderLanes2 & workInProgress2.childLanes);
           state$108 || (propagateParentContextChanges(
-            current,
+            current2,
             workInProgress2,
             renderLanes2,
             false
@@ -6673,7 +6673,7 @@ var require_react_dom_client_production = __commonJS({
           if (primaryChildLanes) {
             if (state$108)
               return updateSuspenseListComponent(
-                current,
+                current2,
                 workInProgress2,
                 renderLanes2
               );
@@ -6686,28 +6686,28 @@ var require_react_dom_client_production = __commonJS({
           else return null;
         case 22:
           return workInProgress2.lanes = 0, updateOffscreenComponent(
-            current,
+            current2,
             workInProgress2,
             renderLanes2,
             workInProgress2.pendingProps
           );
         case 24:
-          pushProvider(workInProgress2, CacheContext, current.memoizedState.cache);
+          pushProvider(workInProgress2, CacheContext, current2.memoizedState.cache);
       }
-      return bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2);
+      return bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
     }
-    function beginWork(current, workInProgress2, renderLanes2) {
-      if (null !== current)
-        if (current.memoizedProps !== workInProgress2.pendingProps)
+    function beginWork(current2, workInProgress2, renderLanes2) {
+      if (null !== current2)
+        if (current2.memoizedProps !== workInProgress2.pendingProps)
           didReceiveUpdate = true;
         else {
-          if (!checkScheduledUpdateOrContext(current, renderLanes2) && 0 === (workInProgress2.flags & 128))
+          if (!checkScheduledUpdateOrContext(current2, renderLanes2) && 0 === (workInProgress2.flags & 128))
             return didReceiveUpdate = false, attemptEarlyBailoutIfNoScheduledUpdate(
-              current,
+              current2,
               workInProgress2,
               renderLanes2
             );
-          didReceiveUpdate = 0 !== (current.flags & 131072) ? true : false;
+          didReceiveUpdate = 0 !== (current2.flags & 131072) ? true : false;
         }
       else
         didReceiveUpdate = false, isHydrating && 0 !== (workInProgress2.flags & 1048576) && pushTreeId(workInProgress2, treeForkCount, workInProgress2.index);
@@ -6716,31 +6716,31 @@ var require_react_dom_client_production = __commonJS({
         case 16:
           a: {
             var props2 = workInProgress2.pendingProps;
-            current = resolveLazy(workInProgress2.elementType);
-            workInProgress2.type = current;
-            if ("function" === typeof current)
-              shouldConstruct(current) ? (props2 = resolveClassComponentProps(current, props2), workInProgress2.tag = 1, workInProgress2 = updateClassComponent(
+            current2 = resolveLazy(workInProgress2.elementType);
+            workInProgress2.type = current2;
+            if ("function" === typeof current2)
+              shouldConstruct(current2) ? (props2 = resolveClassComponentProps(current2, props2), workInProgress2.tag = 1, workInProgress2 = updateClassComponent(
                 null,
                 workInProgress2,
-                current,
+                current2,
                 props2,
                 renderLanes2
               )) : (workInProgress2.tag = 0, workInProgress2 = updateFunctionComponent(
                 null,
                 workInProgress2,
-                current,
+                current2,
                 props2,
                 renderLanes2
               ));
             else {
-              if (void 0 !== current && null !== current) {
-                var $$typeof = current.$$typeof;
+              if (void 0 !== current2 && null !== current2) {
+                var $$typeof = current2.$$typeof;
                 if ($$typeof === REACT_FORWARD_REF_TYPE) {
                   workInProgress2.tag = 11;
                   workInProgress2 = updateForwardRef(
                     null,
                     workInProgress2,
-                    current,
+                    current2,
                     props2,
                     renderLanes2
                   );
@@ -6750,14 +6750,14 @@ var require_react_dom_client_production = __commonJS({
                   workInProgress2 = updateMemoComponent(
                     null,
                     workInProgress2,
-                    current,
+                    current2,
                     props2,
                     renderLanes2
                   );
                   break a;
                 } else if ($$typeof === REACT_CONTEXT_TYPE) {
                   workInProgress2.tag = 10;
-                  workInProgress2.type = current;
+                  workInProgress2.type = current2;
                   workInProgress2 = updateContextProvider(
                     null,
                     workInProgress2,
@@ -6766,14 +6766,14 @@ var require_react_dom_client_production = __commonJS({
                   break a;
                 }
               }
-              workInProgress2 = getComponentNameFromType(current) || current;
+              workInProgress2 = getComponentNameFromType(current2) || current2;
               throw Error(formatProdErrorMessage(306, workInProgress2, ""));
             }
           }
           return workInProgress2;
         case 0:
           return updateFunctionComponent(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.type,
             workInProgress2.pendingProps,
@@ -6784,7 +6784,7 @@ var require_react_dom_client_production = __commonJS({
             props2,
             workInProgress2.pendingProps
           ), updateClassComponent(
-            current,
+            current2,
             workInProgress2,
             props2,
             $$typeof,
@@ -6796,11 +6796,11 @@ var require_react_dom_client_production = __commonJS({
               workInProgress2,
               workInProgress2.stateNode.containerInfo
             );
-            if (null === current) throw Error(formatProdErrorMessage(387));
+            if (null === current2) throw Error(formatProdErrorMessage(387));
             props2 = workInProgress2.pendingProps;
             var prevState = workInProgress2.memoizedState;
             $$typeof = prevState.element;
-            cloneUpdateQueue(current, workInProgress2);
+            cloneUpdateQueue(current2, workInProgress2);
             processUpdateQueue(workInProgress2, props2, null, renderLanes2);
             var nextState = workInProgress2.memoizedState;
             props2 = nextState.cache;
@@ -6820,7 +6820,7 @@ var require_react_dom_client_production = __commonJS({
                 cache: nextState.cache
               }, workInProgress2.updateQueue.baseState = prevState, workInProgress2.memoizedState = prevState, workInProgress2.flags & 256) {
                 workInProgress2 = mountHostRootWithoutHydrating(
-                  current,
+                  current2,
                   workInProgress2,
                   props2,
                   renderLanes2
@@ -6833,22 +6833,22 @@ var require_react_dom_client_production = __commonJS({
                 );
                 queueHydrationError($$typeof);
                 workInProgress2 = mountHostRootWithoutHydrating(
-                  current,
+                  current2,
                   workInProgress2,
                   props2,
                   renderLanes2
                 );
                 break a;
               } else {
-                current = workInProgress2.stateNode.containerInfo;
-                switch (current.nodeType) {
+                current2 = workInProgress2.stateNode.containerInfo;
+                switch (current2.nodeType) {
                   case 9:
-                    current = current.body;
+                    current2 = current2.body;
                     break;
                   default:
-                    current = "HTML" === current.nodeName ? current.ownerDocument.body : current;
+                    current2 = "HTML" === current2.nodeName ? current2.ownerDocument.body : current2;
                 }
-                nextHydratableInstance = getNextHydratable(current.firstChild);
+                nextHydratableInstance = getNextHydratable(current2.firstChild);
                 hydrationParentFiber = workInProgress2;
                 isHydrating = true;
                 hydrationErrors = null;
@@ -6866,19 +6866,19 @@ var require_react_dom_client_production = __commonJS({
               resetHydrationState();
               if (props2 === $$typeof) {
                 workInProgress2 = bailoutOnAlreadyFinishedWork(
-                  current,
+                  current2,
                   workInProgress2,
                   renderLanes2
                 );
                 break a;
               }
-              reconcileChildren(current, workInProgress2, props2, renderLanes2);
+              reconcileChildren(current2, workInProgress2, props2, renderLanes2);
             }
             workInProgress2 = workInProgress2.child;
           }
           return workInProgress2;
         case 26:
-          return markRef(current, workInProgress2), null === current ? (renderLanes2 = getResource(
+          return markRef(current2, workInProgress2), null === current2 ? (renderLanes2 = getResource(
             workInProgress2.type,
             null,
             workInProgress2.pendingProps,
@@ -6890,23 +6890,23 @@ var require_react_dom_client_production = __commonJS({
             workInProgress2
           )) : workInProgress2.memoizedState = getResource(
             workInProgress2.type,
-            current.memoizedProps,
+            current2.memoizedProps,
             workInProgress2.pendingProps,
-            current.memoizedState
+            current2.memoizedState
           ), null;
         case 27:
-          return pushHostContext(workInProgress2), null === current && isHydrating && (props2 = workInProgress2.stateNode = resolveSingletonInstance(
+          return pushHostContext(workInProgress2), null === current2 && isHydrating && (props2 = workInProgress2.stateNode = resolveSingletonInstance(
             workInProgress2.type,
             workInProgress2.pendingProps,
             rootInstanceStackCursor.current
           ), hydrationParentFiber = workInProgress2, rootOrSingletonContext = true, $$typeof = nextHydratableInstance, isSingletonScope(workInProgress2.type) ? (previousHydratableOnEnteringScopedSingleton = $$typeof, nextHydratableInstance = getNextHydratable(props2.firstChild)) : nextHydratableInstance = $$typeof), reconcileChildren(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.pendingProps.children,
             renderLanes2
-          ), markRef(current, workInProgress2), null === current && (workInProgress2.flags |= 4194304), workInProgress2.child;
+          ), markRef(current2, workInProgress2), null === current2 && (workInProgress2.flags |= 4194304), workInProgress2.child;
         case 5:
-          if (null === current && isHydrating) {
+          if (null === current2 && isHydrating) {
             if ($$typeof = props2 = nextHydratableInstance)
               props2 = canHydrateInstance(
                 props2,
@@ -6919,74 +6919,74 @@ var require_react_dom_client_production = __commonJS({
           pushHostContext(workInProgress2);
           $$typeof = workInProgress2.type;
           prevState = workInProgress2.pendingProps;
-          nextState = null !== current ? current.memoizedProps : null;
+          nextState = null !== current2 ? current2.memoizedProps : null;
           props2 = prevState.children;
           shouldSetTextContent($$typeof, prevState) ? props2 = null : null !== nextState && shouldSetTextContent($$typeof, nextState) && (workInProgress2.flags |= 32);
           null !== workInProgress2.memoizedState && ($$typeof = renderWithHooks(
-            current,
+            current2,
             workInProgress2,
             TransitionAwareHostComponent,
             null,
             null,
             renderLanes2
           ), HostTransitionContext._currentValue = $$typeof);
-          markRef(current, workInProgress2);
-          reconcileChildren(current, workInProgress2, props2, renderLanes2);
+          markRef(current2, workInProgress2);
+          reconcileChildren(current2, workInProgress2, props2, renderLanes2);
           return workInProgress2.child;
         case 6:
-          if (null === current && isHydrating) {
-            if (current = renderLanes2 = nextHydratableInstance)
+          if (null === current2 && isHydrating) {
+            if (current2 = renderLanes2 = nextHydratableInstance)
               renderLanes2 = canHydrateTextInstance(
                 renderLanes2,
                 workInProgress2.pendingProps,
                 rootOrSingletonContext
-              ), null !== renderLanes2 ? (workInProgress2.stateNode = renderLanes2, hydrationParentFiber = workInProgress2, nextHydratableInstance = null, current = true) : current = false;
-            current || throwOnHydrationMismatch(workInProgress2);
+              ), null !== renderLanes2 ? (workInProgress2.stateNode = renderLanes2, hydrationParentFiber = workInProgress2, nextHydratableInstance = null, current2 = true) : current2 = false;
+            current2 || throwOnHydrationMismatch(workInProgress2);
           }
           return null;
         case 13:
-          return updateSuspenseComponent(current, workInProgress2, renderLanes2);
+          return updateSuspenseComponent(current2, workInProgress2, renderLanes2);
         case 4:
           return pushHostContainer(
             workInProgress2,
             workInProgress2.stateNode.containerInfo
-          ), props2 = workInProgress2.pendingProps, null === current ? workInProgress2.child = reconcileChildFibers(
+          ), props2 = workInProgress2.pendingProps, null === current2 ? workInProgress2.child = reconcileChildFibers(
             workInProgress2,
             null,
             props2,
             renderLanes2
-          ) : reconcileChildren(current, workInProgress2, props2, renderLanes2), workInProgress2.child;
+          ) : reconcileChildren(current2, workInProgress2, props2, renderLanes2), workInProgress2.child;
         case 11:
           return updateForwardRef(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.type,
             workInProgress2.pendingProps,
             renderLanes2
           );
         case 7:
-          return props2 = workInProgress2.pendingProps, markRef(current, workInProgress2), reconcileChildren(current, workInProgress2, props2, renderLanes2), workInProgress2.child;
+          return props2 = workInProgress2.pendingProps, markRef(current2, workInProgress2), reconcileChildren(current2, workInProgress2, props2, renderLanes2), workInProgress2.child;
         case 8:
           return reconcileChildren(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.pendingProps.children,
             renderLanes2
           ), workInProgress2.child;
         case 12:
           return reconcileChildren(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.pendingProps.children,
             renderLanes2
           ), workInProgress2.child;
         case 10:
-          return updateContextProvider(current, workInProgress2, renderLanes2);
+          return updateContextProvider(current2, workInProgress2, renderLanes2);
         case 9:
-          return $$typeof = workInProgress2.type._context, props2 = workInProgress2.pendingProps.children, prepareToReadContext(workInProgress2), $$typeof = readContext($$typeof), props2 = props2($$typeof), workInProgress2.flags |= 1, reconcileChildren(current, workInProgress2, props2, renderLanes2), workInProgress2.child;
+          return $$typeof = workInProgress2.type._context, props2 = workInProgress2.pendingProps.children, prepareToReadContext(workInProgress2), $$typeof = readContext($$typeof), props2 = props2($$typeof), workInProgress2.flags |= 1, reconcileChildren(current2, workInProgress2, props2, renderLanes2), workInProgress2.child;
         case 14:
           return updateMemoComponent(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.type,
             workInProgress2.pendingProps,
@@ -6994,31 +6994,31 @@ var require_react_dom_client_production = __commonJS({
           );
         case 15:
           return updateSimpleMemoComponent(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.type,
             workInProgress2.pendingProps,
             renderLanes2
           );
         case 19:
-          return updateSuspenseListComponent(current, workInProgress2, renderLanes2);
+          return updateSuspenseListComponent(current2, workInProgress2, renderLanes2);
         case 31:
-          return updateActivityComponent(current, workInProgress2, renderLanes2);
+          return updateActivityComponent(current2, workInProgress2, renderLanes2);
         case 22:
           return updateOffscreenComponent(
-            current,
+            current2,
             workInProgress2,
             renderLanes2,
             workInProgress2.pendingProps
           );
         case 24:
-          return prepareToReadContext(workInProgress2), props2 = readContext(CacheContext), null === current ? ($$typeof = peekCacheFromPool(), null === $$typeof && ($$typeof = workInProgressRoot, prevState = createCache(), $$typeof.pooledCache = prevState, prevState.refCount++, null !== prevState && ($$typeof.pooledCacheLanes |= renderLanes2), $$typeof = prevState), workInProgress2.memoizedState = { parent: props2, cache: $$typeof }, initializeUpdateQueue(workInProgress2), pushProvider(workInProgress2, CacheContext, $$typeof)) : (0 !== (current.lanes & renderLanes2) && (cloneUpdateQueue(current, workInProgress2), processUpdateQueue(workInProgress2, null, null, renderLanes2), suspendIfUpdateReadFromEntangledAsyncAction()), $$typeof = current.memoizedState, prevState = workInProgress2.memoizedState, $$typeof.parent !== props2 ? ($$typeof = { parent: props2, cache: props2 }, workInProgress2.memoizedState = $$typeof, 0 === workInProgress2.lanes && (workInProgress2.memoizedState = workInProgress2.updateQueue.baseState = $$typeof), pushProvider(workInProgress2, CacheContext, props2)) : (props2 = prevState.cache, pushProvider(workInProgress2, CacheContext, props2), props2 !== $$typeof.cache && propagateContextChanges(
+          return prepareToReadContext(workInProgress2), props2 = readContext(CacheContext), null === current2 ? ($$typeof = peekCacheFromPool(), null === $$typeof && ($$typeof = workInProgressRoot, prevState = createCache(), $$typeof.pooledCache = prevState, prevState.refCount++, null !== prevState && ($$typeof.pooledCacheLanes |= renderLanes2), $$typeof = prevState), workInProgress2.memoizedState = { parent: props2, cache: $$typeof }, initializeUpdateQueue(workInProgress2), pushProvider(workInProgress2, CacheContext, $$typeof)) : (0 !== (current2.lanes & renderLanes2) && (cloneUpdateQueue(current2, workInProgress2), processUpdateQueue(workInProgress2, null, null, renderLanes2), suspendIfUpdateReadFromEntangledAsyncAction()), $$typeof = current2.memoizedState, prevState = workInProgress2.memoizedState, $$typeof.parent !== props2 ? ($$typeof = { parent: props2, cache: props2 }, workInProgress2.memoizedState = $$typeof, 0 === workInProgress2.lanes && (workInProgress2.memoizedState = workInProgress2.updateQueue.baseState = $$typeof), pushProvider(workInProgress2, CacheContext, props2)) : (props2 = prevState.cache, pushProvider(workInProgress2, CacheContext, props2), props2 !== $$typeof.cache && propagateContextChanges(
             workInProgress2,
             [CacheContext],
             renderLanes2,
             true
           ))), reconcileChildren(
-            current,
+            current2,
             workInProgress2,
             workInProgress2.pendingProps.children,
             renderLanes2
@@ -7029,7 +7029,7 @@ var require_react_dom_client_production = __commonJS({
             paired: null,
             clones: null,
             ref: null
-          }), props2 = workInProgress2.pendingProps, null != props2.name && "auto" !== props2.name ? workInProgress2.flags |= null === current ? 18882560 : 18874368 : isHydrating && pushMaterializedTreeId(workInProgress2), null !== current && current.memoizedProps.name !== props2.name ? workInProgress2.flags |= 4194816 : markRef(current, workInProgress2), reconcileChildren(current, workInProgress2, props2.children, renderLanes2), workInProgress2.child;
+          }), props2 = workInProgress2.pendingProps, null != props2.name && "auto" !== props2.name ? workInProgress2.flags |= null === current2 ? 18882560 : 18874368 : isHydrating && pushMaterializedTreeId(workInProgress2), null !== current2 && current2.memoizedProps.name !== props2.name ? workInProgress2.flags |= 4194816 : markRef(current2, workInProgress2), reconcileChildren(current2, workInProgress2, props2.children, renderLanes2), workInProgress2.child;
         case 29:
           throw workInProgress2.pendingProps;
       }
@@ -7091,7 +7091,7 @@ var require_react_dom_client_production = __commonJS({
       completedWork.childLanes = newChildLanes;
       return didBailout;
     }
-    function completeWork(current, workInProgress2, renderLanes2) {
+    function completeWork(current2, workInProgress2, renderLanes2) {
       var newProps = workInProgress2.pendingProps;
       popTreeContext(workInProgress2);
       switch (workInProgress2.tag) {
@@ -7110,27 +7110,27 @@ var require_react_dom_client_production = __commonJS({
         case 3:
           renderLanes2 = workInProgress2.stateNode;
           newProps = null;
-          null !== current && (newProps = current.memoizedState.cache);
+          null !== current2 && (newProps = current2.memoizedState.cache);
           workInProgress2.memoizedState.cache !== newProps && (workInProgress2.flags |= 2048);
           popProvider(CacheContext);
           popHostContainer();
           renderLanes2.pendingContext && (renderLanes2.context = renderLanes2.pendingContext, renderLanes2.pendingContext = null);
-          if (null === current || null === current.child)
-            popHydrationState(workInProgress2) ? markUpdate(workInProgress2) : null === current || current.memoizedState.isDehydrated && 0 === (workInProgress2.flags & 256) || (workInProgress2.flags |= 1024, upgradeHydrationErrorsToRecoverable());
+          if (null === current2 || null === current2.child)
+            popHydrationState(workInProgress2) ? markUpdate(workInProgress2) : null === current2 || current2.memoizedState.isDehydrated && 0 === (workInProgress2.flags & 256) || (workInProgress2.flags |= 1024, upgradeHydrationErrorsToRecoverable());
           bubbleProperties(workInProgress2);
           return null;
         case 26:
           var type = workInProgress2.type, nextResource = workInProgress2.memoizedState;
-          null === current ? (markUpdate(workInProgress2), null !== nextResource ? (bubbleProperties(workInProgress2), preloadResourceAndSuspendIfNeeded(workInProgress2, nextResource)) : (bubbleProperties(workInProgress2), preloadInstanceAndSuspendIfNeeded(
+          null === current2 ? (markUpdate(workInProgress2), null !== nextResource ? (bubbleProperties(workInProgress2), preloadResourceAndSuspendIfNeeded(workInProgress2, nextResource)) : (bubbleProperties(workInProgress2), preloadInstanceAndSuspendIfNeeded(
             workInProgress2,
             type,
             null,
             newProps,
             renderLanes2
-          ))) : nextResource ? nextResource !== current.memoizedState ? (markUpdate(workInProgress2), bubbleProperties(workInProgress2), preloadResourceAndSuspendIfNeeded(workInProgress2, nextResource)) : (bubbleProperties(workInProgress2), workInProgress2.flags &= -16777217) : (current = current.memoizedProps, current !== newProps && markUpdate(workInProgress2), bubbleProperties(workInProgress2), preloadInstanceAndSuspendIfNeeded(
+          ))) : nextResource ? nextResource !== current2.memoizedState ? (markUpdate(workInProgress2), bubbleProperties(workInProgress2), preloadResourceAndSuspendIfNeeded(workInProgress2, nextResource)) : (bubbleProperties(workInProgress2), workInProgress2.flags &= -16777217) : (current2 = current2.memoizedProps, current2 !== newProps && markUpdate(workInProgress2), bubbleProperties(workInProgress2), preloadInstanceAndSuspendIfNeeded(
             workInProgress2,
             type,
-            current,
+            current2,
             newProps,
             renderLanes2
           ));
@@ -7139,8 +7139,8 @@ var require_react_dom_client_production = __commonJS({
           popHostContext(workInProgress2);
           renderLanes2 = rootInstanceStackCursor.current;
           type = workInProgress2.type;
-          if (null !== current && null != workInProgress2.stateNode)
-            current.memoizedProps !== newProps && markUpdate(workInProgress2);
+          if (null !== current2 && null != workInProgress2.stateNode)
+            current2.memoizedProps !== newProps && markUpdate(workInProgress2);
           else {
             if (!newProps) {
               if (null === workInProgress2.stateNode)
@@ -7149,8 +7149,8 @@ var require_react_dom_client_production = __commonJS({
               workInProgress2.subtreeFlags &= -33554433;
               return null;
             }
-            current = contextStackCursor.current;
-            popHydrationState(workInProgress2) ? prepareToHydrateHostInstance(workInProgress2, current) : (current = resolveSingletonInstance(type, newProps, renderLanes2), workInProgress2.stateNode = current, markUpdate(workInProgress2));
+            current2 = contextStackCursor.current;
+            popHydrationState(workInProgress2) ? prepareToHydrateHostInstance(workInProgress2, current2) : (current2 = resolveSingletonInstance(type, newProps, renderLanes2), workInProgress2.stateNode = current2, markUpdate(workInProgress2));
           }
           bubbleProperties(workInProgress2);
           workInProgress2.subtreeFlags &= -33554433;
@@ -7158,8 +7158,8 @@ var require_react_dom_client_production = __commonJS({
         case 5:
           popHostContext(workInProgress2);
           type = workInProgress2.type;
-          if (null !== current && null != workInProgress2.stateNode)
-            current.memoizedProps !== newProps && markUpdate(workInProgress2);
+          if (null !== current2 && null != workInProgress2.stateNode)
+            current2.memoizedProps !== newProps && markUpdate(workInProgress2);
           else {
             if (!newProps) {
               if (null === workInProgress2.stateNode)
@@ -7260,20 +7260,20 @@ var require_react_dom_client_production = __commonJS({
           preloadInstanceAndSuspendIfNeeded(
             workInProgress2,
             workInProgress2.type,
-            null === current ? null : current.memoizedProps,
+            null === current2 ? null : current2.memoizedProps,
             workInProgress2.pendingProps,
             renderLanes2
           );
           return null;
         case 6:
-          if (current && null != workInProgress2.stateNode)
-            current.memoizedProps !== newProps && markUpdate(workInProgress2);
+          if (current2 && null != workInProgress2.stateNode)
+            current2.memoizedProps !== newProps && markUpdate(workInProgress2);
           else {
             if ("string" !== typeof newProps && null === workInProgress2.stateNode)
               throw Error(formatProdErrorMessage(166));
-            current = rootInstanceStackCursor.current;
+            current2 = rootInstanceStackCursor.current;
             if (popHydrationState(workInProgress2)) {
-              current = workInProgress2.stateNode;
+              current2 = workInProgress2.stateNode;
               renderLanes2 = workInProgress2.memoizedProps;
               newProps = null;
               type = hydrationParentFiber;
@@ -7283,34 +7283,34 @@ var require_react_dom_client_production = __commonJS({
                   case 5:
                     newProps = type.memoizedProps;
                 }
-              current[internalInstanceKey] = workInProgress2;
-              current = current.nodeValue === renderLanes2 || null !== newProps && true === newProps.suppressHydrationWarning || checkForUnmatchedText(current.nodeValue, renderLanes2) ? true : false;
-              current || throwOnHydrationMismatch(workInProgress2, true);
+              current2[internalInstanceKey] = workInProgress2;
+              current2 = current2.nodeValue === renderLanes2 || null !== newProps && true === newProps.suppressHydrationWarning || checkForUnmatchedText(current2.nodeValue, renderLanes2) ? true : false;
+              current2 || throwOnHydrationMismatch(workInProgress2, true);
             } else
-              current = getOwnerDocumentFromRootContainer(current).createTextNode(
+              current2 = getOwnerDocumentFromRootContainer(current2).createTextNode(
                 newProps
-              ), current[internalInstanceKey] = workInProgress2, workInProgress2.stateNode = current;
+              ), current2[internalInstanceKey] = workInProgress2, workInProgress2.stateNode = current2;
           }
           bubbleProperties(workInProgress2);
           return null;
         case 31:
           renderLanes2 = workInProgress2.memoizedState;
-          if (null === current || null !== current.memoizedState) {
+          if (null === current2 || null !== current2.memoizedState) {
             newProps = popHydrationState(workInProgress2);
             if (null !== renderLanes2) {
-              if (null === current) {
+              if (null === current2) {
                 if (!newProps) throw Error(formatProdErrorMessage(318));
-                current = workInProgress2.memoizedState;
-                current = null !== current ? current.dehydrated : null;
-                if (!current) throw Error(formatProdErrorMessage(557));
-                current[internalInstanceKey] = workInProgress2;
+                current2 = workInProgress2.memoizedState;
+                current2 = null !== current2 ? current2.dehydrated : null;
+                if (!current2) throw Error(formatProdErrorMessage(557));
+                current2[internalInstanceKey] = workInProgress2;
               } else
                 resetHydrationState(), 0 === (workInProgress2.flags & 128) && (workInProgress2.memoizedState = null), workInProgress2.flags |= 4;
               bubbleProperties(workInProgress2);
-              current = false;
+              current2 = false;
             } else
-              renderLanes2 = upgradeHydrationErrorsToRecoverable(), null !== current && null !== current.memoizedState && (current.memoizedState.hydrationErrors = renderLanes2), current = true;
-            if (!current) {
+              renderLanes2 = upgradeHydrationErrorsToRecoverable(), null !== current2 && null !== current2.memoizedState && (current2.memoizedState.hydrationErrors = renderLanes2), current2 = true;
+            if (!current2) {
               if (workInProgress2.flags & 256)
                 return popSuspenseHandler(workInProgress2), workInProgress2;
               popSuspenseHandler(workInProgress2);
@@ -7323,10 +7323,10 @@ var require_react_dom_client_production = __commonJS({
           return null;
         case 13:
           newProps = workInProgress2.memoizedState;
-          if (null === current || null !== current.memoizedState && null !== current.memoizedState.dehydrated) {
+          if (null === current2 || null !== current2.memoizedState && null !== current2.memoizedState.dehydrated) {
             type = popHydrationState(workInProgress2);
             if (null !== newProps && null !== newProps.dehydrated) {
-              if (null === current) {
+              if (null === current2) {
                 if (!type) throw Error(formatProdErrorMessage(318));
                 type = workInProgress2.memoizedState;
                 type = null !== type ? type.dehydrated : null;
@@ -7337,7 +7337,7 @@ var require_react_dom_client_production = __commonJS({
               bubbleProperties(workInProgress2);
               type = false;
             } else
-              type = upgradeHydrationErrorsToRecoverable(), null !== current && null !== current.memoizedState && (current.memoizedState.hydrationErrors = type), type = true;
+              type = upgradeHydrationErrorsToRecoverable(), null !== current2 && null !== current2.memoizedState && (current2.memoizedState.hydrationErrors = type), type = true;
             if (!type) {
               if (workInProgress2.flags & 256)
                 return popSuspenseHandler(workInProgress2), workInProgress2;
@@ -7349,14 +7349,14 @@ var require_react_dom_client_production = __commonJS({
           if (0 !== (workInProgress2.flags & 128))
             return workInProgress2.lanes = renderLanes2, workInProgress2;
           renderLanes2 = null !== newProps;
-          current = null !== current && null !== current.memoizedState;
+          current2 = null !== current2 && null !== current2.memoizedState;
           renderLanes2 && (newProps = workInProgress2.child, type = null, null !== newProps.alternate && null !== newProps.alternate.memoizedState && null !== newProps.alternate.memoizedState.cachePool && (type = newProps.alternate.memoizedState.cachePool.pool), nextResource = null, null !== newProps.memoizedState && null !== newProps.memoizedState.cachePool && (nextResource = newProps.memoizedState.cachePool.pool), nextResource !== type && (newProps.flags |= 2048));
-          renderLanes2 !== current && renderLanes2 && (workInProgress2.child.flags |= 8192);
+          renderLanes2 !== current2 && renderLanes2 && (workInProgress2.child.flags |= 8192);
           scheduleRetryEffect(workInProgress2, workInProgress2.updateQueue);
           bubbleProperties(workInProgress2);
           return null;
         case 4:
-          return popHostContainer(), null === current && listenToAllSupportedEvents(workInProgress2.stateNode.containerInfo), workInProgress2.flags |= 67108864, bubbleProperties(workInProgress2), null;
+          return popHostContainer(), null === current2 && listenToAllSupportedEvents(workInProgress2.stateNode.containerInfo), workInProgress2.flags |= 67108864, bubbleProperties(workInProgress2), null;
         case 10:
           return popProvider(workInProgress2.type), bubbleProperties(workInProgress2), null;
         case 19:
@@ -7368,19 +7368,19 @@ var require_react_dom_client_production = __commonJS({
           if (null === nextResource)
             if (type) cutOffTailIfNeeded(newProps, false);
             else {
-              if (0 !== workInProgressRootExitStatus || null !== current && 0 !== (current.flags & 128))
-                for (current = workInProgress2.child; null !== current; ) {
-                  nextResource = findFirstSuspended(current);
+              if (0 !== workInProgressRootExitStatus || null !== current2 && 0 !== (current2.flags & 128))
+                for (current2 = workInProgress2.child; null !== current2; ) {
+                  nextResource = findFirstSuspended(current2);
                   if (null !== nextResource) {
                     workInProgress2.flags |= 128;
                     cutOffTailIfNeeded(newProps, false);
-                    current = nextResource.updateQueue;
-                    workInProgress2.updateQueue = current;
-                    scheduleRetryEffect(workInProgress2, current);
+                    current2 = nextResource.updateQueue;
+                    workInProgress2.updateQueue = current2;
+                    scheduleRetryEffect(workInProgress2, current2);
                     workInProgress2.subtreeFlags = 0;
-                    current = renderLanes2;
+                    current2 = renderLanes2;
                     for (renderLanes2 = workInProgress2.child; null !== renderLanes2; )
-                      resetWorkInProgress(renderLanes2, current), renderLanes2 = renderLanes2.sibling;
+                      resetWorkInProgress(renderLanes2, current2), renderLanes2 = renderLanes2.sibling;
                     pushSuspenseListContext(
                       workInProgress2,
                       suspenseStackCursor.current & 1 | 2
@@ -7388,23 +7388,23 @@ var require_react_dom_client_production = __commonJS({
                     isHydrating && pushTreeFork(workInProgress2, newProps.treeForkCount);
                     return workInProgress2.child;
                   }
-                  current = current.sibling;
+                  current2 = current2.sibling;
                 }
               null !== newProps.tail && now4() > workInProgressRootRenderTargetTime && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
             }
           else {
             if (!type)
-              if (current = findFirstSuspended(nextResource), null !== current) {
-                if (workInProgress2.flags |= 128, type = true, current = current.updateQueue, workInProgress2.updateQueue = current, scheduleRetryEffect(workInProgress2, current), cutOffTailIfNeeded(newProps, true), null === newProps.tail && "collapsed" !== newProps.tailMode && "visible" !== newProps.tailMode && !nextResource.alternate && !isHydrating)
+              if (current2 = findFirstSuspended(nextResource), null !== current2) {
+                if (workInProgress2.flags |= 128, type = true, current2 = current2.updateQueue, workInProgress2.updateQueue = current2, scheduleRetryEffect(workInProgress2, current2), cutOffTailIfNeeded(newProps, true), null === newProps.tail && "collapsed" !== newProps.tailMode && "visible" !== newProps.tailMode && !nextResource.alternate && !isHydrating)
                   return bubbleProperties(workInProgress2), null;
               } else
                 2 * now4() - newProps.renderingStartTime > workInProgressRootRenderTargetTime && 536870912 !== renderLanes2 && (workInProgress2.flags |= 128, type = true, cutOffTailIfNeeded(newProps, false), workInProgress2.lanes = 4194304);
-            newProps.isBackwards ? (nextResource.sibling = workInProgress2.child, workInProgress2.child = nextResource) : (current = newProps.last, null !== current ? current.sibling = nextResource : workInProgress2.child = nextResource, newProps.last = nextResource);
+            newProps.isBackwards ? (nextResource.sibling = workInProgress2.child, workInProgress2.child = nextResource) : (current2 = newProps.last, null !== current2 ? current2.sibling = nextResource : workInProgress2.child = nextResource, newProps.last = nextResource);
           }
           if (null !== newProps.tail) {
-            current = newProps.tail;
+            current2 = newProps.tail;
             a: {
-              for (renderLanes2 = current; null !== renderLanes2; ) {
+              for (renderLanes2 = current2; null !== renderLanes2; ) {
                 if (null !== renderLanes2.alternate) {
                   renderLanes2 = false;
                   break a;
@@ -7413,23 +7413,23 @@ var require_react_dom_client_production = __commonJS({
               }
               renderLanes2 = true;
             }
-            newProps.rendering = current;
-            newProps.tail = current.sibling;
+            newProps.rendering = current2;
+            newProps.tail = current2.sibling;
             newProps.renderingStartTime = now4();
-            current.sibling = null;
+            current2.sibling = null;
             nextResource = suspenseStackCursor.current;
             nextResource = type ? nextResource & 1 | 2 : nextResource & 1;
             "visible" === newProps.tailMode || "collapsed" === newProps.tailMode || !renderLanes2 || isHydrating ? pushSuspenseListContext(workInProgress2, nextResource) : (renderLanes2 = nextResource, push(suspenseHandlerStackCursor, workInProgress2), push(suspenseStackCursor, renderLanes2), null === shellBoundary && (shellBoundary = workInProgress2));
             isHydrating && pushTreeFork(workInProgress2, newProps.treeForkCount);
-            return current;
+            return current2;
           }
           bubbleProperties(workInProgress2);
           return null;
         case 22:
         case 23:
-          return popSuspenseHandler(workInProgress2), popHiddenContext(), newProps = null !== workInProgress2.memoizedState, null !== current ? null !== current.memoizedState !== newProps && (workInProgress2.flags |= 8192) : newProps && (workInProgress2.flags |= 8192), newProps ? 0 !== (renderLanes2 & 536870912) && 0 === (workInProgress2.flags & 128) && (bubbleProperties(workInProgress2), workInProgress2.subtreeFlags & 6 && (workInProgress2.flags |= 8192)) : bubbleProperties(workInProgress2), renderLanes2 = workInProgress2.updateQueue, null !== renderLanes2 && scheduleRetryEffect(workInProgress2, renderLanes2.retryQueue), renderLanes2 = null, null !== current && null !== current.memoizedState && null !== current.memoizedState.cachePool && (renderLanes2 = current.memoizedState.cachePool.pool), newProps = null, null !== workInProgress2.memoizedState && null !== workInProgress2.memoizedState.cachePool && (newProps = workInProgress2.memoizedState.cachePool.pool), newProps !== renderLanes2 && (workInProgress2.flags |= 2048), null !== current && pop(resumedCache), null;
+          return popSuspenseHandler(workInProgress2), popHiddenContext(), newProps = null !== workInProgress2.memoizedState, null !== current2 ? null !== current2.memoizedState !== newProps && (workInProgress2.flags |= 8192) : newProps && (workInProgress2.flags |= 8192), newProps ? 0 !== (renderLanes2 & 536870912) && 0 === (workInProgress2.flags & 128) && (bubbleProperties(workInProgress2), workInProgress2.subtreeFlags & 6 && (workInProgress2.flags |= 8192)) : bubbleProperties(workInProgress2), renderLanes2 = workInProgress2.updateQueue, null !== renderLanes2 && scheduleRetryEffect(workInProgress2, renderLanes2.retryQueue), renderLanes2 = null, null !== current2 && null !== current2.memoizedState && null !== current2.memoizedState.cachePool && (renderLanes2 = current2.memoizedState.cachePool.pool), newProps = null, null !== workInProgress2.memoizedState && null !== workInProgress2.memoizedState.cachePool && (newProps = workInProgress2.memoizedState.cachePool.pool), newProps !== renderLanes2 && (workInProgress2.flags |= 2048), null !== current2 && pop(resumedCache), null;
         case 24:
-          return renderLanes2 = null, null !== current && (renderLanes2 = current.memoizedState.cache), workInProgress2.memoizedState.cache !== renderLanes2 && (workInProgress2.flags |= 2048), popProvider(CacheContext), bubbleProperties(workInProgress2), null;
+          return renderLanes2 = null, null !== current2 && (renderLanes2 = current2.memoizedState.cache), workInProgress2.memoizedState.cache !== renderLanes2 && (workInProgress2.flags |= 2048), popProvider(CacheContext), bubbleProperties(workInProgress2), null;
         case 25:
           return null;
         case 30:
@@ -7437,13 +7437,13 @@ var require_react_dom_client_production = __commonJS({
       }
       throw Error(formatProdErrorMessage(156, workInProgress2.tag));
     }
-    function unwindWork(current, workInProgress2) {
+    function unwindWork(current2, workInProgress2) {
       popTreeContext(workInProgress2);
       switch (workInProgress2.tag) {
         case 1:
-          return current = workInProgress2.flags, current & 65536 ? (workInProgress2.flags = current & -65537 | 128, workInProgress2) : null;
+          return current2 = workInProgress2.flags, current2 & 65536 ? (workInProgress2.flags = current2 & -65537 | 128, workInProgress2) : null;
         case 3:
-          return popProvider(CacheContext), popHostContainer(), current = workInProgress2.flags, 0 !== (current & 65536) && 0 === (current & 128) ? (workInProgress2.flags = current & -65537 | 128, workInProgress2) : null;
+          return popProvider(CacheContext), popHostContainer(), current2 = workInProgress2.flags, 0 !== (current2 & 65536) && 0 === (current2 & 128) ? (workInProgress2.flags = current2 & -65537 | 128, workInProgress2) : null;
         case 26:
         case 27:
         case 5:
@@ -7455,27 +7455,27 @@ var require_react_dom_client_production = __commonJS({
               throw Error(formatProdErrorMessage(340));
             resetHydrationState();
           }
-          current = workInProgress2.flags;
-          return current & 65536 ? (workInProgress2.flags = current & -65537 | 128, workInProgress2) : null;
+          current2 = workInProgress2.flags;
+          return current2 & 65536 ? (workInProgress2.flags = current2 & -65537 | 128, workInProgress2) : null;
         case 13:
           popSuspenseHandler(workInProgress2);
-          current = workInProgress2.memoizedState;
-          if (null !== current && null !== current.dehydrated) {
+          current2 = workInProgress2.memoizedState;
+          if (null !== current2 && null !== current2.dehydrated) {
             if (null === workInProgress2.alternate)
               throw Error(formatProdErrorMessage(340));
             resetHydrationState();
           }
-          current = workInProgress2.flags;
-          return current & 65536 ? (workInProgress2.flags = current & -65537 | 128, workInProgress2) : null;
+          current2 = workInProgress2.flags;
+          return current2 & 65536 ? (workInProgress2.flags = current2 & -65537 | 128, workInProgress2) : null;
         case 19:
-          return popSuspenseListContext(workInProgress2), current = workInProgress2.flags, current & 65536 ? (workInProgress2.flags = current & -65537 | 128, current = workInProgress2.memoizedState, null !== current && (current.rendering = null, current.tail = null), workInProgress2.flags |= 4, workInProgress2) : null;
+          return popSuspenseListContext(workInProgress2), current2 = workInProgress2.flags, current2 & 65536 ? (workInProgress2.flags = current2 & -65537 | 128, current2 = workInProgress2.memoizedState, null !== current2 && (current2.rendering = null, current2.tail = null), workInProgress2.flags |= 4, workInProgress2) : null;
         case 4:
           return popHostContainer(), null;
         case 10:
           return popProvider(workInProgress2.type), null;
         case 22:
         case 23:
-          return popSuspenseHandler(workInProgress2), popHiddenContext(), null !== current && pop(resumedCache), current = workInProgress2.flags, current & 65536 ? (workInProgress2.flags = current & -65537 | 128, workInProgress2) : null;
+          return popSuspenseHandler(workInProgress2), popHiddenContext(), null !== current2 && pop(resumedCache), current2 = workInProgress2.flags, current2 & 65536 ? (workInProgress2.flags = current2 & -65537 | 128, workInProgress2) : null;
         case 24:
           return popProvider(CacheContext), null;
         case 25:
@@ -7484,7 +7484,7 @@ var require_react_dom_client_production = __commonJS({
           return null;
       }
     }
-    function unwindInterruptedWork(current, interruptedWork) {
+    function unwindInterruptedWork(current2, interruptedWork) {
       popTreeContext(interruptedWork);
       switch (interruptedWork.tag) {
         case 3:
@@ -7515,7 +7515,7 @@ var require_react_dom_client_production = __commonJS({
         case 23:
           popSuspenseHandler(interruptedWork);
           popHiddenContext();
-          null !== current && pop(resumedCache);
+          null !== current2 && pop(resumedCache);
           break;
         case 24:
           popProvider(CacheContext);
@@ -7583,74 +7583,74 @@ var require_react_dom_client_production = __commonJS({
         }
       }
     }
-    function safelyCallComponentWillUnmount(current, nearestMountedAncestor, instance) {
+    function safelyCallComponentWillUnmount(current2, nearestMountedAncestor, instance) {
       instance.props = resolveClassComponentProps(
-        current.type,
-        current.memoizedProps
+        current2.type,
+        current2.memoizedProps
       );
-      instance.state = current.memoizedState;
+      instance.state = current2.memoizedState;
       try {
         instance.componentWillUnmount();
       } catch (error) {
-        captureCommitPhaseError(current, nearestMountedAncestor, error);
+        captureCommitPhaseError(current2, nearestMountedAncestor, error);
       }
     }
-    function safelyAttachRef(current, nearestMountedAncestor) {
+    function safelyAttachRef(current2, nearestMountedAncestor) {
       try {
-        var ref = current.ref;
+        var ref = current2.ref;
         if (null !== ref) {
-          switch (current.tag) {
+          switch (current2.tag) {
             case 26:
             case 27:
             case 5:
-              var instanceToUse = current.stateNode;
+              var instanceToUse = current2.stateNode;
               break;
             case 30:
-              var instance = current.stateNode, name2 = getViewTransitionName(current.memoizedProps, instance);
+              var instance = current2.stateNode, name2 = getViewTransitionName(current2.memoizedProps, instance);
               if (null === instance.ref || instance.ref.name !== name2)
                 instance.ref = createViewTransitionInstance(name2);
               instanceToUse = instance.ref;
               break;
             case 7:
-              if (null === current.stateNode) {
-                var fragmentInstance = new FragmentInstance(current);
+              if (null === current2.stateNode) {
+                var fragmentInstance = new FragmentInstance(current2);
                 traverseVisibleInstancesAndTextInstances(
-                  current.child,
+                  current2.child,
                   false,
                   addFragmentHandleToFiber,
                   fragmentInstance,
                   void 0,
                   void 0
                 );
-                current.stateNode = fragmentInstance;
+                current2.stateNode = fragmentInstance;
               }
-              instanceToUse = current.stateNode;
+              instanceToUse = current2.stateNode;
               break;
             default:
-              instanceToUse = current.stateNode;
+              instanceToUse = current2.stateNode;
           }
-          "function" === typeof ref ? current.refCleanup = ref(instanceToUse) : ref.current = instanceToUse;
+          "function" === typeof ref ? current2.refCleanup = ref(instanceToUse) : ref.current = instanceToUse;
         }
       } catch (error) {
-        captureCommitPhaseError(current, nearestMountedAncestor, error);
+        captureCommitPhaseError(current2, nearestMountedAncestor, error);
       }
     }
-    function safelyDetachRef(current, nearestMountedAncestor) {
-      var ref = current.ref, refCleanup = current.refCleanup;
+    function safelyDetachRef(current2, nearestMountedAncestor) {
+      var ref = current2.ref, refCleanup = current2.refCleanup;
       if (null !== ref)
         if ("function" === typeof refCleanup)
           try {
             refCleanup();
           } catch (error) {
-            captureCommitPhaseError(current, nearestMountedAncestor, error);
+            captureCommitPhaseError(current2, nearestMountedAncestor, error);
           } finally {
-            current.refCleanup = null, current = current.alternate, null != current && (current.refCleanup = null);
+            current2.refCleanup = null, current2 = current2.alternate, null != current2 && (current2.refCleanup = null);
           }
         else if ("function" === typeof ref)
           try {
             ref(null);
           } catch (error$148) {
-            captureCommitPhaseError(current, nearestMountedAncestor, error$148);
+            captureCommitPhaseError(current2, nearestMountedAncestor, error$148);
           }
         else ref.current = null;
     }
@@ -8124,17 +8124,17 @@ var require_react_dom_client_production = __commonJS({
     }
     function commitBeforeMutationEffects_complete(isViewTransitionEligible$jscomp$0) {
       for (; null !== nextEffect; ) {
-        var fiber = nextEffect, isViewTransitionEligible = isViewTransitionEligible$jscomp$0, current = fiber.alternate, flags = fiber.flags;
+        var fiber = nextEffect, isViewTransitionEligible = isViewTransitionEligible$jscomp$0, current2 = fiber.alternate, flags = fiber.flags;
         switch (fiber.tag) {
           case 0:
           case 11:
           case 15:
             break;
           case 1:
-            if (0 !== (flags & 1024) && null !== current) {
+            if (0 !== (flags & 1024) && null !== current2) {
               isViewTransitionEligible = void 0;
-              flags = current.memoizedProps;
-              current = current.memoizedState;
+              flags = current2.memoizedProps;
+              current2 = current2.memoizedState;
               var instance = fiber.stateNode;
               try {
                 var resolvedPrevProps = resolveClassComponentProps(
@@ -8143,7 +8143,7 @@ var require_react_dom_client_production = __commonJS({
                 );
                 isViewTransitionEligible = instance.getSnapshotBeforeUpdate(
                   resolvedPrevProps,
-                  current
+                  current2
                 );
                 instance.__reactInternalSnapshotBeforeUpdate = isViewTransitionEligible;
               } catch (error) {
@@ -8153,17 +8153,17 @@ var require_react_dom_client_production = __commonJS({
             break;
           case 3:
             if (0 !== (flags & 1024)) {
-              if (current = fiber.stateNode.containerInfo, isViewTransitionEligible = current.nodeType, 9 === isViewTransitionEligible)
-                clearContainerSparingly(current);
+              if (current2 = fiber.stateNode.containerInfo, isViewTransitionEligible = current2.nodeType, 9 === isViewTransitionEligible)
+                clearContainerSparingly(current2);
               else if (1 === isViewTransitionEligible)
-                switch (current.nodeName) {
+                switch (current2.nodeName) {
                   case "HEAD":
                   case "HTML":
                   case "BODY":
-                    clearContainerSparingly(current);
+                    clearContainerSparingly(current2);
                     break;
                   default:
-                    current.textContent = "";
+                    current2.textContent = "";
                 }
             }
             break;
@@ -8175,30 +8175,30 @@ var require_react_dom_client_production = __commonJS({
           case 17:
             break;
           case 30:
-            isViewTransitionEligible && null !== current && (isViewTransitionEligible = getViewTransitionName(
-              current.memoizedProps,
-              current.stateNode
+            isViewTransitionEligible && null !== current2 && (isViewTransitionEligible = getViewTransitionName(
+              current2.memoizedProps,
+              current2.stateNode
             ), flags = fiber.memoizedProps, flags = getViewTransitionClassName(flags.default, flags.update), "none" !== flags && applyViewTransitionToHostInstances(
-              current,
+              current2,
               isViewTransitionEligible,
               flags,
-              current.memoizedState = [],
+              current2.memoizedState = [],
               true
             ));
             break;
           default:
             if (0 !== (flags & 1024)) throw Error(formatProdErrorMessage(163));
         }
-        current = fiber.sibling;
-        if (null !== current) {
-          current.return = fiber.return;
-          nextEffect = current;
+        current2 = fiber.sibling;
+        if (null !== current2) {
+          current2.return = fiber.return;
+          nextEffect = current2;
           break;
         }
         nextEffect = fiber.return;
       }
     }
-    function commitLayoutEffectOnFiber(finishedRoot, current, finishedWork) {
+    function commitLayoutEffectOnFiber(finishedRoot, current2, finishedWork) {
       var flags = finishedWork.flags;
       switch (finishedWork.tag) {
         case 0:
@@ -8210,7 +8210,7 @@ var require_react_dom_client_production = __commonJS({
         case 1:
           recursivelyTraverseLayoutEffects(finishedRoot, finishedWork);
           if (flags & 4)
-            if (finishedRoot = finishedWork.stateNode, null === current)
+            if (finishedRoot = finishedWork.stateNode, null === current2)
               try {
                 finishedRoot.componentDidMount();
               } catch (error) {
@@ -8219,13 +8219,13 @@ var require_react_dom_client_production = __commonJS({
             else {
               var prevProps = resolveClassComponentProps(
                 finishedWork.type,
-                current.memoizedProps
+                current2.memoizedProps
               );
-              current = current.memoizedState;
+              current2 = current2.memoizedState;
               try {
                 finishedRoot.componentDidUpdate(
                   prevProps,
-                  current,
+                  current2,
                   finishedRoot.__reactInternalSnapshotBeforeUpdate
                 );
               } catch (error$146) {
@@ -8242,29 +8242,29 @@ var require_react_dom_client_production = __commonJS({
         case 3:
           recursivelyTraverseLayoutEffects(finishedRoot, finishedWork);
           if (flags & 64 && (finishedRoot = finishedWork.updateQueue, null !== finishedRoot)) {
-            current = null;
+            current2 = null;
             if (null !== finishedWork.child)
               switch (finishedWork.child.tag) {
                 case 27:
                 case 5:
-                  current = finishedWork.child.stateNode;
+                  current2 = finishedWork.child.stateNode;
                   break;
                 case 1:
-                  current = finishedWork.child.stateNode;
+                  current2 = finishedWork.child.stateNode;
               }
             try {
-              commitCallbacks(finishedRoot, current);
+              commitCallbacks(finishedRoot, current2);
             } catch (error) {
               captureCommitPhaseError(finishedWork, finishedWork.return, error);
             }
           }
           break;
         case 27:
-          null === current && flags & 4 && commitHostSingletonAcquisition(finishedWork);
+          null === current2 && flags & 4 && commitHostSingletonAcquisition(finishedWork);
         case 26:
         case 5:
           recursivelyTraverseLayoutEffects(finishedRoot, finishedWork);
-          null === current && flags & 4 && commitHostMount(finishedWork);
+          null === current2 && flags & 4 && commitHostMount(finishedWork);
           flags & 512 && safelyAttachRef(finishedWork, finishedWork.return);
           break;
         case 12:
@@ -8285,8 +8285,8 @@ var require_react_dom_client_production = __commonJS({
         case 22:
           flags = null !== finishedWork.memoizedState || offscreenSubtreeIsHidden;
           if (!flags) {
-            var newOffscreenSubtreeWasHidden = null !== current && null !== current.memoizedState || offscreenSubtreeWasHidden;
-            current = offscreenSubtreeIsHidden;
+            var newOffscreenSubtreeWasHidden = null !== current2 && null !== current2.memoizedState || offscreenSubtreeWasHidden;
+            current2 = offscreenSubtreeIsHidden;
             prevProps = offscreenSubtreeWasHidden;
             offscreenSubtreeIsHidden = flags;
             (offscreenSubtreeWasHidden = newOffscreenSubtreeWasHidden) && !prevProps ? (flags = 2, 0 !== (finishedWork.subtreeFlags & 8772) && (flags |= 1), recursivelyTraverseReappearLayoutEffects(
@@ -8294,7 +8294,7 @@ var require_react_dom_client_production = __commonJS({
               finishedWork,
               flags
             )) : recursivelyTraverseLayoutEffects(finishedRoot, finishedWork);
-            offscreenSubtreeIsHidden = current;
+            offscreenSubtreeIsHidden = current2;
             offscreenSubtreeWasHidden = prevProps;
           }
           break;
@@ -8629,15 +8629,15 @@ var require_react_dom_client_production = __commonJS({
     }
     var currentHoistableRoot = null;
     function commitMutationEffectsOnFiber(finishedWork, root2, lanes) {
-      var current = finishedWork.alternate, flags = finishedWork.flags;
+      var current2 = finishedWork.alternate, flags = finishedWork.flags;
       switch (finishedWork.tag) {
         case 0:
         case 11:
         case 14:
         case 15:
-          if (flags & 4 && (current = finishedWork.updateQueue, current = null !== current ? current.events : null, null !== current))
-            for (var ii = 0; ii < current.length; ii++) {
-              var _eventPayloads$ii2 = current[ii];
+          if (flags & 4 && (current2 = finishedWork.updateQueue, current2 = null !== current2 ? current2.events : null, null !== current2))
+            for (var ii = 0; ii < current2.length; ii++) {
+              var _eventPayloads$ii2 = current2[ii];
               _eventPayloads$ii2.ref.impl = _eventPayloads$ii2.nextImpl;
             }
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
@@ -8647,16 +8647,16 @@ var require_react_dom_client_production = __commonJS({
         case 1:
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           commitReconciliationEffects(finishedWork);
-          flags & 512 && (offscreenSubtreeWasHidden || null === current || safelyDetachRef(current, current.return));
+          flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
           flags & 64 && offscreenSubtreeIsHidden && (finishedWork = finishedWork.updateQueue, null !== finishedWork && (root2 = finishedWork.callbacks, null !== root2 && (lanes = finishedWork.shared.hiddenCallbacks, finishedWork.shared.hiddenCallbacks = null === lanes ? root2 : lanes.concat(root2))));
           break;
         case 26:
           ii = currentHoistableRoot;
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           commitReconciliationEffects(finishedWork);
-          flags & 512 && (offscreenSubtreeWasHidden || null === current || safelyDetachRef(current, current.return));
+          flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
           if (flags & 4)
-            if (flags = null !== current ? current.memoizedState : null, lanes = finishedWork.memoizedState, null === current)
+            if (flags = null !== current2 ? current2.memoizedState : null, lanes = finishedWork.memoizedState, null === current2)
               if (null === lanes)
                 if (null === finishedWork.stateNode)
                   if (offscreenSubtreeIsHidden)
@@ -8673,16 +8673,16 @@ var require_react_dom_client_production = __commonJS({
                       flags = ii.ownerDocument || ii;
                       b: switch (root2) {
                         case "title":
-                          current = flags.getElementsByTagName("title")[0];
-                          if (!current || current[internalHoistableMarker] || current[internalInstanceKey] || "http://www.w3.org/2000/svg" === current.namespaceURI || current.hasAttribute("itemprop"))
-                            current = flags.createElement(root2), flags.head.insertBefore(
-                              current,
+                          current2 = flags.getElementsByTagName("title")[0];
+                          if (!current2 || current2[internalHoistableMarker] || current2[internalInstanceKey] || "http://www.w3.org/2000/svg" === current2.namespaceURI || current2.hasAttribute("itemprop"))
+                            current2 = flags.createElement(root2), flags.head.insertBefore(
+                              current2,
                               flags.querySelector("head > title")
                             );
-                          setInitialProperties(current, root2, lanes);
-                          current[internalInstanceKey] = finishedWork;
-                          markNodeAsHoistable(current);
-                          root2 = current;
+                          setInitialProperties(current2, root2, lanes);
+                          current2[internalInstanceKey] = finishedWork;
+                          markNodeAsHoistable(current2);
+                          root2 = current2;
                           break a;
                         case "link":
                           if (ii = getHydratableHoistableCache(
@@ -8691,14 +8691,14 @@ var require_react_dom_client_production = __commonJS({
                             flags
                           ).get(root2 + (lanes.href || ""))) {
                             for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii.length; _eventPayloads$ii2++)
-                              if (current = ii[_eventPayloads$ii2], current.getAttribute("href") === (null == lanes.href || "" === lanes.href ? null : lanes.href) && current.getAttribute("rel") === (null == lanes.rel ? null : lanes.rel) && current.getAttribute("title") === (null == lanes.title ? null : lanes.title) && current.getAttribute("crossorigin") === (null == lanes.crossOrigin ? null : lanes.crossOrigin)) {
+                              if (current2 = ii[_eventPayloads$ii2], current2.getAttribute("href") === (null == lanes.href || "" === lanes.href ? null : lanes.href) && current2.getAttribute("rel") === (null == lanes.rel ? null : lanes.rel) && current2.getAttribute("title") === (null == lanes.title ? null : lanes.title) && current2.getAttribute("crossorigin") === (null == lanes.crossOrigin ? null : lanes.crossOrigin)) {
                                 ii.splice(_eventPayloads$ii2, 1);
                                 break b;
                               }
                           }
-                          current = flags.createElement(root2);
-                          setInitialProperties(current, root2, lanes);
-                          flags.head.appendChild(current);
+                          current2 = flags.createElement(root2);
+                          setInitialProperties(current2, root2, lanes);
+                          flags.head.appendChild(current2);
                           break;
                         case "meta":
                           if (ii = getHydratableHoistableCache(
@@ -8707,21 +8707,21 @@ var require_react_dom_client_production = __commonJS({
                             flags
                           ).get(root2 + (lanes.content || ""))) {
                             for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii.length; _eventPayloads$ii2++)
-                              if (current = ii[_eventPayloads$ii2], current.getAttribute("content") === (null == lanes.content ? null : "" + lanes.content) && current.getAttribute("name") === (null == lanes.name ? null : lanes.name) && current.getAttribute("property") === (null == lanes.property ? null : lanes.property) && current.getAttribute("http-equiv") === (null == lanes.httpEquiv ? null : lanes.httpEquiv) && current.getAttribute("charset") === (null == lanes.charSet ? null : lanes.charSet)) {
+                              if (current2 = ii[_eventPayloads$ii2], current2.getAttribute("content") === (null == lanes.content ? null : "" + lanes.content) && current2.getAttribute("name") === (null == lanes.name ? null : lanes.name) && current2.getAttribute("property") === (null == lanes.property ? null : lanes.property) && current2.getAttribute("http-equiv") === (null == lanes.httpEquiv ? null : lanes.httpEquiv) && current2.getAttribute("charset") === (null == lanes.charSet ? null : lanes.charSet)) {
                                 ii.splice(_eventPayloads$ii2, 1);
                                 break b;
                               }
                           }
-                          current = flags.createElement(root2);
-                          setInitialProperties(current, root2, lanes);
-                          flags.head.appendChild(current);
+                          current2 = flags.createElement(root2);
+                          setInitialProperties(current2, root2, lanes);
+                          flags.head.appendChild(current2);
                           break;
                         default:
                           throw Error(formatProdErrorMessage(468, root2));
                       }
-                      current[internalInstanceKey] = finishedWork;
-                      markNodeAsHoistable(current);
-                      root2 = current;
+                      current2[internalInstanceKey] = finishedWork;
+                      markNodeAsHoistable(current2);
+                      root2 = current2;
                     }
                     finishedWork.stateNode = root2;
                   }
@@ -8734,20 +8734,20 @@ var require_react_dom_client_production = __commonJS({
                   finishedWork.memoizedProps
                 );
             else
-              flags !== lanes ? (null === flags ? (root2 = current.stateNode, null === root2 || offscreenSubtreeWasHidden || root2.parentNode.removeChild(root2)) : flags.count--, null === lanes ? offscreenSubtreeIsHidden || mountHoistable(ii, finishedWork.type, finishedWork.stateNode) : acquireResource(ii, lanes, finishedWork.memoizedProps)) : null === lanes && null !== finishedWork.stateNode && commitHostUpdate(
+              flags !== lanes ? (null === flags ? (root2 = current2.stateNode, null === root2 || offscreenSubtreeWasHidden || root2.parentNode.removeChild(root2)) : flags.count--, null === lanes ? offscreenSubtreeIsHidden || mountHoistable(ii, finishedWork.type, finishedWork.stateNode) : acquireResource(ii, lanes, finishedWork.memoizedProps)) : null === lanes && null !== finishedWork.stateNode && commitHostUpdate(
                 finishedWork,
                 finishedWork.memoizedProps,
-                current.memoizedProps
+                current2.memoizedProps
               );
           break;
         case 27:
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           commitReconciliationEffects(finishedWork);
-          flags & 512 && (offscreenSubtreeWasHidden || null === current || safelyDetachRef(current, current.return));
-          null !== current && flags & 4 && commitHostUpdate(
+          flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
+          null !== current2 && flags & 4 && commitHostUpdate(
             finishedWork,
             finishedWork.memoizedProps,
-            current.memoizedProps
+            current2.memoizedProps
           );
           break;
         case 5:
@@ -8756,7 +8756,7 @@ var require_react_dom_client_production = __commonJS({
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           offscreenDirectParentIsHidden = ii;
           commitReconciliationEffects(finishedWork);
-          flags & 512 && (offscreenSubtreeWasHidden || null === current || safelyDetachRef(current, current.return));
+          flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
           if (finishedWork.flags & 32) {
             root2 = finishedWork.stateNode;
             try {
@@ -8768,7 +8768,7 @@ var require_react_dom_client_production = __commonJS({
           flags & 4 && null != finishedWork.stateNode && (root2 = finishedWork.memoizedProps, commitHostUpdate(
             finishedWork,
             root2,
-            null !== current ? current.memoizedProps : root2
+            null !== current2 ? current2.memoizedProps : root2
           ));
           flags & 1024 && (needsFormReset = true);
           break;
@@ -8795,7 +8795,7 @@ var require_react_dom_client_production = __commonJS({
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           currentHoistableRoot = ii;
           commitReconciliationEffects(finishedWork);
-          if (flags & 4 && null !== current && current.memoizedState.isDehydrated)
+          if (flags & 4 && null !== current2 && current2.memoizedState.isDehydrated)
             try {
               retryIfBlockedOn(root2.containerInfo);
             } catch (error) {
@@ -8807,7 +8807,7 @@ var require_react_dom_client_production = __commonJS({
         case 4:
           flags = offscreenDirectParentIsHidden;
           offscreenDirectParentIsHidden = offscreenSubtreeIsHidden;
-          current = pushMutationContext();
+          current2 = pushMutationContext();
           ii = currentHoistableRoot;
           currentHoistableRoot = getHoistableRoot(
             finishedWork.stateNode.containerInfo
@@ -8816,7 +8816,7 @@ var require_react_dom_client_production = __commonJS({
           commitReconciliationEffects(finishedWork);
           currentHoistableRoot = ii;
           viewTransitionMutationContext && inUpdateViewTransition && (rootViewTransitionAffected = true);
-          viewTransitionMutationContext = current;
+          viewTransitionMutationContext = current2;
           offscreenDirectParentIsHidden = flags;
           break;
         case 12:
@@ -8831,12 +8831,12 @@ var require_react_dom_client_production = __commonJS({
         case 13:
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           commitReconciliationEffects(finishedWork);
-          finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current && null !== current.memoizedState) && (globalMostRecentFallbackTime = now4());
+          finishedWork.child.flags & 8192 && null !== finishedWork.memoizedState !== (null !== current2 && null !== current2.memoizedState) && (globalMostRecentFallbackTime = now4());
           flags & 4 && (root2 = finishedWork.updateQueue, null !== root2 && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root2)));
           break;
         case 22:
           ii = null !== finishedWork.memoizedState;
-          _eventPayloads$ii2 = null !== current && null !== current.memoizedState;
+          _eventPayloads$ii2 = null !== current2 && null !== current2.memoizedState;
           var prevOffscreenSubtreeIsHidden = offscreenSubtreeIsHidden, prevOffscreenSubtreeWasHidden = offscreenSubtreeWasHidden, prevOffscreenDirectParentIsHidden$166 = offscreenDirectParentIsHidden;
           offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden || ii;
           offscreenDirectParentIsHidden = prevOffscreenDirectParentIsHidden$166 || ii;
@@ -8846,7 +8846,7 @@ var require_react_dom_client_production = __commonJS({
           offscreenDirectParentIsHidden = prevOffscreenDirectParentIsHidden$166;
           offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden;
           commitReconciliationEffects(finishedWork);
-          flags & 8192 && (root2 = finishedWork.stateNode, root2._visibility = ii ? root2._visibility & -2 : root2._visibility | 1, !ii || null === current || _eventPayloads$ii2 || offscreenSubtreeIsHidden || offscreenSubtreeWasHidden || (root2 = _eventPayloads$ii2 || offscreenSubtreeWasHidden, lanes = offscreenSubtreeIsHidden, current = offscreenSubtreeWasHidden, offscreenSubtreeIsHidden = ii || offscreenSubtreeIsHidden, offscreenSubtreeWasHidden = root2, recursivelyTraverseDisappearLayoutEffects(finishedWork, 2), offscreenSubtreeIsHidden = lanes, offscreenSubtreeWasHidden = current), !ii && offscreenDirectParentIsHidden || hideOrUnhideAllChildren(finishedWork, ii));
+          flags & 8192 && (root2 = finishedWork.stateNode, root2._visibility = ii ? root2._visibility & -2 : root2._visibility | 1, !ii || null === current2 || _eventPayloads$ii2 || offscreenSubtreeIsHidden || offscreenSubtreeWasHidden || (root2 = _eventPayloads$ii2 || offscreenSubtreeWasHidden, lanes = offscreenSubtreeIsHidden, current2 = offscreenSubtreeWasHidden, offscreenSubtreeIsHidden = ii || offscreenSubtreeIsHidden, offscreenSubtreeWasHidden = root2, recursivelyTraverseDisappearLayoutEffects(finishedWork, 2), offscreenSubtreeIsHidden = lanes, offscreenSubtreeWasHidden = current2), !ii && offscreenDirectParentIsHidden || hideOrUnhideAllChildren(finishedWork, ii));
           flags & 4 && (root2 = finishedWork.updateQueue, null !== root2 && (lanes = root2.retryQueue, null !== lanes && (root2.retryQueue = null, attachSuspenseRetryListeners(finishedWork, lanes))));
           break;
         case 19:
@@ -8855,7 +8855,7 @@ var require_react_dom_client_production = __commonJS({
           flags & 4 && (root2 = finishedWork.updateQueue, null !== root2 && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root2)));
           break;
         case 30:
-          flags & 512 && (offscreenSubtreeWasHidden || null === current || safelyDetachRef(current, current.return));
+          flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return));
           flags = pushMutationContext();
           ii = inUpdateViewTransition;
           _eventPayloads$ii2 = (lanes & 335544064) === lanes;
@@ -8866,14 +8866,14 @@ var require_react_dom_client_production = __commonJS({
           );
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes);
           commitReconciliationEffects(finishedWork);
-          _eventPayloads$ii2 && null !== current && viewTransitionMutationContext && (finishedWork.flags |= 4);
+          _eventPayloads$ii2 && null !== current2 && viewTransitionMutationContext && (finishedWork.flags |= 4);
           inUpdateViewTransition = ii;
           viewTransitionMutationContext = flags;
           break;
         case 21:
           break;
         case 7:
-          flags & 512 && (offscreenSubtreeWasHidden || null === current || safelyDetachRef(current, current.return)), current && null !== current.stateNode && (current.stateNode._fragmentFiber = finishedWork);
+          flags & 512 && (offscreenSubtreeWasHidden || null === current2 || safelyDetachRef(current2, current2.return)), current2 && null !== current2.stateNode && (current2.stateNode._fragmentFiber = finishedWork);
         default:
           recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork);
       }
@@ -8957,8 +8957,8 @@ var require_react_dom_client_production = __commonJS({
       else measureNestedViewTransitions(parentFiber, false);
     }
     function commitAfterMutationEffectsOnFiber(finishedWork, root2) {
-      var current = finishedWork.alternate;
-      if (null === current) commitEnterViewTransitions(finishedWork, false);
+      var current2 = finishedWork.alternate;
+      if (null === current2) commitEnterViewTransitions(finishedWork, false);
       else
         switch (finishedWork.tag) {
           case 3:
@@ -8969,11 +8969,11 @@ var require_react_dom_client_production = __commonJS({
               finishedWork = viewTransitionCancelableChildren;
               if (null !== finishedWork)
                 for (var i = 0; i < finishedWork.length; i += 3) {
-                  current = finishedWork[i];
+                  current2 = finishedWork[i];
                   var oldName = finishedWork[i + 1];
-                  restoreViewTransitionName(current, finishedWork[i + 2]);
-                  current = current.ownerDocument.documentElement;
-                  null !== current && current.animate(
+                  restoreViewTransitionName(current2, finishedWork[i + 2]);
+                  current2 = current2.ownerDocument.documentElement;
+                  null !== current2 && current2.animate(
                     { opacity: [0, 0], pointerEvents: ["none", "none"] },
                     {
                       duration: 0,
@@ -9014,7 +9014,7 @@ var require_react_dom_client_production = __commonJS({
             viewTransitionContextChanged = i;
             break;
           case 22:
-            null === finishedWork.memoizedState && (null !== current.memoizedState ? commitEnterViewTransitions(finishedWork, false) : recursivelyTraverseAfterMutationEffects(root2, finishedWork));
+            null === finishedWork.memoizedState && (null !== current2.memoizedState ? commitEnterViewTransitions(finishedWork, false) : recursivelyTraverseAfterMutationEffects(root2, finishedWork));
             break;
           case 30:
             i = viewTransitionContextChanged;
@@ -9024,11 +9024,11 @@ var require_react_dom_client_production = __commonJS({
             viewTransitionContextChanged && (finishedWork.flags |= 4);
             var props2 = finishedWork.memoizedProps, state4 = finishedWork.stateNode;
             root2 = getViewTransitionName(props2, state4);
-            state4 = getViewTransitionName(current.memoizedProps, state4);
+            state4 = getViewTransitionName(current2.memoizedProps, state4);
             var className = getViewTransitionClassName(props2.default, props2.update);
-            "none" === className ? root2 = false : (props2 = current.memoizedState, current.memoizedState = null, current = finishedWork.child, viewTransitionHostInstanceIdx = 0, root2 = measureViewTransitionHostInstancesRecursive(
+            "none" === className ? root2 = false : (props2 = current2.memoizedState, current2.memoizedState = null, current2 = finishedWork.child, viewTransitionHostInstanceIdx = 0, root2 = measureViewTransitionHostInstancesRecursive(
               finishedWork,
-              current,
+              current2,
               root2,
               state4,
               className,
@@ -9130,7 +9130,7 @@ var require_react_dom_client_production = __commonJS({
     function recursivelyTraverseReappearLayoutEffects(finishedRoot$jscomp$0, parentFiber, layoutEffectTraversalFlags) {
       layoutEffectTraversalFlags = 0 !== (parentFiber.subtreeFlags & 8772) ? layoutEffectTraversalFlags : layoutEffectTraversalFlags & -2;
       for (parentFiber = parentFiber.child; null !== parentFiber; ) {
-        var current = parentFiber.alternate, finishedRoot = finishedRoot$jscomp$0, finishedWork = parentFiber, flags = finishedWork.flags, includeWorkInProgressEffects = 0 !== (layoutEffectTraversalFlags & 1);
+        var current2 = parentFiber.alternate, finishedRoot = finishedRoot$jscomp$0, finishedWork = parentFiber, flags = finishedWork.flags, includeWorkInProgressEffects = 0 !== (layoutEffectTraversalFlags & 1);
         switch (finishedWork.tag) {
           case 0:
           case 11:
@@ -9148,25 +9148,25 @@ var require_react_dom_client_production = __commonJS({
               finishedWork,
               layoutEffectTraversalFlags
             );
-            current = finishedWork;
-            finishedRoot = current.stateNode;
+            current2 = finishedWork;
+            finishedRoot = current2.stateNode;
             if ("function" === typeof finishedRoot.componentDidMount)
               try {
                 finishedRoot.componentDidMount();
               } catch (error) {
-                captureCommitPhaseError(current, current.return, error);
+                captureCommitPhaseError(current2, current2.return, error);
               }
-            current = finishedWork;
-            finishedRoot = current.updateQueue;
+            current2 = finishedWork;
+            finishedRoot = current2.updateQueue;
             if (null !== finishedRoot) {
-              var instance = current.stateNode;
+              var instance = current2.stateNode;
               try {
                 var hiddenCallbacks = finishedRoot.shared.hiddenCallbacks;
                 if (null !== hiddenCallbacks)
                   for (finishedRoot.shared.hiddenCallbacks = null, finishedRoot = 0; finishedRoot < hiddenCallbacks.length; finishedRoot++)
                     callCallback(hiddenCallbacks[finishedRoot], instance);
               } catch (error) {
-                captureCommitPhaseError(current, current.return, error);
+                captureCommitPhaseError(current2, current2.return, error);
               }
             }
             includeWorkInProgressEffects && flags & 64 && commitClassCallbacks(finishedWork);
@@ -9181,7 +9181,7 @@ var require_react_dom_client_production = __commonJS({
               finishedWork,
               layoutEffectTraversalFlags
             );
-            includeWorkInProgressEffects && null === current && flags & 4 && commitHostMount(finishedWork);
+            includeWorkInProgressEffects && null === current2 && flags & 4 && commitHostMount(finishedWork);
             safelyAttachRef(finishedWork, finishedWork.return);
             break;
           case 6:
@@ -9199,7 +9199,7 @@ var require_react_dom_client_production = __commonJS({
               finishedWork,
               layoutEffectTraversalFlags
             );
-            includeWorkInProgressEffects && null === current && flags & 4 && commitHostMount(finishedWork);
+            includeWorkInProgressEffects && null === current2 && flags & 4 && commitHostMount(finishedWork);
             safelyAttachRef(finishedWork, finishedWork.return);
             break;
           case 12:
@@ -9253,18 +9253,18 @@ var require_react_dom_client_production = __commonJS({
         parentFiber = parentFiber.sibling;
       }
     }
-    function commitOffscreenPassiveMountEffects(current, finishedWork) {
+    function commitOffscreenPassiveMountEffects(current2, finishedWork) {
       var previousCache = null;
-      null !== current && null !== current.memoizedState && null !== current.memoizedState.cachePool && (previousCache = current.memoizedState.cachePool.pool);
-      current = null;
-      null !== finishedWork.memoizedState && null !== finishedWork.memoizedState.cachePool && (current = finishedWork.memoizedState.cachePool.pool);
-      current !== previousCache && (null != current && current.refCount++, null != previousCache && releaseCache(previousCache));
+      null !== current2 && null !== current2.memoizedState && null !== current2.memoizedState.cachePool && (previousCache = current2.memoizedState.cachePool.pool);
+      current2 = null;
+      null !== finishedWork.memoizedState && null !== finishedWork.memoizedState.cachePool && (current2 = finishedWork.memoizedState.cachePool.pool);
+      current2 !== previousCache && (null != current2 && current2.refCount++, null != previousCache && releaseCache(previousCache));
     }
-    function commitCachePassiveMountEffect(current, finishedWork) {
-      current = null;
-      null !== finishedWork.alternate && (current = finishedWork.alternate.memoizedState.cache);
+    function commitCachePassiveMountEffect(current2, finishedWork) {
+      current2 = null;
+      null !== finishedWork.alternate && (current2 = finishedWork.alternate.memoizedState.cache);
       finishedWork = finishedWork.memoizedState.cache;
-      finishedWork !== current && (finishedWork.refCount++, null != current && releaseCache(current));
+      finishedWork !== current2 && (finishedWork.refCount++, null != current2 && releaseCache(current2));
     }
     function recursivelyTraversePassiveMountEffects(root2, parentFiber, committedLanes, committedTransitions) {
       var isViewTransitionEligible = (committedLanes & 335544064) === committedLanes;
@@ -10253,12 +10253,12 @@ var require_react_dom_client_production = __commonJS({
     }
     function replaySuspendedUnitOfWork(unitOfWork) {
       var next = unitOfWork;
-      var current = next.alternate;
+      var current2 = next.alternate;
       switch (next.tag) {
         case 15:
         case 0:
           next = replayFunctionComponent(
-            current,
+            current2,
             next,
             next.pendingProps,
             next.type,
@@ -10268,7 +10268,7 @@ var require_react_dom_client_production = __commonJS({
           break;
         case 11:
           next = replayFunctionComponent(
-            current,
+            current2,
             next,
             next.pendingProps,
             next.type.render,
@@ -10281,7 +10281,7 @@ var require_react_dom_client_production = __commonJS({
           var fiber = next;
           fiber === hydrationParentFiber && (isHydrating ? (popToNextHostParent(fiber), 5 === fiber.tag && null != fiber.stateNode && (nextHydratableInstance = fiber.stateNode)) : (popToNextHostParent(fiber), isHydrating = true));
         default:
-          unwindInterruptedWork(current, next), next = workInProgress = resetWorkInProgress(next, entangledRenderLanes), next = beginWork(current, next, entangledRenderLanes);
+          unwindInterruptedWork(current2, next), next = workInProgress = resetWorkInProgress(next, entangledRenderLanes), next = beginWork(current2, next, entangledRenderLanes);
       }
       unitOfWork.memoizedProps = unitOfWork.pendingProps;
       null === next ? completeUnitOfWork(unitOfWork) : workInProgress = next;
@@ -11397,15 +11397,15 @@ var require_react_dom_client_production = __commonJS({
       };
     }
     function accumulateTwoPhaseListeners(targetFiber, reactName) {
-      for (var captureName = reactName + "Capture", listeners2 = []; null !== targetFiber; ) {
+      for (var captureName = reactName + "Capture", listeners3 = []; null !== targetFiber; ) {
         var _instance2 = targetFiber, stateNode = _instance2.stateNode;
         _instance2 = _instance2.tag;
-        5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === stateNode || (_instance2 = getListener(targetFiber, captureName), null != _instance2 && listeners2.unshift(
+        5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === stateNode || (_instance2 = getListener(targetFiber, captureName), null != _instance2 && listeners3.unshift(
           createDispatchListener(targetFiber, _instance2, stateNode)
-        ), _instance2 = getListener(targetFiber, reactName), null != _instance2 && listeners2.push(
+        ), _instance2 = getListener(targetFiber, reactName), null != _instance2 && listeners3.push(
           createDispatchListener(targetFiber, _instance2, stateNode)
         ));
-        if (3 === targetFiber.tag) return listeners2;
+        if (3 === targetFiber.tag) return listeners3;
         targetFiber = targetFiber.return;
       }
       return [];
@@ -11418,18 +11418,18 @@ var require_react_dom_client_production = __commonJS({
       return inst ? inst : null;
     }
     function accumulateEnterLeaveListenersForEvent(dispatchQueue, event, target, common, inCapturePhase) {
-      for (var registrationName = event._reactName, listeners2 = []; null !== target && target !== common; ) {
+      for (var registrationName = event._reactName, listeners3 = []; null !== target && target !== common; ) {
         var _instance3 = target, alternate = _instance3.alternate, stateNode = _instance3.stateNode;
         _instance3 = _instance3.tag;
         if (null !== alternate && alternate === common) break;
-        5 !== _instance3 && 26 !== _instance3 && 27 !== _instance3 || null === stateNode || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target, registrationName), null != stateNode && listeners2.unshift(
+        5 !== _instance3 && 26 !== _instance3 && 27 !== _instance3 || null === stateNode || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target, registrationName), null != stateNode && listeners3.unshift(
           createDispatchListener(target, stateNode, alternate)
-        )) : inCapturePhase || (stateNode = getListener(target, registrationName), null != stateNode && listeners2.push(
+        )) : inCapturePhase || (stateNode = getListener(target, registrationName), null != stateNode && listeners3.push(
           createDispatchListener(target, stateNode, alternate)
         )));
         target = target.return;
       }
-      0 !== listeners2.length && dispatchQueue.push({ event, listeners: listeners2 });
+      0 !== listeners3.length && dispatchQueue.push({ event, listeners: listeners3 });
     }
     var NORMALIZE_NEWLINES_REGEX = /\r\n?/g;
     var NORMALIZE_NULL_AND_REPLACEMENT_REGEX = /\u0000|\uFFFD/g;
@@ -12578,8 +12578,8 @@ var require_react_dom_client_production = __commonJS({
       if (null != optionsOrUseCapture && "boolean" !== typeof optionsOrUseCapture && (signal = optionsOrUseCapture.signal || null, null !== signal && signal.aborted))
         return;
       null === this._eventListeners && (this._eventListeners = []);
-      var listeners2 = this._eventListeners;
-      if (-1 === indexOfEventListener(listeners2, type, listener, optionsOrUseCapture)) {
+      var listeners3 = this._eventListeners;
+      if (-1 === indexOfEventListener(listeners3, type, listener, optionsOrUseCapture)) {
         var fragmentInstance = this, attachedListener = listener;
         null != optionsOrUseCapture && "boolean" !== typeof optionsOrUseCapture && true === optionsOrUseCapture.once && (attachedListener = function(event) {
           fragmentInstance.removeEventListener(
@@ -12596,7 +12596,7 @@ var require_react_dom_client_production = __commonJS({
           optionsOrUseCapture
         ), signal.addEventListener("abort", cleanup, { once: true }), cleanup = signal.removeEventListener.bind(signal, "abort", cleanup));
         signal = getAttachOptions(optionsOrUseCapture);
-        listeners2.push({
+        listeners3.push({
           type,
           listener,
           optionsOrUseCapture,
@@ -12612,7 +12612,7 @@ var require_react_dom_client_production = __commonJS({
           signal
         );
       }
-      this._eventListeners = listeners2;
+      this._eventListeners = listeners3;
     };
     function addEventListenerToChild(child, type, listener, optionsOrUseCapture) {
       getInstanceFromHostFiber(child).addEventListener(
@@ -12623,14 +12623,14 @@ var require_react_dom_client_production = __commonJS({
       return false;
     }
     FragmentInstance.prototype.removeEventListener = function(type, listener, optionsOrUseCapture) {
-      var listeners2 = this._eventListeners;
-      if (null !== listeners2 && (listener = indexOfEventListener(
-        listeners2,
+      var listeners3 = this._eventListeners;
+      if (null !== listeners3 && (listener = indexOfEventListener(
+        listeners3,
         type,
         listener,
         optionsOrUseCapture
       ), -1 !== listener)) {
-        var _listeners$index = listeners2[listener];
+        var _listeners$index = listeners3[listener];
         optionsOrUseCapture = _listeners$index.attachedListener;
         var cleanup = _listeners$index.cleanup;
         _listeners$index = getAttachOptions(_listeners$index.optionsOrUseCapture);
@@ -12642,7 +12642,7 @@ var require_react_dom_client_production = __commonJS({
           optionsOrUseCapture,
           _listeners$index
         );
-        listeners2.splice(listener, 1);
+        listeners3.splice(listener, 1);
         null !== cleanup && cleanup();
       }
     };
@@ -14394,8 +14394,8 @@ var require_react_dom_client_production = __commonJS({
     ReactDOMHydrationRoot.prototype.render = ReactDOMRoot.prototype.render = function(children) {
       var root2 = this._internalRoot;
       if (null === root2) throw Error(formatProdErrorMessage(409));
-      var current = root2.current, lane = requestUpdateLane();
-      updateContainerImpl(current, lane, children, root2, null, null);
+      var current2 = root2.current, lane = requestUpdateLane();
+      updateContainerImpl(current2, lane, children, root2, null, null);
     };
     ReactDOMHydrationRoot.prototype.unmount = ReactDOMRoot.prototype.unmount = function() {
       var root2 = this._internalRoot;
@@ -15514,7 +15514,7 @@ function sharedWeakSet(name2, version) {
 }
 function createStore(initial) {
   let value = initial;
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
     get: () => value,
     set: (next) => {
@@ -15522,14 +15522,14 @@ function createStore(initial) {
         return;
       }
       value = next;
-      for (const listener of [...listeners2]) {
+      for (const listener of [...listeners3]) {
         listener();
       }
     },
     subscribe: (listener) => {
-      listeners2.add(listener);
+      listeners3.add(listener);
       return () => {
-        listeners2.delete(listener);
+        listeners3.delete(listener);
       };
     }
   };
@@ -15822,7 +15822,7 @@ function statusSourceToken(status) {
 function splitTopLevel(input) {
   const parts = [];
   let depth = 0;
-  let current = "";
+  let current2 = "";
   for (const ch of input) {
     if (ch === "(") {
       depth++;
@@ -15831,13 +15831,13 @@ function splitTopLevel(input) {
       depth--;
     }
     if (ch === "," && depth === 0) {
-      parts.push(current.trim());
-      current = "";
+      parts.push(current2.trim());
+      current2 = "";
       continue;
     }
-    current += ch;
+    current2 += ch;
   }
-  parts.push(current.trim());
+  parts.push(current2.trim());
   return parts;
 }
 function resolveToken(tokens, name2, mode, seen = /* @__PURE__ */ new Set()) {
@@ -17006,20 +17006,20 @@ var init_sharedContext = __esm({
 
 // node_modules/@astryxdesign/core/dist/theme/useTheme.js
 function createThemeSource(initial) {
-  let current = initial;
-  const listeners2 = /* @__PURE__ */ new Set();
+  let current2 = initial;
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
-    get: () => current,
+    get: () => current2,
     subscribe: (onChange) => {
-      listeners2.add(onChange);
-      return () => listeners2.delete(onChange);
+      listeners3.add(onChange);
+      return () => listeners3.delete(onChange);
     },
     set: (next) => {
-      if (next === current) {
+      if (next === current2) {
         return;
       }
-      current = next;
-      for (const onChange of listeners2) {
+      current2 = next;
+      for (const onChange of listeners3) {
         onChange();
       }
     }
@@ -22663,10 +22663,10 @@ var init_gestures = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js
-function blend(weight, current, previous) {
+function blend(weight, current2, previous) {
   return {
-    x: weight * current.x + (1 - weight) * previous.x,
-    y: weight * current.y + (1 - weight) * previous.y
+    x: weight * current2.x + (1 - weight) * previous.x,
+    y: weight * current2.y + (1 - weight) * previous.y
   };
 }
 function panVelocity(moved) {
@@ -22674,11 +22674,11 @@ function panVelocity(moved) {
   if (n < 2) {
     return ZERO;
   }
-  const current = pairVelocity(moved[n - 2], moved[n - 1]);
+  const current2 = pairVelocity(moved[n - 2], moved[n - 1]);
   if (n === 2) {
-    return current;
+    return current2;
   }
-  return blend(PAN_CURRENT_WEIGHT, current, pairVelocity(moved[n - 3], moved[n - 2]));
+  return blend(PAN_CURRENT_WEIGHT, current2, pairVelocity(moved[n - 3], moved[n - 2]));
 }
 function pairVelocity(start, end) {
   const dt = end.time - start.time;
@@ -22968,14 +22968,14 @@ function restore(next, saved) {
   if (effect != null) {
     restoreEffect(effect, saved);
   }
-  const current = next;
+  const current2 = next;
   for (const name2 of ["timeline", "rangeStart", "rangeEnd"]) {
-    if (name2 in saved.values && differs(saved.values[name2], current[name2])) {
+    if (name2 in saved.values && differs(saved.values[name2], current2[name2])) {
       write(next, name2, saved.values[name2]);
     }
   }
   for (const name2 of writableAccessors(next)) {
-    if (!ORDERED.has(name2) && name2 in saved.values && differs(saved.values[name2], current[name2])) {
+    if (!ORDERED.has(name2) && name2 in saved.values && differs(saved.values[name2], current2[name2])) {
       write(next, name2, saved.values[name2]);
     }
   }
@@ -23048,10 +23048,10 @@ function restoreAnimations(root, saved, survivors) {
   const after2 = root.getAnimations({
     subtree: true
   });
-  const current = new Set(after2);
+  const current2 = new Set(after2);
   const cancelled = [];
   for (const state4 of saved) {
-    if (current.has(state4.animation)) {
+    if (current2.has(state4.animation)) {
       continue;
     }
     if (isTransition(state4.animation)) {
@@ -24204,12 +24204,12 @@ function createMotionEngine(element, options = {}) {
   let unmountQueued = false;
   let lastDetached = null;
   const onLastDetached = (write2) => {
-    const current = target;
+    const current2 = target;
     target = target ?? lastDetached;
     try {
       write2();
     } finally {
-      target = current;
+      target = current2;
     }
   };
   let callGroup = null;
@@ -24878,11 +24878,11 @@ function createMotionEngine(element, options = {}) {
   };
   const remainingCurve = (animation) => {
     const timing2 = animation.effect?.getTiming?.();
-    const current = animation.currentTime;
-    if (timing2 == null || current == null) {
+    const current2 = animation.currentTime;
+    if (timing2 == null || current2 == null) {
       return animation.playState === "paused" ? Infinity : null;
     }
-    const left = Number(timing2.duration) - END_HOLD_MS - Number(current);
+    const left = Number(timing2.duration) - END_HOLD_MS - Number(current2);
     return animation.playState === "paused" ? Math.max(left, 1) : left;
   };
   const writePromotion = (element2) => {
@@ -25715,23 +25715,23 @@ function createMotionEngine(element, options = {}) {
     const changed = [];
     const owners2 = /* @__PURE__ */ new Set();
     for (const [property, entry] of entries) {
-      const current = segments.get(property);
-      if (!late || current == null || current.spring == null || current.isFade === true || isHeld(current)) {
+      const current2 = segments.get(property);
+      if (!late || current2 == null || current2.spring == null || current2.isFade === true || isHeld(current2)) {
         continue;
       }
       const screen = shownAt(entry, at);
-      const next = current.isAdditive === true && entry.segment != null ? additiveSegment(current.owner, property, at, current.target, current.spring, shifted(entry.segment, entry.offset)) : springFrom(current.owner, property, at, screen.value, current.handedVelocity ?? // From rest, the call's own start velocity.
-      (entry.segment == null ? current.speed(0) : screen.velocity), current.target, current.spring);
+      const next = current2.isAdditive === true && entry.segment != null ? additiveSegment(current2.owner, property, at, current2.target, current2.spring, shifted(entry.segment, entry.offset)) : springFrom(current2.owner, property, at, screen.value, current2.handedVelocity ?? // From rest, the call's own start velocity.
+      (entry.segment == null ? current2.speed(0) : screen.velocity), current2.target, current2.spring);
       if (next == null) {
         segments.delete(property);
-        resting[property] = current.target;
+        resting[property] = current2.target;
       } else {
-        segments.set(property, current.handedVelocity == null ? next : {
+        segments.set(property, current2.handedVelocity == null ? next : {
           ...next,
-          handedVelocity: current.handedVelocity
+          handedVelocity: current2.handedVelocity
         });
       }
-      owners2.add(current.owner);
+      owners2.add(current2.owner);
       changed.push(property);
     }
     const restarted = new Set(changed.map((property) => CHANNEL_OF[property]));
@@ -26114,12 +26114,12 @@ function createMotionEngine(element, options = {}) {
                 animation.cancel();
               }
               running.clear();
-              for (const timer of retireTimers.values()) {
-                clearTimeout(timer);
+              for (const timer2 of retireTimers.values()) {
+                clearTimeout(timer2);
               }
               retireTimers.clear();
-              for (const timer of retireLooks.values()) {
-                clearTimeout(timer);
+              for (const timer2 of retireLooks.values()) {
+                clearTimeout(timer2);
               }
               retireLooks.clear();
               retireFrames.clear();
@@ -26147,12 +26147,12 @@ function createMotionEngine(element, options = {}) {
         animation.cancel();
       }
       running.clear();
-      for (const timer of retireTimers.values()) {
-        clearTimeout(timer);
+      for (const timer2 of retireTimers.values()) {
+        clearTimeout(timer2);
       }
       retireTimers.clear();
-      for (const timer of retireLooks.values()) {
-        clearTimeout(timer);
+      for (const timer2 of retireLooks.values()) {
+        clearTimeout(timer2);
       }
       retireLooks.clear();
       retireFrames.clear();
@@ -26247,9 +26247,9 @@ function createMotionEngine(element, options = {}) {
             continue;
           }
           const handed = velocities[property];
-          const current = velocityAt(property, time);
-          const segment = springSegment(owner, property, time, targets2[property], transition.spring, handed ?? current);
-          const isHanded = handed != null && Math.abs(handed - current) > SAMPLE_TOLERANCE[property] * REST_FRAMES_PER_SECOND;
+          const current2 = velocityAt(property, time);
+          const segment = springSegment(owner, property, time, targets2[property], transition.spring, handed ?? current2);
+          const isHanded = handed != null && Math.abs(handed - current2) > SAMPLE_TOLERANCE[property] * REST_FRAMES_PER_SECOND;
           next[property] = segment != null && isHanded ? {
             ...segment,
             handedVelocity: handed
@@ -26690,13 +26690,13 @@ function createMotionEngine(element, options = {}) {
       stale.clear();
       forgetShown();
       heldForFrame.clear();
-      for (const timer of retireTimers.values()) {
-        clearTimeout(timer);
+      for (const timer2 of retireTimers.values()) {
+        clearTimeout(timer2);
       }
       retireTimers.clear();
       present(false);
-      for (const timer of retireLooks.values()) {
-        clearTimeout(timer);
+      for (const timer2 of retireLooks.values()) {
+        clearTimeout(timer2);
       }
       retireLooks.clear();
       retireFrames.clear();
@@ -27219,16 +27219,16 @@ function subscribeInput(view2, type, listener, {
       return;
     }
     isSubscribed = false;
-    const current = streams.get(view2)?.get(type);
-    if (current == null) {
+    const current2 = streams.get(view2)?.get(type);
+    if (current2 == null) {
       return;
     }
-    const index = current.subscribers.indexOf(subscriber);
+    const index = current2.subscribers.indexOf(subscriber);
     if (index !== -1) {
-      current.subscribers.splice(index, 1);
+      current2.subscribers.splice(index, 1);
     }
-    register(view2, type, current);
-    if (current.subscribers.length === 0) {
+    register(view2, type, current2);
+    if (current2.subscribers.length === 0) {
       streams.get(view2)?.delete(type);
       if (type === "pointerup" || type === "pointercancel") {
         downPresses.delete(view2);
@@ -27485,9 +27485,9 @@ function armClickGuard(doc, {
   }
   if (cancelsTouchEnd) {
     markTouchEndCancelled();
-    const listeners2 = [];
+    const listeners3 = [];
     const stopTouchEnd = () => {
-      for (const stop of listeners2.splice(0)) {
+      for (const stop of listeners3.splice(0)) {
         stop();
       }
     };
@@ -27509,14 +27509,14 @@ function armClickGuard(doc, {
         restartWindow();
       }
     };
-    listeners2.push(subscribeInput(view2, "touchend", onTouchEnd, {
+    listeners3.push(subscribeInput(view2, "touchend", onTouchEnd, {
       cancels: true
     }));
     if (touchTarget != null) {
       touchTarget.addEventListener("touchend", onTouchEnd, {
         passive: false
       });
-      listeners2.push(() => touchTarget.removeEventListener("touchend", onTouchEnd));
+      listeners3.push(() => touchTarget.removeEventListener("touchend", onTouchEnd));
     }
     guard.unsubscribers.push(stopTouchEnd);
   }
@@ -27646,14 +27646,14 @@ var init_layoutViewport = __esm({
 function travelled(gesture, x, y) {
   return Math.hypot(x - gesture.originX, y - gesture.originY) > PRESS_SLOP_PX;
 }
-function step2(gesture, phase, paint, timer) {
+function step2(gesture, phase, paint, timer2) {
   return {
     gesture: {
       ...gesture,
       phase
     },
     paint,
-    timer
+    timer: timer2
   };
 }
 function pressGestureStep(gesture, event) {
@@ -28063,12 +28063,12 @@ function refuseFocusReveal(doc, {
   }
   shared2.callers.add(onBlur2);
   return () => {
-    const current = focusTakeovers.get(doc);
-    if (current == null || !current.callers.delete(onBlur2)) {
+    const current2 = focusTakeovers.get(doc);
+    if (current2 == null || !current2.callers.delete(onBlur2)) {
       return;
     }
-    if (current.callers.size === 0) {
-      current.stop();
+    if (current2.callers.size === 0) {
+      current2.stop();
       focusTakeovers.delete(doc);
     }
   };
@@ -28103,12 +28103,12 @@ function watchTouchStarts(doc, onTouchStart) {
   }
   shared2.watches.add(onTouchStart);
   return () => {
-    const current = touchStartWatches.get(doc);
-    if (current == null || !current.watches.delete(onTouchStart)) {
+    const current2 = touchStartWatches.get(doc);
+    if (current2 == null || !current2.watches.delete(onTouchStart)) {
       return;
     }
-    if (current.watches.size === 0) {
-      current.stop();
+    if (current2.watches.size === 0) {
+      current2.stop();
       touchStartWatches.delete(doc);
     }
   };
@@ -28788,13 +28788,13 @@ function trackLayerFocus(options) {
   const opener = options.opener ?? fromFocus;
   const ancestors = [];
   const places = [];
-  for (let current = options.isStandalone === true ? null : opener?.parentElement ?? null; current != null && !isPageRoot(current); current = current.parentElement) {
-    ancestors.push(current);
+  for (let current2 = options.isStandalone === true ? null : opener?.parentElement ?? null; current2 != null && !isPageRoot(current2); current2 = current2.parentElement) {
+    ancestors.push(current2);
     if (ancestors.length <= RECORDED_PLACES && opener != null) {
-      const index = tabStopsIn(current).indexOf(opener);
+      const index = tabStopsIn(current2).indexOf(opener);
       if (index >= 0) {
         places.push({
-          container: current,
+          container: current2,
           index
         });
       }
@@ -28915,15 +28915,15 @@ function isRendered(element) {
     });
   }
   const view2 = element.ownerDocument.defaultView;
-  for (let current = element; current != null; current = current.parentElement) {
-    if (current.hasAttribute("hidden")) {
+  for (let current2 = element; current2 != null; current2 = current2.parentElement) {
+    if (current2.hasAttribute("hidden")) {
       return false;
     }
-    const style = view2?.getComputedStyle(current);
-    if (style?.display === "none" && !current.hasAttribute("popover")) {
+    const style = view2?.getComputedStyle(current2);
+    if (style?.display === "none" && !current2.hasAttribute("popover")) {
       return false;
     }
-    if (current === element && style?.visibility === "hidden") {
+    if (current2 === element && style?.visibility === "hidden") {
       return false;
     }
   }
@@ -28986,12 +28986,12 @@ function* candidatesOf(record) {
   }
 }
 function* fullChain(record) {
-  for (let current = record; current != null; current = current.inherited) {
-    yield* candidatesOf(current);
+  for (let current2 = record; current2 != null; current2 = current2.inherited) {
+    yield* candidatesOf(current2);
   }
-  for (let current = record.parent; current != null; current = current.parent) {
-    if (!current.isClosing) {
-      yield current.getLayer();
+  for (let current2 = record.parent; current2 != null; current2 = current2.parent) {
+    if (!current2.isClosing) {
+      yield current2.getLayer();
       break;
     }
   }
@@ -29511,11 +29511,11 @@ function afterRelease(doc, callback) {
   }, {
     first: true
   });
-  const timer = setTimeout(run, 0);
+  const timer2 = setTimeout(run, 0);
   function cancel() {
     isDone = true;
     stopClick();
-    clearTimeout(timer);
+    clearTimeout(timer2);
   }
   return cancel;
 }
@@ -30196,7 +30196,7 @@ function getKeyboardLayoutGuide(win) {
   return guide;
 }
 function createGuide(win) {
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   let profile = keyboardProfileOf(win);
   let model = createKeyboardModel(getKeyboardHeight(win));
   let verifyTimer = null;
@@ -30213,7 +30213,7 @@ function createGuide(win) {
     if (transition.predicted) {
       scheduleVerify(transition);
     }
-    for (const listener of [...listeners2]) {
+    for (const listener of [...listeners3]) {
       listener(transition);
     }
   };
@@ -30295,13 +30295,13 @@ function createGuide(win) {
       return model.presentation(time);
     },
     subscribe(listener) {
-      listeners2.add(listener);
+      listeners3.add(listener);
       if (detach == null) {
         detach = attach2();
       }
       return () => {
-        listeners2.delete(listener);
-        if (listeners2.size === 0 && detach != null) {
+        listeners3.delete(listener);
+        if (listeners3.size === 0 && detach != null) {
           detach();
           detach = null;
         }
@@ -30606,15 +30606,15 @@ function awaitBrowserClick(target, {
   }
   let isDone = false;
   let report2 = null;
-  let timer = null;
+  let timer2 = null;
   let stopListening2 = null;
   const stop = () => {
     isDone = true;
     stopListening2?.();
     stopListening2 = null;
-    if (timer != null) {
-      view2.clearTimeout(timer);
-      timer = null;
+    if (timer2 != null) {
+      view2.clearTimeout(timer2);
+      timer2 = null;
     }
   };
   stopListening2 = subscribeInput(view2, "click", (event) => {
@@ -30627,7 +30627,7 @@ function awaitBrowserClick(target, {
       onClicked(event.defaultPrevented);
     }, 0);
   });
-  timer = view2.setTimeout(() => {
+  timer2 = view2.setTimeout(() => {
     if (isDone) {
       return;
     }
@@ -31111,7 +31111,7 @@ function observeBrowserHide(popover) {
   const doc = popover.ownerDocument;
   count(browserHidesByDocument, doc, 1);
   const view2 = doc.defaultView ?? globalThis;
-  let timer = null;
+  let timer2 = null;
   let done = false;
   const finish2 = () => {
     if (done) {
@@ -31119,16 +31119,16 @@ function observeBrowserHide(popover) {
     }
     done = true;
     popover.removeEventListener("toggle", finish2);
-    if (timer != null) {
-      view2.clearTimeout(timer);
-      timer = null;
+    if (timer2 != null) {
+      view2.clearTimeout(timer2);
+      timer2 = null;
     }
     browserHidesInFlight.delete(popover);
     count(browserHidesByDocument, doc, -1);
     ended(doc);
   };
   popover.addEventListener("toggle", finish2);
-  timer = view2.setTimeout(finish2, 0);
+  timer2 = view2.setTimeout(finish2, 0);
 }
 function afterPopoverOperations(doc, callback) {
   if (!anyInFlight(doc)) {
@@ -31266,8 +31266,8 @@ function writeEntranceSide(layer, trigger, boxes) {
 }
 function shadowRootsAbove(node) {
   const roots = [];
-  for (let current = node; current; current = parentAcrossShadow(current)) {
-    const root = current.getRootNode();
+  for (let current2 = node; current2; current2 = parentAcrossShadow(current2)) {
+    const root = current2.getRootNode();
     if (isShadowRoot(root) && !roots.includes(root)) {
       roots.push(root);
     }
@@ -31276,23 +31276,23 @@ function shadowRootsAbove(node) {
 }
 function observeScrollStop(view2, anchor, onStop) {
   let frame3 = null;
-  let timer = null;
+  let timer2 = null;
   const cancel = () => {
     if (frame3 !== null) {
       view2.cancelAnimationFrame(frame3);
       frame3 = null;
     }
-    if (timer !== null) {
-      view2.clearTimeout(timer);
-      timer = null;
+    if (timer2 !== null) {
+      view2.clearTimeout(timer2);
+      timer2 = null;
     }
   };
   const callAfterNextPaint = () => {
     cancel();
     frame3 = view2.requestAnimationFrame(() => {
       frame3 = null;
-      timer = view2.setTimeout(() => {
-        timer = null;
+      timer2 = view2.setTimeout(() => {
+        timer2 = null;
         frame3 = view2.requestAnimationFrame(() => {
           frame3 = null;
           onStop();
@@ -31308,8 +31308,8 @@ function observeScrollStop(view2, anchor, onStop) {
     }
     cancel();
     if (!firesScrollEnd) {
-      timer = view2.setTimeout(() => {
-        timer = null;
+      timer2 = view2.setTimeout(() => {
+        timer2 = null;
         callAfterNextPaint();
       }, SCROLL_STILL_MS);
     }
@@ -31439,7 +31439,7 @@ function waitForAncestorAnimations(anchor, onReady) {
 }
 function createContextLayerMountStore() {
   let mount = null;
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
     get: () => mount,
     set: (next) => {
@@ -31447,14 +31447,14 @@ function createContextLayerMountStore() {
         return;
       }
       mount = next;
-      for (const listener of listeners2) {
+      for (const listener of listeners3) {
         listener();
       }
     },
     subscribe: (onChange) => {
-      listeners2.add(onChange);
+      listeners3.add(onChange);
       return () => {
-        listeners2.delete(onChange);
+        listeners3.delete(onChange);
       };
     }
   };
@@ -32209,8 +32209,8 @@ function useLayerImplementation(options) {
         followShownReplacement();
       } else {
         afterPopoverOperations(el.ownerDocument, () => {
-          const current = popoverRef.current;
-          if (isOpenRef.current && current === el && openedPopoverRef.current !== el && showPopoverElement(el)) {
+          const current2 = popoverRef.current;
+          if (isOpenRef.current && current2 === el && openedPopoverRef.current !== el && showPopoverElement(el)) {
             followShownReplacement();
           }
         });
@@ -33114,7 +33114,7 @@ function releaseAnimationsOf(element) {
 }
 function endAfterRelease(element, clockMs, end) {
   let waiting = true;
-  const timer = setTimeout(() => {
+  const timer2 = setTimeout(() => {
     const running = releaseAnimationsOf(element);
     if (running.length === 0) {
       end();
@@ -33128,7 +33128,7 @@ function endAfterRelease(element, clockMs, end) {
   }, clockMs);
   return () => {
     waiting = false;
-    clearTimeout(timer);
+    clearTimeout(timer2);
   };
 }
 function paintElement(element, paint) {
@@ -33175,8 +33175,8 @@ function apply(slot, step3, sinceEventMs = 0) {
       live.timer = endAfterRelease(live.element, pressFadeMs(live.element), fire);
     } else {
       const delay = kind === "onset" ? Math.max(0, TIMER_MS.onset - sinceEventMs) : TIMER_MS[kind];
-      const timer = setTimeout(fire, delay);
-      live.timer = () => clearTimeout(timer);
+      const timer2 = setTimeout(fire, delay);
+      live.timer = () => clearTimeout(timer2);
     }
   }
 }
@@ -33621,12 +33621,12 @@ function matchesInteractiveSelectors(element) {
   return element.matches(INTERACTIVE_SELECTORS) && !element.matches(NON_INTERACTIVE_SELECTORS);
 }
 function innermostInteractive(el, rootEl, isInteractive = matchesInteractiveSelectors) {
-  let current = el;
-  while (current != null && current !== rootEl && current !== document.body) {
-    if (isInteractive(current)) {
-      return current;
+  let current2 = el;
+  while (current2 != null && current2 !== rootEl && current2 !== document.body) {
+    if (isInteractive(current2)) {
+      return current2;
     }
-    current = current.parentElement;
+    current2 = current2.parentElement;
   }
   return null;
 }
@@ -34086,9 +34086,9 @@ function forwardWaiting(waiting, deliver2) {
   }
 }
 function cancelScheduledClear(politeness) {
-  const timer = channel.clearTimers[politeness];
-  if (timer != null) {
-    clearTimeout(timer);
+  const timer2 = channel.clearTimers[politeness];
+  if (timer2 != null) {
+    clearTimeout(timer2);
     channel.clearTimers[politeness] = null;
   }
 }
@@ -35584,7 +35584,7 @@ function createModuleLoader(importModule, {
 } = {}) {
   let module2 = null;
   let pending2 = null;
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   const load = async () => {
     pending2 ??= importModule().then((loadedModule) => {
       module2 = loadedModule;
@@ -35599,9 +35599,9 @@ function createModuleLoader(importModule, {
     load,
     loaded: () => module2,
     subscribe(listener) {
-      listeners2.add(listener);
+      listeners3.add(listener);
       return () => {
-        listeners2.delete(listener);
+        listeners3.delete(listener);
       };
     },
     async tryLoad() {
@@ -35611,7 +35611,7 @@ function createModuleLoader(importModule, {
         onLoadFailure?.();
         return false;
       }
-      for (const listener of listeners2) {
+      for (const listener of listeners3) {
         listener();
       }
       return true;
@@ -38785,9 +38785,9 @@ function isNearerAtClick(element, entry, checked, press2) {
   return isNearerNeighbour(element, entry, checked, press2, candidates);
 }
 function onScopeChange(scope) {
-  const timer = scopeTimers.get(scope);
-  if (timer != null) {
-    clearTimeout(timer);
+  const timer2 = scopeTimers.get(scope);
+  if (timer2 != null) {
+    clearTimeout(timer2);
   }
   scopeTimers.set(scope, setTimeout(() => {
     scopeTimers.delete(scope);
@@ -38812,9 +38812,9 @@ function observe(element, entry) {
     const parentShared = [...watched.keys()].some((other) => other !== element && other.parentElement === parent);
     if (parent != null && !parentShared) {
       resize?.unobserve(parent);
-      const timer = scopeTimers.get(parent);
-      if (timer != null) {
-        clearTimeout(timer);
+      const timer2 = scopeTimers.get(parent);
+      if (timer2 != null) {
+        clearTimeout(timer2);
         scopeTimers.delete(parent);
       }
     }
@@ -38905,7 +38905,7 @@ function stopObserving() {
   resize?.disconnect();
   visibility = null;
   resize = null;
-  scopeTimers.forEach((timer) => clearTimeout(timer));
+  scopeTimers.forEach((timer2) => clearTimeout(timer2));
   scopeTimers.clear();
   stopWatchingInteractive();
   if (frame != null && typeof cancelAnimationFrame === "function") {
@@ -40297,17 +40297,17 @@ function usePresentationHold({
   presentation
 }) {
   const [held3, setHeld] = (0, import_react59.useState)(null);
-  let current = held3;
+  let current2 = held3;
   if (isOpen && held3 == null) {
-    current = {
+    current2 = {
       value: presentation
     };
-    setHeld(current);
+    setHeld(current2);
   }
   const release2 = (0, import_react59.useCallback)(() => setHeld(null), []);
   return {
-    presentation: current == null ? null : current.value,
-    isHeld: current != null,
+    presentation: current2 == null ? null : current2.value,
+    isHeld: current2 != null,
     release: release2
   };
 }
@@ -40829,11 +40829,11 @@ function holdInput(layer, options) {
       return;
     }
     isReleased = true;
-    const current = held.get(layer);
-    if (current == null) {
+    const current2 = held.get(layer);
+    if (current2 == null) {
       return;
     }
-    current.presentations?.delete(endHold);
+    current2.presentations?.delete(endHold);
     pressHolds.get(layer.ownerDocument)?.ended({
       layer,
       scope,
@@ -40841,20 +40841,20 @@ function holdInput(layer, options) {
       to: endedAt ?? clock?.now() ?? from
     });
     if (scope === "viewport") {
-      current.viewport -= 1;
+      current2.viewport -= 1;
     } else if (scope === "surface") {
-      current.surface -= 1;
+      current2.surface -= 1;
     } else {
-      current.layer -= 1;
-      if (current.layer === 0 && current.inertContent != null) {
-        restoreInert(current.inertContent);
-        current.inertContent = null;
+      current2.layer -= 1;
+      if (current2.layer === 0 && current2.inertContent != null) {
+        restoreInert(current2.inertContent);
+        current2.inertContent = null;
       }
     }
-    if (current.viewport === 0 && current.layer === 0 && current.surface === 0) {
-      if (current.shield != null) {
-        liveShields.delete(current.shield);
-        current.shield.remove();
+    if (current2.viewport === 0 && current2.layer === 0 && current2.surface === 0) {
+      if (current2.shield != null) {
+        liveShields.delete(current2.shield);
+        current2.shield.remove();
       }
       held.delete(layer);
       if (!outsideScopes.has(layer)) {
@@ -41122,7 +41122,7 @@ function createPressHold(doc) {
   let clickUntil = -Infinity;
   const endedHolds = [];
   let stopWatchingLayers = null;
-  let timer;
+  let timer2;
   let lastFrameAt = view2.performance.now();
   let frameBeforeAt = null;
   const frameGaps = [];
@@ -41194,17 +41194,17 @@ function createPressHold(doc) {
     if (isHolding || !isListening) {
       return;
     }
-    if (timer !== void 0) {
-      clearTimeout(timer);
+    if (timer2 !== void 0) {
+      clearTimeout(timer2);
     }
     if (isPressDown()) {
-      timer = setTimeout(stop, STRAY_PRESS_MS);
+      timer2 = setTimeout(stop, STRAY_PRESS_MS);
       return;
     }
     const lateUntil = Math.max(-Infinity, ...endedHolds.map((hold2) => hold2.until));
     const wait = Math.max(clickUntil, lateUntil) - now4();
     if (wait > 0) {
-      timer = setTimeout(stop, wait);
+      timer2 = setTimeout(stop, wait);
     } else {
       stop();
     }
@@ -41513,8 +41513,8 @@ function createPressHold(doc) {
     if (pressHolds.get(doc) === pressHold) {
       pressHolds.delete(doc);
     }
-    if (timer !== void 0) {
-      clearTimeout(timer);
+    if (timer2 !== void 0) {
+      clearTimeout(timer2);
     }
     stopWatchingFrames();
     stopWatchingLayers?.();
@@ -41565,9 +41565,9 @@ function createPressHold(doc) {
   const pressHold = {
     hold() {
       isHolding = true;
-      if (timer !== void 0) {
-        clearTimeout(timer);
-        timer = void 0;
+      if (timer2 !== void 0) {
+        clearTimeout(timer2);
+        timer2 = void 0;
       }
     },
     release() {
@@ -42286,8 +42286,8 @@ function createHolds(doc) {
     },
     onTouchStart: (event) => {
       const fingers = fingersOf(event);
-      const current = holds2.touch;
-      if (current?.id != null && fingers.some((finger3) => finger3.identifier === current.id) && !Array.from(event.changedTouches).some((finger3) => finger3.identifier === current.id)) {
+      const current2 = holds2.touch;
+      if (current2?.id != null && fingers.some((finger3) => finger3.identifier === current2.id) && !Array.from(event.changedTouches).some((finger3) => finger3.identifier === current2.id)) {
         return;
       }
       const finger2 = fingers[0];
@@ -42307,23 +42307,23 @@ function createHolds(doc) {
           id: finger2.identifier
         };
       }
-      const current = holds2.touch;
-      if (fingers.length !== 1 || finger2 == null || current == null || finger2.identifier !== current.id) {
+      const current2 = holds2.touch;
+      if (fingers.length !== 1 || finger2 == null || current2 == null || finger2.identifier !== current2.id) {
         return;
       }
-      if (gestureHosts.get(doc)?.isTouchClaimed(current.id) === true) {
+      if (gestureHosts.get(doc)?.isTouchClaimed(current2.id) === true) {
         return;
       }
-      if (current.verdict == null) {
-        const dx = finger2.clientX - current.x;
-        const dy = finger2.clientY - current.y;
+      if (current2.verdict == null) {
+        const dx = finger2.clientX - current2.x;
+        const dy = finger2.clientY - current2.y;
         if (Math.max(Math.abs(dx), Math.abs(dy)) < PAGE_HOLD_SLOP) {
           return;
         }
         const origin = event.composedPath()[0] ?? event.target;
-        current.verdict = [...holds2.decisions].some((hold2) => hold2.decide(origin, dx, dy));
+        current2.verdict = [...holds2.decisions].some((hold2) => hold2.decide(origin, dx, dy));
       }
-      if (current.verdict && event.cancelable) {
+      if (current2.verdict && event.cancelable) {
         event.preventDefault();
       }
     }
@@ -43521,12 +43521,12 @@ function attachScrollKeyboardDelegation(viewport, content) {
   let entry = null;
   let origin = null;
   let delegated = null;
-  let timer;
+  let timer2;
   let restoreTabStop;
   const reset = () => {
     entry = null;
     origin = null;
-    window2.clearTimeout(timer);
+    window2.clearTimeout(timer2);
     restoreTabStop?.();
     restoreTabStop = void 0;
   };
@@ -43550,7 +43550,7 @@ function attachScrollKeyboardDelegation(viewport, content) {
         }
       };
     }
-    timer = window2.setTimeout(reset, 0);
+    timer2 = window2.setTimeout(reset, 0);
   };
   const onFocusIn = (event) => {
     const keyboardEntry = entry;
@@ -43607,11 +43607,11 @@ function useAttachedNodes(targets2, attach2, key) {
   const attachmentRef = (0, import_react84.useRef)(null);
   useIsomorphicLayoutEffect(() => {
     const nodes = targets2.map((target) => typeof target === "function" ? target() : target.current);
-    const current = attachmentRef.current;
-    if (current != null && current.key === key && nodes.every((node, index) => node === current.nodes[index])) {
+    const current2 = attachmentRef.current;
+    if (current2 != null && current2.key === key && nodes.every((node, index) => node === current2.nodes[index])) {
       return;
     }
-    current?.release();
+    current2?.release();
     attachmentRef.current = nodes.every((node) => node != null) ? {
       nodes,
       key,
@@ -44635,15 +44635,15 @@ function lockDragSelection(elements, view2, kept, onReleased) {
   }), subscribeInput(view2, "selectionchange", restore2)];
   const unlockStyles = lockStyles(set);
   let stage = "held";
-  let timer = null;
+  let timer2 = null;
   const releaseDocument = () => {
     if (stage === "done") {
       return;
     }
     stage = "done";
-    if (timer != null) {
-      view2?.clearTimeout(timer);
-      timer = null;
+    if (timer2 != null) {
+      view2?.clearTimeout(timer2);
+      timer2 = null;
     }
     try {
       restore2();
@@ -44667,7 +44667,7 @@ function lockDragSelection(elements, view2, kept, onReleased) {
       if (view2 == null || isCancel) {
         releaseDocument();
       } else {
-        timer = view2.setTimeout(releaseDocument, 0);
+        timer2 = view2.setTimeout(releaseDocument, 0);
       }
     } else if (stage === "lifted" && isCancel) {
       releaseDocument();
@@ -46291,9 +46291,9 @@ var init_GestureArena = __esm({
           latest = Math.max(latest, input.time);
         }
         let found = null;
-        for (const timer of this.timers.values()) {
-          if (timer.deadline > earliest && timer.deadline <= latest && (found == null || timer.deadline < found)) {
-            found = timer.deadline;
+        for (const timer2 of this.timers.values()) {
+          if (timer2.deadline > earliest && timer2.deadline <= latest && (found == null || timer2.deadline < found)) {
+            found = timer2.deadline;
           }
         }
         return found;
@@ -46351,10 +46351,10 @@ var init_GestureArena = __esm({
           if (due == null) {
             break;
           }
-          const [recognizer, timer] = due;
+          const [recognizer, timer2] = due;
           this.timers.delete(recognizer);
-          this.currentTime = this.clampTime(timer.deadline);
-          timer.callback();
+          this.currentTime = this.clampTime(timer2.deadline);
+          timer2.callback();
           if (this.depth <= 1) {
             this.settle();
           }
@@ -46399,8 +46399,8 @@ var init_GestureArena = __esm({
       }
       scheduleRealTimer() {
         let earliest = Number.POSITIVE_INFINITY;
-        for (const timer of this.timers.values()) {
-          earliest = Math.min(earliest, timer.deadline);
+        for (const timer2 of this.timers.values()) {
+          earliest = Math.min(earliest, timer2.deadline);
         }
         if (earliest === this.realTimerDeadline) {
           return;
@@ -46928,9 +46928,9 @@ function joinReading(f, trueX, trueY) {
   f.speedX = joinedSpeed(f.speedX, (trueX - f.readFromX) / f.readSpan, f.priorSpeedX);
   f.speedY = joinedSpeed(f.speedY, (trueY - f.readFromY) / f.readSpan, f.priorSpeedY);
 }
-function joinedSpeed(current, reading, prior) {
+function joinedSpeed(current2, reading, prior) {
   const held3 = Math.sign(reading) * Math.min(Math.abs(reading), Math.abs(prior));
-  return held3 * current >= 0 && Math.abs(held3) > Math.abs(current) ? held3 : current;
+  return held3 * current2 >= 0 && Math.abs(held3) > Math.abs(current2) ? held3 : current2;
 }
 function ahead(shown, target, speed) {
   return speed === 0 || (target - shown) * Math.sign(speed) > 0 ? target : shown;
@@ -50386,10 +50386,10 @@ var init_PanGestureRecognizer = __esm({
         return false;
       }
       track(time) {
-        const current = centroid(this.touches.values());
+        const current2 = centroid(this.touches.values());
         const virtual = {
-          x: current.x + this.adjust.x,
-          y: current.y + this.adjust.y
+          x: current2.x + this.adjust.x,
+          y: current2.y + this.adjust.y
         };
         this.tracker.add(virtual.x, virtual.y, time);
         this.raw = {
@@ -50470,9 +50470,9 @@ function createPan(element, options) {
   let detach = getGestureHost(element.ownerDocument).attach(element, recognizer);
   return {
     destroy() {
-      const current = detach;
+      const current2 = detach;
       detach = null;
-      current?.();
+      current2?.();
     }
   };
 }
@@ -51307,9 +51307,9 @@ function useGestureRecognizer(ref, create2, onGesture, options = {}) {
     actionGroup = false
   } = options;
   const isUnmountedRef = useIsUnmountedRef();
-  (0, import_react105.useEffect)(() => recognizer.addListener((current) => {
+  (0, import_react105.useEffect)(() => recognizer.addListener((current2) => {
     if (!isUnmountedRef.current && !isSyncingGestures()) {
-      onGestureRef.current?.(current);
+      onGestureRef.current?.(current2);
     }
   }), [recognizer, isUnmountedRef]);
   useIsomorphicLayoutEffect(() => {
@@ -51920,8 +51920,8 @@ function useSwipeAction({
     panel?.style.setProperty(SWIPE_SLIDE_PROPERTY, `${sign2 * (layout.openWidth - layout.outerWidth)}px`);
     layoutRef.current = layout;
     snapRef.current?.setSnapPoints(stopsOf(layout));
-    const current = stateRef.current;
-    const isDeliberate = move2.input !== "scroll" && landedOnRef.current === side || current.side === side && (isSwipeOpen(current) || current.cover === latestRef.current.sides[side] - 1);
+    const current2 = stateRef.current;
+    const isDeliberate = move2.input !== "scroll" && landedOnRef.current === side || current2.side === side && (isSwipeOpen(current2) || current2.cover === latestRef.current.sides[side] - 1);
     dragRef.current = {
       baseTravel: 0,
       canConfirm: latestRef.current.canConfirm(side) && (latestRef.current.sides[side] < 2 || isDeliberate),
@@ -52166,11 +52166,11 @@ function useSwipeAction({
         // on the outermost entry of a row open on that side, so that press can
         // confirm a full swipe.
         shouldReceiveTouch: (_pan, touch) => {
-          const current = stateRef.current;
+          const current2 = stateRef.current;
           const {
             target
           } = touch;
-          landedOnRef.current = touch.scrollType == null && isSwipeOpen(current) && target instanceof Node && panels[current.side].outer?.contains(target) === true ? current.side : null;
+          landedOnRef.current = touch.scrollType == null && isSwipeOpen(current2) && target instanceof Node && panels[current2.side].outer?.contains(target) === true ? current2.side : null;
           return true;
         },
         shouldBegin: (pan) => {
@@ -53422,11 +53422,11 @@ function awaitFoldedReveal(win, scroller, from, at) {
       stop();
     }
   });
-  const timer = win.setTimeout(stop, FOLD_WAIT_MS);
+  const timer2 = win.setTimeout(stop, FOLD_WAIT_MS);
   foldWaitsOf.get(win)?.();
   foldWaitsOf.set(win, stop);
   function stop() {
-    win.clearTimeout(timer);
+    win.clearTimeout(timer2);
     stopScroll();
     stopTouch();
     stopKeyboard();
@@ -53831,7 +53831,7 @@ function useMobileKeyboard(targetRef, {
       const handle = animator != null && drop !== 0 ? rideKeyboard(animator, {
         y: drop
       }, transition) : null;
-      let timer;
+      let timer2;
       let landed = false;
       const commit = () => {
         revealFocusedControl();
@@ -53841,7 +53841,7 @@ function useMobileKeyboard(targetRef, {
       };
       const hold2 = {
         release: () => {
-          clearTimeout(timer);
+          clearTimeout(timer2);
           if (heldHide === hold2) {
             heldHide = null;
           }
@@ -53868,7 +53868,7 @@ function useMobileKeyboard(targetRef, {
       };
       if (handle == null) {
         const end = transition.start + (transition.curve?.durationMs ?? 0);
-        timer = setTimeout(land, Math.max(0, end - performance.now()));
+        timer2 = setTimeout(land, Math.max(0, end - performance.now()));
       } else {
         void handle.finished.then(land);
       }
@@ -54066,10 +54066,10 @@ var init_useMobileKeyboard = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js
-function useSettledOpen(requested, current, none) {
+function useSettledOpen(requested, current2, none) {
   const isHydrating = useIsHydrating();
   const [settled, setSettled] = (0, import_react117.useState)(() => isHydrating ? requested : none);
-  if (settled !== none && !isHydrating && current !== settled) {
+  if (settled !== none && !isHydrating && current2 !== settled) {
     setSettled(none);
   }
   const release2 = (0, import_react117.useCallback)(() => setSettled(none), [none]);
@@ -54230,7 +54230,7 @@ function useScrollableArea({
   const stateRef = (0, import_react142.useRef)(INITIAL_STATE);
   const measureRef = (0, import_react142.useRef)(null);
   const viewportRef = (0, import_react142.useCallback)((node) => {
-    setViewport((current) => current === node ? current : node);
+    setViewport((current2) => current2 === node ? current2 : node);
     if (node == null) {
       return;
     }
@@ -54255,7 +54255,7 @@ function useScrollableArea({
     };
   }, []);
   const contentRef = (0, import_react142.useCallback)((node) => {
-    setContent((current) => current === node ? current : node);
+    setContent((current2) => current2 === node ? current2 : node);
   }, []);
   const getComposedViewportRef = useStableComposedRef(viewportRef);
   const getComposedContentRef = useStableComposedRef(contentRef);
@@ -54271,7 +54271,7 @@ function useScrollableArea({
     const publish = (nextState) => {
       stateRef.current = nextState;
       registerScrollOwner(viewport, nextState);
-      setMeasured((current) => statesEqual(current, nextState) ? current : nextState);
+      setMeasured((current2) => statesEqual(current2, nextState) ? current2 : nextState);
     };
     let hasContentInvalidation = true;
     let hasLayoutInvalidation = true;
@@ -54298,12 +54298,12 @@ function useScrollableArea({
       };
       measuredMapping = nextMapping;
       measuredOverflow = nextOverflow;
-      setOverflow((current) => overflowEqual(current, nextOverflow) ? current : nextOverflow);
+      setOverflow((current2) => overflowEqual(current2, nextOverflow) ? current2 : nextOverflow);
       publish(nextState);
       publishScrollGeometry(viewport, hasContentInvalidation, hasLayoutInvalidation);
       hasContentInvalidation = false;
       hasLayoutInvalidation = false;
-      setMapping((current) => mappingsEqual(current, nextMapping) ? current : nextMapping);
+      setMapping((current2) => mappingsEqual(current2, nextMapping) ? current2 : nextMapping);
     };
     const measure2 = () => {
       frame3 = null;
@@ -54319,8 +54319,8 @@ function useScrollableArea({
       if (!isActive2 || !isLaidOut2 || frame3 != null) {
         return;
       }
-      const current = stateRef.current;
-      let next = current;
+      const current2 = stateRef.current;
+      let next = current2;
       for (const logicalAxis of LOGICAL_AXES) {
         if (!axisIsRequested(axis, logicalAxis)) {
           continue;
@@ -54333,7 +54333,7 @@ function useScrollableArea({
           scheduleMeasure();
           return;
         }
-        const axisState = current[logicalAxis];
+        const axisState = current2[logicalAxis];
         if (!axisState.isScrollable || axisState.atStart === position.atStart && axisState.atEnd === position.atEnd) {
           continue;
         }
@@ -54346,7 +54346,7 @@ function useScrollableArea({
           }
         };
       }
-      if (next !== current) {
+      if (next !== current2) {
         publish(next);
       }
       publishScrollGeometry(viewport);
@@ -55872,15 +55872,15 @@ function waitForTransition(element, propertyName, complete) {
     };
   }
   let done = false;
-  let timer = null;
+  let timer2 = null;
   let backstopMs = 0;
   const finish2 = () => {
     if (done) {
       return;
     }
     done = true;
-    if (timer != null) {
-      clearTimeout(timer);
+    if (timer2 != null) {
+      clearTimeout(timer2);
     }
     element.removeEventListener("transitionend", handleTransitionEnd);
     element.removeEventListener("transitioncancel", handleTransitionEnd);
@@ -55891,9 +55891,9 @@ function waitForTransition(element, propertyName, complete) {
       return;
     }
     if (event.type === "transitioncancel" && hasRunningTransition(element, propertyName)) {
-      if (timer != null) {
-        clearTimeout(timer);
-        timer = setTimeout(finish2, backstopMs);
+      if (timer2 != null) {
+        clearTimeout(timer2);
+        timer2 = setTimeout(finish2, backstopMs);
       }
       return;
     }
@@ -55935,10 +55935,10 @@ function waitForTransition(element, propertyName, complete) {
     };
   }
   backstopMs = transitionMs + TRANSITION_BACKSTOP_BUFFER_MS;
-  timer = setTimeout(finish2, backstopMs);
+  timer2 = setTimeout(finish2, backstopMs);
   return () => {
-    if (timer != null) {
-      clearTimeout(timer);
+    if (timer2 != null) {
+      clearTimeout(timer2);
     }
     element.removeEventListener("transitionend", handleTransitionEnd);
     element.removeEventListener("transitioncancel", handleTransitionEnd);
@@ -57385,8 +57385,8 @@ function reconcileTopLayer(doc, isModal, order) {
 function activeElementToKeep(doc, reshown) {
   const remembered = state3.focusToKeep.get(doc);
   state3.focusToKeep.delete(doc);
-  const current = doc.activeElement;
-  const active = remembered != null && remembered.isConnected ? remembered : current instanceof HTMLElement && current !== doc.body ? current : null;
+  const current2 = doc.activeElement;
+  const active = remembered != null && remembered.isConnected ? remembered : current2 instanceof HTMLElement && current2 !== doc.body ? current2 : null;
   if (active == null) {
     return null;
   }
@@ -57482,9 +57482,9 @@ function registerBottomSheet(registration, isOpen, isModal = true) {
     if (closingGroup != null) {
       leaveClosingGroup(entry, closingGroup);
     }
-    const current = state3.rankByKey.get(key);
-    if (current != null) {
-      current.detachedBatch = state3.currentBatch;
+    const current2 = state3.rankByKey.get(key);
+    if (current2 != null) {
+      current2.detachedBatch = state3.currentBatch;
       state3.isBatchDirty = true;
       scheduleSeal();
     }
@@ -57677,16 +57677,16 @@ function writeScrimFade(dialog, fade, written) {
   if (dialog == null) {
     return;
   }
-  const current = dialog.style.getPropertyValue("--_sheet-scrim-duration");
+  const current2 = dialog.style.getPropertyValue("--_sheet-scrim-duration");
   if (fade == null) {
-    if (written.current != null && current === written.current) {
+    if (written.current != null && current2 === written.current) {
       dialog.style.removeProperty("--_sheet-scrim-duration");
       dialog.style.removeProperty("--_sheet-scrim-easing");
     }
     written.current = null;
     return;
   }
-  if (current === "0s") {
+  if (current2 === "0s") {
     return;
   }
   written.current = `${fade.durationMs}ms`;
@@ -64759,7 +64759,7 @@ function generateComponentRules(components, parts, {
 } = {}) {
   for (const [component, rules] of Object.entries(components)) {
     for (const [key, styles61] of Object.entries(rules)) {
-      const emit = (block, selector, location, wrap, withModes) => {
+      const emit2 = (block, selector, location, wrap, withModes) => {
         const props2 = [];
         const nested = [];
         for (const [prop, value] of Object.entries(block)) {
@@ -64811,7 +64811,7 @@ ${declarations}
           if (!modeStyles) {
             continue;
           }
-          const modeEmit = (at, modeWrap) => emit(modeStyles, at, `${location}[${JSON.stringify(`@${name2}`)}]`, modeWrap, false);
+          const modeEmit = (at, modeWrap) => emit2(modeStyles, at, `${location}[${JSON.stringify(`@${name2}`)}]`, modeWrap, false);
           if (surface) {
             if (sideOf(surface) === name2) {
               modeEmit(selector, wrap);
@@ -64852,7 +64852,7 @@ ${rule2}
           }
         }
       };
-      emit(styles61, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
+      emit2(styles61, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
     }
   }
 }
@@ -65953,24 +65953,24 @@ and use the import lines it prints for the built .js and .css. A theme from an A
         rewriteThemeStyles(entry, theme, id);
       }
     }
-    const current = entry;
+    const current2 = entry;
     return () => {
-      current.users.delete(instance);
-      if (current.users.size === 0) {
-        for (const style of current.styles) {
+      current2.users.delete(instance);
+      if (current2.users.size === 0) {
+        for (const style of current2.styles) {
           style.remove();
         }
         injectedThemes.delete(themeKey);
         return;
       }
-      if (current.owner !== instance) {
+      if (current2.owner !== instance) {
         return;
       }
-      const [nextOwner, next] = [...current.users][0];
-      current.owner = nextOwner;
-      current.formerOwner = instance;
-      if (next.theme !== current.theme) {
-        rewriteThemeStyles(current, next.theme, next.id);
+      const [nextOwner, next] = [...current2.users][0];
+      current2.owner = nextOwner;
+      current2.formerOwner = instance;
+      if (next.theme !== current2.theme) {
+        rewriteThemeStyles(current2, next.theme, next.id);
       }
     };
   }, [theme, id, instance]);
@@ -68065,7 +68065,7 @@ var cuckoo_default = '/*\r\n * @generated by `astryx theme build` \u2014 do not 
 var cuckooFontCss = "@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAACxwABAAAAAAYAQAACwNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoEsG5wcHIYGBmA/U1RBVEQAhQQRCAr5BN5xC4QUAAE2AiQDiCQEIAWEUAeIaAwHG8tPNezYK8DGAW8Q/L0zEiFsHIhAmKtRVFEuBP//5+RkDAcazOXK/hCVmBwm6UxYkZBRshQLHFblgqoMCytu27iUbCfVsGbU0LpoP9d/6aaNDwqaJH9nHqZI6HDd9NFATT9M/bV/2CvFvMLsLyKDGr/InHPTo2lbE3W88QgtfcTLQ7Q/+D8zex8Af1CJkRVCAxuERO3w/DZ7H1FRDExKJUUylQoRUMpotAEzF05XfUtXzvXdbRcpu1rF1eJudbvqbbdza+kfGoM27+95PccsJ6JoIxTPhJQssbDBVNB62zPj/yZSkcUaQfj5UxT1omtO2tfY9jW2R/b8nSgiPp1GqOQv87+uYEUn6I8euGgDedH75SuA/6m5HbFSojW2GghlprhO/R95KV/tFs9HhR72vqmL3oo3B3rxAVELOD2hLGXjA6ZtnfaAW+SPWBOWcp/jOc+4R3a5287kuxAqFw8HKppUBcz7ADr8/zbtbd/V89svyx881gc7KH3Ulo5PeuAOuIWipKf3ZnbmztNY5CTSjH1W3wp4Fk3/n7EdkLQ0DtpB7wYQqrEckD8gVAEsgaBM0aVo0jeAbVKUVZjnv+4ZH7AWw4cB2Jv9dOcTNVETYBMFIS+GTZRwhOIlPjBrLoN98VVkKpIN6Uk6XOGas+fbUP3/IKPD9EyJIsuYEh3Hd92x3DmW4XR2FdxCWvr/zhRg4gBwA5hUEAQIUhJIihQQNAIICROESwIiIwNRMICYWECsHCAFKkCqNIEEtYC06Qbp1QvSbwTkrrsgs2aFeeyJMC+8FBYASgBFOBQOIBAI0Bok3KzHnkivYQjQFp0TbPlKuxfEnXR4TxuIAweoc8IAASbsxKO72sDTITWA+zrYSyBZYMoQ2McWAjRl8gToRYuAAokGRMlFBpVkMeBQh3+YokERDjsFcme3QeDaRuFA3fpL4pqfLO+I0boiTzmDal4acYx68gmRDY82IhAHTMbQOBgCBoOeM4v30PtHPy1Q2J2+6SvgRVRP9wnSH/Z2r6uD8KeabBPSa1veuJqHsYHogmqBasRQX5SFN/IjF/VYW5k0fsyoZYQBJsKJkZ2bCAiAvz30j9/84BbIO/XQinqothv7QW1qQV8tBry5EN1p/yMqxxQUTqpwcepTQx/DUQ/KW0Yj7pRKM5SoiJTC8oBNQ4Z3zI0NI2aTDC66kBVDBCFFSUEpimzUV7yi54zVxD2XJnZbShUCSpWnasidoH/1+cpWySsqqExbfhY6yyjYSpe7C08v4psuW8cohwp7V9KELT3W5ybUyRSUrqqNEgR0QbKhLIxtzULBzp0eAjifUgRNoIkUTzMph3KpgiqpjhbQUlpOa2itaj5XUn+hRdSAiTAahkJ/7Am1qXYqPIgZe/wFd1qcgxXsPC18/VzrJWqi9WGm7BNm433ulXvKJt0K2Xd/iry0Ya0/6XUxYEbAgVjurCgRANQH0Cn8I6p/mvxfHLm3Sytp51oYfmTDv9iD/hlLMZXXOog7txQM0fhkEihkw1Iyw9e5SuMMGkv5YLZKfhxt5zZbj0E5YJLx8cFIycDSAGybGkR7mWpcmkIB9WHAEDK/V5g+YLjhYIZvU4N7V4P7UIM7pcGd0eDOcWgXXdKuuOrBxJdDwykMYJzbwwhItNGwHWEMzJftsigtko9CKkIVhVNEGg5S/6sKTHi08lF0BAjf2oL/kPng8W48oJ9/jnIfDbVorx/a3TZJtcJtoY2tvnRL/eOsz0A4IMlSZCCgYOHiq28n8jIwMq2s8tjYOeQ3Vd/UqFWnXoNGTZr5tRTSIwPttyEnXfA5SMt9VRQICgxKGBR4FC5CJISoUxqZyvQLgCFQGByBRKExWBxev9QXjV5GMllsDpfHT3BUlFiTUK5QqtSm51nGv41/e3tC5a9++Znyh9ROpVveQQ+MjgAYAoXBEUgUGoPF4fVLbdPoMfKYYLE5XB4/wVFRYk1CuUKpUlcz0hoZm6ymLdeUM78RAEOgMDgCiUJjsDi8PoPJYnO4PL6omoXWyNhk9Qi60k/4jQAYAoXBEUgUGoPF4fVLTdqujxkAAAAMCBKpOAnlCqVKXc1Xa2Rskml9u2X2CvdTWd+kC8QSuUKpUpvOkimGNAAwBAqDI5AoNAaLw+s3VAAAUVXhAwDgUFk+WvKq0RoZm1xvUH800AViiVyhVKlN38363Fhxf/a6wtKnz7CdkwAAAACQBAAg1AZgrlCq1Hencab1es7s7Rw/3FBKfg0AQ6AwOAKJQmOwOLz+Llw2OhwNNofL44uqeWmNjE1Wt5C3cThwr5+9drwV3kufIz9XvwDAECgMjkCi0BgsDq/PYLLYHC6PL/rnWSfgZrQKJHeZ46DdxoIsO0DBIlXuMK9ap+IgDuE4nIhTcRpOxxk4Excg9NeG89Kd1wTAECgMjkCi0BgsDq/PYLLYHC6PL5oZLQkAAGgIXCCpwPkLAE6DM0c8YjdzNi+yB0QuKTMRlRl0XtGMBvdAmU1X1ptvN7rc7TpG87ptcjbJ0hiIDxwuQqQoCPbOwzeEmXNSFrnJfeHRRx7Z2gEGvmxrbwVdv1xoAWj+qr2uBdQGtGJO0Te9rV3A+d08H+T90NfVBow/UUqdUqEsBTSeRtFICoewmQVSjFgaoi9egCR0pek2NZY55DH95YbPvG03frAl8ghRQYCAAJkW3fgRdRaMr7/EWoAH9fmJACSaaGEgiSBcqeoYq62zTUgg7Y4Tte2mIRbvy6p+5yDEwH7JkoUDMsBWjlqsayFMGph0ZdpkRHb0wVClSJVUi0fwUOC0Zu4YAwAQK6kiyRWpIjJIo+L0eu+DSTQIQQ8UoKFCx/5AizJUuCDs4hS30UktDHCIdT0wkA+GvCGMS0liSjsvP4Bn2kLCgbx6JYB14duPg4SxtW7/MuBYwAnE32q4XsBusUNfhr17I4DypjuAawHiV0OAwcJANfeA7gEZvuDcY5t7IAC830gZSh01BY9IwwINOOF7onM6JYEqqbLHZajBs+NTbS4iOJxYPArzvGoOSkiQJ0/vxm4dKAwehiC+IOKIGUQykUbMJhqJrw4hk9YN2TA0kZwy9wM6IOLLttvrKZhbA2HlmOdEDDHtTit+o+4BbACgQpUU8P+Cl8yXjBeP3+vtP3sA4LO/Plv12dbPajLZdx9+WpfWJtc+eR0EmA3Y7paHAHGN1sMQl7fc5+p93nbFjB/857qrTjrlQ7865hNHhbzhTX/701/edQ0kGlKseMlSpEJLk4GAiISChYOLh08wOzq1HGcdd859J4KAcq4ElsH5Cji5lHgVKudLXrPAQwNem/Z5Eva1P1xDTrvjjHte8467fvK9n33n2wD4wLAv/OtmEeC2fxx2JBh44BvvFwkOGfGlA/Y76D0RYOAQwkWKEiMJSoJEeBhYOHHIslBlYqD5HZ2EkIhYNrZWWipqeho6BmaO2d7axTy8CuWqVj/jw8YGf6zWrUOnLgP8TDM1uazOz43x1AYe9aVpIpzf2LWD6R3vRv6ANZ3476QlhmtL0I9B+GiyCk/ahJqcIMxUUoKF7gGtIYnF5j58FNZkGcNkkMJWCuTKlDVDupYaJNWs0vDtprwH7ibMMp0aWUazUG/laBoipQo83dTU6BnazCgpNDnAw7LT6ZHqMiK5g1MNGeDmo47Rok6OZqINZD9EICAqtTYW8wQR9G7mt+zGlEqcdABPRXCRySqvWk36JluDsKT0lGIbqhzmOa6CjQ83oQ2QSc4Rdi3rKnu+vV6G7eykqmP1VEbS7mX662UQU0digQXGqilMLthotFXczl9Iq6zyloWNBY4CP9PiQEspHy4lgPv4+LfJ2p8vZRlKcIpkoE7uPCCsXLHGos1gIk9ZiMaaoeY5w0l9rbATYicDQY7QgrziB/kVlv9bQS4CHMIB1koSdFNNDbKtBt58kX4x+HN7zyjRYo1Qi/9ykSoo2j/t/YDpTiAB/Tsy0UvU6DE5R3Z+OmQvEJuZ2NL/rLgnBzOGEVstYyDZ/27hRMHtlsRRbtqpJgoP/mPTLkoND5YhG2CmEcVQcP/szy2CR4d9VWR2x4/YapBL2ae9gK/vERdgcPBYMGbydzC26c5P2txTj+L6gLezD7v3cLPe2SEodVOGUt0s7T3ZQnvVGQVaYhFVN9PLPRIT57clzuF0NPc0PKU0XuvAzleTkNezEg7sDVQ5ol9y3Yl590WWR2/7SFIZn1szLcxq7rLm6bXc7F6Fp1PvQm0aN/wWWweF+qRbH5jCDPBZLXFZEMOYhyXTQMeNtCy83kyjCrvBFAWbHw5iyzbsx9aaZPeDm7mpkRrEI/PqLqvAN/enUhegfRUNdLuDi9mfNfAohlwm6+Tft+ms5in3IREFEh9FKB36iFzp/Nxr39/GyLwaLOfoynh/B5TadWRqR+VuxvqDh2FxC6lW3PN9kMuLv0wyBUoUr1sWh4f2uRTWHpbuf7Z0M5d7dKmTe+NA2BmjVtYXml7kgnbeWeOyQ6rUrvubtX9xidWs/u5dMduxhrzFSnjdA/+3Gc+EttUSZGTu07ZkSDzmk94Sbfj1ONcag9LZMPipqEJha5zx6cMQZuE7pra+d/bB7ye18yi2TePTsotkDOaB3Zy9416JznXEicLJLIN0WQFah0d0Wsx5H5i24VMDQXJL3+6QGdnZvXa9JbgPu6PoCC8dSCGRpQNmFuW8909fFM/B4zP8ygw7zflE9HBH01xWf0jYVc208cXJHNpbJy6AXOo3QiZqsty2nhAfv3fKa9c3ePpV48auCMhZIpczU6I0DmcIB+z6NraLoLhWcmDWTwr+dhPDmcOZk98lQYIypjHJRi9MtOUZtpuwuaL25jVRooTZ3D6iS3pP3YBs++su8AigkLuQL9CZOMhm1MEKXPmT+UxdYmN7LL+gQtrXfKcBDokzLbPVYJf29j7Iz61gXdQxvV2euMEBaN4aacM7BSNxv0Q69+uS93Q9yzUvyukmqmgfipK5O+H11DNtvVLlvZDL/mS24Krtj2lBoELQ3G7dEtnweYzPuRjfxfSeFA9VFNz+iMttX5tosVsPC6sztjq2X207t2hpxe/AcXkne88ttfUtdbOYfRy3YW7NsP76SMFVuYs03Rd3kwUnpaaN7Wh2LwqeYfNT28Ea7hEbLpBNe4frtHXgsNZuLT0xmXQgbopXDy3XGBlcohVLa0Wy6RFXivhX6KqCWIYGbTZ4P/u3xI8KSdOGmpYFJ35KO1jK5Cv0skFKqf0oBSUc74Qs4E6XCn4L1PBc3o2nyMo9570zJBjvbpvHybclq5ujuCQdTpKTOORNniOKDE3CK5wjmo0bT7XlW3l7p/MtADNTzbZeHw5hf0Q6AZVwIofNpGZ2Vv4G1qAWsZfvcjIs3SrV/qDNX9EGa6WW1Yv0RE+UX5E6v6uGwfImM3jRMzjo9i7v2Fb7HXsfPbouitqaeayMi1iUWX0ODtuweacNlO3QrBcv4fwOvgij4CgG+qmhGAq5nx2N1uHHqXwcj/z/nI7W4idffRu1zmJn+x7fSmcqzbIMvIuvmz6gdOqastsXsiIMvLVz5hXcTY8dYynPMBd1o/K+cNzA7YA4ZEg0wspPbxO2EE5ky7yuiPEHt+zWXGRYicvkCFTNjXtxLE7bKeuvvsI2iEtuO/JOTFpEWjxD1vYfN0Gt5bN3+8kNnPzyn2ajzm5vfBHbKdHCqq/imekKtMuN5RRxmYuSIdywtD8VRd0XfeC7WwmYRf7c8a4Az9G/0dW4E+TAwYVDms4JhZfspeBdM05tGubG5bRt9CRUfKPMlwhbJ2wkE7xFDH2fboepVqJnILy1X2IrPoKyg/40PqUF+wpmj5eO+2XxnDjxR4Lr4N4+yPuiT/IoNkf5l/8Z1+MVdDQZfH2mFpdCFQWNXR9UqMgid30cPlmzoLU60r4S1hd9/h/dy0z81tfcR/ndFNxOv4Do6rBqzZByvwvri7ddegD7NGG/RyEnv0406OLQJ2fXHdi8XXttz3bdF0lNcA9bz2iTqO1qbU1phws6b3S1xITd4zs9iutpCsHtyvXV+Nke8jaYV10l464ntUMUdmPtngbdKqHekYlcdRCQHRp0lyiGZbF6F17uYiVbCa24v8mQuO0WIT64Z21gt+7bwiWiNLZL9lrqcLmnWpoORRT2I92RK0IRtxnkkNKNVK6TbQ57cf2lORQ8X1QjW+VFtF0cMsYH8nvjCOIG8y6utq/1dWylMOxGTvoz4N4T564YsujwTjQ+6uYRP65c3+VPO9G593rGJTgQd9r1NPRjf/7Jp4ql9qUAkTSz3va6f13OVuKbaE48XfuC+bc5z7edYxsXjAHEihniKG9X+FD4IdHox9teFm/dlPgxGw3sob9zg6ycEj2DbsxFiN3ZWkVpE8e8eGBI0MFgfSFt7whwVEzmDmE1WIBs3FFROhUIlE5NVjTmDgsrypbP48L7LBlMVZVS7DebJYFqpZplJvrD53FWVlQOi4A9dDc4XVox2dRYsWO6NFg0v5jvIl0gOXk8kvOCi8QvBjJWvbU+giX/ou2hmVHhLsQQ4pB0dKMn/aOjUF6dhU9H5Qfho3AcWIsMTldUTgUCketNF9QGM936D9tN0X4dmqRvUCr8ZpM82KQ0igpoPBN3KkgrhKpdi1eZgf34MowRvSy0LMuYBeyuQitn0wkF4k7E4rfi07Z0f2kaftlJmZS+JC1tSfrdhQyxva7RX2JF+cS6Z+XdrGcF9IzyWMFnS/8QZ7qNiooMYA8tSYYlvZGVI5x/6AdC5h8ZShpxQZVXLnDC3I2hpb9cV11X/vyaWFN49drSPLr8zndgBTIwVVE+5Q9Gf3e5P7A76w34y85CRdOI1qeU+k1mmb9GqdPUKrVgNuEFXafs+706dbB7bNOiMUConBmumrl/0rHYyt5gIPL915+/em2Ja09bu2vvmrKKBcoKuajZmiv2V8pVGl+ONGA0Sf21OTFdoQ//k7asFr8weF5ntqbZZFT5g0rL4t8aF3Ff5fO1OaIB4AKhla3D3UhOcuTJgg+pFPWCdQx7flMlRqx9nlM8Xu1bKC5YX469ARO932Eyl5uwk9lud7G7qASfaMgyywJFsIBU8fmr0NQbTNbmD/egtq9+FBEbWfC4d4QQdSmdo5WJeoEUKSnHWri/t09kfarjo7R6Ho1kv1mGZjvELIe4bqxtwFBPM1hQ4/Q35l7CVUzSKX95amlKXadZnVPRKQJ3NV+Nske/1IDK2OL5BuOQ971l73Goej2Fw4lckbP9FnnNQwsMsk/JQ086JjYumACE1JkNl7EXsRtSZsD1yzMrVv2++PelS35Y9cOKL2bWLvp54mcQ/bzhUeHePb/u/nXvI+/zxn17/5/+H8xlPdo4uQu5Gzn5aAMd0BYMzQwsYAR/ZYEbyLLaAqsz4Kzpaz3GIOakdWd9V1FE09jrFfxmYIElD2NJRgq+laj6Dgez6TLSUgdAw4HwQnW8fi+LdAPZk4X1a20NgZH2lntvFdcUWO01juJpb7/wAQm/iirKNmU3R7ePjibkdeq1vQ6HvrdHb9e3GfXj1W06WzafIbzZy7HqleWE/cZvuClfpqYAE/AgRTbmZrh5NDQes9hGF5rqNbIel1PWW69pHKDWzTEY/9ZSyZ47DMZ3BsBA5g/qDX12h6G3X59vG7biTcOsW1PUzK4XDMbzDZnUfXdGWGnmIQeYQw6Y6nW6ZD2/JWYS2Om9yPHQaJhpsYMZP0Ai3kxJTrnBJ1Fr/2Uw5mwYpLVTpWmxWBTBgMpiHOmYbbAKxJ7K/AR0qyHazxrNE4q/3cHtThgDxjxNV4c2t49COE2lnFZTSNzTFOppDcAhi/9nQHC5J+AROl0l3nRt0mv8qkebkfiNjLThwPBygL2iKI7/gC3yX7/ykkm/TNYK+YsL2CJTfY4smJcv66pXm0QF3OX54x95NQM9KqOLTA5l0S+QyBTXzciIW7UgOzSOGLfSuEo3j1XvxI8DUf+WNGK7JgLoHo4/BNec+GX4tKUXdKUoZ7cdO3TE28T2jybiP6xCLW55dDCar0kYxxWWlwPuNeYUFaHxscMf7Ah9dYG4ffzT4OLF1RACiocj4doGC42tcosy3QVSSUl5W3fGOBAVl+DuaTQRSdzSTHiyT1tDXx6dn+PhsepBwa6zpk4UpL1Pr+91OHS9vXq7IyodtV6P3jaY2f0Pg/FyUSZ10UudtAEkvPpf97o4idxt9rxHe1+S2v2Sf4OOL1B1JjQSbl5iZ4om3wdpEtoYEzE94ik4Jj8zPlH3MKa26UzMxIFFwtPiuMjB6pvs/mMx2fDd7q16CtU9dyr8U6Z4OF7xTxVXtIDrTEnIigT/IfmetFl0h+hXIZkkTEz8ZOKmJdHtljpqPeU8J37d7hZBXQkefzo59tgr2njkNE5L4IiNZZlA8Xduji8osJiaudmlBjbZGnWd7VGrZYUNHKN0kCGYn0mfx6ePRNFT/OmMnSzeEsHfIALp8brsD1wdrsnxydGO0avEY/jogbOc2s794A/kRAoKmw/i+RKtOmKJHoEbJvIY4MrF/5YurgjWUu0E3j703+ImXbNurFHZrFy8+Xk+FnAFXSD6A9ir9yZLJ0omJo/cfw/aUbepfhOY/BqvTV7FDyDOI1NmX9F///e6VSVLStb9kKHj2PUMQPTN0h61TlbP0h+3gKtrYBsj6+twKMcOL96go/PNdpv2wJEIyS429zVxhUIhJCPZCdg7uMdahRm8s5SXm0U3c7lxpiWLZykpNh1FcEpwmRkZNDw+dURlAgOycGGFdSoQ4PYFFYWFYxSvorzDHLMyK2A2ZwU1xeWYlLSKmRbAPy7ACVSWFVczsnBydWNPCIga0ikmjek1v62qYWUKbtkjSsav14tWotfpCgNiY367TOnT6sz1N6uMJ3a9qhkAGKS6jqo3Xh6lBrs2k4X72Rm39Rgps4NpNvCYmN530pNGYrYNU78w6qvJIl0TP6dQLlPaadsMJUqNrizIA77l5lbJyXXHh3qHlitefhAPqEh+PcGp4Y5Qqy+RxFq1RKDWiQk5Xw3hGPNWjqCTDryuS3QqKqXSKo1FE2xXAibSUitUl6b1mZyk1cbWoMouaybsMNT9bE7KcBQvgdZPNVbr9IZGVXZAr1M1dihs3STV12TyFTWJlH+FTP7aASox6sLRvxswRYCP9PbylUXZGnXVoVmhUyyXFwZ5NnuQpyiUi0XO2UOaKk22qqiX7+2UmaQsnkkho/rnCOnPmiky/gk66ySf9zaL/hbAnN65bqNLawmqOxAn9XUPzcnp+SVLw9a9MXGf0DepFX4pqupJu+JXVXHVzzfpjyqwYuDgQDIqKw/nGlm4cmdRbwiMflIjEZ4ssI/91GqL/Lf38bLO2LzVIXABJSmQcmq0OrbPKRVL8rMMn07LrimYVErlWGSK+PeDTBLTopCzzKAP3b7RO/1WQlkNufivoIMDFhb44lBDR6bI+ITE5PfTUs7rGlDV43oSy+rJU7L+LCV/+2FerdaSG/9LMXgXpfJK11cmV7Tg0R+kxuz/K4OkTecWZKBpWRt1eN+5HBL1m5TEJSmoL5vKk92XfyVnadPdFHqiA8MAJcvN1HeRm+5RnR6ud5el463ANPgARdCmRE1Wpqy+nIB9icPcxcWvHClJwv/+f9lPqKLazPs3KlJX+oDJJNUXusD7KJlZSCyWchKL6EZDloCsTVzIzU07HJ/FM0OOvDu9mfTTPHqOx252YwAWC2EwEBYLgA69xdESt7liS265wOJPAh+jnG6NWOEyO51us0Ls1hQ48bhUTAYOn4FJxWHfxNxMSb6BQd9ITrlZm2tXCYR2jTXXrhEKHCqwM/7EI1mH42g8A3BmXyrOmi4RWZeV7XHkykwiUpGMk+ilGw0Mwu+YMAwWYBRNgoG37s7UrTPBcBzpXxKRi0XEFwrSOpV/Lqv5E7ziYXcQvKR/SFgJNrrIkfUn4ibKf0RcX89lmgcRz+1mzNarauos/KgVLtRLxOxvhRTy1n5Skq6jwGMOypW1OgnH4xX1QZXq68iR+xJyhJ4edjQ3XKeTiqaEgNqfqO/KjwjIVXVaKdftFU77VamvZQv+vo/k+59Eetge4+0PO/zvAzm+mp1NA6tuZjvk7aw3Bd9mpZcfsXwc+4Ev7oN2zRFzehnQtc7U3FKb346pEJa/fJvs3bUpnmMdEOdJMGjmJVA0YLdnwXu7eUByr5PdCe530lbE3hnV0bm2E1ytu2VbzdpVVMzaqWf11th3tnWsSY+btcO2lqMFB+rGuNq8tWnB7Skn5a37d+yvvCuVncVF17heNCBxK2ld9zhFqPajVmx2gBCPtOeayLaytHPvZn+IOIpqL+Lc66IpvVM7cp7ZEuOI+wJ43Hvv12bKRdrjCQHxN5j+IHA3DumwmEl5FWme9B8a2OrGr/T7Nvn6AbJuw+gVcGHsa3TVn0vFBZeOryVJfCNffC6RloPOTALnqjevPhdqmzecK7q7q86tIirgs2pwkx0eCy52/FseWC/Ezl3cYU6/DBw1zB82H2xoNB1cMHzUEPDtMfQOaw825ov7y41KUa74lbfcDJGqUikOmsxif6VSxXOQjyra/NiepPTjGKfEJZwoqx2V2ApXSBpqZRMul2yioWaFpJBSkLxbYt/SmqF2cP9yRlbpsvmUgt9omdE+8CJGXc2TeGS0j1N/WlT21HYam76WmLEQj5u1ju96mLXtg9srDk1Rn6P5QmsRU5pTzhTbRAyG0WnabOY/PfIATf4zk+nC6kWZNsFwRfnqPQVg7ldLUKnyG02q5mC2hX+FlIPyoXgoH2rj+lHtKIguk5VQlnbUE1YU+VhiAn693JxwNC9PaW8srBDmZdBOVaYv78mkvU3Cqq5ZEo0J9iJpbn1x1QOBk5pdU4DzqT9NpicRcOtzTYn9z3lDYaXYnm4+WUdYTqUxTpJwjmvmBBPKVvwvEqyMdoxLamokixz5kSvPPIdjEZ3Id3AE7VMKD59dolTGq8rNV/ALhYFzzozPTmxKYeEFAhYr9dVf5nnSp+cXyQV5Bf0m43CBM/YPmPLz+03DzgLOSCCazK5n2mzMekU2uHKOZCtoTh2d5Dp1pVhcrdaKKyslak3kLGjV5NXVxMyldALeO6y0iyt0rXmyGlrtTl5iPQrVk8QBwa7+16Prpltbp8JFmK5D+qKtQ+VF5YNWENrHMGbRDQw6XWekScFEaxbd0VBdjOLUMCz6PjoVQmPDgO3mg+YHoK7y/eb3mxT9vQW8COWGcDV3WYLsrdllIlGxXBYrZUJFRoRxmfzzuFT0DTnX2tltz11FPU7LvEilXMykXbIODPVbrcMDx70dHTZLW1vfOZtloNNqBXi0tilLb1g8SHnt8Cd3D1HSflvmSrpl4mWaeaU9dS3KMpJK+3yQOrmczcJQ02vR7mRnUkmjRiHxNHBG53W3dYNVyLKVFflTgQCu3hUVZRo/v6DY2s/97MokSWBXMv1mEyvoyBFSVu//eoBTVlAWEH6ENJ8zn+2db17AHk1O+RpbZQlaArkyX73AoK3hyiot49GM2Ew6WhC4FLzkpvvsoyBAHsr4bN62xk+cy5zoo/Z99umOKTIB+mHHthPzAOHuTOkSABH6y8HLacd4SkEw9KB1rBV8UubxWK0e0211F0Db58C21osHMWQM1noxQuyJaAtGlHAQ8lwK6C4Org2uOdM6gUX5/X/X/13b3zPVBv4Lz/ob/q4Z+GxtB15dw+WGS7yKyxX4NfuD+8HC1Na21pbeH1t/BMffydw88X/E9+j0UwUBBKs0T8iVFmSunqKm4H4UBDDMUqsQLO7ZYx6cNL+xzTywwwzikaaCNtA1env5KuH028eYM6Hx7ceIN85Elm8ZfwjK7s2M/zczEcezsuj5QhHdoVE8fi6bYRcJGfm5DBYTnFSqk5Dh6zVfH51fOAwx8IHeR8+3Eh9pJ9Vn1wmOVALgdKSmSc90DnTe+NxlfxGmai4L2f6Fj8rzigGv2Q4kEMi5DFTN/lgG6Y8eADZjxi0C4VYG4SJhfRHB14Kx5Ru7l4N/BZ3LNi5YBuKUK8YQS4eXLxxevhSxdfWCD+lSL5WnZw1hHGlpKswQi6d3U8EeLLHyPoF4v5JIdNwnEu47CDYyhYqzRAGFVFJDuSQ+Jra4NPc0i0JpGB6//uNPoUqb5EaA5HcZu0D4l6kvdqp/PReTMByfHHY/PdcWfpGVCc3Gs97xog+hEiJ8BDmG35fT3n/9lNdPPvl2ZmAjQYBWnjkiRN7rU9vvddaSe31s8F6fO5F8oQaQfktzLpkTn5hWsXiax+KpkqJXPq1nTfJx3UfT0k+UO+yQsmojjjmUTPQTRqGvMkp4h0m+MOEI4ukmJqBjTEB7cgoVPXUOlDtbevIU6rCnU+/F7MDDHne+F8/3Jl78QU3a3JNLrUc9+VTP0z2GuiUmgsTjWcpt2CNd5xJNzPPw9Glx8nHd7JTG0lJalXjRnfqWPPmQ6nm609BE9V2+0DQMvOgHgETS2ge0fcmTd9DzdLORkiq72mHiEv0qDFOaXRokRv9LzP8oseCzxNjbxKJ3EuNfJCaerbb4HQBrBbYD/3/fYBK+YzucnTzbxXY7e8Cm2N7Y9I8VmknAKPvCAFrZ0WyT3NUM29lVF18Ej9krWD/oDrIze5we7TvqFz4O7lJaRKDc8p4NzBQjFuFY4x+796a/rH3lT2xJUX16lffcgcrluo+4c3SscwkjoBrYD1v1UnD9z80dBQz65TRvljYt6wdlOWkY3Hsm2uvdc+9bhPQLgD8AWgP53BkI2TjbzAbZO53mo1zV0M6yA9numgG2efJgvQzEpnrafQT4P82M+mCu0mirT59uVLh7x4yQbWaD1fn0hvOoG7aZIxgJ5GWnUYY9vl8WMuwsu8mOsydwIq0YBwPHcakLsbPsZqfjZIBXdxsPiOnHN7ofA7HY4Cfd3wA/4FTuZ5dBQYYogGyTZ4zLSs+yWBZkSatb61gmAJMvmzNC9krXhxwZ4JWt0gCvEU+sPD5XDuSsnWMDMnM0AeWGGgi9vgXI6TmIwXjx5HeZYmdg79VovIoEeLt9EoDYPCG+hlxMxNxzYhrhnnkVcH5hHIEmrIZ0rCWmAJyEVC8r87iFKYCvXJQnEGjE1UOSgP83hrPQ4euN3JKFfadttZ4wGPiqqfvQAxtbf33RgHhJ+tX9aEhsfOHrhfD4ZoqHUXYxX17Enive300gp4aAHQdLYZGwkOhUtWJnRWdm8/LEfThB8u0VXbn5XgQIkBb9fGb93T/xyr8RYWG/AXz054xmAPjqvficq13q7OUdkAgwAAGUJ24E0Oytjv813F5+0/oKjjawk+p3HsKPl6dDsp59V1EwlL3zf5DPwQ5g4q9HyT/lSCDqKdeOf3/duo8OgdQ29mG7TykLv89JKG4qAtZ5UIaycvY1cZ+UDCa+1NXoyxWXn9Cb1FcQ5dsheUB0LhH58BhAW4qMoYoniJSXYmQJ8IASmHeCM6VlMCvF1GzZRQAZQEd43XMf5/7gnmTutyjXDI2M4SjMxk/zIZPfZ5MMVy8B3ecXr5RaG3Fu1DBFX6FN3/n14lKObwezRRaD6MQcqQW/2uM2Yi4pBaRsKUr78WaAGVvWBuFmwp5R5thIq8fMuFUH4AkrQA42SAMTaMAC4rMnbxNsGKTaJVQH3wqJbE8oAFcldAuk598r8gx3ruM0FI/ZcB0aY8f9A5hVcjfgT+wgXNMc5gQoO4WdnD02+yCA7prIgANhV3T1G/H6Rccx8bhYlt6HQPW1hXQ0oFkPxCMSmocfj6G1nFQrYV9L7qn0NkPELj8d6yZEOjYH8NKi1uJx+9SYpPQ/5bmLsiWYs4rPGJB9sChrknHaRcUQWgCsj69+6TJWxDgm+t4Tlx7seacsEgiFMAyt0A49MA7zoXD+2LaTziRvCsw7HIzdVoYBQG8AW+BHaAlgPNkj6rCKO/oJu0gAsBosXhEd1yxtqabYl/4U+lYFAdEGFIpg5DLIniq0294mothEZUfcVeJxEJzHx8Eg3DsujNz7x8FRbcTwa2zouAhkJcfGkSLbUE4n1YRQqYtQas2iEZ2sB2zVrlWNNlY9OriFX51iDVubNOvx+bJxh27ZeNieYcM1bOyjbXqcZLBbkFumuzQxc2BPhg3M25P6HHrtV7V6RdCl/OmqRMKfeEh8fMIwcb2B2Bjl58hXEF9Sk5zsRri7uZSh0JWDuqwSZkRhgt4CGlqmQSer7QKZqov0dHprqNpLPTARvZ7YNIRwZq9aXHXjgTwT+bcG1QvWFtrecb1BPI2rOgNM66HVSUIf42gDgOHOBQNn1HpNndetlYmmXpbf0TU467wLGJhY2C665LLPcQp71d/5byT0hS81+do6Rx0j8jcxyesBV7/iqmbXKGTLWap/Ug3ltxhop95qNxOzdhZ/yNVRl3zne6qsd12PPv3BQS9H4dz0OsKP7QC3QcNGDNlj1Bs8/uFVqMgyxUrMs8BC85UqU67CXz5UaYedkl7NqL8W8K9jvLQiIQQUBUVDSCgGioXioHgIVUKJJZVcSqmhw4QNF7600suIEDFS5ChRhTz0v9nIjFaWsKDHkCBeugxHwO1FNuWEJWJFSKSJGQvKm96ihxSjio+a1kmnvO0d73rPIYd95GPholFEWWqxFZZbaZFqvxl3XGSwTdgUR5x/3fM+IhKCDabV0MWFCF78BAkTJU6SNFnyFGVbzWCVb9z2rRvulPNId0RXQ18DsvcUP58v1vFFfEGUf2JLe12L122LZEeFIpmISu3Ib8U3racxov2UhuNaz7ntCvFOcyvTvsiPnxP+x/fJTvfxAz5mL8a75qXjaTu+baPS5u3qDzG6YQZstOM2yjngyOOA6yauPeKgLm96BxsGUHDgAADIAS70gEDNsDG+XhEyYZdolo4PM2xN/cA9p+6dFmW1Xw2DzovfLn5pjw3/Ylgx1OOFQoFkaK5Das7oau/v7YgS764nBWMivhzLZVG/jGhxw5/04Ue9I3t7nAEmdKT2Heiieo5vqW+6xKNCGfq3GQf1bp3BZvJy+7K2upYevuD9mJt4CKsAAAAA) format('woff2');}";
 
 // src/client/cuckoo.css
-var cuckoo_default2 = '/*\r\n * cuckoo \u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\r\n * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\r\n * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\r\n */\r\n\r\n.cuckoo-root {\r\n  width: 100%;\r\n  height: 100%;\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\r\n.cuckoo-root > .astryx-app-shell {\r\n  width: 100%;\r\n  height: 100% !important;\r\n  max-height: 100% !important;\r\n  max-width: none;\r\n  overflow: hidden;\r\n}\r\n\r\n.cuckoo-root .astryx-layout {\r\n  width: 100%;\r\n  max-width: none;\r\n}\r\n\r\n/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\r\n.cuckoo-root .astryx-layout-content {\r\n  padding-bottom: var(--spacing-10);\r\n}\r\n\r\n.cuckoo-root .cuckoo-column {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-content-max);\r\n  margin-inline: auto;\r\n  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\r\n     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\r\n  padding-inline: var(--spacing-3);\r\n  box-sizing: border-box;\r\n}\r\n\r\n/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\r\n  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\r\n.cuckoo-root .cuckoo-column .astryx-section {\r\n  box-sizing: border-box;\r\n  width: 100%;\r\n  max-width: 100%;\r\n}\r\n\r\n/* \u54C1\u724C\u5757 */\r\n.cuckoo-root .cuckoo-brand {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent);\r\n  color: var(--color-on-accent);\r\n}\r\n\r\n.cuckoo-root .cuckoo-brand svg {\r\n  width: 60%;\r\n  height: 60%;\r\n}\r\n\r\n/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\r\n.cuckoo-root .cuckoo-aside {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-3);\r\n  margin: 0 var(--spacing-2) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\r\n.cuckoo-root .cuckoo-page-head {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  justify-content: space-between;\r\n  flex-wrap: wrap;\r\n  gap: var(--spacing-4);\r\n  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  min-width: 0;\r\n  max-width: 62ch;\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\r\n.cuckoo-root .cuckoo-live {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  padding: var(--spacing-1) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-full);\r\n  background: var(--cuckoo-surface-raised);\r\n  color: var(--color-text-secondary);\r\n  max-width: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-live .astryx-status-dot {\r\n  flex: none;\r\n}\r\n\r\n/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\r\n.cuckoo-root .cuckoo-rows .astryx-item {\r\n  padding-inline: var(--spacing-2);\r\n}\r\n\r\n.cuckoo-root .cuckoo-rows .astryx-item:hover {\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\r\n.cuckoo-root .cuckoo-section-head {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-3);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  flex: none;\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-provider {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-sample {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\r\n.cuckoo-root .cuckoo-mark {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-mark-plum-bg);\r\n  color: var(--cuckoo-mark-plum-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\r\n  background: var(--cuckoo-mark-bohrium-bg);\r\n  color: var(--cuckoo-mark-bohrium-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\r\n  background: var(--cuckoo-mark-sensenova-bg);\r\n  color: var(--cuckoo-mark-sensenova-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-size="sm"] {\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark svg {\r\n  width: 50%;\r\n  height: 50%;\r\n}\r\n\r\n/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\r\n.cuckoo-root .cuckoo-provider-foot {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--spacing-3);\r\n  padding-top: var(--spacing-4);\r\n  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\r\n}\r\n\r\n/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\r\n.cuckoo-root .cuckoo-arrow {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--spacing-8);\r\n  height: var(--spacing-8);\r\n  flex: none;\r\n  border-radius: var(--radius-full);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r\n}\r\n\r\n.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n  transform: translateX(var(--spacing-1));\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\r\n.cuckoo-root .cuckoo-back {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-top: var(--spacing-1);\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\r\n.cuckoo-root .cuckoo-hero {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-4);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.cuckoo-root .cuckoo-hero-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  flex: 1 1 20rem;\r\n  min-width: 0;\r\n  max-width: 68ch;\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\r\n.cuckoo-root .cuckoo-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\r\n.cuckoo-root .cuckoo-form-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\r\n  gap: var(--spacing-4);\r\n  align-items: end;\r\n}\r\n\r\n.cuckoo-root .cuckoo-form-grid .astryx-text-input,\r\n.cuckoo-root .cuckoo-form-grid > * {\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-field {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-field-max);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat-value {\r\n  font-variant-numeric: tabular-nums;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--cuckoo-line-subtle);\r\n  background: var(--color-background-surface);\r\n  pointer-events: none;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview-lg {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height-lg);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--color-border);\r\n  background: var(--color-background-surface);\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\r\n.cuckoo-root .cuckoo-prompt-area {\r\n  width: 100%;\r\n  max-width: 56rem;\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\r\n.cuckoo-root .cuckoo-row-controls {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n  justify-content: flex-end;\r\n}\r\n\r\n/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\r\n.cuckoo-root .cuckoo-choice-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  align-items: stretch;\r\n}\r\n\r\n/* \u767B\u5F55\u6210\u529F\u540E\u300C\u6B63\u5728\u540C\u6B65\u5230\u9875\u9762\u300D\u7684\u63D0\u793A\u5757\uFF1A\u6D45\u8272\u5E95 + \u4E3B\u9898\u8FB9\u6846\uFF0C\u914D Spinner \u56FE\u6807\u66F4\u9192\u76EE */\r\n.cuckoo-root .cuckoo-sync-hint {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-3);\r\n  padding: var(--spacing-3) var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent-muted);\r\n}\r\n\r\n/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\r\n.cuckoo-root .cuckoo-provider-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-3);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-wash);\r\n}\r\n\r\n/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\r\n.cuckoo-root .cuckoo-dialog-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\r\n.cuckoo-root button:focus-visible,\r\n.cuckoo-root a:focus-visible,\r\n.cuckoo-root input:focus-visible,\r\n.cuckoo-root textarea:focus-visible,\r\n.cuckoo-root [tabindex]:focus-visible {\r\n  outline: 2px solid var(--focus-outline-color);\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Magpie \u5DF2\u5B89\u88C5\u9875\uFF1A\u63D2\u4EF6\u5757\u5185\u6BCF\u4E2A provider \u4E00\u884C\uFF0C\u8D26\u53F7\u5217\u8868\u53EF\u6298\u53E0\u5C55\u5F00 */\r\n.cuckoo-root .cuckoo-plugin-title {\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-plugin-actions {\r\n  margin-inline-start: auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-magpie-provider {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u4F9B\u5E94\u5546\u8BE6\u60C5\u5F39\u7A97\u5185\u5BB9\u8F83\u957F\uFF1A\u5728 dialog \u7684 max-height \u5185\u81EA\u5DF1\u6EDA\u52A8\uFF0C\u5934\u90E8\u4FDD\u6301\u56FA\u5B9A */\r\n.cuckoo-root .cuckoo-dialog-scroll {\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  padding-inline-end: var(--spacing-2);\r\n}\r\n\r\n/* \u4F9B\u5E94\u5546\u8BE6\u60C5\u5F39\u7A97\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u4E00\u5757\uFF0C\u4E0A\u9762\u4E00\u6761\u5206\u9694\u7EBF */\r\n.cuckoo-root .cuckoo-provider-detail-account {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u8BA2\u9605\u5E02\u573A\u5361\u7247\uFF1A\u7B49\u9AD8\u3001\u7B80\u4ECB\u53EF\u4F38\u5C55\uFF0C\u64CD\u4F5C\u6309\u94AE\u8D34\u5E95\uFF1B\u6574\u5F20\u5361\u7247\u53EF\u70B9\u5F00\u8BE6\u60C5 */\r\n.cuckoo-root .cuckoo-market-card {\r\n  height: 100%;\r\n  cursor: pointer;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-body {\r\n  height: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-title {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-summary {\r\n  flex: 1 1 auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-footer {\r\n  margin-top: auto;\r\n}\r\n\r\n/* \u63D2\u4EF6\u8BE6\u60C5\u5F39\u7A97\u91CC\u7684 README \u539F\u6587\uFF08\u4FDD\u7559\u6362\u884C\uFF0C\u9650\u9AD8\u6EDA\u52A8\uFF09 */\r\n.cuckoo-root .cuckoo-readme {\r\n  white-space: pre-wrap;\r\n  overflow-wrap: anywhere;\r\n  max-height: 36vh;\r\n  overflow: auto;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n    transform: none;\r\n  }\r\n  .cuckoo-root .astryx-clickable-card {\r\n    transition-duration: 1ms;\r\n  }\r\n}\r\n\r\n/* \u6A21\u578B\u9009\u62E9\uFF1A\u4EFF magpie \u7684\u80F6\u56CA\uFF08\u2713 + \u540D\u5B57 + \u5FBD\u6807\uFF09\uFF0C\u6D4B\u8BD5/\u8BBE\u7F6E\u6309\u94AE\u8DDF\u5728\u540C\u4E00\u884C */\r\n.cuckoo-root .cuckoo-model-chip {\r\n  border-radius: var(--radius-full);\r\n  border: var(--border-width) solid var(--color-border);\r\n  background: var(--color-background-surface);\r\n  padding-inline: var(--spacing-2);\r\n}\r\n.cuckoo-root .cuckoo-model-chip[aria-pressed="true"] {\r\n  border-color: var(--color-accent);\r\n  background: var(--color-accent-muted);\r\n  color: var(--color-text-accent);\r\n}\r\n\r\n/* \u80F6\u56CA\u91CC\u7684\u6587\u5B57 / \u5FBD\u6807\u5782\u76F4\u5C45\u4E2D\uFF08ToggleButton \u7684 children \u5305\u88C5\u5C42\u9ED8\u8BA4\u9876\u5BF9\u9F50\uFF09\uFF0C\u5FBD\u6807\u505A\u5C0F */\r\n.cuckoo-root .cuckoo-model-chip > span > span {\r\n  display: flex;\r\n  align-items: center;\r\n}\r\n.cuckoo-root .cuckoo-model-chip .astryx-badge {\r\n  height: 16px;\r\n  min-height: 0;\r\n  padding: 0 5px;\r\n  font-size: 10px;\r\n  line-height: 1;\r\n}\r\n.cuckoo-root .cuckoo-model-chip .astryx-badge > span {\r\n  line-height: 1;\r\n  font-size: 10px;\r\n}\r\n\r\n/* \u6D4B\u8BD5 / \u8BBE\u7F6E\uFF1A\u6539\u6210\u884C\u5C3E\u7684\u5C0F\u56FE\u6807\u6309\u94AE\uFF0C\u5E73\u65F6\u9690\u5F62\uFF0C\u60AC\u505C\u3001\u805A\u7126\u6216\u6D4B\u8BD5\u4E2D\u624D\u51FA\u73B0 */\r\n.cuckoo-root .cuckoo-model-actions {\r\n  opacity: 0;\r\n  transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r\n}\r\n.cuckoo-root .cuckoo-model-row:hover .cuckoo-model-actions,\r\n.cuckoo-root .cuckoo-model-row:focus-within .cuckoo-model-actions,\r\n.cuckoo-root .cuckoo-model-row-busy .cuckoo-model-actions {\r\n  opacity: 1;\r\n}\r\n@media (hover: none) {\r\n  .cuckoo-root .cuckoo-model-actions {\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n\r\n\r\n/* \u5173\u4E8E\u9875\uFF1AQQ \u7FA4\u4E8C\u7EF4\u7801 */\r\n.cuckoo-root .cuckoo-qq-qr {\r\n  display: block;\r\n  width: 220px;\r\n  max-width: 100%;\r\n  height: auto;\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n}\r\n\r\n/* \u8F93\u5165\u6846\u4E0B\u65B9\u72B6\u6001\u680F\u91CC\u7684 magpie \u8D26\u53F7\u80F6\u56CA\uFF1A\u6392\u5728\u5BBF\u4E3B\u81EA\u5E26\u7684\u4E0A\u4E0B\u6587\u5360\u6BD4\u5706\u73AF\u540E\u9762\uFF08order \u5927\u4E8E\u5706\u73AF\u9ED8\u8BA4\u7684 0\uFF09\uFF0Chover \u65F6\u7ED9\u4E00\u70B9\u6D45\u5E95 */\r\n.cuckoo-account-pill {\r\n  order: 1;\r\n}\r\n\r\n.cuckoo-account-pill:hover {\r\n  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));\r\n}\r\n';
+var cuckoo_default2 = '/*\r\n * cuckoo \u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\r\n * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\r\n * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\r\n */\r\n\r\n.cuckoo-root {\r\n  width: 100%;\r\n  height: 100%;\r\n  display: block;\r\n  overflow: hidden;\r\n}\r\n\r\n/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\r\n.cuckoo-root > .astryx-app-shell {\r\n  width: 100%;\r\n  height: 100% !important;\r\n  max-height: 100% !important;\r\n  max-width: none;\r\n  overflow: hidden;\r\n}\r\n\r\n.cuckoo-root .astryx-layout {\r\n  width: 100%;\r\n  max-width: none;\r\n}\r\n\r\n/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\r\n.cuckoo-root .astryx-layout-content {\r\n  padding-bottom: var(--spacing-10);\r\n}\r\n\r\n.cuckoo-root .cuckoo-column {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-content-max);\r\n  margin-inline: auto;\r\n  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\r\n     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\r\n  padding-inline: var(--spacing-3);\r\n  box-sizing: border-box;\r\n}\r\n\r\n/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\r\n  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\r\n.cuckoo-root .cuckoo-column .astryx-section {\r\n  box-sizing: border-box;\r\n  width: 100%;\r\n  max-width: 100%;\r\n}\r\n\r\n/* \u54C1\u724C\u5757 */\r\n.cuckoo-root .cuckoo-brand {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent);\r\n  color: var(--color-on-accent);\r\n}\r\n\r\n.cuckoo-root .cuckoo-brand svg {\r\n  width: 60%;\r\n  height: 60%;\r\n}\r\n\r\n/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\r\n.cuckoo-root .cuckoo-aside {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-3);\r\n  margin: 0 var(--spacing-2) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\r\n.cuckoo-root .cuckoo-page-head {\r\n  display: flex;\r\n  align-items: flex-end;\r\n  justify-content: space-between;\r\n  flex-wrap: wrap;\r\n  gap: var(--spacing-4);\r\n  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  min-width: 0;\r\n  max-width: 62ch;\r\n}\r\n\r\n.cuckoo-root .cuckoo-page-head-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\r\n.cuckoo-root .cuckoo-live {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  padding: var(--spacing-1) var(--spacing-3);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-full);\r\n  background: var(--cuckoo-surface-raised);\r\n  color: var(--color-text-secondary);\r\n  max-width: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-live .astryx-status-dot {\r\n  flex: none;\r\n}\r\n\r\n/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\r\n.cuckoo-root .cuckoo-rows .astryx-item {\r\n  padding-inline: var(--spacing-2);\r\n}\r\n\r\n.cuckoo-root .cuckoo-rows .astryx-item:hover {\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\r\n.cuckoo-root .cuckoo-section-head {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-3);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  flex: none;\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n}\r\n\r\n.cuckoo-root .cuckoo-section-head-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-provider {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\r\n.cuckoo-root .astryx-clickable-card.cuckoo-sample {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  background: var(--cuckoo-surface-raised);\r\n}\r\n\r\n/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\r\n.cuckoo-root .cuckoo-mark {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--cuckoo-mark-size);\r\n  height: var(--cuckoo-mark-size);\r\n  flex: none;\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-mark-plum-bg);\r\n  color: var(--cuckoo-mark-plum-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\r\n  background: var(--cuckoo-mark-bohrium-bg);\r\n  color: var(--cuckoo-mark-bohrium-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\r\n  background: var(--cuckoo-mark-sensenova-bg);\r\n  color: var(--cuckoo-mark-sensenova-fg);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark[data-size="sm"] {\r\n  width: var(--cuckoo-mark-size-sm);\r\n  height: var(--cuckoo-mark-size-sm);\r\n  border-radius: var(--radius-element);\r\n}\r\n\r\n.cuckoo-root .cuckoo-mark svg {\r\n  width: 50%;\r\n  height: 50%;\r\n}\r\n\r\n/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\r\n.cuckoo-root .cuckoo-provider-foot {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: var(--spacing-3);\r\n  padding-top: var(--spacing-4);\r\n  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\r\n}\r\n\r\n/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\r\n.cuckoo-root .cuckoo-arrow {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: var(--spacing-8);\r\n  height: var(--spacing-8);\r\n  flex: none;\r\n  border-radius: var(--radius-full);\r\n  background: var(--color-accent-muted);\r\n  color: var(--cuckoo-on-plum-soft);\r\n  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r\n}\r\n\r\n.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n  transform: translateX(var(--spacing-1));\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\r\n.cuckoo-root .cuckoo-back {\r\n  display: flex;\r\n  align-items: center;\r\n  padding-top: var(--spacing-1);\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\r\n.cuckoo-root .cuckoo-hero {\r\n  display: flex;\r\n  align-items: flex-start;\r\n  gap: var(--spacing-4);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n.cuckoo-root .cuckoo-hero-text {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  flex: 1 1 20rem;\r\n  min-width: 0;\r\n  max-width: 68ch;\r\n}\r\n\r\n/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\r\n.cuckoo-root .cuckoo-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\r\n.cuckoo-root .cuckoo-form-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\r\n  gap: var(--spacing-4);\r\n  align-items: end;\r\n}\r\n\r\n.cuckoo-root .cuckoo-form-grid .astryx-text-input,\r\n.cuckoo-root .cuckoo-form-grid > * {\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-field {\r\n  width: 100%;\r\n  max-width: var(--cuckoo-field-max);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-1);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--color-background-muted);\r\n}\r\n\r\n.cuckoo-root .cuckoo-stat-value {\r\n  font-variant-numeric: tabular-nums;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--cuckoo-line-subtle);\r\n  background: var(--color-background-surface);\r\n  pointer-events: none;\r\n}\r\n\r\n.cuckoo-root .cuckoo-preview-lg {\r\n  width: 100%;\r\n  height: var(--cuckoo-preview-height-lg);\r\n  display: block;\r\n  border-radius: var(--radius-element);\r\n  border: var(--border-width) solid var(--color-border);\r\n  background: var(--color-background-surface);\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\r\n.cuckoo-root .cuckoo-prompt-area {\r\n  width: 100%;\r\n  max-width: 56rem;\r\n}\r\n\r\n/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\r\n.cuckoo-root .cuckoo-row-controls {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n  justify-content: flex-end;\r\n}\r\n\r\n/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\r\n.cuckoo-root .cuckoo-choice-list {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-2);\r\n  align-items: stretch;\r\n}\r\n\r\n/* \u767B\u5F55\u6210\u529F\u540E\u300C\u6B63\u5728\u540C\u6B65\u5230\u9875\u9762\u300D\u7684\u63D0\u793A\u5757\uFF1A\u6D45\u8272\u5E95 + \u4E3B\u9898\u8FB9\u6846\uFF0C\u914D Spinner \u56FE\u6807\u66F4\u9192\u76EE */\r\n.cuckoo-root .cuckoo-sync-hint {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-3);\r\n  padding: var(--spacing-3) var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n  background: var(--color-accent-muted);\r\n}\r\n\r\n/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\r\n.cuckoo-root .cuckoo-provider-block {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: var(--spacing-3);\r\n  padding: var(--spacing-4);\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-container);\r\n  background: var(--cuckoo-wash);\r\n}\r\n\r\n/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\r\n.cuckoo-root .cuckoo-dialog-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: var(--spacing-2);\r\n  flex-wrap: wrap;\r\n}\r\n\r\n/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\r\n.cuckoo-root button:focus-visible,\r\n.cuckoo-root a:focus-visible,\r\n.cuckoo-root input:focus-visible,\r\n.cuckoo-root textarea:focus-visible,\r\n.cuckoo-root [tabindex]:focus-visible {\r\n  outline: 2px solid var(--focus-outline-color);\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Magpie \u5DF2\u5B89\u88C5\u9875\uFF1A\u63D2\u4EF6\u5757\u5185\u6BCF\u4E2A provider \u4E00\u884C\uFF0C\u8D26\u53F7\u5217\u8868\u53EF\u6298\u53E0\u5C55\u5F00 */\r\n.cuckoo-root .cuckoo-plugin-title {\r\n  flex: 1 1 16rem;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-plugin-actions {\r\n  margin-inline-start: auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-magpie-provider {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u4F9B\u5E94\u5546\u8BE6\u60C5\u5F39\u7A97\u5185\u5BB9\u8F83\u957F\uFF1A\u5728 dialog \u7684 max-height \u5185\u81EA\u5DF1\u6EDA\u52A8\uFF0C\u5934\u90E8\u4FDD\u6301\u56FA\u5B9A */\r\n.cuckoo-root .cuckoo-dialog-scroll {\r\n  flex: 1 1 auto;\r\n  min-height: 0;\r\n  overflow-y: auto;\r\n  padding-inline-end: var(--spacing-2);\r\n}\r\n\r\n/* \u4F9B\u5E94\u5546\u8BE6\u60C5\u5F39\u7A97\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u4E00\u5757\uFF0C\u4E0A\u9762\u4E00\u6761\u5206\u9694\u7EBF */\r\n.cuckoo-root .cuckoo-provider-detail-account {\r\n  padding-top: var(--spacing-3);\r\n  border-top: var(--border-width) solid var(--color-border);\r\n}\r\n\r\n/* \u8BA2\u9605\u5E02\u573A\u5361\u7247\uFF1A\u7B49\u9AD8\u3001\u7B80\u4ECB\u53EF\u4F38\u5C55\uFF0C\u64CD\u4F5C\u6309\u94AE\u8D34\u5E95\uFF1B\u6574\u5F20\u5361\u7247\u53EF\u70B9\u5F00\u8BE6\u60C5 */\r\n.cuckoo-root .cuckoo-market-card {\r\n  height: 100%;\r\n  cursor: pointer;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-body {\r\n  height: 100%;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-title {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-summary {\r\n  flex: 1 1 auto;\r\n}\r\n\r\n.cuckoo-root .cuckoo-market-card-footer {\r\n  margin-top: auto;\r\n}\r\n\r\n/* \u63D2\u4EF6\u8BE6\u60C5\u5F39\u7A97\u91CC\u7684 README \u539F\u6587\uFF08\u4FDD\u7559\u6362\u884C\uFF0C\u9650\u9AD8\u6EDA\u52A8\uFF09 */\r\n.cuckoo-root .cuckoo-readme {\r\n  white-space: pre-wrap;\r\n  overflow-wrap: anywhere;\r\n  max-height: 36vh;\r\n  overflow: auto;\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r\n    transform: none;\r\n  }\r\n  .cuckoo-root .astryx-clickable-card {\r\n    transition-duration: 1ms;\r\n  }\r\n}\r\n\r\n/* \u6A21\u578B\u9009\u62E9\uFF1A\u4EFF magpie \u7684\u80F6\u56CA\uFF08\u2713 + \u540D\u5B57 + \u5FBD\u6807\uFF09\uFF0C\u6D4B\u8BD5/\u8BBE\u7F6E\u6309\u94AE\u8DDF\u5728\u540C\u4E00\u884C */\r\n.cuckoo-root .cuckoo-model-chip {\r\n  border-radius: var(--radius-full);\r\n  border: var(--border-width) solid var(--color-border);\r\n  background: var(--color-background-surface);\r\n  padding-inline: var(--spacing-2);\r\n}\r\n.cuckoo-root .cuckoo-model-chip[aria-pressed="true"] {\r\n  border-color: var(--color-accent);\r\n  background: var(--color-accent-muted);\r\n  color: var(--color-text-accent);\r\n}\r\n\r\n/* \u80F6\u56CA\u91CC\u7684\u6587\u5B57 / \u5FBD\u6807\u5782\u76F4\u5C45\u4E2D\uFF08ToggleButton \u7684 children \u5305\u88C5\u5C42\u9ED8\u8BA4\u9876\u5BF9\u9F50\uFF09\uFF0C\u5FBD\u6807\u505A\u5C0F */\r\n.cuckoo-root .cuckoo-model-chip > span > span {\r\n  display: flex;\r\n  align-items: center;\r\n}\r\n.cuckoo-root .cuckoo-model-chip .astryx-badge {\r\n  height: 16px;\r\n  min-height: 0;\r\n  padding: 0 5px;\r\n  font-size: 10px;\r\n  line-height: 1;\r\n}\r\n.cuckoo-root .cuckoo-model-chip .astryx-badge > span {\r\n  line-height: 1;\r\n  font-size: 10px;\r\n}\r\n\r\n/* \u6D4B\u8BD5 / \u8BBE\u7F6E\uFF1A\u6539\u6210\u884C\u5C3E\u7684\u5C0F\u56FE\u6807\u6309\u94AE\uFF0C\u5E73\u65F6\u9690\u5F62\uFF0C\u60AC\u505C\u3001\u805A\u7126\u6216\u6D4B\u8BD5\u4E2D\u624D\u51FA\u73B0 */\r\n.cuckoo-root .cuckoo-model-actions {\r\n  opacity: 0;\r\n  transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r\n}\r\n.cuckoo-root .cuckoo-model-row:hover .cuckoo-model-actions,\r\n.cuckoo-root .cuckoo-model-row:focus-within .cuckoo-model-actions,\r\n.cuckoo-root .cuckoo-model-row-busy .cuckoo-model-actions {\r\n  opacity: 1;\r\n}\r\n@media (hover: none) {\r\n  .cuckoo-root .cuckoo-model-actions {\r\n    opacity: 1;\r\n  }\r\n}\r\n\r\n\r\n\r\n/* \u5173\u4E8E\u9875\uFF1AQQ \u7FA4\u4E8C\u7EF4\u7801 */\r\n.cuckoo-root .cuckoo-qq-qr {\r\n  display: block;\r\n  width: 220px;\r\n  max-width: 100%;\r\n  height: auto;\r\n  border: var(--border-width) solid var(--color-border);\r\n  border-radius: var(--radius-element);\r\n}\r\n\r\n/* \u8F93\u5165\u6846\u4E0B\u65B9\u72B6\u6001\u680F\u91CC\u7684 magpie \u8D26\u53F7\u80F6\u56CA\uFF1A\u6392\u5728\u5BBF\u4E3B\u81EA\u5E26\u7684\u4E0A\u4E0B\u6587\u5360\u6BD4\u5706\u73AF\u540E\u9762\uFF08order \u5927\u4E8E\u5706\u73AF\u9ED8\u8BA4\u7684 0\uFF09\uFF0Chover \u65F6\u7ED9\u4E00\u70B9\u6D45\u5E95 */\r\n.cuckoo-account-pill {\r\n  order: 1;\r\n}\r\n\r\n.cuckoo-account-pill:hover {\r\n  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));\r\n}\r\n\r\n/*\r\n * \u53EF\u66F4\u65B0\u63D0\u9192\u7EA2\u70B9\uFF1A\u4E24\u5904\u5171\u7528\u540C\u4E00\u5F62\u72B6\u3002\r\n * 1) \u5BBF\u4E3B\u4FA7\u680F\u7684 cuckoo \u9762\u677F\u5165\u53E3\uFF08entry.tsx \u7684 CuckooTrailing\uFF0C\u6E32\u67D3\u5728\u5BBF\u4E3B React \u6811\u91CC\uFF0C\u4E0D\u5728 .cuckoo-root \u5185\uFF09\uFF1B\r\n * 2) \u9762\u677F\u5185\u5BFC\u822A\u300CMagpie \u63D2\u4EF6 \u2192 \u5DF2\u5B89\u88C5\u300D\uFF08ui.tsx \u7684 UpdateDot\uFF09\u3002\r\n * \u6240\u4EE5\u8FD9\u4E00\u6761\u4E0D\u80FD\u9650\u5B9A\u5728 .cuckoo-root \u4E0B\u3002\u989C\u8272\u53D6\u6CE8\u5165\u5230 :root \u7684 Astryx --color-error\uFF08light-dark \u8DDF\u968F\u5BBF\u4E3B color-scheme\uFF09\uFF0C\r\n * \u5C3A\u5BF8 --spacing-2\uFF080.5rem\uFF09\u4E0E\u5BBF\u4E3B\u81EA\u5DF1\u7684\u4FA7\u680F\u63D0\u793A\u70B9\u540C\u4E00\u91CF\u7EA7\uFF1B\u7EAF\u88C5\u9970\u4FE1\u53F7\uFF0C\u542B\u4E49\u7531\u65C1\u8FB9\u53EF\u89C1\u6587\u6848 + aria-label \u627F\u8F7D\u3002\r\n */\r\n.cuckoo-update-dot {\r\n  display: inline-block;\r\n  flex: none;\r\n  width: var(--spacing-2);\r\n  height: var(--spacing-2);\r\n  border-radius: var(--radius-full);\r\n  background: var(--color-error);\r\n  box-sizing: border-box;\r\n}\r\n\r\n';
 
 // src/client/icons.tsx
 var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
@@ -69221,8 +69221,8 @@ function createResizeGesture(getHandle, model, getConfig, onDraggingChange) {
       }
       event.preventDefault();
       event.stopPropagation();
-      const current = event.currentTarget;
-      const target = typeof current?.setPointerCapture === "function" ? current : null;
+      const current2 = event.currentTarget;
+      const target = typeof current2?.setPointerCapture === "function" ? current2 : null;
       target?.setPointerCapture?.(event.pointerId);
       const isHorizontal = config.direction === "horizontal";
       drag = {
@@ -71125,7 +71125,7 @@ function holdLayoutEdge(handle, element, {
     swap: holdLayoutSwap(handle, element)
   };
 }
-function playLayoutEdge(hold2, current, handle, {
+function playLayoutEdge(hold2, current2, handle, {
   edge = "block-end",
   rideWith = null,
   parts
@@ -71135,7 +71135,7 @@ function playLayoutEdge(hold2, current, handle, {
     swap,
     extent: from
   } = hold2;
-  const element = current?.isConnected === true ? current : hold2.element;
+  const element = current2?.isConnected === true ? current2 : hold2.element;
   if (!element.isConnected) {
     return SETTLED;
   }
@@ -71538,28 +71538,28 @@ function resizeHandleBeside(panel, area) {
   return null;
 }
 function createRegionPaneSlot() {
-  let current = null;
+  let current2 = null;
   let isDragging = false;
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
     setPointerDragging(next) {
       isDragging = next;
     },
     isPointerDragging: () => isDragging,
     attach(pane) {
-      if (pane === current) {
+      if (pane === current2) {
         return;
       }
-      current = pane;
-      for (const listener of [...listeners2]) {
+      current2 = pane;
+      for (const listener of [...listeners3]) {
         listener(pane);
       }
     },
     follow(listener) {
-      listeners2.add(listener);
-      listener(current);
+      listeners3.add(listener);
+      listener(current2);
       return () => {
-        listeners2.delete(listener);
+        listeners3.delete(listener);
       };
     }
   };
@@ -71579,21 +71579,21 @@ function createResizablePaneLink() {
   let attached = null;
   let isAttachedBeside = false;
   let listener = null;
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   const setCollapsed = (next) => {
     if (next === isCollapsed) {
       return;
     }
     isCollapsed = next;
-    for (const notify3 of [...listeners2]) {
+    for (const notify3 of [...listeners3]) {
       notify3();
     }
   };
   return {
     subscribe(notify3) {
-      listeners2.add(notify3);
+      listeners3.add(notify3);
       return () => {
-        listeners2.delete(notify3);
+        listeners3.delete(notify3);
       };
     },
     isCollapsed: () => isCollapsed,
@@ -71899,7 +71899,7 @@ function createResizableAs(source, handle, options = {}) {
   let opts = options;
   let isDestroyed = false;
   let isSuspended = false;
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   const isReversed = () => opts.isReversed ?? false;
   const isDisabled2 = () => opts.isDisabled ?? false;
   const warn = createDevWarnings();
@@ -72105,7 +72105,7 @@ function createResizableAs(source, handle, options = {}) {
       const isFirst = notified == null;
       notified = reported;
       if (!isFirst) {
-        for (const listener of [...listeners2]) {
+        for (const listener of [...listeners3]) {
           listener();
         }
       }
@@ -72118,8 +72118,8 @@ function createResizableAs(source, handle, options = {}) {
   }
   const paneListener = {
     beforeChange(toCollapsed) {
-      const current = pane;
-      if (current == null) {
+      const current2 = pane;
+      if (current2 == null) {
         return;
       }
       if (pendingFlip?.toCollapsed === toCollapsed) {
@@ -72128,7 +72128,7 @@ function createResizableAs(source, handle, options = {}) {
         } = pendingFlip;
         pendingFlip = null;
         if (isPlayable) {
-          paneReveal.measure(current, current.contentFacingEdge());
+          paneReveal.measure(current2, current2.contentFacingEdge());
         } else {
           paneReveal.land();
         }
@@ -72139,7 +72139,7 @@ function createResizableAs(source, handle, options = {}) {
       const isAhead = toCollapsed ? reportedSize !== 0 : reportedSize === 0;
       if (collapsible() && isAhead && derived.isCollapsed !== toCollapsed) {
         expectedFlip = toCollapsed;
-        paneReveal.measure(current, current.contentFacingEdge());
+        paneReveal.measure(current2, current2.contentFacingEdge());
       }
       dropHeldDrawing();
     },
@@ -72455,21 +72455,21 @@ function createResizableAs(source, handle, options = {}) {
     }
   }
   function letGoOfHeldSlide(velocity) {
-    const current = held3;
+    const current2 = held3;
     held3 = null;
-    if (current == null) {
+    if (current2 == null) {
       return;
     }
     const collapsedSize = opts.collapsedSize ?? DEFAULT_COLLAPSED_SIZE;
     if (Math.min(pointerSize, project(pointerSize, velocity)) < collapsedSize) {
-      for (const motion of current.motions) {
+      for (const motion of current2.motions) {
         motion.play();
       }
       const view2 = pane?.element.ownerDocument.defaultView;
-      const elapsed = Number(current.motions[0]?.currentTime ?? 0);
+      const elapsed = Number(current2.motions[0]?.currentTime ?? 0);
       if (view2 != null && Number.isFinite(elapsed)) {
         closingSlide = {
-          ...current.slide,
+          ...current2.slide,
           startedAt: view2.performance.now() - elapsed
         };
       }
@@ -72714,9 +72714,9 @@ function createResizableAs(source, handle, options = {}) {
       commit();
     },
     subscribe(listener) {
-      listeners2.add(listener);
+      listeners3.add(listener);
       return () => {
-        listeners2.delete(listener);
+        listeners3.delete(listener);
       };
     },
     destroy() {
@@ -72737,7 +72737,7 @@ function createResizableAs(source, handle, options = {}) {
       if (!isSuspended) {
         letGoOfPage();
       }
-      listeners2.clear();
+      listeners3.clear();
       snapshotListeners.clear();
     }
   };
@@ -72814,8 +72814,8 @@ function useSingleResizable(config) {
     resize: resize2
   } = useResizableController(config, regionSlot);
   const model = (0, import_react18.useCallback)(() => {
-    const current = getResizable();
-    return current == null ? void 0 : readResizableInternals(current)?.model;
+    const current2 = getResizable();
+    return current2 == null ? void 0 : readResizableInternals(current2)?.model;
   }, [getResizable]);
   const onResizeStart = (0, import_react18.useCallback)(() => {
     model()?.start();
@@ -72898,53 +72898,53 @@ function sameSnapshot(a, b) {
   return a.size === b.size && a.isCollapsed === b.isCollapsed && a.expandedSize === b.expandedSize && a.minPx === b.minPx && a.maxPx === b.maxPx && a.effectiveMaxPx === b.effectiveMaxPx;
 }
 function createSlot(initial) {
-  let current = null;
+  let current2 = null;
   let last = initial;
-  const listeners2 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   let stopFactory = null;
   const notify3 = () => {
-    for (const listener of [...listeners2]) {
+    for (const listener of [...listeners3]) {
       listener();
     }
   };
   const follow = () => {
     stopFactory?.();
     stopFactory = null;
-    if (current != null && listeners2.size > 0) {
+    if (current2 != null && listeners3.size > 0) {
       const {
         resizable
-      } = current;
+      } = current2;
       const channel2 = readResizableInternals(resizable);
       stopFactory = channel2 != null ? channel2.subscribeSnapshot(notify3) : resizable.subscribe(notify3);
     }
   };
   return {
-    get: () => current,
+    get: () => current2,
     set(next) {
-      current = next;
+      current2 = next;
       follow();
       notify3();
     },
     subscribe(listener) {
-      listeners2.add(listener);
-      if (listeners2.size === 1) {
+      listeners3.add(listener);
+      if (listeners3.size === 1) {
         follow();
       }
       return () => {
-        listeners2.delete(listener);
-        if (listeners2.size === 0) {
+        listeners3.delete(listener);
+        if (listeners3.size === 0) {
           stopFactory?.();
           stopFactory = null;
         }
       };
     },
     read() {
-      if (current == null) {
+      if (current2 == null) {
         return last;
       }
       const {
         resizable
-      } = current;
+      } = current2;
       const next = readResizableInternals(resizable)?.snapshot() ?? {
         ...initial,
         size: resizable.size,
@@ -73669,14 +73669,14 @@ var clamp3 = (value) => Math.min(1, Math.max(0, value));
 function textElements(rail) {
   return Array.from(rail.querySelectorAll("*")).filter((element) => Array.from(element.childNodes).some((node) => node.nodeType === 3 && node.textContent?.trim()));
 }
-function playRail(snapshot, current, handle, column = null) {
+function playRail(snapshot, current2, handle, column = null) {
   const {
     shown: from
   } = snapshot;
   let isCollapse = false;
   const labelsAt = (p) => isCollapse ? from.labels * (1 - clamp3(p / 0.4)) : from.labels + (1 - from.labels) * clamp3((p - 0.4) / 0.6);
   const collapsedAt = (p) => isCollapse ? from.collapsed + (1 - from.collapsed) * clamp3((p - 0.7) / 0.3) : from.collapsed * (1 - clamp3(p / 0.6));
-  const motion = playLayoutEdge(snapshot.hold, current, handle, {
+  const motion = playLayoutEdge(snapshot.hold, current2, handle, {
     edge: "inline-end",
     rideWith: column,
     parts: (isConceal, rail) => {
@@ -74143,11 +74143,11 @@ function AppShell({
   const isMainScrollRegionRef = (0, import_react72.useRef)(isMainScrollRegion);
   const syncMainDelegation = (0, import_react72.useCallback)(() => {
     const node = isMainScrollRegionRef.current ? mainNodeRef.current : null;
-    const current = mainDelegationRef.current;
-    if (current?.node === node) {
+    const current2 = mainDelegationRef.current;
+    if (current2?.node === node) {
       return;
     }
-    current?.release();
+    current2?.release();
     mainDelegationRef.current = node == null ? null : {
       node,
       release: attachScrollKeyboardDelegation(node, node)
@@ -74156,9 +74156,9 @@ function AppShell({
   const setMainNode = (0, import_react72.useCallback)((node) => {
     mainNodeRef.current = node;
     const observed = isFill ? node : null;
-    const current = mainOverflowRef.current;
-    if (current?.node !== observed) {
-      current?.stop();
+    const current2 = mainOverflowRef.current;
+    if (current2?.node !== observed) {
+      current2?.stop();
       mainOverflowRef.current = observed == null ? null : {
         node: observed,
         stop: observeMainOverflow(observed, setIsMainOverflowing)
@@ -76840,8 +76840,8 @@ function useInternalListFocus(options = {}) {
     if (enabled.length === 0) {
       return;
     }
-    const current = enabled.find((el) => el.getAttribute("tabindex") === "0");
-    const tabbable = current ?? enabled[0];
+    const current2 = enabled.find((el) => el.getAttribute("tabindex") === "0");
+    const tabbable = current2 ?? enabled[0];
     for (const el of items) {
       setTabIndex(el, el === tabbable ? 0 : -1);
     }
@@ -77739,7 +77739,7 @@ var DEFAULT_DELAY_MS = LONG_PRESS_DURATION_MS;
 var DEFAULT_MOVE_CANCEL_PX = LONG_PRESS_ALLOWABLE_MOVEMENT_PX;
 function createLongPressDetector(initial) {
   let options = initial;
-  let timer = null;
+  let timer2 = null;
   let from = null;
   let deadline = null;
   let clock = null;
@@ -77749,9 +77749,9 @@ function createLongPressDetector(initial) {
   let liftClaimed = false;
   let liftTouchId = null;
   const cancel = () => {
-    if (timer != null) {
-      clearTimeout(timer);
-      timer = null;
+    if (timer2 != null) {
+      clearTimeout(timer2);
+      timer2 = null;
     }
     from = null;
     deadline = null;
@@ -77796,14 +77796,14 @@ function createLongPressDetector(initial) {
     deadline = pressDeadline;
     const remaining = pressClock == null || pressDeadline == null ? delayMs : Math.min(delayMs, Math.max(0, pressDeadline - pressClock.now()));
     const run = (mayYield) => {
-      timer = null;
+      timer2 = null;
       if (mayYield && pressClock != null && pressDeadline != null && pressClock.now() > pressDeadline) {
-        timer = setTimeout(() => run(false), 0);
+        timer2 = setTimeout(() => run(false), 0);
         return;
       }
       fire();
     };
-    timer = setTimeout(() => run(true), remaining);
+    timer2 = setTimeout(() => run(true), remaining);
   };
   const moveTo = (point) => {
     const at = from;
@@ -77928,13 +77928,13 @@ function edgeAutoscroll(options) {
     catchUp = false
   } = options;
   const now4 = options.now ?? (() => performance.now());
-  let timer = null;
+  let timer2 = null;
   let base = 0;
   let ticks = 0;
   const stop = () => {
-    if (timer != null) {
-      clearInterval(timer);
-      timer = null;
+    if (timer2 != null) {
+      clearInterval(timer2);
+      timer2 = null;
     }
   };
   const tick = (onClock) => {
@@ -77959,19 +77959,19 @@ function edgeAutoscroll(options) {
         stop();
         return;
       }
-      if (timer != null) {
+      if (timer2 != null) {
         return;
       }
       base = now4();
       ticks = 0;
-      timer = setInterval(() => tick(true), intervalMs);
+      timer2 = setInterval(() => tick(true), intervalMs);
       if (immediate) {
         tick(false);
       }
     },
     stop,
     get isRunning() {
-      return timer != null;
+      return timer2 != null;
     }
   };
 }
@@ -78824,7 +78824,7 @@ function useMenuOverflow(menuRef, content, isOpen, expectedOverflow) {
       return;
     }
     const hasOverflow = menu.scrollHeight > menu.clientHeight + 1;
-    setMeasured((current) => current != null && current.hasOverflow === hasOverflow && Object.is(current.content, contentRef.current) ? current : {
+    setMeasured((current2) => current2 != null && current2.hasOverflow === hasOverflow && Object.is(current2.content, contentRef.current) ? current2 : {
       content: contentRef.current,
       hasOverflow
     });
@@ -80569,9 +80569,9 @@ function settleTranslation({
 }) {
   row.style.setProperty("transform", "none");
   children.forEach((child, index) => {
-    const current = transforms[index];
+    const current2 = transforms[index];
     const shift = new view2.DOMMatrix().translate(x, y);
-    const moved = current === "" || current === "none" ? shift : shift.multiply(new view2.DOMMatrix(current));
+    const moved = current2 === "" || current2 === "none" ? shift : shift.multiply(new view2.DOMMatrix(current2));
     child.style.setProperty("transform", moved.toString());
   });
 }
@@ -80736,8 +80736,8 @@ function useListLayoutUpdates(listRef, animatedLayout) {
     if (order.length === measured.order.length && order.every((key, index) => key === measured.order[index])) {
       return;
     }
-    const current = [...now4.values()];
-    const staying = new Set(current);
+    const current2 = [...now4.values()];
+    const staying = new Set(current2);
     const places = /* @__PURE__ */ new Map();
     const leaving = [];
     let before = 0;
@@ -80753,7 +80753,7 @@ function useListLayoutUpdates(listRef, animatedLayout) {
         markLeavingRow(element);
         leaving.push(element);
       }
-      const anchor = current[before] ?? null;
+      const anchor = current2[before] ?? null;
       places.set(anchor, [...places.get(anchor) ?? [], element]);
     }
     for (const [anchor, rows] of places) {
@@ -80785,10 +80785,10 @@ function useListLayoutUpdates(listRef, animatedLayout) {
       }
     }
     const height = list.ownerDocument.defaultView?.innerHeight ?? 0;
-    const shown = rowsMeeting(current, 0, height);
+    const shown = rowsMeeting(current2, 0, height);
     if (shown != null) {
       for (let index = shown[0]; index <= shown[1]; index++) {
-        const element = current[index];
+        const element = current2[index];
         const key = itemKeyOf(element);
         if (key != null && !measured.rows.has(key)) {
           playLayoutChange(animatedLayout, element);
@@ -91760,7 +91760,7 @@ function createPressTracker(options) {
     const margin = tracker.trackingExpansion;
     return touch.x >= bounds.left - margin && touch.x <= bounds.right + margin && touch.y >= bounds.top - margin && touch.y <= bounds.bottom + margin;
   };
-  const emit = (event, touch) => {
+  const emit2 = (event, touch) => {
     options.onControlEvent?.(event, touch);
   };
   const setHighlighted = (value) => {
@@ -91798,7 +91798,7 @@ function createPressTracker(options) {
     }
     isKept = false;
     clearHighlightTimer();
-    emit("touchCancel", touch);
+    emit2("touchCancel", touch);
     setHighlighted(false);
     finish2();
   };
@@ -91830,7 +91830,7 @@ function createPressTracker(options) {
       state4.isTracking = true;
       state4.isTouchInside = true;
       isPendingDead = false;
-      emit("touchDown", touch);
+      emit2("touchDown", touch);
       const delay = options.highlightDelay ?? "inScrollers";
       const delays = touch.pointerType === "touch" && (delay === "always" || delay === "inScrollers" && touch.scroll?.isInsideScroller === true);
       if (delays) {
@@ -91862,12 +91862,12 @@ function createPressTracker(options) {
       const inside = contains(touch);
       if (inside !== state4.isTouchInside) {
         state4.isTouchInside = inside;
-        emit(inside ? "touchDragEnter" : "touchDragExit", touch);
+        emit2(inside ? "touchDragEnter" : "touchDragExit", touch);
         if (highlightTimer == null && !isPendingDead) {
           setHighlighted(inside);
         }
       }
-      emit(inside ? "touchDragInside" : "touchDragOutside", touch);
+      emit2(inside ? "touchDragInside" : "touchDragOutside", touch);
     },
     touchEnded(touch) {
       if (touch.id !== touchId) {
@@ -91877,7 +91877,7 @@ function createPressTracker(options) {
       const inside = contains(touch);
       const wasPending = highlightTimer != null;
       clearHighlightTimer();
-      emit(inside ? "touchUpInside" : "touchUpOutside", touch);
+      emit2(inside ? "touchUpInside" : "touchUpOutside", touch);
       const flash = options.quickTapFlash ?? PRESS.quickTapFlash.value;
       if (wasPending && inside) {
         setHighlighted(true);
@@ -92196,13 +92196,13 @@ function createActionGroupTracker(getOptions) {
     stopEscape = null;
   };
   const cancel = () => {
-    const current = highlighted;
+    const current2 = highlighted;
     const wasTracking = isTracking;
     reset();
-    if (current != null) {
-      cut(current);
+    if (current2 != null) {
+      cut(current2);
       if (wasTracking) {
-        getOptions().onHighlightChange?.(null, current);
+        getOptions().onHighlightChange?.(null, current2);
       }
     }
   };
@@ -93043,8 +93043,8 @@ var SegmentedSelectionMotion = class {
     }
     const lensCenter = this.presented(carried.box, this.now()).center;
     const spans = [...touch.boxes.entries()].filter(([segment]) => isEnabledSegment(segment)).sort((a, b) => a[1].x - b[1].x);
-    const current = this.facedSegment ?? touch.origin;
-    const at = spans.findIndex(([segment]) => segment === current);
+    const current2 = this.facedSegment ?? touch.origin;
+    const at = spans.findIndex(([segment]) => segment === current2);
     if (at >= 0) {
       const edge = (i) => (spans[i][1].x + spans[i][1].width + spans[i + 1][1].x) / 2;
       let next = at;
@@ -94721,10 +94721,10 @@ function isShortcutChord(e) {
 var SELECTED_ITEM_OPTICAL_OFFSET = 1;
 function getLayoutTop(element) {
   let top = 0;
-  let current = element;
-  while (current) {
-    top += current.offsetTop;
-    current = current.offsetParent;
+  let current2 = element;
+  while (current2) {
+    top += current2.offsetTop;
+    current2 = current2.offsetParent;
   }
   return top;
 }
@@ -95176,10 +95176,10 @@ function useTypeahead(options) {
     }
     bufferRef.current = nextBuffer;
     scheduleReset();
-    const current = getCurrentIndex?.() ?? -1;
+    const current2 = getCurrentIndex?.() ?? -1;
     const count2 = labels.length;
-    const hasCurrent = current >= 0;
-    const start = hasCurrent ? current : 0;
+    const hasCurrent = current2 >= 0;
+    const start = hasCurrent ? current2 : 0;
     const offset = hasCurrent && nextBuffer.length === 1 ? 1 : 0;
     const order = [];
     for (let i = 0; i < count2; i++) {
@@ -99395,6 +99395,23 @@ function StatusPill({ variant, label }) {
     /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, children: label })
   ] });
 }
+function UpdateDot({ count: count2 }) {
+  if (!(count2 > 0)) return null;
+  const label = "\u6709 " + count2 + " \u4E2A\u63D2\u4EF6\u53EF\u66F4\u65B0";
+  return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+    HStack,
+    {
+      as: "span",
+      gap: 0,
+      vAlign: "center",
+      hAlign: "center",
+      className: "cuckoo-update-dot",
+      role: "img",
+      "aria-label": label,
+      title: label
+    }
+  );
+}
 function PageHeader({
   title,
   description,
@@ -99446,6 +99463,77 @@ function SectionHead({
 }
 function ProviderMark({ tone, icon, size = "md" }) {
   return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(HStack, { gap: 0, vAlign: "center", hAlign: "center", className: "cuckoo-mark", "data-tone": tone, "data-size": size, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Icon2, { icon, size: size === "sm" ? "sm" : "lg" }) });
+}
+
+// src/client/pluginUpdateSignal.ts
+var ENDPOINT = "/cuckoo/magpie/plugin-updates";
+var POLL_MS = 3e4;
+var current = null;
+var timer = null;
+var inflight = null;
+var listeners2 = /* @__PURE__ */ new Set();
+function normalize(raw) {
+  if (!raw || typeof raw !== "object" || raw.ok === false) return null;
+  return {
+    ok: true,
+    checkedAt: Number(raw.checkedAt) || 0,
+    updates: Array.isArray(raw.updates) ? raw.updates : [],
+    updatable: Array.isArray(raw.updatable) ? raw.updatable : []
+  };
+}
+function emit(next) {
+  if (next === current) return;
+  current = next;
+  listeners2.forEach((fn) => {
+    try {
+      fn(current);
+    } catch (_) {
+    }
+  });
+}
+function getPluginUpdateState() {
+  return current;
+}
+function getPluginUpdateCount() {
+  return current && current.updatable ? current.updatable.length : 0;
+}
+function refreshPluginUpdateState() {
+  if (inflight) return inflight;
+  inflight = (async () => {
+    try {
+      const res = await fetch(ENDPOINT);
+      if (!res.ok) return;
+      const data = await res.json();
+      const next = normalize(data);
+      if (next) emit(next);
+    } catch (_) {
+    } finally {
+      inflight = null;
+    }
+  })();
+  return inflight;
+}
+function reportPluginUpdateState(raw) {
+  const next = normalize(raw);
+  if (!next) return;
+  if (current && JSON.stringify(current) === JSON.stringify(next)) return;
+  emit(next);
+}
+function subscribePluginUpdateState(fn) {
+  listeners2.add(fn);
+  if (listeners2.size === 1) {
+    void refreshPluginUpdateState();
+    timer = setInterval(() => {
+      void refreshPluginUpdateState();
+    }, POLL_MS);
+  }
+  return () => {
+    listeners2.delete(fn);
+    if (listeners2.size === 0 && timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
 }
 
 // src/client/MagpieView.tsx
@@ -99671,7 +99759,7 @@ function repoUrl(value) {
 }
 function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [status, setStatus] = (0, import_react160.useState)(null);
-  const [pluginUpdates, setPluginUpdates] = (0, import_react160.useState)(null);
+  const [pluginUpdates, setPluginUpdates] = (0, import_react160.useState)(() => getPluginUpdateState());
   const [market, setMarket] = (0, import_react160.useState)(null);
   const [query, setQuery] = (0, import_react160.useState)("");
   const [filter, setFilter] = (0, import_react160.useState)("all");
@@ -99712,7 +99800,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     try {
       const next = await api("/cuckoo/magpie/status");
       setStatus(next);
-      if (next && next.pluginUpdates) setPluginUpdates(next.pluginUpdates);
+      if (next && next.pluginUpdates) reportPluginUpdateState(next.pluginUpdates);
     } catch (e) {
       setError(message(e));
     }
@@ -99735,14 +99823,15 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const isReady = Boolean(status && status.ready);
   (0, import_react160.useEffect)(() => {
     if (isReady) return void 0;
-    const timer = setInterval(() => {
+    const timer2 = setInterval(() => {
       void refreshStatus();
     }, 2e3);
-    return () => clearInterval(timer);
+    return () => clearInterval(timer2);
   }, [isReady, refreshStatus]);
   (0, import_react160.useEffect)(() => {
     if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
   }, [status, onInstalledCount]);
+  (0, import_react160.useEffect)(() => subscribePluginUpdateState(setPluginUpdates), []);
   (0, import_react160.useEffect)(() => {
     setLimit(30);
   }, [query, filter, source, sort]);
@@ -99861,7 +99950,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setError(out.error || "\u67E5\u8BE2\u66F4\u65B0\u5931\u8D25");
       return;
     }
-    setPluginUpdates({ ok: true, checkedAt: out.checkedAt || Date.now(), updates: out.updates || [], updatable: (out.updates || []).filter((u) => u.hasUpdate) });
+    reportPluginUpdateState({ ok: true, checkedAt: out.checkedAt || Date.now(), updates: out.updates || [], updatable: (out.updates || []).filter((u) => u.hasUpdate) });
     const n = (out.updates || []).filter((u) => u.hasUpdate).length;
     setNotice(n > 0 ? "\u6709 " + n + " \u4E2A\u63D2\u4EF6\u53EF\u66F4\u65B0" : "\u5168\u90E8\u63D2\u4EF6\u5DF2\u662F\u6700\u65B0\u7248\u672C");
   });
@@ -99875,23 +99964,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     await refreshStatus();
     try {
       const st = await api("/cuckoo/magpie/plugin-updates");
-      if (st) setPluginUpdates(st);
-    } catch (_) {
-    }
-  });
-  const updateAllPlugins = () => run("plugin-updates:all", async () => {
-    const out = await post("/cuckoo/magpie/plugin-updates/update-all");
-    if (!out) return;
-    if (out.results && out.results.some((r) => !r.ok)) {
-      const failed = out.results.filter((r) => !r.ok);
-      setError("\u6709 " + failed.length + " \u4E2A\u63D2\u4EF6\u66F4\u65B0\u5931\u8D25\uFF1A" + failed.map((r) => r.name + "\uFF08" + (r.error || "\u5931\u8D25") + "\uFF09").join("\uFF1B"));
-    }
-    if (out.updated > 0) setNotice("\u5DF2\u66F4\u65B0 " + out.updated + " \u4E2A\u63D2\u4EF6" + (out.failed ? "\uFF0C" + out.failed + " \u4E2A\u5931\u8D25" : ""));
-    else if (!out.failed) setNotice("\u5168\u90E8\u63D2\u4EF6\u5DF2\u662F\u6700\u65B0\u7248\u672C");
-    await refreshStatus();
-    try {
-      const st = await api("/cuckoo/magpie/plugin-updates");
-      if (st) setPluginUpdates(st);
+      if (st) reportPluginUpdateState(st);
     } catch (_) {
     }
   });
@@ -100333,17 +100406,6 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               onClick: () => void checkPluginUpdates()
             }
           ),
-          updatable.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
-            Button,
-            {
-              label: "\u5168\u90E8\u66F4\u65B0\uFF08" + updatable.length + "\uFF09",
-              variant: "primary",
-              size: "sm",
-              icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowUpTrayIcon_default, size: "sm" }),
-              isLoading: busy === "plugin-updates:all",
-              onClick: () => void updateAllPlugins()
-            }
-          ) : null,
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: checkedAt ? updatable.length > 0 ? "\u6709 " + updatable.length + " \u4E2A\u63D2\u4EF6\u53EF\u66F4\u65B0\uFF08\u68C0\u67E5\u4E8E " + checkedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "\uFF09" : "\u5168\u90E8\u5DF2\u662F\u6700\u65B0\uFF08\u68C0\u67E5\u4E8E " + checkedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "\uFF09" : "\u70B9\u51FB\u300C\u67E5\u8BE2\u66F4\u65B0\u300D\u68C0\u67E5 npm \u4E0A\u662F\u5426\u6709\u65B0\u7248\u672C" })
         ] });
       })() : null,
@@ -101264,6 +101326,7 @@ function CuckooPage() {
   const [magpieOpen, setMagpieOpen] = (0, import_react161.useState)(true);
   const [capyOpen, setCapyOpen] = (0, import_react161.useState)(true);
   const [magpieInstalled, setMagpieInstalled] = (0, import_react161.useState)(0);
+  const [magpieUpdatable, setMagpieUpdatable] = (0, import_react161.useState)(() => getPluginUpdateCount());
   const [data, setData] = (0, import_react161.useState)(null);
   const [error, setError] = (0, import_react161.useState)("");
   const [busy, setBusy] = (0, import_react161.useState)("");
@@ -101326,9 +101389,10 @@ function CuckooPage() {
     refresh();
     loadSections();
     loadScenario();
-    const timer = setInterval(refresh, 4e3);
-    return () => clearInterval(timer);
+    const timer2 = setInterval(refresh, 4e3);
+    return () => clearInterval(timer2);
   }, [refresh, loadSections, loadScenario]);
+  (0, import_react161.useEffect)(() => subscribePluginUpdateState(() => setMagpieUpdatable(getPluginUpdateCount())), []);
   const run = async (key, action) => {
     setBusy(key);
     setError("");
@@ -101497,7 +101561,10 @@ function CuckooPage() {
                     {
                       label: "\u5DF2\u5B89\u88C5",
                       isSelected: view2 === "magpie" && magpieSub === "installed",
-                      endContent: magpieInstalled > 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Badge, { variant: "neutral", label: String(magpieInstalled) }) : void 0,
+                      endContent: magpieUpdatable > 0 || magpieInstalled > 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { as: "span", gap: 2, vAlign: "center", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(UpdateDot, { count: magpieUpdatable }),
+                        magpieInstalled > 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Badge, { variant: "neutral", label: String(magpieInstalled) }) : null
+                      ] }) : void 0,
                       onClick: () => {
                         setView("magpie");
                         setMagpieSub("installed");
@@ -102017,17 +102084,6 @@ function quotaOf(usage) {
 function MagpieAccountBadge(props2) {
   const sessionId = props2 && props2.sessionId ? String(props2.sessionId) : "";
   const [data, setData] = HostReact.useState(null);
-  const [updating, setUpdating] = HostReact.useState(false);
-  const [updateNote, setUpdateNote] = HostReact.useState("");
-  const reload = HostReact.useCallback(async () => {
-    if (!sessionId) return;
-    try {
-      const r = await fetch("/cuckoo/magpie/session-account?session=" + encodeURIComponent(sessionId));
-      const j = await r.json();
-      setData(j && j.found ? j : null);
-    } catch (_) {
-    }
-  }, [sessionId]);
   HostReact.useEffect(() => {
     if (!sessionId) {
       setData(null);
@@ -102043,37 +102099,12 @@ function MagpieAccountBadge(props2) {
       }
     };
     void load();
-    const timer = setInterval(load, 15e3);
+    const timer2 = setInterval(load, 15e3);
     return () => {
       alive = false;
-      clearInterval(timer);
+      clearInterval(timer2);
     };
   }, [sessionId]);
-  const doUpdate = async (ev) => {
-    try {
-      ev && ev.stopPropagation && ev.stopPropagation();
-      ev && ev.preventDefault && ev.preventDefault();
-    } catch (_) {
-    }
-    if (updating) return;
-    setUpdating(true);
-    setUpdateNote("");
-    try {
-      const r = await fetch("/cuckoo/magpie/plugin-updates/update-all", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-      const j = await r.json();
-      if (j && j.updated > 0) setUpdateNote("\u5DF2\u66F4\u65B0 " + j.updated + " \u4E2A\u63D2\u4EF6" + (j.failed ? "\uFF0C" + j.failed + " \u4E2A\u5931\u8D25" : ""));
-      else if (j && j.failed) setUpdateNote("\u66F4\u65B0\u5931\u8D25");
-      else setUpdateNote("\u5DF2\u662F\u6700\u65B0");
-      await reload();
-      setTimeout(() => {
-        setUpdateNote("");
-      }, 4e3);
-    } catch (_) {
-      setUpdateNote("\u66F4\u65B0\u5931\u8D25");
-    } finally {
-      setUpdating(false);
-    }
-  };
   if (!data) return null;
   const label = data.account && data.account.label || data.account && data.account.key || "";
   if (!label) return null;
@@ -102100,21 +102131,7 @@ function MagpieAccountBadge(props2) {
     h("span", { key: "dot", "aria-hidden": "true", style: { width: "7px", height: "7px", borderRadius: "50%", background: dot, flex: "none" } }),
     h("span", { key: "name", style: { fontWeight: 500, color: "var(--dsw-alias-label-primary)" } }, label),
     text ? h("span", { key: "quota" }, text) : null,
-    h("span", { key: "st" }, statusText),
-    data.pluginUpdates && data.pluginUpdates.count > 0 ? h("button", {
-      key: "upd",
-      type: "button",
-      disabled: updating,
-      title: "\u6709 " + data.pluginUpdates.count + " \u4E2A magpie \u63D2\u4EF6\u53EF\u66F4\u65B0\uFF1A" + (data.pluginUpdates.names || []).join("\u3001"),
-      onClick: doUpdate,
-      onMouseDown: (ev) => {
-        try {
-          ev.stopPropagation();
-        } catch (_) {
-        }
-      },
-      style: { display: "inline-flex", alignItems: "center", gap: "4px", height: "21px", padding: "0 7px", marginLeft: "2px", borderRadius: "6px", border: "1px solid var(--dsw-alias-border-secondary, rgba(128,128,128,.35))", background: "transparent", color: "var(--dsw-alias-label-primary)", fontSize: "12px", lineHeight: "19px", cursor: updating ? "default" : "pointer", flex: "0 0 auto" }
-    }, updating ? "\u66F4\u65B0\u4E2D\u2026" : "\u66F4\u65B0\u63D2\u4EF6\uFF08" + data.pluginUpdates.count + "\uFF09") : updateNote ? h("span", { key: "updnote", style: { fontSize: "12px", opacity: 0.8 } }, updateNote) : null
+    h("span", { key: "st" }, statusText)
   ]);
 }
 
@@ -102147,6 +102164,13 @@ function CuckooIcon(props2) {
   const size = typeof props2.size === "number" ? props2.size : 18;
   return HostReact2.createElement(CuckooBirdIcon, { width: size, height: size });
 }
+function CuckooTrailing() {
+  const [count2, setCount] = HostReact2.useState(() => getPluginUpdateCount());
+  HostReact2.useEffect(() => subscribePluginUpdateState(() => setCount(getPluginUpdateCount())), []);
+  if (!(count2 > 0)) return null;
+  const label = "\u6709 " + count2 + " \u4E2A\u63D2\u4EF6\u53EF\u66F4\u65B0";
+  return HostReact2.createElement("span", { className: "cuckoo-update-dot", role: "img", "aria-label": label, title: label });
+}
 var name = "dsh-cuckoo";
 var inject = ["slots", "layout"];
 function apply2(ctx) {
@@ -102158,6 +102182,11 @@ function apply2(ctx) {
     order: 20,
     label: () => "cuckoo"
   }, CuckooIcon));
+  ctx.slots.inject("sidebar.panellist.trailing", () => ctx.slots.register({
+    name: "sidebar.panellist.trailing",
+    id: PANEL_ID,
+    order: 20
+  }, CuckooTrailing));
   ctx.slots.inject("conversation.composer.dock", () => ctx.slots.register({
     name: "conversation.composer.dock",
     id: "cuckoo-magpie-account",

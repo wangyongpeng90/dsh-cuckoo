@@ -39,16 +39,6 @@ function quotaOf(usage: any) {
 export default function MagpieAccountBadge(props: any) {
   const sessionId = props && props.sessionId ? String(props.sessionId) : '';
   const [data, setData] = HostReact.useState(null as any);
-  const [updating, setUpdating] = HostReact.useState(false);
-  const [updateNote, setUpdateNote] = HostReact.useState('');
-  const reload = HostReact.useCallback(async () => {
-    if (!sessionId) return;
-    try {
-      const r = await fetch('/cuckoo/magpie/session-account?session=' + encodeURIComponent(sessionId));
-      const j = await r.json();
-      setData(j && j.found ? j : null);
-    } catch (_) { /* 后端还没起来时安静地不显示 */ }
-  }, [sessionId]);
   HostReact.useEffect(() => {
     if (!sessionId) { setData(null); return undefined; }
     let alive = true;
@@ -63,22 +53,6 @@ export default function MagpieAccountBadge(props: any) {
     const timer = setInterval(load, 15000);
     return () => { alive = false; clearInterval(timer); };
   }, [sessionId]);
-  const doUpdate = async (ev: any) => {
-    try { ev && ev.stopPropagation && ev.stopPropagation(); ev && ev.preventDefault && ev.preventDefault(); } catch (_) {}
-    if (updating) return;
-    setUpdating(true);
-    setUpdateNote('');
-    try {
-      const r = await fetch('/cuckoo/magpie/plugin-updates/update-all', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      const j = await r.json();
-      if (j && j.updated > 0) setUpdateNote('已更新 ' + j.updated + ' 个插件' + (j.failed ? '，' + j.failed + ' 个失败' : ''));
-      else if (j && j.failed) setUpdateNote('更新失败');
-      else setUpdateNote('已是最新');
-      await reload();
-      setTimeout(() => { setUpdateNote(''); }, 4000);
-    } catch (_) { setUpdateNote('更新失败'); }
-    finally { setUpdating(false); }
-  };
 
   if (!data) return null;
   const label = (data.account && data.account.label) || (data.account && data.account.key) || '';
@@ -108,16 +82,5 @@ export default function MagpieAccountBadge(props: any) {
     h('span', { key: 'name', style: { fontWeight: 500, color: 'var(--dsw-alias-label-primary)' } }, label),
     text ? h('span', { key: 'quota' }, text) : null,
     h('span', { key: 'st' }, statusText),
-    data.pluginUpdates && data.pluginUpdates.count > 0
-      ? h('button', {
-          key: 'upd',
-          type: 'button',
-          disabled: updating,
-          title: '有 ' + data.pluginUpdates.count + ' 个 magpie 插件可更新：' + (data.pluginUpdates.names || []).join('、'),
-          onClick: doUpdate,
-          onMouseDown: (ev: any) => { try { ev.stopPropagation(); } catch (_) {} },
-          style: { display: 'inline-flex', alignItems: 'center', gap: '4px', height: '21px', padding: '0 7px', marginLeft: '2px', borderRadius: '6px', border: '1px solid var(--dsw-alias-border-secondary, rgba(128,128,128,.35))', background: 'transparent', color: 'var(--dsw-alias-label-primary)', fontSize: '12px', lineHeight: '19px', cursor: updating ? 'default' : 'pointer', flex: '0 0 auto' },
-        }, updating ? '更新中…' : ('更新插件（' + data.pluginUpdates.count + '）'))
-      : (updateNote ? h('span', { key: 'updnote', style: { fontSize: '12px', opacity: 0.8 } }, updateNote) : null),
   ]);
 }

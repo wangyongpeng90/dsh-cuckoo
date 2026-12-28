@@ -400,23 +400,7 @@ export default function CuckooPage() {
           )}
         >
           <SideNavSection title="设置" isHeaderHidden>
-            <SideNavItem
-              label="客户端免费模型"
-              icon={<Icon icon={BoltIcon} />}
-              selectedIcon={<Icon icon={BoltSolid} />}
-              isSelected={capyView && !capyOpen}
-              collapsible={{ isCollapsed: !capyOpen, onCollapsedChange: (collapsed: boolean) => setCapyOpen(!collapsed) }}
-            >
-              {CAPY_VIEWS.map((sub) => (
-                <SideNavItem
-                  key={sub.id}
-                  label={sub.label}
-                  isSelected={view === sub.id}
-                  onClick={() => setView(sub.id)}
-                />
-              ))}
-            </SideNavItem>
-            {VIEWS.filter(item => item.id !== 'free').map(item => item.id === 'magpie' ? (
+            {VIEWS.filter(item => item.id === 'magpie').map(item => (
               <SideNavItem
                 key={item.id}
                 label={item.label}
@@ -437,7 +421,24 @@ export default function CuckooPage() {
                   onClick={() => { setView('magpie'); setMagpieSub('market'); }}
                 />
               </SideNavItem>
-            ) : (
+            ))}
+            <SideNavItem
+              label="客户端免费模型"
+              icon={<Icon icon={BoltIcon} />}
+              selectedIcon={<Icon icon={BoltSolid} />}
+              isSelected={capyView && !capyOpen}
+              collapsible={{ isCollapsed: !capyOpen, onCollapsedChange: (collapsed: boolean) => setCapyOpen(!collapsed) }}
+            >
+              {CAPY_VIEWS.map((sub) => (
+                <SideNavItem
+                  key={sub.id}
+                  label={sub.label}
+                  isSelected={view === sub.id}
+                  onClick={() => setView(sub.id)}
+                />
+              ))}
+            </SideNavItem>
+            {VIEWS.filter(item => item.id !== 'free' && item.id !== 'magpie').map(item => (
               <SideNavItem
                 key={item.id}
                 label={item.label}
@@ -449,7 +450,8 @@ export default function CuckooPage() {
             ))}
           </SideNavSection>
         </SideNav>
-      }>
+      }
+      >
       <VStack gap={6} className="cuckoo-column">
         {/* Magpie 自带加载器状态与刷新按钮，用它的 PageHeader；其余视图共用这里的页头。 */}
         {view === 'magpie' ? null : (

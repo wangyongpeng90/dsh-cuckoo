@@ -101369,26 +101369,7 @@ function CuckooPage() {
             /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: versionLabel })
           ] }),
           children: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(SideNavSection, { title: "\u8BBE\u7F6E", isHeaderHidden: true, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-              SideNavItem,
-              {
-                label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B",
-                icon: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Icon2, { icon: BoltIcon_default }),
-                selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Icon2, { icon: BoltIcon_default2 }),
-                isSelected: capyView && !capyOpen,
-                collapsible: { isCollapsed: !capyOpen, onCollapsedChange: (collapsed) => setCapyOpen(!collapsed) },
-                children: CAPY_VIEWS.map((sub) => /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-                  SideNavItem,
-                  {
-                    label: sub.label,
-                    isSelected: view2 === sub.id,
-                    onClick: () => setView(sub.id)
-                  },
-                  sub.id
-                ))
-              }
-            ),
-            VIEWS.filter((item) => item.id !== "free").map((item) => item.id === "magpie" ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(
+            VIEWS.filter((item) => item.id === "magpie").map((item) => /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(
               SideNavItem,
               {
                 label: item.label,
@@ -101423,7 +101404,27 @@ function CuckooPage() {
                 ]
               },
               item.id
-            ) : /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+            )),
+            /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+              SideNavItem,
+              {
+                label: "\u5BA2\u6237\u7AEF\u514D\u8D39\u6A21\u578B",
+                icon: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Icon2, { icon: BoltIcon_default }),
+                selectedIcon: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Icon2, { icon: BoltIcon_default2 }),
+                isSelected: capyView && !capyOpen,
+                collapsible: { isCollapsed: !capyOpen, onCollapsedChange: (collapsed) => setCapyOpen(!collapsed) },
+                children: CAPY_VIEWS.map((sub) => /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+                  SideNavItem,
+                  {
+                    label: sub.label,
+                    isSelected: view2 === sub.id,
+                    onClick: () => setView(sub.id)
+                  },
+                  sub.id
+                ))
+              }
+            ),
+            VIEWS.filter((item) => item.id !== "free" && item.id !== "magpie").map((item) => /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
               SideNavItem,
               {
                 label: item.label,

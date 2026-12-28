@@ -24,6 +24,7 @@ import { Link } from '@astryxdesign/core/Link';
 import {
   ArrowPathIcon,
   ArrowRightIcon,
+  ArrowUpTrayIcon,
   BeakerIcon,
   CheckCircleIcon,
   CheckIcon,
@@ -312,6 +313,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   onInstalledCount?: (count: number) => void;
 }) {
   const [status, setStatus] = useState<any>(null);
+  const [pluginUpdates, setPluginUpdates] = useState<any>(null);
   const [market, setMarket] = useState<any>(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'installed'>('all');
@@ -349,7 +351,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   }, []);
 
   const refreshStatus = useCallback(async () => {
-    try { setStatus(await api('/cuckoo/magpie/status')); } catch (e) { setError(message(e)); }
+    try {
+      const next = await api('/cuckoo/magpie/status');
+      setStatus(next);
+      if (next && next.pluginUpdates) setPluginUpdates(next.pluginUpdates);
+    } catch (e) { setError(message(e)); }
   }, []);
 
   const loadMarket = useCallback(async (force?: boolean) => {
@@ -451,6 +457,35 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   const refreshMarket = () => run('market', async () => {
     await loadMarket(true);
+  });
+
+  const checkPluginUpdates = () => run('plugin-updates:check', async () => {
+    const out = await post('/cuckoo/magpie/plugin-updates/check');
+    if (out && out.ok === false) { setError(out.error || '查询更新失败'); return; }
+    setPluginUpdates({ ok: true, checkedAt: out.checkedAt || Date.now(), updates: out.updates || [], updatable: (out.updates || []).filter((u: any) => u.hasUpdate) });
+    const n = (out.updates || []).filter((u: any) => u.hasUpdate).length;
+    setNotice(n > 0 ? ('有 ' + n + ' 个插件可更新') : '全部插件已是最新版本');
+  });
+
+  const updateOnePlugin = (name: string, display: string) => run('update:' + name, async () => {
+    const out = await post('/cuckoo/magpie/plugin-updates/update', { name });
+    if (out && out.ok === false) { setError(out.error || ('更新 ' + display + ' 失败')); return; }
+    setNotice(out.stillBehind ? ('已安装 ' + display + ' v' + out.to + '，但 npm 最新为 v' + out.latest + '，可再点一次更新') : ('已更新 ' + display + '：v' + out.from + ' → v' + out.to));
+    await refreshStatus();
+    try { const st = await api('/cuckoo/magpie/plugin-updates'); if (st) setPluginUpdates(st); } catch (_) { /* ignore */ }
+  });
+
+  const updateAllPlugins = () => run('plugin-updates:all', async () => {
+    const out = await post('/cuckoo/magpie/plugin-updates/update-all');
+    if (!out) return;
+    if (out.results && out.results.some((r: any) => !r.ok)) {
+      const failed = out.results.filter((r: any) => !r.ok);
+      setError('有 ' + failed.length + ' 个插件更新失败：' + failed.map((r: any) => r.name + '（' + (r.error || '失败') + '）').join('；'));
+    }
+    if (out.updated > 0) setNotice('已更新 ' + out.updated + ' 个插件' + (out.failed ? '，' + out.failed + ' 个失败' : ''));
+    else if (!out.failed) setNotice('全部插件已是最新版本');
+    await refreshStatus();
+    try { const st = await api('/cuckoo/magpie/plugin-updates'); if (st) setPluginUpdates(st); } catch (_) { /* ignore */ }
   });
 
   /** 手动切换市场数据源：保存后立即用新源强制重拉市场。 */
@@ -808,6 +843,39 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               meta={installed.length + ' 个插件 · ' + providers.length + ' 个 provider · ' + accountCount + ' 个账号'}
               description="插件由 DSH 自带的 pnpm 安装；停用会释放它注册的模型路由。"
             />
+            {installed.length > 0 ? (() => {
+              const updatable = (pluginUpdates && pluginUpdates.updatable) || [];
+              const checkedAt = pluginUpdates && pluginUpdates.checkedAt ? new Date(pluginUpdates.checkedAt) : null;
+              return (
+                <HStack gap={2} wrap="wrap" vAlign="center">
+                  <Button
+                    label="查询更新"
+                    variant="secondary"
+                    size="sm"
+                    icon={<Icon icon={ArrowPathIcon} size="sm" />}
+                    isLoading={busy === 'plugin-updates:check'}
+                    onClick={() => void checkPluginUpdates()}
+                  />
+                  {updatable.length > 0 ? (
+                    <Button
+                      label={'全部更新（' + updatable.length + '）'}
+                      variant="primary"
+                      size="sm"
+                      icon={<Icon icon={ArrowUpTrayIcon} size="sm" />}
+                      isLoading={busy === 'plugin-updates:all'}
+                      onClick={() => void updateAllPlugins()}
+                    />
+                  ) : null}
+                  <Text type="supporting" color="secondary">
+                    {checkedAt
+                      ? (updatable.length > 0
+                        ? ('有 ' + updatable.length + ' 个插件可更新（检查于 ' + checkedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '）')
+                        : ('全部已是最新（检查于 ' + checkedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '）'))
+                      : '点击「查询更新」检查 npm 上是否有新版本'}
+                  </Text>
+                </HStack>
+              );
+            })() : null}
             {installed.length === 0 ? (
               <EmptyState
                 isCompact
@@ -822,6 +890,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   const provs = providers.filter((p: any) => p.spec === pl.name);
                   const loadFailure = failedLoads.find((x: any) => x.spec === pl.name);
                   const display = displayNameOf(pl.name);
+                  const up = ((pluginUpdates && pluginUpdates.updates) || []).find((u: any) => u.name === pl.name);
+                  const hasUpdate = !!(up && up.hasUpdate);
                   return (
                     <VStack key={pl.name} gap={3} className="cuckoo-provider-block">
                       <HStack gap={3} vAlign="start" wrap="wrap">
@@ -832,6 +902,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           <HStack gap={2} vAlign="center" wrap="wrap">
                             <Text weight="semibold">{display}</Text>
                             <Text type="supporting" color="secondary">{'v' + pl.version}</Text>
+                            {hasUpdate ? <Text type="supporting" color="secondary">{'→ 可更新 v' + up.latest}</Text> : null}
                             <HStack gap={1} vAlign="center">
                               <StatusDot variant={pl.enabled ? 'success' : 'neutral'} label={pl.enabled ? '已启用' : '已停用'} />
                               <Text type="supporting" color="secondary">{pl.enabled ? '已启用' : '已停用'}</Text>
@@ -840,6 +911,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           <Text type="code" color="secondary">{pl.name}</Text>
                         </VStack>
                         <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
+                          {hasUpdate ? (
+                            <Button
+                              label="更新"
+                              variant="primary"
+                              size="sm"
+                              icon={<Icon icon={ArrowUpTrayIcon} size="sm" />}
+                              isLoading={busy === 'update:' + pl.name}
+                              onClick={() => void updateOnePlugin(pl.name, display)}
+                            />
+                          ) : null}
                           <Button
                             isIconOnly
                             label={pl.enabled ? '停用' : '启用'}

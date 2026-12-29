@@ -2,7 +2,7 @@
 id: 261229-zb9nii
 type: fix
 title: Magpie 稳定性加固、用量分桶修正与图片输入能力修复
-status: active
+status: done
 branch: feat/261223-t1gvqs-magpie-plugin-updates
 created: 2026-12-29
 updated: 2026-12-29
@@ -127,3 +127,5 @@ updated: 2026-12-29
 
 - 遇到「还在上传」：点掉输入框里的图片卡片（或重启 DSH）后重新黏贴一次；图片本身已落盘不会丢。
 - 若重贴后仍必现：在卡住时不要重启，保留现场，用 Electron 调试端口挂 CDP 观察 `Network`/Worker 消息，即可定位是 Worker 响应丢失还是 `stage()` 失败。
+
+发布：0.0.19

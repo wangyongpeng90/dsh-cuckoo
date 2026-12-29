@@ -2,10 +2,10 @@
 id: 261223-t1gvqs
 type: feat
 title: Magpie 已安装插件查询更新与单个更新（已安装列表 + 侧栏红点）
-status: active
+status: done
 branch: feat/261223-t1gvqs-magpie-plugin-updates
 created: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 ## 背景
@@ -72,3 +72,5 @@ dsh-cuckoo 安装的 magpie 社区插件由 pnpm 精确版本锁定（如 openco
 - [x] 镜像数据源下更新走 npmmirror；官方源失败自动回退（updatePlugin 固定传 registry/fallbackRegistry；隔离副本实测 npmmirror 安装成功）。
 - [x] 共享 store 逻辑用 stub fetch 验证：首个订阅触发一次拉取、第二个订阅不重复拉取、相同快照不重复通知、写入 0 时两处订阅者都收到、失败/坏形状保留旧值；`npm run build:client` 成功。
 - [ ] 实时 DSH 桌面窗口目视核对：本轮 CUA 授权超时，未能在桌面窗口截图确认两处红点的实际观感（代码、注册点与打包产物已核对）。
+
+发布：0.0.19

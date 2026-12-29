@@ -2,10 +2,10 @@
 id: 261228-6rczkd
 type: feat
 title: Magpie 订阅市场发现逻辑对齐 magpie（registry + tagged 目录）
-status: active
+status: done
 branch: feat/261223-t1gvqs-magpie-plugin-updates
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 ## 背景
@@ -41,3 +41,5 @@ updated: 2026-12-28
 - [x] 缓存命中毫秒级；缓存约 0.9 MB（去掉 data URI 图标后）。
 - [x] 镜像模式能正常回退/取到目录（jsDelivr）。
 - [ ] 在 DSH 里刷新订阅市场页面确认卡片数量与安装/详情流程正常。
+
+发布：0.0.19

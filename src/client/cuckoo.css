@@ -551,6 +551,11 @@
   border-bottom: var(--border-width) solid var(--color-border);
 }
 
+/* 见 261229-n5g5q2。刷新按钮后的「上次刷新」时间保持一行，不把时间拆开。 */
+.cuckoo-root .cuckoo-detail-last-refresh {
+  white-space: nowrap;
+}
+
 /* 见 261229-co9vms。只由折叠逻辑恢复首个可见账号，避免浏览器再次补偿滚动位置。 */
 .cuckoo-root #cuckoo-detail-panel-accounts {
   overflow-anchor: none;

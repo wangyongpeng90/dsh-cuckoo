@@ -21,7 +21,28 @@ const usage = { plan: 'Free', until: '2027-01-31T00:00:00.000Z', balance: '1,234
 ] };
 const providers = [{ id: 'acme', spec: '@fixture/acme-auth', name: 'Acme AI', displayName: 'Acme AI', npm: '@ai-sdk/openai-compatible', api: 'https://example.invalid/v1', methods: [{ index: 0, type: 'api', label: 'API key', labels: { zh: 'API 密钥' }, keyless: false, hasPrompts: false, hasSecretPrompt: false }, { index: 1, type: 'oauth', label: 'Sign in with Acme AI', labels: null, keyless: false, hasPrompts: true, hasSecretPrompt: true }], accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }], allModels: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000, maxOutput: 8192, free: true, rate: 0.03, rateWas: 0.1, efforts: [], image: true }], selectedModels: ['acme-fast'], routing: 'quota', usage: true, checkin: false, options: [], optionValues: {} }];
 const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
-const usageResp = { ok: true, provider: 'acme', accounts: [{ account: 'acme', label: 'acme@example.test', ok: true, usage }, { account: 'acme#b', label: 'acme-b@example.test', ok: true, usage }], at: new Date().toISOString() };
+// 见 261229-n5g5q2：打开详情默认只读快照（refresh:false，不请求上游），点「刷新用量」才传 refresh:true。
+// 上次刷新时间用本地时间展示；这里按同样的规则算出期望文案，避免测试依赖运行机器的时区。
+const snapshotAt = new Date(now - 5 * 60 * 1000);
+const refreshedAt = new Date(now - 1000);
+const pad2 = (n) => String(n).padStart(2, '0');
+const expectRefreshLabel = (ms) => {
+  const d = new Date(ms); const n = new Date();
+  const time = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  if (d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate()) return time;
+  if (d.getFullYear() === n.getFullYear()) return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + time;
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + time;
+};
+const expectRefreshFull = (ms) => {
+  const d = new Date(ms);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+};
+let usageHasSnapshot = true;
+let usageRefreshCount = 0;
+const usageSnapshotResp = () => (usageHasSnapshot
+  ? { ok: true, provider: 'acme', accounts: [{ account: 'acme', label: 'acme@example.test', ok: true, usage }, { account: 'acme#b', label: 'acme-b@example.test', ok: true, usage }], at: snapshotAt.toISOString(), lastRefreshAt: snapshotAt.toISOString(), cached: true, refreshed: false }
+  : { ok: true, provider: 'acme', accounts: [], at: '', lastRefreshAt: '', cached: false, refreshed: false });
+const usageRefreshedResp = () => ({ ok: true, provider: 'acme', accounts: [{ account: 'acme', label: 'acme@example.test', ok: true, usage }, { account: 'acme#b', label: 'acme-b@example.test', ok: true, usage }], at: refreshedAt.toISOString(), lastRefreshAt: refreshedAt.toISOString(), cached: false, refreshed: true });
 const manyExportAccounts = Array.from({ length: 40 }, (_, i) => ({ key: 'acct-' + i, label: 'user' + i + '@example.test', type: i % 2 ? 'oauth' : 'api' }));
 const exportableBase = { ok: true, providers: [{ id: 'acme', name: 'Acme AI', displayName: 'Acme AI', accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api' }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth' }] }], total: 2 };
 const exportableLarge = { ok: true, providers: [{ id: 'acme', name: 'Acme AI', displayName: 'Acme AI', accounts: manyExportAccounts }], total: manyExportAccounts.length };
@@ -43,7 +64,7 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/cuckoo/magpie/status') { json(status); return; }
     if (u.pathname === '/cuckoo/magpie/market') { json({ ok: true, items: [], source: 'official' }); return; }
     if (u.pathname === '/cuckoo/magpie/plugin-updates') { json({ ok: true, checkedAt: now, updates: [], updatable: [] }); return; }
-    if (u.pathname === '/cuckoo/magpie/usage') { json(usageResp); return; }
+    if (u.pathname === '/cuckoo/magpie/usage') { const b = body ? JSON.parse(body) : {}; if (b.refresh === true) { usageRefreshCount += 1; json(usageRefreshedResp()); } else json(usageSnapshotResp()); return; }
     if (u.pathname === '/cuckoo/magpie/accounts/exportable') { json(exportable); return; }
     if (u.pathname === '/cuckoo/magpie/accounts/export') { const keys = (body ? JSON.parse(body) : {}).keys || []; json({ ok: true, fileName: 'cuckoo-magpie-accounts-2026-12-29.json', content: exportedContent, count: keys.length, exportedAt: '2026-12-29T08:00:00.000Z', providers: [] }); return; }
     if (u.pathname === '/cuckoo/magpie/accounts/import-file') { const b = body ? JSON.parse(body) : {}; if (b.preview) json(importPreviewLarge ? importPreviewLargeResp : importPreviewBase); else json({ ok: true, imported: 1, existing: 0, ignored: 0, skipped: 0, byProvider: { acme: 1 }, total: 1, selected: 1, accounts: [{ key: 'acme', provider: 'acme', providerName: 'Acme AI', label: 'acme@example.test', status: 'new' }], missingProviders: [], backupCreated: true }); return; }
@@ -106,6 +127,13 @@ check('已安装页展示插件、provider 与账号', installedText.includes('A
 // 打开账号详情弹窗
 const detailOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
 await sleep(1200);
+// 见 261229-n5g5q2：打开详情默认不自动刷新积分（只读后端快照），刷新按钮后显示上次刷新时间。
+const usageReqsOnOpen = log.filter((x) => x.path === '/cuckoo/magpie/usage');
+check('打开详情默认不自动刷新用量（未发送 refresh:true 的 usage 请求）', detailOpened && detailOpened.found > 0 && usageReqsOnOpen.length === 1 && usageReqsOnOpen[0].body && usageReqsOnOpen[0].body.refresh === false && usageRefreshCount === 0, JSON.stringify({ reqs: usageReqsOnOpen.map((x) => x.body), refreshCount: usageRefreshCount }));
+const lastRefreshInfo = () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const el = d.querySelector(".cuckoo-detail-last-refresh"); const btn = [...d.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "刷新用量"); return { text: el ? el.innerText.trim() : null, title: el ? el.getAttribute("title") : null, btn: !!btn }; })()');
+const refreshBefore = await lastRefreshInfo();
+const expectSnapshotText = '上次刷新：' + expectRefreshLabel(snapshotAt.getTime());
+check('刷新按钮后显示上次刷新时间（来自后端快照，非当前时间）', refreshBefore && refreshBefore.btn && refreshBefore.text === expectSnapshotText && refreshBefore.title === expectRefreshFull(snapshotAt.getTime()), JSON.stringify(refreshBefore));
 console.log('DETAIL_DEBUG', JSON.stringify(await ev('(() => { const roles = {}; for (const e of document.querySelectorAll("[role]")) roles[e.getAttribute("role")] = (roles[e.getAttribute("role")] || 0) + 1; const dialogs = [...document.querySelectorAll("dialog.astryx-dialog, dialog, [aria-modal=true]")].map((d) => ({ tag: d.tagName, role: d.getAttribute("role"), cls: String(d.className).slice(0, 100), parent: d.parentElement && d.parentElement.tagName, w: d.getBoundingClientRect().width })); return { roles, dialogs, count: document.querySelectorAll("dialog.astryx-dialog").length }; })()')));
 // 服务商详情默认折叠用量（见 261229-d3t4il-magpie-detail-integrate）：折叠态账号行前显示进度环，点「显示用量」后展开紧凑明细。
 const collapsedInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const rings = [...d.querySelectorAll(".cuckoo-detail-ring")]; const tabs = [...d.querySelectorAll("[role=tab]")].map((t) => (t.innerText || "").trim()); const showBtn = [...d.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "显示用量"); return { rings: rings.length, cells: d.querySelectorAll(".cuckoo-usage-cell").length, tabs, showBtn, text: d.innerText.slice(0, 400) }; })()');
@@ -142,9 +170,27 @@ const meterInfo = await ev('(() => { const d = document.querySelector("dialog.as
 check('两账号各三条可见分段刻度', meterInfo.count === 6 && meterInfo.masked, JSON.stringify(meterInfo));
 const afterShowAllUsage = await rowUsage(1, '.cuckoo-detail-account-line');
 check('批量展开清除单行状态，之后仍可单独收起', afterShowAllUsage.expanded.join() === 'true,false' && afterShowAllUsage.cells.join() === '4,0' && afterShowAllUsage.preference === 'false', JSON.stringify(afterShowAllUsage));
+// 见 261229-n5g5q2：只有点「刷新用量」才发送 refresh:true，并把「上次刷新」更新为后端返回的新时间。
+const refreshClicked = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "刷新用量"); if (!b) return false; b.click(); return true; })()');
+await sleep(800);
+const refreshReqs = log.filter((x) => x.path === '/cuckoo/magpie/usage');
+const refreshAfter = await lastRefreshInfo();
+const expectRefreshedText = '上次刷新：' + expectRefreshLabel(refreshedAt.getTime());
+check('点击「刷新用量」才发送 refresh:true，并更新上次刷新时间', refreshClicked === true && usageRefreshCount === 1 && refreshReqs.length === 2 && refreshReqs[1].body && refreshReqs[1].body.refresh === true && refreshAfter && refreshAfter.text === expectRefreshedText && refreshAfter.text !== expectSnapshotText && refreshAfter.title === expectRefreshFull(refreshedAt.getTime()), JSON.stringify({ clicked: refreshClicked, refreshCount: usageRefreshCount, reqs: refreshReqs.map((x) => x.body), before: refreshBefore && refreshBefore.text, after: refreshAfter }));
+const afterRefreshState = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); return { cells: d ? d.querySelectorAll(".cuckoo-usage-cell").length : 0, rings: d ? d.querySelectorAll(".cuckoo-detail-ring").length : 0, loadingText: d ? d.innerText.includes("正在刷新用量") : false }; })()');
+check('刷新用量后保留旧数据不闪空、展开明细仍在', afterRefreshState.cells >= 4 && afterRefreshState.rings === 2 && afterRefreshState.loadingText === false, JSON.stringify(afterRefreshState));
 // 关闭详情弹窗
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);
+// 从未刷新过的 provider（没有快照）：打开详情不请求上游，显示「尚未刷新」；不显示假数据/假倒计时。
+usageHasSnapshot = false;
+const coldOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(900);
+const coldInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const el = d.querySelector(".cuckoo-detail-last-refresh"); return { lastRefresh: el ? el.innerText.trim() : null, title: el ? el.getAttribute("title") : null, rings: d.querySelectorAll(".cuckoo-detail-ring").length, resetLabels: [...d.querySelectorAll(".cuckoo-detail-next-reset")].map((x) => x.innerText.replace(/\\s+/g, " ")), text: d.innerText.slice(0, 500) }; })()');
+check('无快照打开详情：不请求上游、显示尚未刷新、不显示假进度环与假倒计时', coldOpened && coldOpened.found > 0 && usageRefreshCount === 1 && log.filter((x) => x.path === '/cuckoo/magpie/usage').length === 3 && coldInfo && coldInfo.lastRefresh === '上次刷新：尚未刷新' && coldInfo.title === null && coldInfo.rings === 2 && coldInfo.resetLabels.length === 0, JSON.stringify({ coldOpened, refreshCount: usageRefreshCount, reqs: log.filter((x) => x.path === '/cuckoo/magpie/usage').map((x) => x.body), coldInfo }));
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(300);
+usageHasSnapshot = true;
 // 打开导出账号弹窗
 const exportOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "导出账号"); if (!b) return false; b.click(); return true; })()');
 await sleep(700);

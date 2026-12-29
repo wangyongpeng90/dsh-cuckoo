@@ -68618,6 +68618,11 @@ var cuckoo_default2 = `/*\r
   border-bottom: var(--border-width) solid var(--color-border);\r
 }\r
 \r
+/* \u89C1 261229-n5g5q2\u3002\u5237\u65B0\u6309\u94AE\u540E\u7684\u300C\u4E0A\u6B21\u5237\u65B0\u300D\u65F6\u95F4\u4FDD\u6301\u4E00\u884C\uFF0C\u4E0D\u628A\u65F6\u95F4\u62C6\u5F00\u3002 */\r
+.cuckoo-root .cuckoo-detail-last-refresh {\r
+  white-space: nowrap;\r
+}\r
+\r
 /* \u89C1 261229-co9vms\u3002\u53EA\u7531\u6298\u53E0\u903B\u8F91\u6062\u590D\u9996\u4E2A\u53EF\u89C1\u8D26\u53F7\uFF0C\u907F\u514D\u6D4F\u89C8\u5668\u518D\u6B21\u8865\u507F\u6EDA\u52A8\u4F4D\u7F6E\u3002 */\r
 .cuckoo-root #cuckoo-detail-panel-accounts {\r
   overflow-anchor: none;\r
@@ -101039,6 +101044,26 @@ function accountStateOf(input) {
   }
   return { state: "ok", label: "\u6B63\u5E38", tone: "success", hasData: !!usage };
 }
+function formatLastRefresh(iso, now4 = Date.now()) {
+  if (iso == null || iso === "") return "";
+  const ms = typeof iso === "number" ? iso : Date.parse(String(iso));
+  if (!Number.isFinite(ms)) return "";
+  const d = new Date(ms);
+  const n = new Date(now4);
+  const pad = (v) => String(v).padStart(2, "0");
+  const time = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  if (d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate()) return time;
+  if (d.getFullYear() === n.getFullYear()) return pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + time;
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + time;
+}
+function formatLastRefreshFull(iso) {
+  if (iso == null || iso === "") return "";
+  const ms = typeof iso === "number" ? iso : Date.parse(String(iso));
+  if (!Number.isFinite(ms)) return "";
+  const d = new Date(ms);
+  const pad = (v) => String(v).padStart(2, "0");
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+}
 function windowPercent(w) {
   if (!w || typeof w !== "object") return null;
   const clamp4 = (n) => Math.min(100, Math.max(0, n));
@@ -103585,7 +103610,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setDetail({ name: name2, loading: false, error: message(e) });
     }
   };
-  const openProviderDetail = async (id) => {
+  const openProviderDetail = async (id, options) => {
+    const refresh = options?.refresh === true;
     setCheckinNote(null);
     setProviderDetail((prev) => prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true });
     void refreshStatus();
@@ -103594,7 +103620,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setProviderDetail((prev) => prev?.id === id && request === detailRequest.current ? { id, loading: false, data, error: error2 } : prev);
     };
     try {
-      const out = await post("/cuckoo/magpie/usage", { provider: id });
+      const out = await post("/cuckoo/magpie/usage", { provider: id, refresh });
       if (out && out.ok === false) finish2(void 0, out.error || "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25");
       else finish2(out);
     } catch (e) {
@@ -103641,7 +103667,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         }
       }
       try {
-        const fresh = await post("/cuckoo/magpie/usage", { provider: providerId });
+        const fresh = await post("/cuckoo/magpie/usage", { provider: providerId, refresh: false });
         if (fresh && fresh.ok !== false) setProviderDetail((prev) => prev && prev.id === providerId ? { ...prev, data: fresh } : prev);
       } catch (_) {
       }
@@ -104520,6 +104546,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       const today = new Date(Date.now() + 8 * 3600 * 1e3).toISOString().slice(0, 10);
       const usageByAccount = /* @__PURE__ */ Object.create(null);
       for (const u of pd.data && pd.data.accounts || []) usageByAccount[u.account] = u;
+      const lastRefreshRaw = pd.data ? pd.data.lastRefreshAt || pd.data.at || "" : "";
+      const lastRefresh = formatLastRefresh(lastRefreshRaw);
+      const lastRefreshTitle = formatLastRefreshFull(lastRefreshRaw);
       const now4 = Date.now();
       const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now4);
       const isExpanded = (a) => !prov.usage || usageExceptions.has(a.key) === hideUsage;
@@ -104643,17 +104672,20 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                       ] })
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
-                      prov.usage && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-                        Button,
-                        {
-                          label: "\u5237\u65B0\u7528\u91CF",
-                          variant: "secondary",
-                          size: "sm",
-                          icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
-                          isLoading: pd.loading,
-                          onClick: () => void openProviderDetail(pd.id)
-                        }
-                      ),
+                      prov.usage && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                          Button,
+                          {
+                            label: "\u5237\u65B0\u7528\u91CF",
+                            variant: "secondary",
+                            size: "sm",
+                            icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
+                            isLoading: pd.loading,
+                            onClick: () => void openProviderDetail(pd.id, { refresh: true })
+                          }
+                        ),
+                        /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", hasTabularNumbers: true, title: lastRefreshTitle || void 0, className: "cuckoo-detail-last-refresh", children: "\u4E0A\u6B21\u5237\u65B0\uFF1A" + (lastRefresh || "\u5C1A\u672A\u5237\u65B0") })
+                      ] }),
                       prov.importable && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
                         Button,
                         {
@@ -104821,7 +104853,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                         expanded && (prov.usage || rows.length > 0 || restLine || usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { id: panelId, gap: 2, children: [
                           /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DetailQuota, { rows, summary: summaryRing }),
                           (restLine || usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-detail-meta", title: rest?.error, children: [banned ? state4.label : "", restLine, usageMeta].filter(Boolean).join(" \xB7 ") }),
-                          prov.usage && !usageMeta && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: pd.loading ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" : state4.state === "unknown" ? state4.label : "\u6682\u65E0\u7528\u91CF\u6570\u636E" })
+                          prov.usage && !usageMeta && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: pd.loading ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" : !lastRefreshRaw && state4.state === "unknown" ? "\u5C1A\u672A\u5237\u65B0\u7528\u91CF\uFF0C\u70B9\u51FB\u300C\u5237\u65B0\u7528\u91CF\u300D\u8BFB\u53D6\u3002" : state4.state === "unknown" ? state4.label : "\u6682\u65E0\u7528\u91CF\u6570\u636E" })
                         ] })
                       ] })
                     },

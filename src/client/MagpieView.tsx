@@ -62,6 +62,8 @@ import {
   accountStateOf,
   detailTabSummary,
   filterModels,
+  formatLastRefresh,
+  formatLastRefreshFull,
   usageResetSchedule,
   optionView,
   readHideUsage,
@@ -777,7 +779,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     } catch (e) { setDetail({ name, loading: false, error: message(e) }); }
   };
 
-  const openProviderDetail = async (id: string) => {
+  /**
+   * 打开服务商详情 / 刷新用量。默认只读后端保存的用量快照（不请求上游、不自动刷新积分）；
+   * 只有用户点「刷新用量」时传 refresh:true 才实时读取并更新「上次刷新」时间。
+   * 见 docs/requirements/261229-n5g5q2-magpie-manual-usage-refresh.md。
+   */
+  const openProviderDetail = async (id: string, options?: { refresh?: boolean }) => {
+    const refresh = options?.refresh === true;
     setCheckinNote(null);
     // 用量读取可能要好几秒：先保留上次读到的数据（同一 provider 再次打开/刷新时），账号列表则立刻用 status 渲染，不闪空
     setProviderDetail((prev: any) => (prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true }));
@@ -790,7 +798,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         ? { id, loading: false, data, error } : prev);
     };
     try {
-      const out = await post('/cuckoo/magpie/usage', { provider: id });
+      const out = await post('/cuckoo/magpie/usage', { provider: id, refresh });
       if (out && out.ok === false) finish(undefined, out.error || '读取用量失败');
       else finish(out);
     } catch (e) { finish(undefined, message(e)); }
@@ -830,7 +838,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       if (out.url) { try { window.open(out.url, '_blank', 'noopener,noreferrer'); } catch (_) { /* 弹窗被拦截时下方仍显示链接 */ } }
       // 重读用量，让卡片反映按钮带来的变化（不整页刷新，保留按钮结果提示）
       try {
-        const fresh = await post('/cuckoo/magpie/usage', { provider: providerId });
+        // usageAction 后端已把重读结果写入快照，这里只读快照（不重复请求上游）。
+        const fresh = await post('/cuckoo/magpie/usage', { provider: providerId, refresh: false });
         if (fresh && fresh.ok !== false) setProviderDetail((prev: any) => (prev && prev.id === providerId ? { ...prev, data: fresh } : prev));
       } catch (_) { /* 重读失败不影响按钮结果 */ }
     } catch (e) {
@@ -1649,6 +1658,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
         const usageByAccount: Record<string, any> = Object.create(null);
         for (const u of (pd.data && pd.data.accounts) || []) usageByAccount[u.account] = u;
+        // 「上次刷新」时间来自后端快照；从未刷新过（两者皆空）显示「尚未刷新」。
+        const lastRefreshRaw = pd.data ? (pd.data.lastRefreshAt || pd.data.at || '') : '';
+        const lastRefresh = formatLastRefresh(lastRefreshRaw);
+        const lastRefreshTitle = formatLastRefreshFull(lastRefreshRaw);
         // 只为展示排序，模型目录、登录、移除和路由变更始终使用原始账号及 key。
         const now = Date.now();
         const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now);
@@ -1761,14 +1774,19 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     </HStack>
                     <HStack gap={2} wrap="wrap" vAlign="center">
                       {prov.usage && (
-                        <Button
-                          label="刷新用量"
-                          variant="secondary"
-                          size="sm"
-                          icon={<Icon icon={ArrowPathIcon} size="sm" />}
-                          isLoading={pd.loading}
-                          onClick={() => void openProviderDetail(pd.id)}
-                        />
+                        <>
+                          <Button
+                            label="刷新用量"
+                            variant="secondary"
+                            size="sm"
+                            icon={<Icon icon={ArrowPathIcon} size="sm" />}
+                            isLoading={pd.loading}
+                            onClick={() => void openProviderDetail(pd.id, { refresh: true })}
+                          />
+                          <Text type="supporting" color="secondary" hasTabularNumbers title={lastRefreshTitle || undefined} className="cuckoo-detail-last-refresh">
+                            {'上次刷新：' + (lastRefresh || '尚未刷新')}
+                          </Text>
+                        </>
                       )}
                       {prov.importable && (
                         <Button
@@ -1950,7 +1968,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   )}
                                   {prov.usage && !usageMeta && !rows.length && (
                                     <Text type="supporting" color="secondary">
-                                      {pd.loading ? '正在读取用量…' : state.state === 'unknown' ? state.label : '暂无用量数据'}
+                                      {pd.loading ? '正在读取用量…' : (!lastRefreshRaw && state.state === 'unknown') ? '尚未刷新用量，点击「刷新用量」读取。' : state.state === 'unknown' ? state.label : '暂无用量数据'}
                                     </Text>
                                   )}
                                 </VStack>

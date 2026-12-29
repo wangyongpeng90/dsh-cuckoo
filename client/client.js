@@ -87165,7 +87165,7 @@ var AdjustmentsHorizontalIcon_default = ForwardRef;
 
 // node_modules/@heroicons/react/24/outline/esm/ArrowDownTrayIcon.js
 var React12 = __toESM(require_react19(), 1);
-function ArrowDownTrayIcon2({
+function ArrowDownTrayIcon({
   title,
   titleId,
   ...props2
@@ -87188,7 +87188,7 @@ function ArrowDownTrayIcon2({
     d: "M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
   }));
 }
-var ForwardRef2 = /* @__PURE__ */ React12.forwardRef(ArrowDownTrayIcon2);
+var ForwardRef2 = /* @__PURE__ */ React12.forwardRef(ArrowDownTrayIcon);
 var ArrowDownTrayIcon_default = ForwardRef2;
 
 // node_modules/@heroicons/react/24/outline/esm/ArrowLeftIcon.js
@@ -100443,7 +100443,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               label: "\u4ECE Magpie \u5BFC\u5165\u8D26\u53F7\u4FE1\u606F",
               variant: "secondary",
               size: "sm",
-              icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowDownTrayIcon, size: "sm" }),
+              icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowDownTrayIcon_default, size: "sm" }),
               isLoading: busy === "accounts:preview" || busy === "accounts:import",
               isDisabled: !!busy || installed.length === 0 || providers.length === 0,
               onClick: () => void previewMagpieAccounts()

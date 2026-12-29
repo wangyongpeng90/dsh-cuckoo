@@ -22,6 +22,7 @@ import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Link } from '@astryxdesign/core/Link';
 import {
+  ArrowDownTrayIcon,
   ArrowPathIcon,
   ArrowRightIcon,
   ArrowUpTrayIcon,

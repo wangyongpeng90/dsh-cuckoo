@@ -8,6 +8,8 @@ created: 2026-12-29
 updated: 2026-12-29
 ---
 
+> 后续变更（2026-12-29）：重试控制已迁移到 cuckoo 自身（每账号初始 1 次 + 最多 5 次重试后切换下一个账号；流式中途失败仍借 DSH `llm-retry` 整步重跑，但由 cuckoo 链状态控制预算）；`MAGPIE_LOADER_UNAVAILABLE` 不再是 DSH 可重试 code，DSH policy 只重试 `MAGPIE_STREAM_RETRY`。本档案保留当时的设计/调研与验收记录，最新行为见 `docs/requirements/261229-8m2k4p-magpie-stream-retry.md`。
+
 ## 背景
 
 用户反馈：对话中出现「Magpie 插件加载器已停止 / 未运行」这类错误，实际上是我们插件自身热重载打断在途请求造成的；用户要求「是我们插件的问题 那么就进行重试 5 次，5 次均不成功 那么 就像现在的表现一样」。

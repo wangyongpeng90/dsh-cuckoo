@@ -31,3 +31,4 @@
 | 261229-emp2rsp | Magpie 空响应（EMPTY_RESPONSE）纳入自控重试：每账号 5 次重试后切换账号 | active | fix/261229-emp2rsp-magpie-empty-response-retry |
 | 261229-r4cc0n | 热重载期间安装 Magpie 插件后 provider 不出现（「这个插件没有提供可用的 provider」） | active | fix/261229-r4cc0n-raccoon-provider |
 | 261229-d5pl4y | 全仓兼容性与「为某个插件硬写」审计（display-name 复核 + Magpie 插件兼容性） | active | fix/261229-d5pl4y-display-name-audit |
+| 261229-v3r1fy | Magpie 近期改动隔离验收与真实回归测试（loader-host/SSE/热重载/无头浏览器/导出导入） | active | test/261229-v3r1fy-magpie-acceptance |

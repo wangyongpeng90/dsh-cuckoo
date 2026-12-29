@@ -16,6 +16,8 @@ import { Switch } from '@astryxdesign/core/Switch';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
+import { TextArea } from '@astryxdesign/core/TextArea';
+import { FileInput } from '@astryxdesign/core/FileInput';
 import { Card } from '@astryxdesign/core/Card';
 import { Avatar } from '@astryxdesign/core/Avatar';
 import { ToggleButton } from '@astryxdesign/core/ToggleButton';
@@ -29,6 +31,8 @@ import {
   BeakerIcon,
   CheckCircleIcon,
   CheckIcon,
+  DocumentArrowDownIcon,
+  DocumentArrowUpIcon,
   Cog6ToothIcon,
   ClipboardIcon,
   MagnifyingGlassIcon,
@@ -114,6 +118,37 @@ function sourceLabel(source: string) {
 /** provider 的展示名：后端按 magpie 官方订阅表给出的 displayName 优先，旧数据回退插件 name / id。 */
 function providerLabel(p: any) {
   return String((p && (p.displayName || p.name || p.id)) || '');
+}
+
+/** 导出弹窗里所有可勾选账号的 key（按 provider 顺序）。 */
+function allExportKeys(providers: any[]): string[] {
+  return (providers || []).flatMap((p: any) => (p.accounts || []).map((a: any) => a.key));
+}
+
+/** 触发浏览器下载一个文本文件（Blob + a[download]）；失败返回 false，由调用方提供复制文本兜底。 */
+function downloadTextFile(fileName: string, text: string): boolean {
+  try {
+    const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fileName; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) { /* ignore */ } }, 1500);
+    return true;
+  } catch (_) { return false; }
+}
+
+/** 读取用户选择的本地文件文本：优先 File.text()，旧环境退回 FileReader。 */
+function readFileText(file: File): Promise<string> {
+  if (file && typeof (file as any).text === 'function') return (file as any).text();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('读取文件失败'));
+    reader.readAsText(file);
+  });
 }
 
 function formatCount(n: any) {
@@ -330,6 +365,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [modelEdit, setModelEdit] = useState<any | null>(null);
   const [modelSettingBusy, setModelSettingBusy] = useState(false);
   const [confirm, setConfirm] = useState<any | null>(null);
+  const [accountTransfer, setAccountTransfer] = useState<any | null>(null);
+  const [transferFile, setTransferFile] = useState<File | null>(null);
+  const [transferNote, setTransferNote] = useState('');
   const [copied, setCopied] = useState(false);
   const pollRef = useRef<any>(null);
   const sessionProviders = useRef<Record<string, string>>({});
@@ -495,6 +533,120 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     });
   };
 
+  /** 打开「导出账号」弹窗：拉取可导出清单（只含元数据，不含凭据），默认全选。 */
+  const openAccountExport = async () => {
+    setError(''); setNotice('');
+    setTransferFile(null); setTransferNote('');
+    setAccountTransfer({ kind: 'export', loading: true, providers: [], selected: [], exporting: false, content: '', fileName: '', copied: false, showText: false, error: '' });
+    try {
+      const out = await api('/cuckoo/magpie/accounts/exportable');
+      if (!out || out.ok === false) { setAccountTransfer((prev: any) => ({ ...prev, loading: false, error: (out && out.error) || '读取账号列表失败' })); return; }
+      const list = Array.isArray(out.providers) ? out.providers : [];
+      setAccountTransfer((prev: any) => ({ ...prev, loading: false, providers: list, selected: allExportKeys(list) }));
+    } catch (e) {
+      setAccountTransfer((prev: any) => ({ ...prev, loading: false, error: message(e) }));
+    }
+  };
+
+  const toggleExportKey = (key: string, checked: boolean) => {
+    setAccountTransfer((prev: any) => {
+      if (!prev || prev.kind !== 'export') return prev;
+      const set = new Set(prev.selected);
+      if (checked) set.add(key); else set.delete(key);
+      return { ...prev, selected: Array.from(set), error: '' };
+    });
+  };
+
+  const toggleExportProvider = (provider: any, checked: boolean) => {
+    setAccountTransfer((prev: any) => {
+      if (!prev || prev.kind !== 'export') return prev;
+      const set = new Set(prev.selected);
+      for (const a of provider.accounts || []) { if (checked) set.add(a.key); else set.delete(a.key); }
+      return { ...prev, selected: Array.from(set), error: '' };
+    });
+  };
+
+  /** 导出选中账号：请求导出内容后触发下载；下载失败或环境受限时保留内容供复制。 */
+  const doExportAccounts = async () => {
+    if (!accountTransfer || accountTransfer.kind !== 'export') return;
+    const keys: string[] = accountTransfer.selected || [];
+    if (keys.length === 0) { setAccountTransfer((prev: any) => ({ ...prev, error: '请至少选择一个要导出的账号。' })); return; }
+    setAccountTransfer((prev: any) => ({ ...prev, exporting: true, error: '' }));
+    try {
+      const out = await post('/cuckoo/magpie/accounts/export', { keys });
+      if (!out || out.ok === false) { setAccountTransfer((prev: any) => ({ ...prev, exporting: false, error: (out && out.error) || '导出账号失败' })); return; }
+      const downloaded = downloadTextFile(out.fileName || 'cuckoo-magpie-accounts.json', out.content || '');
+      setAccountTransfer((prev: any) => ({ ...prev, exporting: false, content: out.content || '', fileName: out.fileName || 'cuckoo-magpie-accounts.json', copied: false, showText: !downloaded }));
+      setNotice(downloaded ? ('已导出 ' + (out.count || keys.length) + ' 个账号：' + (out.fileName || 'cuckoo-magpie-accounts.json') + '（文件含登录凭据，请妥善保管）') : ('已生成导出内容（' + (out.count || keys.length) + ' 个账号），浏览器未自动下载，请点「复制内容」保存为 .json 文件。'));
+    } catch (e) {
+      setAccountTransfer((prev: any) => ({ ...prev, exporting: false, error: message(e) }));
+    }
+  };
+
+  const copyExportContent = async () => {
+    if (!accountTransfer || accountTransfer.kind !== 'export' || !accountTransfer.content) return;
+    try {
+      await navigator.clipboard.writeText(accountTransfer.content);
+      setAccountTransfer((prev: any) => ({ ...prev, copied: true, showText: false, error: '' }));
+      setTransferNote('已复制导出内容，可粘贴到文本编辑器保存为 ' + (accountTransfer.fileName || 'cuckoo-magpie-accounts.json') + '。');
+      setTimeout(() => setTransferNote(''), 4000);
+    } catch (_) {
+      setAccountTransfer((prev: any) => ({ ...prev, copied: false, showText: true, error: '复制失败，请手动选择下方内容复制。' }));
+    }
+  };
+
+  /** 打开「从文件导入账号」弹窗。 */
+  const openAccountImport = () => {
+    setError(''); setNotice(''); setTransferFile(null); setTransferNote('');
+    setAccountTransfer({ kind: 'import', text: '', fileName: '', preview: null, loading: false, importing: false, result: null, error: '' });
+  };
+
+  const onImportFileChange = async (files: File | File[] | null) => {
+    const file = Array.isArray(files) ? (files[0] || null) : files;
+    setTransferFile(file);
+    if (!file) { setAccountTransfer((prev: any) => (prev && prev.kind === 'import' ? { ...prev, fileName: '', preview: null, result: null, error: '' } : prev)); return; }
+    try {
+      const content = await readFileText(file);
+      setAccountTransfer((prev: any) => (prev && prev.kind === 'import' ? { ...prev, text: content, fileName: file.name, preview: null, result: null, error: '' } : prev));
+    } catch (e) {
+      setAccountTransfer((prev: any) => (prev && prev.kind === 'import' ? { ...prev, preview: null, result: null, error: '读取文件失败：' + message(e) } : prev));
+    }
+  };
+
+  /** 预览导入：只校验并返回每个账号的状态（新增/已存在），不写盘。 */
+  const previewImportFile = async () => {
+    if (!accountTransfer || accountTransfer.kind !== 'import') return;
+    const content = String(accountTransfer.text || '');
+    if (!content.trim()) { setAccountTransfer((prev: any) => ({ ...prev, error: '请先选择导出文件，或把文件内容粘贴到文本框。' })); return; }
+    setAccountTransfer((prev: any) => ({ ...prev, loading: true, preview: null, result: null, error: '' }));
+    try {
+      const out = await post('/cuckoo/magpie/accounts/import-file', { text: content, preview: true });
+      if (!out || out.ok === false) { setAccountTransfer((prev: any) => ({ ...prev, loading: false, error: (out && out.error) || '读取导出文件失败' })); return; }
+      setAccountTransfer((prev: any) => ({ ...prev, loading: false, preview: out }));
+    } catch (e) {
+      setAccountTransfer((prev: any) => ({ ...prev, loading: false, error: message(e) }));
+    }
+  };
+
+  /** 确认导入：由 loader 子进程落盘；只追加缺失账号，不覆盖已有令牌；成功后刷新账号列表。 */
+  const confirmImportFile = async () => {
+    if (!accountTransfer || accountTransfer.kind !== 'import' || !accountTransfer.preview) return;
+    setAccountTransfer((prev: any) => ({ ...prev, importing: true, error: '' }));
+    try {
+      const out = await post('/cuckoo/magpie/accounts/import-file', { text: accountTransfer.text, preview: false });
+      if (!out || out.ok === false) { setAccountTransfer((prev: any) => ({ ...prev, importing: false, error: (out && out.error) || '导入账号失败' })); return; }
+      const parts = ['新增 ' + (out.imported || 0) + ' 个账号'];
+      if (out.existing) parts.push('已存在 ' + out.existing + ' 个（保留原有令牌，未覆盖）');
+      if (out.missingProviders && out.missingProviders.length) parts.push('未安装/未启用的插件 provider：' + out.missingProviders.join('、') + '（安装并启用后可见）');
+      setAccountTransfer((prev: any) => ({ ...prev, importing: false, preview: null, result: out }));
+      setNotice('账号已导入 dsh-cuckoo：' + parts.join('，') + '。' + (out.imported ? '写入前已备份原账号文件。' : ''));
+      await refreshStatus();
+    } catch (e) {
+      setAccountTransfer((prev: any) => ({ ...prev, importing: false, error: message(e) }));
+    }
+  };
+
+  const closeAccountTransfer = () => { setAccountTransfer(null); setTransferFile(null); setTransferNote(''); };
   /** 手动切换市场数据源：保存后立即用新源强制重拉市场。 */
   const setMarketSource = (value: string) => run('market-source', async () => {
     const next = value === 'mirror' ? 'mirror' : 'official';
@@ -879,6 +1031,22 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     isLoading={busy === 'accounts:preview' || busy === 'accounts:import'}
                     isDisabled={!!busy || installed.length === 0 || providers.length === 0}
                     onClick={() => void previewMagpieAccounts()}
+                  />
+                  <Button
+                    label="导出账号"
+                    variant="secondary"
+                    size="sm"
+                    icon={<Icon icon={DocumentArrowDownIcon} size="sm" />}
+                    isDisabled={!!busy || installed.length === 0 || providers.length === 0 || accountCount === 0}
+                    onClick={() => void openAccountExport()}
+                  />
+                  <Button
+                    label="从文件导入账号"
+                    variant="secondary"
+                    size="sm"
+                    icon={<Icon icon={DocumentArrowUpIcon} size="sm" />}
+                    isDisabled={!!busy || installed.length === 0}
+                    onClick={() => openAccountImport()}
                   />
                   <Text type="supporting" color="secondary">
                     {checkedAt
@@ -1609,6 +1777,176 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         </Dialog>
       ) : null}
 
+      {accountTransfer && accountTransfer.kind === 'export' ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAccountTransfer(); }} purpose="form" width={660}>
+          <DialogHeader title="导出账号" subtitle="勾选要导出的 Magpie 账号，导出成一个 .json 文件" onOpenChange={() => closeAccountTransfer()} />
+          <VStack gap={4}>
+            <VStack gap={4} className="cuckoo-dialog-scroll">
+              {accountTransfer.loading ? (
+                <HStack gap={2} vAlign="center">
+                  <Spinner size="sm" aria-label="正在读取账号列表" />
+                  <Text type="supporting" color="secondary">正在读取 dsh-cuckoo 里的 Magpie 账号…</Text>
+                </HStack>
+              ) : null}
+              {accountTransfer.error ? <Banner status="error" title="导出没有完成" description={accountTransfer.error} /> : null}
+              {!accountTransfer.loading && !accountTransfer.error && (accountTransfer.providers || []).length === 0 ? (
+                <EmptyState isCompact headingLevel={3} title="还没有可导出的账号" description="先在「已安装插件」里登录 Magpie 账号，再回来导出。" />
+              ) : null}
+              {!accountTransfer.loading ? (accountTransfer.providers || []).map((p: any) => {
+                const pKeys: string[] = (p.accounts || []).map((a: any) => a.key);
+                const picked = pKeys.filter((k: string) => (accountTransfer.selected || []).includes(k)).length;
+                return (
+                  <VStack key={p.id} gap={2} className="cuckoo-provider-block">
+                    <CheckboxInput
+                      label={providerLabel(p)}
+                      description={p.id + ' · 已选 ' + picked + '/' + pKeys.length}
+                      value={pKeys.length > 0 && picked === pKeys.length}
+                      onChange={(checked: boolean) => toggleExportProvider(p, checked)}
+                    />
+                    <VStack gap={1}>
+                      {(p.accounts || []).map((a: any) => (
+                        <CheckboxInput
+                          key={a.key}
+                          size="sm"
+                          label={a.label || a.key}
+                          description={a.key + (a.type === 'api' ? ' · API Key' : a.type === 'oauth' ? ' · OAuth' : '')}
+                          value={(accountTransfer.selected || []).includes(a.key)}
+                          onChange={(checked: boolean) => toggleExportKey(a.key, checked)}
+                        />
+                      ))}
+                    </VStack>
+                  </VStack>
+                );
+              }) : null}
+              {!accountTransfer.loading && !accountTransfer.error && (accountTransfer.providers || []).length > 0 ? (
+                <>
+                  <Text type="supporting" color="secondary">{'已选 ' + (accountTransfer.selected || []).length + ' / ' + (accountTransfer.providers || []).reduce((sum: number, p: any) => sum + (p.accounts || []).length, 0) + ' 个账号；只会导出勾选的账号，未勾选的不会写入文件。'}</Text>
+                  <Banner
+                    status="warning"
+                    title="导出文件含登录令牌，请妥善保管"
+                    description="文件包含 OAuth 令牌或 API Key，请勿分享、上传或提交到代码仓库。导入到另一台电脑后，旧令牌可能因刷新轮换而失效，需要时重新登录即可。"
+                  />
+                </>
+              ) : null}
+              {accountTransfer.content ? (
+                <VStack gap={2}>
+                  <Banner status="success" title={'已生成导出内容：' + (accountTransfer.fileName || 'cuckoo-magpie-accounts.json')} description="若浏览器没有自动下载，可点下方「再次下载」或「复制内容」保存为 .json 文件。" />
+                  {accountTransfer.showText ? (
+                    <TextArea label="导出文件内容（含登录令牌，请勿分享）" value={accountTransfer.content} rows={6} isReadOnly hasSpellCheck={false} />
+                  ) : null}
+                </VStack>
+              ) : null}
+            </VStack>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button
+                label="导出并下载"
+                variant="primary"
+                icon={<Icon icon={DocumentArrowDownIcon} size="sm" />}
+                isDisabled={accountTransfer.loading || accountTransfer.exporting || (accountTransfer.selected || []).length === 0}
+                isLoading={accountTransfer.exporting}
+                onClick={() => void doExportAccounts()}
+              />
+              <Button label="全选" variant="ghost" size="sm" isDisabled={accountTransfer.loading || accountTransfer.exporting} onClick={() => setAccountTransfer((prev: any) => ({ ...prev, selected: allExportKeys(prev.providers || []), error: '' }))} />
+              <Button label="清空" variant="ghost" size="sm" isDisabled={accountTransfer.loading || accountTransfer.exporting} onClick={() => setAccountTransfer((prev: any) => ({ ...prev, selected: [], error: '' }))} />
+              {accountTransfer.content ? <Button label="再次下载" variant="secondary" size="sm" icon={<Icon icon={DocumentArrowDownIcon} size="sm" />} onClick={() => { const ok = downloadTextFile(accountTransfer.fileName || 'cuckoo-magpie-accounts.json', accountTransfer.content || ''); if (!ok) setAccountTransfer((prev: any) => ({ ...prev, showText: true, error: '浏览器未允许下载，请复制下方内容保存为 .json 文件。' })); }} /> : null}
+              {accountTransfer.content ? <Button label={accountTransfer.copied ? '已复制' : '复制内容'} variant="secondary" size="sm" icon={<Icon icon={ClipboardIcon} size="sm" />} onClick={() => void copyExportContent()} /> : null}
+              <Button label="关闭" variant="ghost" onClick={() => closeAccountTransfer()} />
+            </HStack>
+            {transferNote ? <Text type="supporting" color="secondary">{transferNote}</Text> : null}
+          </VStack>
+        </Dialog>
+      ) : null}
+
+      {accountTransfer && accountTransfer.kind === 'import' ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAccountTransfer(); }} purpose="form" width={660}>
+          <DialogHeader title="从文件导入账号" subtitle="导入 dsh-cuckoo 导出的 Magpie 账号文件" onOpenChange={() => closeAccountTransfer()} />
+          <VStack gap={4}>
+            <VStack gap={4} className="cuckoo-dialog-scroll">
+              <Banner
+                status="info"
+                title="只追加缺失账号，不覆盖已有令牌"
+                description="支持多 provider、OAuth 与 API Key 账号。已存在的同身份账号会跳过并保留 dsh-cuckoo 现有令牌；写入前会备份原账号文件。导入只写账号，不复制插件设置、模型勾选或签到状态；目标电脑需要安装并启用对应 Magpie 插件，账号才会出现。"
+              />
+              <FileInput
+                label="选择导出文件"
+                value={transferFile}
+                accept=".json,application/json"
+                maxSize={2 * 1024 * 1024}
+                placeholder="选择 cuckoo-magpie-accounts-*.json"
+                description="通常不超过 2 MB；也可以在下方直接粘贴文件内容"
+                isDisabled={accountTransfer.importing || accountTransfer.loading}
+                onChange={(files: File | File[] | null) => void onImportFileChange(files)}
+              />
+              <TextArea
+                label="导出文件内容"
+                value={accountTransfer.text || ''}
+                rows={5}
+                placeholder="或把 cuckoo-magpie-accounts-*.json 的内容粘贴到这里"
+                description="文件含登录令牌，导入完成后请妥善保管或删除本地导出文件。"
+                hasSpellCheck={false}
+                isReadOnly={accountTransfer.importing || accountTransfer.loading}
+                onChange={(value: string) => setAccountTransfer((prev: any) => (prev && prev.kind === 'import' ? { ...prev, text: value, preview: null, result: null, error: '' } : prev))}
+              />
+              {accountTransfer.error ? <Banner status="error" title="导入没有完成" description={accountTransfer.error} /> : null}
+              {accountTransfer.preview ? (
+                <VStack gap={3}>
+                  <Banner
+                    status={accountTransfer.preview.imported > 0 ? 'info' : 'success'}
+                    title={'文件校验通过：共 ' + accountTransfer.preview.total + ' 个账号，可新增 ' + accountTransfer.preview.imported + ' 个，已存在 ' + accountTransfer.preview.existing + ' 个'}
+                    description={(accountTransfer.preview.exportedAt ? ('导出时间 ' + accountTransfer.preview.exportedAt + (accountTransfer.preview.appVersion ? ' · dsh-cuckoo v' + accountTransfer.preview.appVersion : '') + '。') : '') + '已存在的账号会保留 dsh-cuckoo 现有令牌，不覆盖；确认后只写入新增账号。'}
+                  />
+                  {accountTransfer.preview.missingProviders && accountTransfer.preview.missingProviders.length ? (
+                    <Banner
+                      status="warning"
+                      title="部分 provider 的插件还没安装或启用"
+                      description={'文件包含 ' + accountTransfer.preview.missingProviders.join('、') + '。账号可以先导入保存，装好并启用对应 Magpie 插件后会自动出现在账号列表里。'}
+                    />
+                  ) : null}
+                  <VStack gap={1}>
+                    {(accountTransfer.preview.accounts || []).map((a: any) => (
+                      <HStack key={a.key} gap={2} vAlign="center" wrap="wrap">
+                        <Text weight="semibold">{a.label || a.key}</Text>
+                        <Text type="supporting" color="secondary">{a.providerName + ' · ' + a.key}</Text>
+                        <Text type="supporting" color={a.status === 'new' ? 'accent' : 'secondary'}>{a.status === 'new' ? '新增' : '已存在，跳过'}</Text>
+                      </HStack>
+                    ))}
+                  </VStack>
+                </VStack>
+              ) : null}
+              {accountTransfer.result ? (
+                <Banner
+                  status="success"
+                  title={'导入完成：新增 ' + (accountTransfer.result.imported || 0) + ' 个账号' + (accountTransfer.result.existing ? '，已存在跳过 ' + accountTransfer.result.existing + ' 个' : '')}
+                  description={(accountTransfer.result.missingProviders && accountTransfer.result.missingProviders.length ? '未安装/未启用的插件 provider：' + accountTransfer.result.missingProviders.join('、') + '，装好并启用后可见。' : '') + (accountTransfer.result.imported ? '写入前已备份原账号文件；账号列表已刷新。' : '没有新增账号，未写盘。')}
+                />
+              ) : null}
+            </VStack>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              {accountTransfer.preview && !accountTransfer.result ? (
+                <>
+                  <Button
+                    label={'确认导入' + (accountTransfer.preview.imported ? '（新增 ' + accountTransfer.preview.imported + ' 个）' : '')}
+                    variant="primary"
+                    isLoading={accountTransfer.importing}
+                    isDisabled={accountTransfer.loading || accountTransfer.importing || !accountTransfer.preview.imported}
+                    onClick={() => void confirmImportFile()}
+                  />
+                  <Button label="返回修改" variant="ghost" isDisabled={accountTransfer.importing} onClick={() => setAccountTransfer((prev: any) => ({ ...prev, preview: null, error: '' }))} />
+                </>
+              ) : (
+                <Button
+                  label={accountTransfer.result ? '重新校验' : '校验并预览'}
+                  variant="primary"
+                  isLoading={accountTransfer.loading}
+                  isDisabled={accountTransfer.importing || !String(accountTransfer.text || '').trim()}
+                  onClick={() => void previewImportFile()}
+                />
+              )}
+              <Button label="关闭" variant="ghost" onClick={() => closeAccountTransfer()} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
       {confirm ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setConfirm(null); }} purpose="form" width={520}>
           <DialogHeader

@@ -147,7 +147,7 @@ function sourceLabel(source: string) {
   return 'magpie 社区';
 }
 
-/** provider 的展示名：后端按 magpie 官方订阅表给出的 displayName 优先，旧数据回退插件 name / id。 */
+/** provider 的展示名：后端给出的 displayName（= 插件 config 的 name，无 name 时回退 id）优先，旧数据回退插件 name / id。 */
 function providerLabel(p: any) {
   return String((p && (p.displayName || p.name || p.id)) || '');
 }

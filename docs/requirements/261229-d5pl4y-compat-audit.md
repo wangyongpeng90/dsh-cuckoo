@@ -28,7 +28,7 @@ updated: 2026-12-29
 ### 任务 1：provider 展示名复核结论（详见 `docs/requirements/261229-w76ibp-provider-display-name.md` 的「复核」节）
 
 - **magpie 怎么处理**：`internal/gui/assets/app.js` 的 `SUBS` 表 19 条（`agent` 即内置订阅/provider id），16 条静态英文名 + 3 条（`workbuddy-ai`/`qoder`/`qoder-cn`）经 `get name() { return t("...") }` 走 `i18n.js` 的 `I18N[locale]` 动态本地化（zh 译文只有这 3 条，其余 `t()` 返回英文；`codex` 的官方英文名就是 `ChatGPT`，`zcode` 是 `ZCode (GLM Coding Plan)`）。名称回退顺序 `subNames()`：`SUBS` 官方表 → 插件 provider 的 `name` → `id`。`SUBS` 名用于 Add 面板订阅磁贴（`shortName()` 去末尾括号）与登录引导/弹窗；Provider 列表/编辑页/路由用插件 config 的 `p.name`。
-- **我们是否正确**：`OFFICIAL_SUBSCRIPTION_NAMES` 19 条与 magpie 当前源码逐字一致（脚本比对 19/19 OK、无多余/遗漏）；回退顺序与 `subNames()` 一致；`name`/`displayName` 未混用，DSH 路由 id / provider id / 模型 id 均未改名。属于「官方目录静态数据」，对所有匹配项一视同仁、未命中回退，不是单插件特判。
+- **我们是否正确**：`OFFICIAL_SUBSCRIPTION_NAMES` 19 条与 magpie 当前源码逐字一致（脚本比对 19/19 OK、无多余/遗漏）；回退顺序与 `subNames()` 一致；`name`/`displayName` 未混用，DSH 路由 id / provider id / 模型 id 均未改名。~~属于「官方目录静态数据」~~ **后续（2026-12-29）用户明确要求移除硬映射（「不需要这些映射了 这并不好」），见 `261229-n4m7wq-remove-display-name.md`**：`OFFICIAL_SUBSCRIPTION_NAMES` 与 locale 翻译已删除，`displayName` 直接取插件 `config.provider[id].name`，没有 `name` 时回退 `id`；不再保留任何内置 provider id → 展示名静态表。
 - **改了什么**：`providerDisplayName(id, fallback, locale)` / `providerDisplayNames(ids, locale)` 增加 `locale` 参数与 `normalizeLocale()`（`en` 取官方英文名，其余含缺省取 `zh`——dsh-cuckoo 管理页/胶囊全是中文文案且 DSH 未向插件面板暴露界面语言，故缺省中文，保留参数供调用方/测试显式指定）；注释说明官方 `shortName()` 只用于窄磁贴、dsh-cuckoo 统一展示完整名；测试补 locale 用例。
 
 ### 任务 2：全仓兼容性与硬编码审计
@@ -51,7 +51,7 @@ updated: 2026-12-29
 
 #### 二、可接受（不是单插件特判：官方目录/协议约定/通用措辞/只是注释举例）
 
-- `lib/magpie/display-name.js` 的 19 条 `OFFICIAL_SUBSCRIPTION_NAMES`：magpie 官方 `SUBS` + `i18n.js` 静态数据，对所有匹配 id 一视同仁、未命中回退插件 name/id；与 `subNames()` 同序。属「官方目录静态数据」，符合 AGENTS.md「官方目录/表可以作为静态数据收录」。
+- ~~`lib/magpie/display-name.js` 的 19 条 `OFFICIAL_SUBSCRIPTION_NAMES`~~：**已按用户要求移除**（见 `261229-n4m7wq-remove-display-name.md`）。该文件现在只保留通用「插件 `name` → 回退 `id`」函数，不含任何内置 provider id → 展示名静态表或 locale 翻译；`displayName` 字段契约保留，值等于插件 `name`（无 `name` 为 `id`）。
 - `lib/magpie/ledger.js`：已泛化（无 `ZERO_PROVIDER`/`ZERO_MODEL`）；换日从账本收集出现过的 `(provider, providerAccount, model)` 组合，按 auth 中同 provider 账号补 0 行；仅注释以 WorkBuddy 的 `deepseek-v4.1-flash tokens (est.)` 为例。
 - `lib/magpie/generate.js`：`REST_MS`、`exhaustedError`、rotate/drain/quota/order 选号、每账号 6 次预算均只依赖账号列表与插件返回的 windows，不认插件名；`BROKE_WORDS`/`CONTEXT_OVERFLOW` 为多语言通用措辞集合。
 - `lib/magpie/protocol.js`：按 npm 包名分 anthropic/chat/responses（magpie 同样按 npm 分派），不针对某个插件。
@@ -88,7 +88,7 @@ updated: 2026-12-29
 ## 验收标准
 
 - [x] 任务 1：核对 magpie `SUBS`/`i18n.js`（19 条逐字一致）、语言动态规则、`subNames` 回退顺序、使用位置，并写入 `261229-w76ibp-provider-display-name.md` 复核节。
-- [x] `providerDisplayName`/`providerDisplayNames` 支持 locale（缺省 zh，en 取官方英文名）；`scripts/test-magpie-display-name.mjs` 补 en/zh/zh-CN/缺省/非内置用例。
+- [x] ~~`providerDisplayName`/`providerDisplayNames` 支持 locale（缺省 zh，en 取官方英文名）；`scripts/test-magpie-display-name.mjs` 补 en/zh/zh-CN/缺省/非内置用例。~~ **后续已按用户要求移除硬映射与 locale**：`display-name.js` 仅保留 `providerDisplayName(id, fallback)` / `providerDisplayNames(ids)` 的 name → id 回退；测试改为断言内置 id 也只返回插件 name 或 id。
 - [x] 任务 2：全仓审计清单（已修复 / 可接受 / 暂保留）写入本档案；`loader-host.js` 补齐模型级 URL、`auth.same`、config 模型 free/rate、顶层 capabilities、method labels；`protocol.js` 补 azure；`generate.js` 对齐 `CONTEXT_OVERFLOW`/`BROKE_WORDS`；`service.js` 传 `modelUrl`。
 - [x] 新增 `scripts/test-magpie-loader-compat.mjs`（合成插件 + 本地 fixture fetch，不访问网络）。
 - [x] `node --check` 改动文件通过；`node --test scripts/test-magpie-*.mjs` 全部通过（合并 dev 后 108 个，0 失败）。

@@ -71,10 +71,10 @@ const st2 = newGen.status();
 check('热重载交接：旧一代 refresh 转交当前一代，新 provider 出现', st2.ready === true && st2.providers.some((p) => p.id === 'beta') && st2.providers.some((p) => p.id === 'acme'), 'providers=' + st2.providers.map((p) => p.id).join(',') + ' installed=' + st2.installed.map((p) => p.name).join(','));
 newGen.dispose();
 
-// 展示名：内置订阅表 + 非内置回退（纯函数）
+// 展示名：只取插件 name，无 name 回退 id；不再有内置 id → 展示名硬映射（纯函数）
 const { providerDisplayName } = await imp('lib/magpie/display-name.js');
-check('provider 展示名：内置表中文名', providerDisplayName('workbuddy-ai', 'WorkBuddy AI') === 'WorkBuddy 国际版 (WorkBuddy AI)' && providerDisplayName('qoder', 'Qoder') === 'Qoder 国际版 (qoder.com)', '');
-check('provider 展示名：未知 provider 回退插件 name / id', providerDisplayName('acme', 'Acme AI') === 'Acme AI' && providerDisplayName('unknown-provider') === 'unknown-provider', '');
+check('provider 展示名：内置 id 也只返回插件 name', providerDisplayName('workbuddy-ai', 'WorkBuddy AI') === 'WorkBuddy AI' && providerDisplayName('qoder', 'Qoder') === 'Qoder', '');
+check('provider 展示名：未知/空 name 回退 id', providerDisplayName('acme', 'Acme AI') === 'Acme AI' && providerDisplayName('unknown-provider') === 'unknown-provider' && providerDisplayName('workbuddy-ai') === 'workbuddy-ai', '');
 
 try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch (_) {}
 const failed = results.filter((r) => !r.pass);

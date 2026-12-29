@@ -1,44 +1,52 @@
-// 纯逻辑验证：provider 展示名（magpie 官方内置订阅本地化名 + 插件 name 回退）。不启动加载器、不访问网络。
+// 纯逻辑验证：provider 展示名只取插件 config 的 name，没有 name 回退 id；不存在内置 id → 展示名的硬映射。
+// 见 docs/requirements/261229-n4m7wq-remove-display-name.md。不启动加载器、不访问网络。
 import assert from 'node:assert/strict';
-import { OFFICIAL_SUBSCRIPTION_NAMES, normalizeLocale, providerDisplayName, providerDisplayNames } from '../lib/magpie/display-name.js';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import * as displayName from '../lib/magpie/display-name.js';
+const { providerDisplayName, providerDisplayNames } = displayName;
 
-// 1. WorkBuddy 国际版：插件 config 给的是 WorkBuddy AI，官方内置订阅表中文名为 WorkBuddy 国际版 (WorkBuddy AI)
-assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI'), 'WorkBuddy 国际版 (WorkBuddy AI)');
-assert.equal(providerDisplayName('workbuddy-ai'), 'WorkBuddy 国际版 (WorkBuddy AI)');
-// 2. 国内版保留官方 WorkBuddy (CodeBuddy) 名称
-assert.equal(providerDisplayName('workbuddy', 'WorkBuddy'), 'WorkBuddy (CodeBuddy)');
-// 3. Qoder / Trae / 其他内置订阅同样按官方表
-assert.equal(providerDisplayName('qoder', 'Qoder'), 'Qoder 国际版 (qoder.com)');
-assert.equal(providerDisplayName('qoder-cn', 'Qoder CN'), 'Qoder 中国版 (qoder.cn)');
-assert.equal(providerDisplayName('trae-cn', 'Trae CN'), 'Trae CN');
-assert.equal(providerDisplayName('trae-global', 'Trae Global'), 'Trae Global');
-// 4. 非内置订阅：沿用插件 config 的 name；无 name 用 id
+// 1. 内置订阅 id（以前命中硬映射的 workbuddy-ai / workbuddy / qoder / qoder-cn 等）也只返回插件 name，不再返回官方中文/英文名
+assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI'), 'WorkBuddy AI');
+assert.equal(providerDisplayName('workbuddy', 'WorkBuddy'), 'WorkBuddy');
+assert.equal(providerDisplayName('qoder', 'Qoder'), 'Qoder');
+assert.equal(providerDisplayName('qoder-cn', 'Qoder CN'), 'Qoder CN');
+assert.equal(providerDisplayName('codex', 'Codex'), 'Codex');
+assert.equal(providerDisplayName('zcode', 'ZCode'), 'ZCode');
+// 2. 插件没有给 name（或 name 为空）时回退 id，绝不查任何内置表
+assert.equal(providerDisplayName('workbuddy-ai'), 'workbuddy-ai');
+assert.equal(providerDisplayName('workbuddy-ai', ''), 'workbuddy-ai');
+assert.equal(providerDisplayName('workbuddy-ai', '   '), 'workbuddy-ai');
+assert.equal(providerDisplayName('qoder'), 'qoder');
+assert.equal(providerDisplayName('workbuddy', ''), 'workbuddy');
+assert.equal(providerDisplayName('codex', ''), 'codex');
+// 3. 非内置/未知 provider：沿用插件 name；无 name 用 id
 assert.equal(providerDisplayName('acme', 'Acme AI'), 'Acme AI');
 assert.equal(providerDisplayName('acme'), 'acme');
 assert.equal(providerDisplayName('', 'X'), 'X');
-// 5. 大小写/空白宽容，且空值不抛
-assert.equal(providerDisplayName(' WorkBuddy-AI ', ''), 'WorkBuddy 国际版 (WorkBuddy AI)');
+// 4. 大小写/空白宽容：id 原样回退（不归一化成表内 key），name 去首尾空白；空值不抛
+assert.equal(providerDisplayName(' WorkBuddy-AI ', ''), 'WorkBuddy-AI');
+assert.equal(providerDisplayName('acme', '  Acme AI  '), 'Acme AI');
 assert.equal(providerDisplayName(null, null), '');
-// 6. 列表映射（市场卡片 provider 展示名）
-assert.deepEqual(providerDisplayNames(['workbuddy', 'workbuddy-ai']), ['WorkBuddy (CodeBuddy)', 'WorkBuddy 国际版 (WorkBuddy AI)']);
+// 5. 列表映射（市场条目只有 id、没有插件 name，展示名即 id）
+assert.deepEqual(providerDisplayNames(['workbuddy', 'workbuddy-ai']), ['workbuddy', 'workbuddy-ai']);
+assert.deepEqual(providerDisplayNames(['qoder', 'acme']), ['qoder', 'acme']);
 assert.deepEqual(providerDisplayNames(null), []);
-// 7. 表内条目均有中英文名，避免半成品
-for (const [id, v] of Object.entries(OFFICIAL_SUBSCRIPTION_NAMES)) {
-  assert.ok(v && v.en && v.zh, id + ' 缺中英文名');
+// 6. 不再有 locale 参数 / 内置表导出：传任何 locale 都不改变结果
+assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'en'), 'WorkBuddy AI');
+assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'zh'), 'WorkBuddy AI');
+assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'zh-CN'), 'WorkBuddy AI');
+assert.equal(providerDisplayName('qoder', 'Qoder', 'en'), 'Qoder');
+assert.equal(displayName.OFFICIAL_SUBSCRIPTION_NAMES, undefined, '不得再导出内置订阅名表');
+assert.equal(displayName.normalizeLocale, undefined, '不得再导出 locale 归一化');
+// 7. 源码守卫：display-name.js 不得再包含任何内置 provider 展示名 / 硬映射表
+const source = fs.readFileSync(fileURLToPath(new URL('../lib/magpie/display-name.js', import.meta.url)), 'utf8');
+// 注释里允许说明「以前移除过哪些映射」，但可执行代码里绝不能出现任何内置展示名或表/语言函数。
+const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+for (const banned of ['WorkBuddy 国际版', 'Qoder 国际版', 'Qoder 中国版', 'WorkBuddy (CodeBuddy)', 'WorkBuddy AI (international)', 'Qoder (international)']) {
+  assert.equal(code.includes(banned), false, 'display-name.js 代码仍包含硬映射展示名：' + banned);
 }
-// 8. 语言：与 magpie t() 一致——英文界面取官方英文名，中文界面取 i18n 中文译文；缺省按 dsh-cuckoo 中文界面取 zh。
-assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'en'), 'WorkBuddy AI (international)');
-assert.equal(providerDisplayName('qoder', 'Qoder', 'en'), 'Qoder (international)');
-assert.equal(providerDisplayName('qoder-cn', 'Qoder CN', 'en'), 'Qoder CN');
-assert.equal(providerDisplayName('workbuddy', 'WorkBuddy', 'en'), 'WorkBuddy (CodeBuddy)');
-assert.equal(providerDisplayName('codex', 'Codex', 'en'), 'ChatGPT');
-assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'zh'), 'WorkBuddy 国际版 (WorkBuddy AI)');
-assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'zh-CN'), 'WorkBuddy 国际版 (WorkBuddy AI)');
-assert.deepEqual(providerDisplayNames(['qoder', 'qoder-cn'], 'en'), ['Qoder (international)', 'Qoder CN']);
-assert.equal(normalizeLocale(undefined), 'zh');
-assert.equal(normalizeLocale('en-US'), 'en');
-assert.equal(normalizeLocale('zh-TW'), 'zh');
-// 9. 非内置订阅在英文/中文下都不翻译（没有官方条目）
-assert.equal(providerDisplayName('acme', 'Acme AI', 'en'), 'Acme AI');
-assert.equal(providerDisplayName('acme', 'Acme AI', 'zh'), 'Acme AI');
+for (const banned of ['OFFICIAL_SUBSCRIPTION_NAMES', 'normalizeLocale']) {
+  assert.equal(source.includes(banned), false, 'display-name.js 仍包含硬映射/本地化实现：' + banned);
+}
 console.log('display name tests passed');

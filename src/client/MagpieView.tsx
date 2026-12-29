@@ -47,6 +47,10 @@ import {
 import { PageHeader, ProviderMark, SectionHead } from './ui';
 import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateState } from './pluginUpdateSignal';
 import { accountUsageMeta, groupUsageWindows, planLabel, type UsageWindowView } from './magpieUsage';
+import {
+  actionConfirm, actionLabel, actionMessage, activeModelFilters, isTopOption,
+  optionConfirm, optionDescription, optionLabel, optionValueOf, pickLang,
+} from './magpieHooks';
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, init);
@@ -121,6 +125,11 @@ function sourceLabel(source: string) {
 /** provider 的展示名：后端按 magpie 官方订阅表给出的 displayName 优先，旧数据回退插件 name / id。 */
 function providerLabel(p: any) {
   return String((p && (p.displayName || p.name || p.id)) || '');
+}
+
+/** 插件 auth.importFrom / importFroms 的选文件提示：当前界面语言优先，回退默认文案。 */
+function pickImportFrom(p: any): string {
+  return pickLang(p && p.importFroms) || String((p && p.importFrom) || '');
 }
 
 /** 导出弹窗里所有可勾选账号的 key（按 provider 顺序）。 */
@@ -362,6 +371,14 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [checkinBusy, setCheckinBusy] = useState('');
   const [checkinNote, setCheckinNote] = useState<{ account: string; text: string } | null>(null);
   const [autoBusy, setAutoBusy] = useState('');
+  // 用量卡按钮（auth.action）：执行中的按钮（provider|account|id）、每个账号最近一次按钮结果（文案/链接/失败）。
+  // 见 docs/requirements/261229-h00k5x-magpie-hooks-compat.md。
+  const [actionBusy, setActionBusy] = useState('');
+  const [actionNote, setActionNote] = useState<Record<string, { text: string; tone: 'success' | 'error'; url?: string }>>({});
+  // 选项的确认弹窗（auth.options[].confirm / confirms）：{ provider, key, label, question }。
+  const [optionConfirmAsk, setOptionConfirmAsk] = useState<{ provider: string; key: string; label: string; question: string } | null>(null);
+  // 插件 auth.import（从文件导入账号）弹窗：{ provider, label, importFrom, text, busy, error, results }。
+  const [pluginImport, setPluginImport] = useState<any | null>(null);
   const [modelQuery, setModelQuery] = useState('');
   const [optionBusy, setOptionBusy] = useState('');
   const [modelTests, setModelTests] = useState<Record<string, any>>({});
@@ -692,6 +709,70 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       await refreshStatus();
     } catch (e) { setCheckinNote({ account, text: '签到失败：' + message(e) }); }
     finally { setCheckinBusy(''); }
+  };
+
+  /**
+   * 用量卡按钮（auth.action）：只由用户点击触发；有 confirm 时先弹确认框（插件自己的问句，本地化优先），
+   * 执行后展示插件返回的 message/messages，https 链接在新窗口打开，并重读该账号用量让卡片反映变化。
+   * 见 docs/requirements/261229-h00k5x-magpie-hooks-compat.md。
+   */
+  const doUsageAction = async (providerId: string, account: string, action: any) => {
+    const key = providerId + '|' + account;
+    setActionBusy(key + '|' + action.id);
+    setActionNote((prev) => { const next = { ...prev }; delete next[account]; return next; });
+    try {
+      const out = await post('/cuckoo/magpie/usage/action', { provider: providerId, account, id: action.id });
+      if (!out || out.ok === false) {
+        setActionNote((prev) => ({ ...prev, [account]: { text: '执行失败：' + ((out && out.error) || '未知错误'), tone: 'error' } }));
+        return;
+      }
+      const msg = actionMessage(out) || '已完成';
+      setActionNote((prev) => ({ ...prev, [account]: { text: msg, tone: 'success', url: out.url || '' } }));
+      if (out.url) { try { window.open(out.url, '_blank', 'noopener,noreferrer'); } catch (_) { /* 弹窗被拦截时下方仍显示链接 */ } }
+      // 重读用量，让卡片反映按钮带来的变化（不整页刷新，保留按钮结果提示）
+      try {
+        const fresh = await post('/cuckoo/magpie/usage', { provider: providerId });
+        if (fresh && fresh.ok !== false) setProviderDetail((prev: any) => (prev && prev.id === providerId ? { ...prev, data: fresh } : prev));
+      } catch (_) { /* 重读失败不影响按钮结果 */ }
+    } catch (e) {
+      setActionNote((prev) => ({ ...prev, [account]: { text: '执行失败：' + message(e), tone: 'error' } }));
+    } finally { setActionBusy(''); }
+  };
+
+  const requestUsageAction = (providerId: string, account: string, action: any) => {
+    const ask = actionConfirm(action);
+    if (ask) setConfirm({ kind: 'usage-action', provider: providerId, account, action, question: ask });
+    else void doUsageAction(providerId, account, action);
+  };
+
+  /** 切换插件选项：插件给了 confirm/confirms 时先弹确认（开启时才问，与 magpie 一致），确认后提交。 */
+  const requestOptionToggle = (providerId: string, option: any, checked: boolean) => {
+    const ask = optionConfirm(option);
+    if (checked && ask) setOptionConfirmAsk({ provider: providerId, key: option.key, label: optionLabel(option), question: ask });
+    else void toggleOption(providerId, option.key, checked);
+  };
+
+  /** auth.import：打开「从文件导入账号」弹窗（入口文案用插件给的 importFrom / importFroms）。 */
+  const openPluginImport = (prov: any) => {
+    setPluginImport({ provider: prov.id, label: providerLabel(prov), importFrom: pickImportFrom(prov), text: '', busy: false, error: '', results: null });
+  };
+
+  const submitPluginImport = async () => {
+    if (!pluginImport) return;
+    const text = String(pluginImport.text || '');
+    if (!text.trim()) { setPluginImport((prev: any) => ({ ...prev, error: '请先选择文件或把文件内容粘贴到文本框。' })); return; }
+    setPluginImport((prev: any) => ({ ...prev, busy: true, error: '', results: null }));
+    try {
+      const out = await post('/cuckoo/magpie/accounts/import-plugin', { provider: pluginImport.provider, texts: [text] });
+      if (!out || out.ok === false) {
+        setPluginImport((prev: any) => ({ ...prev, busy: false, error: (out && out.error) || '导入账号失败', results: Array.isArray(out && out.results) ? out.results : null }));
+        return;
+      }
+      setPluginImport((prev: any) => ({ ...prev, busy: false, results: out }));
+      if (out.added || out.updated) { await refreshStatus(); }
+    } catch (e) {
+      setPluginImport((prev: any) => ({ ...prev, busy: false, error: message(e) }));
+    }
   };
 
   const setModels = async (providerId: string, ids: string[]) => {
@@ -1487,6 +1568,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   icon={<Icon icon={PlusIcon} size="sm" />}
                   onClick={() => { setProviderDetail(null); setChooser(prov); }}
                 />
+                {/* 插件声明了 auth.import（从文件导入账号）才出现：入口与选文件提示用插件给的 importFrom / importFroms */}
+                {prov.importable ? (
+                  <Button
+                    label="从文件导入账号"
+                    variant="secondary"
+                    size="sm"
+                    icon={<Icon icon={DocumentArrowUpIcon} size="sm" />}
+                    onClick={() => openPluginImport(prov)}
+                  />
+                ) : null}
                 {prov.checkin ? (
                   <Switch
                     label="每天自动签到"
@@ -1556,7 +1647,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           {usageMeta ? <Text type="supporting" color="secondary" title={usageMeta} className="cuckoo-usage-meta">{usageMeta}</Text> : null}
                           {prov.checkin ? (
                             <Button
-                              label={cs.tone === 'success' ? '已签到' : '签到'}
+                              label={cs.tone === 'success' ? '已签到' : (cs.tone === 'warning' ? '重新签到' : '签到')}
                               variant="secondary"
                               size="sm"
                               isDisabled={cs.tone === 'success'}
@@ -1564,6 +1655,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               onClick={() => void doCheckin(pd.id, a.key)}
                             />
                           ) : null}
+                          {/* 用量卡按钮（auth.usage 的 actions + auth.action）：只由用户点击触发；有 confirm 先确认 */}
+                          {usage && Array.isArray(usage.actions) ? usage.actions.map((act: any) => (
+                            <Button
+                              key={act.id}
+                              label={actionLabel(act)}
+                              variant="secondary"
+                              size="sm"
+                              isLoading={actionBusy === pd.id + '|' + a.key + '|' + act.id}
+                              onClick={() => requestUsageAction(pd.id, a.key, act)}
+                            />
+                          )) : null}
                           <Button
                             label="移除"
                             variant="ghost"
@@ -1574,6 +1676,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         </HStack>
                         {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1} title={String(rest.error)}>{restReason(rest.error)}</Text> : null}
                         {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
+                        {actionNote[a.key] ? (
+                          <HStack gap={2} vAlign="center" wrap="wrap">
+                            <Text type="supporting" color={actionNote[a.key].tone === 'error' ? 'error' : 'secondary'}>{actionNote[a.key].text}</Text>
+                            {actionNote[a.key].url ? <Link href={actionNote[a.key].url} isExternalLink>{actionNote[a.key].url}</Link> : null}
+                          </HStack>
+                        ) : null}
                         {!ua && pd.loading ? <Text type="supporting" color="secondary">正在读取这个账号的用量…</Text> : null}
                         {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
                         {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}
@@ -1612,6 +1720,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         ) : null}
                       </HStack>
                       <TextInput label="筛选模型" value={modelQuery} placeholder="模型名 / id" hasClear onChange={(value: string) => setModelQuery(value)} />
+                      {/* filtersModels 选项打开时，插件的模型列表可能只列出部分模型（magpie 约定），提示用户 */}
+                      {activeModelFilters(prov).length > 0 ? (
+                        <Text type="supporting" color="secondary">{'只列出部分模型：插件选项「' + activeModelFilters(prov).join('」「') + '」已打开，关闭它会列出全部模型。'}</Text>
+                      ) : null}
                       {groupModelsByMaker(shownModels).map((group: any) => (
                         <VStack key={group.key} gap={1}>
                           <Text type="supporting" weight="semibold">{group.label + ' · ' + group.models.length}</Text>
@@ -1654,22 +1766,40 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       {shownModels.length === 0 ? <Text type="supporting" color="secondary">没有匹配的模型。</Text> : null}
                     </VStack>
                   ) : null}
-                  {(prov.options || []).length > 0 ? (
-                    <VStack gap={2}>
-                      <Text weight="semibold">高级选项</Text>
-                      <Text type="supporting" color="secondary">来自插件自己的 auth.options；任何带选项的插件都会在这里显示成开关。</Text>
-                      {(prov.options || []).map((o: any) => (
-                        <Switch
-                          key={o.key}
-                          label={(o.labels && (o.labels.zh || o.labels['zh-CN'])) || o.label || o.key}
-                          description={(o.descriptions && (o.descriptions.zh || o.descriptions['zh-CN'])) || o.description || ''}
-                          value={typeof (prov.optionValues || {})[o.key] === 'boolean' ? prov.optionValues[o.key] : o.default === true}
-                          isLoading={optionBusy === o.key}
-                          onChange={(checked: boolean) => void toggleOption(pd.id, o.key, checked)}
-                        />
-                      ))}
-                    </VStack>
-                  ) : null}
+                  {(prov.options || []).length > 0 ? (() => {
+                    // placement: 'top' 的选项是关于整个插件的（magpie 约定），画在账号区下面、路由上面；其余放在模型下面。
+                    const opts = prov.options || [];
+                    const topOpts = opts.filter((o: any) => isTopOption(o));
+                    const restOpts = opts.filter((o: any) => !isTopOption(o));
+                    const renderOpt = (o: any) => (
+                      <Switch
+                        key={o.key}
+                        label={optionLabel(o)}
+                        description={optionDescription(o)}
+                        value={optionValueOf(prov, o)}
+                        isLoading={optionBusy === o.key}
+                        onChange={(checked: boolean) => requestOptionToggle(pd.id, o, checked)}
+                      />
+                    );
+                    return (
+                      <>
+                        {topOpts.length > 0 ? (
+                          <VStack gap={2}>
+                            <Text weight="semibold">插件选项</Text>
+                            <Text type="supporting" color="secondary">来自插件自己的 auth.options（对整个插件生效）；任何带选项的插件都会在这里显示成开关。</Text>
+                            {topOpts.map(renderOpt)}
+                          </VStack>
+                        ) : null}
+                        {restOpts.length > 0 ? (
+                          <VStack gap={2}>
+                            <Text weight="semibold">{topOpts.length > 0 ? '模型相关选项' : '高级选项'}</Text>
+                            {topOpts.length === 0 ? <Text type="supporting" color="secondary">来自插件自己的 auth.options；任何带选项的插件都会在这里显示成开关。</Text> : null}
+                            {restOpts.map(renderOpt)}
+                          </VStack>
+                        ) : null}
+                      </>
+                    );
+                  })() : null}
                 </VStack>
               ) : null}
               <HStack gap={2} className="cuckoo-dialog-actions">
@@ -1950,11 +2080,71 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           </VStack>
         </Dialog>
       ) : null}
+      {optionConfirmAsk ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setOptionConfirmAsk(null); }} purpose="form" width={520}>
+          <DialogHeader title={optionConfirmAsk.label} subtitle="插件选项确认" onOpenChange={() => setOptionConfirmAsk(null)} />
+          <VStack gap={3}>
+            {/* 问句来自插件 auth.options[].confirm / confirms（本地化优先） */}
+            <Text>{optionConfirmAsk.question}</Text>
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button
+                label="开启"
+                variant="primary"
+                isLoading={optionBusy === optionConfirmAsk.key}
+                onClick={() => { const ask = optionConfirmAsk; setOptionConfirmAsk(null); void toggleOption(ask.provider, ask.key, true); }}
+              />
+              <Button label="取消" variant="ghost" onClick={() => setOptionConfirmAsk(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
+
+      {pluginImport ? (
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open && !pluginImport.busy) setPluginImport(null); }} purpose="form" width={660}>
+          <DialogHeader title={'从文件导入账号 · ' + pluginImport.label} subtitle="由插件 auth.import 校验并保存" onOpenChange={() => { if (!pluginImport.busy) setPluginImport(null); }} />
+          <VStack gap={3}>
+            {/* 选文件提示来自插件 auth.importFrom / importFroms */}
+            {pluginImport.importFrom ? <Text type="supporting" color="secondary">{pluginImport.importFrom}</Text> : null}
+            <FileInput
+              label="选择文件"
+              accept=".json,.txt,.info,application/json,text/plain"
+              onChange={async (files: File | File[] | null) => {
+                const file = Array.isArray(files) ? files[0] : files;
+                if (!file) return;
+                try { const text = await file.text(); setPluginImport((prev: any) => (prev ? { ...prev, text, error: '', results: null } : prev)); }
+                catch (e) { setPluginImport((prev: any) => (prev ? { ...prev, error: '读取文件失败：' + message(e) } : prev)); }
+              }}
+            />
+            <TextArea label="或粘贴文件内容" value={pluginImport.text} placeholder="把插件要求的导出内容粘贴到这里" rows={6} onChange={(value: string) => setPluginImport((prev: any) => (prev ? { ...prev, text: value, error: '', results: null } : prev))} />
+            {pluginImport.error ? <Banner status="error" title="导入没有完成" description={pluginImport.error} /> : null}
+            {pluginImport.results ? (
+              <VStack gap={1}>
+                <Banner
+                  status={pluginImport.results.failed ? 'warning' : 'success'}
+                  title={'导入完成：新增 ' + (pluginImport.results.added || 0) + ' 个，更新 ' + (pluginImport.results.updated || 0) + ' 个' + (pluginImport.results.failed ? '，失败 ' + pluginImport.results.failed + ' 个' : '')}
+                  description="插件校验通过的结果会按登录凭据保存；同一账号会更新而不是重复添加。"
+                />
+                {(pluginImport.results.results || []).map((x: any, i: number) => (
+                  <HStack key={i} gap={2} vAlign="center" wrap="wrap">
+                    <Text weight="semibold">{x.user || x.account || ('第 ' + (i + 1) + ' 条')}</Text>
+                    <Text type="supporting" color={x.status === 'failed' ? 'error' : 'secondary'}>{x.status === 'added' ? '新增' : x.status === 'updated' ? '更新' : ('失败：' + (x.error || '未知原因'))}</Text>
+                  </HStack>
+                ))}
+              </VStack>
+            ) : null}
+            <HStack gap={2} className="cuckoo-dialog-actions">
+              <Button label="导入" variant="primary" isLoading={pluginImport.busy} isDisabled={!String(pluginImport.text || '').trim()} onClick={() => void submitPluginImport()} />
+              <Button label="关闭" variant="ghost" isDisabled={pluginImport.busy} onClick={() => setPluginImport(null)} />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
+
       {confirm ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setConfirm(null); }} purpose="form" width={520}>
           <DialogHeader
-            title={confirm.kind === 'uninstall' ? ('卸载 ' + confirm.title + '？') : confirm.kind === 'import-accounts' ? '从 Magpie 导入账号信息？' : ('移除账号 ' + confirm.label + '？')}
-            subtitle={confirm.kind === 'uninstall' ? '卸载插件' : confirm.kind === 'import-accounts' ? '导入新增账号' : '移除账号'}
+            title={confirm.kind === 'uninstall' ? ('卸载 ' + confirm.title + '？') : confirm.kind === 'import-accounts' ? '从 Magpie 导入账号信息？' : confirm.kind === 'usage-action' ? actionLabel(confirm.action) : ('移除账号 ' + confirm.label + '？')}
+            subtitle={confirm.kind === 'uninstall' ? '卸载插件' : confirm.kind === 'import-accounts' ? '导入新增账号' : confirm.kind === 'usage-action' ? '插件按钮确认' : '移除账号'}
             onOpenChange={() => setConfirm(null)}
           />
           <VStack gap={3}>
@@ -1964,19 +2154,39 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 <Text>{'已存在于 dsh-cuckoo 的 ' + (confirm.preview.existing || 0) + ' 个账号会保留原样，不覆盖已有令牌。' + ((confirm.preview.ignored || confirm.preview.skipped) ? ' 其他未安装插件或不支持的 ' + ((confirm.preview.ignored || 0) + (confirm.preview.skipped || 0)) + ' 条不导入。' : '')}</Text>
                 <Text type="supporting" color="secondary">只会把新增账号写入 dsh-cuckoo，Magpie 里的账号保持不变：不删除、不移出、不修改。写入前会备份 dsh-cuckoo 原有的账号文件；只复制凭据，不复制插件设置、模型勾选或签到状态。</Text>
               </>
+            ) : confirm.kind === 'usage-action' ? (
+              <>
+                {/* 确认问句来自插件（confirm / confirms，按界面语言取），不代插件改写 */}
+                <Text>{confirm.question}</Text>
+                <Text type="supporting" color="secondary">这个按钮由插件执行，只在你点击后运行一次；执行后会重新读取该账号的用量。</Text>
+              </>
             ) : (
               <Text>{confirm.kind === 'uninstall'
               ? '会移除插件文件以及它的 provider、账号和模型路由；需要重新安装才能恢复。'
               : '这个账号的登录凭据会被删除，对应的模型路由也会释放。'}</Text>
             )}
             <HStack gap={2} className="cuckoo-dialog-actions">
-              <Button
-                label={confirm.kind === 'uninstall' ? '卸载' : confirm.kind === 'import-accounts' ? '确认导入' : '移除'}
-                variant={confirm.kind === 'import-accounts' ? 'primary' : 'destructive'}
-                isLoading={busy === (confirm.kind === 'uninstall' ? 'remove:' + confirm.name : confirm.kind === 'import-accounts' ? 'accounts:import' : 'account:' + confirm.account)}
-                onClick={() => { if (confirm.kind === 'uninstall') void doRemovePlugin(confirm.name); else if (confirm.kind === 'import-accounts') void doImportMagpieAccounts(); else void doRemoveAccount(confirm.provider, confirm.account); }}
-              />
-              <Button label="取消" variant="ghost" onClick={() => setConfirm(null)} />
+              {confirm.kind === 'usage-action' ? (
+                <>
+                  <Button
+                    label={actionLabel(confirm.action)}
+                    variant="primary"
+                    isLoading={actionBusy === confirm.provider + '|' + confirm.account + '|' + confirm.action.id}
+                    onClick={() => { const c = confirm; setConfirm(null); void doUsageAction(c.provider, c.account, c.action); }}
+                  />
+                  <Button label="取消" variant="ghost" onClick={() => setConfirm(null)} />
+                </>
+              ) : (
+                <>
+                  <Button
+                    label={confirm.kind === 'uninstall' ? '卸载' : confirm.kind === 'import-accounts' ? '确认导入' : '移除'}
+                    variant={confirm.kind === 'import-accounts' ? 'primary' : 'destructive'}
+                    isLoading={busy === (confirm.kind === 'uninstall' ? 'remove:' + confirm.name : confirm.kind === 'import-accounts' ? 'accounts:import' : 'account:' + confirm.account)}
+                    onClick={() => { if (confirm.kind === 'uninstall') void doRemovePlugin(confirm.name); else if (confirm.kind === 'import-accounts') void doImportMagpieAccounts(); else void doRemoveAccount(confirm.provider, confirm.account); }}
+                  />
+                  <Button label="取消" variant="ghost" onClick={() => setConfirm(null)} />
+                </>
+              )}
             </HStack>
           </VStack>
         </Dialog>

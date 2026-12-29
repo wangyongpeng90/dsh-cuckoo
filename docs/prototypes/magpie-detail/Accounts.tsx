@@ -13,9 +13,9 @@ import { ArrowPathIcon, PlusIcon, CheckIcon, ExclamationCircleIcon } from '@hero
 import { routeOrder } from './routeOrder';
 import { rows, provider, states, routes, round, type Account, type Meter } from './sample';
 
-function Ring({ meter, small = false }: { meter?: Meter; small?: boolean }) {
+function Ring({ meter }: { meter?: Meter }) {
   const pct = meter?.used;
-  const size = small ? 20 : 34;
+  const size = 20;
   const progress = pct == null ? 0 : Math.min(100, Math.max(0, pct));
   return (
     <svg
@@ -24,7 +24,7 @@ function Ring({ meter, small = false }: { meter?: Meter; small?: boolean }) {
       viewBox="0 0 32 32"
       fill="none"
       stroke="currentColor"
-      strokeWidth={small ? 3.4 : 2.8}
+      strokeWidth={3.4}
       aria-hidden="true"
     >
       <circle cx="16" cy="16" r="13.5" opacity={pct == null ? 0.48 : 0.21} />
@@ -39,24 +39,7 @@ function Ring({ meter, small = false }: { meter?: Meter; small?: boolean }) {
           transform="rotate(-90 16 16)"
         />
       )}
-      {pct == null ? (
-        <path d="M12 16h8" strokeWidth="2" strokeLinecap="round" />
-      ) : (
-        !small && (
-          <text
-            x="16"
-            y="16.4"
-            fill="currentColor"
-            stroke="none"
-            fontWeight="600"
-            fontSize="8"
-            dominantBaseline="central"
-            textAnchor="middle"
-          >
-            {Math.round(progress)}%
-          </text>
-        )
-      )}
+      {pct == null && <path d="M12 16h8" strokeWidth="2" strokeLinecap="round" />}
     </svg>
   );
 }
@@ -122,7 +105,50 @@ function Summary({ a }: { a: Account }) {
         hAlign="center"
         className={'ring state-' + a.state}
       >
-        <Ring small meter={a.summary} />
+        <Ring meter={a.summary} />
+      </HStack>
+    </Tooltip>
+  );
+}
+function UsageItem({ meter: m, stale }: { meter: Meter; stale: boolean }) {
+  const full = m.used != null && m.used >= 100;
+  const warning = m.used != null && m.used >= 90;
+  const percent = m.used == null ? '暂无比例' : full ? '已用完' : Math.min(99, Math.round(m.used)) + '%';
+  const info = [
+    m.name + (stale ? ' · 上次记录' : ''),
+    m.used == null ? '暂无比例' : '已用 ' + round(m.used) + '%',
+    m.limit > 0 ? '剩余 ' + round(Math.max(0, m.limit - m.amount)) + m.unit : '',
+    m.reset && m.reset + '重置',
+  ].filter(Boolean).join(' · ');
+  return (
+    <Tooltip content={info} delay={120} focusTrigger="always" touchTrigger="tap">
+      <HStack
+        className={warning ? 'meter warn' : 'meter'}
+        gap={1.5}
+        vAlign="center"
+        tabIndex={0}
+        role="img"
+        aria-label={m.name + '，' + details(m) + '，' + percent + (m.reset ? '，' + m.reset + '重置' : '')}
+      >
+        <Ring meter={m} />
+        <VStack gap={0.5} className="reading">
+          <HStack gap={1.5} vAlign="center" wrap="wrap">
+            <Text color="secondary" type="supporting">{m.name}</Text>
+            <Text color={warning ? 'inherit' : 'secondary'} type="supporting" weight="medium" hasTabularNumbers>
+              {percent}
+            </Text>
+          </HStack>
+          <HStack gap={1.5} vAlign="center" wrap="wrap">
+            <Text weight="semibold" hasTabularNumbers>
+              {details(m).replace(' / ', '/')}
+            </Text>
+            {m.reset && (
+              <Text color="secondary" type="supporting">
+                {m.reset.replace(/\s/g, '')}重置
+              </Text>
+            )}
+          </HStack>
+        </VStack>
       </HStack>
     </Tooltip>
   );
@@ -131,30 +157,9 @@ function Usage({ a }: { a: Account }) {
   return (
     <VStack gap={2} paddingBlockEnd={2} className="breakdown">
       {!!a.windows.length && (
-        <Grid columns={{ minWidth: 151, max: 4 }} gap={3}>
-          {a.windows.map((m) => (
-            <HStack
-              vAlign="start"
-              gap={2}
-              key={m.name}
-              className={m.used != null && m.used >= 90 ? 'meter warn' : 'meter'}
-            >
-              <Ring meter={m} />
-              <VStack gap={0.5}>
-                <Text type="supporting" color="secondary">
-                  {m.name}
-                  {m.used != null && m.used >= 100 ? ' · 已用完' : ''}
-                </Text>
-                <Text weight="semibold" hasTabularNumbers>
-                  {details(m)}
-                </Text>
-                {m.reset && (
-                  <Text type="supporting" color="secondary">
-                    {m.reset}重置
-                  </Text>
-                )}
-              </VStack>
-            </HStack>
+        <Grid columns={{ minWidth: 156, max: 4 }} gap={3}>
+          {a.windows.map((m, i) => (
+            <UsageItem key={i} meter={m} stale={a.state === 'error'} />
           ))}
         </Grid>
       )}

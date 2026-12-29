@@ -106,13 +106,28 @@
   color: var(--color-icon-success);
 }
 .cuckoo-root .meter {
-  color: var(--color-text-accent);
+  color: var(--color-text-secondary);
+  min-width: 0;
+  cursor: help;
+  border-radius: var(--radius-inner);
 }
 .cuckoo-root .meter.warn {
   color: var(--color-text-warning);
 }
 .cuckoo-root .meter svg {
   flex: none;
+  color: color-mix(in srgb, var(--color-text-accent) 64%, var(--color-border-blue));
+}
+.cuckoo-root .meter.warn svg {
+  color: color-mix(in srgb, var(--color-border-orange) 70%, var(--color-text-orange));
+}
+.cuckoo-root .meter:focus-visible {
+  outline: var(--border-width) solid var(--focus-outline-color);
+  outline-offset: var(--spacing-1);
+}
+.cuckoo-root .reading {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .cuckoo-root .breakdown {
   padding-inline-start: var(--spacing-8);

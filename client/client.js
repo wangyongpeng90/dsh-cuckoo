@@ -99707,8 +99707,9 @@ function planLabel(plan) {
 function restReason(error) {
   const raw = String(error || "");
   if (!raw) return "";
-  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF1A\u4F7F\u7528\u9891\u7387\u8D85\u9650\uFF0C\u5230\u6062\u590D\u65F6\u95F4\u540E\u4F1A\u81EA\u52A8\u6362\u56DE\u8FD9\u4E2A\u8D26\u53F7\u3002";
-  if (/HTTP 429/.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF0C\u5230\u6062\u590D\u65F6\u95F4\u540E\u4F1A\u81EA\u52A8\u6362\u56DE\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  if (/HTTP 402/.test(raw)) return "\u989D\u5EA6\u4E0D\u8DB3\uFF08HTTP 402\uFF09\uFF0C\u4F11\u606F 30 \u5206\u949F\u540E\u4F1A\u81EA\u52A8\u518D\u8BD5\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF1A\u4F7F\u7528\u9891\u7387\u8D85\u9650\uFF0C\u4F11\u606F 30 \u5206\u949F\u540E\u4F1A\u81EA\u52A8\u518D\u8BD5\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  if (/HTTP 429/.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF0C\u4F11\u606F 30 \u5206\u949F\u540E\u4F1A\u81EA\u52A8\u518D\u8BD5\u8FD9\u4E2A\u8D26\u53F7\u3002";
   return raw.length > 120 ? raw.slice(0, 120) + "\u2026" : raw;
 }
 function restText(until) {
@@ -100546,7 +100547,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + modelText + (restingCount > 0 ? " \xB7 " + restingCount + " \u4E2A 429 \u9650\u6D41\u4E2D" : "") : "\u672A\u767B\u5F55" })
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + modelText + (restingCount > 0 ? " \xB7 " + restingCount + " \u4E2A\u4F11\u606F\u4E2D" : "") : "\u672A\u767B\u5F55" })
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
@@ -100829,6 +100830,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       const pdAccounts = prov.accounts || [];
       const drainKey = status && status.drains && status.drains[pd.id] ? status.drains[pd.id].account : "";
       const drainAcct = drainKey ? pdAccounts.find((a) => a.key === drainKey) : null;
+      const quotaKey = status && status.quotaPicks && status.quotaPicks[pd.id] ? status.quotaPicks[pd.id].account : "";
+      const quotaAcct = quotaKey ? pdAccounts.find((a) => a.key === quotaKey) : null;
       const modelMap = /* @__PURE__ */ new Map();
       for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
       const allModels = Array.from(modelMap.values());
@@ -100887,16 +100890,17 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 isLabelHidden: true,
                 size: "sm",
                 variant: "secondary",
-                value: prov.routing === "rotate" || prov.routing === "order" ? prov.routing : "drain",
+                value: prov.routing === "rotate" || prov.routing === "order" || prov.routing === "drain" ? prov.routing : "quota",
                 onChange: (value) => void setRouting(pd.id, value),
                 options: [
-                  { value: "drain", label: "\u7528\u5C3D\u518D\u6362\uFF08\u9ED8\u8BA4\uFF09\uFF1A\u4E00\u4E2A\u8D26\u53F7\u7528\u5230 429 \u518D\u6362\u4E0B\u4E00\u4E2A" },
+                  { value: "quota", label: "\u989D\u5EA6\u4F18\u5148\uFF08\u9ED8\u8BA4\uFF09\uFF1A\u4F18\u5148\u7528\u989D\u5EA6\u7A97\u53E3\u91CD\u7F6E\u66F4\u65E9\u7684\u8D26\u53F7\uFF0C\u5C3D\u91CF\u4E0D\u5E76\u53D1" },
+                  { value: "drain", label: "\u7528\u5C3D\u518D\u6362\uFF1A\u4E00\u4E2A\u8D26\u53F7\u7528\u5230 429 \u518D\u6362\u4E0B\u4E00\u4E2A" },
                   { value: "rotate", label: "\u8F6E\u8BE2\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7" },
                   { value: "order", label: "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u4E00\u6761\u8DEF\u7531" }
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: prov.routing === "rotate" ? "\u8F6E\u8BE2\u4E2D\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\uFF0C\u540C\u4E00\u8F6E\u7684\u5DE5\u5177\u8C03\u7528\u7559\u5728\u540C\u4E00\u8D26\u53F7\uFF1B429 / 5xx \u4F1A\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" : prov.routing === "drain" ? "\u7528\u5C3D\u518D\u6362\uFF1A\u56FA\u5B9A\u7528\u4E00\u4E2A\u8D26\u53F7\uFF0C429 / 5xx \u540E\u6362\u4E0B\u4E00\u4E2A\uFF08\u6309\u5217\u8868\u987A\u5E8F\uFF09\uFF1B\u4E4B\u524D\u7684\u8D26\u53F7\u6062\u590D\u4E86\u4E5F\u4E0D\u56DE\u5934\u3002" + (drainAcct ? " \u5F53\u524D\uFF1A" + (drainAcct.label || drainAcct.key) : "") : "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u5404\u662F\u4E00\u6761\u8DEF\u7531\uFF0C\u5728\u6A21\u578B\u83DC\u5355\u91CC\u5206\u5F00\u9009\u3002" })
+            /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: prov.routing === "rotate" ? "\u8F6E\u8BE2\u4E2D\uFF1A\u6BCF\u6761\u6D88\u606F\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\uFF0C\u540C\u4E00\u8F6E\u7684\u5DE5\u5177\u8C03\u7528\u7559\u5728\u540C\u4E00\u8D26\u53F7\uFF1B429 / 5xx \u4F1A\u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" : prov.routing === "drain" ? "\u7528\u5C3D\u518D\u6362\uFF1A\u56FA\u5B9A\u7528\u4E00\u4E2A\u8D26\u53F7\uFF0C429 / 5xx \u540E\u6362\u4E0B\u4E00\u4E2A\uFF08\u6309\u5217\u8868\u987A\u5E8F\uFF09\uFF1B\u4E4B\u524D\u7684\u8D26\u53F7\u6062\u590D\u4E86\u4E5F\u4E0D\u56DE\u5934\u3002" + (drainAcct ? " \u5F53\u524D\uFF1A" + (drainAcct.label || drainAcct.key) : "") : prov.routing === "quota" ? "\u989D\u5EA6\u4F18\u5148\uFF1A\u989D\u5EA6\u7A97\u53E3\u91CD\u7F6E\u66F4\u65E9\u7684\u8D26\u53F7\u5148\u7528\uFF0C\u540C\u4E00\u8D26\u53F7\u5C3D\u91CF\u4E0D\u5E76\u53D1\uFF1B429 / 5xx \u6362\u4E0B\u4E00\u4E2A\u8D26\u53F7\u91CD\u8BD5\u3002" + (quotaAcct ? " \u5F53\u524D\uFF1A" + (quotaAcct.label || quotaAcct.key) : "") : "\u6309\u987A\u5E8F\uFF1A\u6BCF\u4E2A\u8D26\u53F7\u5404\u662F\u4E00\u6761\u8DEF\u7531\uFF0C\u5728\u6A21\u578B\u83DC\u5355\u91CC\u5206\u5F00\u9009\u3002" })
           ] }) : null,
           pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length > 0 ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026\uFF08\u8D26\u53F7\u5DF2\u663E\u793A\uFF0C\u7528\u91CF\u7A0D\u540E\u8865\u9F50\uFF09" : "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" }) : null,
           pd.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null,
@@ -100917,8 +100921,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", title: cs.detail || cs.text, children: cs.text })
                   ] }),
                   rest ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "warning", label: "429 \u9650\u6D41\u4E2D" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "429 \u9650\u6D41\u4E2D \xB7 " + restText(rest.until) })
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "warning", label: "\u4F11\u606F\u4E2D" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F11\u606F\u4E2D \xB7 " + restText(rest.until) })
                   ] }) : null,
                   prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                     Button,
@@ -102160,7 +102164,7 @@ function MagpieAccountBadge(props2) {
   const quota = quotaOf(data.usage);
   const usageError = data.usage && data.usage.error;
   let statusText = "\u6B63\u5E38";
-  if (resting) statusText = "429 \u9650\u6D41 \xB7 " + fmtTime(data.rest && data.rest.until) + " \u6062\u590D";
+  if (resting) statusText = "\u4F11\u606F\u4E2D \xB7 " + fmtTime(data.rest && data.rest.until) + " \u6062\u590D";
   else if (usageError) statusText = "\u989D\u5EA6\u8BFB\u53D6\u5931\u8D25";
   const dot = resting ? "#f59e0b" : usageError ? "#9ca3af" : "#22c55e";
   const tipLines = [

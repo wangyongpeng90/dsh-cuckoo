@@ -61,7 +61,7 @@ export default function MagpieAccountBadge(props: any) {
   const quota = quotaOf(data.usage);
   const usageError = data.usage && data.usage.error;
   let statusText = '正常';
-  if (resting) statusText = '429 限流 · ' + fmtTime(data.rest && data.rest.until) + ' 恢复';
+  if (resting) statusText = '休息中 · ' + fmtTime(data.rest && data.rest.until) + ' 恢复';
   else if (usageError) statusText = '额度读取失败';
   const dot = resting ? '#f59e0b' : usageError ? '#9ca3af' : '#22c55e';
   const tipLines = [

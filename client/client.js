@@ -87165,7 +87165,7 @@ var AdjustmentsHorizontalIcon_default = ForwardRef;
 
 // node_modules/@heroicons/react/24/outline/esm/ArrowDownTrayIcon.js
 var React12 = __toESM(require_react19(), 1);
-function ArrowDownTrayIcon({
+function ArrowDownTrayIcon2({
   title,
   titleId,
   ...props2
@@ -87188,7 +87188,7 @@ function ArrowDownTrayIcon({
     d: "M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
   }));
 }
-var ForwardRef2 = /* @__PURE__ */ React12.forwardRef(ArrowDownTrayIcon);
+var ForwardRef2 = /* @__PURE__ */ React12.forwardRef(ArrowDownTrayIcon2);
 var ArrowDownTrayIcon_default = ForwardRef2;
 
 // node_modules/@heroicons/react/24/outline/esm/ArrowLeftIcon.js
@@ -99968,6 +99968,37 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     } catch (_) {
     }
   });
+  const previewMagpieAccounts = () => run("accounts:preview", async () => {
+    const out = await post("/cuckoo/magpie/accounts/import", { preview: true });
+    if (out && out.ok === false) {
+      setError(out.error || "\u65E0\u6CD5\u8BFB\u53D6 Magpie \u8D26\u53F7");
+      return;
+    }
+    if (!out.imported) {
+      const notes = [];
+      if (out.existing) notes.push("\u5DF2\u5B58\u5728 " + out.existing + " \u4E2A");
+      if (out.ignored) notes.push("\u975E\u5DF2\u5B89\u88C5\u63D2\u4EF6 " + out.ignored + " \u4E2A");
+      if (out.skipped) notes.push("\u683C\u5F0F\u4E0D\u652F\u6301 " + out.skipped + " \u4E2A");
+      setNotice("\u6CA1\u6709\u9700\u8981\u79FB\u4EA4\u7684\u65B0\u8D26\u53F7" + (notes.length ? "\uFF08" + notes.join("\uFF0C") + "\uFF09" : ""));
+      return;
+    }
+    setConfirm({ kind: "import-accounts", preview: out });
+  });
+  const doImportMagpieAccounts = async () => {
+    setConfirm(null);
+    await run("accounts:import", async () => {
+      const out = await post("/cuckoo/magpie/accounts/import", { preview: false });
+      if (out && out.ok === false) {
+        setError(out.error || "\u5BFC\u5165\u8D26\u53F7\u5931\u8D25");
+        return;
+      }
+      const parts = ["\u65B0\u589E " + (out.imported || 0) + " \u4E2A"];
+      if (out.existing) parts.push("\u5DF2\u5B58\u5728 " + out.existing + " \u4E2A");
+      if (out.movedFromSource) parts.push("\u5DF2\u4ECE Magpie \u79FB\u9664\u672C\u6B21\u79FB\u4EA4\u7684\u8D26\u53F7\uFF0C\u539F\u6587\u4EF6\u5DF2\u5907\u4EFD");
+      setNotice("\u8D26\u53F7\u5DF2\u79FB\u4EA4\u5230 dsh-cuckoo\uFF1A" + parts.join("\uFF0C") + "\u3002");
+      await refreshStatus();
+    });
+  };
   const setMarketSource = (value) => run("market-source", async () => {
     const next = value === "mirror" ? "mirror" : "official";
     const out = await post("/cuckoo/magpie/market-source", { source: next });
@@ -100404,6 +100435,18 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
               isLoading: busy === "plugin-updates:check",
               onClick: () => void checkPluginUpdates()
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+            Button,
+            {
+              label: "\u4ECE Magpie \u5BFC\u5165\u8D26\u53F7\u4FE1\u606F",
+              variant: "secondary",
+              size: "sm",
+              icon: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Icon2, { icon: ArrowDownTrayIcon, size: "sm" }),
+              isLoading: busy === "accounts:preview" || busy === "accounts:import",
+              isDisabled: !!busy || installed.length === 0 || providers.length === 0,
+              onClick: () => void previewMagpieAccounts()
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: checkedAt ? updatable.length > 0 ? "\u6709 " + updatable.length + " \u4E2A\u63D2\u4EF6\u53EF\u66F4\u65B0\uFF08\u68C0\u67E5\u4E8E " + checkedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "\uFF09" : "\u5168\u90E8\u5DF2\u662F\u6700\u65B0\uFF08\u68C0\u67E5\u4E8E " + checkedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "\uFF09" : "\u70B9\u51FB\u300C\u67E5\u8BE2\u66F4\u65B0\u300D\u68C0\u67E5 npm \u4E0A\u662F\u5426\u6709\u65B0\u7248\u672C" })
@@ -101086,22 +101129,28 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
         DialogHeader,
         {
-          title: confirm.kind === "uninstall" ? "\u5378\u8F7D " + confirm.title + "\uFF1F" : "\u79FB\u9664\u8D26\u53F7 " + confirm.label + "\uFF1F",
-          subtitle: confirm.kind === "uninstall" ? "\u5378\u8F7D\u63D2\u4EF6" : "\u79FB\u9664\u8D26\u53F7",
+          title: confirm.kind === "uninstall" ? "\u5378\u8F7D " + confirm.title + "\uFF1F" : confirm.kind === "import-accounts" ? "\u4ECE Magpie \u5BFC\u5165\u8D26\u53F7\u4FE1\u606F\uFF1F" : "\u79FB\u9664\u8D26\u53F7 " + confirm.label + "\uFF1F",
+          subtitle: confirm.kind === "uninstall" ? "\u5378\u8F7D\u63D2\u4EF6" : confirm.kind === "import-accounts" ? "\u79FB\u4EA4\u65B0\u589E\u8D26\u53F7" : "\u79FB\u9664\u8D26\u53F7",
           onOpenChange: () => setConfirm(null)
         }
       ),
       /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: confirm.kind === "uninstall" ? "\u4F1A\u79FB\u9664\u63D2\u4EF6\u6587\u4EF6\u4EE5\u53CA\u5B83\u7684 provider\u3001\u8D26\u53F7\u548C\u6A21\u578B\u8DEF\u7531\uFF1B\u9700\u8981\u91CD\u65B0\u5B89\u88C5\u624D\u80FD\u6062\u590D\u3002" : "\u8FD9\u4E2A\u8D26\u53F7\u7684\u767B\u5F55\u51ED\u636E\u4F1A\u88AB\u5220\u9664\uFF0C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u4E5F\u4F1A\u91CA\u653E\u3002" }),
+        confirm.kind === "import-accounts" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u5C06\u79FB\u4EA4 " + confirm.preview.imported + " \u4E2A\u65B0\u589E\u8D26\u53F7\uFF1A" + ((confirm.preview.providers || []).map((p) => p.name + " " + (confirm.preview.byProvider[p.id] || 0) + " \u4E2A").join("\u3001") || "\u672A\u5217\u51FA\u7684 provider") + "\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u5DF2\u5B58\u5728\u4E8E dsh-cuckoo \u7684 " + (confirm.preview.existing || 0) + " \u4E2A\u8D26\u53F7\u4F1A\u4FDD\u7559\u539F\u6837\uFF0C\u4E0D\u8986\u76D6\u5DF2\u6709\u4EE4\u724C\u3002" + (confirm.preview.ignored || confirm.preview.skipped ? " \u5176\u4ED6\u672A\u5B89\u88C5\u63D2\u4EF6\u6216\u4E0D\u652F\u6301\u7684 " + ((confirm.preview.ignored || 0) + (confirm.preview.skipped || 0)) + " \u6761\u4E0D\u5BFC\u5165\u3002" : "") }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u65B0\u589E\u8D26\u53F7\u4F1A\u5199\u5165 dsh-cuckoo\uFF0C\u5E76\u4ECE Magpie \u7684\u8D26\u53F7\u6587\u4EF6\u79FB\u51FA\uFF0C\u907F\u514D\u4E24\u8FB9\u5404\u81EA\u5237\u65B0\u4EE4\u724C\u800C\u4E92\u76F8\u8E22\u4E0B\u7EBF\u3002\u79FB\u51FA\u53EA\u5F71\u54CD\u65B0\u589E\u8D26\u53F7\uFF0C\u4E0D\u662F\u5220\u9664 Magpie \u767B\u5F55\u7684\u5168\u90E8\u8D26\u53F7\uFF1B\u539F\u6709\u8D26\u53F7\u6587\u4EF6\u90FD\u4F1A\u5148\u5907\u4EFD\u3002\u53EA\u590D\u5236\u51ED\u636E\uFF0C\u4E0D\u590D\u5236\u63D2\u4EF6\u8BBE\u7F6E\u3001\u6A21\u578B\u52FE\u9009\u6216\u7B7E\u5230\u72B6\u6001\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u786E\u8BA4\u524D\u8BF7\u5148\u9000\u51FA\u72EC\u7ACB Magpie \u5BA2\u6237\u7AEF\uFF0C\u907F\u514D\u5B83\u7EE7\u7EED\u5237\u65B0\u4EE4\u724C\u6216\u628A\u8D26\u53F7\u5199\u56DE\u3002" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: confirm.kind === "uninstall" ? "\u4F1A\u79FB\u9664\u63D2\u4EF6\u6587\u4EF6\u4EE5\u53CA\u5B83\u7684 provider\u3001\u8D26\u53F7\u548C\u6A21\u578B\u8DEF\u7531\uFF1B\u9700\u8981\u91CD\u65B0\u5B89\u88C5\u624D\u80FD\u6062\u590D\u3002" : "\u8FD9\u4E2A\u8D26\u53F7\u7684\u767B\u5F55\u51ED\u636E\u4F1A\u88AB\u5220\u9664\uFF0C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u4E5F\u4F1A\u91CA\u653E\u3002" }),
         /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
             Button,
             {
-              label: confirm.kind === "uninstall" ? "\u5378\u8F7D" : "\u79FB\u9664",
-              variant: "destructive",
-              isLoading: busy === (confirm.kind === "uninstall" ? "remove:" + confirm.name : "account:" + confirm.account),
+              label: confirm.kind === "uninstall" ? "\u5378\u8F7D" : confirm.kind === "import-accounts" ? "\u786E\u8BA4\u5BFC\u5165" : "\u79FB\u9664",
+              variant: confirm.kind === "import-accounts" ? "primary" : "destructive",
+              isLoading: busy === (confirm.kind === "uninstall" ? "remove:" + confirm.name : confirm.kind === "import-accounts" ? "accounts:import" : "account:" + confirm.account),
               onClick: () => {
                 if (confirm.kind === "uninstall") void doRemovePlugin(confirm.name);
+                else if (confirm.kind === "import-accounts") void doImportMagpieAccounts();
                 else void doRemoveAccount(confirm.provider, confirm.account);
               }
             }

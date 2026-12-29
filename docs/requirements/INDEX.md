@@ -21,3 +21,4 @@
 | 261229-zb9nii | Magpie 稳定性加固、用量分桶修正与图片输入能力修复 | done | feat/261223-t1gvqs-magpie-plugin-updates |
 | 261229-3gi4ls | 修复「检查更新」能查到新版本、点「立即更新」却无法更新（源码链接安装 / 热重载构建版本过期） | active | fix/261229-3gi4ls-update-apply-fix |
 | 261229-k7m2qx | Magpie 加载器生命周期错误自动重试（最多 5 次） | active | fix/261229-k7m2qx-magpie-loader-stopped |
+| 261229-bpunyo | Magpie 社区插件安装 404（npm 未发布首个版本）改用 dist 分支回退，并泛化 WorkBuddy 特判 | active | fix/261229-bpunyo-magpie-install-404 |

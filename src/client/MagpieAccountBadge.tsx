@@ -1,5 +1,8 @@
 /** 输入框下方状态栏里的 magpie 账号卡片：当前账号 + 额度 + 状态（挂在 conversation.composer.dock 插槽）。 */
 import * as HostReact from 'host-react';
+// 选主窗口 / 百分比 / 余额兜底的纯逻辑放在 lib/magpie/badge-quota.js：不依赖插件名或窗口名，
+// 也能被 node --test 直接覆盖（见 docs/requirements/261229-bpunyo-magpie-install-404.md）。
+import { badgeQuotaOf } from '../../lib/magpie/badge-quota.js';
 
 const h = HostReact.createElement;
 
@@ -10,30 +13,6 @@ function fmtTime(ms: number) {
   const mm = String(d.getMinutes()).padStart(2, '0');
   const today = new Date();
   return d.toDateString() === today.toDateString() ? hh + ':' + mm : (d.getMonth() + 1) + '-' + d.getDate() + ' ' + hh + ':' + mm;
-}
-
-function pctOf(w: any) {
-  const limit = Number(w && w.limit);
-  const amount = Number(w && (w.amount != null ? w.amount : w.used));
-  if (!Number.isFinite(limit) || limit <= 0 || !Number.isFinite(amount)) return '';
-  const p = Math.max(0, Math.min(100, (amount / limit) * 100));
-  const digits = p >= 10 ? 0 : p >= 1 ? 1 : 2;
-  return p.toFixed(digits) + '%';
-}
-
-function quotaOf(usage: any) {
-  const wins = (usage && usage.windows) || [];
-  if (!wins.length) return { text: '', tip: '' };
-  const token = wins.find((w: any) => /token/i.test(String(w.name || '')));
-  const main = token || wins.find((w: any) => w.aside) || wins[0];
-  const base = String(main.display || ((main.amount != null ? main.amount : main.used) + ' / ' + (main.limit != null ? main.limit : '?')));
-  const pct = pctOf(main);
-  const text = pct ? base + ' · ' + pct : base;
-  const lines = wins.slice(0, 8).map((w: any) => {
-    const p = pctOf(w);
-    return '  · ' + String(w.name || '') + '  ' + String(w.display || '') + (p ? '  ' + p : '');
-  });
-  return { text, tip: lines.join('\n') };
 }
 
 export default function MagpieAccountBadge(props: any) {
@@ -58,7 +37,7 @@ export default function MagpieAccountBadge(props: any) {
   const label = (data.account && data.account.label) || (data.account && data.account.key) || '';
   if (!label) return null;
   const resting = !!data.resting;
-  const quota = quotaOf(data.usage);
+  const quota = badgeQuotaOf(data.usage);
   const usageError = data.usage && data.usage.error;
   let statusText = '正常';
   if (resting) statusText = '休息中 · ' + fmtTime(data.rest && data.rest.until) + ' 恢复';

@@ -1,4 +1,4 @@
-# 需求索引
+﻿# 需求索引
 
 | id | 标题 | 状态 | 分支 |
 | --- | --- | --- | --- |
@@ -33,3 +33,5 @@
 | 261229-d5pl4y | 全仓兼容性与「为某个插件硬写」审计（display-name 复核 + Magpie 插件兼容性） | active | fix/261229-d5pl4y-display-name-audit |
 | 261229-u1m17n | Magpie 服务商详情交互原型 | active | docs/261229-u1m17n-magpie-detail-prototype |
 | 261229-d3t4il | 服务商详情弹窗接入账号/模型/高级设置页签与用量折叠 | active | feat/261229-d3t4il-magpie-detail-integrate |
+| 261229-h00k5x | Magpie 插件通用高级 hook / 协议兼容（auth.action / calls / import / 后台续期 / 高级字段 / options） | active | feat/261229-h00k5x-magpie-hooks-compat |
+| 261229-v3r1fy | Magpie 近期改动隔离验收与真实回归测试（loader-host/SSE/热重载/无头浏览器/导出导入） | active | test/261229-v3r1fy-magpie-acceptance |

@@ -116,6 +116,7 @@ test("badge-quota：边界窗口的数值/百分比回退与短名规则", () =>
 });
 
 test("normalizeUsage：保留 kind / startsAt / actions，未知字段与缺失字段不报错", () => {
+  // actions 只在插件实现了 auth.action 时保留（hasAction: true，magpie actionsOf 约定）；未声明时丢掉。
   const out = normalizeUsage({
     kind: "balance",
     plan: "Pro",
@@ -123,7 +124,7 @@ test("normalizeUsage：保留 kind / startsAt / actions，未知字段与缺失�
     actions: [{ id: "refresh", label: "Refresh", confirm: "Sure?" }, { id: "bad" }, { id: "x", label: "X" }, { id: "y", label: "Y" }, { id: "z", label: "Z" }, { id: "w", label: "W" }],
     windows: [{ name: "Monthly", used: 10, startsAt: "2026-12-01T00:00:00Z", resetsAt: "2027-01-01T00:00:00Z", unknownField: { a: 1 } }],
     futureField: 123,
-  });
+  }, { hasAction: true });
   assert.equal(out.kind, "balance");
   assert.equal(out.windows[0].startsAt, "2026-12-01T00:00:00.000Z");
   assert.equal(out.windows[0].resetsAt, "2027-01-01T00:00:00.000Z");
@@ -131,7 +132,8 @@ test("normalizeUsage：保留 kind / startsAt / actions，未知字段与缺失�
   assert.deepEqual(out.actions[0], { id: "refresh", label: "Refresh", confirm: "Sure?" });
   assert.equal("futureField" in out, false);
   assert.equal(normalizeUsage({ kind: "weird" }).kind, undefined);
-  assert.equal(normalizeUsage({ actions: "nope" }).actions, undefined);
+  assert.equal(normalizeUsage({ actions: "nope" }, { hasAction: true }).actions, undefined);
+  assert.equal(normalizeUsage({ actions: [{ id: "refresh", label: "Refresh" }] }).actions, undefined, "没有 auth.action 的插件不保留按钮");
 });
 
 test("quotaSignal：通用窗口选择不受 aside/credits/窗口名影响", () => {

@@ -2,10 +2,10 @@
 id: 261229-csc6t7
 type: feat
 title: 重新规划 Magpie 账号轮询
-status: active
+status: done
 branch: feat/261229-csc6t7-magpie-account-rotation
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -120,3 +120,5 @@ Magpie 的账号路由目前有「用尽再换」（drain，默认）、「轮�
 - [ ] 并发两个请求：第一个选中账号 A 后，第二个优先选空闲的账号 B；所有账号都在途时退化到在途最少者，请求不卡死。
 - [ ] 429/5xx 当次请求内按候选顺序换号并写休息；全部失败报聚合错误；`drain`/`rotate`/`order` 行为不变。
 - [ ] `npm run build:client` 成功，`client/client.js` 一起提交；新增纯函数/选号逻辑有可复现的测试脚本。
+
+发布：0.0.20

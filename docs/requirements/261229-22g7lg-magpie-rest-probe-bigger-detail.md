@@ -2,7 +2,7 @@
 id: 261229-22g7lg
 type: feat
 title: 账号休息时手动测试是否解除限制，并把账号详情弹窗调大
-status: active
+status: done
 branch: feat/261229-22g7lg-magpie-rest-probe-bigger-detail
 created: 2026-12-29
 updated: 2026-12-30
@@ -82,3 +82,5 @@ updated: 2026-12-30
 - 探测 429 时把休息刷新为再 30 分钟，可能比原截止时间更晚；这是沿用固定 30 分钟规则的结果，界面会显示新的恢复时间。
 - 账号若没有任何模型信息（`modelCache`、路由、`configModels`、`allModels`/`defaultModels` 皆空），只能返回「这个账号没有可用模型，无法测试」，不会回退读用量；如后续需要可再扩展。
 - 探测请求不走重试链、不写用量账本，也不改变轮询指针；若探测 2xx 后紧接着真实请求仍 429，会按原逻辑重新进入休息。
+
+发布：0.0.20

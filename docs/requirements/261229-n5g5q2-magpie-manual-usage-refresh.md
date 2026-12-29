@@ -2,10 +2,10 @@
 id: 261229-n5g5q2
 type: feat
 title: Magpie 服务商详情默认不自动刷新用量，刷新按钮后显示上次刷新时间
-status: active
+status: done
 branch: feat/261229-n5g5q2-magpie-manual-usage-refresh
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -58,3 +58,5 @@ updated: 2026-12-29
 - [x] 新增 `scripts/test-magpie-manual-usage-refresh.mjs`；`node --test --test-timeout=30000 scripts/test-magpie-*.mjs` 121/121 通过。
 - [x] `scripts/acceptance/ui-magpie-view.mjs` 33/33 通过；`ui-headless.mjs` 9/9 通过。
 - [x] `npm run build:client` 成功并提交 `client/client.js`。
+
+发布：0.0.20

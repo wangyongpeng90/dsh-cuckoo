@@ -2,10 +2,10 @@
 id: 261229-d5pl4y
 type: docs
 title: 全仓兼容性与「为某个插件硬写」审计（display-name 复核 + Magpie 插件兼容性）
-status: active
+status: done
 branch: fix/261229-d5pl4y-display-name-audit
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -95,3 +95,5 @@ updated: 2026-12-29
 - [x] `src/client/MagpieView.tsx` 改动后 `npm run build:client` 重建并提交 `client/client.js`。
 - [x] 合并最新 dev（`09afb88`）无冲突；未 push、未合并 dev、未改主 worktree / `~/.dsh` 数据。
 - [ ] 合并后由 lead 在运行中 DSH 验收：插件列表/详情/登录引导展示名、登录方式中文标签、模型级端点请求正常。
+
+发布：0.0.20

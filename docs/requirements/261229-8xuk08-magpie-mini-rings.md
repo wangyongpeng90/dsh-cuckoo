@@ -2,10 +2,10 @@
 id: 261229-8xuk08
 type: docs
 title: Magpie 原型的各项用量共用账号小圆环
-status: active
+status: done
 branch: docs/261229-8xuk08-magpie-mini-rings
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -27,3 +27,5 @@ updated: 2026-12-29
 - [x] 重新导出 13 和 100 个账号的离线原型。
 
 Edge 离线复查了 375、730、860、1100 宽度。账号和额度的圆环都为 20 × 20，环内没有数字。验证了 0、4、6 项额度、悬停与 Tab 聚焦提示、100 个账号的滚动定位和四种路由切换。
+
+发布：0.0.20

@@ -2,10 +2,10 @@
 id: 261229-r4cc0n
 type: fix
 title: 热重载期间安装 Magpie 插件后 provider 不出现（「这个插件没有提供可用的 provider」）
-status: active
+status: done
 branch: fix/261229-r4cc0n-raccoon-provider
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -79,3 +79,5 @@ updated: 2026-12-29
 - [x] `node --check lib/magpie/*.js lib/app.js lib/index.js` 通过；`node --test scripts/test-magpie-*.mjs` 全部通过（含新增 6 个测试）。
 - [x] 登录提示里 `type: "password"` 的输入框使用密码类型渲染（`src/client/MagpieView.tsx`），并 `npm run build:client` 重建 `client/client.js` 一起提交。
 - [x] 未改动 `~/.dsh` 数据、未重启主 DSH、未 push、未合并 dev。
+
+发布：0.0.20

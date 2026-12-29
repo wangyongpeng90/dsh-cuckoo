@@ -2,10 +2,10 @@
 id: 261229-u1m17n
 type: docs
 title: Magpie 服务商详情交互原型
-status: active
+status: done
 branch: docs/261229-u1m17n-magpie-detail-prototype
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -41,3 +41,5 @@ node docs/prototypes/magpie-detail/build.mjs --stress
 - 验证 375、730、860、1100 宽度下三个页签无横向溢出，检查浅色与深色、减弱动效模式。对比度脚本抽查正文、辅助文字、四个状态和移除按钮，静止时均达到 4.5:1。
 - 测试 100 个账号，滚至 demo-52 后展开用量、切换模型页再返回、收起，首个可见账号保持不变。
 - 原型直接使用仓库已编译的主题及本地字体。仅评审 HTML，未修改或构建生产客户端，也未对 DSH 的真实账号执行任何操作。接入正式 UI 时还需核对服务商能力、封禁和总额度数据来源，并执行生产验收。
+
+发布：0.0.20

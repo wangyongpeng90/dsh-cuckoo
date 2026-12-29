@@ -2,10 +2,10 @@
 id: 261229-r9zs8h
 type: docs
 title: Magpie 详情原型突出汇总额度与分项读数
-status: active
+status: done
 branch: docs/261229-r9zs8h-magpie-quota-layout
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -27,3 +27,5 @@ updated: 2026-12-29
 - [x] 独立导出 13 个账号和 100 个账号的 HTML。
 
 Edge 离线检查通过。汇总用圆环，明细用分段刻度和外置读数。验证了 320 至 1100 的 11 种宽度、浅色和深色对比度（抽查文字最低 4.91:1）、鼠标与键盘提示、六窗口、四种路由和百账号定位。沿用 261229-u1m17n 原型的构建命令。
+
+发布：0.0.20

@@ -2,10 +2,10 @@
 id: 261229-bpunyo
 type: fix
 title: Magpie 社区插件安装 404（npm 未发布首个版本）改用 dist 分支回退，并泛化 WorkBuddy 特判
-status: active
+status: done
 branch: fix/261229-bpunyo-magpie-install-404
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -114,3 +114,5 @@ This error happened while installing a direct dependency of C:\Users\61519\.dsh\
 - [x] `node --check` 所有改动的 lib/scripts 文件通过；`npm run build:client` 成功并提交 `client/client.js`。
 - [x] 隔离目录真实端到端：`installPlugin("@magpie-community/opencode-raccoon-auth")` 经 dist 回退成功安装 0.1.46（约 24s），`plugins/package.json` 记录 `file:dist/...tgz`，`readInstalled` 返回 `version: 0.1.46, source: "dist"`。
 - [x] 只读核对当前已安装 qoder 0.2.114 / trae 0.2.102 / workbuddy 0.2.92 的版本与 npm latest 查询正常，无回归；未修改主 worktree 与 `~/.dsh` 数据。
+
+发布：0.0.20

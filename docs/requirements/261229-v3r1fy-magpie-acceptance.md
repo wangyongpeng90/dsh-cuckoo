@@ -2,10 +2,10 @@
 id: 261229-v3r1fy
 type: test
 title: Magpie 近期改动隔离验收与真实回归测试
-status: active
+status: done
 branch: test/261229-v3r1fy-magpie-acceptance
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -91,3 +91,5 @@ updated: 2026-12-29
 - 无头 Chrome 验收用 `client/client.js` + 本地 mock 路由，不覆盖宿主真实模块加载器的 `require("react")` 共享实例与宿主侧栏集成；已在 harness 中以 `__ModuleLoader__` + `entry.apply` 模拟 slot 注册。
 - 验收脚本 `scripts/acceptance/*.mjs` 依赖本机 Chrome/Edge 做 UI 两项；无浏览器时会自动跳过并提示（CI 可设 `CHROME_PATH`）。
 - 2026-12-29 合并 `261229-d3t4il`（服务商详情页签与用量折叠）后，`ui-magpie-view.mjs` 的详情断言已适配新交互：默认折叠态只断言进度环与「显示用量」入口，点击展开后再断言 8 个额度格/3 列/4px 细条（16/16 通过）。合并后其余验收脚本（6 个 node 脚本 + `ui-headless.mjs` 9/9）也全部通过。
+
+发布：0.0.20

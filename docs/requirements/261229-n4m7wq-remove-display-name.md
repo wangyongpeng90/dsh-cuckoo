@@ -2,10 +2,10 @@
 id: 261229-n4m7wq
 type: fix
 title: 移除 Magpie provider 展示名的内置硬映射，改为插件 name / id 回退
-status: active
+status: done
 branch: fix/261229-n4m7wq-remove-display-name
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -52,3 +52,5 @@ updated: 2026-12-29
 - [x] `scripts/acceptance/handoff-real-service.mjs` 重跑通过（含新的 provider 展示名断言）。
 - [x] 未修改主 worktree、未重启主 DSH、未写 `~/.dsh` 数据、未 push、未合并 dev；本分支 commit 完成。
 - [x] `src/client/MagpieView.tsx` 仅改注释、无行为变化，不重建 `client/client.js`（构建产物不含该注释）；如有需要由 lead 合并后统一重建。
+
+发布：0.0.20

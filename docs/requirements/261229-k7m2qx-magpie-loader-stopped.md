@@ -2,10 +2,10 @@
 id: 261229-k7m2qx
 type: fix
 title: Magpie 加载器生命周期错误自动重试（最多 5 次）
-status: active
+status: done
 branch: fix/261229-k7m2qx-magpie-loader-stopped
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 > 后续变更（2026-12-29）：重试控制已迁移到 cuckoo 自身（每账号初始 1 次 + 最多 5 次重试后切换下一个账号；流式中途失败仍借 DSH `llm-retry` 整步重跑，但由 cuckoo 链状态控制预算）；`MAGPIE_LOADER_UNAVAILABLE` 不再是 DSH 可重试 code，DSH policy 只重试 `MAGPIE_STREAM_RETRY`。本档案保留当时的设计/调研与验收记录，最新行为见 `docs/requirements/261229-8m2k4p-magpie-stream-retry.md`。
@@ -173,3 +173,5 @@ export const MAGPIE_RETRY_POLICY = {
 
 - 2026-12-29：完成 `lib/magpie/retry.js`、`lib/magpie/generate.js`、`lib/provider.js` 与 `scripts/test-magpie-loader-retry.mjs`；`node --test` 4 个测试文件共 30 项通过。未改 `client/client.js`（无 UI 源码改动，DSH 自带 `llm-retry` 的重试链 UI 直接生效）。
 - 2026-12-29（review 修正）：初版把 `MAGPIE_RETRY_POLICY` 写成带 `backoff` 嵌套的配置形状，但 DSH 把 `providerRetryPolicy()` 返回值直接当已解析策略用、不调用 `resolveRetryPolicy`，会导致 `localDelay` 得到 `NaN`、退避失效。已改为 ResolvedRetryPolicy 扁平字段（顶层 `initialDelayMs/maxDelayMs/jitterRatio`，保持 `Object.freeze` 与冻结的 `retryableCodes`），并在测试中按 DSH `localDelay`/`retryPolicyKey` 原公式断言有限正数延迟、范围与策略键，防止回退。
+
+发布：0.0.20

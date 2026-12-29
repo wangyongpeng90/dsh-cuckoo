@@ -2,10 +2,10 @@
 id: 261229-acc3xp
 type: feat
 title: Magpie 账号选择导出与从导出文件导入
-status: active
+status: done
 branch: feat/261229-acc3xp-magpie-account-export
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -139,3 +139,5 @@ updated: 2026-12-29
   - 备注：渲染验证发现并修复一处 Astryx `Text` `color` 属性误用（`success` 不是合法值，改为 `accent`/`secondary`），重建产物后复测通过。
 - 提交：`97fdb4d`（feat(magpie): 账号选择导出与从导出文件导入）+ 后续补丁提交（浏览器验证修复与档案记录）；未 push、未合并 dev。
 - 未完成：实时 DSH 桌面窗口的人工验收（需要真实 profile 与真实账号，按约束由 lead 集成后执行）；密码加密导出文件作为后续可选增强未实现。
+
+发布：0.0.20

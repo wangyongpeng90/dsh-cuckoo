@@ -2,10 +2,10 @@
 id: 261229-emp2rsp
 type: fix
 title: Magpie 空响应（EMPTY_RESPONSE）纳入自控重试：每账号 5 次重试后切换账号
-status: active
+status: done
 branch: fix/261229-emp2rsp-magpie-empty-response-retry
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -143,3 +143,5 @@ updated: 2026-12-29
 - 2026-12-29：最小实现提交 `be41235`（`lib/magpie/generate.js`：空响应常量/可见输出判定/暂存 finish/走 transport 预算与 DSH 重跑路径）；随后补测试与档案。
 - 实现细节：`EMPTY_RESPONSE_CODE`/`EMPTY_RESPONSE_MESSAGE`/`emptyResponseError`/`isVisibleOutputChunk` 导出；stream 循环暂存 finish，正常结束后判定空响应；已 yield → `MAGPIE_STREAM_RETRY`/DSH 重跑，未 yield → 内部重试；第 6 次失败切下一账号；单账号终态保留 EMPTY_RESPONSE，多账号 exhaustedError；与 transport 失败共享 `attemptsOnAccount`/`attempts`/候选链。
 - 测试：新增 9 项空响应测试在 `scripts/test-magpie-stream-retry.mjs`；全量 101 项通过；修正 loader 测试中受并行负载影响的 350ms wall-clock 断言为 3000ms（真实退避约 6.8s，仍能区分真实 sleep）。
+
+发布：0.0.20

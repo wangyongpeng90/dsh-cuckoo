@@ -2,10 +2,10 @@
 id: 261229-q5sjmh
 type: feat
 title: 状态栏 Magpie 账号胶囊轮播展示多个积分窗口
-status: active
+status: done
 branch: feat/261229-q5sjmh-magpie-badge-ticker
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -87,3 +87,5 @@ updated: 2026-12-29
 - [x] `node --test scripts/test-magpie-usage-normalize.mjs scripts/test-magpie-quota-rotation.mjs scripts/test-magpie-account-import.mjs scripts/test-magpie-loader-retry.mjs` 全部通过（30/30）。
 - [x] 未修改 `lib/`、`src/client/entry.tsx`、`src/client/cuckoo.css`；未引入新依赖；工作区无 tmp/ 临时文件入库。
 - [ ] 实时 DSH 桌面窗口里的最终真实验收（真实账号/插件数据、宿主真实状态栏宽度与深色主题）由 lead 合并前/后完成。
+
+发布：0.0.20

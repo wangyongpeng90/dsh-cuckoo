@@ -2,10 +2,10 @@
 id: 261229-l5ga6r
 type: docs
 title: Magpie 详情原型按需显示模型操作与突出免费标记
-status: active
+status: done
 branch: docs/261229-l5ga6r-magpie-model-hover
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -27,3 +27,5 @@ updated: 2026-12-29
 - [x] 更新两份离线 HTML 并验证。
 
 Edge 离线验证两份原型。桌面未悬停时无操作图标，悬停仅当前项显示，点击后移开隐藏，键盘 Tab 可聚焦。触屏模拟中可直接打开设置。四个示例免费模型均显示独立标记，文字对比度浅色 5.02:1、深色 6.99:1。
+
+发布：0.0.20

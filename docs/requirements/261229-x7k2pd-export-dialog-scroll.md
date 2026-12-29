@@ -2,10 +2,10 @@
 id: 261229-x7k2pd
 type: fix
 title: 导出/导入账号弹窗内容超出时中间列表区出现纵向滚动条，并整理「全选 / 全不选」按钮
-status: active
+status: done
 branch: fix/261229-x7k2pd-export-dialog-scroll
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -61,3 +61,5 @@ updated: 2026-12-29
 - [x] `scripts/acceptance/ui-magpie-view.mjs` 新增 6 条断言（导出多账号滚动 + 固定头部/底部、全不选、全选、导入多账号滚动 + 固定头部/底部），共 22/22 通过；`scripts/acceptance/ui-headless.mjs` 9/9 通过。
 - [x] `node --test scripts/test-magpie-*.mjs` 112/112 全部通过；`npm run build:client` 成功并提交 `client/client.js`。
 - [x] 未修改主 worktree `C:/d/SourceCode/2027/dsh-cuckoo`，未重启主 DSH，未写 `~/.dsh` 数据，未 push、未合并 dev；`tmp/` 下复现脚本未提交。
+
+发布：0.0.20

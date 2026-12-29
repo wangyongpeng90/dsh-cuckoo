@@ -2,10 +2,10 @@
 id: 261229-af8500
 type: feat
 title: Magpie 插件账号导入优化
-status: active
+status: done
 branch: feat/261229-af8500-magpie-account-import
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -50,3 +50,5 @@ updated: 2026-12-29
 - 集成后反馈：初版合入 dev 后点「已安装」整个面板打不开。原因是 `src/client/MagpieView.tsx` 的导入按钮引用了 `ArrowDownTrayIcon`，但 Heroicons import 列表漏了它；按钮在 `installed.length > 0` 分支里，esbuild 不报未定义变量，运行时才抛 `ReferenceError`。修复提交 `202f5dd` 在 `ArrowPathIcon` 前补上 `ArrowDownTrayIcon`，重建产物；TypeScript 5.9.3 语义审计 0 条未解析诊断，隔离浏览器对旧构建复现了 `ReferenceError: ArrowDownTrayIcon is not defined`，修复后正常显示页面和按钮、点击只发预览请求并弹出确认弹窗、页面/控制台无错误。
 - 本轮纯复制改动：`lib/magpie/account-import.js` 去掉源锁、源备份、源移除和回滚分支，只写目标并备份目标；`lib/magpie/loader-host.js` 去掉 `transfer: true`；`lib/magpie/service.js` 与 `src/client/MagpieView.tsx` 更新说明与成功文案；`scripts/test-magpie-account-import.mjs` 改为断言 Magpie 源完全不变。
 - 重建产物后使用同一套隔离无头 Chrome 验证（只加载真实 `client/client.js` 与项目锁定的 React 19.3.1，并模拟宿主 API；不连接真实 profile）：确认弹窗显示「只会把新增账号写入 dsh-cuckoo，Magpie 里的账号保持不变：不删除、不移出、不修改」，旧的「从 Magpie 的账号文件移出」提示不再出现；确认流程的模拟提交只返回导入计数并显示新成功文案，页面/控制台错误 `[]`。
+
+发布：0.0.20

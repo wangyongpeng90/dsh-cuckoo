@@ -2,10 +2,10 @@
 id: 261229-uz1caq
 type: feat
 title: 状态栏 Magpie 账号胶囊：纯数值轮播、悬停气泡与点击额度详情卡片
-status: active
+status: done
 branch: feat/261229-uz1caq-magpie-badge-popover
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -103,3 +103,5 @@ updated: 2026-12-29
 - [x] `node --test scripts/test-magpie-*.mjs` 全部通过（80/80，含新增 badgeSlidesOf/短名/重置时间/边界用例）；`npm run build:client` 成功并重建 `client/client.js`。
 - [x] 未修改 `lib/` 后端接口/字段、未改 `entry.tsx`、未引入新依赖；工作区无 tmp/ 临时文件入库。
 - [ ] 实时 DSH 桌面窗口里的最终真实验收（真实账号/插件数据、宿主真实状态栏与 composer 容器、深色主题、真实上下文圆环旁的位置观感）由 lead 合并前后完成。
+
+发布：0.0.20

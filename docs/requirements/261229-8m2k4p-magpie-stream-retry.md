@@ -2,10 +2,10 @@
 id: 261229-8m2k4p
 type: fix
 title: Magpie 请求由 cuckoo 自控重试：每账号 5 次重试后切换账号（含流式中途 terminated）
-status: active
+status: done
 branch: fix/261229-8m2k4p-magpie-stream-retry
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -155,3 +155,5 @@ updated: 2026-12-29
 - 2026-12-29：新增 `lib/magpie/stream-retry.js`、`lib/magpie/fetch-error.js`；重写 `lib/magpie/generate.js` 的请求循环（每账号 6 次尝试、换号、mid-stream DSH 重跑、加载器错误不换号、5xx/429/402/4xx/context/abort 分类）；`lib/magpie/loader-host.js` / `lib/magpie/host.js` 结构化回传 fetch 异常；`lib/provider.js` 动态 policy；`lib/magpie/retry.js` 精简为加载器分类与就绪等待。
 - 测试：`scripts/test-magpie-loader-retry.mjs` 适配新语义；新增 `scripts/test-magpie-stream-retry.mjs`；全量 `node --test scripts/test-magpie-*.mjs` 通过（48 项：loader-retry 14 + stream-retry 18 + account-import 14 + usage-normalize 1 + quota-rotation 1）。
 - 关键取舍：mid-stream 仍借 DSH `llm-retry` 整步重跑，但预算/切号完全由 cuckoo 链状态控制；DSH `maxRetries` 只是「账号数×6−1」安全上限，`retryableCodes` 仅 `MAGPIE_STREAM_RETRY`；因此不会和 cuckoo 的 5 次/账号预算叠加成 5×5。
+
+发布：0.0.20

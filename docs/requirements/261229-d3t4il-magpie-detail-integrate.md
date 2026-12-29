@@ -2,10 +2,10 @@
 id: 261229-d3t4il
 type: feat
 title: 服务商详情弹窗接入账号/模型/高级设置页签与用量折叠
-status: active
+status: done
 branch: feat/261229-d3t4il-magpie-detail-integrate
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -140,3 +140,5 @@ updated: 2026-12-29
 - 构建：`npm run build:client` 成功，`client/client.js` 约 4.5MB 已更新。
 - 测试：`node --test scripts/test-magpie-*.mjs` 109/109 通过。
 - 离线 harness（`tmp/detail-harness/`，不提交）：用与 `entry.tsx` 相同的样式顺序与 `Theme` 挂载真实 `MagpieView`，`fetch` 用虚构 provider（含 usage/checkin/options 与无 usage 的 provider）返回真实形状数据；headless Chrome 跑通 39 项断言（页签/固定布局/环与 Tooltip/折叠/展开/模型筛选/高级设置/键盘/Escape/无用量 provider），浅色与深色、1100 与 700 宽均 39/39；100 账号压力脚本 6/6（锚点、切页滚动保留）。仅离线验证，未对真实账号执行任何操作。
+
+发布：0.0.20

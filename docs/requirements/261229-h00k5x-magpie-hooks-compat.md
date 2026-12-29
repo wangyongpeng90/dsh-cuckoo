@@ -2,10 +2,10 @@
 id: 261229-h00k5x
 type: feat
 title: Magpie 插件通用高级 hook / 协议兼容（auth.action / calls / import / 后台续期 / 高级字段 / options）
-status: active
+status: done
 branch: feat/261229-h00k5x-magpie-hooks-compat
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -133,3 +133,5 @@ updated: 2026-12-29
 - [x] `node --check` 改动 JS 通过；`npm run build:client` 成功并提交 `client/client.js`；`node --test scripts/test-magpie-*.mjs` 全部通过（111 个，含新增 3 个文件）。
 - [x] 未 push、未合并 dev、未改主 worktree / 运行中 DSH / `~/.dsh` 数据。
 - [ ] 合并后由 lead 在运行中 DSH 验收：真实插件（含带 `auth.action` 的插件如已安装的 Raccoon 每日积分按钮）的用量卡按钮、选项确认/分组、从文件导入、后台续期与 `action_required` 签到。
+
+发布：0.0.20

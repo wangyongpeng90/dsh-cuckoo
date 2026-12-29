@@ -2,10 +2,10 @@
 id: 261229-w76ibp
 type: feat
 title: Magpie 插件与 provider 展示名对齐官方（WorkBuddy 国际版等内置订阅中文名）
-status: active
+status: done
 branch: feat/261229-w76ibp-provider-display-name
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 > **后续变更（2026-12-29，见 `docs/requirements/261229-n4m7wq-remove-display-name.md`）：** 用户明确要求移除这类 provider 展示名硬映射（「不需要这些映射了 这并不好」）。本档案记录的 19 条 `OFFICIAL_SUBSCRIPTION_NAMES` 内置订阅表已删除，`displayName` 改为直接使用插件 `config.provider[id].name`、没有 `name` 时回退 `id`；不再按 provider id 查表或按 locale 翻译。下文保留原始实现与复核记录作为历史依据。
@@ -88,3 +88,5 @@ updated: 2026-12-29
 - `account-export.js`：导出文件的 `providerName` 用 `displayName`，导入校验回退 `providerDisplayName`；
 - `MagpieView.tsx`：`providerLabel(p) = displayName || name || id`，已安装列表/市场/登录引导/详情/导入确认/导出勾选/账号选择统一使用；`displayNameOf(pkg)` 优先市场条目的插件名（插件名不是 provider 名，合理）。
 - 未发现 `name` 与 `displayName` 混用导致 DSH 路由/provider id 被改名的问题。
+
+发布：0.0.20

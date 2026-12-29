@@ -2,10 +2,10 @@
 id: 261229-yns4r6
 type: feat
 title: Magpie 插件详情账号额度区紧凑化
-status: active
+status: done
 branch: feat/261229-yns4r6-magpie-usage-compact
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## 背景
@@ -95,3 +95,5 @@ updated: 2026-12-29
 - 真实桌面 DSH 窗口内的最终视觉（字体回退、宿主 `color-scheme` 切换、实际弹窗滚动）尚未在本分支直接验收；隔离渲染使用的是同一份 `cuckoo` 主题 CSS 与 `cuckoo.css`，但宿主外层布局与真实数据仍需合并后确认。
 - `accountUsageMeta` 在头行 `HStack` 里以 `margin-inline-start: auto` 靠右，窄宽度会折到下一行（620px 时账号块 157px 高），属于预期降级；如后续要求更紧凑可改为 `maxLines={1}` 截断 + `title`，但会隐藏部分余额/有效期文本，本任务未采用。
 - 窗口名 `overflow-wrap: anywhere` 允许极窄列内折行，避免长名称撑破网格；正常宽度（≥ 760px）下名称均单行显示。
+
+发布：0.0.20

@@ -418,7 +418,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       const before = new Set(((status && status.installed) || []).map((x: any) => x.name));
       const out = await post('/cuckoo/magpie/install', { spec: value });
       if (!out.ok) { setError(out.error || '安装失败'); return { ok: false }; }
-      setNotice('已安装 ' + value);
+      setNotice(out.installSource === 'dist'
+        ? ('已从社区 dist 分支安装 ' + value + (out.version ? ' v' + out.version : '') + '（npm 上尚未发布）')
+        : ('已安装 ' + value + (out.version ? ' v' + out.version : '')));
       if (value === spec.trim()) setSpec('');
       await refreshStatus(); await loadMarket();
       // 装好就自动切到「已安装」并开始账号引导（等状态刷新后再判断有哪些 provider / 登录方式）
@@ -1557,8 +1559,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   <Text type="supporting" color="secondary">{'来源：' + sourceLabel(detail.data.source) + (detail.data.installed ? ' · 已安装' : '')}</Text>
                 ) : null}
                 {detail.data.description ? <Text>{detail.data.description}</Text> : null}
+                {detail.data.installNote ? (
+                  <Banner
+                    status={detail.data.installable === false ? 'error' : 'info'}
+                    title={detail.data.installable === false ? '这个插件当前不可安装' : '安装说明'}
+                    description={detail.data.installNote}
+                  />
+                ) : null}
                 <VStack gap={1}>
                   <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">版本</Text><Text>{detail.data.version || '—'}</Text></HStack>
+                  {detail.data.installSource === 'dist' ? <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">安装来源</Text><Text>社区 dist 分支（npm 上尚未发布）</Text></HStack> : null}
                   <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">许可证</Text><Text>{detail.data.license || '—'}</Text></HStack>
                   {detail.data.updated ? <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">更新于</Text><Text>{new Date(detail.data.updated).toLocaleDateString()}</Text></HStack> : null}
                   {detail.data.weekly ? <HStack gap={2} vAlign="center"><Text type="supporting" color="secondary">周下载</Text><Text>{formatCount(detail.data.weekly)}</Text></HStack> : null}

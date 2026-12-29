@@ -99888,7 +99888,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         setError(out.error || "\u5B89\u88C5\u5931\u8D25");
         return { ok: false };
       }
-      setNotice("\u5DF2\u5B89\u88C5 " + value);
+      setNotice(out.installSource === "dist" ? "\u5DF2\u4ECE\u793E\u533A dist \u5206\u652F\u5B89\u88C5 " + value + (out.version ? " v" + out.version : "") + "\uFF08npm \u4E0A\u5C1A\u672A\u53D1\u5E03\uFF09" : "\u5DF2\u5B89\u88C5 " + value + (out.version ? " v" + out.version : ""));
       if (value === spec.trim()) setSpec("");
       await refreshStatus();
       await loadMarket();
@@ -101084,11 +101084,23 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         detail.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BFB\u53D6\u4E2D\u2026" }) : detail.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u63D2\u4EF6\u4FE1\u606F\u5931\u8D25", description: detail.error }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
           detail.data.source ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u6E90\uFF1A" + sourceLabel(detail.data.source) + (detail.data.installed ? " \xB7 \u5DF2\u5B89\u88C5" : "") }) : null,
           detail.data.description ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: detail.data.description }) : null,
+          detail.data.installNote ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+            Banner,
+            {
+              status: detail.data.installable === false ? "error" : "info",
+              title: detail.data.installable === false ? "\u8FD9\u4E2A\u63D2\u4EF6\u5F53\u524D\u4E0D\u53EF\u5B89\u88C5" : "\u5B89\u88C5\u8BF4\u660E",
+              description: detail.data.installNote
+            }
+          ) : null,
           /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7248\u672C" }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: detail.data.version || "\u2014" })
             ] }),
+            detail.data.installSource === "dist" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5B89\u88C5\u6765\u6E90" }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u793E\u533A dist \u5206\u652F\uFF08npm \u4E0A\u5C1A\u672A\u53D1\u5E03\uFF09" })
+            ] }) : null,
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BB8\u53EF\u8BC1" }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: detail.data.license || "\u2014" })
@@ -102102,6 +102114,29 @@ function CuckooPage() {
 
 // src/client/MagpieAccountBadge.tsx
 var HostReact = __toESM(require("react"), 1);
+
+// lib/magpie/badge-quota.js
+function windowRatio(w) {
+  if (!w || typeof w !== "object") return -1;
+  const used = Number(w.used);
+  if (Number.isFinite(used)) return Math.max(0, Math.min(100, used));
+  const limit = Number(w.limit);
+  const amount = Number(w.amount != null ? w.amount : NaN);
+  if (Number.isFinite(limit) && limit > 0 && Number.isFinite(amount)) return Math.max(0, Math.min(100, amount / limit * 100));
+  return -1;
+}
+function pickMainWindow(usage) {
+  const wins = (usage && Array.isArray(usage.windows) ? usage.windows : []).filter((w) => w && typeof w === "object");
+  if (!wins.length) return null;
+  const hard = wins.filter((w) => w.aside !== true && w.credits !== true);
+  const pool = hard.length ? hard : wins.filter((w) => w.aside === true);
+  const cands = pool.length ? pool : wins;
+  const withBalance = cands.filter((w) => w.balance != null && Number(w.limit) <= 0);
+  const from = withBalance.length ? withBalance : cands;
+  return from.slice().sort((a, b) => windowRatio(b) - windowRatio(a))[0];
+}
+
+// src/client/MagpieAccountBadge.tsx
 var h = HostReact.createElement;
 var ROTATE_MS = 4e3;
 var TICKER_MAX_WIDTH = "20em";
@@ -102179,8 +102214,9 @@ function shortWindowName(name2) {
 function slidesOf(usage) {
   const wins = usage && Array.isArray(usage.windows) ? usage.windows.filter((w) => w && typeof w === "object") : [];
   if (!wins.length) return [];
-  const primary = wins.find((w) => /token/i.test(String(w.name || ""))) || wins.find((w) => w.aside) || wins[0];
-  const ordered = [primary].concat(wins.filter((w) => w !== primary));
+  const primary = pickMainWindow(usage) || wins[0];
+  const rest = wins.filter((w) => w !== primary).slice().sort((a, b) => windowRatio(b) - windowRatio(a));
+  const ordered = [primary].concat(rest);
   return ordered.map((w, i) => {
     const fullName = String(w.name || "").trim() || "\u989D\u5EA6";
     const name2 = shortWindowName(fullName);

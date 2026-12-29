@@ -1,6 +1,9 @@
 /** 输入框下方状态栏里的 magpie 账号胶囊：当前账号 + 额度窗口轮播 + 状态（挂在 conversation.composer.dock 插槽）。 */
 // 多窗口轮播见 docs/requirements/261229-q5sjmh-magpie-badge-ticker.md：账号名/状态点/状态文字常显，只有额度窗口区域定时切换。
 import * as HostReact from 'host-react';
+// 选主窗口 / 百分比 / 余额兜底的纯逻辑放在 lib/magpie/badge-quota.js：不依赖插件名或窗口名，
+// 也能被 node --test 直接覆盖（见 docs/requirements/261229-bpunyo-magpie-install-404.md）。
+import { pickMainWindow, windowRatio } from '../../lib/magpie/badge-quota.js';
 
 const h = HostReact.createElement;
 
@@ -92,13 +95,15 @@ function shortWindowName(name: string) {
   return raw;
 }
 
-// 把 usage.windows 整理成轮播项：保留旧版主窗口优先级（token → aside → 第一个）作为第 0 项，
-// 首次渲染与旧胶囊一致，之后依次轮播其余窗口；0 个窗口返回空数组（维持只显示状态文字的旧行为）。
+// 把 usage.windows 整理成轮播项：第 0 项是主窗口，用 badge-quota 的通用规则选出（aside/credits 不参与限额；
+// 余额型优先、已用比例最高优先；不按插件名或窗口名特判），其余窗口按已用比例从高到低轮播，消耗最多的最先看到；
+// 0 个窗口返回空数组（维持只显示状态文字的旧行为）。
 function slidesOf(usage: any) {
   const wins: any[] = usage && Array.isArray(usage.windows) ? usage.windows.filter((w: any) => w && typeof w === 'object') : [];
   if (!wins.length) return [];
-  const primary = wins.find((w) => /token/i.test(String(w.name || ''))) || wins.find((w) => w.aside) || wins[0];
-  const ordered = [primary].concat(wins.filter((w) => w !== primary));
+  const primary = pickMainWindow(usage) || wins[0];
+  const rest = wins.filter((w) => w !== primary).slice().sort((a, b) => windowRatio(b) - windowRatio(a));
+  const ordered = [primary].concat(rest);
   return ordered.map((w, i) => {
     const fullName = String(w.name || '').trim() || '额度';
     const name = shortWindowName(fullName);

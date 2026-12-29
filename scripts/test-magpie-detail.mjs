@@ -9,7 +9,7 @@ import {
   detailTabSummary,
   filterModels,
   mainWindowAmountText,
-  nextUsageReset,
+  usageResetSchedule,
   optionView,
   readHideUsage,
   ringAriaLabel,
@@ -188,15 +188,34 @@ const NOW = Date.parse('2026-12-29T08:00:00.000Z');
     { name: 'Other', resetsAt: 'invalid', resetSecs: -1 },
   ] };
   const rows = tipWindowRows(usage, at + 60000, at);
-  const first = nextUsageReset(rows, at + 60000);
+  const first = usageResetSchedule(rows, at + 60000);
   assert.equal(first.at, at + 3600_000);
-  assert.equal(first.label, '12-30 09:00');
-  assert.match(first.title, /Custom、Shared/);
+  assert.equal(first.label, '59 分钟 / 2 天');
+  assert.equal(first.groups[0].stamp, '2026-12-30 09:00');
+  assert.equal(first.groups[0].names, 'Custom、Shared');
   assert.equal(rows[2].reset, '59 分钟后重置');
-  assert.equal(nextUsageReset(rows, first.at).label, '2027-01-01 07:05');
-  assert.equal(nextUsageReset(rows, later.getTime()), null);
-  assert.equal(nextUsageReset(tipWindowRows({ until: later.toISOString(), windows: [{ used: 25 }] }, at), at), null);
-  assert.equal(nextUsageReset([], at), null);
+  assert.equal(usageResetSchedule(rows, first.at).label, '2 天');
+  assert.equal(usageResetSchedule(rows, first.at).groups[0].stamp, '2027-01-01 07:05');
+  assert.equal(usageResetSchedule(rows, later.getTime()), null);
+  assert.equal(usageResetSchedule(tipWindowRows({ until: later.toISOString(), windows: [{ used: 25 }] }, at), at), null);
+  assert.equal(usageResetSchedule([], at), null);
+}
+
+// 261229-c72akp。相对标签相同时不重复挤占账号行，提示仍逐一说明重置时间与对应窗口。
+{
+  const scheduleFor = (...seconds) => usageResetSchedule(tipWindowRows({
+    windows: seconds.map((resetSecs, i) => ({ name: 'Pool ' + i, resetSecs })),
+  }, NOW), NOW);
+  const mixed = scheduleFor(48 * 3600, 12 * 3600, 48 * 3600, 50 * 3600);
+  assert.equal(mixed.label, '12 小时 / 2 天');
+  assert.equal(mixed.groups.length, 3);
+  assert.equal(mixed.groups[1].names, 'Pool 0、Pool 2');
+  assert.equal(mixed.groups[2].names, 'Pool 3');
+  assert.notEqual(mixed.groups[1].stamp, mixed.groups[2].stamp);
+  assert.equal(scheduleFor(1, 3600, 86400).label, '1 分钟 / 1 小时 / 1 天');
+  assert.equal(scheduleFor(86400, 86400).label, '1 天');
+  assert.equal(scheduleFor(3599, 86399).label, '1 小时 / 1 天');
+  assert.equal(scheduleFor(60, 3600, 7200, 86400, 172800).label, '1 分钟 / 1 小时 +3');
 }
 
 // 6. 模型筛选、只选可用与页签计数

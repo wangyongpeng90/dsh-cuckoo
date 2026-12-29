@@ -65,7 +65,7 @@ function message(error: unknown) {
 }
 
 /**
- * magpie 订阅插件的登录方式/提示文案是插件自带的英文（插件没有给中文 labels）。
+ * magpie 订阅插件的登录方式/提示文案多为插件自带的英文（部分插件在 auth.methods[].labels 里给中文，优先用）；
  * 这里按常见句式做一层中文展示：认识的句式翻译，不认识的保留原文，避免乱翻。
  */
 function zhText(text: any): string {
@@ -88,6 +88,9 @@ function zhText(text: any): string {
 }
 
 function methodLabel(method: any) {
+  // 插件 auth.methods[].labels（magpie 约定）里若给了中文标签，中文界面优先用它；否则走下方英文句式翻译。
+  const zh = method && method.labels && (method.labels.zh || method.labels['zh-CN']);
+  if (typeof zh === 'string' && zh.trim()) return zh.trim();
   const raw = method.label || (method.type === 'api' ? 'API Key' : 'OAuth 登录');
   const s = String(raw).trim();
   // 插件自带的英文登录方式标签 → 中文

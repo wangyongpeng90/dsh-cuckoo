@@ -100361,6 +100361,8 @@ function zhText(text) {
   return s;
 }
 function methodLabel(method) {
+  const zh = method && method.labels && (method.labels.zh || method.labels["zh-CN"]);
+  if (typeof zh === "string" && zh.trim()) return zh.trim();
   const raw = method.label || (method.type === "api" ? "API Key" : "OAuth \u767B\u5F55");
   const s = String(raw).trim();
   const rules = [

@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { pickMainWindow, windowRatio, pctOf, badgeQuotaOf } from "../lib/magpie/badge-quota.js";
+import { pickMainWindow, windowRatio, pctOf, badgeQuotaOf, badgeSlidesOf, shortWindowName, resetInText } from "../lib/magpie/badge-quota.js";
 import { normalizeUsage } from "../lib/magpie/usage.js";
 import { MagpieService } from "../lib/magpie/service.js";
 
@@ -61,6 +61,58 @@ test("badge-quota：窗口缺 limit 时用 used 显示、不算百分比；未�
   assert.equal(pickMainWindow({ windows: "nope" }), null);
   assert.equal(pickMainWindow({}), null);
   assert.equal(badgeQuotaOf({ windows: [null, 42, { name: "ok", used: 1 }] }).text.length > 0, true);
+});
+
+test("badge-quota：badgeSlidesOf 主窗口在前、其余按已用比例降序，只给数值与短名", () => {
+  const usage = {
+    windows: [
+      { name: "Credits", used: 40, display: "40 / 100", amount: 40, limit: 100, resetsAt: "2026-12-29T12:00:00Z" },
+      { name: "Extra credits", used: 80, display: "412.49 / 525", amount: 412.49, limit: 525, aside: true },
+      { name: "Total credits", used: 60, display: "512.49 / 594", amount: 512.49, limit: 594, aside: true },
+      { name: "deepseek-v4.1-flash tokens (est.)", used: 62.4, display: "31.2M / ~50M", amount: 31.2e6, limit: 50e6, aside: true },
+      { name: "Prepaid credits", balance: 12.5, display: "12.5 credits" },
+    ],
+  };
+  const slides = badgeSlidesOf(usage);
+  // 主窗口：阻塞窗口里已用最高 → Credits；其余按 windowRatio（优先 used）降序：Extra 80 → deepseek 62.4 → Total 60；Prepaid 无比例 ratio=-1 排最后
+  assert.deepEqual(slides.map((s) => s.fullName), ["Credits", "Extra credits", "deepseek-v4.1-flash tokens (est.)", "Total credits", "Prepaid credits"]);
+  assert.deepEqual(slides.map((s) => s.name), ["积分", "额外积分", "deepseek 估算", "总积分", "预付费积分"]);
+  // 胶囊轮播只显示数值 + 百分比（不带窗口名）
+  assert.equal(slides[0].value, "40 / 100 · 40%");
+  assert.equal(slides[1].value, "412.49 / 525 · 79%");
+  assert.equal(slides[2].value, "31.2M / ~50M · 62%");
+  assert.equal(slides[4].value, "12.5 credits");
+  assert.equal(slides[1].fullTip, "Extra credits  412.49 / 525 · 79%");
+  assert.equal(slides[0].ratio, 40);
+  assert.equal(slides[4].ratio, -1);
+  assert.equal(typeof slides[0].resetText, "string");
+  assert.equal(badgeSlidesOf(null).length, 0);
+  assert.equal(badgeSlidesOf({ windows: "nope" }).length, 0);
+});
+
+test("badge-quota：边界窗口的数值/百分比回退与短名规则", () => {
+  // 被拒 token 窗口：used=100、display 为空、无 amount/limit → 只显示 100%，不能算成 0 / ?
+  const refused = badgeSlidesOf({ windows: [{ name: "deepseek-v4.1-flash tokens", used: 100, display: "" }] })[0];
+  assert.equal(refused.value, "100%");
+  assert.equal(refused.valueText, "");
+  assert.equal(refused.pct, "100%");
+  assert.equal(refused.name, "deepseek token");
+  // 无 display 的计数窗口回退到 amount / limit（大数缩写）
+  const counted = badgeSlidesOf({ windows: [{ name: "Credits", used: 0, amount: 31.2e6, limit: 50e6 }] })[0];
+  assert.equal(counted.value, "31.2M / 50M · 62%");
+  // 未知窗口名原样显示，不依赖插件名
+  assert.equal(shortWindowName("My special window"), "My special window");
+  assert.equal(shortWindowName("kimi-k3.2-flash tokens (est.)"), "kimi 估算");
+  assert.equal(shortWindowName("Free model tokens"), "免费模型 token");
+  assert.equal(shortWindowName(""), "额度");
+  // 重置时间文案：不出现「0 分钟后重置」
+  const now = Date.parse("2026-12-29T10:00:00Z");
+  assert.equal(resetInText("2026-12-29T09:59:30Z", now), "即将重置");
+  assert.equal(resetInText("2026-12-29T10:00:20Z", now), "1 分钟后重置");
+  assert.equal(resetInText("2026-12-29T11:20:00Z", now), "2 小时后重置");
+  assert.equal(resetInText("2027-01-01T10:00:00Z", now), "3 天后重置");
+  assert.equal(resetInText("", now), "");
+  assert.equal(resetInText("bad", now), "");
 });
 
 test("normalizeUsage：保留 kind / startsAt / actions，未知字段与缺失字段不报错", () => {

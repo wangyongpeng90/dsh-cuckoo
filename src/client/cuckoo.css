@@ -542,13 +542,36 @@
   border-radius: var(--radius-element);
 }
 
-/* 输入框下方状态栏里的 magpie 账号胶囊：排在宿主自带的上下文占比圆环后面（order 大于圆环默认的 0），hover 时给一点浅底 */
+/* 输入框下方状态栏里的 magpie 账号胶囊：排在宿主自带的上下文占比圆环后面（order 大于圆环默认的 0）。
+   宿主 composerSeat 带 will-change: transform（为 position:fixed 后代建包含块），所以胶囊自身不能再带 transform/contain，
+   否则气泡与详情卡片（portal 到 body）的 fixed 定位会错位。hover / 展开 / 键盘聚焦的浅底与焦点环在这里给。 */
 .cuckoo-account-pill {
   order: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
-.cuckoo-account-pill:hover {
+.cuckoo-account-pill:hover,
+.cuckoo-account-pill[aria-expanded="true"] {
   background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-secondary);
+}
+
+.cuckoo-account-pill:focus-visible {
+  outline: 2px solid var(--dsw-alias-border-selected, currentColor);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuckoo-account-pill {
+    transition-duration: 1ms;
+  }
 }
 
 /*

@@ -1,10 +1,12 @@
-// 加载器生命周期错误重试回归测试（见 docs/requirements/261229-k7m2qx-magpie-loader-stopped.md）：
-// - 分类：只重试我们插件自身的加载器生命周期错误，不误伤上游/429/上下文超限/取消；
+// 加载器生命周期错误 / 等待新代就绪回归测试（见 docs/requirements/261229-k7m2qx-magpie-loader-stopped.md、
+// docs/requirements/261229-8m2k4p-magpie-stream-retry.md）：
+// - 分类：只把加载器生命周期错误识别为 loader；取消/上下文超限/普通上游错误不误判；
 // - 打标：tag 后的 code/failure 快照满足 DSH normalizeLlmFailure 契约，providerRetryPolicy 只给 Magpie 路由；
 // - 等待：轮询新一代 service（过滤 null/disposed 旧代/ready=false/route 暂缺/host 不可用），有上限、可取消；
-// - 集成：流式中途失败打码、不进入 13 账号耗尽；等待新代后重跑成功并记账；5 次重试耗尽后按原错误失败。
+// - 集成：加载器错误在 cuckoo 侧最多 6 次尝试后终止（不换号、不耗尽 13 账号）；流式中途加载器错误交 DSH 整步重跑；
+//   429/上下文超限/普通异常 failover 与记账保持既有语义。
 // 不启动真实加载器子进程、不访问网络；用临时 DSH_CUCKOO_DATA 隔离 serving/ledger 等落盘。
-import { test, after } from "node:test";
+import { test, after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -16,17 +18,28 @@ after(() => { fs.rmSync(tmpData, { recursive: true, force: true }); });
 
 const {
   MAGPIE_LOADER_RETRY_CODE,
-  MAGPIE_RETRY_MAX,
-  MAGPIE_RETRY_POLICY,
   isLoaderLifecycleError,
   tagLoaderLifecycleError,
   isMagpieServiceReady,
   waitForMagpieReady,
   notReadyError,
 } = await import("../lib/magpie/retry.js");
+const {
+  MAGPIE_RETRY_MAX,
+  MAGPIE_ATTEMPTS_PER_ACCOUNT,
+  MAGPIE_STREAM_RETRY_CODE,
+  magpieRetryPolicyFor,
+  tagStreamRetryError,
+  internalRetryDelayMs,
+  resetStreamRetryChains,
+  streamRetryChainCount,
+} = await import("../lib/magpie/stream-retry.js");
 const { magpieGenerate } = await import("../lib/magpie/generate.js");
 const { MagpieService } = await import("../lib/magpie/service.js");
 const { adapterInstance } = await import("../lib/provider.js");
+const { setMagpieSnapshot } = await import("../lib/magpie/state.js");
+
+beforeEach(() => { resetStreamRetryChains(); });
 
 const LOADER_MESSAGES = [
   "magpie 插件加载器已停止",
@@ -110,15 +123,16 @@ test("分类：只把加载器生命周期错误标为可重试，并排除上�
   assert.equal(overflow.failure, undefined);
 });
 
-test("DSH 失败码保留：tagged 错误的 code/failure 快照满足 normalizeLlmFailure 契约", () => {
+test("DSH 失败码保留：stream-retry 与 loader 终态错误的 code/failure 快照满足 normalizeLlmFailure 契约", () => {
   // 未打标的普通 Error 会被 DSH 归一成 UNKNOWN，providerRetryPolicy 不会重试。
-  assert.deepEqual(normalizeLikeDsh(new Error("magpie 插件加载器已停止")), { message: "magpie 插件加载器已停止", code: "UNKNOWN" });
-  const error = tagLoaderLifecycleError(new Error("magpie 插件加载器已停止"));
-  assert.deepEqual(normalizeLikeDsh(error), { message: "magpie 插件加载器已停止", code: MAGPIE_LOADER_RETRY_CODE });
+  assert.deepEqual(normalizeLikeDsh(new Error("terminated")), { message: "terminated", code: "UNKNOWN" });
+  const retry = tagStreamRetryError(new Error("terminated"));
+  assert.deepEqual(normalizeLikeDsh(retry), { message: "terminated", code: MAGPIE_STREAM_RETRY_CODE });
+  const loader = tagLoaderLifecycleError(new Error("magpie 插件加载器已停止"));
+  assert.deepEqual(normalizeLikeDsh(loader), { message: "magpie 插件加载器已停止", code: MAGPIE_LOADER_RETRY_CODE });
 });
 
 // 镜像 DSH 0.4.0-rc.1 dsh-llm-retry 的 localDelay / retryPolicyKey：直接读顶层扁平退避字段。
-// 如果 MAGPIE_RETRY_POLICY 误写成配置形状（backoff 嵌套），这里会得到 NaN，与 DSH 运行时一致。
 function dshLocalDelay(policy, retry, random) {
   const exponent = Math.min(retry - 1, 1024);
   const exponential = Math.min(policy.initialDelayMs * 2 ** exponent, policy.maxDelayMs);
@@ -133,50 +147,56 @@ function dshRetryPolicyKey(policy) {
   ]);
 }
 
-test("重试策略：ResolvedRetryPolicy 扁平形状、normal mode、最多 5 次、只重试专属 code、退避有限", () => {
-  const policy = MAGPIE_RETRY_POLICY;
-  assert.equal(policy.mode, "normal");
-  assert.equal(policy.maxRetries, 5);
+test("重试策略：ResolvedRetryPolicy 扁平形状、仅 MAGPIE_STREAM_RETRY 可重试、maxRetries 覆盖账号×6−1", () => {
+  const single = magpieRetryPolicyFor({ accounts: ["a"] });
+  assert.equal(single.mode, "normal");
+  assert.equal(single.maxRetries, 5, "单账号：初始 1 + 5 次重试 = 6 次尝试");
   assert.equal(MAGPIE_RETRY_MAX, 5);
-  assert.deepEqual([...policy.retryableCodes], [MAGPIE_LOADER_RETRY_CODE]);
-  assert.ok(policy.retryableCodes.every((code) => typeof code === "string" && code.length > 0));
-  assert.equal(new Set(policy.retryableCodes).size, policy.retryableCodes.length);
-  // DSH 把 providerRetryPolicy() 返回值直接当 ResolvedRetryPolicy 用，不做 resolve：
-  // 退避字段必须在顶层且为有限数，不能是配置形态的 backoff 嵌套。
-  for (const key of ["initialDelayMs", "maxDelayMs", "jitterRatio"]) {
-    assert.equal(typeof policy[key], "number", key + " 应在顶层");
-    assert.ok(Number.isFinite(policy[key]), key + " 必须是有限数");
+  assert.equal(MAGPIE_ATTEMPTS_PER_ACCOUNT, 6);
+  // DSH providerRetryPolicy 唯一可重试 code；加载器终态 code / 上下文超限 / 默认 code 都不在其中
+  assert.deepEqual([...single.retryableCodes], [MAGPIE_STREAM_RETRY_CODE]);
+  for (const code of [MAGPIE_LOADER_RETRY_CODE, "CONTEXT_WINDOW_EXCEEDED", "RATE_LIMIT", "SERVER", "TIMEOUT", "TRANSPORT", "EMPTY_RESPONSE", "INVALID_TOOL_ARGUMENTS"]) {
+    assert.equal(single.retryableCodes.includes(code), false, code);
   }
-  assert.ok(policy.initialDelayMs > 0 && policy.initialDelayMs <= policy.maxDelayMs);
-  assert.ok(policy.maxDelayMs > 0);
-  assert.ok(policy.jitterRatio >= 0 && policy.jitterRatio <= 1);
-  assert.equal("backoff" in policy, false, "ResolvedRetryPolicy 是扁平形状，不能带 backoff 配置嵌套");
-  assert.deepEqual(Object.keys(policy).sort(), ["initialDelayMs", "jitterRatio", "maxDelayMs", "maxRetries", "mode", "retryableCodes"].sort());
-  // 与 DSH localDelay 同公式：retry=1 约 900–1100ms；retry>=3 封顶 4000ms 内，全部有限正数（不会退化成 NaN）。
-  for (let retry = 1; retry <= policy.maxRetries; retry += 1) {
+  // 多账号路由：DSH 安全上限 = 账号数 × 6 - 1（最坏每账号 6 次都流式中途失败）
+  assert.equal(magpieRetryPolicyFor({ accounts: ["a", "b"] }).maxRetries, 11);
+  assert.equal(magpieRetryPolicyFor({ accounts: Array.from({ length: 13 }, (_, i) => "a" + i) }).maxRetries, 77);
+  assert.equal(magpieRetryPolicyFor(null).maxRetries, 5, "route 暂缺时退回单账号上限");
+  // DSH 把 providerRetryPolicy() 返回值直接当 ResolvedRetryPolicy 用，不做 resolve：退避字段必须在顶层且有限。
+  for (const key of ["initialDelayMs", "maxDelayMs", "jitterRatio"]) {
+    assert.equal(typeof single[key], "number", key + " 应在顶层");
+    assert.ok(Number.isFinite(single[key]), key + " 必须是有限数");
+  }
+  assert.ok(single.initialDelayMs > 0 && single.initialDelayMs <= single.maxDelayMs);
+  assert.ok(single.maxDelayMs > 0);
+  assert.ok(single.jitterRatio >= 0 && single.jitterRatio <= 1);
+  assert.equal("backoff" in single, false, "ResolvedRetryPolicy 是扁平形状，不能带 backoff 配置嵌套");
+  assert.deepEqual(Object.keys(single).sort(), ["initialDelayMs", "jitterRatio", "maxDelayMs", "maxRetries", "mode", "retryableCodes"].sort());
+  for (let retry = 1; retry <= single.maxRetries; retry += 1) {
     for (const random of [0, 0.5, 1]) {
-      const delay = dshLocalDelay(policy, retry, () => random);
-      assert.ok(Number.isFinite(delay) && delay > 0, "retry " + retry + " random " + random + " -> " + delay);
-      assert.ok(delay <= policy.maxDelayMs, "retry " + retry + " random " + random + " -> " + delay);
+      const delay = dshLocalDelay(single, retry, () => random);
+      assert.ok(Number.isFinite(delay) && delay > 0 && delay <= single.maxDelayMs, "retry " + retry + " random " + random + " -> " + delay);
     }
   }
-  assert.ok(dshLocalDelay(policy, 1, () => 0) >= 900 && dshLocalDelay(policy, 1, () => 0) <= 1100, "retry 1 应落在 900–1100ms");
-  assert.ok(dshLocalDelay(policy, 1, () => 1) >= 900 && dshLocalDelay(policy, 1, () => 1) <= 1100, "retry 1 应落在 900–1100ms");
-  assert.equal(dshLocalDelay(policy, 3, () => 0), 3600);
-  assert.equal(dshLocalDelay(policy, 3, () => 0.5), 4000);
-  assert.equal(dshLocalDelay(policy, 3, () => 1), 4000);
-  assert.equal(dshLocalDelay(policy, 5, () => 0.5), 4000);
-  // retryPolicyKey 也读扁平字段：不能出现 undefined（否则投影键/重试计数键不稳定）
-  const policyKey = dshRetryPolicyKey(policy);
+  assert.ok(dshLocalDelay(single, 1, () => 0) >= 900 && dshLocalDelay(single, 1, () => 0) <= 1100);
+  assert.ok(dshLocalDelay(single, 1, () => 1) >= 900 && dshLocalDelay(single, 1, () => 1) <= 1100);
+  assert.equal(dshLocalDelay(single, 3, () => 0), 3600);
+  assert.equal(dshLocalDelay(single, 3, () => 0.5), 4000);
+  const policyKey = dshRetryPolicyKey(single);
   assert.equal(policyKey.includes("undefined"), false, policyKey);
-  assert.equal(dshRetryPolicyKey({ ...policy, retryableCodes: [...policy.retryableCodes].reverse() }), policyKey, "retryableCodes 顺序不影响策略键");
-  // DSH 默认可重试 code 不能混进来：上游限流/5xx/传输错误/空响应等不走我们的 provider 重试
-  for (const code of ["RATE_LIMIT", "SERVER", "TIMEOUT", "TRANSPORT", "EMPTY_RESPONSE", "INVALID_TOOL_ARGUMENTS", "CONTEXT_WINDOW_EXCEEDED"]) {
-    assert.equal(policy.retryableCodes.includes(code), false, code);
-  }
-  // adapterInstance 只给 Magpie 路由返回策略；其他路由仍返回 undefined（DSH 默认策略）
+  // adapterInstance 只给 Magpie 路由返回策略，并按 route.accounts 计算上限；其他路由仍 undefined。
   const adapter = adapterInstance({});
-  assert.equal(adapter.providerRetryPolicy("cuckoo-magpie-demo"), MAGPIE_RETRY_POLICY);
+  const routeId = "cuckoo-magpie-many";
+  try {
+    setMagpieSnapshot({ providers: {}, routes: { [routeId]: { accounts: Array.from({ length: 13 }, (_, i) => "a" + i) } } });
+    const policy = adapter.providerRetryPolicy(routeId);
+    assert.equal(policy.maxRetries, 77);
+    assert.equal(policy.mode, "normal");
+    assert.deepEqual([...policy.retryableCodes], [MAGPIE_STREAM_RETRY_CODE]);
+  } finally {
+    setMagpieSnapshot({ providers: {}, routes: {} });
+  }
+  assert.equal(adapter.providerRetryPolicy("cuckoo-magpie-missing").maxRetries, 5, "route 暂缺退回单账号上限");
   assert.equal(adapter.providerRetryPolicy("cukoo-gateway-1"), undefined);
   assert.equal(adapter.providerRetryPolicy("cuckoo"), undefined);
 });
@@ -208,7 +228,6 @@ test("等待新代：过滤 null/disposed/未 ready/route 暂缺，直到 ready 
   const startingSvc = fakeService({ ready: false, host: { child: {}, stopped: false } });
   const readySvc = fakeService({ ready: true, host: { child: {}, stopped: false } });
   const route = { routeId: "cuckoo-magpie-demo" };
-  // 依次经历：无 service → 已 dispose 旧代 → 新代启动中（无 route）→ 启动中（route 暂缺→出现）→ ready 但 route 暂缺 → 全就绪
   const states = [
     { svc: null, route: null },
     { svc: oldSvc, route: null },
@@ -241,12 +260,10 @@ test("等待超时：有上限，返回 not ready 并按当前状态给出既有
   assert.equal(res.ready, false);
   assert.ok(clock.t >= 150 && clock.t < 200, "有上限，不会无限等待");
   assert.equal(notReadyError("cuckoo-magpie-demo", res).message, "Magpie 插件服务未启动");
-  // 其它状态映射回现状已有的错误文案
   assert.equal(notReadyError("p", { service: fakeService({ disposed: true }), route: null }).message, "Magpie 插件服务未启动");
   assert.equal(notReadyError("cuckoo-magpie-demo", { service: fakeService(), route: null }).message, "未知的 Magpie 插件路由：cuckoo-magpie-demo");
   assert.equal(notReadyError("p", { service: { disposed: false, ready: true, host: { child: null, stopped: true } }, route: {} }).message, "magpie 插件加载器已停止");
   assert.equal(notReadyError("p", { service: { disposed: false, ready: true, host: { child: null, stopped: false } }, route: {} }).message, "magpie 插件加载器未运行");
-  // 超时错误打标后是 DSH 可重试的失败码
   const error = tagLoaderLifecycleError(notReadyError("p", res));
   assert.equal(error.code, MAGPIE_LOADER_RETRY_CODE);
 });
@@ -289,7 +306,6 @@ test("同一代 host 崩溃：触发 refresh() 重启（冷却去重），ready 
     getService: () => service, getRoute: () => ({ routeId: "r" }), now: clock.now,
     sleep: async (ms) => {
       clock.advance(ms); polls += 1;
-      // 第 2 次 sleep 后 host 重新 spawn 但 refresh 尚未完成（ready=false）；第 3 次后完成
       if (polls === 2 && refreshFinished) service.host = { child: {}, stopped: false };
       if (polls === 3) service.ready = true;
     },
@@ -298,7 +314,6 @@ test("同一代 host 崩溃：触发 refresh() 重启（冷却去重），ready 
   assert.equal(res.ready, true);
   assert.equal(res.service, service);
   assert.equal(refreshCalls, 1, "冷却期内不重复排队 refresh；host 重新 spawn 后仍等 ready=true");
-  // disposed 的旧代即使 host.child 为空也不触发 refresh，且绝不返回
   const disposed = fakeService({ disposed: true, ready: true, host: { child: null, stopped: false } });
   let disposedRestart = 0;
   const c2 = makeClock();
@@ -396,6 +411,7 @@ function depsFor(state, clock = makeClock(), onSleep) {
   return {
     getService: () => state.service,
     getRoute: (provider) => state.routes[provider] || null,
+    retrySleep: async () => {},
     readyWait: {
       timeoutMs: 200,
       pollMs: 10,
@@ -409,19 +425,16 @@ function textOfChunks(chunks) {
   return chunks.filter((c) => c.type === "text-delta").map((c) => c.text).join("");
 }
 
-test("流式中途失败：打加载器 code，不内部重跑；等待新代 ready 后重跑成功并重新记账", async () => {
-  // 写入临时 auth，让 recordUsageLedger 能落一行账（验证重新 resolve 后 usage ledger 仍记账）
+test("流式中途加载器错误：抛 MAGPIE_STREAM_RETRY 交 DSH 整步重跑；新代就绪后重跑成功并重新记账", async () => {
   fs.mkdirSync(path.join(tmpData, "magpie"), { recursive: true });
   fs.writeFileSync(path.join(tmpData, "magpie", "auth.json"), JSON.stringify({ "demo-mid": { accountId: "acct-1" } }), "utf8");
 
   const providerId = "demo-mid";
   const oldRoute = routeFor(providerId, [providerId], "order", "old-api");
   const newRoute = routeFor(providerId, [providerId], "order", "new-api-v2");
-  // 旧代：已输出 reasoning 分片后，加载器被热重载停掉（复现实测 mid-stream 失败）
   const oldError = new Error("magpie 插件加载器已停止");
   const oldHost = makeHost([failMidStream([sse({ choices: [{ delta: { reasoning_content: "old thinking" } }] })], oldError)]);
   const oldSvc = makeService(oldHost);
-  // 新代：正常返回文本 hello + usage + finish
   const newHost = makeHost([okStream([
     sse({ choices: [{ delta: { content: "hel" } }] }),
     sse({ choices: [{ delta: { content: "lo" }, finish_reason: "stop" }], usage: { prompt_tokens: 3, completion_tokens: 2, total_tokens: 5 } }),
@@ -430,15 +443,16 @@ test("流式中途失败：打加载器 code，不内部重跑；等待新代 re
   const state = { service: oldSvc, routes: { [oldRoute.routeId]: oldRoute } };
   const options = optionsFor(oldRoute);
   const first = await collect(magpieGenerate(options, null, depsFor(state)));
-  // 第一次尝试：已 yield 了半截 reasoning 后失败，错误被打上 DSH 可重试 code
+  // 第一次尝试：已 yield 半截 reasoning 后失败，错误打上 DSH 可重试 code，链状态保留供整步重跑
   assert.deepEqual(first.chunks.map((c) => c.type), ["block-start", "reasoning-delta"]);
   assert.equal(first.error.message, "magpie 插件加载器已停止");
-  assert.equal(first.error.code, MAGPIE_LOADER_RETRY_CODE);
-  assert.deepEqual(normalizeLikeDsh(first.error), { message: "magpie 插件加载器已停止", code: MAGPIE_LOADER_RETRY_CODE });
+  assert.equal(first.error.code, MAGPIE_STREAM_RETRY_CODE);
+  assert.deepEqual(normalizeLikeDsh(first.error), { message: "magpie 插件加载器已停止", code: MAGPIE_STREAM_RETRY_CODE });
   assert.equal(oldHost.calls.length, 1, "generate.js 不在内部重跑已 yield 的流");
+  assert.equal(streamRetryChainCount(), 1, "链状态保留给 DSH 整步重跑");
   assert.equal((oldSvc.rest[providerId] || {})[providerId], undefined, "加载器错误不给账号记休息");
 
-  // 模拟 DSH 重试：旧代已 dispose、snapshot 清空 → 新代启动（ready=false、route 暂缺）→ 就绪
+  // 模拟 DSH 重试：旧代 dispose、snapshot 清空 → 新代启动（ready=false、route 暂缺）→ 就绪
   oldSvc.disposed = true;
   oldSvc.ready = false;
   oldSvc.host = { child: null, stopped: true, calls: oldHost.calls };
@@ -459,7 +473,7 @@ test("流式中途失败：打加载器 code，不内部重跑；等待新代 re
   assert.equal(oldHost.calls.length, 1, "旧代不再被使用");
   assert.equal(newHost.calls.length, 1);
   assert.equal(newHost.calls[0].params.model, "new-api-v2", "重新 resolve 后使用新 route 的 model/apiId");
-  // 新代记账：serving 与 usage ledger 都落在实际回答的新 service/route 上
+  assert.equal(streamRetryChainCount(), 0, "成功后清理链状态");
   assert.equal(starting.serving[options.sessionId].provider, providerId);
   assert.equal(starting.serving[options.sessionId].account, providerId);
   assert.equal(starting.quotaPicks, undefined, "order 路由不写 quota 指针");
@@ -473,24 +487,30 @@ test("流式中途失败：打加载器 code，不内部重跑；等待新代 re
   assert.equal(row.out, 2);
 });
 
-test("13 个账号：加载器错误在首个账号立即上抛，不 400ms 重试、不换号、不写 exhausted、不记休息", async () => {
+test("13 个账号：加载器错误同账号重试 5 次后直接终止，不换号、不写 exhausted、不记休息", async () => {
   const providerId = "demo-13";
   const accounts = Array.from({ length: 13 }, (_, i) => (i === 0 ? providerId : providerId + "#" + (i + 1)));
   const route = routeFor(providerId, accounts, "quota");
   const host = makeHost([failBeforeHead(new Error("magpie 插件加载器未运行"))]);
   const svc = makeService(host);
   const state = { service: svc, routes: { [route.routeId]: route } };
+  const delays = [];
+  const deps = depsFor(state);
+  deps.retrySleep = async (ms) => { delays.push(ms); };
   const started = Date.now();
-  const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state)));
+  const res = await collect(magpieGenerate(optionsFor(route), null, deps));
   const elapsed = Date.now() - started;
   assert.equal(res.error.message, "magpie 插件加载器未运行");
-  assert.equal(res.error.code, MAGPIE_LOADER_RETRY_CODE);
+  assert.equal(res.error.code, MAGPIE_LOADER_RETRY_CODE, "最终是加载器终态 code，不是 DSH 可重试的 STREAM code");
   assert.equal(res.error.message.includes("所有 Magpie 账号"), false, "不能被包成账号耗尽错误");
-  assert.equal(host.calls.length, 1, "只试了首个账号一次，不进入 13 账号轮询");
-  assert.ok(elapsed < 350, "没有走 400ms 同账号短重试，实际 " + elapsed + "ms");
+  assert.equal(host.calls.length, 6, "初始 1 次 + 5 次重试 = 6 次尝试，全部落在首个账号");
+  assert.deepEqual(host.calls.map((c) => c.params.account), Array(6).fill(providerId), "加载器问题不换号");
+  assert.deepEqual(delays, [400, 800, 1600, 2000, 2000], "内部重试退避");
+  assert.ok(elapsed < 350, "retrySleep 注入下无真实等待，实际 " + elapsed + "ms");
   assert.deepEqual(svc.rest[providerId] || {}, {}, "不把加载器错误算到账号休息里");
   assert.equal(svc.quotaPicks, undefined, "不记 quota 当前账号");
   assert.equal(svc.accountInFlight(providerId, providerId), 0, "在途计数已归零");
+  assert.equal(streamRetryChainCount(), 0, "终止后清理链状态");
 });
 
 test("同一代 host 中途崩溃：重试入口触发 refresh() 重启并等待 ready，再请求成功", async () => {
@@ -502,7 +522,6 @@ test("同一代 host 中途崩溃：重试入口触发 refresh() 重启并等待
   let refreshCalls = 0;
   svc.refresh = () => {
     refreshCalls += 1;
-    // 模拟 refresh(): host.start() 重新 spawn → load/rebuild 完成 → ready=true
     svc.host = newHost;
     svc.ready = true;
     return Promise.resolve();
@@ -511,9 +530,9 @@ test("同一代 host 中途崩溃：重试入口触发 refresh() 重启并等待
   const options = optionsFor(route);
   const first = await collect(magpieGenerate(options, null, depsFor(state)));
   assert.equal(first.error.message, "magpie 插件加载器已退出（code 1）");
-  assert.equal(first.error.code, MAGPIE_LOADER_RETRY_CODE);
+  assert.equal(first.error.code, MAGPIE_STREAM_RETRY_CODE, "中途失败交 DSH 整步重跑");
   assert.equal(oldHost.calls.length, 1);
-  // host 已退出：MagpieHost.exit 会把 child 与 ready 都置 null；service 未 dispose、ready 还是旧 true
+  // 模拟 DSH 重试：host 已退出（child/ready 均为 null），service 未 dispose、ready 还是旧 true
   svc.host = { child: null, ready: null, stopped: false };
   const clock = makeClock();
   const second = await collect(magpieGenerate(options, null, depsFor(state, clock)));
@@ -523,10 +542,11 @@ test("同一代 host 中途崩溃：重试入口触发 refresh() 重启并等待
   assert.equal(newHost.calls.length, 1);
   assert.ok(clock.t >= 10, "等到 ready 后再发请求");
   assert.equal(svc.ready, true);
+  assert.equal(streamRetryChainCount(), 0);
 });
 
-test("上游异常/429/上下文超限仍走原有逻辑，不被加载器重试接管", async () => {
-  // 1) 429：原有换号/休息逻辑不变，不打加载器 code
+test("429/上下文超限/普通异常 failover 仍保持既有语义", async () => {
+  // 1) 429：立即休息 30 分钟并换号（不重试 5 次）；单账号直接抛原错误
   {
     const providerId = "demo-429";
     const route = routeFor(providerId, [providerId], "order");
@@ -540,10 +560,11 @@ test("上游异常/429/上下文超限仍走原有逻辑，不被加载器重试
     const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state)));
     assert.equal(res.error.message, "上游 HTTP 429：rate limited");
     assert.notEqual(res.error.code, MAGPIE_LOADER_RETRY_CODE);
-    assert.equal(host.calls.length, 1);
+    assert.notEqual(res.error.code, MAGPIE_STREAM_RETRY_CODE);
+    assert.equal(host.calls.length, 1, "429 不重试");
     assert.ok(svc.rest[providerId] && svc.rest[providerId][providerId].until > Date.now(), "429 仍按原逻辑记 30 分钟休息");
   }
-  // 2) 上下文超限：仍打 CONTEXT_WINDOW_EXCEEDED，交给 compaction，不当加载器错误重试
+  // 2) 上下文超限（非 2xx）：仍打 CONTEXT_WINDOW_EXCEEDED，交给 compaction，不重试/不换号
   {
     const providerId = "demo-overflow";
     const route = routeFor(providerId, [providerId], "order");
@@ -556,42 +577,50 @@ test("上游异常/429/上下文超限仍走原有逻辑，不被加载器重试
     const state = { service: svc, routes: { [route.routeId]: route } };
     const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state)));
     assert.equal(res.error.code, "CONTEXT_WINDOW_EXCEEDED");
-    assert.notEqual(res.error.code, MAGPIE_LOADER_RETRY_CODE);
     assert.equal(host.calls.length, 1);
   }
-  // 3) 上游 in-band 错误文本碰巧与加载器错误相同：来自 translateStream，不当加载器错误重试
+  // 3) 上游 in-band 错误文本碰巧与加载器错误相同：不被当成加载器错误（不换号、不改 loader code），
+  //    按普通流式错误重试 5 次后抛原错误（未打码）。
   {
     const providerId = "demo-inband";
     const route = routeFor(providerId, [providerId], "order");
     const host = makeHost([okStream([sse({ error: { message: "magpie 插件加载器已停止" } })])]);
     const svc = makeService(host);
     const state = { service: svc, routes: { [route.routeId]: route } };
-    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state)));
+    const delays = [];
+    const deps = depsFor(state);
+    deps.retrySleep = async (ms) => { delays.push(ms); };
+    const res = await collect(magpieGenerate(optionsFor(route), null, deps));
     assert.equal(res.error.message, "magpie 插件加载器已停止");
-    assert.equal(res.error.code, undefined, "不按 message 给 translateStream 错误打码");
-    assert.equal(host.calls.length, 1);
+    assert.equal(res.error.code, undefined, "不按 message 把 translateStream 错误当成加载器错误打码");
+    assert.equal(host.calls.length, 6, "按普通流式错误重试 5 次（单账号）");
+    assert.deepEqual(delays, [400, 800, 1600, 2000, 2000]);
   }
-  // 4) 普通上游异常仍走原逻辑：同账号 400ms 重试 1 次后换下一个账号成功（保持既有 failover）
+  // 4) 普通上游异常：同账号重试 5 次（共 6 次尝试）后换下一个账号成功；保留既有 failover 与 sticks 记账
   {
     const providerId = "demo-failover";
     const route = routeFor(providerId, [providerId, providerId + "#2"], "rotate");
-    const host = makeHost([
-      failBeforeHead(new Error("fetch 失败")),
-      failBeforeHead(new Error("fetch 失败")),
+    const plans = [
+      ...Array.from({ length: 6 }, () => failBeforeHead(new Error("fetch 失败"))),
       okStream([sse({ choices: [{ delta: { content: "from-2" }, finish_reason: "stop" }] })]),
-    ]);
+    ];
+    const host = makeHost(plans);
     const svc = makeService(host);
     const state = { service: svc, routes: { [route.routeId]: route } };
     const options = optionsFor(route);
-    const res = await collect(magpieGenerate(options, null, depsFor(state)));
+    const delays = [];
+    const deps = depsFor(state);
+    deps.retrySleep = async (ms) => { delays.push(ms); };
+    const res = await collect(magpieGenerate(options, null, deps));
     assert.equal(res.error, null);
     assert.equal(textOfChunks(res.chunks), "from-2");
-    assert.equal(host.calls.length, 3, "首个账号 400ms 重试 1 次 + 第二个账号成功");
+    assert.deepEqual(host.calls.map((c) => c.params.account), [providerId, providerId, providerId, providerId, providerId, providerId, providerId + "#2"], "首个账号 6 次尝试后第 7 次落到第二个账号");
+    assert.deepEqual(delays, [400, 800, 1600, 2000, 2000], "账号内重试 5 次退避；切号不额外 sleep");
     assert.equal(svc.sticks[providerId][options.sessionId].account, providerId + "#2");
   }
 });
 
-test("入口等待期间 route 暂缺超时：打加载器 code 并抛现状文案，不发请求", async () => {
+test("入口等待期间 route 暂缺超时：6 次尝试后抛加载器终态错误，不发请求", async () => {
   const providerId = "demo-route-missing";
   const route = routeFor(providerId, [providerId], "order");
   const host = makeHost([okStream([])]);
@@ -602,43 +631,31 @@ test("入口等待期间 route 暂缺超时：打加载器 code 并抛现状文�
   assert.equal(res.error.message, "未知的 Magpie 插件路由：" + route.routeId);
   assert.equal(res.error.code, MAGPIE_LOADER_RETRY_CODE);
   assert.equal(host.calls.length, 0, "route 没就绪不发请求");
-  assert.ok(clock.t >= 200, "等待到上限");
+  assert.ok(clock.t >= 6 * 200, "初始 1 次 + 5 次重试，每次都等满上限，实际 " + clock.t + "ms");
+  assert.equal(streamRetryChainCount(), 0);
 });
 
-test("连续 5 次失败后按原错误失败：初始 1 次 + 最多 5 次重试（共 6 次），不自动再多试", async () => {
-  // 用 DSH llm-retry normal mode 的判定模拟外层循环：code 命中 + 未达 maxRetries 才重试。
-  function shouldRetry(error, retryIndex) {
-    return MAGPIE_RETRY_POLICY.mode === "normal"
-      && retryIndex < MAGPIE_RETRY_POLICY.maxRetries
-      && !!error && !!error.failure
-      && MAGPIE_RETRY_POLICY.retryableCodes.includes(error.failure.code);
-  }
-  // 场景 A：每次尝试都在首包前遇到加载器已停止 → 6 次都抛出原错误文案/code
+test("加载器错误预算：初始 1 次 + 最多 5 次重试（共 6 次尝试）后终止，不交 DSH 再重试", async () => {
+  // 每次尝试都在首包前遇到加载器已停止 → 6 次后抛加载器终态错误（不是 STREAM code），不循环。
   {
     const providerId = "demo-exhaust";
     const route = routeFor(providerId, [providerId], "order");
     const host = makeHost([failBeforeHead(new Error("magpie 插件加载器已停止"))]);
     const svc = makeService(host);
     const state = { service: svc, routes: { [route.routeId]: route } };
-    const options = optionsFor(route);
+    const delays = [];
     const deps = depsFor(state);
-    let attempts = 0;
-    let lastError = null;
-    for (let retry = 0; ; retry += 1) {
-      attempts += 1;
-      const res = await collect(magpieGenerate(options, null, deps));
-      lastError = res.error;
-      assert.ok(lastError, "第 " + attempts + " 次失败");
-      assert.equal(lastError.message, "magpie 插件加载器已停止");
-      assert.equal(lastError.code, MAGPIE_LOADER_RETRY_CODE);
-      if (!shouldRetry(lastError, retry)) break;
-    }
-    assert.equal(attempts, 6, "初始 1 次 + 5 次重试；第 5 次重试失败后不再重试");
-    assert.equal(host.calls.length, 6);
-    assert.equal(lastError.failure.code, MAGPIE_LOADER_RETRY_CODE);
-    assert.equal(lastError.failure.message, "magpie 插件加载器已停止", "最终仍是原错误文案");
+    deps.retrySleep = async (ms) => { delays.push(ms); };
+    const res = await collect(magpieGenerate(optionsFor(route), null, deps));
+    assert.equal(res.error.message, "magpie 插件加载器已停止");
+    assert.equal(res.error.code, MAGPIE_LOADER_RETRY_CODE);
+    assert.equal(res.error.failure.code, MAGPIE_LOADER_RETRY_CODE);
+    assert.equal(res.error.failure.message, "magpie 插件加载器已停止", "最终仍是原错误文案");
+    assert.equal(host.calls.length, 6, "初始 1 次 + 5 次重试；第 5 次重试失败后不再重试");
+    assert.deepEqual(delays, [400, 800, 1600, 2000, 2000]);
+    assert.equal(streamRetryChainCount(), 0);
   }
-  // 场景 B：新代一直没 ready → 每次等待到上限后抛加载器文案，6 次后停止（总耗时受等待上限约束）
+  // 新代一直没 ready → 每次等待到上限算一次尝试，6 次后终止（总等待受上限约束）
   {
     const providerId = "demo-never-ready";
     const route = routeFor(providerId, [providerId], "order");
@@ -648,18 +665,11 @@ test("连续 5 次失败后按原错误失败：初始 1 次 + 最多 5 次重�
     const deps = depsFor(state, clock);
     deps.readyWait.timeoutMs = 30;
     deps.readyWait.pollMs = 10;
-    let attempts = 0;
-    let lastError = null;
-    for (let retry = 0; ; retry += 1) {
-      attempts += 1;
-      const res = await collect(magpieGenerate(optionsFor(route), null, deps));
-      lastError = res.error;
-      assert.equal(lastError.message, "Magpie 插件服务未启动");
-      assert.equal(lastError.code, MAGPIE_LOADER_RETRY_CODE);
-      if (!shouldRetry(lastError, retry)) break;
-    }
-    assert.equal(attempts, 6);
+    const res = await collect(magpieGenerate(optionsFor(route), null, deps));
+    assert.equal(res.error.message, "Magpie 插件服务未启动");
+    assert.equal(res.error.code, MAGPIE_LOADER_RETRY_CODE);
     assert.ok(clock.t <= 6 * 30 + 60, "总等待有上限，实际虚拟耗时 " + clock.t + "ms");
+    assert.equal(streamRetryChainCount(), 0);
   }
 });
 
@@ -669,13 +679,17 @@ test("正常请求：新代已就绪时等待立即通过、不 sleep、不改�
   const host = makeHost([okStream([sse({ choices: [{ delta: { content: "ok" }, finish_reason: "stop" }] })])]);
   const svc = makeService(host);
   const state = { service: svc, routes: { [route.routeId]: route } };
-  let sleeps = 0;
-  const deps = depsFor(state, makeClock(), () => { sleeps += 1; });
+  let readySleeps = 0;
+  let retrySleeps = 0;
+  const deps = depsFor(state, makeClock(), () => { readySleeps += 1; });
+  deps.retrySleep = async () => { retrySleeps += 1; };
   const res = await collect(magpieGenerate(optionsFor(route), null, deps));
   assert.equal(res.error, null);
   assert.equal(textOfChunks(res.chunks), "ok");
-  assert.equal(sleeps, 0, "ready 时首轮即返回，无额外等待");
+  assert.equal(readySleeps, 0, "ready 时首轮即返回，无额外等待");
+  assert.equal(retrySleeps, 0, "正常请求不触发重试");
   assert.equal(host.calls.length, 1);
+  assert.equal(streamRetryChainCount(), 0, "成功后链状态已清理");
   assert.equal(isMagpieServiceReady(svc, route.routeId, (id) => state.routes[id] || null), true);
 });
 

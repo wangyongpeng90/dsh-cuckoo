@@ -480,6 +480,34 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     try { const st = await api('/cuckoo/magpie/plugin-updates'); if (st) reportPluginUpdateState(st); } catch (_) { /* ignore */ }
   });
 
+  /** 从独立 Magpie 客户端预览可移交账号；不写任何文件，确认后才提交。 */
+  const previewMagpieAccounts = () => run('accounts:preview', async () => {
+    const out = await post('/cuckoo/magpie/accounts/import', { preview: true });
+    if (out && out.ok === false) { setError(out.error || '无法读取 Magpie 账号'); return; }
+    if (!out.imported) {
+      const notes = [];
+      if (out.existing) notes.push('已存在 ' + out.existing + ' 个');
+      if (out.ignored) notes.push('非已安装插件 ' + out.ignored + ' 个');
+      if (out.skipped) notes.push('格式不支持 ' + out.skipped + ' 个');
+      setNotice('没有需要移交的新账号' + (notes.length ? '（' + notes.join('，') + '）' : ''));
+      return;
+    }
+    setConfirm({ kind: 'import-accounts', preview: out });
+  });
+
+  const doImportMagpieAccounts = async () => {
+    setConfirm(null);
+    await run('accounts:import', async () => {
+      const out = await post('/cuckoo/magpie/accounts/import', { preview: false });
+      if (out && out.ok === false) { setError(out.error || '导入账号失败'); return; }
+      const parts = ['新增 ' + (out.imported || 0) + ' 个'];
+      if (out.existing) parts.push('已存在 ' + out.existing + ' 个');
+      if (out.movedFromSource) parts.push('已从 Magpie 移除本次移交的账号，原文件已备份');
+      setNotice('账号已移交到 dsh-cuckoo：' + parts.join('，') + '。');
+      await refreshStatus();
+    });
+  };
+
   /** 手动切换市场数据源：保存后立即用新源强制重拉市场。 */
   const setMarketSource = (value: string) => run('market-source', async () => {
     const next = value === 'mirror' ? 'mirror' : 'official';
@@ -847,6 +875,15 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     icon={<Icon icon={ArrowPathIcon} size="sm" />}
                     isLoading={busy === 'plugin-updates:check'}
                     onClick={() => void checkPluginUpdates()}
+                  />
+                  <Button
+                    label="从 Magpie 导入账号信息"
+                    variant="secondary"
+                    size="sm"
+                    icon={<Icon icon={ArrowDownTrayIcon} size="sm" />}
+                    isLoading={busy === 'accounts:preview' || busy === 'accounts:import'}
+                    isDisabled={!!busy || installed.length === 0 || providers.length === 0}
+                    onClick={() => void previewMagpieAccounts()}
                   />
                   <Text type="supporting" color="secondary">
                     {checkedAt
@@ -1561,20 +1598,29 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       {confirm ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setConfirm(null); }} purpose="form" width={520}>
           <DialogHeader
-            title={confirm.kind === 'uninstall' ? ('卸载 ' + confirm.title + '？') : ('移除账号 ' + confirm.label + '？')}
-            subtitle={confirm.kind === 'uninstall' ? '卸载插件' : '移除账号'}
+            title={confirm.kind === 'uninstall' ? ('卸载 ' + confirm.title + '？') : confirm.kind === 'import-accounts' ? '从 Magpie 导入账号信息？' : ('移除账号 ' + confirm.label + '？')}
+            subtitle={confirm.kind === 'uninstall' ? '卸载插件' : confirm.kind === 'import-accounts' ? '移交新增账号' : '移除账号'}
             onOpenChange={() => setConfirm(null)}
           />
           <VStack gap={3}>
-            <Text>{confirm.kind === 'uninstall'
+            {confirm.kind === 'import-accounts' ? (
+              <>
+                <Text>{'将移交 ' + confirm.preview.imported + ' 个新增账号：' + ((confirm.preview.providers || []).map((p: any) => p.name + ' ' + (confirm.preview.byProvider[p.id] || 0) + ' 个').join('、') || '未列出的 provider') + '。'}</Text>
+                <Text>{'已存在于 dsh-cuckoo 的 ' + (confirm.preview.existing || 0) + ' 个账号会保留原样，不覆盖已有令牌。' + ((confirm.preview.ignored || confirm.preview.skipped) ? ' 其他未安装插件或不支持的 ' + ((confirm.preview.ignored || 0) + (confirm.preview.skipped || 0)) + ' 条不导入。' : '')}</Text>
+                <Text type="supporting" color="secondary">新增账号会写入 dsh-cuckoo，并从 Magpie 的账号文件移出，避免两边各自刷新令牌而互相踢下线。移出只影响新增账号，不是删除 Magpie 登录的全部账号；原有账号文件都会先备份。只复制凭据，不复制插件设置、模型勾选或签到状态。</Text>
+                <Text type="supporting" color="secondary">确认前请先退出独立 Magpie 客户端，避免它继续刷新令牌或把账号写回。</Text>
+              </>
+            ) : (
+              <Text>{confirm.kind === 'uninstall'
               ? '会移除插件文件以及它的 provider、账号和模型路由；需要重新安装才能恢复。'
               : '这个账号的登录凭据会被删除，对应的模型路由也会释放。'}</Text>
+            )}
             <HStack gap={2} className="cuckoo-dialog-actions">
               <Button
-                label={confirm.kind === 'uninstall' ? '卸载' : '移除'}
-                variant="destructive"
-                isLoading={busy === (confirm.kind === 'uninstall' ? 'remove:' + confirm.name : 'account:' + confirm.account)}
-                onClick={() => { if (confirm.kind === 'uninstall') void doRemovePlugin(confirm.name); else void doRemoveAccount(confirm.provider, confirm.account); }}
+                label={confirm.kind === 'uninstall' ? '卸载' : confirm.kind === 'import-accounts' ? '确认导入' : '移除'}
+                variant={confirm.kind === 'import-accounts' ? 'primary' : 'destructive'}
+                isLoading={busy === (confirm.kind === 'uninstall' ? 'remove:' + confirm.name : confirm.kind === 'import-accounts' ? 'accounts:import' : 'account:' + confirm.account)}
+                onClick={() => { if (confirm.kind === 'uninstall') void doRemovePlugin(confirm.name); else if (confirm.kind === 'import-accounts') void doImportMagpieAccounts(); else void doRemoveAccount(confirm.provider, confirm.account); }}
               />
               <Button label="取消" variant="ghost" onClick={() => setConfirm(null)} />
             </HStack>

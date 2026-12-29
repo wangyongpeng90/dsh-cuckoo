@@ -9,8 +9,9 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { Switch } from '@astryxdesign/core/Switch';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { Grid } from '@astryxdesign/core/Grid';
-import { ArrowPathIcon, PlusIcon, CheckIcon, ClockIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
-import { provider, states, routes, round, type Account, type Meter } from './sample';
+import { ArrowPathIcon, PlusIcon, CheckIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
+import { routeOrder } from './routeOrder';
+import { rows, provider, states, routes, round, type Account, type Meter } from './sample';
 
 function Ring({ meter, small = false }: { meter?: Meter; small?: boolean }) {
   const pct = meter?.used;
@@ -157,7 +158,7 @@ function Usage({ a }: { a: Account }) {
           ))}
         </Grid>
       )}
-      {((a.note && a.state !== 'limited') || a.until || a.balance) && (
+      {(a.note || a.until || a.balance) && (
         <Text color="secondary" type="supporting">
           {[a.note, a.balance, a.until && '有效期至 ' + a.until].filter(Boolean).join(' · ')}
         </Text>
@@ -221,7 +222,10 @@ export function Accounts({
   const [refreshing, setRefreshing] = useState(false);
   const [updated, setUpdated] = useState(false);
   const selected = routes.find((r) => r.value === route)!;
-  const current = accounts.find((a) => a.state === 'ok');
+  // 样例为当前指针和会话上一次回答各保留一个稳定的账号，避免添加或移除后索引指向其他账号。
+  const previous = route === 'drain' ? rows[5]?.key : rows[7]?.key;
+  const ordered = routeOrder(accounts, route, previous);
+  const first = ordered.find((a) => a.state !== 'banned');
   function refresh() {
     setRefreshing(true);
     // 只模拟异步时序，刷新中保留上一份读数；不调用插件，避免改变用户账本。
@@ -279,7 +283,7 @@ export function Accounts({
         {accounts.length > 1 && (
           <Text type="supporting" color="secondary">
             {selected.note}
-            {['quota', 'drain'].includes(route) && current ? ' 当前账号：' + current.key : ''}
+            {route !== 'order' && first ? (route === 'drain' ? ' 当前账号：' : ' 下次优先：') + first.key : ''}
           </Text>
         )}
         {(updated || refreshing) && (
@@ -294,7 +298,7 @@ export function Accounts({
         <EmptyState title="还没有账号" description="点击「添加账号」选择登录方式。" isCompact />
       ) : (
         <List density="compact" hasDividers edge="flush">
-          {accounts.map((a: Account) => (
+          {ordered.map((a: Account) => (
             <ListItem
               key={a.key}
               label={
@@ -308,19 +312,6 @@ export function Accounts({
                       <Text className="plan" color="secondary" type="supporting">
                         {a.plan}
                       </Text>
-                    </HStack>
-                    <HStack gap={1.5} className={'signal state-' + a.state} vAlign="center">
-                      <Text type="supporting" weight="medium" color="inherit" title={a.note}>
-                        {states[a.state]}
-                      </Text>
-                      {a.state === 'limited' && (
-                        <HStack gap={1} className="recovery" vAlign="center">
-                          <Icon icon={ClockIcon} size="sm" />
-                          <Text type="supporting" color="secondary">
-                            {a.note}
-                          </Text>
-                        </HStack>
-                      )}
                     </HStack>
                     {provider.checkin && <Checkin a={a} onSign={() => sign(a.key)} />}
                     <HStack className="remove" hAlign="end">

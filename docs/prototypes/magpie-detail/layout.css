@@ -57,7 +57,7 @@
 }
 .cuckoo-root .accountLine {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
   gap: var(--spacing-2);
 }
 .cuckoo-root .accountRow {
@@ -86,9 +86,6 @@
   --signal: var(--color-text-red);
   --tint: var(--color-border-red);
 }
-.cuckoo-root .signal {
-  color: color-mix(in srgb, var(--signal) 87%, var(--color-background-surface));
-}
 .cuckoo-root .ring {
   flex: none;
   width: var(--spacing-6);
@@ -102,8 +99,7 @@
   color: var(--signal);
   outline: var(--border-width) solid var(--color-border-emphasized);
 }
-.cuckoo-root .checkin,
-.cuckoo-root .recovery {
+.cuckoo-root .checkin {
   color: var(--color-text-secondary);
 }
 .cuckoo-root .checkin > svg {
@@ -194,14 +190,14 @@
     padding-inline: var(--spacing-3);
   }
   .cuckoo-root .accountLine {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .cuckoo-root .checkin {
-    grid-area: 2/1/3/3;
+    grid-area: 2/1/3/2;
     padding-inline-start: var(--spacing-8);
   }
   .cuckoo-root .remove {
-    grid-area: 1/3/3/4;
+    grid-area: 1/2/3/3;
   }
   .cuckoo-root .login,
   .cuckoo-root .plan {
@@ -214,14 +210,6 @@
 @media (max-width: 32rem) {
   .cuckoo-root .tabs [role='tab'] svg,
   .cuckoo-root .brandMark {
-    display: none;
-  }
-  .cuckoo-root .signal {
-    flex-direction: column;
-    align-items: end;
-    gap: var(--spacing-0-5);
-  }
-  .cuckoo-root .recovery svg {
     display: none;
   }
   .cuckoo-root .modelTools {

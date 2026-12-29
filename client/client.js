@@ -102340,7 +102340,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             void advancePrompt(next);
           } }, o.value)) })
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 2, vAlign: "end", wrap: "wrap", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(TextInput, { label: zhText(login.prompt.message) || login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(TextInput, { type: login.prompt.type === "password" ? "password" : "text", label: zhText(login.prompt.message) || login.prompt.key, value: login.value, placeholder: login.prompt.placeholder || "", onChange: (value) => setLogin({ ...login, value }) }),
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u4E0B\u4E00\u6B65", variant: "primary", isDisabled: login.value === "", onClick: answerPrompt })
         ] }) }) : null,
         login.stage === "key" ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 3, children: [

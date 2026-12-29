@@ -2006,7 +2006,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   </>
                 ) : (
                   <HStack gap={2} vAlign="end" wrap="wrap">
-                    <TextInput label={zhText(login.prompt.message) || login.prompt.key} value={login.value} placeholder={login.prompt.placeholder || ''} onChange={(value: string) => setLogin({ ...login, value })} />
+                    <TextInput type={login.prompt.type === 'password' ? 'password' : 'text'} label={zhText(login.prompt.message) || login.prompt.key} value={login.value} placeholder={login.prompt.placeholder || ''} onChange={(value: string) => setLogin({ ...login, value })} />
                     <Button label="下一步" variant="primary" isDisabled={login.value === ''} onClick={answerPrompt} />
                   </HStack>
                 )}

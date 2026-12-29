@@ -32,3 +32,4 @@
 | 261229-r4cc0n | 热重载期间安装 Magpie 插件后 provider 不出现（「这个插件没有提供可用的 provider」） | active | fix/261229-r4cc0n-raccoon-provider |
 | 261229-d5pl4y | 全仓兼容性与「为某个插件硬写」审计（display-name 复核 + Magpie 插件兼容性） | active | fix/261229-d5pl4y-display-name-audit |
 | 261229-u1m17n | Magpie 服务商详情交互原型 | active | docs/261229-u1m17n-magpie-detail-prototype |
+| 261229-d3t4il | 服务商详情弹窗接入账号/模型/高级设置页签与用量折叠 | active | feat/261229-d3t4il-magpie-detail-integrate |

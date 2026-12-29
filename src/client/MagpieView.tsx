@@ -35,8 +35,6 @@ import {
   BeakerIcon,
   CheckCircleIcon,
   CheckIcon,
-  ChevronDownIcon,
-  ClockIcon,
   CubeIcon,
   EyeIcon,
   EyeSlashIcon,
@@ -60,6 +58,7 @@ import { accountUsageMeta, groupUsageWindows, planLabel, type UsageWindowView } 
 import {
   DETAIL_TABS,
   accountStateOf,
+  accountStatusLine,
   detailTabSummary,
   filterModels,
   optionView,
@@ -68,7 +67,6 @@ import {
   selectOnlyUsable,
   tipWindowRows,
   usageRingSummary,
-  usageWindowsOf,
   writeHideUsage,
   type AccountStateView,
   type DetailTab,
@@ -359,6 +357,63 @@ function UsageWindowRow({ view }: { view: UsageWindowView }) {
   );
 }
 
+/**
+ * 折叠用量时账号行前的浅色进度环：环只表达主窗口用量比例/告警，不与账号状态色绑定；
+ * 账号状态由旁边的 StatusDot + 可见文字表达（颜色不是唯一信号）。悬停或键盘聚焦环时用
+ * Astryx Tooltip（反色气泡）展示状态、主窗口、各窗口明细、余额/有效期与错误原文。
+ * 见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md。
+ */
+function DetailUsageRing({ label, state, usage, summary, meta, restLine, errorText }: {
+  label: string;
+  state: AccountStateView;
+  usage: any;
+  summary: UsageRingSummary;
+  meta?: string;
+  restLine?: string;
+  errorText?: string;
+}) {
+  const rows = tipWindowRows(usage);
+  const hasWindows = rows.length > 0;
+  const ringClass = 'cuckoo-detail-ring'
+    + (summary.percent == null ? ' cuckoo-detail-ring-empty' : summary.high ? ' cuckoo-detail-ring-high' : '');
+  const mainLine = summary.main
+    ? (summary.percent == null
+      ? [summary.mainName, summary.mainAmount || summary.text].filter(Boolean).join(' ')
+      : summary.mainName + ' ' + summary.text + (summary.mainAmount ? ' · ' + summary.mainAmount : ''))
+    : '';
+  const tip = (
+    <VStack gap={1} padding={1}>
+      <HStack hAlign="between" gap={3} vAlign="center">
+        <Text color="inherit" weight="semibold">{label}</Text>
+        <Text color="inherit" type="supporting">{state.label}</Text>
+      </HStack>
+      {restLine ? <Text color="inherit" type="supporting">{'休息中 · ' + restLine}</Text> : null}
+      {errorText ? <Text color="inherit" type="supporting" className="cuckoo-detail-tip-name">{errorText}</Text> : null}
+      {mainLine ? <Text color="inherit" weight="semibold">{mainLine}</Text> : null}
+      {hasWindows ? rows.map((row) => (
+        <HStack key={row.key} hAlign="between" gap={3}>
+          <Text color="inherit" type="supporting" className="cuckoo-detail-tip-name">{row.name}</Text>
+          <Text color="inherit" type="supporting" hasTabularNumbers weight={row.high ? 'semibold' : undefined}>{row.detail}</Text>
+        </HStack>
+      )) : (summary.mainAmount ? <Text color="inherit" weight="semibold">{summary.mainAmount}</Text> : <Text color="inherit" type="supporting">暂无用量数据</Text>)}
+      {meta ? <Text color="inherit" type="supporting" className="cuckoo-detail-tip-name">{meta}</Text> : null}
+    </VStack>
+  );
+  return (
+    <Tooltip content={tip} placement="end" focusTrigger="always" touchTrigger="tap" delay={100} hasHoverIndication={false}>
+      <HStack as="span" tabIndex={0} role="img" aria-label={ringAriaLabel(label, state, summary)} vAlign="center" hAlign="center" className={ringClass}>
+        <svg className="cuckoo-detail-ring-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="16" cy="16" r="13.5" opacity={summary.percent == null ? 0.48 : 0.21} />
+          {summary.percent != null && summary.progress > 0 ? (
+            <circle cx="16" cy="16" r="13.5" strokeWidth={3.4} strokeLinecap="round" pathLength={100} strokeDasharray={summary.progress + ' 100'} transform="rotate(-90 16 16)" />
+          ) : null}
+          {summary.percent == null ? <path d="M12 16h8" strokeWidth={2} strokeLinecap="round" /> : null}
+        </svg>
+      </HStack>
+    </Tooltip>
+  );
+}
+
 export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   sub: MagpieSub;
   onNavigate: (sub: MagpieSub) => void;
@@ -401,6 +456,54 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [copied, setCopied] = useState(false);
   const pollRef = useRef<any>(null);
   const sessionProviders = useRef<Record<string, string>>({});
+  // 服务商详情弹窗：当前页签、用量折叠偏好（默认折叠，localStorage 不可用时回退）、
+  // 各页签的滚动位置与「切换折叠时保持首个可见账号」的锚点。
+  // 见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md。
+  const [detailTab, setDetailTab] = useState<DetailTab>('accounts');
+  const [hideUsage, setHideUsage] = useState<boolean>(() => readHideUsage());
+  const detailPaneRefs = useRef<Record<string, HTMLElement | null>>({ accounts: null, models: null, advanced: null });
+  const detailScrollRef = useRef<Record<string, number>>({});
+  const usageAnchorRef = useRef<{ node: Element; offset: number } | null>(null);
+
+  // 关闭或切换服务商时回到账号页并清空滚动记忆；同一 provider 刷新用量不重置当前页签。
+  useEffect(() => {
+    setDetailTab('accounts');
+    detailScrollRef.current = {};
+    usageAnchorRef.current = null;
+  }, [providerDetail?.id]);
+
+  const switchDetailTab = useCallback((next: DetailTab, from: DetailTab) => {
+    const pane = detailPaneRefs.current[from];
+    if (pane) detailScrollRef.current[from] = pane.scrollTop;
+    setDetailTab(next);
+  }, []);
+
+  // 切页签时恢复该页签上次的滚动位置（首次进入为顶部）；只切可见性，不卸载内容，保留筛选/测试等状态。
+  useLayoutEffect(() => {
+    const pane = detailPaneRefs.current[detailTab];
+    if (pane) pane.scrollTop = detailScrollRef.current[detailTab] || 0;
+  }, [detailTab]);
+
+  const toggleHideUsage = useCallback(() => {
+    const pane = detailPaneRefs.current.accounts;
+    if (pane) {
+      const top = pane.getBoundingClientRect().top;
+      const node = Array.from(pane.querySelectorAll('.cuckoo-detail-account-item')).find((n) => n.getBoundingClientRect().bottom > top);
+      if (node) usageAnchorRef.current = { node, offset: Math.max(0, node.getBoundingClientRect().top - top) };
+    }
+    const next = !hideUsage;
+    setHideUsage(next);
+    writeHideUsage(next);
+  }, [hideUsage]);
+
+  // 折叠/展开会改变所有账号行的高度：用布局阶段把切换前首个可见账号拉回原来的位置，避免列表跳回前段。
+  useLayoutEffect(() => {
+    const mark = usageAnchorRef.current;
+    if (!mark) return;
+    const pane = detailPaneRefs.current.accounts;
+    if (pane) pane.scrollTop += mark.node.getBoundingClientRect().top - pane.getBoundingClientRect().top - mark.offset;
+    usageAnchorRef.current = null;
+  }, [hideUsage]);
 
   const stopPolling = useCallback(() => {
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
@@ -1480,229 +1583,437 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const quotaAcct = quotaKey ? pdAccounts.find((a: any) => a.key === quotaKey) : null;
         const modelMap = new Map<string, string>();
         for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
-        const allModels = Array.from(modelMap.values());
         const catalog: any[] = Array.isArray(prov.allModels) && prov.allModels.length > 0 ? prov.allModels : Array.from(modelMap.entries()).map(([id, name]) => ({ id, name }));
         const selectedModels: string[] = Array.isArray(prov.selectedModels) ? prov.selectedModels : [];
         const selectedSet = new Set(selectedModels);
-        const mq = modelQuery.trim().toLowerCase();
-        const shownModels = catalog.filter((m: any) => !mq || String(m.name || '').toLowerCase().includes(mq) || String(m.id || '').toLowerCase().includes(mq));
-        const failedTested = catalog.filter((m: any) => modelTests[m.id] && modelTests[m.id].state === 'error').map((m: any) => m.id);
-        const testingAny = catalog.some((m: any) => modelTests[m.id] && modelTests[m.id].state === 'testing');
+        // 模型筛选与测试统计统一走纯逻辑 filterModels（见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md）：
+        // 全选/全不选/测试模型作用于完整目录，筛选只影响展示。
+        const fm = filterModels(catalog, modelQuery, selectedSet, modelTests);
+        const shownModels = fm.shown;
+        const failedTested = fm.failedSelected;
+        const testingAny = fm.testingAny;
+        const summary = detailTabSummary(prov, catalog, selectedSet);
+        const tabs = DETAIL_TABS.filter((t) => t !== 'advanced' || summary.hasAdvanced);
+        const activeTab: DetailTab = tabs.includes(detailTab) ? detailTab : 'accounts';
         const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
         const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
         const usageByAccount: Record<string, any> = {};
         for (const u of (pd.data && pd.data.accounts) || []) usageByAccount[u.account] = u;
+        // 用量折叠只对声明了 usage 能力的 provider 生效（没有用量能力的插件不因偏好丢明细）。
+        const collapsed = hideUsage && !!prov.usage;
+        const paneRef = (key: string) => (el: HTMLElement | null) => { detailPaneRefs.current[key] = el; };
         return (
-          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={820}>
+          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={820} maxHeight="85dvh">
             <DialogHeader title={providerLabel(prov)} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
-            <VStack gap={4} className="cuckoo-dialog-scroll">
-              <HStack gap={3} vAlign="center" wrap="wrap">
-                <HStack gap={1} vAlign="center">
-                  <StatusDot variant={pdAccounts.length > 0 ? 'success' : 'neutral'} label={pdAccounts.length > 0 ? '已登录' : '未登录'} />
-                  <Text type="supporting" color="secondary">
-                    {pdAccounts.length > 0
-                      ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + catalog.length + ' 个模型 · 已启用 ' + selectedModels.length + ' 个')
-                      : '未登录'}
-                  </Text>
-                </HStack>
-                {prov.usage ? <Button label="刷新用量" variant="secondary" size="sm" isLoading={pd.loading} onClick={() => void openProviderDetail(pd.id)} /> : null}
-                {/* 详情弹窗里原本没有添加入口，未登录时提示「先添加账号」却没有按钮可点——这里补上 */}
-                <Button
-                  label="添加账号"
-                  variant="secondary"
-                  size="sm"
-                  icon={<Icon icon={PlusIcon} size="sm" />}
-                  onClick={() => { setProviderDetail(null); setChooser(prov); }}
+            {/* 页签条与底部关闭固定在弹窗内，只有当前页签的 pane 滚动：长列表时入口始终可见。 */}
+            <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap" className="cuckoo-detail-tabbar">
+              <TabList
+                role="tablist"
+                value={activeTab}
+                onChange={(value: string) => switchDetailTab(value as DetailTab, activeTab)}
+                size="md"
+                overflow="auto"
+                aria-label="服务商详情"
+              >
+                <Tab
+                  id="cuckoo-detail-tab-accounts"
+                  value="accounts"
+                  panelId="cuckoo-detail-panel-accounts"
+                  label="账号"
+                  icon={<Icon icon={UserGroupIcon} size="sm" />}
+                  endContent={<Badge label={summary.accounts} />}
                 />
-                {prov.checkin ? (
-                  <Switch
-                    label="每天自动签到"
-                    value={autoOn}
-                    isLoading={autoBusy === pd.id}
-                    onChange={(checked: boolean) => void toggleAutoCheckin(pd.id, checked)}
-                    description="开启后每天自动为这个 provider 的账号签到一次（与 magpie 的自动签到相同）。"
+                <Tab
+                  id="cuckoo-detail-tab-models"
+                  value="models"
+                  panelId="cuckoo-detail-panel-models"
+                  label="模型"
+                  icon={<Icon icon={CubeIcon} size="sm" />}
+                  endContent={<Badge label={summary.modelsEnabled + ' / ' + summary.modelsTotal} />}
+                />
+                {summary.hasAdvanced ? (
+                  <Tab
+                    id="cuckoo-detail-tab-advanced"
+                    value="advanced"
+                    panelId="cuckoo-detail-panel-advanced"
+                    label="高级设置"
+                    icon={<Icon icon={AdjustmentsHorizontalIcon} size="sm" />}
                   />
                 ) : null}
-              </HStack>
-              {pdAccounts.length > 1 ? (
-                <HStack gap={2} vAlign="center" wrap="wrap">
-                  <Text weight="medium">账号路由</Text>
-                  <Selector
-                    label="账号路由"
-                    isLabelHidden
-                    size="sm"
-                    variant="secondary"
-                    value={prov.routing === 'rotate' || prov.routing === 'order' || prov.routing === 'drain' ? prov.routing : 'quota'}
-                    onChange={(value: string) => void setRouting(pd.id, value)}
-                    options={[
-                      { value: 'quota', label: '额度优先（默认）：优先用额度窗口重置更早的账号，尽量不并发' },
-                      { value: 'drain', label: '用尽再换：一个账号用到 429 再换下一个' },
-                      { value: 'rotate', label: '轮询：每条消息换下一个账号' },
-                      { value: 'order', label: '按顺序：每个账号一条路由' },
-                    ]}
-                  />
-                  <Text type="supporting" color="secondary">
-                    {prov.routing === 'rotate'
-                      ? '轮询中：每条消息换下一个账号，同一轮的工具调用留在同一账号；429 / 5xx 会换下一个账号重试。'
-                      : prov.routing === 'drain'
-                        ? '用尽再换：固定用一个账号，429 / 5xx 后换下一个（按列表顺序）；之前的账号恢复了也不回头。' + (drainAcct ? ' 当前：' + (drainAcct.label || drainAcct.key) : '')
-                        : prov.routing === 'quota'
-                          ? '额度优先：额度窗口重置更早的账号先用，同一账号尽量不并发；429 / 5xx 换下一个账号重试。' + (quotaAcct ? ' 当前：' + (quotaAcct.label || quotaAcct.key) : '')
-                          : '按顺序：每个账号各是一条路由，在模型菜单里分开选。'}
-                  </Text>
-                </HStack>
+              </TabList>
+              {activeTab === 'accounts' && prov.usage ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  label={hideUsage ? '显示用量' : '隐藏用量'}
+                  icon={<Icon icon={hideUsage ? EyeIcon : EyeSlashIcon} size="sm" />}
+                  onClick={toggleHideUsage}
+                />
               ) : null}
-              {pd.loading ? <Text type="supporting" color="secondary">{pdAccounts.length > 0 ? '正在读取用量…（账号已显示，用量稍后补齐）' : '正在读取用量…'}</Text> : null}
-              {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
-              {(pdAccounts.length > 0 || pd.data || pd.error) ? (
-                <VStack gap={4}>
-                  {pdAccounts.length === 0 && !pd.loading ? <Text type="supporting" color="secondary">还没有账号，点上面的「添加账号」登录后就会出现在这里。</Text> : null}
-                  {pdAccounts.map((a: any) => {
-                    const ua = usageByAccount[a.key] || null;
-                    const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
-                    const usage = ua && ua.ok ? ua.usage : null;
-                    const restEntry = status && status.rests && status.rests[pd.id] ? status.rests[pd.id][a.key] : null;
-                    const rest = restEntry && Number(restEntry.until) > Date.now() ? restEntry : null;
-                    const usageMeta = usage ? accountUsageMeta(usage) : '';
-                    const usageGroups = usage ? groupUsageWindows(usage.windows) : [];
-                    return (
-                      <VStack key={a.key} gap={2} className="cuckoo-provider-detail-account">
-                        <HStack gap={2} vAlign="center" wrap="wrap">
-                          <Text weight="semibold">{a.label || a.key}</Text>
-                          {usage && usage.plan ? <Text type="supporting" color="secondary">{planLabel(usage.plan)}</Text> : null}
-                          <HStack gap={1} vAlign="center">
-                            <StatusDot variant={cs.tone} label={cs.text} />
-                            <Text type="supporting" color="secondary" title={cs.detail || cs.text}>{cs.text}</Text>
-                          </HStack>
-                          {rest ? (
-                            <HStack gap={1} vAlign="center">
-                              <StatusDot variant="warning" label="休息中" />
-                              <Text type="supporting" color="secondary">{'休息中 · ' + restText(rest.until)}</Text>
-                            </HStack>
-                          ) : null}
-                          {usageMeta ? <Text type="supporting" color="secondary" title={usageMeta} className="cuckoo-usage-meta">{usageMeta}</Text> : null}
-                          {prov.checkin ? (
-                            <Button
-                              label={cs.tone === 'success' ? '已签到' : '签到'}
-                              variant="secondary"
-                              size="sm"
-                              isDisabled={cs.tone === 'success'}
-                              isLoading={checkinBusy === a.key}
-                              onClick={() => void doCheckin(pd.id, a.key)}
-                            />
-                          ) : null}
-                          <Button
-                            label="移除"
-                            variant="ghost"
-                            size="sm"
-                            isLoading={busy === 'account:' + a.key}
-                            onClick={() => setConfirm({ kind: 'account', provider: pd.id, account: a.key, label: a.label || a.key })}
-                          />
-                        </HStack>
-                        {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1} title={String(rest.error)}>{restReason(rest.error)}</Text> : null}
-                        {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
-                        {!ua && pd.loading ? <Text type="supporting" color="secondary">正在读取这个账号的用量…</Text> : null}
-                        {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
-                        {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}
-                        {usage ? (
-                          <>
-                            {usage.error ? <Banner status="warning" title="用量没有读到" description={usage.error} /> : null}
-                            {usageGroups.length > 0 ? (
-                              <VStack gap={1.5}>
-                                {usageGroups.map((group, gi) => (
-                                  group.kind === 'compact' ? (
-                                    <Grid key={gi} columns={{ minWidth: 150, max: 3 }} gap={2}>
-                                      {group.views.map((view, vi) => <UsageWindowRow key={vi} view={view} />)}
-                                    </Grid>
-                                  ) : (
-                                    <UsageWindowRow key={gi} view={group.view} />
-                                  )
-                                ))}
-                              </VStack>
-                            ) : null}
-                          </>
-                        ) : null}
-                      </VStack>
-                    );
-                  })}
-                  {catalog.length > 0 ? (
-                    <VStack gap={2}>
+            </HStack>
+            {/* 三个页签都保持挂载，只切换 hidden：筛选词、在途测试结果和滚动位置在切页后保留。 */}
+            <VStack gap={0} className="cuckoo-detail-panes">
+              <VStack
+                gap={0}
+                role="tabpanel"
+                id="cuckoo-detail-panel-accounts"
+                aria-labelledby="cuckoo-detail-tab-accounts"
+                hidden={activeTab !== 'accounts'}
+                className="cuckoo-detail-pane"
+                paddingBlock={3}
+                paddingInlineEnd={2}
+                ref={paneRef('accounts')}
+              >
+                <VStack gap={2} className="cuckoo-detail-controls" paddingBlockEnd={3}>
+                  <HStack gap={2} vAlign="center" wrap="wrap">
+                    <HStack gap={1} vAlign="center">
+                      <StatusDot variant={pdAccounts.length > 0 ? 'success' : 'neutral'} label={pdAccounts.length > 0 ? '已登录' : '未登录'} />
+                      <Text type="supporting" color="secondary">
+                        {pdAccounts.length > 0
+                          ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + catalog.length + ' 个模型 · 已启用 ' + selectedModels.length + ' 个')
+                          : '未登录'}
+                      </Text>
+                    </HStack>
+                    {prov.usage ? (
+                      <Button
+                        label="刷新用量"
+                        variant="secondary"
+                        size="sm"
+                        icon={<Icon icon={ArrowPathIcon} size="sm" />}
+                        isLoading={pd.loading}
+                        onClick={() => void openProviderDetail(pd.id)}
+                      />
+                    ) : null}
+                    {/* 详情弹窗里原本没有添加入口，未登录时提示「先添加账号」却没有按钮可点——这里补上 */}
+                    <Button
+                      label="添加账号"
+                      variant="secondary"
+                      size="sm"
+                      icon={<Icon icon={PlusIcon} size="sm" />}
+                      onClick={() => { setProviderDetail(null); setChooser(prov); }}
+                    />
+                  </HStack>
+                  {prov.checkin ? (
+                    <Switch
+                      label="每天自动签到"
+                      value={autoOn}
+                      isLoading={autoBusy === pd.id}
+                      onChange={(checked: boolean) => void toggleAutoCheckin(pd.id, checked)}
+                      description="开启后每天自动为这个 provider 的账号签到一次（与 magpie 的自动签到相同）。"
+                    />
+                  ) : null}
+                  {pdAccounts.length > 1 ? (
+                    <VStack gap={1}>
                       <HStack gap={2} vAlign="center" wrap="wrap">
-                        <Text weight="semibold">{'模型（' + catalog.length + '）'}</Text>
-                        <Text type="supporting" color="secondary">{'已启用 ' + selectedModels.length + ' 个'}</Text>
-                        <Button label="全选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
-                        <Button label="全不选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, [])} />
-                        <Button label="重新获取模型" variant="secondary" size="sm" isLoading={busy === 'refresh'} onClick={refreshAll} />
-                        <Button label="测试模型" variant="secondary" size="sm" isLoading={testingAny} onClick={() => void runModelTest(pd.id, catalog.filter((m: any) => selectedSet.has(m.id)).map((m: any) => m.id))} />
-                        {failedTested.length > 0 ? (
-                          <Button label={'只选可用（取消 ' + failedTested.length + ' 个）'} variant="ghost" size="sm" onClick={() => { const next = new Set(selectedSet); for (const id of failedTested) next.delete(id); void setModels(pd.id, Array.from(next)); }} />
-                        ) : null}
+                        <Text weight="medium">账号路由</Text>
+                        <Selector
+                          label="账号路由"
+                          isLabelHidden
+                          size="sm"
+                          variant="secondary"
+                          value={prov.routing === 'rotate' || prov.routing === 'order' || prov.routing === 'drain' ? prov.routing : 'quota'}
+                          onChange={(value: string) => void setRouting(pd.id, value)}
+                          options={[
+                            { value: 'quota', label: '额度优先（默认）：优先用额度窗口重置更早的账号，尽量不并发' },
+                            { value: 'drain', label: '用尽再换：一个账号用到 429 再换下一个' },
+                            { value: 'rotate', label: '轮询：每条消息换下一个账号' },
+                            { value: 'order', label: '按顺序：每个账号一条路由' },
+                          ]}
+                        />
                       </HStack>
-                      <TextInput label="筛选模型" value={modelQuery} placeholder="模型名 / id" hasClear onChange={(value: string) => setModelQuery(value)} />
-                      {groupModelsByMaker(shownModels).map((group: any) => (
-                        <VStack key={group.key} gap={1}>
-                          <Text type="supporting" weight="semibold">{group.label + ' · ' + group.models.length}</Text>
-                          <HStack gap={2} wrap="wrap" vAlign="center">
-                            {group.models.map((m: any) => {
-                              const t = modelTests[m.id];
-                              const on = selectedSet.has(m.id);
-                              const badges = modelBadges(m);
-                              return (
-                                <HStack key={m.id} gap={1} vAlign="center" className={'cuckoo-model-row' + (t && t.state === 'testing' ? ' cuckoo-model-row-busy' : '')}>
-                                  <ToggleButton
-                                    label={m.name || m.id}
-                                    size="sm"
-                                    className="cuckoo-model-chip"
-                                    isPressed={on}
-                                    onPressedChange={(pressed: boolean) => {
-                                      const next = new Set(selectedSet);
-                                      if (pressed) next.add(m.id); else next.delete(m.id);
-                                      void setModels(pd.id, Array.from(next));
-                                    }}
-                                  >
-                                    <HStack gap={1} vAlign="center">
-                                      {on ? <Icon icon={CheckIcon} size="sm" /> : null}
-                                      <Text type="supporting" weight={on ? 'semibold' : undefined}>{m.name || m.id}</Text>
-                                      {badges.map((b: string) => <Badge key={b} label={b} variant={b === '免费' ? 'success' : 'neutral'} />)}
-                                    </HStack>
-                                  </ToggleButton>
-                                  {t && t.state === 'ok' ? <Text type="supporting" color="secondary" title={'通过 · ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '')}>{'✓ ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '通过')}</Text> : null}
-                                  {t && t.state === 'error' ? <Text type="supporting" color="secondary" title={String(t.error || '失败')}>{'✗ 失败'}</Text> : null}
-                                  <HStack gap={0} vAlign="center" className="cuckoo-model-actions">
-                                    <Button isIconOnly label="测试这个模型" tooltip="测试这个模型" variant="ghost" size="sm" icon={<Icon icon={BeakerIcon} size="sm" />} isLoading={!!t && t.state === 'testing'} onClick={() => void runModelTest(pd.id, [m.id])} />
-                                    <Button isIconOnly label="模型设置" tooltip="模型设置" variant="ghost" size="sm" icon={<Icon icon={Cog6ToothIcon} size="sm" />} onClick={() => openModelEdit(m)} />
-                                  </HStack>
-                                </HStack>
-                              );
-                            })}
-                          </HStack>
-                        </VStack>
-                      ))}
-                      {shownModels.length === 0 ? <Text type="supporting" color="secondary">没有匹配的模型。</Text> : null}
+                      <Text type="supporting" color="secondary">
+                        {prov.routing === 'rotate'
+                          ? '轮询中：每条消息换下一个账号，同一轮的工具调用留在同一账号；429 / 5xx 会换下一个账号重试。'
+                          : prov.routing === 'drain'
+                            ? '用尽再换：固定用一个账号，429 / 5xx 后换下一个（按列表顺序）；之前的账号恢复了也不回头。' + (drainAcct ? ' 当前：' + (drainAcct.label || drainAcct.key) : '')
+                            : prov.routing === 'quota'
+                              ? '额度优先：额度窗口重置更早的账号先用，同一账号尽量不并发；429 / 5xx 换下一个账号重试。' + (quotaAcct ? ' 当前：' + (quotaAcct.label || quotaAcct.key) : '')
+                              : '按顺序：每个账号各是一条路由，在模型菜单里分开选。'}
+                      </Text>
                     </VStack>
                   ) : null}
-                  {(prov.options || []).length > 0 ? (
-                    <VStack gap={2}>
-                      <Text weight="semibold">高级选项</Text>
-                      <Text type="supporting" color="secondary">来自插件自己的 auth.options；任何带选项的插件都会在这里显示成开关。</Text>
-                      {(prov.options || []).map((o: any) => (
-                        <Switch
-                          key={o.key}
-                          label={(o.labels && (o.labels.zh || o.labels['zh-CN'])) || o.label || o.key}
-                          description={(o.descriptions && (o.descriptions.zh || o.descriptions['zh-CN'])) || o.description || ''}
-                          value={typeof (prov.optionValues || {})[o.key] === 'boolean' ? prov.optionValues[o.key] : o.default === true}
-                          isLoading={optionBusy === o.key}
-                          onChange={(checked: boolean) => void toggleOption(pd.id, o.key, checked)}
+                  {pd.loading ? <Text type="supporting" color="secondary">{pdAccounts.length > 0 ? '正在读取用量…（账号已显示，用量稍后补齐）' : '正在读取用量…'}</Text> : null}
+                  {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
+                </VStack>
+                {pdAccounts.length === 0 && !pd.loading ? (
+                  <EmptyState isCompact title="还没有账号" description="点击「添加账号」选择登录方式。" />
+                ) : null}
+                {pdAccounts.length > 0 ? (
+                  <List density="compact" hasDividers edge="flush" className="cuckoo-detail-accounts">
+                    {pdAccounts.map((a: any) => {
+                      const ua = usageByAccount[a.key] || null;
+                      const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
+                      const usage = ua && ua.ok ? ua.usage : null;
+                      const restEntry = status && status.rests && status.rests[pd.id] ? status.rests[pd.id][a.key] : null;
+                      const rest = restEntry && Number(restEntry.until) > Date.now() ? restEntry : null;
+                      const state = accountStateOf({ rest, loading: pd.loading, ua, usage });
+                      const restLine = rest ? restText(rest.until) : '';
+                      const stateText = accountStatusLine(state, { restText: restLine });
+                      const usageMeta = usage ? accountUsageMeta(usage) : '';
+                      const usageGroups = usage ? groupUsageWindows(usage.windows) : [];
+                      const summaryRing = usageRingSummary(usage);
+                      const errorText = ua && ua.ok === false ? String(ua.error || '') : usage && usage.error ? String(usage.error) : '';
+                      const name = a.label || a.key;
+                      return (
+                        <ListItem
+                          key={a.key}
+                          className="cuckoo-detail-account-item"
+                          label={(
+                            <VStack gap={2} className="cuckoo-detail-account-row">
+                              <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-detail-account-line">
+                                <HStack gap={2} vAlign="center" className="cuckoo-detail-identity">
+                                  {collapsed ? (
+                                    <DetailUsageRing label={name} state={state} usage={usage} summary={summaryRing} meta={usageMeta} restLine={restLine} errorText={errorText} />
+                                  ) : null}
+                                  <VStack gap={0.5} className="cuckoo-detail-who">
+                                    <HStack gap={1.5} vAlign="center" wrap="wrap">
+                                      <Text weight="semibold" maxLines={1} title={name}>{name}</Text>
+                                      {usage && usage.plan ? <Text type="supporting" color="secondary">{planLabel(usage.plan)}</Text> : null}
+                                    </HStack>
+                                    {usageMeta ? <Text type="supporting" color="secondary" title={usageMeta} className="cuckoo-detail-meta">{usageMeta}</Text> : null}
+                                  </VStack>
+                                </HStack>
+                                <HStack gap={1} vAlign="center">
+                                  <StatusDot variant={state.tone} label={state.label} />
+                                  <Text type="supporting" color="secondary" title={restLine || state.label}>{stateText}</Text>
+                                </HStack>
+                                {prov.checkin ? (
+                                  <HStack gap={1} vAlign="center">
+                                    <StatusDot variant={cs.tone} label={cs.text} />
+                                    <Text type="supporting" color="secondary" title={cs.detail || cs.text}>{cs.text}</Text>
+                                    <Button
+                                      label={cs.tone === 'success' ? '已签到' : '签到'}
+                                      variant="secondary"
+                                      size="sm"
+                                      isDisabled={cs.tone === 'success'}
+                                      isLoading={checkinBusy === a.key}
+                                      onClick={() => void doCheckin(pd.id, a.key)}
+                                    />
+                                  </HStack>
+                                ) : null}
+                                <Button
+                                  label="移除"
+                                  variant="ghost"
+                                  size="sm"
+                                  isLoading={busy === 'account:' + a.key}
+                                  onClick={() => setConfirm({ kind: 'account', provider: pd.id, account: a.key, label: name })}
+                                />
+                              </HStack>
+                              {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1} title={String(rest.error)}>{restReason(rest.error)}</Text> : null}
+                              {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
+                              {!ua && pd.loading ? <Text type="supporting" color="secondary">正在读取这个账号的用量…</Text> : null}
+                              {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
+                              {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}
+                              {/* 用量错误/没读到是异常信号，折叠时也保持可见；只有明细行随折叠隐藏。 */}
+                              {usage && usage.error ? <Banner status="warning" title="用量没有读到" description={usage.error} /> : null}
+                              {usage && usageGroups.length > 0 && !collapsed ? (
+                                <VStack gap={1.5}>
+                                  {usageGroups.map((group, gi) => (
+                                    group.kind === 'compact' ? (
+                                      <Grid key={gi} columns={{ minWidth: 150, max: 3 }} gap={2}>
+                                        {group.views.map((view, vi) => <UsageWindowRow key={vi} view={view} />)}
+                                      </Grid>
+                                    ) : (
+                                      <UsageWindowRow key={gi} view={group.view} />
+                                    )
+                                  ))}
+                                </VStack>
+                              ) : null}
+                            </VStack>
+                          )}
                         />
-                      ))}
-                    </VStack>
+                      );
+                    })}
+                  </List>
+                ) : null}
+              </VStack>
+
+              <VStack
+                gap={3}
+                role="tabpanel"
+                id="cuckoo-detail-panel-models"
+                aria-labelledby="cuckoo-detail-tab-models"
+                hidden={activeTab !== 'models'}
+                className="cuckoo-detail-pane"
+                paddingBlock={3}
+                paddingInlineEnd={2}
+                ref={paneRef('models')}
+              >
+                <VStack gap={2} className="cuckoo-detail-models-toolbar" paddingBlock={2}>
+                  <HStack gap={2} vAlign="center" wrap="wrap" hAlign="between">
+                    <HStack gap={2} vAlign="center" wrap="wrap">
+                      <Text weight="semibold">模型目录</Text>
+                      <Badge label={catalog.length} />
+                      <Text type="supporting" color="secondary">{'已启用 ' + summary.modelsEnabled + ' 个'}</Text>
+                      <Button label="全选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
+                      <Button label="全不选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, [])} />
+                      {failedTested.length > 0 ? (
+                        <Button
+                          label={'只选可用（取消 ' + failedTested.length + ' 个）'}
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => void setModels(pd.id, selectOnlyUsable(selectedSet, failedTested))}
+                        />
+                      ) : null}
+                    </HStack>
+                    <HStack gap={1} vAlign="center" wrap="wrap">
+                      <Button
+                        label="重新获取模型"
+                        variant="secondary"
+                        size="sm"
+                        icon={<Icon icon={ArrowPathIcon} size="sm" />}
+                        isLoading={busy === 'refresh'}
+                        onClick={refreshAll}
+                      />
+                      <Button
+                        label="测试模型"
+                        variant="secondary"
+                        size="sm"
+                        icon={<Icon icon={BeakerIcon} size="sm" />}
+                        isLoading={testingAny}
+                        onClick={() => void runModelTest(pd.id, catalog.filter((m: any) => selectedSet.has(m.id)).map((m: any) => m.id))}
+                      />
+                    </HStack>
+                  </HStack>
+                  <TextInput
+                    label="筛选模型"
+                    isLabelHidden
+                    value={modelQuery}
+                    placeholder="模型名 / id"
+                    hasClear
+                    startIcon={<Icon icon={MagnifyingGlassIcon} size="sm" />}
+                    onChange={(value: string) => setModelQuery(value)}
+                  />
+                  {modelQuery.trim() ? (
+                    <Text type="supporting" color="secondary">{'找到 ' + shownModels.length + ' 个模型 · 全选和全不选作用于完整目录'}</Text>
                   ) : null}
                 </VStack>
+                {catalog.length === 0 ? (
+                  <EmptyState isCompact title="没有可用模型" description="这个 provider 目前没有返回模型目录。" />
+                ) : shownModels.length === 0 ? (
+                  <EmptyState isCompact title="没有匹配的模型" description="尝试其他模型名或清空筛选。" />
+                ) : (
+                  groupModelsByMaker(shownModels).map((group: any) => (
+                    <VStack key={group.key} gap={2}>
+                      <HStack vAlign="center" gap={2}>
+                        <Text weight="semibold">{group.label}</Text>
+                        <Text type="supporting" color="secondary">{group.models.length}</Text>
+                      </HStack>
+                      <Grid columns={{ minWidth: 224, max: 3 }} gap={2}>
+                        {group.models.map((m: any) => {
+                          const t = modelTests[m.id];
+                          const on = selectedSet.has(m.id);
+                          const badges = modelBadges(m);
+                          const testText = t && t.state === 'ok'
+                            ? '✓ ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '通过')
+                            : t && t.state === 'error'
+                              ? '✗ 失败'
+                              : t && t.state === 'testing'
+                                ? '测试中'
+                                : '';
+                          const metaText = [...badges, testText].filter(Boolean).join(' · ') || '默认配置';
+                          const metaTitle = t && t.state === 'error' ? String(t.error || '失败') : (m.id || m.name || '');
+                          return (
+                            <HStack
+                              key={m.id}
+                              className={'cuckoo-detail-model-cell' + (t && t.state === 'testing' ? ' cuckoo-detail-model-cell-busy' : '')}
+                              hAlign="between"
+                              vAlign="center"
+                              gap={0}
+                            >
+                              <ToggleButton
+                                size="sm"
+                                className="cuckoo-detail-model-toggle"
+                                label={m.name || m.id}
+                                isPressed={on}
+                                onPressedChange={(pressed: boolean) => {
+                                  const next = new Set(selectedSet);
+                                  if (pressed) next.add(m.id); else next.delete(m.id);
+                                  void setModels(pd.id, Array.from(next));
+                                }}
+                              >
+                                <VStack gap={0.5} hAlign="start" className="cuckoo-detail-model-text">
+                                  <HStack gap={1} vAlign="center">
+                                    {on ? <Icon icon={CheckIcon} size="sm" /> : null}
+                                    <Text type="supporting" weight="semibold" color="inherit" maxLines={1} title={m.name || m.id}>{m.name || m.id}</Text>
+                                  </HStack>
+                                  <Text type="supporting" color="secondary" maxLines={1} title={metaTitle}>{metaText}</Text>
+                                </VStack>
+                              </ToggleButton>
+                              <HStack gap={0} vAlign="center" className="cuckoo-detail-model-actions">
+                                <Button
+                                  isIconOnly
+                                  label={'测试 ' + (m.name || m.id)}
+                                  tooltip="测试这个模型"
+                                  variant="ghost"
+                                  size="sm"
+                                  icon={<Icon icon={BeakerIcon} size="sm" />}
+                                  isLoading={!!t && t.state === 'testing'}
+                                  onClick={() => void runModelTest(pd.id, [m.id])}
+                                />
+                                <Button
+                                  isIconOnly
+                                  label={'设置 ' + (m.name || m.id)}
+                                  tooltip="模型设置"
+                                  variant="ghost"
+                                  size="sm"
+                                  icon={<Icon icon={Cog6ToothIcon} size="sm" />}
+                                  onClick={() => openModelEdit(m)}
+                                />
+                              </HStack>
+                            </HStack>
+                          );
+                        })}
+                      </Grid>
+                    </VStack>
+                  ))
+                )}
+              </VStack>
+
+              {summary.hasAdvanced ? (
+                <VStack
+                  gap={3}
+                  role="tabpanel"
+                  id="cuckoo-detail-panel-advanced"
+                  aria-labelledby="cuckoo-detail-tab-advanced"
+                  hidden={activeTab !== 'advanced'}
+                  className="cuckoo-detail-pane"
+                  paddingBlock={3}
+                  paddingInlineEnd={2}
+                  ref={paneRef('advanced')}
+                >
+                  <VStack gap={1}>
+                    <Text weight="semibold">插件选项</Text>
+                    <Text type="supporting" color="secondary">来自插件自己的 auth.options；任何带选项的插件都会在这里显示成开关。</Text>
+                  </VStack>
+                  <List hasDividers edge="flush">
+                    {(prov.options || []).map((o: any) => {
+                      const ov = optionView(prov, o);
+                      return (
+                        <ListItem
+                          key={ov.key}
+                          label={(
+                            <Switch
+                              label={ov.label}
+                              description={ov.description}
+                              value={ov.value}
+                              labelPosition="start"
+                              labelSpacing="spread"
+                              width="100%"
+                              isLoading={optionBusy === ov.key}
+                              onChange={(checked: boolean) => void toggleOption(pd.id, ov.key, checked)}
+                            />
+                          )}
+                        />
+                      );
+                    })}
+                  </List>
+                </VStack>
               ) : null}
-              <HStack gap={2} className="cuckoo-dialog-actions">
-                <Button label="关闭" variant="ghost" onClick={() => setProviderDetail(null)} />
-              </HStack>
             </VStack>
+            <HStack gap={2} className="cuckoo-dialog-actions cuckoo-detail-footer">
+              <Button label="关闭" variant="ghost" onClick={() => setProviderDetail(null)} />
+            </HStack>
           </Dialog>
         );
       })() : null}

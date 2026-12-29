@@ -6,6 +6,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
+import { AlertDialog } from '@astryxdesign/core/AlertDialog';
 import { TabList, Tab } from '@astryxdesign/core/TabList';
 import { List, ListItem } from '@astryxdesign/core/List';
 import { Banner } from '@astryxdesign/core/Banner';
@@ -83,6 +84,9 @@ import {
   probeAllProgressText, probeAllSummaryText, restingAccountKeys, runProbeAll,
   type ProbeAllProgress,
 } from './magpieProbeAll';
+import {
+  DETAIL_GUARD_TAB, detailModelCatalog, detailModelGuardCopy, shouldBlockDetailClose,
+} from './magpieDetailGuard';
 
 /** 账号详情弹窗打开时刷新 status（使用中计数）的间隔；只在弹窗打开且加载器就绪时启用。 */
 const DETAIL_ACTIVE_POLL_MS = 2000;
@@ -446,6 +450,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [modelEdit, setModelEdit] = useState<any | null>(null);
   const [modelSettingBusy, setModelSettingBusy] = useState(false);
   const [confirm, setConfirm] = useState<any | null>(null);
+  // 详情弹窗的「未选择模型」提示框：关闭详情被拦截时打开，见 docs/requirements/261230-ixnzz1-magpie-detail-model-required.md。
+  // 只存 provider id（不存整份 provider 快照），渲染时按当前 status 重新取，避免刷新后文案/状态过期。
+  const [detailModelGuard, setDetailModelGuard] = useState<string | null>(null);
   const [accountTransfer, setAccountTransfer] = useState<any | null>(null);
   const [transferFile, setTransferFile] = useState<File | null>(null);
   const [transferNote, setTransferNote] = useState('');
@@ -462,6 +469,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const revealAccountRef = useRef<Element | null>(null);
   const detailPaneRefs = useRef<Record<string, HTMLElement | null>>({ accounts: null, models: null, advanced: null });
   const detailScrollRef = useRef<Record<string, number>>({});
+  // 模型页顶部的「模型目录」工具条与当前页签：拦截关闭后把滚动/焦点落到模型页；见 261230-ixnzz1。
+  const detailModelsToolbarRef = useRef<HTMLElement | null>(null);
+  const detailTabRef = useRef<DetailTab>('accounts');
+  const pendingModelsFocusRef = useRef(false);
+  const [detailModelsFocusTick, setDetailModelsFocusTick] = useState(0);
   const usageAnchorRef = useRef<{ node: Element; offset: number } | null>(null);
 
   // 关闭或切换服务商时回到账号页并清空滚动记忆；同一 provider 刷新用量不重置当前页签。
@@ -471,6 +483,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     setUsageExceptions((prev) => prev.size ? new Set<string>() : prev);
     revealAccountRef.current = null;
     usageAnchorRef.current = null;
+    pendingModelsFocusRef.current = false;
     // 关闭弹窗或切换 provider：中止尚未跑完的一键测试批次，并清掉上一批的进度/汇总。
     cancelProbeAll();
     setProbeAllSummary('');
@@ -488,6 +501,59 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (pane) detailScrollRef.current[from] = pane.scrollTop;
     setDetailTab(next);
   }, []);
+  detailTabRef.current = detailTab;
+
+  // 见 261230-ixnzz1：模型页工具条挂载后滚到顶部并把焦点放上去（键盘/读屏用户立刻落在「模型目录」）。
+  const bindDetailModelsToolbar = useCallback((node: HTMLElement | null) => {
+    detailModelsToolbarRef.current = node;
+  }, []);
+  useEffect(() => {
+    if (!pendingModelsFocusRef.current || detailTab !== DETAIL_GUARD_TAB || !providerDetail) return;
+    pendingModelsFocusRef.current = false;
+    const pane = detailPaneRefs.current.models;
+    if (pane) pane.scrollTop = 0;
+    const toolbar = detailModelsToolbarRef.current;
+    if (toolbar && typeof toolbar.focus === 'function') toolbar.focus({ preventScroll: true });
+  }, [detailTab, providerDetail, detailModelsFocusTick]);
+
+  // 见 261230-ixnzz1：提示框只针对当前打开的详情；详情关闭/切换 provider 或 provider 被移除时自动收起，避免残留孤立提示框。
+  useEffect(() => {
+    if (!detailModelGuard) return;
+    if (!providerDetail || providerDetail.id !== detailModelGuard) { setDetailModelGuard(null); return; }
+    const list = (status && status.providers) || [];
+    if (status && !list.some((p: any) => p && p.id === detailModelGuard)) setDetailModelGuard(null);
+  }, [detailModelGuard, providerDetail, status]);
+
+  /**
+   * 关闭服务商详情弹窗的统一入口（底部「关闭」、DialogHeader 的 X、Escape、以及「添加账号」先关详情）。
+   * 当前 provider 一个模型都没选时不关闭，而是弹出提示框并切到「模型」页签；提示框的任何关闭方式都不关闭详情。
+   * 其它弹窗（模型设置、确认、登录、导出/导入等）不走这里。
+   * 见 docs/requirements/261230-ixnzz1-magpie-detail-model-required.md。
+   */
+  const requestCloseProviderDetail = () => {
+    if (!providerDetail) return;
+    const current = ((status && status.providers) || []).find((p: any) => p && p.id === providerDetail.id);
+    if (shouldBlockDetailClose(current)) {
+      setDetailModelGuard(providerDetail.id);
+      return;
+    }
+    setDetailModelGuard(null);
+    setProviderDetail(null);
+  };
+
+  /** 从「未选择模型」提示框切到模型页签：关闭提示框本身、保持详情打开、滚到顶部并聚焦「模型目录」。 */
+  const goToDetailModelsTab = () => {
+    const from = detailTabRef.current;
+    const pane = detailPaneRefs.current[from];
+    if (pane) detailScrollRef.current[from] = pane.scrollTop;
+    // 模型页本次总是从顶部开始展示（不恢复上次滚到一半的位置）。
+    detailScrollRef.current.models = 0;
+    setDetailModelGuard(null);
+    pendingModelsFocusRef.current = true;
+    if (from !== DETAIL_GUARD_TAB) setDetailTab(DETAIL_GUARD_TAB);
+    // 即使已在模型页也递增一次，让聚焦发生在提示框卸载之后（提示框打开时详情被遮罩为 inert，直接聚焦会失败）。
+    setDetailModelsFocusTick((n) => n + 1);
+  };
 
   // 切页签时恢复该页签上次的滚动位置（首次进入为顶部）；只切可见性，不卸载内容，保留筛选/测试等状态。
   useLayoutEffect(() => {
@@ -1842,9 +1908,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           : undefined;
         // 输入与生效值不同才可保存（非法值也允许点保存，以触发校验提示）。
         const quotaLimitCanSave = quotaLimitShown !== String(quotaLimit);
-        const modelMap = new Map<string, string>();
-        for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
-        const catalog: any[] = Array.isArray(prov.allModels) && prov.allModels.length > 0 ? prov.allModels : Array.from(modelMap.entries()).map(([id, name]) => ({ id, name }));
+        // 模型目录走纯逻辑 detailModelCatalog（优先 allModels，空时退回账号 models）；
+        // 已选模型沿用原来的归一化（只用于页签计数与勾选态），关闭守卫的判定见 magpieDetailGuard.ts。
+        const catalog: any[] = detailModelCatalog(prov);
         const selectedModels: string[] = Array.isArray(prov.selectedModels) ? prov.selectedModels : [];
         const selectedSet = new Set(selectedModels);
         // 模型筛选与测试统计统一走纯逻辑 filterModels（见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md）：
@@ -1883,8 +1949,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           : !hideUsage;
         const paneRef = (key: string) => (el: HTMLElement | null) => { detailPaneRefs.current[key] = el; };
         return (
-          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={1040} maxHeight="90dvh">
-            <DialogHeader title={providerLabel(prov)} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
+          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) requestCloseProviderDetail(); }} purpose="form" width={1040} maxHeight="90dvh">
+            <DialogHeader title={providerLabel(prov)} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => requestCloseProviderDetail()} />
             {/* 页签条与底部关闭固定在弹窗内，只有当前页签的 pane 滚动：长列表时入口始终可见。 */}
             <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap" className="cuckoo-detail-tabbar">
               <TabList
@@ -2059,7 +2125,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         variant="primary"
                         size="sm"
                         icon={<Icon icon={PlusIcon} size="sm" />}
-                        onClick={() => { setProviderDetail(null); setChooser(prov); }}
+                        onClick={() => {
+                          // 见 261230-ixnzz1：先关详情再开登录方式选择；未选模型时同样被守卫拦下（不关闭详情、不打开选择框）。
+                          if (shouldBlockDetailClose(prov)) {
+                            setDetailModelGuard(prov.id);
+                            return;
+                          }
+                          setDetailModelGuard(null);
+                          setProviderDetail(null);
+                          setChooser(prov);
+                        }}
                       />
                     </HStack>
                   </HStack>
@@ -2296,7 +2371,15 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 paddingInlineEnd={2}
                 ref={paneRef('models')}
               >
-                <VStack gap={2} className="cuckoo-detail-models-toolbar" paddingBlock={2}>
+                <VStack
+                  gap={2}
+                  className="cuckoo-detail-models-toolbar"
+                  paddingBlock={2}
+                  ref={bindDetailModelsToolbar}
+                  role="region"
+                  aria-label="模型目录"
+                  tabIndex={-1}
+                >
                   <HStack gap={2} vAlign="center" wrap="wrap" hAlign="between">
                     <HStack gap={2} vAlign="center" wrap="wrap">
                       <Text weight="semibold">模型目录</Text>
@@ -2498,9 +2581,31 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               ) : null}
             </VStack>
             <HStack gap={2} className="cuckoo-dialog-actions cuckoo-detail-footer">
-              <Button label="关闭" variant="ghost" onClick={() => setProviderDetail(null)} />
+              <Button label="关闭" variant="ghost" onClick={() => requestCloseProviderDetail()} />
             </HStack>
           </Dialog>
+        );
+      })() : null}
+
+      {detailModelGuard ? (() => {
+        // 见 261230-ixnzz1：详情弹窗未选模型时的提示框。AlertDialog 自带 role="alertdialog" 与遮罩；
+        // 它叠在详情之上（嵌套图层，Escape 只关它自己），无论点确认还是按 Escape/取消，都只关闭提示框并切到模型页，
+        // 绝不关闭详情弹窗——用户必须选到至少一个模型才能离开。
+        const guardProv = providers.find((x: any) => x && x.id === detailModelGuard) || null;
+        if (!guardProv) return null;
+        const guardCopy = detailModelGuardCopy(guardProv, detailModelCatalog(guardProv));
+        return (
+          <AlertDialog
+            isOpen
+            onOpenChange={(open: boolean) => { if (!open) goToDetailModelsTab(); }}
+            title={guardCopy.title}
+            description={guardCopy.description}
+            actionLabel={guardCopy.actionLabel}
+            actionVariant="primary"
+            onAction={() => goToDetailModelsTab()}
+            cancelLabel="留在这里"
+            width={520}
+          />
         );
       })() : null}
 

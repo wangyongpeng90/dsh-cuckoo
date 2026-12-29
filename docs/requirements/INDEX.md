@@ -78,3 +78,4 @@
 | 261229-22g7lg | 账号休息时手动测试是否解除限制，并把账号详情弹窗调大 | active | feat/261229-22g7lg-magpie-rest-probe-bigger-detail |
 | 261229-o6npsf | 额度优先（quota）路由可配置「额度使用上限」（默认 80%） | active | feat/261229-o6npsf-magpie-quota-usage-limit |
 | 261229-uo5425 | 账号详情显示每个账号是否正在使用中以及正在使用的对话/请求数 | active | feat/261229-uo5425-magpie-account-active-count |
+| 261230-ixnzz1 | 服务商详情未选择模型时阻止关闭并提示切到模型页签 | active | feat/261230-ixnzz1-magpie-detail-model-required |

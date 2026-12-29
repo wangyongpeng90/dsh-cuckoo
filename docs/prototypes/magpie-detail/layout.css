@@ -178,14 +178,28 @@
   padding: var(--spacing-2);
   text-align: start;
 }
+.cuckoo-root .freeLabel {
+  color: var(--color-on-success);
+  background: var(--color-success);
+  border-radius: var(--radius-inner);
+  padding-inline: var(--spacing-1-5);
+  white-space: nowrap;
+}
 .cuckoo-root .modelActions {
   color: var(--color-text-secondary);
   flex: none;
 }
-@media (hover: hover) {
-  .cuckoo-root .modelCell:not(:hover):not(:focus-within) .modelActions {
-    opacity: 0.62;
+/* 见 261229-l5ga6r。保留占位和 Tab 顺序，鼠标点击留下的普通焦点不应使按钮常驻。 */
+@media (hover: hover) and (pointer: fine) {
+  .cuckoo-root .modelActions {
+    transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
   }
+  .cuckoo-root .modelCell:not(:hover):not(:has(:focus-visible)) .modelActions {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (hover: hover) {
   .cuckoo-root .accountRow:hover {
     background: var(--color-background-muted);
   }

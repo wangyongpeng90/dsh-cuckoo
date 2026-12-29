@@ -37,3 +37,4 @@
 | 261229-v3r1fy | Magpie 近期改动隔离验收与真实回归测试（loader-host/SSE/热重载/无头浏览器/导出导入） | active | test/261229-v3r1fy-magpie-acceptance |
 | 261229-2amg1z | Magpie 详情原型按路由排列账号并移除状态列 | active | docs/261229-2amg1z-magpie-route-order |
 | 261229-8xuk08 | Magpie 原型的各项用量共用账号小圆环 | active | docs/261229-8xuk08-magpie-mini-rings |
+| 261229-l5ga6r | Magpie 详情原型按需显示模型操作与突出免费标记 | active | docs/261229-l5ga6r-magpie-model-hover |

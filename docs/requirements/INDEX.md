@@ -16,3 +16,4 @@
 | 261223-nt69it | Magpie 市场增加国内镜像：官方源优先、失败自动切镜像、可手动切换 | active | feat/261223-nt69it-magpie-market-mirror |
 | 261223-t1gvqs | Magpie 已安装插件查询更新与单个更新（已安装列表 + 侧栏红点） | active | feat/261223-t1gvqs-magpie-plugin-updates |
 | 261228-6rczkd | Magpie 订阅市场发现逻辑对齐 magpie（registry + tagged 目录） | active | feat/261223-t1gvqs-magpie-plugin-updates |
+| 261229-zb9nii | Magpie 稳定性加固、用量分桶修正与图片输入能力修复 | active | feat/261223-t1gvqs-magpie-plugin-updates |

@@ -320,10 +320,13 @@ export default function CuckooPage() {
   });
 
   const applyUpdateNow = () => run('update', async () => {
-    setUpdateMsg('正在安装最新版…');
+    const viaGit = update && update.source === 'source';
+    setUpdateMsg(viaGit ? '正在 git pull 更新源码…' : '正在安装最新版…');
     const out = await post('/cuckoo/update/apply');
     if (out && out.ok === false) { setUpdateMsg(out.error || '更新失败'); return; }
-    setUpdateMsg('已安装 ' + String(out.version || '最新版') + '，重启 DSH 后生效');
+    setUpdateMsg(viaGit
+      ? ('已更新到 ' + String(out.version || '最新版') + '，源码目录已热重载')
+      : ('已安装 ' + String(out.version || '最新版') + '，重启 DSH 后生效'));
     dismissUpdate();
 
     await refresh();
@@ -921,7 +924,7 @@ export default function CuckooPage() {
             <Section padding={6} variant="muted">
               <VStack gap={3}>
                 <SectionHead icon={InformationCircleIcon} title="更新说明" />
-                <Text color="secondary">插件只做版本检查，发现新版本时在管理页弹出提示。点「立即更新」会调用当前 profile 的包管理器安装 dsh-cuckoo 最新版，装完重启 DSH 生效。</Text>
+                <Text color="secondary">插件只做版本检查，发现新版本时在管理页弹出提示。点「立即更新」会调用当前 profile 的包管理器安装 dsh-cuckoo 最新版，装完重启 DSH 生效；源码链接安装则执行 git pull 更新源码并热重载。</Text>
               </VStack>
             </Section>
 

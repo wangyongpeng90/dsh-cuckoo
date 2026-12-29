@@ -17,3 +17,4 @@
 | 261223-t1gvqs | Magpie 已安装插件查询更新与单个更新（已安装列表 + 侧栏红点） | done | feat/261223-t1gvqs-magpie-plugin-updates |
 | 261228-6rczkd | Magpie 订阅市场发现逻辑对齐 magpie（registry + tagged 目录） | done | feat/261223-t1gvqs-magpie-plugin-updates |
 | 261229-zb9nii | Magpie 稳定性加固、用量分桶修正与图片输入能力修复 | done | feat/261223-t1gvqs-magpie-plugin-updates |
+| 261229-3gi4ls | 修复「检查更新」能查到新版本、点「立即更新」却无法更新（源码链接安装 / 热重载构建版本过期） | active | fix/261229-3gi4ls-update-apply-fix |

@@ -101473,13 +101473,14 @@ function CuckooPage() {
     await refresh();
   });
   const applyUpdateNow = () => run("update", async () => {
-    setUpdateMsg("\u6B63\u5728\u5B89\u88C5\u6700\u65B0\u7248\u2026");
+    const viaGit = update2 && update2.source === "source";
+    setUpdateMsg(viaGit ? "\u6B63\u5728 git pull \u66F4\u65B0\u6E90\u7801\u2026" : "\u6B63\u5728\u5B89\u88C5\u6700\u65B0\u7248\u2026");
     const out = await post2("/cuckoo/update/apply");
     if (out && out.ok === false) {
       setUpdateMsg(out.error || "\u66F4\u65B0\u5931\u8D25");
       return;
     }
-    setUpdateMsg("\u5DF2\u5B89\u88C5 " + String(out.version || "\u6700\u65B0\u7248") + "\uFF0C\u91CD\u542F DSH \u540E\u751F\u6548");
+    setUpdateMsg(viaGit ? "\u5DF2\u66F4\u65B0\u5230 " + String(out.version || "\u6700\u65B0\u7248") + "\uFF0C\u6E90\u7801\u76EE\u5F55\u5DF2\u70ED\u91CD\u8F7D" : "\u5DF2\u5B89\u88C5 " + String(out.version || "\u6700\u65B0\u7248") + "\uFF0C\u91CD\u542F DSH \u540E\u751F\u6548");
     dismissUpdate();
     await refresh();
   });
@@ -102000,7 +102001,7 @@ function CuckooPage() {
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Section, { padding: 6, variant: "muted", children: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 3, children: [
             /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(SectionHead, { icon: InformationCircleIcon_default, title: "\u66F4\u65B0\u8BF4\u660E" }),
-            /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\u3002" })
+            /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { color: "secondary", children: "\u63D2\u4EF6\u53EA\u505A\u7248\u672C\u68C0\u67E5\uFF0C\u53D1\u73B0\u65B0\u7248\u672C\u65F6\u5728\u7BA1\u7406\u9875\u5F39\u51FA\u63D0\u793A\u3002\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4F1A\u8C03\u7528\u5F53\u524D profile \u7684\u5305\u7BA1\u7406\u5668\u5B89\u88C5 dsh-cuckoo \u6700\u65B0\u7248\uFF0C\u88C5\u5B8C\u91CD\u542F DSH \u751F\u6548\uFF1B\u6E90\u7801\u94FE\u63A5\u5B89\u88C5\u5219\u6267\u884C git pull \u66F4\u65B0\u6E90\u7801\u5E76\u70ED\u91CD\u8F7D\u3002" })
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Section, { padding: 6, children: /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 4, children: [
             /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(SectionHead, { icon: UserGroupIcon_default, title: "QQ \u7FA4", description: "\u626B\u7801\u8FDB\u7FA4\u4EA4\u6D41 \xB7 \u7FA4\u53F7 250383183" }),

@@ -111,8 +111,14 @@ test("recordUsageLedger：任意 provider/账号写入后，次日换日仍保�
   resetLedger();
   writeAuth({ "trae-cn": { accountId: "trae-user-1" }, "qoder#a": { accountId: "qoder-user-1" } });
   const day1 = Date.parse("2026-12-29T02:00:00Z");
-  recordUsageLedger({ provider: "trae-cn", account: "trae-cn", model: "doubao-code", usage: { inputTokens: 10, outputTokens: 5 } });
-  recordUsageLedger({ provider: "qoder", account: "qoder#a", model: "qwen3-coder", usage: { inputTokens: 3, outputTokens: 2 } });
+  // recordUsageLedger 内部用 Date.now() 换日：把「今天」固定在 day1，否则测试结果会随真实日期漂移
+  // （真实日期已经到 12-30 时，写入阶段就把 usage-state 记为 12-30，后面 ensureLedgerDay(day2) 自然返回 false）。
+  const realNow = Date.now;
+  Date.now = () => day1;
+  try {
+    recordUsageLedger({ provider: "trae-cn", account: "trae-cn", model: "doubao-code", usage: { inputTokens: 10, outputTokens: 5 } });
+    recordUsageLedger({ provider: "qoder", account: "qoder#a", model: "qwen3-coder", usage: { inputTokens: 3, outputTokens: 2 } });
+  } finally { Date.now = realNow; }
   const rows1 = readRows();
   assert.equal(rows1.length, 2);
   assert.equal(rows1[0].providerAccount, "trae-user-1");

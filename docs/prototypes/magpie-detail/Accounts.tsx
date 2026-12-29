@@ -8,14 +8,14 @@ import { Tooltip } from '@astryxdesign/core/Tooltip';
 import { Selector } from '@astryxdesign/core/Selector';
 import { Switch } from '@astryxdesign/core/Switch';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
-import { Grid } from '@astryxdesign/core/Grid';
-import { ArrowPathIcon, PlusIcon, CheckIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
+import { ProgressBar } from '@astryxdesign/core/ProgressBar';
+import { ArrowPathIcon, PlusIcon, CheckIcon, ExclamationCircleIcon, ClockIcon } from '@heroicons/react/24/outline';
 import { routeOrder } from './routeOrder';
 import { rows, provider, states, routes, round, type Account, type Meter } from './sample';
 
-function Ring({ meter }: { meter?: Meter }) {
+function Ring({ meter, large = false }: { meter?: Meter; large?: boolean }) {
   const pct = meter?.used;
-  const size = 20;
+  const size = large ? 56 : 20;
   const progress = pct == null ? 0 : Math.min(100, Math.max(0, pct));
   return (
     <svg
@@ -24,10 +24,10 @@ function Ring({ meter }: { meter?: Meter }) {
       viewBox="0 0 32 32"
       fill="none"
       stroke="currentColor"
-      strokeWidth={3.4}
+      strokeWidth={large ? 2.7 : 3.4}
       aria-hidden="true"
     >
-      <circle cx="16" cy="16" r="13.5" opacity={pct == null ? 0.48 : 0.21} />
+      <circle cx="16" cy="16" r="13.5" opacity={pct == null ? 0.48 : large ? 0.13 : 0.21} />
       {progress > 0 && (
         <circle
           cx="16"
@@ -38,6 +38,20 @@ function Ring({ meter }: { meter?: Meter }) {
           strokeLinecap="round"
           transform="rotate(-90 16 16)"
         />
+      )}
+      {large && pct != null && (
+        <text
+          x="16"
+          y="16.5"
+          textAnchor="middle"
+          dominantBaseline="middle"
+          stroke="none"
+          fill="currentColor"
+          fontSize="7.6"
+          fontWeight="700"
+        >
+          {progress >= 100 ? 100 : Math.min(99, Math.round(progress))}%
+        </text>
       )}
       {pct == null && <path d="M12 16h8" strokeWidth="2" strokeLinecap="round" />}
     </svg>
@@ -110,63 +124,124 @@ function Summary({ a }: { a: Account }) {
     </Tooltip>
   );
 }
-function UsageItem({ meter: m, stale }: { meter: Meter; stale: boolean }) {
-  const full = m.used != null && m.used >= 100;
+function Reading({ meter: m, main = false }: { meter: Meter; main?: boolean }) {
+  return (
+    <HStack gap={1} vAlign="center" wrap="wrap" className="reading">
+      <Text weight="semibold" size={main ? 'xl' : 'lg'} hasTabularNumbers>
+        {m.amount}
+        {m.unit}
+      </Text>
+      {m.limit > 0 && (
+        <Text type="supporting" color="secondary" hasTabularNumbers>
+          / {m.limit}
+          {m.unit}
+        </Text>
+      )}
+    </HStack>
+  );
+}
+
+function ResetTime({ meter: m, long = false }: { meter: Meter; long?: boolean }) {
+  if (!m.resetSecs) return null;
+  const hours = m.resetSecs / 3600;
+  const short = hours % 24 ? hours + ' 小时' : hours / 24 + ' 天';
+  return (
+    <HStack gap={1} vAlign="center" className="resetTime">
+      <Icon icon={ClockIcon} size="xsm" />
+      <Text type="supporting" color="inherit" hasTabularNumbers>
+        {long ? m.reset + '重置' : short}
+      </Text>
+    </HStack>
+  );
+}
+
+function UsageItem({ meter: m, stale, main = false }: { meter: Meter; stale: boolean; main?: boolean }) {
   const warning = m.used != null && m.used >= 90;
-  const percent = m.used == null ? '暂无比例' : full ? '已用完' : Math.min(99, Math.round(m.used)) + '%';
+  const percent = m.used == null ? '暂无比例' : m.used >= 100 ? '已用完' : Math.min(99, Math.round(m.used)) + '%';
   const info = [
     m.name + (stale ? ' · 上次记录' : ''),
     m.used == null ? '暂无比例' : '已用 ' + round(m.used) + '%',
     m.limit > 0 ? '剩余 ' + round(Math.max(0, m.limit - m.amount)) + m.unit : '',
     m.reset && m.reset + '重置',
-  ].filter(Boolean).join(' · ');
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const label = info + '，' + (m.limit > 0 ? details(m) : m.amount + m.unit);
+  const cls = 'meter' + (warning ? ' warn' : '');
   return (
     <Tooltip content={info} delay={120} focusTrigger="always" touchTrigger="tap">
-      <HStack
-        className={warning ? 'meter warn' : 'meter'}
-        gap={1.5}
-        vAlign="center"
-        tabIndex={0}
-        role="img"
-        aria-label={m.name + '，' + details(m) + '，' + percent + (m.reset ? '，' + m.reset + '重置' : '')}
-      >
-        <Ring meter={m} />
-        <VStack gap={0.5} className="reading">
-          <HStack gap={1.5} vAlign="center" wrap="wrap">
-            <Text color="secondary" type="supporting">{m.name}</Text>
-            <Text color={warning ? 'inherit' : 'secondary'} type="supporting" weight="medium" hasTabularNumbers>
+      {main ? (
+        <HStack
+          className={cls + ' mainQuota'}
+          vAlign="center"
+          gap={3}
+          tabIndex={0}
+          role="group"
+          aria-label={label}
+        >
+          <Ring meter={m} large />
+          <VStack className="primaryReading" gap={0.5}>
+            <Text type="supporting" weight="medium" color="secondary">
+              {m.name} · {m.used != null && m.used >= 100 ? '已用完' : '已用'}
+            </Text>
+            <Reading meter={m} main />
+            <ResetTime meter={m} long />
+          </VStack>
+        </HStack>
+      ) : (
+        <VStack className={cls + ' subQuota'} tabIndex={0} gap={1} role="group" aria-label={label}>
+          <HStack gap={1} hAlign="between" vAlign="center" className="quotaLabel">
+            <Text weight="medium" color="secondary" type="supporting">
+              {m.name}
+            </Text>
+            <Text type="supporting" color="inherit" hasTabularNumbers weight="semibold">
               {percent}
             </Text>
           </HStack>
-          <HStack gap={1.5} vAlign="center" wrap="wrap">
-            <Text weight="semibold" hasTabularNumbers>
-              {details(m).replace(' / ', '/')}
-            </Text>
-            {m.reset && (
-              <Text color="secondary" type="supporting">
-                {m.reset.replace(/\s/g, '')}重置
-              </Text>
-            )}
+          <HStack gap={1} vAlign="center" hAlign="between" wrap="wrap">
+            <Reading meter={m} />
+            <ResetTime meter={m} />
           </HStack>
+          {m.used != null && (
+            <ProgressBar
+              label={m.name + '已用'}
+              value={Math.min(100, Math.max(0, m.used))}
+              isLabelHidden
+              variant={warning ? 'warning' : 'accent'}
+            />
+          )}
         </VStack>
-      </HStack>
+      )}
     </Tooltip>
   );
 }
+
 function Usage({ a }: { a: Account }) {
+  // 见 261229-r9zs8h。汇总项来自样例指定的窗口引用。未指定时保留所有窗口，不合计不同单位。
+  const rest = a.windows.filter((m) => m !== a.summary);
+  const stale = a.state === 'error';
+  const note = [a.note, a.balance, a.until && '有效期至 ' + a.until].filter(Boolean).join(' · ');
   return (
-    <VStack gap={2} paddingBlockEnd={2} className="breakdown">
-      {!!a.windows.length && (
-        <Grid columns={{ minWidth: 156, max: 4 }} gap={3}>
-          {a.windows.map((m, i) => (
-            <UsageItem key={i} meter={m} stale={a.state === 'error'} />
-          ))}
-        </Grid>
+    <VStack gap={1.5} paddingBlockEnd={2} className="breakdown">
+      {(a.summary || !!rest.length) && (
+        <HStack className="quotaStrip" vAlign="center" gap={0}>
+          {a.summary && <UsageItem meter={a.summary} stale={stale} main />}
+          {!!rest.length && (
+            <HStack className="quotaParts" gap={0}>
+              {rest.map((m, i) => (
+                <UsageItem key={i} meter={m} stale={stale} />
+              ))}
+            </HStack>
+          )}
+        </HStack>
       )}
-      {(a.note || a.until || a.balance) && (
-        <Text color="secondary" type="supporting">
-          {[a.note, a.balance, a.until && '有效期至 ' + a.until].filter(Boolean).join(' · ')}
-        </Text>
+      {note && (
+        <HStack gap={1.5} className="quotaNote" vAlign="center">
+          {stale && <Icon icon={ExclamationCircleIcon} size="sm" />}
+          <Text color="secondary" type="supporting">
+            {note}
+          </Text>
+        </HStack>
       )}
     </VStack>
   );

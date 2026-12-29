@@ -105,32 +105,146 @@
 .cuckoo-root .checkin > svg {
   color: var(--color-icon-success);
 }
+.cuckoo-root .breakdown {
+  container-type: inline-size;
+  container-name: quota;
+}
+.cuckoo-root .quotaStrip {
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--color-background-blue) 24%, var(--color-background-surface)),
+    color-mix(in srgb, var(--color-background-body) 52%, var(--color-background-surface)) 40%
+  );
+  border-radius: var(--radius-element);
+  padding: var(--spacing-3) var(--spacing-4);
+}
 .cuckoo-root .meter {
-  color: var(--color-text-secondary);
+  color: var(--color-text-accent);
   min-width: 0;
   cursor: help;
   border-radius: var(--radius-inner);
+  overflow-wrap: anywhere;
 }
 .cuckoo-root .meter.warn {
-  color: var(--color-text-warning);
-}
-.cuckoo-root .meter svg {
-  flex: none;
-  color: color-mix(in srgb, var(--color-text-accent) 64%, var(--color-border-blue));
-}
-.cuckoo-root .meter.warn svg {
-  color: color-mix(in srgb, var(--color-border-orange) 70%, var(--color-text-orange));
+  color: color-mix(in srgb, var(--color-text-orange) 80%, var(--color-border-orange));
 }
 .cuckoo-root .meter:focus-visible {
   outline: var(--border-width) solid var(--focus-outline-color);
   outline-offset: var(--spacing-1);
 }
+.cuckoo-root .mainQuota {
+  flex: 0 0 26%;
+  padding-inline-end: var(--spacing-2);
+  box-sizing: border-box;
+}
+.cuckoo-root .mainQuota > svg,
+.cuckoo-root .resetTime {
+  flex: none;
+}
+.cuckoo-root .primaryReading,
 .cuckoo-root .reading {
   min-width: 0;
-  overflow-wrap: anywhere;
 }
-.cuckoo-root .breakdown {
-  padding-inline-start: var(--spacing-8);
+.cuckoo-root .reading {
+  align-items: baseline;
+}
+.cuckoo-root .reading > :first-child {
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+.cuckoo-root .quotaParts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  flex: 1;
+  min-width: 0;
+  column-gap: var(--spacing-5);
+  row-gap: var(--spacing-4);
+}
+.cuckoo-root .quotaStrip:has(.mainQuota) .quotaParts {
+  border-inline-start: var(--border-width) solid var(--color-border);
+  padding-inline-start: var(--spacing-5);
+}
+.cuckoo-root .quotaLabel > :last-child {
+  white-space: nowrap;
+}
+.cuckoo-root .resetTime,
+.cuckoo-root .quotaNote {
+  color: var(--color-text-secondary);
+}
+.cuckoo-root .quotaNote {
+  padding-inline-start: var(--spacing-3);
+}
+.cuckoo-root .subQuota .astryx-progress-bar-track {
+  height: var(--spacing-1-5);
+  background: color-mix(in srgb, var(--color-border-emphasized) 68%, transparent);
+  border-radius: var(--radius-none);
+  mask: linear-gradient(to right, currentColor 80%, transparent 80%) 0 0 / 5% 100%;
+}
+.cuckoo-root .subQuota .astryx-progress-bar-fill {
+  border-radius: var(--radius-none);
+  background: linear-gradient(
+    to right,
+    var(--color-text-accent),
+    color-mix(in srgb, var(--color-border-blue) 48%, var(--color-text-accent))
+  );
+}
+.cuckoo-root .subQuota.warn .astryx-progress-bar-fill {
+  background: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));
+}
+.cuckoo-root .mainQuota.warn > svg circle {
+  color: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));
+}
+.cuckoo-root .subQuota .astryx-progress-bar {
+  margin-block-start: var(--spacing-0-5);
+}
+.cuckoo-root .subQuota {
+  justify-content: space-between;
+}
+@container quota (max-width: 44rem) {
+  .cuckoo-root .quotaStrip {
+    padding: var(--spacing-3);
+  }
+  .cuckoo-root .mainQuota {
+    flex-basis: 30%;
+  }
+  .cuckoo-root .quotaParts {
+    column-gap: var(--spacing-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  }
+  .cuckoo-root .quotaStrip:has(.mainQuota) .quotaParts {
+    padding-inline-start: var(--spacing-3);
+  }
+}
+@container quota (max-width: 40rem) {
+  .cuckoo-root .quotaStrip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-4);
+    row-gap: var(--spacing-4);
+    align-items: center;
+  }
+  .cuckoo-root .quotaParts,
+  .cuckoo-root .quotaStrip:has(.mainQuota) .quotaParts {
+    display: contents;
+    border: none;
+    padding: 0;
+  }
+  .cuckoo-root .mainQuota {
+    gap: var(--spacing-1-5);
+    padding: 0;
+  }
+  .cuckoo-root .mainQuota > svg {
+    width: var(--spacing-10);
+    height: var(--spacing-10);
+  }
+  .cuckoo-root .mainQuota .reading > :first-child {
+    font-size: var(--font-size-lg);
+  }
+}
+@container quota (max-width: 20rem) {
+  .cuckoo-root .quotaStrip {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .cuckoo-root .modelTools {
   position: sticky;
@@ -200,7 +314,7 @@
   }
 }
 @media (hover: hover) {
-  .cuckoo-root .accountRow:hover {
+  .cuckoo-root .accountRow:not(:has(.breakdown)):hover {
     background: var(--color-background-muted);
   }
 }
@@ -231,9 +345,6 @@
   .cuckoo-root .login,
   .cuckoo-root .plan {
     display: none;
-  }
-  .cuckoo-root .breakdown {
-    padding-inline-start: 0;
   }
 }
 @media (max-width: 32rem) {

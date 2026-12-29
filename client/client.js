@@ -100324,6 +100324,53 @@ function accountUsageMeta(usage) {
   return parts.join(" \xB7 ");
 }
 
+// src/client/magpieHooks.ts
+var UI_LOCALE = "zh";
+function pickLang(map, locale = UI_LOCALE) {
+  if (!map || typeof map !== "object" || Array.isArray(map)) return "";
+  const loc = String(locale || UI_LOCALE);
+  const base = loc.split("-")[0];
+  for (const key of [loc, base]) {
+    const v = map[key];
+    if (typeof v === "string" && v.trim()) return v.trim();
+  }
+  return "";
+}
+function actionLabel(action, locale = UI_LOCALE) {
+  return pickLang(action && action.labels, locale) || String(action && action.label || "");
+}
+function actionConfirm(action, locale = UI_LOCALE) {
+  return pickLang(action && action.confirms, locale) || String(action && action.confirm || "");
+}
+function actionMessage(result, locale = UI_LOCALE) {
+  return pickLang(result && result.messages, locale) || String(result && result.message || "");
+}
+function optionLabel(option, locale = UI_LOCALE) {
+  return pickLang(option && option.labels, locale) || String(option && option.label || option && option.key || "");
+}
+function optionDescription(option, locale = UI_LOCALE) {
+  return pickLang(option && option.descriptions, locale) || String(option && option.description || "");
+}
+function optionConfirm(option, locale = UI_LOCALE) {
+  return pickLang(option && option.confirms, locale) || String(option && option.confirm || "");
+}
+function isTopOption(option) {
+  return !!option && option.placement === "top";
+}
+function optionValueOf(provider, option) {
+  const values = provider && provider.optionValues ? provider.optionValues : {};
+  if (typeof values[option.key] === "boolean") return values[option.key];
+  return option.default === true;
+}
+function activeModelFilters(provider, locale = UI_LOCALE) {
+  const opts = provider && Array.isArray(provider.options) ? provider.options : [];
+  const out = [];
+  for (const o of opts) {
+    if (o && o.filtersModels === true && optionValueOf(provider, o)) out.push(optionLabel(o, locale));
+  }
+  return out;
+}
+
 // src/client/MagpieView.tsx
 var import_jsx_runtime85 = __toESM(require_jsx_runtime(), 1);
 async function api(path, init) {
@@ -100388,6 +100435,9 @@ function sourceLabel(source) {
 }
 function providerLabel(p) {
   return String(p && (p.displayName || p.name || p.id) || "");
+}
+function pickImportFrom(p) {
+  return pickLang(p && p.importFroms) || String(p && p.importFrom || "");
 }
 function allExportKeys(providers) {
   return (providers || []).flatMap((p) => (p.accounts || []).map((a) => a.key));
@@ -100589,6 +100639,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [checkinBusy, setCheckinBusy] = (0, import_react162.useState)("");
   const [checkinNote, setCheckinNote] = (0, import_react162.useState)(null);
   const [autoBusy, setAutoBusy] = (0, import_react162.useState)("");
+  const [actionBusy, setActionBusy] = (0, import_react162.useState)("");
+  const [actionNote, setActionNote] = (0, import_react162.useState)({});
+  const [optionConfirmAsk, setOptionConfirmAsk] = (0, import_react162.useState)(null);
+  const [pluginImport, setPluginImport] = (0, import_react162.useState)(null);
   const [modelQuery, setModelQuery] = (0, import_react162.useState)("");
   const [optionBusy, setOptionBusy] = (0, import_react162.useState)("");
   const [modelTests, setModelTests] = (0, import_react162.useState)({});
@@ -100990,6 +101044,74 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setCheckinNote({ account, text: "\u7B7E\u5230\u5931\u8D25\uFF1A" + message(e) });
     } finally {
       setCheckinBusy("");
+    }
+  };
+  const doUsageAction = async (providerId, account, action) => {
+    const key = providerId + "|" + account;
+    setActionBusy(key + "|" + action.id);
+    setActionNote((prev) => {
+      const next = { ...prev };
+      delete next[account];
+      return next;
+    });
+    try {
+      const out = await post("/cuckoo/magpie/usage/action", { provider: providerId, account, id: action.id });
+      if (!out || out.ok === false) {
+        setActionNote((prev) => ({ ...prev, [account]: { text: "\u6267\u884C\u5931\u8D25\uFF1A" + (out && out.error || "\u672A\u77E5\u9519\u8BEF"), tone: "error" } }));
+        return;
+      }
+      const msg = actionMessage(out) || "\u5DF2\u5B8C\u6210";
+      setActionNote((prev) => ({ ...prev, [account]: { text: msg, tone: "success", url: out.url || "" } }));
+      if (out.url) {
+        try {
+          window.open(out.url, "_blank", "noopener,noreferrer");
+        } catch (_) {
+        }
+      }
+      try {
+        const fresh = await post("/cuckoo/magpie/usage", { provider: providerId });
+        if (fresh && fresh.ok !== false) setProviderDetail((prev) => prev && prev.id === providerId ? { ...prev, data: fresh } : prev);
+      } catch (_) {
+      }
+    } catch (e) {
+      setActionNote((prev) => ({ ...prev, [account]: { text: "\u6267\u884C\u5931\u8D25\uFF1A" + message(e), tone: "error" } }));
+    } finally {
+      setActionBusy("");
+    }
+  };
+  const requestUsageAction = (providerId, account, action) => {
+    const ask = actionConfirm(action);
+    if (ask) setConfirm({ kind: "usage-action", provider: providerId, account, action, question: ask });
+    else void doUsageAction(providerId, account, action);
+  };
+  const requestOptionToggle = (providerId, option, checked) => {
+    const ask = optionConfirm(option);
+    if (checked && ask) setOptionConfirmAsk({ provider: providerId, key: option.key, label: optionLabel(option), question: ask });
+    else void toggleOption(providerId, option.key, checked);
+  };
+  const openPluginImport = (prov) => {
+    setPluginImport({ provider: prov.id, label: providerLabel(prov), importFrom: pickImportFrom(prov), text: "", busy: false, error: "", results: null });
+  };
+  const submitPluginImport = async () => {
+    if (!pluginImport) return;
+    const text = String(pluginImport.text || "");
+    if (!text.trim()) {
+      setPluginImport((prev) => ({ ...prev, error: "\u8BF7\u5148\u9009\u62E9\u6587\u4EF6\u6216\u628A\u6587\u4EF6\u5185\u5BB9\u7C98\u8D34\u5230\u6587\u672C\u6846\u3002" }));
+      return;
+    }
+    setPluginImport((prev) => ({ ...prev, busy: true, error: "", results: null }));
+    try {
+      const out = await post("/cuckoo/magpie/accounts/import-plugin", { provider: pluginImport.provider, texts: [text] });
+      if (!out || out.ok === false) {
+        setPluginImport((prev) => ({ ...prev, busy: false, error: out && out.error || "\u5BFC\u5165\u8D26\u53F7\u5931\u8D25", results: Array.isArray(out && out.results) ? out.results : null }));
+        return;
+      }
+      setPluginImport((prev) => ({ ...prev, busy: false, results: out }));
+      if (out.added || out.updated) {
+        await refreshStatus();
+      }
+    } catch (e) {
+      setPluginImport((prev) => ({ ...prev, busy: false, error: message(e) }));
     }
   };
   const setModels = async (providerId, ids) => {
@@ -101848,6 +101970,16 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 }
               }
             ),
+            prov.importable ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+              Button,
+              {
+                label: "\u4ECE\u6587\u4EF6\u5BFC\u5165\u8D26\u53F7",
+                variant: "secondary",
+                size: "sm",
+                icon: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Icon2, { icon: DocumentArrowUpIcon_default, size: "sm" }),
+                onClick: () => openPluginImport(prov)
+              }
+            ) : null,
             prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
               Switch,
               {
@@ -101908,7 +102040,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                   prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
                     Button,
                     {
-                      label: cs.tone === "success" ? "\u5DF2\u7B7E\u5230" : "\u7B7E\u5230",
+                      label: cs.tone === "success" ? "\u5DF2\u7B7E\u5230" : cs.tone === "warning" ? "\u91CD\u65B0\u7B7E\u5230" : "\u7B7E\u5230",
                       variant: "secondary",
                       size: "sm",
                       isDisabled: cs.tone === "success",
@@ -101916,6 +102048,17 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                       onClick: () => void doCheckin(pd.id, a.key)
                     }
                   ) : null,
+                  usage && Array.isArray(usage.actions) ? usage.actions.map((act) => /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+                    Button,
+                    {
+                      label: actionLabel(act),
+                      variant: "secondary",
+                      size: "sm",
+                      isLoading: actionBusy === pd.id + "|" + a.key + "|" + act.id,
+                      onClick: () => requestUsageAction(pd.id, a.key, act)
+                    },
+                    act.id
+                  )) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
                     Button,
                     {
@@ -101929,6 +102072,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ] }),
                 rest && rest.error ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 1, title: String(rest.error), children: restReason(rest.error) }) : null,
                 checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
+                actionNote[a.key] ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: actionNote[a.key].tone === "error" ? "error" : "secondary", children: actionNote[a.key].text }),
+                  actionNote[a.key].url ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Link, { href: actionNote[a.key].url, isExternalLink: true, children: actionNote[a.key].url }) : null
+                ] }) : null,
                 !ua && pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6B63\u5728\u8BFB\u53D6\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u2026" }) : null,
                 !ua && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u8BFB\u5230\u8FD9\u4E2A\u8D26\u53F7\u7684\u7528\u91CF\u3002" }) : null,
                 ua && !ua.ok ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Banner, { status: "error", title: "\u7528\u91CF\u8BFB\u53D6\u5931\u8D25", description: ua.error || "" }) : null,
@@ -101953,6 +102100,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 } }) : null
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(TextInput, { label: "\u7B5B\u9009\u6A21\u578B", value: modelQuery, placeholder: "\u6A21\u578B\u540D / id", hasClear: true, onChange: (value) => setModelQuery(value) }),
+              activeModelFilters(prov).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u5217\u51FA\u90E8\u5206\u6A21\u578B\uFF1A\u63D2\u4EF6\u9009\u9879\u300C" + activeModelFilters(prov).join("\u300D\u300C") + "\u300D\u5DF2\u6253\u5F00\uFF0C\u5173\u95ED\u5B83\u4F1A\u5217\u51FA\u5168\u90E8\u6A21\u578B\u3002" }) : null,
               groupModelsByMaker(shownModels).map((group) => /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 1, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", weight: "semibold", children: group.label + " \xB7 " + group.models.length }),
                 /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: group.models.map((m) => {
@@ -101991,21 +102139,34 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               ] }, group.key)),
               shownModels.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6CA1\u6709\u5339\u914D\u7684\u6A21\u578B\u3002" }) : null
             ] }) : null,
-            (prov.options || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 2, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { weight: "semibold", children: "\u9AD8\u7EA7\u9009\u9879" }),
-              /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u81EA\u63D2\u4EF6\u81EA\u5DF1\u7684 auth.options\uFF1B\u4EFB\u4F55\u5E26\u9009\u9879\u7684\u63D2\u4EF6\u90FD\u4F1A\u5728\u8FD9\u91CC\u663E\u793A\u6210\u5F00\u5173\u3002" }),
-              (prov.options || []).map((o) => /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+            (prov.options || []).length > 0 ? (() => {
+              const opts = prov.options || [];
+              const topOpts = opts.filter((o) => isTopOption(o));
+              const restOpts = opts.filter((o) => !isTopOption(o));
+              const renderOpt = (o) => /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
                 Switch,
                 {
-                  label: o.labels && (o.labels.zh || o.labels["zh-CN"]) || o.label || o.key,
-                  description: o.descriptions && (o.descriptions.zh || o.descriptions["zh-CN"]) || o.description || "",
-                  value: typeof (prov.optionValues || {})[o.key] === "boolean" ? prov.optionValues[o.key] : o.default === true,
+                  label: optionLabel(o),
+                  description: optionDescription(o),
+                  value: optionValueOf(prov, o),
                   isLoading: optionBusy === o.key,
-                  onChange: (checked) => void toggleOption(pd.id, o.key, checked)
+                  onChange: (checked) => requestOptionToggle(pd.id, o, checked)
                 },
                 o.key
-              ))
-            ] }) : null
+              );
+              return /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+                topOpts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 2, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { weight: "semibold", children: "\u63D2\u4EF6\u9009\u9879" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u81EA\u63D2\u4EF6\u81EA\u5DF1\u7684 auth.options\uFF08\u5BF9\u6574\u4E2A\u63D2\u4EF6\u751F\u6548\uFF09\uFF1B\u4EFB\u4F55\u5E26\u9009\u9879\u7684\u63D2\u4EF6\u90FD\u4F1A\u5728\u8FD9\u91CC\u663E\u793A\u6210\u5F00\u5173\u3002" }),
+                  topOpts.map(renderOpt)
+                ] }) : null,
+                restOpts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 2, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { weight: "semibold", children: topOpts.length > 0 ? "\u6A21\u578B\u76F8\u5173\u9009\u9879" : "\u9AD8\u7EA7\u9009\u9879" }),
+                  topOpts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u81EA\u63D2\u4EF6\u81EA\u5DF1\u7684 auth.options\uFF1B\u4EFB\u4F55\u5E26\u9009\u9879\u7684\u63D2\u4EF6\u90FD\u4F1A\u5728\u8FD9\u91CC\u663E\u793A\u6210\u5F00\u5173\u3002" }) : null,
+                  restOpts.map(renderOpt)
+                ] }) : null
+              ] });
+            })() : null
           ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", onClick: () => setProviderDetail(null) }) })
         ] })
@@ -102285,14 +102446,85 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         ] })
       ] })
     ] }) : null,
+    optionConfirmAsk ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open) setOptionConfirmAsk(null);
+    }, purpose: "form", width: 520, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(DialogHeader, { title: optionConfirmAsk.label, subtitle: "\u63D2\u4EF6\u9009\u9879\u786E\u8BA4", onOpenChange: () => setOptionConfirmAsk(null) }),
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 3, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { children: optionConfirmAsk.question }),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+            Button,
+            {
+              label: "\u5F00\u542F",
+              variant: "primary",
+              isLoading: optionBusy === optionConfirmAsk.key,
+              onClick: () => {
+                const ask = optionConfirmAsk;
+                setOptionConfirmAsk(null);
+                void toggleOption(ask.provider, ask.key, true);
+              }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setOptionConfirmAsk(null) })
+        ] })
+      ] })
+    ] }) : null,
+    pluginImport ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
+      if (!open && !pluginImport.busy) setPluginImport(null);
+    }, purpose: "form", width: 660, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(DialogHeader, { title: "\u4ECE\u6587\u4EF6\u5BFC\u5165\u8D26\u53F7 \xB7 " + pluginImport.label, subtitle: "\u7531\u63D2\u4EF6 auth.import \u6821\u9A8C\u5E76\u4FDD\u5B58", onOpenChange: () => {
+        if (!pluginImport.busy) setPluginImport(null);
+      } }),
+      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 3, children: [
+        pluginImport.importFrom ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: pluginImport.importFrom }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+          FileInput,
+          {
+            label: "\u9009\u62E9\u6587\u4EF6",
+            accept: ".json,.txt,.info,application/json,text/plain",
+            onChange: async (files) => {
+              const file = Array.isArray(files) ? files[0] : files;
+              if (!file) return;
+              try {
+                const text = await file.text();
+                setPluginImport((prev) => prev ? { ...prev, text, error: "", results: null } : prev);
+              } catch (e) {
+                setPluginImport((prev) => prev ? { ...prev, error: "\u8BFB\u53D6\u6587\u4EF6\u5931\u8D25\uFF1A" + message(e) } : prev);
+              }
+            }
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(TextArea, { label: "\u6216\u7C98\u8D34\u6587\u4EF6\u5185\u5BB9", value: pluginImport.text, placeholder: "\u628A\u63D2\u4EF6\u8981\u6C42\u7684\u5BFC\u51FA\u5185\u5BB9\u7C98\u8D34\u5230\u8FD9\u91CC", rows: 6, onChange: (value) => setPluginImport((prev) => prev ? { ...prev, text: value, error: "", results: null } : prev) }),
+        pluginImport.error ? /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Banner, { status: "error", title: "\u5BFC\u5165\u6CA1\u6709\u5B8C\u6210", description: pluginImport.error }) : null,
+        pluginImport.results ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(VStack, { gap: 1, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+            Banner,
+            {
+              status: pluginImport.results.failed ? "warning" : "success",
+              title: "\u5BFC\u5165\u5B8C\u6210\uFF1A\u65B0\u589E " + (pluginImport.results.added || 0) + " \u4E2A\uFF0C\u66F4\u65B0 " + (pluginImport.results.updated || 0) + " \u4E2A" + (pluginImport.results.failed ? "\uFF0C\u5931\u8D25 " + pluginImport.results.failed + " \u4E2A" : ""),
+              description: "\u63D2\u4EF6\u6821\u9A8C\u901A\u8FC7\u7684\u7ED3\u679C\u4F1A\u6309\u767B\u5F55\u51ED\u636E\u4FDD\u5B58\uFF1B\u540C\u4E00\u8D26\u53F7\u4F1A\u66F4\u65B0\u800C\u4E0D\u662F\u91CD\u590D\u6DFB\u52A0\u3002"
+            }
+          ),
+          (pluginImport.results.results || []).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { weight: "semibold", children: x.user || x.account || "\u7B2C " + (i + 1) + " \u6761" }),
+            /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: x.status === "failed" ? "error" : "secondary", children: x.status === "added" ? "\u65B0\u589E" : x.status === "updated" ? "\u66F4\u65B0" : "\u5931\u8D25\uFF1A" + (x.error || "\u672A\u77E5\u539F\u56E0") })
+          ] }, i))
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u5BFC\u5165", variant: "primary", isLoading: pluginImport.busy, isDisabled: !String(pluginImport.text || "").trim(), onClick: () => void submitPluginImport() }),
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", isDisabled: pluginImport.busy, onClick: () => setPluginImport(null) })
+        ] })
+      ] })
+    ] }) : null,
     confirm ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setConfirm(null);
     }, purpose: "form", width: 520, children: [
       /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
         DialogHeader,
         {
-          title: confirm.kind === "uninstall" ? "\u5378\u8F7D " + confirm.title + "\uFF1F" : confirm.kind === "import-accounts" ? "\u4ECE Magpie \u5BFC\u5165\u8D26\u53F7\u4FE1\u606F\uFF1F" : "\u79FB\u9664\u8D26\u53F7 " + confirm.label + "\uFF1F",
-          subtitle: confirm.kind === "uninstall" ? "\u5378\u8F7D\u63D2\u4EF6" : confirm.kind === "import-accounts" ? "\u5BFC\u5165\u65B0\u589E\u8D26\u53F7" : "\u79FB\u9664\u8D26\u53F7",
+          title: confirm.kind === "uninstall" ? "\u5378\u8F7D " + confirm.title + "\uFF1F" : confirm.kind === "import-accounts" ? "\u4ECE Magpie \u5BFC\u5165\u8D26\u53F7\u4FE1\u606F\uFF1F" : confirm.kind === "usage-action" ? actionLabel(confirm.action) : "\u79FB\u9664\u8D26\u53F7 " + confirm.label + "\uFF1F",
+          subtitle: confirm.kind === "uninstall" ? "\u5378\u8F7D\u63D2\u4EF6" : confirm.kind === "import-accounts" ? "\u5BFC\u5165\u65B0\u589E\u8D26\u53F7" : confirm.kind === "usage-action" ? "\u63D2\u4EF6\u6309\u94AE\u786E\u8BA4" : "\u79FB\u9664\u8D26\u53F7",
           onOpenChange: () => setConfirm(null)
         }
       ),
@@ -102301,8 +102533,26 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { children: "\u5C06\u5BFC\u5165 " + confirm.preview.imported + " \u4E2A\u65B0\u589E\u8D26\u53F7\uFF1A" + ((confirm.preview.providers || []).map((p) => providerLabel(p) + " " + (confirm.preview.byProvider[p.id] || 0) + " \u4E2A").join("\u3001") || "\u672A\u5217\u51FA\u7684 provider") + "\u3002" }),
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { children: "\u5DF2\u5B58\u5728\u4E8E dsh-cuckoo \u7684 " + (confirm.preview.existing || 0) + " \u4E2A\u8D26\u53F7\u4F1A\u4FDD\u7559\u539F\u6837\uFF0C\u4E0D\u8986\u76D6\u5DF2\u6709\u4EE4\u724C\u3002" + (confirm.preview.ignored || confirm.preview.skipped ? " \u5176\u4ED6\u672A\u5B89\u88C5\u63D2\u4EF6\u6216\u4E0D\u652F\u6301\u7684 " + ((confirm.preview.ignored || 0) + (confirm.preview.skipped || 0)) + " \u6761\u4E0D\u5BFC\u5165\u3002" : "") }),
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u4F1A\u628A\u65B0\u589E\u8D26\u53F7\u5199\u5165 dsh-cuckoo\uFF0CMagpie \u91CC\u7684\u8D26\u53F7\u4FDD\u6301\u4E0D\u53D8\uFF1A\u4E0D\u5220\u9664\u3001\u4E0D\u79FB\u51FA\u3001\u4E0D\u4FEE\u6539\u3002\u5199\u5165\u524D\u4F1A\u5907\u4EFD dsh-cuckoo \u539F\u6709\u7684\u8D26\u53F7\u6587\u4EF6\uFF1B\u53EA\u590D\u5236\u51ED\u636E\uFF0C\u4E0D\u590D\u5236\u63D2\u4EF6\u8BBE\u7F6E\u3001\u6A21\u578B\u52FE\u9009\u6216\u7B7E\u5230\u72B6\u6001\u3002" })
+        ] }) : confirm.kind === "usage-action" ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { children: confirm.question }),
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8FD9\u4E2A\u6309\u94AE\u7531\u63D2\u4EF6\u6267\u884C\uFF0C\u53EA\u5728\u4F60\u70B9\u51FB\u540E\u8FD0\u884C\u4E00\u6B21\uFF1B\u6267\u884C\u540E\u4F1A\u91CD\u65B0\u8BFB\u53D6\u8BE5\u8D26\u53F7\u7684\u7528\u91CF\u3002" })
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Text, { children: confirm.kind === "uninstall" ? "\u4F1A\u79FB\u9664\u63D2\u4EF6\u6587\u4EF6\u4EE5\u53CA\u5B83\u7684 provider\u3001\u8D26\u53F7\u548C\u6A21\u578B\u8DEF\u7531\uFF1B\u9700\u8981\u91CD\u65B0\u5B89\u88C5\u624D\u80FD\u6062\u590D\u3002" : "\u8FD9\u4E2A\u8D26\u53F7\u7684\u767B\u5F55\u51ED\u636E\u4F1A\u88AB\u5220\u9664\uFF0C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u4E5F\u4F1A\u91CA\u653E\u3002" }),
-        /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: confirm.kind === "usage-action" ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+            Button,
+            {
+              label: actionLabel(confirm.action),
+              variant: "primary",
+              isLoading: actionBusy === confirm.provider + "|" + confirm.account + "|" + confirm.action.id,
+              onClick: () => {
+                const c = confirm;
+                setConfirm(null);
+                void doUsageAction(c.provider, c.account, c.action);
+              }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setConfirm(null) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
             Button,
             {
@@ -102317,7 +102567,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button, { label: "\u53D6\u6D88", variant: "ghost", onClick: () => setConfirm(null) })
-        ] })
+        ] }) })
       ] })
     ] }) : null,
     login ? /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {

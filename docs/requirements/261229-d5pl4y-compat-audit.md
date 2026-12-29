@@ -71,10 +71,12 @@ updated: 2026-12-29
 
 #### 三、仍属硬编码 / 暂保留及原因
 
-- **`loader-host.js` 只实现反代需要的 hook 子集**：已支持 `config`、`auth.methods/loader/usage/checkin/options/same`、`provider.models`、`chat.headers`、`chat.params`；尚未实现 `auth.action`（用量卡按钮，`normalizeUsage` 已保留 `actions` 但 UI 未渲染/执行）、`auth.calls`、`auth.import`、`auth.keysUrl`、后台主动续期（`keepSignedIn`，目前靠请求时插件自行续期）、`provider.localModels/decide/searches/deferredTools/also`、`@ai-sdk/google` 的 Code Assist 协议（`protocolForNpm` 目前归 chat，Gemini 直连模型需插件自身按 OpenAI 兼容格式暴露）。使用这些能力的插件在 dsh-cuckoo 中会少对应功能。
-- **`chat.params` 仅在请求体为 JSON 时生效**；非 JSON 请求体原样发出（与插件约定一致，暂保留）。
-- **`auth.options` 已通用渲染**（`MagpieView` 用 `labels.zh`/`descriptions.zh` 回退英文），但 `optionDefsOf` 未透传 `confirms`/`filtersModels`/`placement`（不影响开关本身，暂保留）。
-- **`auth.checkin` 返回值**：只取 outcome/credit/streak/message/until/signIn；`action_required` 文案与 `checkinActionRequired` 特性探测暂未实现（`magpie.checkinActionRequired: false`），不会误报，但这类签到结果会被归为 `failed` 重试。
+> 更新（2026-12-29）：以下大部分「暂保留」项已由 `docs/requirements/261229-h00k5x-magpie-hooks-compat.md`（分支 `feat/261229-h00k5x-magpie-hooks-compat`）实现或给出结论，本节保留原始审计记录，状态见每条前的标注。
+
+- **【已实现，见 261229-h00k5x】`loader-host.js` 只实现反代需要的 hook 子集**：已支持 `config`、`auth.methods/loader/usage/checkin/options/same`、`provider.models`、`chat.headers`、`chat.params`；尚未实现 `auth.action`（用量卡按钮，`normalizeUsage` 已保留 `actions` 但 UI 未渲染/执行）、`auth.calls`、`auth.import`、`auth.keysUrl`、后台主动续期（`keepSignedIn`，目前靠请求时插件自行续期）、`provider.localModels/decide/searches/deferredTools/also`、`@ai-sdk/google` 的 Code Assist 协议（`protocolForNpm` 目前归 chat，Gemini 直连模型需插件自身按 OpenAI 兼容格式暴露）。使用这些能力的插件在 dsh-cuckoo 中会少对应功能。→ 261229-h00k5x 已实现 `auth.action`（全链路）、`auth.calls`（后端）、`auth.import`（全链路）、`auth.refresh/refreshLead/keepAlive` 后台续期与 `client.auth.lock`、`provider.decide/searches/deferredTools/passthrough/website` 与模型级高级字段透传；`@ai-sdk/google` Code Assist 协议明确暂不做（原因见该档案）；`auth.keysUrl` 经核对不是插件 `auth` 约定（是 magpie 内置/自定义 provider 配置字段），`provider.localModels` 在 magpie 源码中不存在。
+- **【保持现状】`chat.params` 仅在请求体为 JSON 时生效**；非 JSON 请求体原样发出（与插件约定一致，暂保留；magpie 的 `chat.params` 同样只处理 JSON body）。
+- **【已实现，见 261229-h00k5x】`auth.options` 已通用渲染**（`MagpieView` 用 `labels.zh`/`descriptions.zh` 回退英文），但 `optionDefsOf` 未透传 `confirms`/`filtersModels`/`placement`（不影响开关本身，暂保留）。→ 已透传 `confirm/confirms/filtersModels/placement`，UI 支持确认弹窗、按 `placement` 分组与 `filtersModels` 提示。
+- **【已实现，见 261229-h00k5x】`auth.checkin` 返回值**：只取 outcome/credit/streak/message/until/signIn；`action_required` 文案与 `checkinActionRequired` 特性探测暂未实现（`magpie.checkinActionRequired: false`），不会误报，但这类签到结果会被归为 `failed` 重试。→ 已保留 `action_required`、声明 `checkinActionRequired: true`、未知 outcome 归 `failed` 带原因、自动签到当天不重试 `action_required`。
 - **`market.js` 的 `TAGGED_CATALOG_URLS` / `MIRROR` / `REGISTRY_URL`**：官方与镜像地址常量，不是插件特判。
 - **第三方 tagged 插件与 npm 第三方包不做自动映射**：按 `docs/requirements/261229-bpunyo-magpie-install-404.md` 结论，不做按名字/关键词映射到其它包（会装错插件）；若社区包在 npm 与 dist 都不存在，市场详情显示不可安装。
 - **未在实时 DSH 桌面窗口人工验收**：本次按要求不动主 worktree / 运行中 DSH / `~/.dsh` 数据；合并后需 lead 重启/热加载到运行中 profile 验收。

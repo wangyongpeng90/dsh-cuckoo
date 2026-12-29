@@ -113,6 +113,17 @@ To remove this block, run `astryx init --remove-agents`, which removes it from t
 - `emil-design-eng`：交互动效与组件手感（短过渡、按压、reduced-motion、弹窗保持居中不变形等），见上面动效约定。
 - `advanced-ui-synthesis`：只取「先盘点/复用现有组件、用 token、别从零造控件」；它的默认技术栈是 Next.js + Tailwind + shadcn/ui + Magic UI + 外部 KConsole 图像服务，**与本项目冲突，不要按它安装依赖、复制示例或调用外部生图**。本项目的组件库是 Astryx。
 
+# Magpie 插件通用性（硬性要求）
+
+Magpie 是一套第三方插件生态（`@magpie-community/*`、社区 registry、tagged/GitHub 插件等）。dsh-cuckoo 对 Magpie 插件的所有功能都必须**通用**：
+
+- **永远不能为了某个具体插件而定制化任何功能**：不要按插件名、包名、provider id、模型 id、窗口名、错误文案等写死只对某个插件生效的特判、优化或展示逻辑（例如 `if (id === 'workbuddy-ai')`、`if (pkg === '@magpie-community/opencode-raccoon-auth')`、只认「WorkBuddy 的 token 窗口」等）。
+- 新增或修改功能时，按「插件/协议/数据约定」实现通用逻辑：读插件返回的字段（`config`、`provider`、`models`、`variants`、`auth`、`usage.windows` 等）、按 provider/作用域/数据形状做判断，未知插件、未知字段、未知窗口名都要有合理兜底。
+- 现有代码里如果已经存在面向某个插件的硬编码或特判（包括名称映射表、窗口中文名表、错误措辞正则等），要么泛化成通用规则，要么在需求档案/注释里写清它为什么不是单插件特判（如：属于官方目录/协议约定、多厂商通用的措辞集合、或只是注释举例）。不得再新增单插件特判。
+- 官方目录/表（如 magpie 官方的内置订阅显示名、窗口名翻译）可以作为**静态数据**收录，但必须对所有匹配项一视同仁、未命中要有回退；新增这类表要有依据、可测试，不能只收录某一个插件。
+- 涉及插件安装、市场发现、更新、账号导入/导出、登录引导、用量/额度展示、模型列表、协议转发、重试与账号切换等所有环节，都要以「任意符合约定的 Magpie 插件都能工作」为验收标准；测试里尽量使用通用/虚构插件名或覆盖多个不同插件，不要只验证某一个插件。
+- 发现只为某个插件写的逻辑，或用户反馈某插件不兼容时，优先找通用的根因（宿主约定缺失、字段映射不全、假设过强等），按通用方式修复，而不是给该插件打补丁。
+
 # 需求建档（每个新功能都要建档）
 
 功能档案放在 `docs/requirements/`，规则见 `docs/requirements/README.md`，索引在 `docs/requirements/INDEX.md`。

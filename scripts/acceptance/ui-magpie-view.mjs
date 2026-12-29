@@ -1,0 +1,173 @@
+// 真实浏览器验收（二）：MagpieView 已安装页的账号导出/导入、账号详情额度紧凑化、密码登录框。
+// 使用真实 client/client.js，无头 Chrome + 本地 mock 路由；不触碰真实 ~/.dsh / ~/.config/magpie。
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+if (!fs.existsSync(path.join(ROOT, 'tmp/acceptance/react-browser.js'))) { console.log('需要先运行 node scripts/acceptance/build-react-browser.mjs 生成验收用 React bundle'); process.exit(2); }
+const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cuckoo-accept-view-'));
+const results = [];
+function check(name, pass, detail) { results.push({ name, pass: !!pass, detail: detail || '' }); console.log((pass ? 'PASS' : 'FAIL') + ' | ' + name + (detail ? ' | ' + detail : '')); }
+const now = Date.now();
+const resetAt = new Date(now + 3 * 3600 * 1000).toISOString();
+const usage = { plan: 'Free', until: '2027-01-31T00:00:00.000Z', balance: '1,234 credits', windows: [
+  { name: 'Credits', used: 100, limit: 100, amount: 100, display: '100 / 100', resetsAt: resetAt },
+  { name: 'Extra credits', used: 28.9, limit: 375, amount: 108.33, display: '108.33 / 375', resetsAt: resetAt },
+  { name: 'Total credits', used: 43.86, limit: 475, amount: 208.33, display: '208.33 / 475', resetsAt: resetAt, aside: true },
+  { name: 'deepseek-v4.1-flash tokens (est.)', used: 100, limit: 5e7, amount: 53.2e6, display: '53.2M / ~50M', resetsAt: resetAt, aside: true },
+] };
+const providers = [{ id: 'acme', spec: '@fixture/acme-auth', name: 'Acme AI', displayName: 'Acme AI', npm: '@ai-sdk/openai-compatible', api: 'https://example.invalid/v1', methods: [{ index: 0, type: 'api', label: 'API key', labels: { zh: 'API 密钥' }, keyless: false, hasPrompts: false, hasSecretPrompt: false }, { index: 1, type: 'oauth', label: 'Sign in with Acme AI', labels: null, keyless: false, hasPrompts: true, hasSecretPrompt: true }], accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }], allModels: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000, maxOutput: 8192, free: true, rate: 0.03, rateWas: 0.1, efforts: [], image: true }], selectedModels: ['acme-fast'], routing: 'quota', usage: true, checkin: false, options: [], optionValues: {} }];
+const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
+const usageResp = { ok: true, provider: 'acme', accounts: [{ account: 'acme', label: 'acme@example.test', ok: true, usage }, { account: 'acme#b', label: 'acme-b@example.test', ok: true, usage }], at: new Date().toISOString() };
+const exportable = { ok: true, providers: [{ id: 'acme', name: 'Acme AI', displayName: 'Acme AI', accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api' }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth' }] }], total: 2 };
+const exportedContent = JSON.stringify({ format: 'cuckoo-magpie-accounts', version: 1, exportedAt: '2026-12-29T08:00:00.000Z', accounts: [{ provider: 'acme', key: 'acme', credential: { type: 'api', key: 'sk-acme-secret' } }] }, null, 2);
+const log = [];
+const server = http.createServer((req, res) => {
+  let body = ''; req.on('data', (c) => body += c);
+  req.on('end', () => {
+    const u = new URL(req.url, 'http://127.0.0.1');
+    const json = (obj, code = 200) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
+    log.push({ method: req.method, path: u.pathname, body: body ? JSON.parse(body) : null });
+    if (u.pathname === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); return; }
+    if (u.pathname === '/react-browser.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'tmp/acceptance/react-browser.js'))); return; }
+    if (u.pathname === '/client/client.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'client/client.js'))); return; }
+    if (u.pathname === '/cuckoo/magpie/status') { json(status); return; }
+    if (u.pathname === '/cuckoo/magpie/market') { json({ ok: true, items: [], source: 'official' }); return; }
+    if (u.pathname === '/cuckoo/magpie/plugin-updates') { json({ ok: true, checkedAt: now, updates: [], updatable: [] }); return; }
+    if (u.pathname === '/cuckoo/magpie/usage') { json(usageResp); return; }
+    if (u.pathname === '/cuckoo/magpie/accounts/exportable') { json(exportable); return; }
+    if (u.pathname === '/cuckoo/magpie/accounts/export') { const keys = (body ? JSON.parse(body) : {}).keys || []; json({ ok: true, fileName: 'cuckoo-magpie-accounts-2026-12-29.json', content: exportedContent, count: keys.length, exportedAt: '2026-12-29T08:00:00.000Z', providers: [] }); return; }
+    if (u.pathname === '/cuckoo/magpie/accounts/import-file') { const b = body ? JSON.parse(body) : {}; if (b.preview) json({ ok: true, preview: true, total: 1, selected: 1, imported: 1, existing: 0, ignored: 0, skipped: 0, byProvider: { acme: 1 }, accounts: [{ key: 'acme', provider: 'acme', providerName: 'Acme AI', label: 'acme@example.test', status: 'new' }], missingProviders: [] }); else json({ ok: true, imported: 1, existing: 0, ignored: 0, skipped: 0, byProvider: { acme: 1 }, total: 1, selected: 1, accounts: [{ key: 'acme', provider: 'acme', providerName: 'Acme AI', label: 'acme@example.test', status: 'new' }], missingProviders: [], backupCreated: true }); return; }
+    if (u.pathname === '/cuckoo/magpie/login/next') { json({ ok: true, prompt: { type: 'password', key: 'password', message: 'Password' } }); return; }
+    if (u.pathname === '/cuckoo/magpie/login/authorize') { json({ ok: false, error: '未在验收中真实登录' }); return; }
+    if (u.pathname === '/cuckoo/status') { json({ ok: true, flow: { step: 'idle', message: '' }, accounts: [], models: [], gateways: [], update: { current: '0.0.19', latest: '0.0.19', available: false } }); return; }
+    if (u.pathname === '/cuckoo/prompt-sections') { json({ sections: [] }); return; }
+    if (u.pathname === '/cuckoo/section-policy') { json({ policy: {} }); return; }
+    if (u.pathname === '/cuckoo/scenario') { json({ text: '' }); return; }
+    json({ ok: false, error: 'not mocked: ' + u.pathname }, 404);
+  });
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;
+const html = [
+  '<!doctype html><html><head><meta charset="utf-8"><title>accept-view</title>',
+  '<style>html,body,#root{height:100%;margin:0} .cuckoo-root{height:100%}</style>',
+  '</head><body>',
+  '<script>window.__ModuleLoader__={load(def){window.__plugin=def;}};</script>',
+  '<script src="/react-browser.js"></script>',
+  '<script src="/client/client.js"></script>',
+  '<script>',
+  '  (function(){',
+  '    const mod = window.__plugin.factory((spec) => { if (spec === "react") return window.React; throw new Error("require " + spec); });',
+  '    window.__mod = mod;',
+  '    const slots = {};',
+  '    const ctx = { slots: { inject(name, fn) { fn(); }, register(spec, comp) { slots[spec.name + ":" + (spec.id || spec.key || "")] = comp; } } };',
+  '    mod.apply(ctx);',
+  '    const root = document.createElement("div"); root.id = "root"; document.body.appendChild(root);',
+  '    const main = slots["main:cuckoo"];',
+  '    const r = window.ReactDOMClient.createRoot(root);',
+  '    r.render(window.React.createElement(main));',
+  '  })();',
+  '</script>',
+  '</body></html>',
+].join('\n');
+const chrome = process.env.CHROME_PATH || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find((p) => fs.existsSync(p)) || '';
+if (!chrome) { console.log('SKIP: 未找到 Chrome/Edge，跳过无头浏览器验收（可设 CHROME_PATH）'); process.exit(0); }
+const debugPort = 9300 + Math.floor(Math.random() * 500);
+const child = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=' + debugPort, '--user-data-dir=' + path.join(tmpRoot, 'profile'), '--window-size=1280,900', 'http://127.0.0.1:' + port + '/'], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+async function waitCdp() { for (let i = 0; i < 80; i += 1) { try { const list = await (await fetch('http://127.0.0.1:' + debugPort + '/json/list')).json(); const page = list.find((t) => t.type === 'page'); if (page) return page; } catch (_) {} await new Promise((r) => setTimeout(r, 150)); } throw new Error('no cdp'); }
+const page = await waitCdp();
+const ws = new WebSocket(page.webSocketDebuggerUrl); let id = 0; const pend = new Map();
+ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } };
+await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+const send = (method, params = {}) => new Promise((resolve) => { const i = ++id; pend.set(i, resolve); ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.result && r.result.exceptionDetails) throw new Error('EVAL ' + JSON.stringify(r.result.exceptionDetails.exception && r.result.exceptionDetails.exception.description || r.result.exceptionDetails.text)); return r.result && r.result.result ? r.result.result.value : undefined; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+await send('Page.enable'); await send('Runtime.enable');
+for (let i = 0; i < 80; i += 1) { if (await ev('!!document.querySelector(".cuckoo-root")')) break; await sleep(150); }
+await sleep(900);
+// 切到「已安装」
+const navOk = await ev('(() => { const els = [...document.querySelectorAll("button, a, [role=button], [role=tab], li")]; const all = els.filter((e) => (e.innerText || "").trim().replace(/\\s+/g, " ") === "已安装 1" || (e.innerText || "").trim() === "已安装"); return all.map((e) => ({ tag: e.tagName, cls: e.className && String(e.className).slice(0, 80), text: (e.innerText || "").trim().slice(0, 40) })); })()');
+console.log('NAV_CANDIDATES', JSON.stringify(navOk));
+const clicked = await ev('(() => { const els = [...document.querySelectorAll("button.astryx-side-nav-item")]; const b = els.find((e) => (e.innerText || "").trim().startsWith("已安装")); if (!b) return 0; b.click(); return 1; })()');
+check('切到 Magpie 已安装页', clicked > 0, 'clicked=' + clicked);
+await sleep(700);
+const installedText = await ev('document.querySelector(".cuckoo-root").innerText.slice(0, 900)');
+check('已安装页展示插件、provider 与账号', installedText.includes('Acme AI') && installedText.includes('已登录 · 2 个账号'), String(installedText).replace(/\n+/g, ' | ').slice(0, 400));
+// 打开账号详情弹窗
+const detailOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(1200);
+console.log('DETAIL_DEBUG', JSON.stringify(await ev('(() => { const roles = {}; for (const e of document.querySelectorAll("[role]")) roles[e.getAttribute("role")] = (roles[e.getAttribute("role")] || 0) + 1; const dialogs = [...document.querySelectorAll("dialog.astryx-dialog, dialog, [aria-modal=true]")].map((d) => ({ tag: d.tagName, role: d.getAttribute("role"), cls: String(d.className).slice(0, 100), parent: d.parentElement && d.parentElement.tagName, w: d.getBoundingClientRect().width })); return { roles, dialogs, count: document.querySelectorAll("dialog.astryx-dialog").length }; })()')));
+const detailInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const cells = [...d.querySelectorAll(".cuckoo-usage-cell")]; const grid = d.querySelector(".astryx-grid"); return { text: d.innerText.slice(0, 1200), cells: cells.length, cellHeights: cells.map((c) => c.getBoundingClientRect().height), gridCols: grid ? getComputedStyle(grid).gridTemplateColumns : null, dialogW: d.getBoundingClientRect().width, scrollW: d.scrollWidth, clientW: d.clientWidth }; })()');
+check('账号详情弹窗打开并展示额度窗口', detailOpened && detailOpened.found > 0 && detailInfo && detailInfo.cells >= 8, JSON.stringify({ cells: detailInfo && detailInfo.cells, cols: detailInfo && detailInfo.gridCols, heights: detailInfo && detailInfo.cellHeights.slice(0, 4) }));
+check('额度紧凑化：3 列一行 + 4px 细条 + token 估算独占一行', detailInfo && detailInfo.gridCols && detailInfo.gridCols.split(' ').length === 3 && detailInfo.cellHeights[0] <= 50 && detailInfo.cellHeights[7] <= 50, 'gridCols=' + (detailInfo && detailInfo.gridCols) + ' heights=' + JSON.stringify(detailInfo && detailInfo.cellHeights));
+const meterInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const m = d && d.querySelector(".cuckoo-usage-meter .astryx-progress-bar-track"); return m ? { h: m.getBoundingClientRect().height } : null; })()');
+check('额度进度条 4px 细条', meterInfo && Math.abs(meterInfo.h - 4) <= 1.5, JSON.stringify(meterInfo));
+// 关闭详情弹窗
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(300);
+// 打开导出账号弹窗
+const exportOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "导出账号"); if (!b) return false; b.click(); return true; })()');
+await sleep(700);
+const exportInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const checks = [...d.querySelectorAll("input[type=checkbox]")]; const spinners = [...d.querySelectorAll("[aria-label=\\"正在读取账号列表\\"]")].map((e) => ({ tag: e.tagName, cls: String(e.className).slice(0, 60), html: e.outerHTML.slice(0, 200), display: getComputedStyle(e).display, rect: e.getBoundingClientRect().height })); return { text: d.innerText.slice(0, 900), checks: checks.length, checked: checks.filter((c) => c.checked).length, spinners }; })()');
+console.log('SPINNER_DEBUG', JSON.stringify(await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const walker = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); const hits = []; let n; while ((n = walker.nextNode())) { if ((n.nodeValue || "").includes("正在读取账号列表")) { const el = n.parentElement; hits.push({ tag: el && el.tagName, cls: el && String(el.className).slice(0, 80), aria: el && el.getAttribute("aria-label"), role: el && el.getAttribute("role"), html: el && el.outerHTML.slice(0, 260), rect: el && (() => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })(), display: el && getComputedStyle(el).display, vis: el && getComputedStyle(el).visibility, overflow: el && getComputedStyle(el).overflow }); } } return hits; })()')));
+check('导出弹窗打开：按 provider 分组列出账号并默认全选', exportOpened === true && exportInfo && exportInfo.checks === 3 && exportInfo.checked === 3 && exportInfo.text.includes('已选 2 / 2 个账号'), JSON.stringify(exportInfo));
+// 取消勾选第二个账号（acme#b），点击导出并下载
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const checks = [...d.querySelectorAll("input[type=checkbox]")]; if (checks.length < 3) return "only " + checks.length; checks[2].click(); return "clicked"; })()');
+await sleep(300);
+const selectedAfter = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); return d ? d.innerText.match(/已选 \\d+ \\/ \\d+ 个账号/) : null; })()');
+check('取消勾选单个账号后已选数量更新为 1/2', selectedAfter && selectedAfter[0] === '已选 1 / 2 个账号', String(selectedAfter));
+// 拦截 a[download] 点击记录下载信息
+await ev('(() => { window.__downloads = []; const orig = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) { window.__downloads.push({ name: this.download, href: this.href }); return; } return orig.call(this); }; })()');
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "导出并下载"); if (b) b.click(); })()');
+await sleep(800);
+const exportReq = log.filter((x) => x.path === '/cuckoo/magpie/accounts/export').pop();
+check('导出请求只带勾选的账号 key', exportReq && exportReq.body && Array.isArray(exportReq.body.keys) && exportReq.body.keys.length === 1 && exportReq.body.keys[0] === 'acme', JSON.stringify(exportReq && exportReq.body));
+const dl = await ev('window.__downloads');
+check('触发浏览器下载，文件名 cuckoo-magpie-accounts-2026-12-29.json', dl && dl.length === 1 && dl[0].name === 'cuckoo-magpie-accounts-2026-12-29.json' && dl[0].href.startsWith('blob:'), JSON.stringify(dl));
+const exportDoneText = await ev('document.querySelector(".cuckoo-root").innerText');
+check('导出成功后页面提示文件名与凭据敏感提醒', exportDoneText.includes('已导出 1 个账号：cuckoo-magpie-accounts-2026-12-29.json') && exportDoneText.includes('文件含登录凭据'), String(exportDoneText).replace(/\n+/g, ' | ').slice(-400));
+// 关闭导出弹窗
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(300);
+// 打开从文件导入弹窗，粘贴内容并校验预览
+const importOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "从文件导入账号"); if (!b) return false; b.click(); return true; })()');
+await sleep(600);
+const importInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const ta = d.querySelector("textarea"); return { text: d.innerText.slice(0, 700), hasTextarea: !!ta }; })()');
+check('从文件导入弹窗打开并含粘贴文本框', importOpened === true && importInfo && importInfo.hasTextarea, JSON.stringify(importInfo));
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const ta = d.querySelector("textarea"); const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set; setter.call(ta, ' + JSON.stringify(exportedContent) + '); ta.dispatchEvent(new Event("input", { bubbles: true })); })()');
+await sleep(400);
+const previewBtn = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "校验并预览"); if (!b) return { found: false }; const disabled = b.disabled || b.getAttribute("aria-disabled") === "true"; if (!disabled) b.click(); return { found: true, disabled }; })()');
+await sleep(700);
+const previewInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; return { text: d.innerText.slice(0, 1200) }; })()');
+const previewReq = log.filter((x) => x.path === '/cuckoo/magpie/accounts/import-file').pop();
+check('校验并预览：请求 preview:true 且展示可新增/已存在与逐账号状态', previewBtn.found === true && previewReq && previewReq.body && previewReq.body.preview === true && previewInfo && previewInfo.text.includes('可新增 1 个，已存在 0 个') && previewInfo.text.includes('acme@example.test') && previewInfo.text.includes('新增'), JSON.stringify({ btn: previewBtn, req: previewReq && previewReq.body && { preview: previewReq.body.preview }, text: previewInfo && previewInfo.text.replace(/\n+/g, ' | ').slice(0, 500) }));
+// 确认导入
+const confirmBtn = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((e) => (e.innerText || "").includes("确认导入")); if (!b) return false; b.click(); return true; })()');
+await sleep(800);
+const confirmReq = log.filter((x) => x.path === '/cuckoo/magpie/accounts/import-file').pop();
+const resultInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); return d ? d.innerText.slice(0, 1000) : ""; })()');
+check('确认导入：请求 preview:false，展示导入完成结果', confirmBtn === true && confirmReq && confirmReq.body && confirmReq.body.preview === false && resultInfo.includes('导入完成：新增 1 个账号') && resultInfo.includes('写入前已备份原账号文件'), String(resultInfo).replace(/\n+/g, ' | ').slice(0, 500));
+// 关闭导入弹窗，测试密码登录框
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(300);
+// 点「添加账号」→ 选第二个登录方式（OAuth with prompts）→ 触发 password prompt
+const chooserOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "添加账号"); if (!b) return false; b.click(); return true; })()');
+await sleep(400);
+const methodPicked = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const btns = [...d.querySelectorAll("button")]; return { text: d.innerText.slice(0, 500), labels: btns.map((b) => (b.innerText || "").trim()).filter(Boolean) }; })()');
+check('添加账号弹窗展示登录方式（含中文 labels 与英文翻译）', chooserOpened === true && methodPicked && methodPicked.labels.some((l) => l.includes('API 密钥')) && methodPicked.labels.some((l) => l.includes('使用 Acme AI 登录')), JSON.stringify(methodPicked));
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((e) => (e.innerText || "").includes("使用 Acme AI 登录")); if (b) b.click(); })()');
+await sleep(900);
+const pwInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const inputs = [...d.querySelectorAll("input")]; return { text: d.innerText.slice(0, 700), inputs: inputs.map((i) => ({ type: i.type, placeholder: i.placeholder, value: i.value })) }; })()');
+check('password 类型 prompt 渲染为密码输入框', pwInfo && pwInfo.inputs.length === 1 && pwInfo.inputs[0].type === 'password' && pwInfo.text.includes('Password'), JSON.stringify(pwInfo));
+ws.close();
+try { child.kill(); } catch (_) {}
+server.close();
+await sleep(300);
+try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch (_) {}
+const failed = results.filter((r) => !r.pass);
+console.log('\nSUMMARY: ' + (results.length - failed.length) + '/' + results.length + ' passed');
+process.exit(failed.length ? 1 : 0);

@@ -111,13 +111,32 @@ console.log('DETAIL_DEBUG', JSON.stringify(await ev('(() => { const roles = {}; 
 const collapsedInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const rings = [...d.querySelectorAll(".cuckoo-detail-ring")]; const tabs = [...d.querySelectorAll("[role=tab]")].map((t) => (t.innerText || "").trim()); const showBtn = [...d.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "显示用量"); return { rings: rings.length, cells: d.querySelectorAll(".cuckoo-usage-cell").length, tabs, showBtn, text: d.innerText.slice(0, 400) }; })()');
 // 高级设置页签只在插件声明了 auth.options 时出现（mock provider 没有 options，所以这里只要求账号/模型两个页签）。
 check('账号详情弹窗打开：页签 + 折叠态进度环（默认不展开明细）', detailOpened && detailOpened.found > 0 && collapsedInfo && collapsedInfo.rings >= 2 && collapsedInfo.cells === 0 && collapsedInfo.showBtn && collapsedInfo.tabs.some((t) => t.startsWith('账号')) && collapsedInfo.tabs.some((t) => t.startsWith('模型')), JSON.stringify({ rings: collapsedInfo && collapsedInfo.rings, cells: collapsedInfo && collapsedInfo.cells, tabs: collapsedInfo && collapsedInfo.tabs, showBtn: collapsedInfo && collapsedInfo.showBtn }));
+// 见 261229-41op4k。手动开关应只影响目标账号，不能改写批量偏好。
+const rowUsage = async (index, target) => ev(`(async () => {
+  const rows = [...document.querySelectorAll('#cuckoo-detail-panel-accounts .cuckoo-detail-account-item')];
+  rows[${index}].querySelector(${JSON.stringify(target)}).click();
+  await new Promise(resolve => setTimeout(resolve, 100));
+  return {
+    expanded: rows.map(row => row.querySelector('.cuckoo-detail-identity button')?.getAttribute('aria-expanded')),
+    cells: rows.map(row => row.querySelectorAll('.cuckoo-usage-cell').length),
+    preference: localStorage.getItem('cuckoo.magpie.hideUsage'),
+  };
+})()`);
+const single = await rowUsage(0, '.cuckoo-detail-identity [title]');
+check('点账号名称仅展开目标行，不改全局偏好', single.expanded.join() === 'true,false' && single.cells.join() === '4,0' && single.preference === null, JSON.stringify(single));
+const multiple = await rowUsage(1, '.cuckoo-detail-account-line');
+check('允许同时展开多个账号', multiple.expanded.join() === 'true,true' && multiple.cells.join() === '4,4', JSON.stringify(multiple));
+const again = await rowUsage(0, '.cuckoo-detail-identity button');
+check('单行收起保留其他明细', again.expanded.join() === 'false,true' && again.cells.join() === '0,4', JSON.stringify(again));
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "显示用量"); if (b) b.click(); })()');
 await sleep(400);
-const detailInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const cells = [...d.querySelectorAll(".cuckoo-usage-cell")]; const grid = d.querySelector(".astryx-grid"); return { text: d.innerText.slice(0, 1200), cells: cells.length, cellHeights: cells.map((c) => c.getBoundingClientRect().height), gridCols: grid ? getComputedStyle(grid).gridTemplateColumns : null, dialogW: d.getBoundingClientRect().width, scrollW: d.scrollWidth, clientW: d.clientWidth }; })()');
+const detailInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const cells = [...d.querySelectorAll(".cuckoo-usage-cell")]; const grid = d.querySelector(".cuckoo-quota-parts"); return { rings: d.querySelectorAll(".cuckoo-detail-ring").length, summaries: d.querySelectorAll(".cuckoo-quota-main > svg").length, main: d.querySelector(".cuckoo-quota-main")?.innerText, text: d.innerText.slice(0, 1200), cells: cells.length, cellHeights: cells.map((c) => c.getBoundingClientRect().height), gridCols: grid ? getComputedStyle(grid).gridTemplateColumns : null, dialogW: d.getBoundingClientRect().width, scrollW: d.scrollWidth, clientW: d.clientWidth }; })()');
 check('展开用量后展示额度窗口', detailInfo && detailInfo.cells >= 8, JSON.stringify({ cells: detailInfo && detailInfo.cells, cols: detailInfo && detailInfo.gridCols, heights: detailInfo && detailInfo.cellHeights.slice(0, 4) }));
-check('额度紧凑化：3 列一行 + 4px 细条 + token 估算独占一行', detailInfo && detailInfo.gridCols && detailInfo.gridCols.split(' ').length === 3 && detailInfo.cellHeights[0] <= 50 && detailInfo.cellHeights[7] <= 50, 'gridCols=' + (detailInfo && detailInfo.gridCols) + ' heights=' + JSON.stringify(detailInfo && detailInfo.cellHeights));
-const meterInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const m = d && d.querySelector(".cuckoo-usage-meter .astryx-progress-bar-track"); return m ? { h: m.getBoundingClientRect().height } : null; })()');
-check('额度进度条 4px 细条', meterInfo && Math.abs(meterInfo.h - 4) <= 1.5, JSON.stringify(meterInfo));
+check('展开后仍有状态环，主额度取插件汇总窗口，三项明细并排', detailInfo && detailInfo.rings === 2 && detailInfo.summaries === 2 && detailInfo.main.includes('总积分') && detailInfo.main.includes('44%') && detailInfo.gridCols.split(' ').length === 3 && detailInfo.scrollW <= detailInfo.clientW, JSON.stringify(detailInfo));
+const meterInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const bars = [...d.querySelectorAll(".cuckoo-quota-part .astryx-progress-bar-track")]; return { count: bars.length, masked: bars.every((b) => b.getBoundingClientRect().width > 0 && getComputedStyle(b).maskImage !== "none") }; })()');
+check('两账号各三条可见分段刻度', meterInfo.count === 6 && meterInfo.masked, JSON.stringify(meterInfo));
+const afterShowAllUsage = await rowUsage(1, '.cuckoo-detail-account-line');
+check('批量展开清除单行状态，之后仍可单独收起', afterShowAllUsage.expanded.join() === 'true,false' && afterShowAllUsage.cells.join() === '4,0' && afterShowAllUsage.preference === 'false', JSON.stringify(afterShowAllUsage));
 // 关闭详情弹窗
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);

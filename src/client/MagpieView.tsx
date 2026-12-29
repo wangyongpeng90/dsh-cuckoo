@@ -7,7 +7,6 @@ import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
 import { TabList, Tab } from '@astryxdesign/core/TabList';
-import { Tooltip } from '@astryxdesign/core/Tooltip';
 import { List, ListItem } from '@astryxdesign/core/List';
 import { Banner } from '@astryxdesign/core/Banner';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
@@ -16,7 +15,8 @@ import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/Segme
 import { Selector } from '@astryxdesign/core/Selector';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Switch } from '@astryxdesign/core/Switch';
-import { ProgressBar } from '@astryxdesign/core/ProgressBar';
+import { DetailUsageRing, DetailQuota } from './MagpieDetailUsage';
+import { detailAccountOrder, explicitlyBanned } from './magpieDetailOrder';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { TextArea } from '@astryxdesign/core/TextArea';
@@ -35,6 +35,8 @@ import {
   BeakerIcon,
   CheckCircleIcon,
   CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
   CubeIcon,
   EyeIcon,
   EyeSlashIcon,
@@ -54,23 +56,19 @@ import {
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
 import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateState } from './pluginUpdateSignal';
-import { accountUsageMeta, groupUsageWindows, planLabel, type UsageWindowView } from './magpieUsage';
+import { accountUsageMeta, planLabel } from './magpieUsage';
 import {
   DETAIL_TABS,
   accountStateOf,
-  accountStatusLine,
   detailTabSummary,
   filterModels,
   optionView,
   readHideUsage,
-  ringAriaLabel,
   selectOnlyUsable,
   tipWindowRows,
   usageRingSummary,
   writeHideUsage,
-  type AccountStateView,
   type DetailTab,
-  type UsageRingSummary,
 } from './magpieDetail';
 import {
   actionConfirm, actionLabel, actionMessage, activeModelFilters, isTopOption,
@@ -236,10 +234,9 @@ function groupModelsByMaker(models: any[]) {
 }
 
 /** 模型 chip 上的小徽标：免费 / 1M / 0.11×（同 magpie 的 listsFree / contextTag / rateTag）。 */
-function modelBadges(m: any): string[] {
+function modelBadges(m: any) {
   const out: string[] = [];
   const free = m.free === true || /(^|[^a-z])free($|[^a-z])/i.test(String(m.id || '')) || /(^|[^a-z])free($|[^a-z])/i.test(String(m.name || ''));
-  if (free) out.push('免费');
   const ctx = Number(m.contextWindow) || 0;
   if (ctx >= 1e6 && !/\b\d+M\b/.test(String(m.name || ''))) {
     const mm = ctx / 1e6;
@@ -250,7 +247,7 @@ function modelBadges(m: any): string[] {
   const times = (n: number) => (n < 0.01 ? '<0.01' : String(+(+n).toFixed(2))) + '×';
   if (rate > 0) out.push(was > rate ? times(rate) + '（原 ' + times(was) + '）' : times(rate));
   else if (was > rate) out.push('原 ' + times(was));
-  return out;
+  return { free, badges: out };
 }
 
 /** 休息里存的 error 往往是「上游 HTTP 429：{json}」，直接显示太吓人；提炼成一句中文，原始信息放悬停 title。 */
@@ -329,100 +326,6 @@ type LoginState = {
 
 export type MagpieSub = 'installed' | 'market';
 
-/**
- * 账号详情里的一个额度窗口：一行文字（名称 / 用量 / 已用% / 重置时间）+ 一条细进度条。
- * 见 docs/requirements/261229-yns4r6-magpie-usage-compact.md：旧版把每项拆成两行、token 估算另起一行，
- * 单账号额度区约 100px；现在 3 个积分窗口共用一行 3 列，token 估算等长名称窗口独占一行。
- */
-function UsageWindowRow({ view }: { view: UsageWindowView }) {
-  return (
-    <VStack gap={0.5} className="cuckoo-usage-cell" title={view.detailText || undefined}>
-      <HStack gap={1} vAlign="center" wrap="wrap">
-        <Text weight="medium" className="cuckoo-usage-name">{view.name}</Text>
-        {view.amountText ? <Text type="supporting" color="secondary" hasTabularNumbers>{view.amountText}</Text> : null}
-        {view.percentText ? (
-          <Text
-            type="supporting"
-            hasTabularNumbers
-            weight={view.high ? 'semibold' : undefined}
-            className={view.high ? 'cuckoo-usage-pct cuckoo-usage-pct-high' : 'cuckoo-usage-pct'}
-          >
-            {view.percentText}
-          </Text>
-        ) : null}
-        {view.resetText ? <Text type="supporting" color="secondary">{view.resetText}</Text> : null}
-      </HStack>
-      {view.hasMeter ? (
-        <ProgressBar
-          className="cuckoo-usage-meter"
-          label={view.name}
-          isLabelHidden
-          value={view.barValue}
-          max={100}
-          variant={view.tone}
-        />
-      ) : null}
-    </VStack>
-  );
-}
-
-/**
- * 折叠用量时账号行前的浅色进度环：环只表达主窗口用量比例/告警，不与账号状态色绑定；
- * 账号状态由旁边的 StatusDot + 可见文字表达（颜色不是唯一信号）。悬停或键盘聚焦环时用
- * Astryx Tooltip（反色气泡）展示状态、主窗口、各窗口明细、余额/有效期与错误原文。
- * 见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md。
- */
-function DetailUsageRing({ label, state, usage, summary, meta, restLine, errorText }: {
-  label: string;
-  state: AccountStateView;
-  usage: any;
-  summary: UsageRingSummary;
-  meta?: string;
-  restLine?: string;
-  errorText?: string;
-}) {
-  const rows = tipWindowRows(usage);
-  const hasWindows = rows.length > 0;
-  const ringClass = 'cuckoo-detail-ring'
-    + (summary.percent == null ? ' cuckoo-detail-ring-empty' : summary.high ? ' cuckoo-detail-ring-high' : '');
-  const mainLine = summary.main
-    ? (summary.percent == null
-      ? [summary.mainName, summary.mainAmount || summary.text].filter(Boolean).join(' ')
-      : summary.mainName + ' ' + summary.text + (summary.mainAmount ? ' · ' + summary.mainAmount : ''))
-    : '';
-  const tip = (
-    <VStack gap={1} padding={1}>
-      <HStack hAlign="between" gap={3} vAlign="center">
-        <Text color="inherit" weight="semibold">{label}</Text>
-        <Text color="inherit" type="supporting">{state.label}</Text>
-      </HStack>
-      {restLine ? <Text color="inherit" type="supporting">{'休息中 · ' + restLine}</Text> : null}
-      {errorText ? <Text color="inherit" type="supporting" className="cuckoo-detail-tip-name">{errorText}</Text> : null}
-      {mainLine ? <Text color="inherit" weight="semibold">{mainLine}</Text> : null}
-      {hasWindows ? rows.map((row) => (
-        <HStack key={row.key} hAlign="between" gap={3}>
-          <Text color="inherit" type="supporting" className="cuckoo-detail-tip-name">{row.name}</Text>
-          <Text color="inherit" type="supporting" hasTabularNumbers weight={row.high ? 'semibold' : undefined}>{row.detail}</Text>
-        </HStack>
-      )) : (summary.mainAmount ? <Text color="inherit" weight="semibold">{summary.mainAmount}</Text> : <Text color="inherit" type="supporting">暂无用量数据</Text>)}
-      {meta ? <Text color="inherit" type="supporting" className="cuckoo-detail-tip-name">{meta}</Text> : null}
-    </VStack>
-  );
-  return (
-    <Tooltip content={tip} placement="end" focusTrigger="always" touchTrigger="tap" delay={100} hasHoverIndication={false}>
-      <HStack as="span" tabIndex={0} role="img" aria-label={ringAriaLabel(label, state, summary)} vAlign="center" hAlign="center" className={ringClass}>
-        <svg className="cuckoo-detail-ring-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
-          <circle cx="16" cy="16" r="13.5" opacity={summary.percent == null ? 0.48 : 0.21} />
-          {summary.percent != null && summary.progress > 0 ? (
-            <circle cx="16" cy="16" r="13.5" strokeWidth={3.4} strokeLinecap="round" pathLength={100} strokeDasharray={summary.progress + ' 100'} transform="rotate(-90 16 16)" />
-          ) : null}
-          {summary.percent == null ? <path d="M12 16h8" strokeWidth={2} strokeLinecap="round" /> : null}
-        </svg>
-      </HStack>
-    </Tooltip>
-  );
-}
-
 export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   sub: MagpieSub;
   onNavigate: (sub: MagpieSub) => void;
@@ -449,6 +352,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   // 安装完成后的引导流程：pick-provider（多种 provider）→ pick-method（多种登录方式）→ login → detail（登录成功打开账号详情）
   const [onboarding, setOnboarding] = useState<any | null>(null);
   const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
+  const detailRequest = useRef(0);
   const [providerDetail, setProviderDetail] = useState<{ id: string; loading: boolean; data?: any; error?: string } | null>(null);
   const [checkinBusy, setCheckinBusy] = useState('');
   const [checkinNote, setCheckinNote] = useState<{ account: string; text: string } | null>(null);
@@ -478,6 +382,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   // 见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md。
   const [detailTab, setDetailTab] = useState<DetailTab>('accounts');
   const [hideUsage, setHideUsage] = useState<boolean>(() => readHideUsage());
+  // 见 261229-41op4k。只存与批量偏好相反的账号 key，重排和刷新不会把展开状态移给别的账号。
+  const [usageExceptions, setUsageExceptions] = useState<Set<string>>(() => new Set());
+  const revealAccountRef = useRef<Element | null>(null);
   const detailPaneRefs = useRef<Record<string, HTMLElement | null>>({ accounts: null, models: null, advanced: null });
   const detailScrollRef = useRef<Record<string, number>>({});
   const usageAnchorRef = useRef<{ node: Element; offset: number } | null>(null);
@@ -486,6 +393,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   useEffect(() => {
     setDetailTab('accounts');
     detailScrollRef.current = {};
+    setUsageExceptions((prev) => prev.size ? new Set<string>() : prev);
+    revealAccountRef.current = null;
     usageAnchorRef.current = null;
   }, [providerDetail?.id]);
 
@@ -501,26 +410,50 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (pane) pane.scrollTop = detailScrollRef.current[detailTab] || 0;
   }, [detailTab]);
 
-  const toggleHideUsage = useCallback(() => {
+  const toggleAccountUsage = (key: string, expanded: boolean, trigger: Element) => {
+    if (!expanded) revealAccountRef.current = trigger.closest('.cuckoo-detail-account-item');
+    setUsageExceptions((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  const toggleHideUsage = useCallback((next: boolean) => {
     const pane = detailPaneRefs.current.accounts;
     if (pane) {
       const top = pane.getBoundingClientRect().top;
       const node = Array.from(pane.querySelectorAll('.cuckoo-detail-account-item')).find((n) => n.getBoundingClientRect().bottom > top);
-      if (node) usageAnchorRef.current = { node, offset: Math.max(0, node.getBoundingClientRect().top - top) };
+      if (node) usageAnchorRef.current = { node, offset: node.getBoundingClientRect().top - top };
     }
-    const next = !hideUsage;
+    setUsageExceptions(new Set());
     setHideUsage(next);
     writeHideUsage(next);
-  }, [hideUsage]);
+  }, []);
 
   // 折叠/展开会改变所有账号行的高度：用布局阶段把切换前首个可见账号拉回原来的位置，避免列表跳回前段。
   useLayoutEffect(() => {
+    const pane = detailPaneRefs.current.accounts;
+    const reveal = revealAccountRef.current;
+    revealAccountRef.current = null;
+    if (pane && reveal?.isConnected) {
+      // 单行展开只在下方放不下时滚动，超高用量面板也要让账号名留在视口内。
+      const viewport = pane.getBoundingClientRect();
+      const row = reveal.getBoundingClientRect();
+      pane.scrollTop += Math.max(0, Math.ceil(Math.min(row.bottom - viewport.bottom, row.top - viewport.top)));
+    }
     const mark = usageAnchorRef.current;
     if (!mark) return;
-    const pane = detailPaneRefs.current.accounts;
-    if (pane) pane.scrollTop += mark.node.getBoundingClientRect().top - pane.getBoundingClientRect().top - mark.offset;
+    if (pane && mark.node.isConnected) {
+      // 见 261229-co9vms。保留已滚过的行内距离。若收起后该行会整个越界，回到行首。
+      // CSS 布局有小数像素而 scrollTop 可能取整，向上取整避免前一行残留在视口顶部。
+      const rect = mark.node.getBoundingClientRect();
+      const offset = mark.offset <= -rect.height ? 0 : mark.offset;
+      pane.scrollTop = Math.ceil(pane.scrollTop + rect.top - pane.getBoundingClientRect().top - offset);
+    }
     usageAnchorRef.current = null;
-  }, [hideUsage]);
+  }, [hideUsage, usageExceptions]);
 
   const stopPolling = useCallback(() => {
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
@@ -820,11 +753,18 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     // 用量读取可能要好几秒：先保留上次读到的数据（同一 provider 再次打开/刷新时），账号列表则立刻用 status 渲染，不闪空
     setProviderDetail((prev: any) => (prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true }));
     void refreshStatus(); // 刷新 status.rests，让 429 限流标记是最新的
+    // 见 261229-co9vms。读用量期间可能已关闭或重新打开弹窗。仅允许当前这次请求回填，
+    // 不让上一次的慢响应重开已关闭的弹窗，也不覆盖同 provider 后续刷新的结果。
+    const request = ++detailRequest.current;
+    const finish = (data?: any, error?: string) => {
+      setProviderDetail((prev) => prev?.id === id && request === detailRequest.current
+        ? { id, loading: false, data, error } : prev);
+    };
     try {
       const out = await post('/cuckoo/magpie/usage', { provider: id });
-      if (out && out.ok === false) setProviderDetail({ id, loading: false, error: out.error || '读取用量失败' });
-      else setProviderDetail({ id, loading: false, data: out });
-    } catch (e) { setProviderDetail({ id, loading: false, error: message(e) }); }
+      if (out && out.ok === false) finish(undefined, out.error || '读取用量失败');
+      else finish(out);
+    } catch (e) { finish(undefined, message(e)); }
   };
 
   const doCheckin = async (providerId: string, account: string) => {
@@ -1678,10 +1618,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const activeTab: DetailTab = tabs.includes(detailTab) ? detailTab : 'accounts';
         const autoOn = Boolean(status && status.checkins && status.checkins.auto && status.checkins.auto[pd.id]);
         const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-        const usageByAccount: Record<string, any> = {};
+        const usageByAccount: Record<string, any> = Object.create(null);
         for (const u of (pd.data && pd.data.accounts) || []) usageByAccount[u.account] = u;
+        // 只为展示排序，模型目录、登录、移除和路由变更始终使用原始账号及 key。
+        const now = Date.now();
+        const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now);
         // 用量折叠只对声明了 usage 能力的 provider 生效（没有用量能力的插件不因偏好丢明细）。
-        const collapsed = hideUsage && !!prov.usage;
+        const isExpanded = (a: { key: string }) => !prov.usage || usageExceptions.has(a.key) === hideUsage;
+        // 混合状态保持原来的批量操作方向。逐个点到全开或全关时按钮随之反转，单账号也不例外。
+        const hideAll = pdAccounts.length
+          ? (hideUsage ? pdAccounts.every(isExpanded) : pdAccounts.some(isExpanded))
+          : !hideUsage;
         const paneRef = (key: string) => (el: HTMLElement | null) => { detailPaneRefs.current[key] = el; };
         return (
           <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={820} maxHeight="85dvh">
@@ -1726,9 +1673,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 <Button
                   variant="ghost"
                   size="sm"
-                  label={hideUsage ? '显示用量' : '隐藏用量'}
-                  icon={<Icon icon={hideUsage ? EyeIcon : EyeSlashIcon} size="sm" />}
-                  onClick={toggleHideUsage}
+                  label={hideAll ? '隐藏用量' : '显示用量'}
+                  icon={<Icon icon={hideAll ? EyeSlashIcon : EyeIcon} size="sm" />}
+                  onClick={() => toggleHideUsage(hideAll)}
                 />
               ) : null}
             </HStack>
@@ -1746,84 +1693,84 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 ref={paneRef('accounts')}
               >
                 <VStack gap={2} className="cuckoo-detail-controls" paddingBlockEnd={3}>
-                  <HStack gap={2} vAlign="center" wrap="wrap">
-                    <HStack gap={1} vAlign="center">
-                      <StatusDot variant={pdAccounts.length > 0 ? 'success' : 'neutral'} label={pdAccounts.length > 0 ? '已登录' : '未登录'} />
-                      <Text type="supporting" color="secondary">
-                        {pdAccounts.length > 0
-                          ? ('已登录 · ' + pdAccounts.length + ' 个账号 · ' + catalog.length + ' 个模型 · 已启用 ' + selectedModels.length + ' 个')
-                          : '未登录'}
-                      </Text>
-                    </HStack>
-                    {prov.usage ? (
-                      <Button
-                        label="刷新用量"
-                        variant="secondary"
-                        size="sm"
-                        icon={<Icon icon={ArrowPathIcon} size="sm" />}
-                        isLoading={pd.loading}
-                        onClick={() => void openProviderDetail(pd.id)}
-                      />
-                    ) : null}
-                    {/* 详情弹窗里原本没有添加入口，未登录时提示「先添加账号」却没有按钮可点——这里补上 */}
-                    <Button
-                      label="添加账号"
-                      variant="secondary"
-                      size="sm"
-                      icon={<Icon icon={PlusIcon} size="sm" />}
-                      onClick={() => { setProviderDetail(null); setChooser(prov); }}
-                    />
-                    {/* 插件声明了 auth.import（从文件导入账号）才出现：入口与选文件提示用插件给的 importFrom / importFroms */}
-                    {prov.importable ? (
-                      <Button
-                        label="从文件导入账号"
-                        variant="secondary"
-                        size="sm"
-                        icon={<Icon icon={DocumentArrowUpIcon} size="sm" />}
-                        onClick={() => openPluginImport(prov)}
-                      />
-                    ) : null}
-                  </HStack>
-                  {prov.checkin ? (
-                    <Switch
-                      label="每天自动签到"
-                      value={autoOn}
-                      isLoading={autoBusy === pd.id}
-                      onChange={(checked: boolean) => void toggleAutoCheckin(pd.id, checked)}
-                      description="开启后每天自动为这个 provider 的账号签到一次（与 magpie 的自动签到相同）。"
-                    />
-                  ) : null}
-                  {pdAccounts.length > 1 ? (
-                    <VStack gap={1}>
-                      <HStack gap={2} vAlign="center" wrap="wrap">
-                        <Text weight="medium">账号路由</Text>
-                        <Selector
-                          label="账号路由"
-                          isLabelHidden
+                  <HStack gap={3} vAlign="center" wrap="wrap" hAlign="between">
+                    <HStack gap={4} vAlign="center" wrap="wrap">
+                      {pdAccounts.length > 1 && (
+                        <HStack gap={2} vAlign="center">
+                          <Text weight="medium">账号路由</Text>
+                          <Selector
+                            label="账号路由"
+                            isLabelHidden
+                            size="sm"
+                            variant="secondary"
+                            value={['rotate', 'order', 'drain'].includes(prov.routing) ? prov.routing : 'quota'}
+                            onChange={(value: string) => { if (value) void setRouting(pd.id, value); }}
+                            options={[
+                              { value: 'quota', label: '额度优先' },
+                              { value: 'drain', label: '用尽再换' },
+                              { value: 'rotate', label: '轮询' },
+                              { value: 'order', label: '按顺序' },
+                            ]}
+                          />
+                        </HStack>
+                      )}
+                      {prov.checkin && (
+                        <Switch
                           size="sm"
-                          variant="secondary"
-                          value={prov.routing === 'rotate' || prov.routing === 'order' || prov.routing === 'drain' ? prov.routing : 'quota'}
-                          onChange={(value: string) => void setRouting(pd.id, value)}
-                          options={[
-                            { value: 'quota', label: '额度优先（默认）：优先用额度窗口重置更早的账号，尽量不并发' },
-                            { value: 'drain', label: '用尽再换：一个账号用到 429 再换下一个' },
-                            { value: 'rotate', label: '轮询：每条消息换下一个账号' },
-                            { value: 'order', label: '按顺序：每个账号一条路由' },
-                          ]}
+                          label="每日自动签到"
+                          value={autoOn}
+                          isLoading={autoBusy === pd.id}
+                          onChange={(checked: boolean) => void toggleAutoCheckin(pd.id, checked)}
                         />
-                      </HStack>
-                      <Text type="supporting" color="secondary">
-                        {prov.routing === 'rotate'
-                          ? '轮询中：每条消息换下一个账号，同一轮的工具调用留在同一账号；429 / 5xx 会换下一个账号重试。'
-                          : prov.routing === 'drain'
-                            ? '用尽再换：固定用一个账号，429 / 5xx 后换下一个（按列表顺序）；之前的账号恢复了也不回头。' + (drainAcct ? ' 当前：' + (drainAcct.label || drainAcct.key) : '')
-                            : prov.routing === 'quota'
-                              ? '额度优先：额度窗口重置更早的账号先用，同一账号尽量不并发；429 / 5xx 换下一个账号重试。' + (quotaAcct ? ' 当前：' + (quotaAcct.label || quotaAcct.key) : '')
-                              : '按顺序：每个账号各是一条路由，在模型菜单里分开选。'}
-                      </Text>
-                    </VStack>
-                  ) : null}
-                  {/* placement: 'top' 的插件选项是关于整个插件的（magpie 约定），画在账号区下面、路由上面；其余放在高级设置页。 */}
+                      )}
+                      {pdAccounts.length <= 1 && (
+                        <HStack gap={1} vAlign="center">
+                          <StatusDot variant={pdAccounts.length ? 'success' : 'neutral'} label={pdAccounts.length ? '已登录' : '未登录'} />
+                          <Text type="supporting" color="secondary">{pdAccounts.length ? '已登录' : '未登录'}</Text>
+                        </HStack>
+                      )}
+                    </HStack>
+                    <HStack gap={2} wrap="wrap" vAlign="center">
+                      {prov.usage && (
+                        <Button
+                          label="刷新用量"
+                          variant="secondary"
+                          size="sm"
+                          icon={<Icon icon={ArrowPathIcon} size="sm" />}
+                          isLoading={pd.loading}
+                          onClick={() => void openProviderDetail(pd.id)}
+                        />
+                      )}
+                      {prov.importable && (
+                        <Button
+                          label="从文件导入账号"
+                          variant="secondary"
+                          size="sm"
+                          icon={<Icon icon={DocumentArrowUpIcon} size="sm" />}
+                          onClick={() => openPluginImport(prov)}
+                        />
+                      )}
+                      <Button
+                        label="添加账号"
+                        variant="primary"
+                        size="sm"
+                        icon={<Icon icon={PlusIcon} size="sm" />}
+                        onClick={() => { setProviderDetail(null); setChooser(prov); }}
+                      />
+                    </HStack>
+                  </HStack>
+                  {pdAccounts.length > 1 && (
+                    <Text type="supporting" color="secondary">
+                      {prov.routing === 'rotate'
+                        ? '每条消息换一个账号，同一轮工具调用保持使用同一账号。列表按初始可用顺序排列。'
+                        : prov.routing === 'drain'
+                          ? '固定使用一个账号，遇到 429 或 5xx 后按列表顺序切换，不自动切回。' + (drainAcct ? ' 当前账号：' + (drainAcct.label || drainAcct.key) : '')
+                          : prov.routing === 'order'
+                            ? '每个账号对应一条独立路由，可以在模型菜单中分别选择。'
+                            : '优先使用空闲且额度即将重置的账号，兼顾剩余额度。' + (quotaAcct ? ' 上次使用：' + (quotaAcct.label || quotaAcct.key) : '')}
+                    </Text>
+                  )}
+                  {/* placement: 'top' 的插件选项是关于整个插件的（magpie 约定），保留在账号控制区；其余放在高级设置页。 */}
                   {(prov.options || []).filter((o: any) => isTopOption(o)).length > 0 ? (
                     <VStack gap={2}>
                       <Text weight="semibold">插件选项</Text>
@@ -1852,7 +1799,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       </List>
                     </VStack>
                   ) : null}
-                  {pd.loading ? <Text type="supporting" color="secondary">{pdAccounts.length > 0 ? '正在读取用量…（账号已显示，用量稍后补齐）' : '正在读取用量…'}</Text> : null}
+                  {pd.loading && prov.usage && <Text type="supporting" role="status" color="secondary">{pd.data ? '正在刷新用量，暂时显示上次记录…' : '正在读取用量…'}</Text>}
                   {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
                 </VStack>
                 {pdAccounts.length === 0 && !pd.loading ? (
@@ -1860,19 +1807,26 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 ) : null}
                 {pdAccounts.length > 0 ? (
                   <List density="compact" hasDividers edge="flush" className="cuckoo-detail-accounts">
-                    {pdAccounts.map((a: any) => {
+                    {orderedAccounts.map((a: any, index: number) => {
+                      const expanded = isExpanded(a);
+                      const panelId = 'cuckoo-detail-usage-' + index;
                       const ua = usageByAccount[a.key] || null;
                       const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
-                      const usage = ua && ua.ok ? ua.usage : null;
-                      const restEntry = status && status.rests && status.rests[pd.id] ? status.rests[pd.id][a.key] : null;
-                      const rest = restEntry && Number(restEntry.until) > Date.now() ? restEntry : null;
-                      const state = accountStateOf({ rest, loading: pd.loading, ua, usage });
-                      const restLine = rest ? restText(rest.until) : '';
-                      const stateText = accountStatusLine(state, { restText: restLine });
+                      const usage = ua?.usage || null;
+                      const restEntry = status?.rests?.[pd.id]?.[a.key];
+                      const until = Number(restEntry?.until ?? restEntry);
+                      const rest = until > now ? { until, status: restEntry.status, error: restEntry.error } : null;
+                      const banned = explicitlyBanned(a, ua);
+                      const state = accountStateOf({
+                        rest, banned, now, loading: pd.loading, usage,
+                        ua: ua || (pd.error ? { ok: false } : null),
+                      });
                       const usageMeta = usage ? accountUsageMeta(usage) : '';
-                      const usageGroups = usage ? groupUsageWindows(usage.windows) : [];
+                      const rows = tipWindowRows(usage, now);
                       const summaryRing = usageRingSummary(usage);
-                      const errorText = ua && ua.ok === false ? String(ua.error || '') : usage && usage.error ? String(usage.error) : '';
+                      const errorText = String(ua?.error || usage?.error || pd.error || '');
+                      const restLine = rest ? [restText(until), restReason(rest.error)].filter(Boolean).join(' · ') : '';
+                      const note = [restLine, errorText].filter(Boolean).join(' · ');
                       const name = a.label || a.key;
                       return (
                         <ListItem
@@ -1880,57 +1834,72 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           className="cuckoo-detail-account-item"
                           label={(
                             <VStack gap={2} className="cuckoo-detail-account-row">
-                              <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-detail-account-line">
+                              <HStack
+                                gap={2}
+                                vAlign="center"
+                                className={'cuckoo-detail-account-line' + (prov.usage ? ' cuckoo-detail-expandable' : '')}
+                                onClick={prov.usage ? (event) => {
+                                  // 账号行扩大点击范围，保留小环点按提示和各业务按钮自己的操作。
+                                  if ((event.target as Element).closest('button, a, [role="button"], .cuckoo-detail-ring')) return;
+                                  toggleAccountUsage(a.key, expanded, event.currentTarget);
+                                } : undefined}
+                              >
                                 <HStack gap={2} vAlign="center" className="cuckoo-detail-identity">
-                                  {collapsed ? (
-                                    <DetailUsageRing label={name} state={state} usage={usage} summary={summaryRing} meta={usageMeta} restLine={restLine} errorText={errorText} />
-                                  ) : null}
-                                  <VStack gap={0.5} className="cuckoo-detail-who">
-                                    <HStack gap={1.5} vAlign="center" wrap="wrap">
-                                      <Text weight="semibold" maxLines={1} title={name}>{name}</Text>
-                                      {usage && usage.plan ? <Text type="supporting" color="secondary">{planLabel(usage.plan)}</Text> : null}
-                                    </HStack>
-                                    {usageMeta ? <Text type="supporting" color="secondary" title={usageMeta} className="cuckoo-detail-meta">{usageMeta}</Text> : null}
-                                  </VStack>
-                                </HStack>
-                                <HStack gap={1} vAlign="center">
-                                  <StatusDot variant={state.tone} label={state.label} />
-                                  <Text type="supporting" color="secondary" title={restLine || state.label}>{stateText}</Text>
-                                </HStack>
-                                {prov.checkin ? (
-                                  <HStack gap={1} vAlign="center">
-                                    <StatusDot variant={cs.tone} label={cs.text} />
-                                    <Text type="supporting" color="secondary" title={cs.detail || cs.text}>{cs.text}</Text>
+                                  {(prov.usage || rest || banned) && (
+                                    <DetailUsageRing label={name} state={state} rows={rows} summary={summaryRing} meta={usageMeta} note={note} />
+                                  )}
+                                  <Text weight="semibold" maxLines={1} title={name}>{name}</Text>
+                                  {usage?.plan && <Text type="supporting" className="cuckoo-detail-plan" color="secondary" maxLines={1} title={planLabel(usage.plan)}>{planLabel(usage.plan)}</Text>}
+                                  {prov.usage && (
                                     <Button
-                                      label={cs.tone === 'success' ? '已签到' : (cs.tone === 'warning' ? '重新签到' : '签到')}
+                                      isIconOnly
+                                      size="sm"
+                                      variant="ghost"
+                                      label={(expanded ? '收起' : '展开') + name + '的用量'}
+                                      aria-expanded={expanded}
+                                      aria-controls={expanded ? panelId : undefined}
+                                      icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} size="sm" />}
+                                      onClick={(event) => toggleAccountUsage(a.key, expanded, event.currentTarget)}
+                                    />
+                                  )}
+                                </HStack>
+                                {prov.checkin && (
+                                  <HStack gap={1} vAlign="center" className="cuckoo-detail-checkin">
+                                    {cs.tone === 'success'
+                                      ? <Icon icon={CheckIcon} size="sm" />
+                                      : <StatusDot variant={cs.tone} label={cs.text} />}
+                                    <Text type="supporting" color="secondary" title={cs.detail || cs.text}>{cs.text}</Text>
+                                    {cs.tone !== 'success' && (
+                                      <Button
+                                        label={cs.tone === 'warning' ? '重新签到' : '签到'}
+                                        variant="secondary"
+                                        size="sm"
+                                        isLoading={checkinBusy === a.key}
+                                        onClick={() => void doCheckin(pd.id, a.key)}
+                                      />
+                                    )}
+                                  </HStack>
+                                )}
+                                <HStack gap={1} vAlign="center" hAlign="end" wrap="wrap" className="cuckoo-detail-row-actions">
+                                  {Array.isArray(usage?.actions) && usage.actions.map((act: any) => (
+                                    <Button
+                                      key={act.id}
+                                      label={actionLabel(act)}
                                       variant="secondary"
                                       size="sm"
-                                      isDisabled={cs.tone === 'success'}
-                                      isLoading={checkinBusy === a.key}
-                                      onClick={() => void doCheckin(pd.id, a.key)}
+                                      isLoading={actionBusy === pd.id + '|' + a.key + '|' + act.id}
+                                      onClick={() => requestUsageAction(pd.id, a.key, act)}
                                     />
-                                  </HStack>
-                                ) : null}
-                                {/* 用量卡按钮（auth.usage 的 actions + auth.action）：只由用户点击触发；有 confirm 先确认 */}
-                                {usage && Array.isArray(usage.actions) ? usage.actions.map((act: any) => (
+                                  ))}
                                   <Button
-                                    key={act.id}
-                                    label={actionLabel(act)}
-                                    variant="secondary"
+                                    label="移除"
+                                    variant="ghost"
                                     size="sm"
-                                    isLoading={actionBusy === pd.id + '|' + a.key + '|' + act.id}
-                                    onClick={() => requestUsageAction(pd.id, a.key, act)}
+                                    isLoading={busy === 'account:' + a.key}
+                                    onClick={() => setConfirm({ kind: 'account', provider: pd.id, account: a.key, label: name })}
                                   />
-                                )) : null}
-                                <Button
-                                  label="移除"
-                                  variant="ghost"
-                                  size="sm"
-                                  isLoading={busy === 'account:' + a.key}
-                                  onClick={() => setConfirm({ kind: 'account', provider: pd.id, account: a.key, label: name })}
-                                />
+                                </HStack>
                               </HStack>
-                              {rest && rest.error ? <Text type="supporting" color="secondary" maxLines={1} title={String(rest.error)}>{restReason(rest.error)}</Text> : null}
                               {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
                               {actionNote[a.key] ? (
                                 <HStack gap={2} vAlign="center" wrap="wrap">
@@ -1938,24 +1907,23 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   {actionNote[a.key].url ? <Link href={actionNote[a.key].url} isExternalLink>{actionNote[a.key].url}</Link> : null}
                                 </HStack>
                               ) : null}
-                              {!ua && pd.loading ? <Text type="supporting" color="secondary">正在读取这个账号的用量…</Text> : null}
-                              {!ua && !pd.loading ? <Text type="supporting" color="secondary">没有读到这个账号的用量。</Text> : null}
-                              {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}
-                              {/* 用量错误/没读到是异常信号，折叠时也保持可见；只有明细行随折叠隐藏。 */}
-                              {usage && usage.error ? <Banner status="warning" title="用量没有读到" description={usage.error} /> : null}
-                              {usage && usageGroups.length > 0 && !collapsed ? (
-                                <VStack gap={1.5}>
-                                  {usageGroups.map((group, gi) => (
-                                    group.kind === 'compact' ? (
-                                      <Grid key={gi} columns={{ minWidth: 150, max: 3 }} gap={2}>
-                                        {group.views.map((view, vi) => <UsageWindowRow key={vi} view={view} />)}
-                                      </Grid>
-                                    ) : (
-                                      <UsageWindowRow key={gi} view={group.view} />
-                                    )
-                                  ))}
+                              {ua?.ok === false && <Banner status="error" title="用量读取失败" description={errorText} />}
+                              {usage?.error && ua?.ok !== false && <Banner status="warning" title="用量没有读到" description={usage.error} />}
+                              {expanded && (prov.usage || rows.length > 0 || restLine || usageMeta || banned) && (
+                                <VStack id={panelId} gap={2}>
+                                  <DetailQuota rows={rows} summary={summaryRing} />
+                                  {(restLine || usageMeta || banned) && (
+                                    <Text type="supporting" color="secondary" className="cuckoo-detail-meta" title={rest?.error}>
+                                      {[banned ? state.label : '', restLine, usageMeta].filter(Boolean).join(' · ')}
+                                    </Text>
+                                  )}
+                                  {prov.usage && !usageMeta && !rows.length && (
+                                    <Text type="supporting" color="secondary">
+                                      {pd.loading ? '正在读取用量…' : state.state === 'unknown' ? state.label : '暂无用量数据'}
+                                    </Text>
+                                  )}
                                 </VStack>
-                              ) : null}
+                              )}
                             </VStack>
                           )}
                         />
@@ -2044,7 +2012,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         {group.models.map((m: any) => {
                           const t = modelTests[m.id];
                           const on = selectedSet.has(m.id);
-                          const badges = modelBadges(m);
+                          const { free, badges } = modelBadges(m);
                           const testText = t && t.state === 'ok'
                             ? '✓ ' + (t.ms ? (t.ms / 1000).toFixed(1) + 's' : '通过')
                             : t && t.state === 'error'
@@ -2052,12 +2020,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               : t && t.state === 'testing'
                                 ? '测试中'
                                 : '';
-                          const metaText = [...badges, testText].filter(Boolean).join(' · ') || '默认配置';
+                          const metaText = [...badges, testText].filter(Boolean).join(' · ') || (free ? '' : '默认配置');
                           const metaTitle = t && t.state === 'error' ? String(t.error || '失败') : (m.id || m.name || '');
                           return (
                             <HStack
                               key={m.id}
-                              className={'cuckoo-detail-model-cell' + (t && t.state === 'testing' ? ' cuckoo-detail-model-cell-busy' : '')}
+                              className="cuckoo-detail-model-cell"
                               hAlign="between"
                               vAlign="center"
                               gap={0}
@@ -2078,7 +2046,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                     {on ? <Icon icon={CheckIcon} size="sm" /> : null}
                                     <Text type="supporting" weight="semibold" color="inherit" maxLines={1} title={m.name || m.id}>{m.name || m.id}</Text>
                                   </HStack>
-                                  <Text type="supporting" color="secondary" maxLines={1} title={metaTitle}>{metaText}</Text>
+                                  <HStack gap={1.5} vAlign="center">
+                                    {free && <Text type="supporting" color="inherit" weight="semibold" className="cuckoo-detail-free">免费</Text>}
+                                    {metaText && <Text type="supporting" color="secondary" maxLines={1} title={metaTitle}>{metaText}</Text>}
+                                  </HStack>
                                 </VStack>
                               </ToggleButton>
                               <HStack gap={0} vAlign="center" className="cuckoo-detail-model-actions">
@@ -2124,7 +2095,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   ref={paneRef('advanced')}
                 >
                   {(() => {
-                    // placement: 'top' 的选项是关于整个插件的（magpie 约定），画在账号区下面、路由上面；其余放在模型下面。
+                    // placement: 'top' 的选项是关于整个插件的（magpie 约定），保留在账号控制区；其余放在模型下面。
                     const opts = prov.options || [];
                     const topOpts = opts.filter((o: any) => isTopOption(o));
                     const restOpts = opts.filter((o: any) => !isTopOption(o));

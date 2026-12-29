@@ -14,6 +14,26 @@ import { Grid } from '@astryxdesign/core/Grid';
 import { Cog6ToothIcon, BeakerIcon, CheckIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import { models, type Model } from './sample';
 
+function ModelMeta({ model, result }: { model: Model; result?: string }) {
+  const size = Number(model.context);
+  const context = size >= 1000000 ? size / 1000000 + 'M' : size >= 1000 ? size / 1000 + 'K' : model.context;
+  const summary = [context, !model.free && model.rate && model.rate + '×', result].filter(Boolean).join(' · ');
+  return (
+    <HStack gap={1.5} vAlign="center" wrap="wrap">
+      {model.free && (
+        <Text className="freeLabel" type="supporting" weight="semibold" color="inherit">
+          免费
+        </Text>
+      )}
+      {(summary || !model.free) && (
+        <Text type="supporting" color="secondary" title={result === '失败' ? '模拟请求超时' : model.id}>
+          {summary || '默认配置'}
+        </Text>
+      )}
+    </HStack>
+  );
+}
+
 function Editor({ model, close, save }: { model: Model; close: () => void; save: (m: Model) => void }) {
   const [draft, set] = useState<Model>(model);
   const invalid = [draft.output, draft.context].some((x) => x !== '' && !/^[1-9]\d*$/.test(x));
@@ -184,25 +204,7 @@ export function Models({ catalog, update }: { catalog: Model[]; update: Dispatch
                           {m.name}
                         </Text>
                       </HStack>
-                      <Text
-                        type="supporting"
-                        color="secondary"
-                        title={results[m.id] === '失败' ? '模拟请求超时' : m.id}
-                      >
-                        {[
-                          m.context
-                            ? +m.context >= 1000000
-                              ? +m.context / 1000000 + 'M'
-                              : +m.context >= 1000
-                                ? +m.context / 1000 + 'K'
-                                : m.context
-                            : '',
-                          m.free ? '免费' : m.rate ? m.rate + '×' : '',
-                          results[m.id],
-                        ]
-                          .filter(Boolean)
-                          .join(' · ') || '默认配置'}
-                      </Text>
+                      <ModelMeta model={m} result={results[m.id]} />
                     </VStack>
                   </ToggleButton>
                   <HStack gap={0} className="modelActions">

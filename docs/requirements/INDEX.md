@@ -37,3 +37,9 @@
 | 261229-v3r1fy | Magpie 近期改动隔离验收与真实回归测试（loader-host/SSE/热重载/无头浏览器/导出导入） | active | test/261229-v3r1fy-magpie-acceptance |
 | 261229-n4m7wq | 移除 Magpie provider 展示名的内置硬映射，改为插件 name / id 回退 | active | fix/261229-n4m7wq-remove-display-name |
 | 261229-x7k2pd | 导出/导入账号弹窗内容超出时中间列表区出现纵向滚动条，并整理「全选 / 全不选」按钮 | active | fix/261229-x7k2pd-export-dialog-scroll |
+| 261229-2amg1z | Magpie 详情原型按路由排列账号并移除状态列 | active | docs/261229-2amg1z-magpie-route-order |
+| 261229-8xuk08 | Magpie 原型的各项用量共用账号小圆环 | active | docs/261229-8xuk08-magpie-mini-rings |
+| 261229-l5ga6r | Magpie 详情原型按需显示模型操作与突出免费标记 | active | docs/261229-l5ga6r-magpie-model-hover |
+| 261229-r9zs8h | Magpie 详情原型突出汇总额度与分项读数 | active | docs/261229-r9zs8h-magpie-quota-layout |
+| 261229-co9vms | 服务商详情对齐交互原型，按路由展示账号、分层展示额度和模型操作 | active | feat/261229-co9vms-magpie-detail-ui |
+| 261229-41op4k | Magpie 详情按账号展开与收起用量 | active | feat/261229-41op4k-magpie-account-toggle |

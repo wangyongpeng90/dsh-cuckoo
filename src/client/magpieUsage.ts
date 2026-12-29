@@ -39,7 +39,7 @@ export function windowName(name: string) {
 }
 
 /** 距离重置时间的短文案；now 可注入以便测试。 */
-export function resetText(iso: string, now: number = Date.now()) {
+export function resetText(iso: string | number, now: number = Date.now()) {
   if (!iso) return '';
   const ms = new Date(iso).getTime() - now;
   if (!Number.isFinite(ms)) return '';

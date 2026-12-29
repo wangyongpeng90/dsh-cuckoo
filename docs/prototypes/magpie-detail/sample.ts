@@ -23,21 +23,24 @@ export const provider = {
   ],
 };
 export const routes = [
-  { value: 'quota', label: '额度优先', note: '优先使用额度重置更早的账号，尽量避免同一账号并发。' },
+  { value: 'quota', label: '额度优先', note: '优先使用空闲且额度即将重置的账号，兼顾剩余额度。' },
   { value: 'drain', label: '用尽再换', note: '固定使用一个账号，遇到 429 或 5xx 后按列表顺序切换，不自动切回。' },
   { value: 'rotate', label: '轮询', note: '每条消息换一个账号，同一轮工具调用保持使用同一账号。' },
   { value: 'order', label: '按顺序', note: '每个账号对应一条独立路由，可以在模型菜单中分别选择。' },
 ];
 export const states = { ok: '正常', limited: '限流', error: '数据获取失败', banned: '封禁' };
 export type State = keyof typeof states;
-export function meter(name: string, amount: number, limit: number, reset: string, unit = '') {
-  return { name, amount, limit, reset, unit, used: limit > 0 ? (amount / limit) * 100 : null };
+export function meter(name: string, amount: number, limit: number, hours: number, unit = '', credits = false, aside = false) {
+  const reset = !hours ? '' : hours % 24 ? hours + ' 小时后' : hours / 24 + ' 天后';
+  return { name, amount, limit, reset, resetSecs: hours * 3600, credits, aside, unit, used: limit > 0 ? (amount / limit) * 100 : null };
 }
 export type Meter = ReturnType<typeof meter>;
 export type Account = {
   key: string;
   plan: string;
   state: State;
+  restSeconds: number;
+  inFlight: number;
   note: string;
   sign: string;
   reward: number;
@@ -56,26 +59,28 @@ export function account(key: string, index: number): Account {
   const base = [100, 0, 0, 65, 25, 65, 100, 10, 20, 5, 91, 100, 0][i];
   const extra = [166.98, 265.48, 205.87, 81.25, 300.5, 21.4, 374, 45, 94, 53, 372, 359.5, 0][i];
   const max = i === 1 || i === 2 || i === 3 ? 550 : 375;
-  const reset = i % 2 ? '1 天后' : '2 天后';
+  const reset = i % 2 ? 24 : 48;
   // 演示账本定义了可相加的两项积分。界面只消费 summary，不能自行把任意窗口合计。
   const summary = meter('总积分', round(base + extra), 100 + max, reset);
   const windows = [
     summary,
-    meter('基础积分', base, 100, reset),
-    meter('额外积分', extra, max, ''),
+    meter('基础积分', base, 100, reset, '', true),
+    meter('额外积分', extra, max, 0, '', true),
     meter(
       'Token 估算',
       [60, 18.4, 62.5, 12.6, 3.7, 20, 49, 15, 1, 41, 32, 50, 0][i],
       50,
-      16 + (i % 7) + ' 小时后',
+      16 + (i % 7),
       'M',
     ),
   ];
   if (i === 4)
-    windows.push(meter('每周请求', 45, 100, '3 天后', '次'), meter('免费模型', 6, 20, '6 小时后', '次'));
+    windows.push(meter('每周请求', 45, 100, 72, '次'), meter('免费模型', 6, 20, 6, '次'));
   return {
     key,
     state,
+    restSeconds: state === 'limited' ? (i === 1 ? 16 * 60 : 3 * 3600) : 0,
+    inFlight: i === 10 ? 1 : 0,
     plan: i === 4 ? '专业版' : '免费版',
     note:
       state === 'limited'

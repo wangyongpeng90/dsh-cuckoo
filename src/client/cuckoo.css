@@ -622,6 +622,20 @@
   overflow-wrap: anywhere;
   min-width: 0;
 }
+/* 见 261229-22g7lg。休息提示在账号行内始终可见，窄容器里允许换行；按钮与提示同一行、窄时自动折到下一行。 */
+.cuckoo-root .cuckoo-detail-rest {
+  row-gap: var(--spacing-1);
+}
+.cuckoo-root .cuckoo-detail-rest .cuckoo-detail-meta {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.cuckoo-root .cuckoo-detail-rest button {
+  flex: none;
+}
+.cuckoo-root .cuckoo-detail-probe-note {
+  row-gap: var(--spacing-0-5);
+}
 .cuckoo-root .cuckoo-detail-plan {
   background: var(--color-background-muted);
   border-radius: var(--radius-inner);

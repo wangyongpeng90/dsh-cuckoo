@@ -39,6 +39,11 @@ const expectRefreshFull = (ms) => {
 };
 let usageHasSnapshot = true;
 let usageRefreshCount = 0;
+// 见 261229-22g7lg：休息账号手动「测试是否解除限制」。第一次探测模拟仍限流，第二次模拟已解除。
+let probeMode = 'limited';
+let probeDelayMs = 0;
+const probeCalls = [];
+const restError429 = '上游 HTTP 429：{"error":{"message":"usage exceeds frequency limit"}}';
 const usageSnapshotResp = () => (usageHasSnapshot
   ? { ok: true, provider: 'acme', accounts: [{ account: 'acme', label: 'acme@example.test', ok: true, usage }, { account: 'acme#b', label: 'acme-b@example.test', ok: true, usage }], at: snapshotAt.toISOString(), lastRefreshAt: snapshotAt.toISOString(), cached: true, refreshed: false }
   : { ok: true, provider: 'acme', accounts: [], at: '', lastRefreshAt: '', cached: false, refreshed: false });
@@ -65,6 +70,21 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/cuckoo/magpie/market') { json({ ok: true, items: [], source: 'official' }); return; }
     if (u.pathname === '/cuckoo/magpie/plugin-updates') { json({ ok: true, checkedAt: now, updates: [], updatable: [] }); return; }
     if (u.pathname === '/cuckoo/magpie/usage') { const b = body ? JSON.parse(body) : {}; if (b.refresh === true) { usageRefreshCount += 1; json(usageRefreshedResp()); } else json(usageSnapshotResp()); return; }
+    if (u.pathname === '/cuckoo/magpie/account/probe-rest') {
+      const b = body ? JSON.parse(body) : {};
+      probeCalls.push(b);
+      const reply = () => {
+        if (probeMode === 'cleared') {
+          status.rests = {};
+          json({ ok: true, cleared: true, status: 200, message: '限制已解除，账号恢复可用' });
+        } else {
+          status.rests = { acme: { 'acme#b': { until: Date.now() + 30 * 60 * 1000, status: 429, error: restError429, at: Date.now() } } };
+          json({ ok: false, cleared: false, limited: true, status: 429, error: 'HTTP 429：usage exceeds frequency limit', message: '仍被限流，休息 30 分钟后会自动再试这个账号', rest: status.rests.acme['acme#b'] });
+        }
+      };
+      if (probeDelayMs > 0) setTimeout(reply, probeDelayMs); else reply();
+      return;
+    }
     if (u.pathname === '/cuckoo/magpie/accounts/exportable') { json(exportable); return; }
     if (u.pathname === '/cuckoo/magpie/accounts/export') { const keys = (body ? JSON.parse(body) : {}).keys || []; json({ ok: true, fileName: 'cuckoo-magpie-accounts-2026-12-29.json', content: exportedContent, count: keys.length, exportedAt: '2026-12-29T08:00:00.000Z', providers: [] }); return; }
     if (u.pathname === '/cuckoo/magpie/accounts/import-file') { const b = body ? JSON.parse(body) : {}; if (b.preview) json(importPreviewLarge ? importPreviewLargeResp : importPreviewBase); else json({ ok: true, imported: 1, existing: 0, ignored: 0, skipped: 0, byProvider: { acme: 1 }, total: 1, selected: 1, accounts: [{ key: 'acme', provider: 'acme', providerName: 'Acme AI', label: 'acme@example.test', status: 'new' }], missingProviders: [], backupCreated: true }); return; }
@@ -165,7 +185,7 @@ await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); con
 await sleep(400);
 const detailInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const cells = [...d.querySelectorAll(".cuckoo-usage-cell")]; const grid = d.querySelector(".cuckoo-quota-parts"); return { rings: d.querySelectorAll(".cuckoo-detail-ring").length, summaries: d.querySelectorAll(".cuckoo-quota-main > svg").length, main: d.querySelector(".cuckoo-quota-main")?.innerText, text: d.innerText.slice(0, 1200), cells: cells.length, cellHeights: cells.map((c) => c.getBoundingClientRect().height), gridCols: grid ? getComputedStyle(grid).gridTemplateColumns : null, dialogW: d.getBoundingClientRect().width, scrollW: d.scrollWidth, clientW: d.clientWidth }; })()');
 check('展开用量后展示额度窗口', detailInfo && detailInfo.cells >= 8, JSON.stringify({ cells: detailInfo && detailInfo.cells, cols: detailInfo && detailInfo.gridCols, heights: detailInfo && detailInfo.cellHeights.slice(0, 4) }));
-check('展开后仍有状态环，主额度取插件汇总窗口，三项明细并排', detailInfo && detailInfo.rings === 2 && detailInfo.summaries === 2 && detailInfo.main.includes('总积分') && detailInfo.main.includes('44%') && detailInfo.gridCols.split(' ').length === 3 && detailInfo.scrollW <= detailInfo.clientW, JSON.stringify(detailInfo));
+check('展开后仍有状态环，主额度取插件汇总窗口，三项明细并排', detailInfo && detailInfo.rings === 2 && detailInfo.summaries === 2 && detailInfo.main.includes('总积分') && detailInfo.main.includes('44%') && detailInfo.gridCols.split(' ').filter((c) => parseFloat(c) > 0).length === 3 && detailInfo.scrollW <= detailInfo.clientW, JSON.stringify(detailInfo));
 const meterInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const bars = [...d.querySelectorAll(".cuckoo-quota-part .astryx-progress-bar-track")]; return { count: bars.length, masked: bars.every((b) => b.getBoundingClientRect().width > 0 && getComputedStyle(b).maskImage !== "none") }; })()');
 check('两账号各三条可见分段刻度', meterInfo.count === 6 && meterInfo.masked, JSON.stringify(meterInfo));
 const afterShowAllUsage = await rowUsage(1, '.cuckoo-detail-account-line');
@@ -179,6 +199,47 @@ const expectRefreshedText = '上次刷新：' + expectRefreshLabel(refreshedAt.g
 check('点击「刷新用量」才发送 refresh:true，并更新上次刷新时间', refreshClicked === true && usageRefreshCount === 1 && refreshReqs.length === 2 && refreshReqs[1].body && refreshReqs[1].body.refresh === true && refreshAfter && refreshAfter.text === expectRefreshedText && refreshAfter.text !== expectSnapshotText && refreshAfter.title === expectRefreshFull(refreshedAt.getTime()), JSON.stringify({ clicked: refreshClicked, refreshCount: usageRefreshCount, reqs: refreshReqs.map((x) => x.body), before: refreshBefore && refreshBefore.text, after: refreshAfter }));
 const afterRefreshState = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); return { cells: d ? d.querySelectorAll(".cuckoo-usage-cell").length : 0, rings: d ? d.querySelectorAll(".cuckoo-detail-ring").length : 0, loadingText: d ? d.innerText.includes("正在刷新用量") : false }; })()');
 check('刷新用量后保留旧数据不闪空、展开明细仍在', afterRefreshState.cells >= 4 && afterRefreshState.rings === 2 && afterRefreshState.loadingText === false, JSON.stringify(afterRefreshState));
+// 见 261229-22g7lg：休息中的账号行始终显示「上游限流…休息 30 分钟后会自动再试这个账号」和「测试是否解除限制」按钮；
+// 只有点击才发 POST /cuckoo/magpie/account/probe-rest {provider, account}，不自动轮询。
+const restInfo = async () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const rows = [...d.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")]; return rows.map((row) => { const rest = row.querySelector(".cuckoo-detail-rest"); const btn = rest && rest.querySelector("button"); return { text: row.innerText.replace(/\\s+/g, " "), hasRest: !!rest, restText: rest ? rest.innerText.replace(/\\s+/g, " ") : "", hasProbeBtn: !!btn, btnDisabled: !!btn && (btn.disabled || btn.getAttribute("aria-disabled") === "true"), btnBusy: !!btn && (btn.getAttribute("aria-busy") === "true" || btn.disabled === true), note: row.querySelector(".cuckoo-detail-probe-note")?.innerText.trim() || "", ringResting: !!row.querySelector(".cuckoo-detail-ring-resting") }; }); })()');
+// 给第二个账号（acme#b）加 429 休息记录，再重新打开详情（status 在打开时刷新）。
+status.rests = { acme: { 'acme#b': { until: now + 25 * 60 * 1000, status: 429, error: restError429, at: now } } };
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(300);
+await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(1000);
+const restBefore = await restInfo();
+const restBtnLabel = await ev('(() => { const row = [...document.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")][1]; const b = row && row.querySelector(".cuckoo-detail-rest button"); return b ? (b.innerText || "").trim() : ""; })()');
+check('休息账号行显示 429 限流提示，旁边有「测试是否解除限制」按钮（不需要先展开用量）', Array.isArray(restBefore) && restBefore.length === 2 && restBefore[0].hasRest === false && restBefore[1].hasRest === true && restBefore[1].restText.includes('上游限流（HTTP 429）：使用频率超限，休息 30 分钟后会自动再试这个账号') && restBefore[1].hasProbeBtn === true && restBtnLabel === '测试是否解除限制' && restBefore[1].ringResting === true && probeCalls.length === 0, JSON.stringify({ restBefore, restBtnLabel }));
+// 点按钮 → 请求体 {provider, account}，进行中按钮 isLoading（不可重复点），mock 返回仍限流 → 提示 + 休息保留。
+probeDelayMs = 400;
+const probeClicked = await ev('(() => { const row = [...document.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")][1]; const b = row && [...row.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "测试是否解除限制"); if (!b) return false; b.click(); return true; })()');
+await sleep(120);
+const restLoading = await restInfo();
+await sleep(900);
+probeDelayMs = 0;
+const restAfterLimited = await restInfo();
+check('点击「测试是否解除限制」：请求体 {provider, account}，进行中显示加载态，仍限流时显示提示并保留休息', probeClicked === true && probeCalls.length === 1 && probeCalls[0] && probeCalls[0].provider === 'acme' && probeCalls[0].account === 'acme#b' && restLoading && restLoading[1].hasProbeBtn === true && restLoading[1].btnBusy === true && restAfterLimited && restAfterLimited[1].btnBusy === false && restAfterLimited[1].hasRest === true && restAfterLimited[1].restText.includes('使用频率超限') && restAfterLimited[1].note.includes('仍被限流') && restAfterLimited[1].ringResting === true && status.rests.acme && status.rests.acme['acme#b'], JSON.stringify({ clicked: probeClicked, calls: probeCalls, loading: restLoading && restLoading[1], limited: restAfterLimited && restAfterLimited[1] }));
+// 再点一次，mock 返回已解除 → refreshStatus 刷新 status.rests，休息提示/按钮/环状态消失，显示「限制已解除」。
+probeMode = 'cleared';
+const probeClicked2 = await ev('(() => { const row = [...document.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")][1]; const b = row && [...row.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "测试是否解除限制"); if (!b) return false; b.click(); return true; })()');
+await sleep(900);
+const restAfterCleared = await restInfo();
+const probeRestReqs = log.filter((x) => x.path === '/cuckoo/magpie/account/probe-rest');
+check('mock 返回解除后：status.rests 刷新，休息提示与按钮消失，显示「限制已解除」', probeClicked2 === true && probeRestReqs.length === 2 && probeRestReqs.every((x) => x.body && x.body.provider === 'acme' && x.body.account === 'acme#b') && restAfterCleared && restAfterCleared[1].hasRest === false && restAfterCleared[1].hasProbeBtn === false && restAfterCleared[1].ringResting === false && restAfterCleared[1].note.includes('限制已解除') && Object.keys(status.rests).length === 0, JSON.stringify({ clicked2: probeClicked2, reqs: probeRestReqs.map((x) => x.body), cleared: restAfterCleared && restAfterCleared[1] }));
+// 详情弹窗调大（见 261229-22g7lg）：1280×900 视口下宽度为 1040、maxHeight 90dvh，不溢出视口、无横向滚动。
+const dialogSize = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const r = d.getBoundingClientRect(); const pane = d.querySelector("#cuckoo-detail-panel-accounts"); return { width: Math.round(r.width), height: Math.round(r.height), left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), vw: window.innerWidth, vh: window.innerHeight, maxHeight: d.style.maxHeight, maxHeightPx: Math.round(parseFloat(getComputedStyle(d).maxHeight)), scrollW: d.scrollWidth, clientW: d.clientWidth, paneOverflowX: pane ? pane.scrollWidth - pane.clientWidth : null }; })()');
+check('详情弹窗调大：1280 宽视口下 dialog 宽 1040、maxHeight 90dvh、不溢出视口且无横向滚动', dialogSize && dialogSize.width === 1040 && dialogSize.maxHeightPx === Math.round(dialogSize.vh * 0.9) && dialogSize.left >= 0 && dialogSize.right <= dialogSize.vw && dialogSize.top >= 0 && dialogSize.bottom <= dialogSize.vh && dialogSize.scrollW <= dialogSize.clientW && dialogSize.paneOverflowX <= 0, JSON.stringify(dialogSize));
+// 窄视口（1100 / 860 / 700 / 375）：弹窗被 Astryx 夹到视口内，不溢出、无横向滚动。
+const narrowSizes = [];
+for (const w of [1100, 860, 700, 375]) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: 800, deviceScaleFactor: 1, mobile: false });
+  await sleep(300);
+  narrowSizes.push(await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return { w: window.innerWidth, missing: true }; const r = d.getBoundingClientRect(); const pane = d.querySelector("#cuckoo-detail-panel-accounts"); const line = d.querySelector(".cuckoo-detail-account-line"); return { vw: window.innerWidth, width: Math.round(r.width), left: Math.round(r.left), right: Math.round(r.right), overflowViewport: r.left < -1 || r.right > window.innerWidth + 1, docScrollW: document.documentElement.scrollWidth, dialogScrollW: d.scrollWidth, dialogClientW: d.clientWidth, paneOverflowX: pane ? pane.scrollWidth - pane.clientWidth : null, lineOverflowX: line ? line.scrollWidth - line.clientWidth : null }; })()'));
+}
+await send('Emulation.clearDeviceMetricsOverride');
+await sleep(300);
+check('窄视口（1100 / 860 / 700 / 375）：详情弹窗不溢出视口、无横向滚动，账号行不溢出', narrowSizes.every((x) => !x.missing && x.overflowViewport === false && x.docScrollW <= x.vw && x.dialogScrollW <= x.dialogClientW && x.paneOverflowX <= 0 && x.lineOverflowX <= 0), JSON.stringify(narrowSizes));
 // 关闭详情弹窗
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);
@@ -187,7 +248,7 @@ usageHasSnapshot = false;
 const coldOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
 await sleep(900);
 const coldInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const el = d.querySelector(".cuckoo-detail-last-refresh"); return { lastRefresh: el ? el.innerText.trim() : null, title: el ? el.getAttribute("title") : null, rings: d.querySelectorAll(".cuckoo-detail-ring").length, resetLabels: [...d.querySelectorAll(".cuckoo-detail-next-reset")].map((x) => x.innerText.replace(/\\s+/g, " ")), text: d.innerText.slice(0, 500) }; })()');
-check('无快照打开详情：不请求上游、显示尚未刷新、不显示假进度环与假倒计时', coldOpened && coldOpened.found > 0 && usageRefreshCount === 1 && log.filter((x) => x.path === '/cuckoo/magpie/usage').length === 3 && coldInfo && coldInfo.lastRefresh === '上次刷新：尚未刷新' && coldInfo.title === null && coldInfo.rings === 2 && coldInfo.resetLabels.length === 0, JSON.stringify({ coldOpened, refreshCount: usageRefreshCount, reqs: log.filter((x) => x.path === '/cuckoo/magpie/usage').map((x) => x.body), coldInfo }));
+check('无快照打开详情：不请求上游、显示尚未刷新、不显示假进度环与假倒计时', coldOpened && coldOpened.found > 0 && usageRefreshCount === 1 && log.filter((x) => x.path === '/cuckoo/magpie/usage').length === 4 && coldInfo && coldInfo.lastRefresh === '上次刷新：尚未刷新' && coldInfo.title === null && coldInfo.rings === 2 && coldInfo.resetLabels.length === 0, JSON.stringify({ coldOpened, refreshCount: usageRefreshCount, reqs: log.filter((x) => x.path === '/cuckoo/magpie/usage').map((x) => x.body), coldInfo }));
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);
 usageHasSnapshot = true;

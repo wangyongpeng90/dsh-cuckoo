@@ -52,6 +52,7 @@ updated: 2026-12-29
 - 修复只涉及 Magpie 服务生命周期（刷新调度），不触碰任何插件名、provider id、模型 id、窗口名、错误文案。
 - 加载器本身已验证通用：`entries()` 依次尝试 `exports["./server"]`、`main`、`exports["."]`、`INDEX_FILES`，优先 OpenCode 1.x 入口；`servers()` 兼容默认导出 `{server}` 与命名函数导出；`sanitizeMethods()` 与 `nextPromptOf()` 按 `auth.methods` / `prompts` 通用映射（含 `password` 类型）。新增测试使用虚构插件 `@fixture/acme-auth`（4 种登录方式、`main` + `exports["."]` 双入口）验证这套约定，不针对 raccoon。
 - 真实小浣熊包的只读加载测试只在包存在时运行，仅断言 provider id/name、methods 数量与 prompts key，不读取或打印任何真实令牌，不写 `~/.dsh`。
+- 登录弹窗里 `prompts[].type === "password"` 的输入框改为 `TextInput type="password"`（此前一律按普通文本框渲染，手机号+密码登录时密码会明文显示）；这是按插件 prompts 约定做的通用展示修复，对所有带密码提示的插件生效。
 
 ### 被否方案
 
@@ -76,4 +77,5 @@ updated: 2026-12-29
 - [x] 通用合成插件包（`main` → 1.x 入口、`exports["."]` → 2.x 包装）被正确加载，4 种登录方式与 `phone`/`password` prompts 原样暴露；`main` 优先于 `exports["."]`。
 - [x] 真实已安装 `@magpie-community/opencode-raccoon-auth` v0.1.46 只读加载：`raccoon` provider、4 种登录方式、模型清单、`phone`→`password` prompts 均可识别。
 - [x] `node --check lib/magpie/*.js lib/app.js lib/index.js` 通过；`node --test scripts/test-magpie-*.mjs` 全部通过（含新增 6 个测试）。
-- [x] 未修改 `src/client/`，无需重建 `client/client.js`；未改动 `~/.dsh` 数据、未重启主 DSH、未 push、未合并 dev。
+- [x] 登录提示里 `type: "password"` 的输入框使用密码类型渲染（`src/client/MagpieView.tsx`），并 `npm run build:client` 重建 `client/client.js` 一起提交。
+- [x] 未改动 `~/.dsh` 数据、未重启主 DSH、未 push、未合并 dev。

@@ -4,6 +4,13 @@
 // - quotaSignal：按插件返回的窗口通用计算，不依赖窗口名。
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+// 隔离用户数据：MagpieService 构造时读 prefs.json 的 quotaLimit（261229-o6npsf），这里按默认 80 断言。
+const tmpData = fs.mkdtempSync(path.join(os.tmpdir(), "cuckoo-compat-"));
+process.env.DSH_CUCKOO_DATA = tmpData;
 
 import { pickMainWindow, windowRatio, pctOf, badgeQuotaOf, badgeSlidesOf, shortWindowName, resetInText } from "../lib/magpie/badge-quota.js";
 import { normalizeUsage } from "../lib/magpie/usage.js";
@@ -154,3 +161,5 @@ test("quotaSignal：通用窗口选择不受 aside/credits/窗口名影响", () 
   svc.usageCache.set("p|p", { at: now, value: { windows: [{ name: "Credits", used: 100, limit: 100, resetsAt: iso(now - 1000) }] } });
   assert.equal(svc.quotaSignal("p", "p", now).blocked, false);
 });
+
+try { fs.rmSync(tmpData, { recursive: true, force: true }); } catch (_) { /* ignore */ }

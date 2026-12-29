@@ -1,5 +1,12 @@
 // 纯逻辑验证：quota 选号（紧迫度）/ 在途并发 / 回退。不启动加载器、不访问网络。
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+// 隔离用户数据：MagpieService 构造时会读取 prefs.json 的 quotaLimit；用临时目录保证默认阈值 80 可复现。
+const tmpData = fs.mkdtempSync(path.join(os.tmpdir(), 'cuckoo-quota-rotation-'));
+process.env.DSH_CUCKOO_DATA = tmpData;
 import { MagpieService } from '../lib/magpie/service.js';
 import { REST_MS, exhaustedError } from '../lib/magpie/generate.js';
 
@@ -13,22 +20,23 @@ const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const setUsage = (svc, account, windows) => svc.usageCache.set('wb|' + account, { at: now, value: { windows } });
 
-// 1. 紧迫度：A 1h 后重置、已用 90%（剩余 10%），B 10h 后重置、已用 10% → A 更紧迫
+// 1. 紧迫度：A 1h 后重置、已用 70%（剩余 30%），B 10h 后重置、已用 10% → A 更紧迫
+// （已用值保持在默认 80% 额度使用上限以下；阈值行为见 test-magpie-quota-limit.mjs）
 {
   const svc = makeService();
-  setUsage(svc, 'wb', [{ name: '5h', used: 90, limit: 100, resetsAt: iso(now + 3600e3) }]);
+  setUsage(svc, 'wb', [{ name: '5h', used: 70, limit: 100, resetsAt: iso(now + 3600e3) }]);
   setUsage(svc, 'wb#2', [{ name: 'daily', used: 10, limit: 100, resetsAt: iso(now + 10 * 3600e3) }]);
   setUsage(svc, 'wb#3', [{ name: 'weekly', used: 10, limit: 100, resetsAt: iso(now + 7 * 86400e3) }]);
   assert.equal(svc.pickQuotaAccount(route), 'wb', '重置近且已用高 → A 最紧迫');
 }
 
-// 2. 紧迫度不是单纯看重置早：A 1h 后重置但只用了 10%（剩余多、不急），B 3h 后重置但用了 90% → B 更紧迫
+// 2. 紧迫度不是单纯看重置早：A 1h 后重置但只用了 10%（剩余多、不急），B 2h 后重置但用了 70% → B 更紧迫
 {
   const svc = makeService();
   setUsage(svc, 'wb', [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 3600e3) }]);
-  setUsage(svc, 'wb#2', [{ name: '5h', used: 90, limit: 100, resetsAt: iso(now + 3 * 3600e3) }]);
+  setUsage(svc, 'wb#2', [{ name: '5h', used: 70, limit: 100, resetsAt: iso(now + 2 * 3600e3) }]);
   setUsage(svc, 'wb#3', [{ name: 'weekly', used: 10, limit: 100, resetsAt: iso(now + 7 * 86400e3) }]);
-  assert.equal(svc.pickQuotaAccount(route), 'wb#2', '已用 90% 的 B 更该先用掉（紧迫度更低）');
+  assert.equal(svc.pickQuotaAccount(route), 'wb#2', '已用 70% 的 B 更该先用掉（紧迫度更低）');
 }
 
 // 3. A 用尽未重置 → 跳过 A；A 到重置时间（resetsAt 过期）→ 紧迫度 0，回到 A
@@ -46,10 +54,10 @@ const setUsage = (svc, account, windows) => svc.usageCache.set('wb|' + account, 
 {
   const svc = makeService();
   const t = iso(now + 3600e3);
-  setUsage(svc, 'wb', [{ name: '5h', used: 80, limit: 100, resetsAt: t }]);
+  setUsage(svc, 'wb', [{ name: '5h', used: 70, limit: 100, resetsAt: t }]);
   setUsage(svc, 'wb#2', [{ name: '5h', used: 20, limit: 100, resetsAt: t }]);
   setUsage(svc, 'wb#3', [{ name: '5h', used: 50, limit: 100, resetsAt: t }]);
-  assert.equal(svc.pickQuotaAccount(route), 'wb', '同重置时间，已用 80% 的 A 剩余最少 → 先用掉');
+  assert.equal(svc.pickQuotaAccount(route), 'wb', '同重置时间，已用 70% 的 A 剩余最少 → 先用掉');
 }
 
 // 5. 尽量不并发：A 在途 1 次 → 选空闲的 B（即使 B 紧迫度更高）
@@ -112,7 +120,7 @@ const setUsage = (svc, account, windows) => svc.usageCache.set('wb|' + account, 
 // 10. resetSecs 兜底：没有 resetsAt 时用 resetSecs 换算
 {
   const svc = makeService();
-  setUsage(svc, 'wb', [{ name: '5h', used: 90, limit: 100, resetSecs: 3600 }]);
+  setUsage(svc, 'wb', [{ name: '5h', used: 70, limit: 100, resetSecs: 3600 }]);
   setUsage(svc, 'wb#2', [{ name: 'daily', used: 10, limit: 100, resetSecs: 10 * 3600 }]);
   setUsage(svc, 'wb#3', [{ name: 'weekly', used: 10, limit: 100, resetSecs: 7 * 86400 }]);
   assert.equal(svc.pickQuotaAccount(route), 'wb', 'resetSecs 换算后 A 最紧迫');
@@ -146,3 +154,4 @@ assert.equal(REST_MS, 30 * 60 * 1000, 'REST_MS 应为 30 分钟');
 }
 
 console.log('quota rotation tests passed');
+try { fs.rmSync(tmpData, { recursive: true, force: true }); } catch (_) { /* ignore */ }

@@ -48,3 +48,32 @@
 | 261229-n5g5q2 | Magpie 服务商详情默认不自动刷新用量，刷新按钮后显示上次刷新时间 | done | feat/261229-n5g5q2-magpie-manual-usage-refresh |
 | 261229-22g7lg | 账号休息时手动测试是否解除限制，并把账号详情弹窗调大 | done | feat/261229-22g7lg-magpie-rest-probe-bigger-detail |
 | 261229-gn84a7 | 一键测试所有休息中的账号（逐个探测、两次之间间隔等待） | done | feat/261229-gn84a7-magpie-rest-probe-all |
+| 261229-3gi4ls | 修复「检查更新」能查到新版本、点「立即更新」却无法更新（源码链接安装 / 热重载构建版本过期） | active | fix/261229-3gi4ls-update-apply-fix |
+| 261229-k7m2qx | Magpie 加载器生命周期错误自动重试（最多 5 次） | active | fix/261229-k7m2qx-magpie-loader-stopped |
+| 261229-q5sjmh | 状态栏 Magpie 账号胶囊轮播展示多个积分窗口 | active | feat/261229-q5sjmh-magpie-badge-ticker |
+| 261229-8m2k4p | Magpie 请求由 cuckoo 自控重试：每账号 5 次重试后切换账号（含流式中途 terminated） | active | fix/261229-8m2k4p-magpie-stream-retry |
+| 261229-bpunyo | Magpie 社区插件安装 404（npm 未发布首个版本）改用 dist 分支回退，并泛化 WorkBuddy 特判 | active | fix/261229-bpunyo-magpie-install-404 |
+| 261229-w76ibp | Magpie 插件与 provider 展示名对齐官方（WorkBuddy 国际版等内置订阅中文名） | active | feat/261229-w76ibp-provider-display-name |
+| 261229-yns4r6 | Magpie 插件详情账号额度区紧凑化 | active | feat/261229-yns4r6-magpie-usage-compact |
+| 261229-uz1caq | 状态栏 Magpie 账号胶囊：纯数值轮播、悬停气泡与点击额度详情卡片 | active | feat/261229-uz1caq-magpie-badge-popover |
+| 261229-acc3xp | Magpie 账号选择导出与从导出文件导入 | active | feat/261229-acc3xp-magpie-account-export |
+| 261229-emp2rsp | Magpie 空响应（EMPTY_RESPONSE）纳入自控重试：每账号 5 次重试后切换账号 | active | fix/261229-emp2rsp-magpie-empty-response-retry |
+| 261229-r4cc0n | 热重载期间安装 Magpie 插件后 provider 不出现（「这个插件没有提供可用的 provider」） | active | fix/261229-r4cc0n-raccoon-provider |
+| 261229-d5pl4y | 全仓兼容性与「为某个插件硬写」审计（display-name 复核 + Magpie 插件兼容性） | active | fix/261229-d5pl4y-display-name-audit |
+| 261229-u1m17n | Magpie 服务商详情交互原型 | active | docs/261229-u1m17n-magpie-detail-prototype |
+| 261229-d3t4il | 服务商详情弹窗接入账号/模型/高级设置页签与用量折叠 | active | feat/261229-d3t4il-magpie-detail-integrate |
+| 261229-h00k5x | Magpie 插件通用高级 hook / 协议兼容（auth.action / calls / import / 后台续期 / 高级字段 / options） | active | feat/261229-h00k5x-magpie-hooks-compat |
+| 261229-v3r1fy | Magpie 近期改动隔离验收与真实回归测试（loader-host/SSE/热重载/无头浏览器/导出导入） | active | test/261229-v3r1fy-magpie-acceptance |
+| 261229-n4m7wq | 移除 Magpie provider 展示名的内置硬映射，改为插件 name / id 回退 | active | fix/261229-n4m7wq-remove-display-name |
+| 261229-x7k2pd | 导出/导入账号弹窗内容超出时中间列表区出现纵向滚动条，并整理「全选 / 全不选」按钮 | active | fix/261229-x7k2pd-export-dialog-scroll |
+| 261229-2amg1z | Magpie 详情原型按路由排列账号并移除状态列 | active | docs/261229-2amg1z-magpie-route-order |
+| 261229-8xuk08 | Magpie 原型的各项用量共用账号小圆环 | active | docs/261229-8xuk08-magpie-mini-rings |
+| 261229-l5ga6r | Magpie 详情原型按需显示模型操作与突出免费标记 | active | docs/261229-l5ga6r-magpie-model-hover |
+| 261229-r9zs8h | Magpie 详情原型突出汇总额度与分项读数 | active | docs/261229-r9zs8h-magpie-quota-layout |
+| 261229-co9vms | 服务商详情对齐交互原型，按路由展示账号、分层展示额度和模型操作 | active | feat/261229-co9vms-magpie-detail-ui |
+| 261229-41op4k | Magpie 详情按账号展开与收起用量 | active | feat/261229-41op4k-magpie-account-toggle |
+| 261229-2hr6wy | Magpie 账号行显示下次额度重置日期 | active | feat/261229-2hr6wy-magpie-next-reset |
+| 261229-c72akp | Magpie 账号列表展示多组额度重置倒计时 | active | feat/261229-c72akp-magpie-reset-countdowns |
+| 261229-n5g5q2 | Magpie 服务商详情默认不自动刷新用量，刷新按钮后显示上次刷新时间 | active | feat/261229-n5g5q2-magpie-manual-usage-refresh |
+| 261229-22g7lg | 账号休息时手动测试是否解除限制，并把账号详情弹窗调大 | active | feat/261229-22g7lg-magpie-rest-probe-bigger-detail |
+| 261229-o6npsf | 额度优先（quota）路由可配置「额度使用上限」（默认 80%） | active | feat/261229-o6npsf-magpie-quota-usage-limit |

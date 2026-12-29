@@ -556,6 +556,15 @@
   white-space: nowrap;
 }
 
+/* 见 261229-o6npsf。额度优先的「额度使用上限」输入与保存按钮：紧凑一行，窄屏随控制区自动折行；
+   输入框宽度用主题 token；错误/成功提示单独一行显示在控制区下方（避免 detached FieldStatus 离场残留）。 */
+.cuckoo-root .cuckoo-quota-limit {
+  row-gap: var(--spacing-1);
+}
+.cuckoo-root .cuckoo-quota-limit-note {
+  overflow-wrap: anywhere;
+}
+
 /* 见 261229-co9vms。只由折叠逻辑恢复首个可见账号，避免浏览器再次补偿滚动位置。 */
 .cuckoo-root #cuckoo-detail-panel-accounts {
   overflow-anchor: none;

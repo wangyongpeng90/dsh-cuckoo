@@ -122,3 +122,5 @@ Magpie 的账号路由目前有「用尽再换」（drain，默认）、「轮�
 - [ ] `npm run build:client` 成功，`client/client.js` 一起提交；新增纯函数/选号逻辑有可复现的测试脚本。
 
 发布：0.0.20
+
+> 后续增强：额度优先（quota）支持可配置的「额度使用上限」（默认 80%，达到阈值即不再优先使用），见 [261229-o6npsf-magpie-quota-usage-limit.md](./261229-o6npsf-magpie-quota-usage-limit.md)。

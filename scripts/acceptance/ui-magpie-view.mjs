@@ -20,6 +20,10 @@ const usage = { plan: 'Free', until: '2027-01-31T00:00:00.000Z', balance: '1,234
   { name: 'deepseek-v4.1-flash tokens (est.)', used: 100, limit: 5e7, amount: 53.2e6, display: '53.2M / ~50M', resetSecs: 2 * 86400, aside: true },
 ] };
 const providers = [{ id: 'acme', spec: '@fixture/acme-auth', name: 'Acme AI', displayName: 'Acme AI', npm: '@ai-sdk/openai-compatible', api: 'https://example.invalid/v1', methods: [{ index: 0, type: 'api', label: 'API key', labels: { zh: 'API 密钥' }, keyless: false, hasPrompts: false, hasSecretPrompt: false }, { index: 1, type: 'oauth', label: 'Sign in with Acme AI', labels: null, keyless: false, hasPrompts: true, hasSecretPrompt: true }], accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }], allModels: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000, maxOutput: 8192, free: true, rate: 0.03, rateWas: 0.1, efforts: [], image: true }], selectedModels: ['acme-fast'], routing: 'quota', usage: true, checkin: false, options: [], optionValues: {} }];
+// 见 261229-o6npsf：额度优先（quota）的「额度使用上限」。mock provider 初始 quotaLimit=80；
+// POST /cuckoo/magpie/quota-limit 更新 status.providers[0].quotaLimit，非法值返回 ok:false（不写盘）。
+let quotaLimitCalls = [];
+let quotaLimitMode = 'ok';
 const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
 // 见 261229-n5g5q2：打开详情默认只读快照（refresh:false，不请求上游），点「刷新用量」才传 refresh:true。
 // 上次刷新时间用本地时间展示；这里按同样的规则算出期望文案，避免测试依赖运行机器的时区。
@@ -74,6 +78,17 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/cuckoo/magpie/market') { json({ ok: true, items: [], source: 'official' }); return; }
     if (u.pathname === '/cuckoo/magpie/plugin-updates') { json({ ok: true, checkedAt: now, updates: [], updatable: [] }); return; }
     if (u.pathname === '/cuckoo/magpie/usage') { const b = body ? JSON.parse(body) : {}; if (b.refresh === true) { usageRefreshCount += 1; json(usageRefreshedResp()); } else json(usageSnapshotResp()); return; }
+    if (u.pathname === '/cuckoo/magpie/quota-limit') {
+      const b = body ? JSON.parse(body) : {};
+      quotaLimitCalls.push(b);
+      const n = typeof b.limit === 'number' && Number.isInteger(b.limit) && b.limit >= 1 && b.limit <= 100 ? b.limit : null;
+      if (quotaLimitMode === 'error') { json({ ok: false, error: '模拟保存失败' }); return; }
+      if (n == null) { json({ ok: false, error: '额度使用上限必须是 1–100 的整数（百分比）' }); return; }
+      if (b.provider !== 'acme') { json({ ok: false, error: '没有这个 provider：' + String(b.provider || '') }); return; }
+      providers[0].quotaLimit = n;
+      json({ ok: true, provider: b.provider, quotaLimit: n });
+      return;
+    }
     if (u.pathname === '/cuckoo/magpie/account/probe-rest') {
       const b = body ? JSON.parse(body) : {};
       probeCalls.push(b);
@@ -168,6 +183,56 @@ check('已安装页展示插件、provider 与账号', installedText.includes('A
 // 打开账号详情弹窗
 const detailOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
 await sleep(1200);
+// 见 261229-o6npsf：quota 模式且多账号时显示「额度使用上限（%）」输入，默认 80；非 quota 模式不显示。
+const quotaLimitInfo = () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const row = d.querySelector(".cuckoo-quota-limit"); const input = row ? row.querySelector("input") : null; const save = row && [...row.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "保存"); const desc = [...d.querySelectorAll(".astryx-text")].map((e) => e.innerText || "").find((t) => t.includes("额度即将重置")); const label = input && input.id ? [...d.querySelectorAll("label")].find((l) => l.getAttribute("for") === input.id) : null; const note = d.querySelector(".cuckoo-quota-limit-note"); return { found: !!input, value: input ? input.value : null, placeholder: input ? input.placeholder : null, ariaLabel: label ? label.innerText : null, hasSave: !!save, saveDisabled: !!save && (save.disabled || save.getAttribute("aria-disabled") === "true"), invalid: !!input && input.getAttribute("aria-invalid") === "true", desc: desc || null, note: note ? note.innerText.trim() : "", statusText: row ? row.innerText.replace(/\\s+/g, " ").trim() : "", dialogText: d.innerText.slice(0, 700) }; })()');
+const quotaBefore = await quotaLimitInfo();
+check('quota 模式多账号：账号控制区显示「额度使用上限（%）」输入，默认值 80，说明文字包含 80%', quotaBefore && quotaBefore.found === true && quotaBefore.value === '80' && quotaBefore.hasSave === true && quotaBefore.desc && quotaBefore.desc.includes('80%') && quotaBefore.desc.includes('额度即将重置') && quotaBefore.desc.includes('回退到已用最少的账号'), JSON.stringify(quotaBefore));
+// 见 261229-o6npsf：输入非法（0 / 150 / abc）不提交并提示；输入 50 点保存 → POST /cuckoo/magpie/quota-limit {provider:'acme', limit:50}，说明文字与输入框更新为 50%。
+const setQuotaDraft = (value) => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const row = d && d.querySelector(".cuckoo-quota-limit"); const input = row && row.querySelector("input"); if (!input) return null; input.focus(); const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set; setter.call(input, ' + JSON.stringify(value) + '); input.dispatchEvent(new Event("input", { bubbles: true })); return input.value; })()');
+const clickQuotaSave = () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return false; const row = d.querySelector(".cuckoo-quota-limit"); const b = row && [...row.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "保存"); if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return false; b.click(); return true; })()');
+const invalidDrafts = ['0', '150', 'abc'];
+const invalidResults = [];
+for (const bad of invalidDrafts) {
+  const before = quotaLimitCalls.length;
+  await setQuotaDraft(bad);
+  await sleep(120);
+  const clicked = await clickQuotaSave();
+  await sleep(300);
+  const info = await quotaLimitInfo();
+  invalidResults.push({ bad, clicked, posts: quotaLimitCalls.length - before, value: info && info.value, note: info && info.note, invalid: info && info.invalid, hasError: !!(info && info.note.includes("1–100 的整数百分比") && info.invalid === true) });
+}
+check('额度使用上限非法输入（0 / 150 / abc）：不提交请求并提示 1–100 的整数百分比', invalidResults.length === 3 && invalidResults.every((x) => x.clicked === true && x.posts === 0 && x.hasError === true) && quotaLimitCalls.length === 0, JSON.stringify(invalidResults));
+// 清空输入后点保存同样不提交并提示（不把空串当 0）。
+await setQuotaDraft('');
+await sleep(120);
+const emptyClicked = await clickQuotaSave();
+await sleep(300);
+const emptyInfo = await quotaLimitInfo();
+check('额度使用上限为空：不提交请求并提示', emptyClicked === true && quotaLimitCalls.length === 0 && emptyInfo && emptyInfo.note.includes("1–100 的整数百分比") && emptyInfo.invalid === true, JSON.stringify({ emptyClicked, calls: quotaLimitCalls.length, note: emptyInfo && emptyInfo.note, invalid: emptyInfo && emptyInfo.invalid }));
+// 合法值 50：点击保存 → 请求体 {provider:'acme', limit:50}；refreshStatus 后输入框与说明文字更新为 50%。
+await setQuotaDraft('50');
+await sleep(120);
+const save50 = await clickQuotaSave();
+await sleep(700);
+const after50 = await quotaLimitInfo();
+const quotaReqs = log.filter((x) => x.path === '/cuckoo/magpie/quota-limit');
+check('额度使用上限改为 50 并保存：POST {provider:\'acme\', limit:50}，说明文字与输入框更新为 50%', save50 === true && quotaReqs.length === 1 && quotaReqs[0].body && quotaReqs[0].body.provider === 'acme' && quotaReqs[0].body.limit === 50 && providers[0].quotaLimit === 50 && after50 && after50.value === '50' && after50.desc && after50.desc.includes('50%') && after50.desc.includes('回退到已用最少的账号') && after50.note.includes('已保存') && after50.note.includes('50%') && after50.invalid === false && after50.saveDisabled === true, JSON.stringify({ save50, reqs: quotaReqs.map((x) => x.body), after50, quotaLimit: providers[0].quotaLimit }));
+// 保存失败：mock 返回 ok:false → 显示错误，不把输入框/说明改成新值。
+quotaLimitMode = 'error';
+await setQuotaDraft('60');
+await sleep(120);
+const saveFail = await clickQuotaSave();
+await sleep(500);
+const afterFail = await quotaLimitInfo();
+check('额度使用上限保存失败：显示后端错误，生效值保持 50%', saveFail === true && afterFail && afterFail.note.includes('模拟保存失败') && afterFail.desc && afterFail.desc.includes('50%') && providers[0].quotaLimit === 50, JSON.stringify({ saveFail, afterFail, quotaLimit: providers[0].quotaLimit }));
+quotaLimitMode = 'ok';
+// 恢复 50 的输入状态：保存失败后草稿仍是 60，这里改回 50（与生效值相同 → 不发请求）。
+await setQuotaDraft('50');
+await sleep(120);
+const sameSave = await clickQuotaSave();
+await sleep(300);
+const afterSame = await quotaLimitInfo();
+check('额度使用上限改回当前生效值：保存按钮禁用、不重复提交请求，提示清空', sameSave === false && log.filter((x) => x.path === '/cuckoo/magpie/quota-limit').length === 2 && afterSame && afterSame.value === '50' && afterSame.desc.includes('50%') && afterSame.note === '' && afterSame.saveDisabled === true && afterSame.invalid === false, JSON.stringify({ sameSave, calls: log.filter((x) => x.path === '/cuckoo/magpie/quota-limit').map((x) => x.body), afterSame }));
 // 见 261229-n5g5q2：打开详情默认不自动刷新积分（只读后端快照），刷新按钮后显示上次刷新时间。
 const usageReqsOnOpen = log.filter((x) => x.path === '/cuckoo/magpie/usage');
 check('打开详情默认不自动刷新用量（未发送 refresh:true 的 usage 请求）', detailOpened && detailOpened.found > 0 && usageReqsOnOpen.length === 1 && usageReqsOnOpen[0].body && usageReqsOnOpen[0].body.refresh === false && usageRefreshCount === 0, JSON.stringify({ reqs: usageReqsOnOpen.map((x) => x.body), refreshCount: usageRefreshCount }));

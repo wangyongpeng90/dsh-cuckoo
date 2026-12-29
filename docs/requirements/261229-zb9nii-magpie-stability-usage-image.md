@@ -94,3 +94,29 @@ updated: 2026-12-29
 - [x] 图片能力：实时 `read_image(icon.png)` 成功返回 72×72 图片并被模型实际看到（此前同类调用报 `MODEL_DOES_NOT_SUPPORT_IMAGES`）。
 - [ ] 真实对话里上传图片 / CUA 截图的端到端验收（需要在桌面窗口实际发图；本轮未做桌面截图验收）。
 - [ ] 上游 `1,048,804` 与 usage `664,192` 差值根因（未查明，见上文口径说明）。
+
+
+## 附：DSH 图片上传卡在「还在上传」的排查（2026-12-29 10:32–10:57）
+
+### 现象
+
+- 10:32:26 用户在 DSH 输入框黏贴一张截图，界面持续提示图片还在上传，无法发送；10:32:32 用户把问题发到主会话（`session-50c6…`）。
+- 10:54 左右 DSH 桌面被重启（新进程组 2872，新 host 端口 53907，旧调试端口 9444 消失）。
+
+### 已核实
+
+- **图片其实已到达 DSH 附件库**：`~/.dsh/attachments/v1/objects/d7/d71158c0e66813f937a7d8368cf0737c8034425cc426394c68fe922aee777bc1`，10:32:26 写入，8,882 字节 PNG，424×140，文件名即内容 SHA-256。这是 DSH `dsh-attachment-local` 的 `saveImages()` → `commitPreparedImageFile()` 落盘产物，说明客户端的上传请求到达了 host，且压缩/归一化/落盘都完成了。
+- **但图片没有进入任何对话**：主会话与 worktree 会话的 `user/message` 里都没有该哈希的 image block；该哈希在会话日志里只出现在我们自己的工具调用/结果中。`attachments/v1/tmp` 为空。
+- **host 上传接口本身是好的**：用只读 CDP 连上当时的 renderer，通过 `dsh-app://app/api/session/uploadFileBinary` 用三种方式各传了一张 1×1 或 424×140 的诊断 PNG（普通 fetch、ReadableStream duplex half、Worker+XHR 真实 File 路径），全部 26–39ms 返回 `200 {"ok":true,"value":{receiptId,image:{…}}}`；诊断对象事后已从附件库删除，未写入任何会话。
+- **卡点在 DSH 客户端**：`dsh-client-file-upload` 的 `workerTransport` 把上传交给一个由 Blob 创建的 Worker（`dsh-file-upload`）用 XHR/fetch 发；`dsh-client-ui-conversation` 的 `ConversationController.beginFileUpload` 维护 `fileUploads` 状态，只有收到 `{ok:true}` 并解析成 receipt 才置为 `ready`。发送时 `uploadsPending` 对图片的判定是 `uploads[id] !== undefined && status !== 'ready'`，为真就只弹 `file.stillUploading`（文件还在上传，请等待上传完成后发送）而不提交。
+- 结合「对象已落盘但客户端没有 receipt」：可能是响应在 Worker→页面的消息链路上丢失/被中断，或落盘之后 `stage()`（`agents.get(agent.id) !== agent` 抛 `session/not-found`）失败而客户端状态未被正确置为 error；现有日志不足以区分。该状态保存在 renderer 内存里，**重启 DSH 会清掉卡住的草稿状态**。
+
+### 未做 / 限制
+
+- 未能直接操作桌面窗口（CUA 授权超时；用户已在 10:54 自行重启），因此没有在重启后让用户重贴一次复现，也没有在卡住当时抓取 Worker 的 `postMessage` 流量。
+- 这属于 DSH 自身（0.3.0-rc.5）前端上传状态机的问题，不在 dsh-cuckoo 仓库内，cuckoo 侧无需改动。
+
+### 建议
+
+- 遇到「还在上传」：点掉输入框里的图片卡片（或重启 DSH）后重新黏贴一次；图片本身已落盘不会丢。
+- 若重贴后仍必现：在卡住时不要重启，保留现场，用 Electron 调试端口挂 CDP 观察 `Network`/Worker 消息，即可定位是 Worker 响应丢失还是 `stage()` 失败。

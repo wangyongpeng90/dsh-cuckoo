@@ -43,6 +43,10 @@ let usageRefreshCount = 0;
 let probeMode = 'limited';
 let probeDelayMs = 0;
 const probeCalls = [];
+// 见 261229-gn84a7：一键测试休息账号。probeBatchPlan 非空时按账号返回不同结果并逐个解除/保留休息；
+// probeRestCalls 记录每次探测请求到达的时间，用于断言两次请求之间的间隔。
+let probeBatchPlan = null;
+const probeRestCalls = [];
 const restError429 = '上游 HTTP 429：{"error":{"message":"usage exceeds frequency limit"}}';
 const usageSnapshotResp = () => (usageHasSnapshot
   ? { ok: true, provider: 'acme', accounts: [{ account: 'acme', label: 'acme@example.test', ok: true, usage }, { account: 'acme#b', label: 'acme-b@example.test', ok: true, usage }], at: snapshotAt.toISOString(), lastRefreshAt: snapshotAt.toISOString(), cached: true, refreshed: false }
@@ -73,7 +77,24 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/cuckoo/magpie/account/probe-rest') {
       const b = body ? JSON.parse(body) : {};
       probeCalls.push(b);
+      probeRestCalls.push({ provider: b.provider, account: b.account, at: Date.now() });
       const reply = () => {
+        if (probeBatchPlan) {
+          const mode = probeBatchPlan[b.account] || 'cleared';
+          const rests = (status.rests && status.rests.acme) || {};
+          if (mode === 'limited') {
+            rests[b.account] = { until: Date.now() + 30 * 60 * 1000, status: 429, error: restError429, at: Date.now() };
+            status.rests = { ...(status.rests || {}), acme: rests };
+            json({ ok: false, cleared: false, limited: true, status: 429, error: 'HTTP 429：usage exceeds frequency limit', message: '仍被限流，休息 30 分钟后会自动再试这个账号', rest: rests[b.account] });
+            return;
+          }
+          delete rests[b.account];
+          if (Object.keys(rests).length) status.rests = { ...(status.rests || {}), acme: rests };
+          else delete (status.rests || {}).acme;
+          if (mode === 'unrestricted') json({ ok: true, cleared: false, status: 200, message: '账号当前未被限制，探测成功' });
+          else json({ ok: true, cleared: true, status: 200, message: '限制已解除，账号恢复可用' });
+          return;
+        }
         if (probeMode === 'cleared') {
           status.rests = {};
           json({ ok: true, cleared: true, status: 200, message: '限制已解除，账号恢复可用' });
@@ -252,6 +273,102 @@ check('无快照打开详情：不请求上游、显示尚未刷新、不显示�
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);
 usageHasSnapshot = true;
+// 见 261229-gn84a7：一键测试所有休息中的账号。两个账号（acme、acme#b）都处于休息：
+// 按账号列表顺序逐个 POST /cuckoo/magpie/account/probe-rest，两次请求之间间隔 REST_PROBE_INTERVAL_MS（3000ms，允许少量调度误差）；
+// 运行期间显示进度并禁用批量/单账号按钮；完成后显示汇总，已解除账号的休息标记消失，仍限流的保留。
+const PROBE_ALL_INTERVAL_MS = 3000; // 与 src/client/magpieProbeAll.ts 的 REST_PROBE_INTERVAL_MS 一致
+const probeAllInfo = () => ev(`(() => {
+  const d = document.querySelector("dialog.astryx-dialog");
+  if (!d) return null;
+  const rows = [...d.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")];
+  // 按钮 isLoading 时 innerText 末尾会带 Loading（加载指示器的可访问文本），用前缀匹配。
+  const batchBtn = [...d.querySelectorAll("button")].find((b) => (b.innerText || "").trim().startsWith("一键测试休息账号"));
+  const singleBtns = [...d.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-rest button")];
+  const disabled = (b) => !!b && (b.disabled || b.getAttribute("aria-disabled") === "true");
+  return {
+    rows: rows.map((row) => ({
+      name: row.querySelector(".cuckoo-detail-identity .astryx-text")?.innerText.trim() || "",
+      hasRest: !!row.querySelector(".cuckoo-detail-rest"),
+      restText: row.querySelector(".cuckoo-detail-rest")?.innerText.replace(/\\s+/g, " ") || "",
+      note: row.querySelector(".cuckoo-detail-probe-note")?.innerText.trim() || "",
+      ringResting: !!row.querySelector(".cuckoo-detail-ring-resting"),
+    })),
+    hasBatchBtn: !!batchBtn,
+    batchBusy: !!batchBtn && (batchBtn.getAttribute("aria-busy") === "true" || disabled(batchBtn)),
+    singleAllDisabled: singleBtns.length > 0 && singleBtns.every(disabled),
+    progress: d.querySelector(".cuckoo-detail-probe-all")?.innerText.replace(/\\s+/g, " ").trim() || "",
+  };
+})()`);
+// 账号行顺序会随额度/休息截止时间重排（429 会把 until 刷新为 +30 分钟），断言按账号名查找而不是按下标。
+const rowByName = (info, name) => (info && info.rows ? info.rows.find((r) => r.name === name) : null) || null;
+status.rests = { acme: {
+  acme: { until: now + 25 * 60 * 1000, status: 429, error: restError429, at: now },
+  'acme#b': { until: now + 25 * 60 * 1000, status: 429, error: restError429, at: now },
+} };
+probeBatchPlan = { acme: 'limited', 'acme#b': 'cleared' };
+const probeRestBeforeBatch = probeRestCalls.length;
+await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(1000);
+const batchBefore = await probeAllInfo();
+check('有休息账号时显示「一键测试休息账号」按钮，两账号都在休息、尚未发探测请求', batchBefore && batchBefore.rows.length === 2 && batchBefore.rows.every((r) => r.hasRest) && batchBefore.hasBatchBtn === true && batchBefore.batchBusy === false && batchBefore.progress === '' && probeRestCalls.length === probeRestBeforeBatch, JSON.stringify(batchBefore));
+// 批量探测每个账号的 mock 回包延迟 500ms，便于观察「正在测试 n/N」与「等待间隔」两个阶段。
+probeDelayMs = 500;
+const batchClickAt = Date.now();
+const batchClicked = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "一键测试休息账号"); if (!b) return false; b.click(); return true; })()');
+await sleep(200);
+const batchProbing1 = await probeAllInfo();
+const batchCallsDuring1 = probeRestCalls.slice(probeRestBeforeBatch);
+check('点击「一键测试休息账号」：立即开始第 1 个账号，显示「正在测试 1/2」进度，批量与单账号按钮均禁用', batchClicked === true && batchCallsDuring1.length === 1 && batchCallsDuring1[0].account === 'acme' && batchProbing1 && batchProbing1.progress.includes('正在测试 1/2：acme@example.test') && batchProbing1.batchBusy === true && batchProbing1.singleAllDisabled === true, JSON.stringify({ clicked: batchClicked, calls: batchCallsDuring1, info: batchProbing1 }));
+await sleep(Math.max(0, batchClickAt + 3300 - Date.now()));
+const batchWaiting = await probeAllInfo();
+const batchCallsWaiting = probeRestCalls.slice(probeRestBeforeBatch);
+check('第 1 个测完进入间隔等待：显示等待提示，尚未开始第 2 个账号', batchWaiting && batchWaiting.progress.includes('已完成 1/2，等待 3 秒后测试下一个：acme-b@example.test') && batchCallsWaiting.length === 1 && batchWaiting.batchBusy === true, JSON.stringify({ info: batchWaiting, calls: batchCallsWaiting }));
+await sleep(Math.max(0, batchClickAt + 3750 - Date.now()));
+const batchProbing2 = await probeAllInfo();
+const batchCallsDuring2 = probeRestCalls.slice(probeRestBeforeBatch);
+check('间隔结束后才开始第 2 个账号：显示「正在测试 2/2」进度，两次请求间隔不小于约定间隔（允许少量调度误差）', batchCallsDuring2.length === 2 && batchCallsDuring2[1].account === 'acme#b' && batchCallsDuring2.every((c) => c.provider === 'acme') && batchCallsDuring2[1].at - batchCallsDuring2[0].at >= PROBE_ALL_INTERVAL_MS - 200 && batchProbing2 && batchProbing2.progress.includes('正在测试 2/2：acme-b@example.test'), JSON.stringify({ calls: batchCallsDuring2, gap: batchCallsDuring2.length === 2 ? batchCallsDuring2[1].at - batchCallsDuring2[0].at : null, info: batchProbing2 }));
+await sleep(Math.max(0, batchClickAt + 4800 - Date.now()));
+probeDelayMs = 0;
+const batchDone = await probeAllInfo();
+const batchCallsDone = probeRestCalls.slice(probeRestBeforeBatch);
+check('全部完成：显示汇总（已解除 1、仍限流 1、已不在休息 0、其它 0），已解除账号休息标记消失、仍限流账号保留，按钮恢复可用', batchCallsDone.length === 2 && batchDone && batchDone.progress.includes('已测试 2 个休息账号：已解除 1 个，已不在休息 0 个，仍限流 1 个，其它 0 个') && batchDone.batchBusy === false && rowByName(batchDone, 'acme@example.test')?.hasRest === true && rowByName(batchDone, 'acme@example.test')?.ringResting === true && rowByName(batchDone, 'acme@example.test')?.note.includes('仍被限流') && rowByName(batchDone, 'acme-b@example.test')?.hasRest === false && rowByName(batchDone, 'acme-b@example.test')?.ringResting === false && rowByName(batchDone, 'acme-b@example.test')?.note.includes('限制已解除') && status.rests.acme && Object.keys(status.rests.acme).join() === 'acme', JSON.stringify({ calls: batchCallsDone, info: batchDone, rests: status.rests }));
+// 单账号「测试是否解除限制」在批量测试后仍正常：对仍休息的 acme 点击 → mock 按 probeMode='cleared' 解除 → 休息标记与「一键测试」入口消失。
+probeBatchPlan = null;
+probeMode = 'cleared';
+const singleAfterBatch = await ev('(() => { const row = [...document.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")].find((r) => (r.querySelector(".cuckoo-detail-identity .astryx-text")?.innerText.trim() || "") === "acme@example.test"); const b = row && row.querySelector(".cuckoo-detail-rest button"); if (!b) return false; b.click(); return true; })()');
+await sleep(800);
+const afterSingleInfo = await probeAllInfo();
+const afterSingleCalls = probeRestCalls.slice(probeRestBeforeBatch);
+check('批量测试后单账号「测试是否解除限制」仍可用：解除后休息标记消失，「一键测试休息账号」按钮随休息账号清空而隐藏', singleAfterBatch === true && afterSingleCalls.length === 3 && afterSingleCalls[2].account === 'acme' && afterSingleInfo && rowByName(afterSingleInfo, 'acme@example.test')?.hasRest === false && rowByName(afterSingleInfo, 'acme@example.test')?.note.includes('限制已解除') && afterSingleInfo.rows.every((r) => !r.hasRest) && afterSingleInfo.hasBatchBtn === false && Object.keys(status.rests).length === 0, JSON.stringify({ clicked: singleAfterBatch, calls: afterSingleCalls, info: afterSingleInfo, rests: status.rests }));
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(300);
+// 取消：再次让两个账号都休息，开始一键测试后在间隔等待期间关闭弹窗 → 第 2 个账号不应再被探测；重新打开详情不残留进度/汇总。
+status.rests = { acme: {
+  acme: { until: now + 25 * 60 * 1000, status: 429, error: restError429, at: now },
+  'acme#b': { until: now + 25 * 60 * 1000, status: 429, error: restError429, at: now },
+} };
+probeBatchPlan = { acme: 'limited', 'acme#b': 'cleared' };
+probeDelayMs = 200;
+await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(1000);
+const cancelBefore = probeRestCalls.length;
+const cancelClicked = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "一键测试休息账号"); if (!b) return false; b.click(); return true; })()');
+await sleep(700); // 第 1 个已测完，正处于 3 秒间隔等待中
+const cancelMid = await probeAllInfo();
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+const cancelCallsAtClose = probeRestCalls.slice(cancelBefore);
+await sleep(3300); // 超过一个完整间隔，确认取消后不会继续探测第 2 个账号
+probeDelayMs = 0;
+const cancelCallsAfterWait = probeRestCalls.slice(cancelBefore);
+check('间隔等待期间关闭详情弹窗：取消后续探测，不再对第 2 个账号发请求', cancelClicked === true && cancelMid && cancelMid.progress.includes('已完成 1/2') && cancelCallsAtClose.length === 1 && cancelCallsAfterWait.length === 1 && cancelCallsAfterWait[0].account === 'acme', JSON.stringify({ clicked: cancelClicked, mid: cancelMid, atClose: cancelCallsAtClose, afterWait: cancelCallsAfterWait }));
+probeBatchPlan = null;
+status.rests = {};
+await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(900);
+const reopenedInfo = await probeAllInfo();
+check('取消后重新打开详情：不残留进度与汇总，无休息账号时不显示「一键测试休息账号」', reopenedInfo && reopenedInfo.progress === '' && reopenedInfo.hasBatchBtn === false && reopenedInfo.rows.every((r) => !r.hasRest && r.note === ''), JSON.stringify(reopenedInfo));
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(300);
 // 打开导出账号弹窗
 const exportOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "导出账号"); if (!b) return false; b.click(); return true; })()');
 await sleep(700);

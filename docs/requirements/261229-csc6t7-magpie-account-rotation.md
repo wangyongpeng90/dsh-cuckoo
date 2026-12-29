@@ -107,6 +107,7 @@ Magpie 的账号路由目前有「用尽再换」（drain，默认）、「轮�
 - `lib/magpie/service.js`：新增 `quotaSignal` / `pickQuotaAccount` / `quotaCandidates` / `noteQuotaAccount` / `inFlight`（`beginAccountUse` / `endAccountUse` / `accountInFlight`）/ `refreshQuotaUsage`（60s 后台刷新，`start()` 里 5s 后首次 + 每 60s）；`rebuild` 默认路由改 `quota` 并合并为「账号轮询（额度优先）」；`setRouting` 接受 `quota`；`status()` 增加 `quotaPicks` 与 `inFlight`；`dispose` 清理计时器与在途表。
 - `lib/magpie/generate.js`：`quota` 模式接入选号/候选；尝试循环用 `try/finally` 维护在途计数（覆盖成功、失败、取消、流中断）；429 无响应体 `resetAt` 时回退到阻塞窗口 `resetsAt`（上限 24h）；成功后 `noteQuotaAccount`。
 - `lib/magpie/loader-host.js`：`normalizeUsage` 补齐 `resets` / `notRead`，与 magpie 官方 `Usage` 对齐。
+  - 修复（2026-12-29）：`normalizeUsage` 里曾写成 `const u = raw && typeof u === "object" ? u : {};`，`u` 在初始化时自引用（TDZ），每次 `/cuckoo/magpie/usage` 都抛 `ReferenceError: Cannot access 'u' before initialization`，所有账号额度查询失败。改为判 `raw`；同时把 `normalizeUsage` 抽到 `lib/magpie/usage.js` 导出，新增 `scripts/test-magpie-usage-normalize.mjs` 覆盖正常返回 / 空值 / `resets` / `notRead` / 时间戳 / 非法枚举，防止回归。
 - `src/client/MagpieView.tsx`：路由下拉新增 `quota`（默认）并显示「当前：xxx」；`client/client.js` 已重建。
 - 测试：`scripts/test-magpie-quota-rotation.mjs`（11 组断言：重置早优先、用尽跳过、到重置回归、同重置时间剩余多优先、在途避让与全忙退化、无 usage/空 windows/失败回退、aside 不阻塞、候选顺序、resetSecs 换算、休息跳过）。
 

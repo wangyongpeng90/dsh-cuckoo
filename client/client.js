@@ -98656,7 +98656,7 @@ function ProgressBar({
   const clampedValue = Math.min(Math.max(0, safeValue), safeMax);
   const percentage = safeMax > 0 ? clampedValue / safeMax * 100 : 0;
   const locale = useLocale();
-  const valueText = formatValueLabel ? formatValueLabel(clampedValue, safeMax) : formatPercent(Math.round(percentage), locale);
+  const valueText2 = formatValueLabel ? formatValueLabel(clampedValue, safeMax) : formatPercent(Math.round(percentage), locale);
   const showValueLabel = hasValueLabel && !isIndeterminate;
   const fillVariant = isDisabled2 ? "disabled" : variant;
   const fillStyleKey = Object.hasOwn(variantStyles3, fillVariant) ? fillVariant : "accent";
@@ -98710,7 +98710,7 @@ function ProgressBar({
             className: "xjm74w1 xw6l6zx x1sodnla xnbbluu"
           }
         }[!!isDisabled2 << 0],
-        children: valueText
+        children: valueText2
       })]
     }) : /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(VisuallyHidden, {
       id: labelId,
@@ -98725,7 +98725,7 @@ function ProgressBar({
         "aria-valuemin": isIndeterminate ? void 0 : 0,
         "aria-valuemax": isIndeterminate ? void 0 : safeMax,
         "aria-labelledby": labelId,
-        "aria-valuetext": isIndeterminate ? void 0 : valueText,
+        "aria-valuetext": isIndeterminate ? void 0 : valueText2,
         ...mergeProps(themeProps("progress-bar-track"), {
           0: {
             className: "xh8yej3 xdk7pt xwmxj5m xjspbzw xb3r6kr"
@@ -99891,7 +99891,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         setError(out.error || "\u5B89\u88C5\u5931\u8D25");
         return { ok: false };
       }
-      setNotice("\u5DF2\u5B89\u88C5 " + value);
+      setNotice(out.installSource === "dist" ? "\u5DF2\u4ECE\u793E\u533A dist \u5206\u652F\u5B89\u88C5 " + value + (out.version ? " v" + out.version : "") + "\uFF08npm \u4E0A\u5C1A\u672A\u53D1\u5E03\uFF09" : "\u5DF2\u5B89\u88C5 " + value + (out.version ? " v" + out.version : ""));
       if (value === spec.trim()) setSpec("");
       await refreshStatus();
       await loadMarket();
@@ -101099,11 +101099,23 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         detail.loading ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BFB\u53D6\u4E2D\u2026" }) : detail.error ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u63D2\u4EF6\u4FE1\u606F\u5931\u8D25", description: detail.error }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
           detail.data.source ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6765\u6E90\uFF1A" + sourceLabel(detail.data.source) + (detail.data.installed ? " \xB7 \u5DF2\u5B89\u88C5" : "") }) : null,
           detail.data.description ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: detail.data.description }) : null,
+          detail.data.installNote ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+            Banner,
+            {
+              status: detail.data.installable === false ? "error" : "info",
+              title: detail.data.installable === false ? "\u8FD9\u4E2A\u63D2\u4EF6\u5F53\u524D\u4E0D\u53EF\u5B89\u88C5" : "\u5B89\u88C5\u8BF4\u660E",
+              description: detail.data.installNote
+            }
+          ) : null,
           /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u7248\u672C" }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: detail.data.version || "\u2014" })
             ] }),
+            detail.data.installSource === "dist" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5B89\u88C5\u6765\u6E90" }),
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u793E\u533A dist \u5206\u652F\uFF08npm \u4E0A\u5C1A\u672A\u53D1\u5E03\uFF09" })
+            ] }) : null,
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u8BB8\u53EF\u8BC1" }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: detail.data.license || "\u2014" })
@@ -102117,7 +102129,33 @@ function CuckooPage() {
 
 // src/client/MagpieAccountBadge.tsx
 var HostReact = __toESM(require("react"), 1);
+
+// lib/magpie/badge-quota.js
+function windowRatio(w) {
+  if (!w || typeof w !== "object") return -1;
+  const used = Number(w.used);
+  if (Number.isFinite(used)) return Math.max(0, Math.min(100, used));
+  const limit = Number(w.limit);
+  const amount = Number(w.amount != null ? w.amount : NaN);
+  if (Number.isFinite(limit) && limit > 0 && Number.isFinite(amount)) return Math.max(0, Math.min(100, amount / limit * 100));
+  return -1;
+}
+function pickMainWindow(usage) {
+  const wins = (usage && Array.isArray(usage.windows) ? usage.windows : []).filter((w) => w && typeof w === "object");
+  if (!wins.length) return null;
+  const hard = wins.filter((w) => w.aside !== true && w.credits !== true);
+  const pool = hard.length ? hard : wins.filter((w) => w.aside === true);
+  const cands = pool.length ? pool : wins;
+  const withBalance = cands.filter((w) => w.balance != null && Number(w.limit) <= 0);
+  const from = withBalance.length ? withBalance : cands;
+  return from.slice().sort((a, b) => windowRatio(b) - windowRatio(a))[0];
+}
+
+// src/client/MagpieAccountBadge.tsx
 var h = HostReact.createElement;
+var ROTATE_MS = 4e3;
+var TICKER_MAX_WIDTH = "20em";
+var SLIDE_MS = 220;
 function fmtTime(ms) {
   const d = new Date(Number(ms) || 0);
   if (!Number.isFinite(d.getTime()) || d.getTime() <= 0) return "";
@@ -102126,31 +102164,116 @@ function fmtTime(ms) {
   const today = /* @__PURE__ */ new Date();
   return d.toDateString() === today.toDateString() ? hh + ":" + mm : d.getMonth() + 1 + "-" + d.getDate() + " " + hh + ":" + mm;
 }
+function toNum(v) {
+  if (v === null || v === void 0 || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+function trimNum(n) {
+  return String(Math.round(n * 100) / 100);
+}
+function compactNum(n) {
+  const abs = Math.abs(n);
+  if (abs >= 1e9) return trimNum(n / 1e9) + "B";
+  if (abs >= 1e6) return trimNum(n / 1e6) + "M";
+  if (abs >= 1e5) return trimNum(n / 1e3) + "k";
+  return trimNum(n);
+}
 function pctOf(w) {
-  const limit = Number(w && w.limit);
-  const amount = Number(w && (w.amount != null ? w.amount : w.used));
-  if (!Number.isFinite(limit) || limit <= 0 || !Number.isFinite(amount)) return "";
-  const p = Math.max(0, Math.min(100, amount / limit * 100));
+  const amount = toNum(w && w.amount);
+  const limit = toNum(w && w.limit);
+  let p = NaN;
+  if (limit != null && limit > 0 && amount != null) p = amount / limit * 100;
+  else {
+    const used = toNum(w && w.used);
+    if (used != null) p = used;
+  }
+  if (!Number.isFinite(p)) return "";
+  p = Math.max(0, Math.min(100, p));
   const digits = p >= 10 ? 0 : p >= 1 ? 1 : 2;
   return p.toFixed(digits) + "%";
 }
-function quotaOf(usage) {
-  const wins = usage && usage.windows || [];
-  if (!wins.length) return { text: "", tip: "" };
-  const token = wins.find((w) => /token/i.test(String(w.name || "")));
-  const main = token || wins.find((w) => w.aside) || wins[0];
-  const base = String(main.display || (main.amount != null ? main.amount : main.used) + " / " + (main.limit != null ? main.limit : "?"));
-  const pct = pctOf(main);
-  const text = pct ? base + " \xB7 " + pct : base;
-  const lines = wins.slice(0, 8).map((w) => {
-    const p = pctOf(w);
-    return "  \xB7 " + String(w.name || "") + "  " + String(w.display || "") + (p ? "  " + p : "");
+function valueText(w) {
+  const display = String(w && w.display || "").trim();
+  if (display) return display;
+  const amount = toNum(w && w.amount);
+  const limit = toNum(w && w.limit);
+  if (limit != null && limit > 0 && amount != null) return compactNum(amount) + " / " + compactNum(limit);
+  if (amount != null && amount > 0) return compactNum(amount);
+  const balanceText = String(w && w.balanceText || "").trim();
+  if (balanceText) return balanceText;
+  const balance = toNum(w && w.balance);
+  if (balance != null) return compactNum(balance);
+  return "";
+}
+function shortWindowName(name2) {
+  const raw = String(name2 || "").trim();
+  if (!raw) return "\u989D\u5EA6";
+  const token = raw.match(/^(.*?)\s*tokens?\b(.*)$/i);
+  if (token) {
+    const model = token[1].trim();
+    const est = /\(est\.?\)|估算/i.test(token[2] || "");
+    const head = model ? model.split(/[\s\-_./]+/).filter(Boolean)[0] || "" : "";
+    if (head) return head + (est ? " \u4F30\u7B97" : " token");
+    return est ? "token \u4F30\u7B97" : "token";
+  }
+  if (/credit/i.test(raw)) {
+    if (/\bextra\b/i.test(raw)) return "\u989D\u5916\u79EF\u5206";
+    if (/\btotal\b/i.test(raw)) return "\u603B\u79EF\u5206";
+    if (/\bprepaid\b|\bbalance\b/i.test(raw)) return "\u9884\u4ED8\u8D39\u79EF\u5206";
+    if (/\bfree\b/i.test(raw)) return "\u514D\u8D39\u79EF\u5206";
+    return "\u79EF\u5206";
+  }
+  return raw;
+}
+function slidesOf(usage) {
+  const wins = usage && Array.isArray(usage.windows) ? usage.windows.filter((w) => w && typeof w === "object") : [];
+  if (!wins.length) return [];
+  const primary = pickMainWindow(usage) || wins[0];
+  const rest = wins.filter((w) => w !== primary).slice().sort((a, b) => windowRatio(b) - windowRatio(a));
+  const ordered = [primary].concat(rest);
+  return ordered.map((w, i) => {
+    const fullName = String(w.name || "").trim() || "\u989D\u5EA6";
+    const name2 = shortWindowName(fullName);
+    const value = valueText(w);
+    const pct = pctOf(w);
+    return {
+      key: fullName + "#" + i,
+      name: name2,
+      fullName,
+      value: [value, pct].filter(Boolean).join(" \xB7 "),
+      tip: "  \xB7 " + fullName + "  " + (value || "") + (pct ? "  " + pct : "")
+    };
   });
-  return { text, tip: lines.join("\n") };
+}
+function useReducedMotion() {
+  const [reduce, setReduce] = HostReact.useState(() => {
+    try {
+      return typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+    } catch (_) {
+      return false;
+    }
+  });
+  HostReact.useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return void 0;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setReduce(!!mq.matches);
+    onChange();
+    if (typeof mq.addEventListener === "function") mq.addEventListener("change", onChange);
+    else if (typeof mq.addListener === "function") mq.addListener(onChange);
+    return () => {
+      if (typeof mq.removeEventListener === "function") mq.removeEventListener("change", onChange);
+      else if (typeof mq.removeListener === "function") mq.removeListener(onChange);
+    };
+  }, []);
+  return reduce;
 }
 function MagpieAccountBadge(props2) {
   const sessionId = props2 && props2.sessionId ? String(props2.sessionId) : "";
   const [data, setData] = HostReact.useState(null);
+  const [slide, setSlide] = HostReact.useState({ i: 0, prev: -1 });
+  const [paused, setPaused] = HostReact.useState(false);
+  const reduceMotion = useReducedMotion();
   HostReact.useEffect(() => {
     if (!sessionId) {
       setData(null);
@@ -102172,32 +102295,79 @@ function MagpieAccountBadge(props2) {
       clearInterval(timer2);
     };
   }, [sessionId]);
+  HostReact.useEffect(() => {
+    setSlide({ i: 0, prev: -1 });
+    setPaused(false);
+  }, [sessionId]);
+  const slides = slidesOf(data && data.usage);
+  const resting = !!(data && data.resting);
+  const usageError = !!(data && data.usage && data.usage.error);
+  const count2 = slides.length;
+  const rotating = count2 > 1 && !resting && !usageError;
+  const active = !rotating ? 0 : slide.i < count2 ? slide.i : (slide.i % count2 + count2) % count2;
+  const prev = rotating && slide.prev >= 0 && slide.prev < count2 && slide.prev !== active ? slide.prev : -1;
+  HostReact.useEffect(() => {
+    if (resting) setSlide({ i: 0, prev: -1 });
+  }, [resting]);
+  HostReact.useEffect(() => {
+    if (!rotating || paused) return void 0;
+    const timer2 = setInterval(() => {
+      setSlide((s) => {
+        const cur = (s.i % count2 + count2) % count2;
+        return { i: (cur + 1) % count2, prev: cur };
+      });
+    }, ROTATE_MS);
+    return () => clearInterval(timer2);
+  }, [rotating, paused, count2, sessionId]);
   if (!data) return null;
   const label = data.account && data.account.label || data.account && data.account.key || "";
   if (!label) return null;
-  const resting = !!data.resting;
-  const quota = quotaOf(data.usage);
-  const usageError = data.usage && data.usage.error;
   let statusText = "\u6B63\u5E38";
   if (resting) statusText = "\u4F11\u606F\u4E2D \xB7 " + fmtTime(data.rest && data.rest.until) + " \u6062\u590D";
   else if (usageError) statusText = "\u989D\u5EA6\u8BFB\u53D6\u5931\u8D25";
-  const dot = resting ? "#f59e0b" : usageError ? "#9ca3af" : "#22c55e";
+  const dot = resting ? "var(--dsw-alias-state-warn-primary, #f59e0b)" : usageError ? "var(--dsw-alias-state-idle-primary, #9ca3af)" : "var(--dsw-alias-state-success-primary, #22c55e)";
   const tipLines = [
     String(data.providerName || data.provider || "") + " \xB7 " + label,
     "\u72B6\u6001\uFF1A" + statusText,
     data.usage && data.usage.plan ? "\u5957\u9910\uFF1A" + (/^free( plan)?$/i.test(String(data.usage.plan).trim()) ? "\u514D\u8D39\u7248" : data.usage.plan) : "",
-    quota.tip
+    slides.map((s) => s.tip).join("\n")
   ].filter(Boolean);
-  const text = quota.text && !resting && !usageError ? quota.text : "";
+  const ticker = count2 > 0 && !usageError ? h("span", {
+    key: "quota",
+    className: "cuckoo-account-ticker",
+    style: { display: "inline-grid", gridTemplateColumns: "minmax(0, 1fr)", alignItems: "center", maxWidth: TICKER_MAX_WIDTH, minWidth: 0, overflow: "hidden", fontVariantNumeric: "tabular-nums" }
+  }, slides.map((s, i) => {
+    const isActive2 = i === active;
+    const leaving = i === prev;
+    return h("span", {
+      key: s.key,
+      "aria-hidden": isActive2 ? void 0 : "true",
+      style: {
+        gridArea: "1 / 1",
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+        opacity: isActive2 ? 1 : 0,
+        transform: reduceMotion || !rotating ? "none" : isActive2 ? "translateX(0)" : leaving ? "translateX(-6px)" : "translateX(6px)",
+        transition: reduceMotion ? "none" : "opacity " + SLIDE_MS + "ms ease, transform " + SLIDE_MS + "ms ease"
+      }
+    }, [
+      h("span", { key: "n", style: { color: "var(--dsw-alias-label-tertiary)" } }, s.value ? s.name + " " : s.name),
+      s.value ? h("span", { key: "v" }, s.value) : null
+    ]);
+  })) : null;
   return h("span", {
     title: tipLines.join("\n"),
     className: "cuckoo-account-pill",
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
     // order:1 让它在宿主自带的上下文占比圆环（order:0）之后，落在状态栏最右侧
     style: { display: "inline-flex", alignItems: "center", gap: "6px", height: "23px", padding: "1px 8px", borderRadius: "8px", fontSize: "13px", lineHeight: "21px", whiteSpace: "nowrap", color: "var(--dsw-alias-label-secondary)", cursor: "default", flex: "0 0 auto", order: 1 }
   }, [
     h("span", { key: "dot", "aria-hidden": "true", style: { width: "7px", height: "7px", borderRadius: "50%", background: dot, flex: "none" } }),
     h("span", { key: "name", style: { fontWeight: 500, color: "var(--dsw-alias-label-primary)" } }, label),
-    text ? h("span", { key: "quota" }, text) : null,
+    ticker,
     h("span", { key: "st" }, statusText)
   ]);
 }

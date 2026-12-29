@@ -117,7 +117,23 @@ test("DSH 失败码保留：tagged 错误的 code/failure 快照满足 normalize
   assert.deepEqual(normalizeLikeDsh(error), { message: "magpie 插件加载器已停止", code: MAGPIE_LOADER_RETRY_CODE });
 });
 
-test("重试策略：normal mode、最多重试 5 次、只重试专属加载器 code、backoff 合法", () => {
+// 镜像 DSH 0.4.0-rc.1 dsh-llm-retry 的 localDelay / retryPolicyKey：直接读顶层扁平退避字段。
+// 如果 MAGPIE_RETRY_POLICY 误写成配置形状（backoff 嵌套），这里会得到 NaN，与 DSH 运行时一致。
+function dshLocalDelay(policy, retry, random) {
+  const exponent = Math.min(retry - 1, 1024);
+  const exponential = Math.min(policy.initialDelayMs * 2 ** exponent, policy.maxDelayMs);
+  const jitter = 1 - policy.jitterRatio + 2 * policy.jitterRatio * random();
+  return Math.min(exponential * jitter, policy.maxDelayMs);
+}
+
+function dshRetryPolicyKey(policy) {
+  return JSON.stringify([
+    policy.mode, policy.maxRetries, [...policy.retryableCodes].sort(),
+    policy.initialDelayMs, policy.maxDelayMs, policy.jitterRatio,
+  ]);
+}
+
+test("重试策略：ResolvedRetryPolicy 扁平形状、normal mode、最多 5 次、只重试专属 code、退避有限", () => {
   const policy = MAGPIE_RETRY_POLICY;
   assert.equal(policy.mode, "normal");
   assert.equal(policy.maxRetries, 5);
@@ -125,11 +141,35 @@ test("重试策略：normal mode、最多重试 5 次、只重试专属加载器
   assert.deepEqual([...policy.retryableCodes], [MAGPIE_LOADER_RETRY_CODE]);
   assert.ok(policy.retryableCodes.every((code) => typeof code === "string" && code.length > 0));
   assert.equal(new Set(policy.retryableCodes).size, policy.retryableCodes.length);
-  // DSH resolveRetryPolicy 的跨字段约束
-  const backoff = policy.backoff;
-  assert.ok(backoff.initialDelayMs > 0 && backoff.initialDelayMs <= backoff.maxDelayMs);
-  assert.ok(backoff.maxDelayMs > 0);
-  assert.ok(backoff.jitterRatio >= 0 && backoff.jitterRatio <= 1);
+  // DSH 把 providerRetryPolicy() 返回值直接当 ResolvedRetryPolicy 用，不做 resolve：
+  // 退避字段必须在顶层且为有限数，不能是配置形态的 backoff 嵌套。
+  for (const key of ["initialDelayMs", "maxDelayMs", "jitterRatio"]) {
+    assert.equal(typeof policy[key], "number", key + " 应在顶层");
+    assert.ok(Number.isFinite(policy[key]), key + " 必须是有限数");
+  }
+  assert.ok(policy.initialDelayMs > 0 && policy.initialDelayMs <= policy.maxDelayMs);
+  assert.ok(policy.maxDelayMs > 0);
+  assert.ok(policy.jitterRatio >= 0 && policy.jitterRatio <= 1);
+  assert.equal("backoff" in policy, false, "ResolvedRetryPolicy 是扁平形状，不能带 backoff 配置嵌套");
+  assert.deepEqual(Object.keys(policy).sort(), ["initialDelayMs", "jitterRatio", "maxDelayMs", "maxRetries", "mode", "retryableCodes"].sort());
+  // 与 DSH localDelay 同公式：retry=1 约 900–1100ms；retry>=3 封顶 4000ms 内，全部有限正数（不会退化成 NaN）。
+  for (let retry = 1; retry <= policy.maxRetries; retry += 1) {
+    for (const random of [0, 0.5, 1]) {
+      const delay = dshLocalDelay(policy, retry, () => random);
+      assert.ok(Number.isFinite(delay) && delay > 0, "retry " + retry + " random " + random + " -> " + delay);
+      assert.ok(delay <= policy.maxDelayMs, "retry " + retry + " random " + random + " -> " + delay);
+    }
+  }
+  assert.ok(dshLocalDelay(policy, 1, () => 0) >= 900 && dshLocalDelay(policy, 1, () => 0) <= 1100, "retry 1 应落在 900–1100ms");
+  assert.ok(dshLocalDelay(policy, 1, () => 1) >= 900 && dshLocalDelay(policy, 1, () => 1) <= 1100, "retry 1 应落在 900–1100ms");
+  assert.equal(dshLocalDelay(policy, 3, () => 0), 3600);
+  assert.equal(dshLocalDelay(policy, 3, () => 0.5), 4000);
+  assert.equal(dshLocalDelay(policy, 3, () => 1), 4000);
+  assert.equal(dshLocalDelay(policy, 5, () => 0.5), 4000);
+  // retryPolicyKey 也读扁平字段：不能出现 undefined（否则投影键/重试计数键不稳定）
+  const policyKey = dshRetryPolicyKey(policy);
+  assert.equal(policyKey.includes("undefined"), false, policyKey);
+  assert.equal(dshRetryPolicyKey({ ...policy, retryableCodes: [...policy.retryableCodes].reverse() }), policyKey, "retryableCodes 顺序不影响策略键");
   // DSH 默认可重试 code 不能混进来：上游限流/5xx/传输错误/空响应等不走我们的 provider 重试
   for (const code of ["RATE_LIMIT", "SERVER", "TIMEOUT", "TRANSPORT", "EMPTY_RESPONSE", "INVALID_TOOL_ARGUMENTS", "CONTEXT_WINDOW_EXCEEDED"]) {
     assert.equal(policy.retryableCodes.includes(code), false, code);

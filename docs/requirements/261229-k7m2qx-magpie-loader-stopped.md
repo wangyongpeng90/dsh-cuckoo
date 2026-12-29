@@ -25,7 +25,7 @@ updated: 2026-12-29
 
 结论：DSH 自带 `@deepseek-ai/dsh-llm-retry`，且在 `dsh-base/cordis.patch.yml` 默认挂载（当前 desktop profile 的 `cordis.patch.yml` 未禁用它）。它能在 agent loop 步骤边界对失败请求**整步重跑**，安全覆盖流式中途失败：
 
-1. **策略捕获**：`@deepseek-ai/dsh-llm/lib/index.js` 的 `LlmRuntime.prepareRoutes()` 在 `registerAdapter()` / `handle.replace()` 时对每个 provider 调 `adapter.providerRetryPolicy(provider) ?? resolveRetryPolicy(undefined)`，结果捕获进该 provider 的 registration；`prepareCall` 把 `registration.retryPolicy` 放进 `preparedCall`。`providerRetryPolicy` 的返回值在注册/替换时生效，不是每次请求动态重查；本实现返回静态常量，所以每次注册/替换都一致。
+1. **策略捕获与形状（关键契约）**：`@deepseek-ai/dsh-llm/lib/index.js` 的 `LlmRuntime.prepareRoutes()` 在 `registerAdapter()` / `handle.replace()` 时对每个 provider 调 `adapter.providerRetryPolicy(provider) ?? resolveRetryPolicy(undefined)`，结果捕获进该 provider 的 registration；`prepareCall` 把 `registration.retryPolicy` 放进 `preparedCall`。即：`providerRetryPolicy()` 的返回值被**直接当作已解析的 `ResolvedRetryPolicy`** 使用，DSH 不会对它再调用 `resolveRetryPolicy`（只有返回 `undefined` 时才用 `resolveRetryPolicy(undefined)`）。`resolveRetryPolicy` 负责把配置形状 `{ mode, maxRetries, retryableCodes, backoff: { initialDelayMs, maxDelayMs, jitterRatio } }` 解析成扁平的 `{ mode, maxRetries, retryableCodes, initialDelayMs, maxDelayMs, jitterRatio }`（`ResolvedNormalRetryPolicy extends ResolvedRetryBackoff`）；`dsh-llm-retry` 的 `localDelay(config, retry, random)` 与 `retryPolicyKey(policy)` 直接读顶层扁平字段。若把配置形状（带 `backoff` 嵌套）直接返回，运行时 `initialDelayMs * 2 ** exponent` 为 `NaN`、`delayMs` 为 `NaN`，`setTimeout(NaN)` 立即触发，退避完全失效——所以 `MAGPIE_RETRY_POLICY` 必须是 ResolvedRetryPolicy 扁平形状。`providerRetryPolicy` 的返回值在注册/替换时生效，不是每次请求动态重查；本实现返回静态常量，所以每次注册/替换都一致。
 2. **normal mode 语义**：`retry-policy.js` 默认 `maxRetries = 5`（初始失败后最多再重试 5 次，总请求最多 6 次），`retryableCodes` 可自定义（schema 允许任意非空字符串 code）；`maxRetries` 是「重试次数」而不是「总尝试次数」。`llm-retry` 在 `agent/request-finish` waterfall 上判定：`failure.code ∈ retryableCodes` 且 `previousRetry < maxRetries` 才追加 `llm/retry`、等退避、追加 `llm/retry-started`，返回 `{ kind: "retry" }`；否则交回下游。`always` mode 无重试上限并会重试一切失败，不符合「只重试插件自身生命周期错误、最多 5 次」。
 3. **流式中途失败是安全的**：`@deepseek-ai/dsh-agent-loop/lib/index.js` 的 `step()` 收到 `action.kind === "retry"` 时，把失败尝试连同已有流 settle 为 `assistant/attempt`（**不是** `assistant/message`，不进模型可见历史），然后在同一个 turn/step 里 `continue`，重新 `prepareRequest`（重新选 adapter/policy）并重跑请求。`dsh-llm-retry` README 明确：失败分片绝不进入派生消息，重试基于同一份持久历史重建请求。
 4. **UI 丢弃半截输出**：`@deepseek-ai/dsh-client-ui-chat/src/client/conversation-nodes/assistant.ts` 在收到 `llm/retry` 时把 `assistant-step` 状态重置为 `initialState`（清掉已渲染的半截 block/reasoning）；`retry.ts` 把同一 `retryId` 的尝试渲染成重试链。最终错误由 `failureMessage(node.failure.message, node.failure.code, t)` 展示，未知 code 直接用 message。
@@ -53,9 +53,14 @@ export const MAGPIE_RETRY_POLICY = {
   mode: "normal",
   maxRetries: 5,
   retryableCodes: ["MAGPIE_LOADER_UNAVAILABLE"],
-  backoff: { initialDelayMs: 1000, maxDelayMs: 4000, jitterRatio: 0.1 },
+  // ResolvedRetryPolicy：退避字段必须扁平在顶层（DSH 不会对 providerRetryPolicy 返回值调用 resolveRetryPolicy）
+  initialDelayMs: 1000,
+  maxDelayMs: 4000,
+  jitterRatio: 0.1,
 };
 ```
+
+注意这里**不能**写成 provider 配置/schema 里的 `backoff: { initialDelayMs, maxDelayMs, jitterRatio }` 嵌套形状：`providerRetryPolicy()` 返回的不是配置输入，而是已解析策略。`llm-retry` 的 `localDelay` 直接做 `Math.min(config.initialDelayMs * 2 ** exponent, config.maxDelayMs)` 并按 `jitterRatio` 抖动、`retryPolicyKey` 也直接读这些顶层字段；带 `backoff` 嵌套会得到 `NaN` 延迟（`setTimeout(NaN)` 立即触发），1s 初始退避与避开 `NO_ADAPTER` 窗口的设计全部失效。测试用与 DSH 相同的 `localDelay` / `retryPolicyKey` 公式锁定了扁平契约（retry=1 约 900–1100ms、retry>=3 封顶 4000ms 内、策略键无 `undefined`）。
 
 `lib/magpie/retry.js` 负责分类与打标：仅当错误来自 host 边界（`service.host.fetchStream` / `first iterator.next()` / 读错误正文 / 流式 chunks）且文案命中加载器生命周期模式时，才设置 `error.code = "MAGPIE_LOADER_UNAVAILABLE"` 与 `error.failure = Object.freeze({ message, code })`，满足 DSH `normalizeLlmFailure` 的 own-property 约定。
 
@@ -149,7 +154,7 @@ export const MAGPIE_RETRY_POLICY = {
 ## 验收标准
 
 - [x] 分类器只把加载器生命周期错误标为可重试；`上游 HTTP 4xx/5xx/429`、`所有 Magpie 账号...` 聚合错误、`magpie 插件调用超时`、`fetch 失败`、`没有返回响应`、`响应格式错误`、上下文超限、AbortError、`signal.aborted`、含加载器字样的上游文本均不重试（单测「分类」「上游异常/429/上下文超限…」）。
-- [x] 打标后 `error.code` 与 `error.failure.code` 一致且为 own data property，符合 DSH `normalizeLlmFailure` 契约；`providerRetryPolicy` 只对 Magpie 路由返回 `{ mode:"normal", maxRetries:5, retryableCodes:["MAGPIE_LOADER_UNAVAILABLE"], backoff:{1000,4000,0.1} }`，其他路由仍为 `undefined`（单测「DSH 失败码保留」「重试策略」）。
+- [x] 打标后 `error.code` 与 `error.failure.code` 一致且为 own data property，符合 DSH `normalizeLlmFailure` 契约；`providerRetryPolicy` 只对 Magpie 路由返回 ResolvedRetryPolicy 扁平形状 `{ mode:"normal", maxRetries:5, retryableCodes:["MAGPIE_LOADER_UNAVAILABLE"], initialDelayMs:1000, maxDelayMs:4000, jitterRatio:0.1 }`（无 `backoff` 嵌套；用 DSH 同款 `localDelay`/`retryPolicyKey` 公式验证 retry=1 约 900–1100ms、retry>=3 ≤4000ms、策略键无 `undefined`），其他路由仍为 `undefined`（单测「DSH 失败码保留」「重试策略」）。
 - [x] 初始请求流式中途遇到 `magpie 插件加载器已停止`：已 yield 半截 reasoning 后错误带专用 code，不在 generate.js 内重跑；随后旧代 dispose、新代从 null → ready=false → route 暂缺 → ready=true 就绪，重试成功只输出新代内容，且新代 serving/usage ledger 正确记账（单测「流式中途失败…」）。
 - [x] 等待新代：依次跳过 null、disposed 旧代、ready=false、route 暂缺、host 不可用，直到全部就绪；旧代绝不返回/不触发 refresh（单测「等待新代」「同一代 host 崩溃…」）。同一代 host 中途崩溃时重试入口触发 `refresh()` 重启并等 ready 后请求成功（单测「同一代 host 中途崩溃…」）。
 - [x] 等待有上限（单次 3s）、用户取消立即抛 AbortError 且不打加载器 code；入口 route 暂缺超时抛出 `未知的 Magpie 插件路由：...` 并打 code、不发请求（单测「等待超时」「等待中用户取消」「入口等待…」）。
@@ -165,3 +170,4 @@ export const MAGPIE_RETRY_POLICY = {
 ## 实现记录
 
 - 2026-12-29：完成 `lib/magpie/retry.js`、`lib/magpie/generate.js`、`lib/provider.js` 与 `scripts/test-magpie-loader-retry.mjs`；`node --test` 4 个测试文件共 30 项通过。未改 `client/client.js`（无 UI 源码改动，DSH 自带 `llm-retry` 的重试链 UI 直接生效）。
+- 2026-12-29（review 修正）：初版把 `MAGPIE_RETRY_POLICY` 写成带 `backoff` 嵌套的配置形状，但 DSH 把 `providerRetryPolicy()` 返回值直接当已解析策略用、不调用 `resolveRetryPolicy`，会导致 `localDelay` 得到 `NaN`、退避失效。已改为 ResolvedRetryPolicy 扁平字段（顶层 `initialDelayMs/maxDelayMs/jitterRatio`，保持 `Object.freeze` 与冻结的 `retryableCodes`），并在测试中按 DSH `localDelay`/`retryPolicyKey` 原公式断言有限正数延迟、范围与策略键，防止回退。

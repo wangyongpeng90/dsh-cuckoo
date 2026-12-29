@@ -550,6 +550,23 @@
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) fit-content(33%);
 }
+/* 见 261229-41op4k。整行可点，右侧操作和左侧进度环保持各自的命中区域。 */
+.cuckoo-root .cuckoo-detail-expandable {
+  cursor: pointer;
+  border-radius: var(--radius-inner);
+}
+.cuckoo-root .cuckoo-detail-identity button {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+.cuckoo-root .cuckoo-detail-identity button[aria-expanded="true"] {
+  color: var(--color-text-accent);
+}
+@media (hover: hover) {
+  .cuckoo-root .cuckoo-detail-expandable:hover:not(:has(.cuckoo-detail-ring:hover, .cuckoo-detail-row-actions:hover, .cuckoo-detail-checkin button:hover)) {
+    background: var(--color-background-muted);
+  }
+}
 .cuckoo-root .cuckoo-detail-account-line:not(:has(.cuckoo-detail-checkin)) {
   grid-template-columns: minmax(0, 1fr) fit-content(50%);
 }

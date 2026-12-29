@@ -795,7 +795,7 @@ var require_scheduler = __commonJS({
 var require_react_dom_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
     "use strict";
-    var React62 = require_react19();
+    var React64 = require_react19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
       if (1 < arguments.length) {
@@ -837,7 +837,7 @@ var require_react_dom_production = __commonJS({
         implementation
       };
     }
-    var ReactSharedInternals = React62.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React64.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     function getCrossOriginStringAs(as, input) {
       if ("font" === as) return "";
       if ("string" === typeof input)
@@ -979,7 +979,7 @@ var require_react_dom_client_production = __commonJS({
   "node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
     "use strict";
     var Scheduler = require_scheduler();
-    var React62 = require_react19();
+    var React64 = require_react19();
     var ReactDOM = require_react_dom19();
     function formatProdErrorMessage(code) {
       var url = "https://react.dev/errors/" + code;
@@ -1270,7 +1270,7 @@ var require_react_dom_client_production = __commonJS({
       return null;
     }
     var isArrayImpl = Array.isArray;
-    var ReactSharedInternals = React62.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+    var ReactSharedInternals = React64.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
     var sharedNotPendingObject = {
       pending: false,
@@ -14419,7 +14419,7 @@ var require_react_dom_client_production = __commonJS({
         0 === i && attemptExplicitHydrationTarget(target);
       }
     };
-    var isomorphicReactPackageVersion$jscomp$inline_2043 = React62.version;
+    var isomorphicReactPackageVersion$jscomp$inline_2043 = React64.version;
     if ("19.3.1" !== isomorphicReactPackageVersion$jscomp$inline_2043)
       throw Error(
         formatProdErrorMessage(
@@ -68617,6 +68617,23 @@ var cuckoo_default2 = `/*\r
   display: grid;\r
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) fit-content(33%);\r
 }\r
+/* \u89C1 261229-41op4k\u3002\u6574\u884C\u53EF\u70B9\uFF0C\u53F3\u4FA7\u64CD\u4F5C\u548C\u5DE6\u4FA7\u8FDB\u5EA6\u73AF\u4FDD\u6301\u5404\u81EA\u7684\u547D\u4E2D\u533A\u57DF\u3002 */\r
+.cuckoo-root .cuckoo-detail-expandable {\r
+  cursor: pointer;\r
+  border-radius: var(--radius-inner);\r
+}\r
+.cuckoo-root .cuckoo-detail-identity button {\r
+  flex: none;\r
+  color: var(--color-text-secondary);\r
+}\r
+.cuckoo-root .cuckoo-detail-identity button[aria-expanded="true"] {\r
+  color: var(--color-text-accent);\r
+}\r
+@media (hover: hover) {\r
+  .cuckoo-root .cuckoo-detail-expandable:hover:not(:has(.cuckoo-detail-ring:hover, .cuckoo-detail-row-actions:hover, .cuckoo-detail-checkin button:hover)) {\r
+    background: var(--color-background-muted);\r
+  }\r
+}\r
 .cuckoo-root .cuckoo-detail-account-line:not(:has(.cuckoo-detail-checkin)) {\r
   grid-template-columns: minmax(0, 1fr) fit-content(50%);\r
 }\r
@@ -88371,9 +88388,9 @@ function CheckIcon({
 var ForwardRef13 = /* @__PURE__ */ React23.forwardRef(CheckIcon);
 var CheckIcon_default = ForwardRef13;
 
-// node_modules/@heroicons/react/24/outline/esm/CircleStackIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ChevronDownIcon.js
 var React24 = __toESM(require_react19(), 1);
-function CircleStackIcon({
+function ChevronDownIcon({
   title,
   titleId,
   ...props2
@@ -88393,15 +88410,15 @@ function CircleStackIcon({
   }, title) : null, /* @__PURE__ */ React24.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"
+    d: "m19.5 8.25-7.5 7.5-7.5-7.5"
   }));
 }
-var ForwardRef14 = /* @__PURE__ */ React24.forwardRef(CircleStackIcon);
-var CircleStackIcon_default = ForwardRef14;
+var ForwardRef14 = /* @__PURE__ */ React24.forwardRef(ChevronDownIcon);
+var ChevronDownIcon_default = ForwardRef14;
 
-// node_modules/@heroicons/react/24/outline/esm/ClipboardIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ChevronRightIcon.js
 var React25 = __toESM(require_react19(), 1);
-function ClipboardIcon({
+function ChevronRightIcon({
   title,
   titleId,
   ...props2
@@ -88421,15 +88438,15 @@ function ClipboardIcon({
   }, title) : null, /* @__PURE__ */ React25.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"
+    d: "m8.25 4.5 7.5 7.5-7.5 7.5"
   }));
 }
-var ForwardRef15 = /* @__PURE__ */ React25.forwardRef(ClipboardIcon);
-var ClipboardIcon_default = ForwardRef15;
+var ForwardRef15 = /* @__PURE__ */ React25.forwardRef(ChevronRightIcon);
+var ChevronRightIcon_default = ForwardRef15;
 
-// node_modules/@heroicons/react/24/outline/esm/ClockIcon.js
+// node_modules/@heroicons/react/24/outline/esm/CircleStackIcon.js
 var React26 = __toESM(require_react19(), 1);
-function ClockIcon({
+function CircleStackIcon({
   title,
   titleId,
   ...props2
@@ -88449,15 +88466,15 @@ function ClockIcon({
   }, title) : null, /* @__PURE__ */ React26.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+    d: "M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"
   }));
 }
-var ForwardRef16 = /* @__PURE__ */ React26.forwardRef(ClockIcon);
-var ClockIcon_default = ForwardRef16;
+var ForwardRef16 = /* @__PURE__ */ React26.forwardRef(CircleStackIcon);
+var CircleStackIcon_default = ForwardRef16;
 
-// node_modules/@heroicons/react/24/outline/esm/Cog6ToothIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ClipboardIcon.js
 var React27 = __toESM(require_react19(), 1);
-function Cog6ToothIcon({
+function ClipboardIcon({
   title,
   titleId,
   ...props2
@@ -88477,19 +88494,15 @@ function Cog6ToothIcon({
   }, title) : null, /* @__PURE__ */ React27.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"
-  }), /* @__PURE__ */ React27.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+    d: "M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"
   }));
 }
-var ForwardRef17 = /* @__PURE__ */ React27.forwardRef(Cog6ToothIcon);
-var Cog6ToothIcon_default = ForwardRef17;
+var ForwardRef17 = /* @__PURE__ */ React27.forwardRef(ClipboardIcon);
+var ClipboardIcon_default = ForwardRef17;
 
-// node_modules/@heroicons/react/24/outline/esm/CubeIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ClockIcon.js
 var React28 = __toESM(require_react19(), 1);
-function CubeIcon({
+function ClockIcon({
   title,
   titleId,
   ...props2
@@ -88509,15 +88522,15 @@ function CubeIcon({
   }, title) : null, /* @__PURE__ */ React28.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
+    d: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
   }));
 }
-var ForwardRef18 = /* @__PURE__ */ React28.forwardRef(CubeIcon);
-var CubeIcon_default = ForwardRef18;
+var ForwardRef18 = /* @__PURE__ */ React28.forwardRef(ClockIcon);
+var ClockIcon_default = ForwardRef18;
 
-// node_modules/@heroicons/react/24/outline/esm/DocumentArrowDownIcon.js
+// node_modules/@heroicons/react/24/outline/esm/Cog6ToothIcon.js
 var React29 = __toESM(require_react19(), 1);
-function DocumentArrowDownIcon({
+function Cog6ToothIcon({
   title,
   titleId,
   ...props2
@@ -88537,15 +88550,19 @@ function DocumentArrowDownIcon({
   }, title) : null, /* @__PURE__ */ React29.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
+    d: "M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"
+  }), /* @__PURE__ */ React29.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
   }));
 }
-var ForwardRef19 = /* @__PURE__ */ React29.forwardRef(DocumentArrowDownIcon);
-var DocumentArrowDownIcon_default = ForwardRef19;
+var ForwardRef19 = /* @__PURE__ */ React29.forwardRef(Cog6ToothIcon);
+var Cog6ToothIcon_default = ForwardRef19;
 
-// node_modules/@heroicons/react/24/outline/esm/DocumentArrowUpIcon.js
+// node_modules/@heroicons/react/24/outline/esm/CubeIcon.js
 var React30 = __toESM(require_react19(), 1);
-function DocumentArrowUpIcon({
+function CubeIcon({
   title,
   titleId,
   ...props2
@@ -88565,15 +88582,15 @@ function DocumentArrowUpIcon({
   }, title) : null, /* @__PURE__ */ React30.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m6.75 12-3-3m0 0-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
+    d: "m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
   }));
 }
-var ForwardRef20 = /* @__PURE__ */ React30.forwardRef(DocumentArrowUpIcon);
-var DocumentArrowUpIcon_default = ForwardRef20;
+var ForwardRef20 = /* @__PURE__ */ React30.forwardRef(CubeIcon);
+var CubeIcon_default = ForwardRef20;
 
-// node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
+// node_modules/@heroicons/react/24/outline/esm/DocumentArrowDownIcon.js
 var React31 = __toESM(require_react19(), 1);
-function DocumentTextIcon({
+function DocumentArrowDownIcon({
   title,
   titleId,
   ...props2
@@ -88593,15 +88610,15 @@ function DocumentTextIcon({
   }, title) : null, /* @__PURE__ */ React31.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
+    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
   }));
 }
-var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(DocumentTextIcon);
-var DocumentTextIcon_default = ForwardRef21;
+var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(DocumentArrowDownIcon);
+var DocumentArrowDownIcon_default = ForwardRef21;
 
-// node_modules/@heroicons/react/24/outline/esm/EyeSlashIcon.js
+// node_modules/@heroicons/react/24/outline/esm/DocumentArrowUpIcon.js
 var React32 = __toESM(require_react19(), 1);
-function EyeSlashIcon({
+function DocumentArrowUpIcon({
   title,
   titleId,
   ...props2
@@ -88621,15 +88638,15 @@ function EyeSlashIcon({
   }, title) : null, /* @__PURE__ */ React32.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"
+    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m6.75 12-3-3m0 0-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
   }));
 }
-var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(EyeSlashIcon);
-var EyeSlashIcon_default = ForwardRef22;
+var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(DocumentArrowUpIcon);
+var DocumentArrowUpIcon_default = ForwardRef22;
 
-// node_modules/@heroicons/react/24/outline/esm/EyeIcon.js
+// node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
 var React33 = __toESM(require_react19(), 1);
-function EyeIcon({
+function DocumentTextIcon({
   title,
   titleId,
   ...props2
@@ -88649,19 +88666,15 @@ function EyeIcon({
   }, title) : null, /* @__PURE__ */ React33.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"
-  }), /* @__PURE__ */ React33.createElement("path", {
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    d: "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+    d: "M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
   }));
 }
-var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(EyeIcon);
-var EyeIcon_default = ForwardRef23;
+var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(DocumentTextIcon);
+var DocumentTextIcon_default = ForwardRef23;
 
-// node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
+// node_modules/@heroicons/react/24/outline/esm/EyeSlashIcon.js
 var React34 = __toESM(require_react19(), 1);
-function GiftIcon({
+function EyeSlashIcon({
   title,
   titleId,
   ...props2
@@ -88681,15 +88694,15 @@ function GiftIcon({
   }, title) : null, /* @__PURE__ */ React34.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
+    d: "M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"
   }));
 }
-var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(GiftIcon);
-var GiftIcon_default = ForwardRef24;
+var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(EyeSlashIcon);
+var EyeSlashIcon_default = ForwardRef24;
 
-// node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
+// node_modules/@heroicons/react/24/outline/esm/EyeIcon.js
 var React35 = __toESM(require_react19(), 1);
-function GlobeAltIcon({
+function EyeIcon({
   title,
   titleId,
   ...props2
@@ -88709,15 +88722,19 @@ function GlobeAltIcon({
   }, title) : null, /* @__PURE__ */ React35.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"
+    d: "M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"
+  }), /* @__PURE__ */ React35.createElement("path", {
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
   }));
 }
-var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(GlobeAltIcon);
-var GlobeAltIcon_default = ForwardRef25;
+var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(EyeIcon);
+var EyeIcon_default = ForwardRef25;
 
-// node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
+// node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
 var React36 = __toESM(require_react19(), 1);
-function InformationCircleIcon({
+function GiftIcon({
   title,
   titleId,
   ...props2
@@ -88737,15 +88754,15 @@ function InformationCircleIcon({
   }, title) : null, /* @__PURE__ */ React36.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
+    d: "M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"
   }));
 }
-var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(InformationCircleIcon);
-var InformationCircleIcon_default = ForwardRef26;
+var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(GiftIcon);
+var GiftIcon_default = ForwardRef26;
 
-// node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
+// node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
 var React37 = __toESM(require_react19(), 1);
-function KeyIcon({
+function GlobeAltIcon({
   title,
   titleId,
   ...props2
@@ -88765,15 +88782,15 @@ function KeyIcon({
   }, title) : null, /* @__PURE__ */ React37.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"
+    d: "M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"
   }));
 }
-var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(KeyIcon);
-var KeyIcon_default = ForwardRef27;
+var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(GlobeAltIcon);
+var GlobeAltIcon_default = ForwardRef27;
 
-// node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
+// node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
 var React38 = __toESM(require_react19(), 1);
-function MagnifyingGlassIcon({
+function InformationCircleIcon({
   title,
   titleId,
   ...props2
@@ -88793,15 +88810,15 @@ function MagnifyingGlassIcon({
   }, title) : null, /* @__PURE__ */ React38.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+    d: "m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
   }));
 }
-var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(MagnifyingGlassIcon);
-var MagnifyingGlassIcon_default = ForwardRef28;
+var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(InformationCircleIcon);
+var InformationCircleIcon_default = ForwardRef28;
 
-// node_modules/@heroicons/react/24/outline/esm/PauseIcon.js
+// node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
 var React39 = __toESM(require_react19(), 1);
-function PauseIcon({
+function KeyIcon({
   title,
   titleId,
   ...props2
@@ -88821,15 +88838,15 @@ function PauseIcon({
   }, title) : null, /* @__PURE__ */ React39.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M15.75 5.25v13.5m-7.5-13.5v13.5"
+    d: "M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"
   }));
 }
-var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(PauseIcon);
-var PauseIcon_default = ForwardRef29;
+var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(KeyIcon);
+var KeyIcon_default = ForwardRef29;
 
-// node_modules/@heroicons/react/24/outline/esm/PlayIcon.js
+// node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
 var React40 = __toESM(require_react19(), 1);
-function PlayIcon({
+function MagnifyingGlassIcon({
   title,
   titleId,
   ...props2
@@ -88849,15 +88866,15 @@ function PlayIcon({
   }, title) : null, /* @__PURE__ */ React40.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
+    d: "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
   }));
 }
-var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(PlayIcon);
-var PlayIcon_default = ForwardRef30;
+var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(MagnifyingGlassIcon);
+var MagnifyingGlassIcon_default = ForwardRef30;
 
-// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PauseIcon.js
 var React41 = __toESM(require_react19(), 1);
-function PlusIcon({
+function PauseIcon({
   title,
   titleId,
   ...props2
@@ -88877,15 +88894,15 @@ function PlusIcon({
   }, title) : null, /* @__PURE__ */ React41.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M12 4.5v15m7.5-7.5h-15"
+    d: "M15.75 5.25v13.5m-7.5-13.5v13.5"
   }));
 }
-var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(PlusIcon);
-var PlusIcon_default = ForwardRef31;
+var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(PauseIcon);
+var PauseIcon_default = ForwardRef31;
 
-// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PlayIcon.js
 var React42 = __toESM(require_react19(), 1);
-function PuzzlePieceIcon({
+function PlayIcon({
   title,
   titleId,
   ...props2
@@ -88905,15 +88922,15 @@ function PuzzlePieceIcon({
   }, title) : null, /* @__PURE__ */ React42.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"
+    d: "M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
   }));
 }
-var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(PuzzlePieceIcon);
-var PuzzlePieceIcon_default = ForwardRef32;
+var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(PlayIcon);
+var PlayIcon_default = ForwardRef32;
 
-// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
 var React43 = __toESM(require_react19(), 1);
-function ShoppingBagIcon({
+function PlusIcon({
   title,
   titleId,
   ...props2
@@ -88933,15 +88950,15 @@ function ShoppingBagIcon({
   }, title) : null, /* @__PURE__ */ React43.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+    d: "M12 4.5v15m7.5-7.5h-15"
   }));
 }
-var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(ShoppingBagIcon);
-var ShoppingBagIcon_default = ForwardRef33;
+var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(PlusIcon);
+var PlusIcon_default = ForwardRef33;
 
-// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
 var React44 = __toESM(require_react19(), 1);
-function SignalIcon({
+function PuzzlePieceIcon({
   title,
   titleId,
   ...props2
@@ -88961,15 +88978,15 @@ function SignalIcon({
   }, title) : null, /* @__PURE__ */ React44.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+    d: "M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"
   }));
 }
-var ForwardRef34 = /* @__PURE__ */ React44.forwardRef(SignalIcon);
-var SignalIcon_default = ForwardRef34;
+var ForwardRef34 = /* @__PURE__ */ React44.forwardRef(PuzzlePieceIcon);
+var PuzzlePieceIcon_default = ForwardRef34;
 
-// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
 var React45 = __toESM(require_react19(), 1);
-function SparklesIcon({
+function ShoppingBagIcon({
   title,
   titleId,
   ...props2
@@ -88989,15 +89006,15 @@ function SparklesIcon({
   }, title) : null, /* @__PURE__ */ React45.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
+    d: "M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
   }));
 }
-var ForwardRef35 = /* @__PURE__ */ React45.forwardRef(SparklesIcon);
-var SparklesIcon_default = ForwardRef35;
+var ForwardRef35 = /* @__PURE__ */ React45.forwardRef(ShoppingBagIcon);
+var ShoppingBagIcon_default = ForwardRef35;
 
-// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
+// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
 var React46 = __toESM(require_react19(), 1);
-function Squares2X2Icon({
+function SignalIcon({
   title,
   titleId,
   ...props2
@@ -89017,15 +89034,15 @@ function Squares2X2Icon({
   }, title) : null, /* @__PURE__ */ React46.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
+    d: "M9.348 14.652a3.75 3.75 0 0 1 0-5.304m5.304 0a3.75 3.75 0 0 1 0 5.304m-7.425 2.121a6.75 6.75 0 0 1 0-9.546m9.546 0a6.75 6.75 0 0 1 0 9.546M5.106 18.894c-3.808-3.807-3.808-9.98 0-13.788m13.788 0c3.808 3.807 3.808 9.98 0 13.788M12 12h.008v.008H12V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
   }));
 }
-var ForwardRef36 = /* @__PURE__ */ React46.forwardRef(Squares2X2Icon);
-var Squares2X2Icon_default = ForwardRef36;
+var ForwardRef36 = /* @__PURE__ */ React46.forwardRef(SignalIcon);
+var SignalIcon_default = ForwardRef36;
 
-// node_modules/@heroicons/react/24/outline/esm/TrashIcon.js
+// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
 var React47 = __toESM(require_react19(), 1);
-function TrashIcon({
+function SparklesIcon({
   title,
   titleId,
   ...props2
@@ -89045,15 +89062,15 @@ function TrashIcon({
   }, title) : null, /* @__PURE__ */ React47.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+    d: "M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
   }));
 }
-var ForwardRef37 = /* @__PURE__ */ React47.forwardRef(TrashIcon);
-var TrashIcon_default = ForwardRef37;
+var ForwardRef37 = /* @__PURE__ */ React47.forwardRef(SparklesIcon);
+var SparklesIcon_default = ForwardRef37;
 
-// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
+// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
 var React48 = __toESM(require_react19(), 1);
-function UserGroupIcon({
+function Squares2X2Icon({
   title,
   titleId,
   ...props2
@@ -89073,15 +89090,15 @@ function UserGroupIcon({
   }, title) : null, /* @__PURE__ */ React48.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+    d: "M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
   }));
 }
-var ForwardRef38 = /* @__PURE__ */ React48.forwardRef(UserGroupIcon);
-var UserGroupIcon_default = ForwardRef38;
+var ForwardRef38 = /* @__PURE__ */ React48.forwardRef(Squares2X2Icon);
+var Squares2X2Icon_default = ForwardRef38;
 
-// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/TrashIcon.js
 var React49 = __toESM(require_react19(), 1);
-function UserPlusIcon({
+function TrashIcon({
   title,
   titleId,
   ...props2
@@ -89101,15 +89118,15 @@ function UserPlusIcon({
   }, title) : null, /* @__PURE__ */ React49.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
+    d: "m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
   }));
 }
-var ForwardRef39 = /* @__PURE__ */ React49.forwardRef(UserPlusIcon);
-var UserPlusIcon_default = ForwardRef39;
+var ForwardRef39 = /* @__PURE__ */ React49.forwardRef(TrashIcon);
+var TrashIcon_default = ForwardRef39;
 
-// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
 var React50 = __toESM(require_react19(), 1);
-function XMarkIcon({
+function UserGroupIcon({
   title,
   titleId,
   ...props2
@@ -89129,23 +89146,25 @@ function XMarkIcon({
   }, title) : null, /* @__PURE__ */ React50.createElement("path", {
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    d: "M6 18 18 6M6 6l12 12"
+    d: "M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
   }));
 }
-var ForwardRef40 = /* @__PURE__ */ React50.forwardRef(XMarkIcon);
-var XMarkIcon_default = ForwardRef40;
+var ForwardRef40 = /* @__PURE__ */ React50.forwardRef(UserGroupIcon);
+var UserGroupIcon_default = ForwardRef40;
 
-// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
 var React51 = __toESM(require_react19(), 1);
-function BoltIcon2({
+function UserPlusIcon({
   title,
   titleId,
   ...props2
 }, svgRef) {
   return /* @__PURE__ */ React51.createElement("svg", Object.assign({
     xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
     viewBox: "0 0 24 24",
-    fill: "currentColor",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
     "aria-hidden": "true",
     "data-slot": "icon",
     ref: svgRef,
@@ -89153,25 +89172,27 @@ function BoltIcon2({
   }, props2), title ? /* @__PURE__ */ React51.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React51.createElement("path", {
-    fillRule: "evenodd",
-    d: "M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z",
-    clipRule: "evenodd"
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z"
   }));
 }
-var ForwardRef41 = /* @__PURE__ */ React51.forwardRef(BoltIcon2);
-var BoltIcon_default2 = ForwardRef41;
+var ForwardRef41 = /* @__PURE__ */ React51.forwardRef(UserPlusIcon);
+var UserPlusIcon_default = ForwardRef41;
 
-// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
 var React52 = __toESM(require_react19(), 1);
-function InformationCircleIcon2({
+function XMarkIcon({
   title,
   titleId,
   ...props2
 }, svgRef) {
   return /* @__PURE__ */ React52.createElement("svg", Object.assign({
     xmlns: "http://www.w3.org/2000/svg",
+    fill: "none",
     viewBox: "0 0 24 24",
-    fill: "currentColor",
+    strokeWidth: 1.5,
+    stroke: "currentColor",
     "aria-hidden": "true",
     "data-slot": "icon",
     ref: svgRef,
@@ -89179,17 +89200,17 @@ function InformationCircleIcon2({
   }, props2), title ? /* @__PURE__ */ React52.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React52.createElement("path", {
-    fillRule: "evenodd",
-    d: "M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
-    clipRule: "evenodd"
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    d: "M6 18 18 6M6 6l12 12"
   }));
 }
-var ForwardRef42 = /* @__PURE__ */ React52.forwardRef(InformationCircleIcon2);
-var InformationCircleIcon_default2 = ForwardRef42;
+var ForwardRef42 = /* @__PURE__ */ React52.forwardRef(XMarkIcon);
+var XMarkIcon_default = ForwardRef42;
 
-// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
 var React53 = __toESM(require_react19(), 1);
-function PuzzlePieceIcon2({
+function BoltIcon2({
   title,
   titleId,
   ...props2
@@ -89205,11 +89226,63 @@ function PuzzlePieceIcon2({
   }, props2), title ? /* @__PURE__ */ React53.createElement("title", {
     id: titleId
   }, title) : null, /* @__PURE__ */ React53.createElement("path", {
+    fillRule: "evenodd",
+    d: "M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z",
+    clipRule: "evenodd"
+  }));
+}
+var ForwardRef43 = /* @__PURE__ */ React53.forwardRef(BoltIcon2);
+var BoltIcon_default2 = ForwardRef43;
+
+// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+var React54 = __toESM(require_react19(), 1);
+function InformationCircleIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React54.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React54.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React54.createElement("path", {
+    fillRule: "evenodd",
+    d: "M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z",
+    clipRule: "evenodd"
+  }));
+}
+var ForwardRef44 = /* @__PURE__ */ React54.forwardRef(InformationCircleIcon2);
+var InformationCircleIcon_default2 = ForwardRef44;
+
+// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+var React55 = __toESM(require_react19(), 1);
+function PuzzlePieceIcon2({
+  title,
+  titleId,
+  ...props2
+}, svgRef) {
+  return /* @__PURE__ */ React55.createElement("svg", Object.assign({
+    xmlns: "http://www.w3.org/2000/svg",
+    viewBox: "0 0 24 24",
+    fill: "currentColor",
+    "aria-hidden": "true",
+    "data-slot": "icon",
+    ref: svgRef,
+    "aria-labelledby": titleId
+  }, props2), title ? /* @__PURE__ */ React55.createElement("title", {
+    id: titleId
+  }, title) : null, /* @__PURE__ */ React55.createElement("path", {
     d: "M11.25 5.337c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.036 1.007-1.875 2.25-1.875S15 2.34 15 3.375c0 .369-.128.713-.349 1.003-.215.283-.401.604-.401.959 0 .332.278.598.61.578 1.91-.114 3.79-.342 5.632-.676a.75.75 0 0 1 .878.645 49.17 49.17 0 0 1 .376 5.452.657.657 0 0 1-.66.664c-.354 0-.675-.186-.958-.401a1.647 1.647 0 0 0-1.003-.349c-1.035 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401.31 0 .557.262.534.571a48.774 48.774 0 0 1-.595 4.845.75.75 0 0 1-.61.61c-1.82.317-3.673.533-5.555.642a.58.58 0 0 1-.611-.581c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.035-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959a.641.641 0 0 1-.658.643 49.118 49.118 0 0 1-4.708-.36.75.75 0 0 1-.645-.878c.293-1.614.504-3.257.629-4.924A.53.53 0 0 0 5.337 15c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.036 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.369 0 .713.128 1.003.349.283.215.604.401.959.401a.656.656 0 0 0 .659-.663 47.703 47.703 0 0 0-.31-4.82.75.75 0 0 1 .83-.832c1.343.155 2.703.254 4.077.294a.64.64 0 0 0 .657-.642Z"
   }));
 }
-var ForwardRef43 = /* @__PURE__ */ React53.forwardRef(PuzzlePieceIcon2);
-var PuzzlePieceIcon_default2 = ForwardRef43;
+var ForwardRef45 = /* @__PURE__ */ React55.forwardRef(PuzzlePieceIcon2);
+var PuzzlePieceIcon_default2 = ForwardRef45;
 
 // src/client/pelicanAssets.ts
 var PELICAN_HTML = {
@@ -102971,12 +103044,16 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const sessionProviders = (0, import_react166.useRef)({});
   const [detailTab, setDetailTab] = (0, import_react166.useState)("accounts");
   const [hideUsage, setHideUsage] = (0, import_react166.useState)(() => readHideUsage());
+  const [usageExceptions, setUsageExceptions] = (0, import_react166.useState)(() => /* @__PURE__ */ new Set());
+  const revealAccountRef = (0, import_react166.useRef)(null);
   const detailPaneRefs = (0, import_react166.useRef)({ accounts: null, models: null, advanced: null });
   const detailScrollRef = (0, import_react166.useRef)({});
   const usageAnchorRef = (0, import_react166.useRef)(null);
   (0, import_react166.useEffect)(() => {
     setDetailTab("accounts");
     detailScrollRef.current = {};
+    setUsageExceptions((prev) => prev.size ? /* @__PURE__ */ new Set() : prev);
+    revealAccountRef.current = null;
     usageAnchorRef.current = null;
   }, [providerDetail?.id]);
   const switchDetailTab = (0, import_react166.useCallback)((next, from) => {
@@ -102988,28 +103065,44 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     const pane = detailPaneRefs.current[detailTab];
     if (pane) pane.scrollTop = detailScrollRef.current[detailTab] || 0;
   }, [detailTab]);
-  const toggleHideUsage = (0, import_react166.useCallback)(() => {
+  const toggleAccountUsage = (key, expanded, trigger) => {
+    if (!expanded) revealAccountRef.current = trigger.closest(".cuckoo-detail-account-item");
+    setUsageExceptions((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+  const toggleHideUsage = (0, import_react166.useCallback)((next) => {
     const pane = detailPaneRefs.current.accounts;
     if (pane) {
       const top = pane.getBoundingClientRect().top;
       const node = Array.from(pane.querySelectorAll(".cuckoo-detail-account-item")).find((n) => n.getBoundingClientRect().bottom > top);
       if (node) usageAnchorRef.current = { node, offset: node.getBoundingClientRect().top - top };
     }
-    const next = !hideUsage;
+    setUsageExceptions(/* @__PURE__ */ new Set());
     setHideUsage(next);
     writeHideUsage(next);
-  }, [hideUsage]);
+  }, []);
   (0, import_react166.useLayoutEffect)(() => {
+    const pane = detailPaneRefs.current.accounts;
+    const reveal2 = revealAccountRef.current;
+    revealAccountRef.current = null;
+    if (pane && reveal2?.isConnected) {
+      const viewport = pane.getBoundingClientRect();
+      const row = reveal2.getBoundingClientRect();
+      pane.scrollTop += Math.max(0, Math.ceil(Math.min(row.bottom - viewport.bottom, row.top - viewport.top)));
+    }
     const mark2 = usageAnchorRef.current;
     if (!mark2) return;
-    const pane = detailPaneRefs.current.accounts;
     if (pane && mark2.node.isConnected) {
       const rect = mark2.node.getBoundingClientRect();
       const offset = mark2.offset <= -rect.height ? 0 : mark2.offset;
       pane.scrollTop = Math.ceil(pane.scrollTop + rect.top - pane.getBoundingClientRect().top - offset);
     }
     usageAnchorRef.current = null;
-  }, [hideUsage]);
+  }, [hideUsage, usageExceptions]);
   const stopPolling = (0, import_react166.useCallback)(() => {
     if (pollRef.current) {
       clearInterval(pollRef.current);
@@ -104309,7 +104402,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       for (const u of pd.data && pd.data.accounts || []) usageByAccount[u.account] = u;
       const now4 = Date.now();
       const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now4);
-      const collapsed = hideUsage && !!prov.usage;
+      const isExpanded = (a) => !prov.usage || usageExceptions.has(a.key) === hideUsage;
+      const hideAll = pdAccounts.length ? hideUsage ? pdAccounts.every(isExpanded) : pdAccounts.some(isExpanded) : !hideUsage;
       const paneRef = (key) => (el) => {
         detailPaneRefs.current[key] = el;
       };
@@ -104368,9 +104462,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             {
               variant: "ghost",
               size: "sm",
-              label: hideUsage ? "\u663E\u793A\u7528\u91CF" : "\u9690\u85CF\u7528\u91CF",
-              icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: hideUsage ? EyeIcon_default : EyeSlashIcon_default, size: "sm" }),
-              onClick: toggleHideUsage
+              label: hideAll ? "\u9690\u85CF\u7528\u91CF" : "\u663E\u793A\u7528\u91CF",
+              icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: hideAll ? EyeSlashIcon_default : EyeIcon_default, size: "sm" }),
+              onClick: () => toggleHideUsage(hideAll)
             }
           ) : null
         ] }),
@@ -104496,7 +104590,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                   pd.error ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null
                 ] }),
                 pdAccounts.length === 0 && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(EmptyState, { isCompact: true, title: "\u8FD8\u6CA1\u6709\u8D26\u53F7", description: "\u70B9\u51FB\u300C\u6DFB\u52A0\u8D26\u53F7\u300D\u9009\u62E9\u767B\u5F55\u65B9\u5F0F\u3002" }) : null,
-                pdAccounts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(List, { density: "compact", hasDividers: true, edge: "flush", className: "cuckoo-detail-accounts", children: orderedAccounts.map((a) => {
+                pdAccounts.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(List, { density: "compact", hasDividers: true, edge: "flush", className: "cuckoo-detail-accounts", children: orderedAccounts.map((a, index) => {
+                  const expanded = isExpanded(a);
+                  const panelId = "cuckoo-detail-usage-" + index;
                   const ua = usageByAccount[a.key] || null;
                   const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
                   const usage = ua?.usage || null;
@@ -104524,50 +104620,75 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     {
                       className: "cuckoo-detail-account-item",
                       label: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 2, className: "cuckoo-detail-account-row", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-detail-account-line", children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-detail-identity", children: [
-                            (prov.usage || rest || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DetailUsageRing, { label: name2, state: state4, rows, summary: summaryRing, meta: usageMeta, note }),
-                            /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { weight: "semibold", maxLines: 1, title: name2, children: name2 }),
-                            usage?.plan && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", className: "cuckoo-detail-plan", color: "secondary", maxLines: 1, title: planLabel(usage.plan), children: planLabel(usage.plan) })
-                          ] }),
-                          prov.checkin && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-detail-checkin", children: [
-                            cs.tone === "success" ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: CheckIcon_default, size: "sm" }) : /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(StatusDot, { variant: cs.tone, label: cs.text }),
-                            /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", title: cs.detail || cs.text, children: cs.text }),
-                            cs.tone !== "success" && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-                              Button,
-                              {
-                                label: cs.tone === "warning" ? "\u91CD\u65B0\u7B7E\u5230" : "\u7B7E\u5230",
-                                variant: "secondary",
-                                size: "sm",
-                                isLoading: checkinBusy === a.key,
-                                onClick: () => void doCheckin(pd.id, a.key)
-                              }
-                            )
-                          ] }),
-                          /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 1, vAlign: "center", hAlign: "end", wrap: "wrap", className: "cuckoo-detail-row-actions", children: [
-                            Array.isArray(usage?.actions) && usage.actions.map((act) => /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-                              Button,
-                              {
-                                label: actionLabel(act),
-                                variant: "secondary",
-                                size: "sm",
-                                isLoading: actionBusy === pd.id + "|" + a.key + "|" + act.id,
-                                onClick: () => requestUsageAction(pd.id, a.key, act)
-                              },
-                              act.id
-                            )),
-                            /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-                              Button,
-                              {
-                                label: "\u79FB\u9664",
-                                variant: "ghost",
-                                size: "sm",
-                                isLoading: busy === "account:" + a.key,
-                                onClick: () => setConfirm({ kind: "account", provider: pd.id, account: a.key, label: name2 })
-                              }
-                            )
-                          ] })
-                        ] }),
+                        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+                          HStack,
+                          {
+                            gap: 2,
+                            vAlign: "center",
+                            className: "cuckoo-detail-account-line" + (prov.usage ? " cuckoo-detail-expandable" : ""),
+                            onClick: prov.usage ? (event) => {
+                              if (event.target.closest('button, a, [role="button"], .cuckoo-detail-ring')) return;
+                              toggleAccountUsage(a.key, expanded, event.currentTarget);
+                            } : void 0,
+                            children: [
+                              /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-detail-identity", children: [
+                                (prov.usage || rest || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DetailUsageRing, { label: name2, state: state4, rows, summary: summaryRing, meta: usageMeta, note }),
+                                /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { weight: "semibold", maxLines: 1, title: name2, children: name2 }),
+                                usage?.plan && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", className: "cuckoo-detail-plan", color: "secondary", maxLines: 1, title: planLabel(usage.plan), children: planLabel(usage.plan) }),
+                                prov.usage && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                                  Button,
+                                  {
+                                    isIconOnly: true,
+                                    size: "sm",
+                                    variant: "ghost",
+                                    label: (expanded ? "\u6536\u8D77" : "\u5C55\u5F00") + name2 + "\u7684\u7528\u91CF",
+                                    "aria-expanded": expanded,
+                                    "aria-controls": expanded ? panelId : void 0,
+                                    icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: expanded ? ChevronDownIcon_default : ChevronRightIcon_default, size: "sm" }),
+                                    onClick: (event) => toggleAccountUsage(a.key, expanded, event.currentTarget)
+                                  }
+                                )
+                              ] }),
+                              prov.checkin && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-detail-checkin", children: [
+                                cs.tone === "success" ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: CheckIcon_default, size: "sm" }) : /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(StatusDot, { variant: cs.tone, label: cs.text }),
+                                /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", title: cs.detail || cs.text, children: cs.text }),
+                                cs.tone !== "success" && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                                  Button,
+                                  {
+                                    label: cs.tone === "warning" ? "\u91CD\u65B0\u7B7E\u5230" : "\u7B7E\u5230",
+                                    variant: "secondary",
+                                    size: "sm",
+                                    isLoading: checkinBusy === a.key,
+                                    onClick: () => void doCheckin(pd.id, a.key)
+                                  }
+                                )
+                              ] }),
+                              /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 1, vAlign: "center", hAlign: "end", wrap: "wrap", className: "cuckoo-detail-row-actions", children: [
+                                Array.isArray(usage?.actions) && usage.actions.map((act) => /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                                  Button,
+                                  {
+                                    label: actionLabel(act),
+                                    variant: "secondary",
+                                    size: "sm",
+                                    isLoading: actionBusy === pd.id + "|" + a.key + "|" + act.id,
+                                    onClick: () => requestUsageAction(pd.id, a.key, act)
+                                  },
+                                  act.id
+                                )),
+                                /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                                  Button,
+                                  {
+                                    label: "\u79FB\u9664",
+                                    variant: "ghost",
+                                    size: "sm",
+                                    isLoading: busy === "account:" + a.key,
+                                    onClick: () => setConfirm({ kind: "account", provider: pd.id, account: a.key, label: name2 })
+                                  }
+                                )
+                              ] })
+                            ]
+                          }
+                        ),
                         checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
                         actionNote[a.key] ? /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
                           /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: actionNote[a.key].tone === "error" ? "error" : "secondary", children: actionNote[a.key].text }),
@@ -104575,10 +104696,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                         ] }) : null,
                         ua?.ok === false && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: "error", title: "\u7528\u91CF\u8BFB\u53D6\u5931\u8D25", description: errorText }),
                         usage?.error && ua?.ok !== false && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: "warning", title: "\u7528\u91CF\u6CA1\u6709\u8BFB\u5230", description: usage.error }),
-                        !collapsed && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+                        expanded && (prov.usage || rows.length > 0 || restLine || usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { id: panelId, gap: 2, children: [
                           /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DetailQuota, { rows, summary: summaryRing }),
                           (restLine || usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-detail-meta", title: rest?.error, children: [banned ? state4.label : "", restLine, usageMeta].filter(Boolean).join(" \xB7 ") }),
-                          prov.usage && !pd.loading && !pd.error && !errorText && !usageMeta && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: state4.state === "unknown" ? state4.label : "\u6682\u65E0\u7528\u91CF\u6570\u636E" })
+                          prov.usage && !usageMeta && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: pd.loading ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" : state4.state === "unknown" ? state4.label : "\u6682\u65E0\u7528\u91CF\u6570\u636E" })
                         ] })
                       ] })
                     },

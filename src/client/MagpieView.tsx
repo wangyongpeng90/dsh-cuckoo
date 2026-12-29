@@ -35,6 +35,8 @@ import {
   BeakerIcon,
   CheckCircleIcon,
   CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
   CubeIcon,
   EyeIcon,
   EyeSlashIcon,
@@ -380,6 +382,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   // 见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md。
   const [detailTab, setDetailTab] = useState<DetailTab>('accounts');
   const [hideUsage, setHideUsage] = useState<boolean>(() => readHideUsage());
+  // 见 261229-41op4k。只存与批量偏好相反的账号 key，重排和刷新不会把展开状态移给别的账号。
+  const [usageExceptions, setUsageExceptions] = useState<Set<string>>(() => new Set());
+  const revealAccountRef = useRef<Element | null>(null);
   const detailPaneRefs = useRef<Record<string, HTMLElement | null>>({ accounts: null, models: null, advanced: null });
   const detailScrollRef = useRef<Record<string, number>>({});
   const usageAnchorRef = useRef<{ node: Element; offset: number } | null>(null);
@@ -388,6 +393,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   useEffect(() => {
     setDetailTab('accounts');
     detailScrollRef.current = {};
+    setUsageExceptions((prev) => prev.size ? new Set<string>() : prev);
+    revealAccountRef.current = null;
     usageAnchorRef.current = null;
   }, [providerDetail?.id]);
 
@@ -403,23 +410,41 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (pane) pane.scrollTop = detailScrollRef.current[detailTab] || 0;
   }, [detailTab]);
 
-  const toggleHideUsage = useCallback(() => {
+  const toggleAccountUsage = (key: string, expanded: boolean, trigger: Element) => {
+    if (!expanded) revealAccountRef.current = trigger.closest('.cuckoo-detail-account-item');
+    setUsageExceptions((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  const toggleHideUsage = useCallback((next: boolean) => {
     const pane = detailPaneRefs.current.accounts;
     if (pane) {
       const top = pane.getBoundingClientRect().top;
       const node = Array.from(pane.querySelectorAll('.cuckoo-detail-account-item')).find((n) => n.getBoundingClientRect().bottom > top);
       if (node) usageAnchorRef.current = { node, offset: node.getBoundingClientRect().top - top };
     }
-    const next = !hideUsage;
+    setUsageExceptions(new Set());
     setHideUsage(next);
     writeHideUsage(next);
-  }, [hideUsage]);
+  }, []);
 
   // 折叠/展开会改变所有账号行的高度：用布局阶段把切换前首个可见账号拉回原来的位置，避免列表跳回前段。
   useLayoutEffect(() => {
+    const pane = detailPaneRefs.current.accounts;
+    const reveal = revealAccountRef.current;
+    revealAccountRef.current = null;
+    if (pane && reveal?.isConnected) {
+      // 单行展开只在下方放不下时滚动，超高用量面板也要让账号名留在视口内。
+      const viewport = pane.getBoundingClientRect();
+      const row = reveal.getBoundingClientRect();
+      pane.scrollTop += Math.max(0, Math.ceil(Math.min(row.bottom - viewport.bottom, row.top - viewport.top)));
+    }
     const mark = usageAnchorRef.current;
     if (!mark) return;
-    const pane = detailPaneRefs.current.accounts;
     if (pane && mark.node.isConnected) {
       // 见 261229-co9vms。保留已滚过的行内距离。若收起后该行会整个越界，回到行首。
       // CSS 布局有小数像素而 scrollTop 可能取整，向上取整避免前一行残留在视口顶部。
@@ -428,7 +453,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       pane.scrollTop = Math.ceil(pane.scrollTop + rect.top - pane.getBoundingClientRect().top - offset);
     }
     usageAnchorRef.current = null;
-  }, [hideUsage]);
+  }, [hideUsage, usageExceptions]);
 
   const stopPolling = useCallback(() => {
     if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
@@ -1599,7 +1624,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const now = Date.now();
         const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now);
         // 用量折叠只对声明了 usage 能力的 provider 生效（没有用量能力的插件不因偏好丢明细）。
-        const collapsed = hideUsage && !!prov.usage;
+        const isExpanded = (a: { key: string }) => !prov.usage || usageExceptions.has(a.key) === hideUsage;
+        // 混合状态保持原来的批量操作方向。逐个点到全开或全关时按钮随之反转，单账号也不例外。
+        const hideAll = pdAccounts.length
+          ? (hideUsage ? pdAccounts.every(isExpanded) : pdAccounts.some(isExpanded))
+          : !hideUsage;
         const paneRef = (key: string) => (el: HTMLElement | null) => { detailPaneRefs.current[key] = el; };
         return (
           <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={820} maxHeight="85dvh">
@@ -1644,9 +1673,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 <Button
                   variant="ghost"
                   size="sm"
-                  label={hideUsage ? '显示用量' : '隐藏用量'}
-                  icon={<Icon icon={hideUsage ? EyeIcon : EyeSlashIcon} size="sm" />}
-                  onClick={toggleHideUsage}
+                  label={hideAll ? '隐藏用量' : '显示用量'}
+                  icon={<Icon icon={hideAll ? EyeSlashIcon : EyeIcon} size="sm" />}
+                  onClick={() => toggleHideUsage(hideAll)}
                 />
               ) : null}
             </HStack>
@@ -1778,7 +1807,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 ) : null}
                 {pdAccounts.length > 0 ? (
                   <List density="compact" hasDividers edge="flush" className="cuckoo-detail-accounts">
-                    {orderedAccounts.map((a: any) => {
+                    {orderedAccounts.map((a: any, index: number) => {
+                      const expanded = isExpanded(a);
+                      const panelId = 'cuckoo-detail-usage-' + index;
                       const ua = usageByAccount[a.key] || null;
                       const cs = checkinSummary(status && status.checkins && status.checkins.results ? status.checkins.results[a.key] : null, today);
                       const usage = ua?.usage || null;
@@ -1803,13 +1834,34 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           className="cuckoo-detail-account-item"
                           label={(
                             <VStack gap={2} className="cuckoo-detail-account-row">
-                              <HStack gap={2} vAlign="center" className="cuckoo-detail-account-line">
+                              <HStack
+                                gap={2}
+                                vAlign="center"
+                                className={'cuckoo-detail-account-line' + (prov.usage ? ' cuckoo-detail-expandable' : '')}
+                                onClick={prov.usage ? (event) => {
+                                  // 账号行扩大点击范围，保留小环点按提示和各业务按钮自己的操作。
+                                  if ((event.target as Element).closest('button, a, [role="button"], .cuckoo-detail-ring')) return;
+                                  toggleAccountUsage(a.key, expanded, event.currentTarget);
+                                } : undefined}
+                              >
                                 <HStack gap={2} vAlign="center" className="cuckoo-detail-identity">
                                   {(prov.usage || rest || banned) && (
                                     <DetailUsageRing label={name} state={state} rows={rows} summary={summaryRing} meta={usageMeta} note={note} />
                                   )}
                                   <Text weight="semibold" maxLines={1} title={name}>{name}</Text>
                                   {usage?.plan && <Text type="supporting" className="cuckoo-detail-plan" color="secondary" maxLines={1} title={planLabel(usage.plan)}>{planLabel(usage.plan)}</Text>}
+                                  {prov.usage && (
+                                    <Button
+                                      isIconOnly
+                                      size="sm"
+                                      variant="ghost"
+                                      label={(expanded ? '收起' : '展开') + name + '的用量'}
+                                      aria-expanded={expanded}
+                                      aria-controls={expanded ? panelId : undefined}
+                                      icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} size="sm" />}
+                                      onClick={(event) => toggleAccountUsage(a.key, expanded, event.currentTarget)}
+                                    />
+                                  )}
                                 </HStack>
                                 {prov.checkin && (
                                   <HStack gap={1} vAlign="center" className="cuckoo-detail-checkin">
@@ -1857,18 +1909,20 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               ) : null}
                               {ua?.ok === false && <Banner status="error" title="用量读取失败" description={errorText} />}
                               {usage?.error && ua?.ok !== false && <Banner status="warning" title="用量没有读到" description={usage.error} />}
-                              {!collapsed && (
-                                <>
+                              {expanded && (prov.usage || rows.length > 0 || restLine || usageMeta || banned) && (
+                                <VStack id={panelId} gap={2}>
                                   <DetailQuota rows={rows} summary={summaryRing} />
                                   {(restLine || usageMeta || banned) && (
                                     <Text type="supporting" color="secondary" className="cuckoo-detail-meta" title={rest?.error}>
                                       {[banned ? state.label : '', restLine, usageMeta].filter(Boolean).join(' · ')}
                                     </Text>
                                   )}
-                                  {prov.usage && !pd.loading && !pd.error && !errorText && !usageMeta && !rows.length && (
-                                    <Text type="supporting" color="secondary">{state.state === 'unknown' ? state.label : '暂无用量数据'}</Text>
+                                  {prov.usage && !usageMeta && !rows.length && (
+                                    <Text type="supporting" color="secondary">
+                                      {pd.loading ? '正在读取用量…' : state.state === 'unknown' ? state.label : '暂无用量数据'}
+                                    </Text>
                                   )}
-                                </>
+                                </VStack>
                               )}
                             </VStack>
                           )}

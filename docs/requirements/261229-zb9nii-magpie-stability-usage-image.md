@@ -92,7 +92,14 @@ updated: 2026-12-29
 - [x] `MagpieService` 隔离测试：同步 throw / async reject 的受管计时器都只记日志且继续按 interval 触发；`dispose()` 后 `_timers` 清空、回调不再触发；缺 `checkPluginUpdates` 时 `start()` 不报错且不排插件更新计时器。
 - [x] 实时 DSH 验证：09:00 启动的桌面进程（PID 32432 / host 37032）经历本轮多次热重载（最新构建见提交时记录）后仍存活；最新 loader-host 子进程只有 1 个；`%APPDATA%\@deepseek-ai\dsh-desktop\logs` 最新崩溃日志仍是 2026-12-28 17:40 那份，无新增。
 - [x] 图片能力：实时 `read_image(icon.png)` 成功返回 72×72 图片并被模型实际看到（此前同类调用报 `MODEL_DOES_NOT_SUPPORT_IMAGES`）。
-- [ ] 真实对话里上传图片 / CUA 截图的端到端验收（需要在桌面窗口实际发图；本轮未做桌面截图验收）。
+- [x] 图片读取全链路验收（2026-12-29 11:01–11:09，见下方「图片读取测试记录」）：
+  - `read_image`：PNG（`icon.png` 72×72、CUA 窗口截图 1920×1032）、JPG（`docs/assets/ui-refresh/light-magpie.jpg` 1440×774、`docs/assets/banner.jpg` 1774×887）、GIF（临时生成的 64×32 红底白块）全部成功返回且画面内容被模型正确识别；不存在的文件返回 `not found`，非图片文件（`package.json`）返回格式不支持提示。
+  - CUA：`getApp('DeepSeek Harness')` 授权通过，`getWindows()` 返回窗口 855270（1920×1032）；两次 `getScreenshot()` 均成功（第二次为新的实时画面，截到当前对话滚动后的内容），截图落盘到 `~/.dsh/attachments/v1/objects/81/81b587…` 并可被 `read_image` 回读；`getAccessibilityTree()` 可读到窗口/按钮节点。
+  - 粘贴附件：用户截图 `sha256:51f25910…` 以 `type:image` block 进入主会话 `user/message`（381×199），`read_image` 直接读该附件对象成功并看到「genrift-cli 文件夹、修改日期 2026/12/29 9:56」；此前卡住的 `sha256:d71158c0…`（424×140）对象也正常可读，是 DSH 前端状态机卡住而非图片损坏。
+  - cuckoo 协议层：`encodeRequest` 对 chat（`image_url` data URL）、anthropic（`image` base64 source）、responses（`input_image`）三种协议都把 PNG 正确编进请求体；附件 map 缺图时该 block 被安全丢弃。
+  - 上游多模态：实时账本 538 条真实请求无 `reasoning > output`、无负数；图片轮次后 `tokenUsage`、`contextPressure` 正常推进；DSH 桌面/loader 进程在 CUA 截图与多轮 `read_image` 后保持存活，无新崩溃日志。
+  - 限制：CUA 对 `explorer.exe` 的 `getApp` 仍因授权超时失败（未取得该应用授权），未测资源管理器窗口截图；未对「粘贴图片后立即触发真实上游请求」的完整回合做独立复现（用户 10:59 的图片消息已被模型读取并回复，本身即端到端证据）。
+  - 测试产生的诊断附件（1×1、424×140 合成 PNG）已从附件库删除，未写入会话。
 - [ ] 上游 `1,048,804` 与 usage `664,192` 差值根因（未查明，见上文口径说明）。
 
 

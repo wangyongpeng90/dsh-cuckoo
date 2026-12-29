@@ -42,6 +42,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
 import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateState } from './pluginUpdateSignal';
+import { accountUsageMeta, groupUsageWindows, planLabel, type UsageWindowView } from './magpieUsage';
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, init);
@@ -121,36 +122,6 @@ function formatCount(n: any) {
   return String(v);
 }
 
-// 用量窗口名的中文（magpie i18n 里 plugins' usage windows 的那一组；插件自己返回的是英文名）
-const WINDOW_NAME_ZH: Record<string, string> = {
-  'Credits': '积分',
-  'Extra credits': '额外积分',
-  'Prepaid credits': '预付积分',
-  'Add-on credits': '加购积分',
-  'Dedicated credits': '专属积分',
-  'Shared credits': '共享积分',
-  'Total credits': '总积分',
-  'Monthly credits': '每月积分',
-  'Purchased credits': '已购积分',
-  'Promotional Credits': '促销积分',
-  'Free model tokens': '免费模型 token',
-  'deepseek-v4.1-flash tokens (est.)': 'deepseek-v4.1-flash token（估算）',
-  'deepseek-v4.1-flash tokens': 'deepseek-v4.1-flash token',
-  'Free models': '免费模型',
-  'Free usage': '免费用量',
-  'Free trial': '免费试用',
-  'Monthly': '每月',
-  'Included': '套餐内',
-  '5-hour window': '5 小时窗口',
-  'Daily': '每日',
-  'Weekly': '每周',
-};
-
-function windowName(name: string) {
-  const s = String(name || '');
-  return WINDOW_NAME_ZH[s] || s;
-}
-
 // 模型的厂商分组：同 magpie modelorder.js 的 MAKERS / byFamily（按模型 id 前缀认，未知归「其他」）
 const MODEL_MAKERS: Array<{ key: string; label: string; prefixes: string[] }> = [
   { key: 'anthropic', label: 'Anthropic', prefixes: ['claude'] },
@@ -208,35 +179,6 @@ function modelBadges(m: any): string[] {
   if (rate > 0) out.push(was > rate ? times(rate) + '（原 ' + times(was) + '）' : times(rate));
   else if (was > rate) out.push('原 ' + times(was));
   return out;
-}
-
-function resetText(iso: string) {
-  if (!iso) return '';
-  const ms = new Date(iso).getTime() - Date.now();
-  if (!Number.isFinite(ms)) return '';
-  if (ms <= 0) return '即将重置';
-  const mins = Math.round(ms / 60000);
-  if (mins < 60) return mins + ' 分钟后重置';
-  const hours = Math.round(mins / 60);
-  if (hours < 48) return hours + ' 小时后重置';
-  return Math.round(hours / 24) + ' 天后重置';
-}
-
-/** 额度余额里的英文单位/周期（如 375.64 credits (monthly 80.63 · long-term 300)）翻成中文；已含中文的保持原样。 */
-function zhBalance(text: any) {
-  const s = String(text || '');
-  if (!s || /[\u4e00-\u9fff]/.test(s)) return s;
-  // 「0 credits left」/「12.5 credits left」→ 积分已用完 / 剩余 12.5 积分
-  const left = s.match(/^([0-9]+(?:\.[0-9]+)?)\s*credits?\s+left$/i);
-  if (left) return Number(left[1]) === 0 ? '积分已用完' : ('剩余 ' + left[1] + ' 积分');
-  return s.replace(/\bcredits?\b/gi, '积分').replace(/\bmonthly\b/gi, '每月').replace(/\blong-term\b/gi, '长期');
-}
-
-/** 套餐名：插件的英文 Free / Free plan → 免费版；其余原样（如「个人免费版」）。 */
-function planLabel(plan: any) {
-  const s = String(plan || '').trim();
-  if (/^free( plan)?$/i.test(s)) return '免费版';
-  return s;
 }
 
 /** 休息里存的 error 往往是「上游 HTTP 429：{json}」，直接显示太吓人；提炼成一句中文，原始信息放悬停 title。 */
@@ -314,6 +256,43 @@ type LoginState = {
 };
 
 export type MagpieSub = 'installed' | 'market';
+
+/**
+ * 账号详情里的一个额度窗口：一行文字（名称 / 用量 / 已用% / 重置时间）+ 一条细进度条。
+ * 见 docs/requirements/261229-yns4r6-magpie-usage-compact.md：旧版把每项拆成两行、token 估算另起一行，
+ * 单账号额度区约 100px；现在 3 个积分窗口共用一行 3 列，token 估算等长名称窗口独占一行。
+ */
+function UsageWindowRow({ view }: { view: UsageWindowView }) {
+  return (
+    <VStack gap={0.5} className="cuckoo-usage-cell" title={view.detailText || undefined}>
+      <HStack gap={1} vAlign="center" wrap="wrap">
+        <Text weight="medium" className="cuckoo-usage-name">{view.name}</Text>
+        {view.amountText ? <Text type="supporting" color="secondary" hasTabularNumbers>{view.amountText}</Text> : null}
+        {view.percentText ? (
+          <Text
+            type="supporting"
+            hasTabularNumbers
+            weight={view.high ? 'semibold' : undefined}
+            className={view.high ? 'cuckoo-usage-pct cuckoo-usage-pct-high' : 'cuckoo-usage-pct'}
+          >
+            {view.percentText}
+          </Text>
+        ) : null}
+        {view.resetText ? <Text type="supporting" color="secondary">{view.resetText}</Text> : null}
+      </HStack>
+      {view.hasMeter ? (
+        <ProgressBar
+          className="cuckoo-usage-meter"
+          label={view.name}
+          isLabelHidden
+          value={view.barValue}
+          max={100}
+          variant={view.tone}
+        />
+      ) : null}
+    </VStack>
+  );
+}
 
 export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   sub: MagpieSub;
@@ -1386,6 +1365,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     const usage = ua && ua.ok ? ua.usage : null;
                     const restEntry = status && status.rests && status.rests[pd.id] ? status.rests[pd.id][a.key] : null;
                     const rest = restEntry && Number(restEntry.until) > Date.now() ? restEntry : null;
+                    const usageMeta = usage ? accountUsageMeta(usage) : '';
+                    const usageGroups = usage ? groupUsageWindows(usage.windows) : [];
                     return (
                       <VStack key={a.key} gap={2} className="cuckoo-provider-detail-account">
                         <HStack gap={2} vAlign="center" wrap="wrap">
@@ -1401,6 +1382,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               <Text type="supporting" color="secondary">{'休息中 · ' + restText(rest.until)}</Text>
                             </HStack>
                           ) : null}
+                          {usageMeta ? <Text type="supporting" color="secondary" title={usageMeta} className="cuckoo-usage-meta">{usageMeta}</Text> : null}
                           {prov.checkin ? (
                             <Button
                               label={cs.tone === 'success' ? '已签到' : '签到'}
@@ -1426,24 +1408,20 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         {ua && !ua.ok ? <Banner status="error" title="用量读取失败" description={ua.error || ''} /> : null}
                         {usage ? (
                           <>
-                            <HStack gap={2} wrap="wrap" vAlign="center">
-                              {usage.until && new Date(usage.until).getFullYear() < 9000 ? <Text type="supporting" color="secondary">{'有效期至 ' + new Date(usage.until).toLocaleDateString()}</Text> : null}
-                              {usage.balance ? <Text type="supporting" color="secondary">{'余额：' + zhBalance(usage.balance)}</Text> : null}
-                            </HStack>
                             {usage.error ? <Banner status="warning" title="用量没有读到" description={usage.error} /> : null}
-                            <Grid columns={3} gap={2}>
-                            {(usage.windows || []).map((w: any, wi: number) => (
-                              <VStack key={wi} gap={1}>
-                                <HStack gap={2} wrap="wrap" vAlign="center">
-                                  <Text weight="medium">{windowName(w.name) || '用量窗口'}</Text>
-                                  <Text type="supporting" color="secondary">{zhBalance(w.display) || (w.limit > 0 ? (w.amount + ' / ' + w.limit + (w.unit ? ' ' + w.unit : '')) : '')}</Text>
-                                  {w.used != null && Number(w.limit) > 0 ? <Text type="supporting" color="secondary">{'已用 ' + Math.round(w.used) + '%'}</Text> : null}
-                                  {w.resetsAt ? <Text type="supporting" color="secondary">{resetText(w.resetsAt)}</Text> : null}
-                                </HStack>
-                                {w.used != null && Number(w.limit) > 0 ? <ProgressBar label={windowName(w.name) || '用量'} isLabelHidden value={Math.min(100, Math.max(0, w.used))} max={100} /> : null}
+                            {usageGroups.length > 0 ? (
+                              <VStack gap={1.5}>
+                                {usageGroups.map((group, gi) => (
+                                  group.kind === 'compact' ? (
+                                    <Grid key={gi} columns={{ minWidth: 150, max: 3 }} gap={2}>
+                                      {group.views.map((view, vi) => <UsageWindowRow key={vi} view={view} />)}
+                                    </Grid>
+                                  ) : (
+                                    <UsageWindowRow key={gi} view={group.view} />
+                                  )
+                                ))}
                               </VStack>
-                            ))}
-                            </Grid>
+                            ) : null}
                           </>
                         ) : null}
                       </VStack>

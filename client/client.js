@@ -68436,6 +68436,20 @@ var cuckoo_default2 = `/*\r
   align-items: center;\r
   gap: var(--spacing-2);\r
   flex-wrap: wrap;\r
+  flex: none;\r
+}\r
+\r
+/* \u5F39\u7A97\u6B63\u6587\u5217\uFF1ADialog \u7684 inner \u5BB9\u5668\u662F flex \u5217 + overflow:hidden\uFF0C\u4F46\u76F4\u63A5\u5B50\u5143\u7D20\r
+   \u9ED8\u8BA4 flex: 0 1 auto + min-height: auto\uFF0C\u5185\u5BB9\u4E00\u591A\u5C31\u628A\u6574\u5217\u6491\u9AD8\u3001\u7ED5\u5F00\u5185\u5C42\u6EDA\u52A8\u3002\r
+   \u8FD9\u91CC\u8BA9\u6B63\u6587\u5217\u81EA\u5DF1\u5403\u6389\u5269\u4F59\u9AD8\u5EA6\u5E76\u5141\u8BB8\u6536\u7F29\uFF0C\u5185\u90E8 .cuckoo-dialog-scroll \u624D\u80FD\u6EDA\u52A8\uFF0C\r
+   DialogHeader \u4E0E\u5E95\u90E8 .cuckoo-dialog-actions \u4FDD\u6301\u56FA\u5B9A\u3002\r
+   \u89C1 docs/requirements/261229-x7k2pd-export-dialog-scroll.md */\r
+.cuckoo-root .cuckoo-dialog-body {\r
+  display: flex;\r
+  flex-direction: column;\r
+  flex: 1 1 auto;\r
+  min-height: 0;\r
+  overflow: hidden;\r
 }\r
 \r
 /* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\r
@@ -68463,11 +68477,12 @@ var cuckoo_default2 = `/*\r
   border-top: var(--border-width) solid var(--color-border);\r
 }\r
 \r
-/* \u4F9B\u5E94\u5546\u8BE6\u60C5\u5F39\u7A97\u5185\u5BB9\u8F83\u957F\uFF1A\u5728 dialog \u7684 max-height \u5185\u81EA\u5DF1\u6EDA\u52A8\uFF0C\u5934\u90E8\u4FDD\u6301\u56FA\u5B9A */\r
+/* \u5BFC\u51FA / \u5BFC\u5165\u7B49\u5F39\u7A97\u5185\u5BB9\u8F83\u957F\uFF1A\u5728 dialog \u7684 max-height \u5185\u81EA\u5DF1\u6EDA\u52A8\uFF0C\u5934\u90E8\u4E0E\u5E95\u90E8\u64CD\u4F5C\u56FA\u5B9A */\r
 .cuckoo-root .cuckoo-dialog-scroll {\r
   flex: 1 1 auto;\r
   min-height: 0;\r
   overflow-y: auto;\r
+  overscroll-behavior: contain;\r
   padding-inline-end: var(--spacing-2);\r
 }\r
 \r
@@ -105020,9 +105035,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     ] }) : null,
     accountTransfer && accountTransfer.kind === "export" ? /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) closeAccountTransfer();
-    }, purpose: "form", width: 660, children: [
+    }, purpose: "form", width: 660, maxHeight: "85dvh", children: [
       /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DialogHeader, { title: "\u5BFC\u51FA\u8D26\u53F7", subtitle: "\u52FE\u9009\u8981\u5BFC\u51FA\u7684 Magpie \u8D26\u53F7\uFF0C\u5BFC\u51FA\u6210\u4E00\u4E2A .json \u6587\u4EF6", onOpenChange: () => closeAccountTransfer() }),
-      /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 4, className: "cuckoo-dialog-body", children: [
         /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 4, className: "cuckoo-dialog-scroll", children: [
           accountTransfer.loading ? /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", children: [
             /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Spinner, { size: "sm", "aria-label": "\u6B63\u5728\u8BFB\u53D6\u8D26\u53F7\u5217\u8868" }),
@@ -105085,7 +105100,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: "\u5168\u9009", variant: "ghost", size: "sm", isDisabled: accountTransfer.loading || accountTransfer.exporting, onClick: () => setAccountTransfer((prev) => ({ ...prev, selected: allExportKeys(prev.providers || []), error: "" })) }),
-          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: "\u6E05\u7A7A", variant: "ghost", size: "sm", isDisabled: accountTransfer.loading || accountTransfer.exporting, onClick: () => setAccountTransfer((prev) => ({ ...prev, selected: [], error: "" })) }),
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: "\u5168\u4E0D\u9009", variant: "ghost", size: "sm", isDisabled: accountTransfer.loading || accountTransfer.exporting, onClick: () => setAccountTransfer((prev) => ({ ...prev, selected: [], error: "" })) }),
           accountTransfer.content ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: "\u518D\u6B21\u4E0B\u8F7D", variant: "secondary", size: "sm", icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: DocumentArrowDownIcon_default, size: "sm" }), onClick: () => {
             const ok = downloadTextFile(accountTransfer.fileName || "cuckoo-magpie-accounts.json", accountTransfer.content || "");
             if (!ok) setAccountTransfer((prev) => ({ ...prev, showText: true, error: "\u6D4F\u89C8\u5668\u672A\u5141\u8BB8\u4E0B\u8F7D\uFF0C\u8BF7\u590D\u5236\u4E0B\u65B9\u5185\u5BB9\u4FDD\u5B58\u4E3A .json \u6587\u4EF6\u3002" }));
@@ -105098,9 +105113,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     ] }) : null,
     accountTransfer && accountTransfer.kind === "import" ? /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) closeAccountTransfer();
-    }, purpose: "form", width: 660, children: [
+    }, purpose: "form", width: 660, maxHeight: "85dvh", children: [
       /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DialogHeader, { title: "\u4ECE\u6587\u4EF6\u5BFC\u5165\u8D26\u53F7", subtitle: "\u5BFC\u5165 dsh-cuckoo \u5BFC\u51FA\u7684 Magpie \u8D26\u53F7\u6587\u4EF6", onOpenChange: () => closeAccountTransfer() }),
-      /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 4, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 4, className: "cuckoo-dialog-body", children: [
         /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 4, className: "cuckoo-dialog-scroll", children: [
           /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
             Banner,

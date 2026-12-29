@@ -69,7 +69,7 @@ updated: 2026-12-29
 | ③ 加载器热重载打断请求 | 通过 | `stream-real-loader.mjs`：旧 host stop → 新 host spawn/load/ready 后重试成功 `text=hello from A`；`handoff-real-service.mjs`：旧一代 refresh 转交当前一代，providers=`acme,beta`。 |
 | ④ 账号胶囊（数值/悬停/卡片/Escape/点外部/不裁剪） | 通过 | `ui-headless.mjs` 9/9：pill innerText 为账号名+数值（无窗口名/正常）；tooltip parent=BODY、rect y=617 在胶囊 y=671 上方、可见；卡片 parent=BODY、progress=100、rect 在 1280×800 内；Escape 关闭且焦点回胶囊；点外部关闭。 |
 | ⑤ 账号导出/导入（勾选/下载/预览/确认/追加/幂等） | 通过 | `ui-magpie-view.mjs` 15/15 + `export-real-e2e.mjs` 12/12：取消勾选后请求 keys=`[acme]`；下载 blob 文件名正确；导出内容不含未选账号凭据；预览 imported=1/existing=1 不写盘；确认备份 1 份、已有令牌保留；二次导入 imported=0、不再备份。 |
-| ⑥ 账号详情额度紧凑化 | 通过 | `ui-magpie-view.mjs`：8 个 `.cuckoo-usage-cell`，grid 3 列 `249.656px 249.672px 249.672px`，格子高 26.14px，进度条高 4px。 |
+| ⑥ 账号详情额度紧凑化 | 通过 | `ui-magpie-view.mjs`：详情弹窗默认折叠用量（账号行前 2 个 `.cuckoo-detail-ring` 进度环、0 个明细格）；点「显示用量」展开后 8 个 `.cuckoo-usage-cell`，grid 3 列 `254.656px 254.672px 254.672px`，格子高 26.14px，进度条高 4px；高级设置页签只在插件声明 `auth.options` 时出现（mock provider 无 options，故只断言账号/模型页签）。 |
 | ⑦ 热重载期间安装插件后 provider 刷新交接 | 通过 | `handoff-real-service.mjs`：providers=`acme,beta`，installed 两项。 |
 | 429/402/5xx/上下文超限/首包前断流 | 通过 | `http-status-e2e.mjs` 5/5、`prehead-e2e.mjs` 2/2。 |
 | 真实已安装插件只读加载 | 通过 | `real-plugins-readonly.mjs` 16/16：4 个包加载成功，11 个 provider，未登录 models 安全返回，日志无凭据。 |
@@ -90,3 +90,4 @@ updated: 2026-12-29
 - 真实上游 SSE 断流/空响应用本地 HTTP server 模拟；真实厂商网关的措辞/分片边界仍以线上日志为准。
 - 无头 Chrome 验收用 `client/client.js` + 本地 mock 路由，不覆盖宿主真实模块加载器的 `require("react")` 共享实例与宿主侧栏集成；已在 harness 中以 `__ModuleLoader__` + `entry.apply` 模拟 slot 注册。
 - 验收脚本 `scripts/acceptance/*.mjs` 依赖本机 Chrome/Edge 做 UI 两项；无浏览器时会自动跳过并提示（CI 可设 `CHROME_PATH`）。
+- 2026-12-29 合并 `261229-d3t4il`（服务商详情页签与用量折叠）后，`ui-magpie-view.mjs` 的详情断言已适配新交互：默认折叠态只断言进度环与「显示用量」入口，点击展开后再断言 8 个额度格/3 列/4px 细条（16/16 通过）。合并后其余验收脚本（6 个 node 脚本 + `ui-headless.mjs` 9/9）也全部通过。

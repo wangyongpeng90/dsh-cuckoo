@@ -19,3 +19,4 @@
 | 261229-af8500 | Magpie 插件账号导入优化 | active | feat/261229-af8500-magpie-account-import |
 | 261229-csc6t7 | 重新规划 Magpie 账号轮询 | draft | feat/261229-csc6t7-magpie-account-rotation |
 | 261229-zb9nii | Magpie 稳定性加固、用量分桶修正与图片输入能力修复 | done | feat/261223-t1gvqs-magpie-plugin-updates |
+| 261229-3gi4ls | 修复「检查更新」能查到新版本、点「立即更新」却无法更新（源码链接安装 / 热重载构建版本过期） | active | fix/261229-3gi4ls-update-apply-fix |

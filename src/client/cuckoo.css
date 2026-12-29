@@ -404,33 +404,6 @@
   padding-inline-end: var(--spacing-2);
 }
 
-/* 账号额度窗口紧凑化（见 docs/requirements/261229-yns4r6-magpie-usage-compact.md）：
-   每个窗口「一行文字 + 一条细进度条」，3 个积分窗口并排，token 估算等长名称独占一行。
-   进度条高度只在这个区域收细（4px），不改全局 ProgressBar 主题。 */
-.cuckoo-root .cuckoo-usage-cell {
-  min-width: 0;
-}
-
-/* 窗口名允许在极窄宽度下折行，不撑破网格列。 */
-.cuckoo-root .cuckoo-usage-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.cuckoo-root .cuckoo-usage-meter .astryx-progress-bar-track {
-  height: var(--spacing-1);
-}
-
-.cuckoo-root .cuckoo-usage-pct {
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-/* 已用 ≥ 90% 或已用完：百分比文字转警示色并加重（ProgressBar 同步转 warning）；文案本身已写明「已用完/已用 N%」，颜色不是唯一信号。 */
-.cuckoo-root .cuckoo-usage-pct-high {
-  color: var(--color-text-warning);
-}
-
 /* 订阅市场卡片：等高、简介可伸展，操作按钮贴底；整张卡片可点开详情 */
 .cuckoo-root .cuckoo-market-card {
   height: 100%;
@@ -563,56 +536,231 @@
   border-bottom: var(--border-width) solid var(--color-border);
 }
 
+/* 见 261229-co9vms。只由折叠逻辑恢复首个可见账号，避免浏览器再次补偿滚动位置。 */
+.cuckoo-root #cuckoo-detail-panel-accounts {
+  overflow-anchor: none;
+}
 .cuckoo-root .cuckoo-detail-account-row {
   width: 100%;
   min-width: 0;
+  container: cuckoo-account / inline-size;
+  font-variant-numeric: tabular-nums;
 }
-
 .cuckoo-root .cuckoo-detail-account-line {
-  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) fit-content(33%);
 }
-
-.cuckoo-root .cuckoo-detail-identity {
-  flex: 1 1 12rem;
-  min-width: 0;
+.cuckoo-root .cuckoo-detail-account-line:not(:has(.cuckoo-detail-checkin)) {
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
 }
-
-.cuckoo-root .cuckoo-detail-who {
-  min-width: 0;
-}
-
-.cuckoo-root .cuckoo-detail-meta {
+.cuckoo-root .cuckoo-detail-identity,
+.cuckoo-root .cuckoo-detail-checkin,
+.cuckoo-root .cuckoo-detail-meta,
+.cuckoo-root .cuckoo-detail-tip-name,
+.cuckoo-root .cuckoo-detail-row-actions {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.cuckoo-root .cuckoo-detail-tip-value {
+  text-align: end;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.cuckoo-root .cuckoo-detail-plan {
+  background: var(--color-background-muted);
+  border-radius: var(--radius-inner);
+  padding: var(--spacing-0-5) var(--spacing-1-5);
+  max-width: 45%;
+  flex: none;
+}
+.cuckoo-root .cuckoo-detail-checkin > svg {
+  color: var(--color-icon-success);
+}
+@container cuckoo-account (max-width: 38rem) {
+  .cuckoo-root .cuckoo-detail-account-line {
+    grid-template-columns: minmax(0, 1fr) fit-content(42%);
+  }
+  .cuckoo-root .cuckoo-detail-checkin {
+    grid-area: 2 / 1;
+    padding-inline-start: var(--spacing-8);
+    flex-wrap: wrap;
+  }
+  .cuckoo-root .cuckoo-detail-row-actions {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
 
-/* 折叠态进度环：只表示主窗口用量比例/告警（高用量转警示色），账号状态由旁边 StatusDot + 文字表达。 */
+.cuckoo-root .cuckoo-detail-ring-ok {
+  --signal: var(--color-text-teal);
+  --tint: var(--color-border-teal);
+}
+.cuckoo-root .cuckoo-detail-ring-resting {
+  --signal: var(--color-text-orange);
+  --tint: var(--color-border-orange);
+}
+.cuckoo-root .cuckoo-detail-ring-error {
+  --signal: var(--color-text-purple);
+  --tint: color-mix(in srgb, var(--color-border-purple) 55%, var(--color-border-blue));
+}
+.cuckoo-root .cuckoo-detail-ring-banned {
+  --signal: var(--color-text-red);
+  --tint: var(--color-border-red);
+}
 .cuckoo-root .cuckoo-detail-ring {
   flex: none;
-  width: var(--spacing-5);
-  height: var(--spacing-5);
-  border-radius: var(--radius-full);
-  color: var(--color-text-accent);
+  width: var(--spacing-6);
+  height: var(--spacing-6);
   cursor: help;
+  border-radius: 50%;
+  color: color-mix(in srgb, var(--tint, var(--color-border-emphasized)) 73%, var(--signal, var(--color-text-secondary)));
+}
+.cuckoo-root .cuckoo-detail-ring:hover,
+.cuckoo-root .cuckoo-detail-ring:focus-visible {
+  color: var(--signal, var(--color-text-secondary));
+  outline: var(--border-width) solid var(--color-border-emphasized);
 }
 
-.cuckoo-root .cuckoo-detail-ring-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+/* 汇总读数与其他窗口分开排，窄弹窗让所有窗口进入同一网格。 */
+.cuckoo-root .cuckoo-quota {
+  container-type: inline-size;
+  container-name: cuckoo-quota;
 }
-
-.cuckoo-root .cuckoo-detail-ring-high {
-  color: var(--color-text-warning);
+.cuckoo-root .cuckoo-quota-strip {
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--color-background-blue) 24%, var(--color-background-surface)),
+    color-mix(in srgb, var(--color-background-body) 52%, var(--color-background-surface)) 40%
+  );
+  border-radius: var(--radius-element);
+  padding: var(--spacing-3) var(--spacing-4);
 }
-
-.cuckoo-root .cuckoo-detail-ring-empty {
+.cuckoo-root .cuckoo-usage-cell {
+  color: var(--color-text-accent);
+  min-width: 0;
+  cursor: help;
+  border-radius: var(--radius-inner);
+  overflow-wrap: anywhere;
+}
+.cuckoo-root .cuckoo-usage-cell.cuckoo-quota-warn {
+  color: color-mix(in srgb, var(--color-text-orange) 80%, var(--color-text-primary));
+}
+.cuckoo-root .cuckoo-usage-cell:focus-visible {
+  outline: var(--border-width) solid var(--focus-outline-color);
+  outline-offset: var(--spacing-1);
+}
+.cuckoo-root .cuckoo-quota-main {
+  flex: 0 0 26%;
+  padding-inline-end: var(--spacing-2);
+  box-sizing: border-box;
+}
+.cuckoo-root .cuckoo-quota-strip:not(:has(.cuckoo-quota-parts)) .cuckoo-quota-main {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+}
+.cuckoo-root .cuckoo-quota-main > svg,
+.cuckoo-root .cuckoo-quota-reset {
+  flex: none;
+}
+.cuckoo-root .cuckoo-quota-primary,
+.cuckoo-root .cuckoo-quota-reading {
+  min-width: 0;
+}
+.cuckoo-root .cuckoo-quota-reading {
+  align-items: baseline;
+}
+.cuckoo-root .cuckoo-quota-reading > :first-child {
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+.cuckoo-root .cuckoo-quota-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  flex: 1;
+  min-width: 0;
+  column-gap: var(--spacing-5);
+  row-gap: var(--spacing-4);
+}
+.cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {
+  border-inline-start: var(--border-width) solid var(--color-border);
+  padding-inline-start: var(--spacing-5);
+}
+.cuckoo-root .cuckoo-quota-label > :nth-child(2) {
+  white-space: nowrap;
+}
+.cuckoo-root .cuckoo-quota-reset {
   color: var(--color-text-secondary);
 }
-
-.cuckoo-root .cuckoo-detail-tip-name {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.cuckoo-root .cuckoo-quota-part .astryx-progress-bar-track {
+  height: var(--spacing-1-5);
+  background: color-mix(in srgb, var(--color-border-emphasized) 68%, transparent);
+  border-radius: var(--radius-none);
+  mask: linear-gradient(to right, currentColor 80%, transparent 80%) 0 0 / 5% 100%;
+}
+.cuckoo-root .cuckoo-quota-part .astryx-progress-bar-fill {
+  border-radius: var(--radius-none);
+  background: linear-gradient(
+    to right,
+    var(--color-text-accent),
+    color-mix(in srgb, var(--color-border-blue) 48%, var(--color-text-accent))
+  );
+}
+.cuckoo-root .cuckoo-quota-part.cuckoo-quota-warn .astryx-progress-bar-fill {
+  background: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));
+}
+.cuckoo-root .cuckoo-quota-main.cuckoo-quota-warn > svg circle {
+  color: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));
+}
+.cuckoo-root .cuckoo-quota-part .astryx-progress-bar {
+  margin-block-start: var(--spacing-0-5);
+}
+.cuckoo-root .cuckoo-quota-part {
+  justify-content: space-between;
+}
+@container cuckoo-quota (max-width: 44rem) {
+  .cuckoo-root .cuckoo-quota-strip {
+    padding: var(--spacing-3);
+  }
+  .cuckoo-root .cuckoo-quota-main {
+    flex-basis: 30%;
+  }
+  .cuckoo-root .cuckoo-quota-parts {
+    column-gap: var(--spacing-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  }
+  .cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {
+    padding-inline-start: var(--spacing-3);
+  }
+}
+@container cuckoo-quota (max-width: 40rem) {
+  .cuckoo-root .cuckoo-quota-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-4);
+    row-gap: var(--spacing-4);
+    align-items: center;
+  }
+  .cuckoo-root .cuckoo-quota-parts,
+  .cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {
+    display: contents;
+    border: none;
+    padding: 0;
+  }
+  .cuckoo-root .cuckoo-quota-main {
+    gap: var(--spacing-1-5);
+    padding: 0;
+  }
+  .cuckoo-root .cuckoo-quota-main > svg {
+    width: var(--spacing-10);
+    height: var(--spacing-10);
+  }
+  .cuckoo-root .cuckoo-quota-main .cuckoo-quota-reading > :first-child {
+    font-size: var(--font-size-lg);
+  }
+}
+@container cuckoo-quota (max-width: 20rem) {
+  .cuckoo-root .cuckoo-quota-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* 模型页工具栏吸顶：模型很多时全选/测试入口仍可见；窄屏取消吸顶避免挤占高度。 */
@@ -656,6 +804,10 @@
   background: transparent;
 }
 
+.cuckoo-root .cuckoo-detail-model-toggle[aria-pressed="false"] {
+  color: var(--color-text-primary);
+}
+
 .cuckoo-root .cuckoo-detail-model-toggle:hover {
   background: transparent;
 }
@@ -667,7 +819,7 @@
   min-width: 0;
 }
 
-.cuckoo-root .cuckoo-detail-model-toggle > span > span > span:first-child {
+.cuckoo-root .cuckoo-detail-model-text > * {
   width: 100%;
   min-width: 0;
 }
@@ -677,23 +829,25 @@
   min-width: 0;
 }
 
-/* 测试 / 设置按钮：平时弱化，悬停、聚焦或测试中恢复；无悬停设备始终可见。 */
+.cuckoo-root .cuckoo-detail-free {
+  color: var(--color-on-success);
+  background: var(--color-success);
+  border-radius: var(--radius-inner);
+  padding-inline: var(--spacing-1-5);
+  white-space: nowrap;
+}
 .cuckoo-root .cuckoo-detail-model-actions {
-  flex: none;
   color: var(--color-text-secondary);
-  opacity: 0.62;
-  transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
+  flex: none;
 }
-
-.cuckoo-root .cuckoo-detail-model-cell:hover .cuckoo-detail-model-actions,
-.cuckoo-root .cuckoo-detail-model-cell:focus-within .cuckoo-detail-model-actions,
-.cuckoo-root .cuckoo-detail-model-cell-busy .cuckoo-detail-model-actions {
-  opacity: 1;
-}
-
-@media (hover: none) {
+/* 见 261229-co9vms。保留占位和 Tab 顺序，鼠标点击留下的普通焦点不应使按钮常驻。 */
+@media (hover: hover) and (pointer: fine) {
   .cuckoo-root .cuckoo-detail-model-actions {
-    opacity: 1;
+    transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
+  }
+  .cuckoo-root .cuckoo-detail-model-cell:not(:hover):not(:has(:focus-visible)) .cuckoo-detail-model-actions {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
@@ -704,6 +858,14 @@
 }
 
 @media (max-width: 32rem) {
+  .cuckoo-root .cuckoo-detail-tabbar [role='tab'] svg,
+  .cuckoo-root .cuckoo-detail-tabbar > button svg {
+    display: none;
+  }
+  .cuckoo-root .cuckoo-detail-tabbar [role='tab'],
+  .cuckoo-root .cuckoo-detail-tabbar > button {
+    padding-inline: var(--spacing-1);
+  }
   .cuckoo-root .cuckoo-detail-models-toolbar {
     position: static;
   }

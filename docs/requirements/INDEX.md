@@ -39,3 +39,4 @@
 | 261229-8xuk08 | Magpie 原型的各项用量共用账号小圆环 | active | docs/261229-8xuk08-magpie-mini-rings |
 | 261229-l5ga6r | Magpie 详情原型按需显示模型操作与突出免费标记 | active | docs/261229-l5ga6r-magpie-model-hover |
 | 261229-r9zs8h | Magpie 详情原型突出汇总额度与分项读数 | active | docs/261229-r9zs8h-magpie-quota-layout |
+| 261229-co9vms | 服务商详情对齐交互原型，按路由展示账号、分层展示额度和模型操作 | active | feat/261229-co9vms-magpie-detail-ui |

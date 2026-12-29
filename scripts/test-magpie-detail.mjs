@@ -95,7 +95,7 @@ const NOW = Date.parse('2026-12-29T08:00:00.000Z');
   assert.equal(windowPercent(null), null);
 }
 
-// 4. 进度环摘要：主窗口按 pickMainWindow 通用规则，不累加不同窗口；无读数 vs 0%
+// 4. 进度环摘要：优先选已有汇总窗口，回退到 pickMainWindow，不累加不同窗口；无读数 vs 0%
 {
   // 0% 用量：有读数，环不画但文字是「已用 0%」，不是「暂无用量」
   const zero = usageRingSummary({ windows: [{ name: 'Credits', used: 0, limit: 100, display: '0 / 100' }] });
@@ -110,7 +110,7 @@ const NOW = Date.parse('2026-12-29T08:00:00.000Z');
   assert.equal(noRead.progress, 0);
   assert.equal(noRead.text, '208.33/475', '无比例时回退到主窗口金额');
   assert.equal(ringAriaLabel('acct', accountStateOf({ ua: { ok: true, usage: { windows: [] } }, now: NOW }), noRead).includes('0%'), false);
-  // 通用主窗口规则：aside/credits 不参与限额；已用比例最高者优先；不把 4 个窗口相加
+  // 展示用汇总与路由的阻塞窗口分开，读已有汇总，不把不同额度相加。
   const usage = {
     windows: [
       { name: 'Credits', used: 100, limit: 100, display: '100 / 100' },
@@ -120,17 +120,17 @@ const NOW = Date.parse('2026-12-29T08:00:00.000Z');
     ],
   };
   const ring = usageRingSummary(usage);
-  assert.equal(ring.percent, 100, '主窗口为已用 100% 的 Credits，不是相加');
-  assert.equal(ring.progress, 100);
-  assert.equal(ring.text, '已用完');
-  assert.equal(ring.high, true);
-  assert.equal(ring.mainName, '积分');
-  assert.equal(ring.mainAmount, '100/100');
-  // 告警阈值：89% 不告警，90% 告警
+  assert.equal(ring.percent, 43.86);
+  assert.equal(ring.progress, 43.86);
+  assert.equal(ring.text, '已用 44%');
+  assert.equal(ring.high, false);
+  assert.equal(ring.mainName, '总积分');
+  assert.equal(ring.mainAmount, '208.33/475');
+  assert.equal(usageRingSummary({ windows: usage.windows.slice(0, 2) }).main, usage.windows[0]);
   assert.equal(usageRingSummary({ windows: [{ name: 'Credits', used: 89, limit: 100 }] }).high, false);
   assert.equal(usageRingSummary({ windows: [{ name: 'Credits', used: 90, limit: 100 }] }).high, true);
   assert.equal(usageRingSummary({ windows: [{ name: 'Credits', used: 90, limit: 100 }] }).text, '已用 90%');
-  assert.equal(usageRingSummary({ windows: [{ name: 'Credits', used: 99.6, limit: 100 }] }).text, '已用完');
+  assert.equal(usageRingSummary({ windows: [{ name: 'Credits', used: 99.6, limit: 100 }] }).text, '已用 99%');
   // 主窗口没有可换算比例（余额型钱包）时，退回已用比例最高的可读窗口，不让环变空
   const wallet = usageRingSummary({ windows: [
     { name: 'Wallet', balance: 12.5, balanceText: '12.5 credits', limit: 0 },

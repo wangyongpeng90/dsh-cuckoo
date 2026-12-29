@@ -4,13 +4,13 @@
  *  - 页签定义与用量折叠偏好的 localStorage 读写（不可用时兜底）；
  *  - 账号状态映射：只依据真实存在的字段（status.rests / usage.error / ua.ok / ua 缺失），
  *    不凭错误文本猜「封禁」，也不假设后端有统一的封禁字段；
- *  - 折叠态账号行前的进度环摘要：主窗口用通用规则 pickMainWindow（lib/magpie/badge-quota.js）选出，
+ *  - 折叠态账号行前的进度环摘要：优先使用插件返回的汇总窗口，其次使用 pickMainWindow，
  *    不按插件/窗口名写死，不自行累加不同窗口；无读数（used 缺失）与 0% 用量区分；
  *  - 模型筛选 / 只选可用、插件选项文案回退、页签计数。
  */
 
 import { pickMainWindow } from '../../lib/magpie/badge-quota.js';
-import { usageWindowView, windowName, zhBalance } from './magpieUsage.ts';
+import { resetText, USAGE_WARN_PCT, windowName, zhBalance } from './magpieUsage.ts';
 
 export type DetailTab = 'accounts' | 'models' | 'advanced';
 
@@ -48,6 +48,7 @@ export function writeHideUsage(hide: boolean, storage?: Pick<Storage, 'setItem'>
 
 /**
  * 账号在详情里的状态。后端没有统一的「封禁」字段：
+ *  - banned：只有明确的布尔标记才展示，不能从错误文案推断；
  *  - resting：status.rests[provider][account] 里 until 尚未过期（429/402 后休息）；
  *  - error：该账号用量请求失败（ua.ok === false）或 usage.error 非空；
  *  - pending：首次加载中、还没拿到该账号的用量结果；
@@ -55,7 +56,7 @@ export function writeHideUsage(hide: boolean, storage?: Pick<Storage, 'setItem'>
  *  - ok：拿到用量且无错误。
  * 注意：不按 error 文案推断封禁；插件若把封禁体现在 usage.error 里，只按「数据获取失败」展示原文。
  */
-export type AccountState = 'ok' | 'resting' | 'error' | 'pending' | 'unknown';
+export type AccountState = 'banned' | 'ok' | 'resting' | 'error' | 'pending' | 'unknown';
 
 export interface AccountStateView {
   state: AccountState;
@@ -67,7 +68,8 @@ export interface AccountStateView {
 }
 
 export function accountStateOf(input: {
-  rest?: { until?: number | string } | null;
+  banned?: boolean;
+  rest?: { until?: number | string; status?: number } | null;
   loading?: boolean;
   /** 账号用量结果：{ ok: true, usage } | { ok: false, error } | null（还没返回）。 */
   ua?: any;
@@ -79,7 +81,8 @@ export function accountStateOf(input: {
   const resting = !!(rest && Number(rest.until) > now);
   const ua = input.ua || null;
   const usage = input.usage || (ua && ua.ok ? ua.usage : null) || null;
-  if (resting) return { state: 'resting', label: '休息中', tone: 'warning', hasData: !!usage };
+  if (input.banned) return { state: 'banned', label: '封禁', tone: 'error', hasData: !!usage };
+  if (resting) return { state: 'resting', label: Number(rest?.status) === 429 ? '限流' : '休息中', tone: 'warning', hasData: !!usage };
   if (ua && ua.ok === false) return { state: 'error', label: '数据获取失败', tone: 'error', hasData: false };
   if (usage && usage.error) return { state: 'error', label: '数据获取失败', tone: 'error', hasData: true };
   if (usage && usage.notRead === true) return { state: 'unknown', label: '未读取用量', tone: 'neutral', hasData: true };
@@ -100,7 +103,7 @@ export interface UsageRingSummary {
   progress: number;
   /** 摘要文案：如「已用 43%」「已用完」「已用 0%」；无比例时回退到主窗口金额或「暂无用量」。 */
   text: string;
-  /** 主窗口（pickMainWindow 的通用规则选出）；没有窗口时为 null。 */
+  /** 主窗口（可核对的汇总窗口或通用主窗口）；没有窗口时为 null。 */
   main: any | null;
   mainName: string;
   /** 主窗口数值文案（display 或 amount/limit / 余额回退）。 */
@@ -120,7 +123,7 @@ export function windowPercent(w: any): number | null {
   }
   const limit = Number(w.limit);
   const rawAmount = w.amount;
-  if (limit > 0 && rawAmount !== null && rawAmount !== undefined && rawAmount !== '') {
+  if (Number.isFinite(limit) && limit > 0 && rawAmount !== null && rawAmount !== undefined && rawAmount !== '') {
     const amount = Number(rawAmount);
     if (Number.isFinite(amount)) return clamp((amount / limit) * 100);
   }
@@ -140,8 +143,11 @@ export function mainWindowAmountText(main: any): string {
   const limit = Number(main.limit) || 0;
   const unit = main.unit ? ' ' + main.unit : '';
   if (limit > 0) {
-    const amount = main.amount != null ? main.amount : (main.balance != null ? main.balance : main.used);
-    if (amount != null) return zhBalance(String(amount) + ' / ' + String(limit) + unit);
+    // used 是百分比，不能填在已用数量的位置。归一化会把缺失的 amount 写成 0。
+    const amount = main.amount;
+    if (amount != null && amount !== '' && !(Number(amount) === 0 && Number(main.used) > 0)) {
+      return zhBalance(String(amount) + ' / ' + String(limit) + unit);
+    }
   }
   const balanceText = String(main.balanceText || '').trim();
   if (balanceText) return zhBalance(balanceText);
@@ -149,11 +155,30 @@ export function mainWindowAmountText(main: any): string {
   return '';
 }
 
-/**
- * 折叠态进度环的摘要：只取一个主窗口（不累加不同窗口）。
- * 主窗口按 pickMainWindow 的通用规则（aside/credits 不参与限额；余额型优先、已用比例最高优先）；
- * 若主窗口没有可换算的已用比例（例如钱包余额窗口），退回已用比例最高的可读窗口，让环仍能反映额度。
- */
+// 见 261229-co9vms。插件没有统一的汇总标记。只用同单位分项的上限校验已有汇总窗口，
+// 不合成新的额度或比例，也不把窗口名当作协议。匹配不唯一时仍按通用主窗口规则选择。
+function reportedSummary(wins: any[]) {
+  const candidates = wins.filter((w) => {
+    if (!(w.limit > 0) || windowPercent(w) == null) return false;
+    const parts = wins.filter((p) => p !== w && (p.unit || '') === (w.unit || '')
+      && p.limit > 0 && p.limit < w.limit && p.aside !== true && p.credits !== true);
+    if (parts.length < 2) return false;
+    const matches = (key: string) => Math.abs(parts.reduce((sum, p) => sum + Number(p[key]), 0) - Number(w[key])) < 0.000001;
+    return matches('limit') && (w.aside === true || w.credits === true || matches('amount'));
+  });
+  return candidates.length === 1 ? candidates[0] : null;
+}
+
+// 接近阈值时不能因四舍五入把仍有余额的窗口标为已用完。
+export function quotaPercentLabel(p: number) {
+  if (p > 0 && p < 1) return '<1%';
+  return (p >= 100 ? 100 : Math.min(99, Math.round(p))) + '%';
+}
+
+function percentDescription(percent: number | null) {
+  return percent == null ? '' : percent >= 100 ? '已用完' : '已用 ' + quotaPercentLabel(percent);
+}
+
 export function usageRingSummary(usage: any): UsageRingSummary {
   const empty: UsageRingSummary = { percent: null, progress: 0, text: '暂无用量', main: null, mainName: '', mainAmount: '', high: false };
   if (!usage || typeof usage !== 'object') return empty;
@@ -164,7 +189,7 @@ export function usageRingSummary(usage: any): UsageRingSummary {
     if (balance) return { ...empty, text: balance, mainAmount: balance };
     return empty;
   }
-  let main: any = pickMainWindow(usage) || wins[0];
+  let main: any = reportedSummary(wins) || pickMainWindow(usage) || wins[0];
   let percent = windowPercent(main);
   if (percent == null) {
     let best: any = null;
@@ -176,15 +201,14 @@ export function usageRingSummary(usage: any): UsageRingSummary {
     if (best) { main = best; percent = bestPct; }
   }
   const mainAmount = mainWindowAmountText(main);
-  const rounded = percent == null ? null : Math.round(percent);
-  const text = rounded == null ? (mainAmount || '暂无用量') : (rounded >= 100 ? '已用完' : '已用 ' + rounded + '%');
-  const high = percent != null && percent >= 90;
+  const text = percentDescription(percent) || mainAmount || '暂无用量';
+  const high = percent != null && percent >= USAGE_WARN_PCT;
   return {
     percent,
     progress: percent == null ? 0 : Math.min(100, Math.max(0, percent)),
     text,
     main,
-    mainName: windowName(String(main.name || '')),
+    mainName: windowName(String(main.name || '')) || '用量窗口',
     mainAmount,
     high,
   };
@@ -196,20 +220,44 @@ export interface TipWindowRowView {
   name: string;
   detail: string;
   high: boolean;
+  percent: number | null;
+  amount: string;
+  limit: string;
+  reset: string;
+  remaining: string;
+  source: any;
 }
 
+/** 大数只缩写展示值，悬停时完整保留插件的 display 和原始读数。 */
+function compactNumber(v: number) {
+  if (v > 0 && v < 0.01) return '<0.01';
+  const scale = v >= 1e9 ? 1e9 : v >= 1e6 ? 1e6 : v >= 1e5 ? 1e3 : 1;
+  const unit = scale === 1e9 ? 'B' : scale === 1e6 ? 'M' : scale === 1e3 ? 'K' : '';
+  return String(Number((v / scale).toFixed(2))) + unit;
+}
+
+// 收起气泡与展开读数共用同一份数据，避免无比例的余额型窗口被读成 0%。
 export function tipWindowRows(usage: any, now: number = Date.now()): TipWindowRowView[] {
-  const wins = usageWindowsOf(usage);
-  return wins.map((w, i) => {
-    const view = usageWindowView(w, now);
-    let detail = view.detailText;
-    if (!detail) {
-      const balanceText = String(w.balanceText || '').trim();
-      const unit = w.unit ? ' ' + w.unit : '';
-      const fallback = balanceText || (w.balance != null ? String(w.balance) + unit : '');
-      detail = zhBalance(fallback) || '—';
-    }
-    return { key: String(w.name || 'window') + '#' + i, name: view.name, detail, high: view.high };
+  return usageWindowsOf(usage).map((w, i) => {
+    const name = windowName(w.name) || '用量窗口';
+    const percent = windowPercent(w);
+    const text = mainWindowAmountText(w);
+    const seconds = Number(w.resetSecs);
+    const reset = resetText(w.resetsAt, now) || (seconds > 0 ? resetText(now + seconds * 1000, now) : '');
+    const detail = [text.replace(/\s*\/\s*/g, '/'), percentDescription(percent), reset].filter(Boolean).join(' · ') || '—';
+    const hasPair = Number(w.limit) > 0 && w.amount != null && w.amount !== '' && Number.isFinite(Number(w.amount))
+      && !(Number(w.amount) === 0 && Number(w.used) > 0);
+    const unit = zhBalance(w.unit ? ' ' + w.unit : '');
+    const remaining = hasPair ? '剩余 ' + compactNumber(Math.max(0, w.limit - w.amount)) + unit : '';
+    // display 可能包含估算符号、货币单位和非数字说明，不随意删改。
+    const pair = text.match(/^([^/]*\d[^/]*)\/([^/]*\d[^/]*)$/);
+    const numeric = !w.display && hasPair;
+    const amount = numeric ? compactNumber(Number(w.amount)) : pair ? pair[1].trim() : text;
+    const limit = numeric ? compactNumber(Number(w.limit)) + unit : pair ? pair[2].trim() : '';
+    return {
+      key: name + '#' + i, name, detail, percent, amount, limit, reset, remaining,
+      high: percent != null && percent >= USAGE_WARN_PCT, source: w,
+    };
   });
 }
 

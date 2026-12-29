@@ -10,7 +10,7 @@
  */
 
 import { pickMainWindow } from '../../lib/magpie/badge-quota.js';
-import { resetText, USAGE_WARN_PCT, windowName, zhBalance } from './magpieUsage.ts';
+import { USAGE_WARN_PCT, windowName, zhBalance } from './magpieUsage.ts';
 
 export type DetailTab = 'accounts' | 'models' | 'advanced';
 
@@ -249,23 +249,37 @@ function windowResetAt(w: any, snapshotAt: number): number | null {
   return seconds > 0 && Number.isFinite(new Date(at).getTime()) ? at : null;
 }
 
-/** 列表取最近一次仍在未来的额度重置。多个窗口同一时刻重置时，提示里列全名称。 */
-export function nextUsageReset(rows: TipWindowRowView[], now = Date.now()) {
-  let at = Infinity;
-  for (const row of rows) {
-    if (row.resetAt != null && row.resetAt > now && row.resetAt < at) at = row.resetAt;
+// 见 261229-c72akp。账号列表和展开明细使用同一份短倒计时。分钟向上取整，
+// 避免重置前出现 0 分钟。超过一天按最接近的整天展示，准确时间见悬停明细。
+function resetCountdown(ms: number) {
+  const minutes = Math.ceil(ms / 60_000);
+  if (minutes < 60) return minutes + ' 分钟';
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return hours + ' 小时';
+  return Math.round(minutes / 1440) + ' 天';
+}
+
+/** 不改窗口本来的顺序。行内合并相同的短文案，提示按实际重置日期分组。 */
+export function usageResetSchedule(rows: TipWindowRowView[], now = Date.now()) {
+  const byTime = new Map<number, Set<string>>();
+  for (const { name, resetAt } of rows) {
+    if (resetAt == null || resetAt <= now) continue;
+    const names = byTime.get(resetAt) ?? new Set<string>();
+    names.add(name);
+    byTime.set(resetAt, names);
   }
-  if (!Number.isFinite(at)) return null;
-  const date = new Date(at);
+  if (!byTime.size) return null;
   const pad = (n: number) => String(n).padStart(2, '0');
-  const short = pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
-  const full = date.getFullYear() + '-' + short;
-  const names = [...new Set(rows.filter((row) => row.resetAt === at).map((row) => row.name))];
-  return {
-    at,
-    label: date.getFullYear() === new Date(now).getFullYear() ? short : full,
-    title: names.join('、') + ' · ' + full + ' 重置（本地时间）',
-  };
+  const groups = [...byTime.entries()].sort(([a], [b]) => a - b).map(([at, names]) => {
+    const date = new Date(at);
+    const stamp = [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-')
+      + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+    return { at, stamp, names: [...names].join('、'), duration: resetCountdown(at - now) };
+  });
+  const labels = [...new Set(groups.map((g) => g.duration))];
+  // 三组以内全部展示，更多时保留前两组，并明确剩余数量，避免挤掉账号操作。
+  const label = labels.length <= 3 ? labels.join(' / ') : labels.slice(0, 2).join(' / ') + ' +' + (labels.length - 2);
+  return { at: groups[0].at, label, groups };
 }
 
 // 收起气泡与展开读数共用同一份数据，避免无比例的余额型窗口被读成 0%。
@@ -275,7 +289,7 @@ export function tipWindowRows(usage: any, now: number = Date.now(), snapshotAt =
     const percent = windowPercent(w);
     const text = mainWindowAmountText(w);
     const resetAt = windowResetAt(w, snapshotAt);
-    const reset = resetAt == null ? '' : resetText(resetAt, now);
+    const reset = resetAt != null && resetAt > now ? resetCountdown(resetAt - now) + '后重置' : '';
     const detail = [text.replace(/\s*\/\s*/g, '/'), percentDescription(percent), reset].filter(Boolean).join(' · ') || '—';
     const hasPair = Number(w.limit) > 0 && w.amount != null && w.amount !== '' && Number.isFinite(Number(w.amount))
       && !(Number(w.amount) === 0 && Number(w.used) > 0);

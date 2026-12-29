@@ -585,17 +585,23 @@
 .cuckoo-root .cuckoo-detail-account-line:not(:has(.cuckoo-detail-checkin)) {
   grid-template-columns: minmax(0, 1fr) fit-content(50%);
 }
-/* 见 261229-2hr6wy。只有服务商返回有效日期时才保留日期列。 */
+/* 见 261229-c72akp。最多三组简短倒计时，精确的重置时间通过悬停与键盘聚焦查看。 */
 .cuckoo-root .cuckoo-detail-next-reset {
+  min-width: 0;
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
+.cuckoo-root .cuckoo-detail-next-reset:focus-visible {
+  outline: var(--border-width) solid var(--focus-outline-color);
+  outline-offset: var(--spacing-1);
+  border-radius: var(--radius-inner);
+}
 @container cuckoo-account (width > 38rem) {
   .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 10.5rem fit-content(24%);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 11.5rem fit-content(24%);
   }
   .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset):not(:has(.cuckoo-detail-checkin)) {
-    grid-template-columns: minmax(0, 1fr) 10.5rem fit-content(35%);
+    grid-template-columns: minmax(0, 1fr) 11.5rem fit-content(35%);
   }
 }
 .cuckoo-root .cuckoo-detail-identity,
@@ -646,7 +652,7 @@
   .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) .cuckoo-detail-row-actions {
     grid-area: 1 / 3 / 3 / 4;
   }
-  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) > :is(.cuckoo-detail-checkin, .cuckoo-detail-next-reset) {
+  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) :is(.cuckoo-detail-checkin, .cuckoo-detail-next-reset) {
     grid-column: 2;
     padding-inline-start: 0;
   }

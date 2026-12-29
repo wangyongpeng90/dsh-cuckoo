@@ -6,7 +6,7 @@ import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { ClockIcon } from '@heroicons/react/24/outline';
 import {
   quotaPercentLabel, ringAriaLabel,
-  type AccountStateView, type UsageRingSummary, type TipWindowRowView,
+  type AccountStateView, type UsageRingSummary, type TipWindowRowView, type usageResetSchedule,
 } from './magpieDetail';
 
 function Ring({ pct, large = false }: { pct: number | null; large?: boolean }) {
@@ -96,6 +96,36 @@ export function DetailUsageRing({ label, state, rows, summary, meta, note }: {
         vAlign="center" hAlign="center" className={'cuckoo-detail-ring cuckoo-detail-ring-' + state.state}>
         <Ring pct={summary.percent} />
       </HStack>
+    </Tooltip>
+  );
+}
+
+/** 账号行只展示去重的时长。悬停或键盘聚焦时，列出各窗口具体的本地日期和时间。 */
+export function DetailResetSchedule({ schedule }: { schedule?: ReturnType<typeof usageResetSchedule> }) {
+  const summary = (
+    <HStack gap={1} vAlign="center" className="cuckoo-detail-next-reset" tabIndex={schedule ? 0 : undefined}>
+      <Icon icon={ClockIcon} size="xsm" />
+      <Text type="supporting" color="secondary">重置</Text>
+      <Text type="supporting" weight="medium" hasTabularNumbers>{schedule?.label || '—'}</Text>
+    </HStack>
+  );
+  if (!schedule) return summary;
+  const tip = (
+    <VStack gap={2} padding={1}>
+      <Text color="inherit" weight="semibold">额度重置 · 本地时间</Text>
+      {schedule.groups.map((group) => (
+        <VStack key={group.at} gap={0.5}>
+          <Text color="inherit" className="cuckoo-detail-tip-name" type="supporting">{group.names}</Text>
+          <Text color="inherit" type="supporting" weight="semibold" hasTabularNumbers>
+            {group.duration}后 · {group.stamp}
+          </Text>
+        </VStack>
+      ))}
+    </VStack>
+  );
+  return (
+    <Tooltip content={tip} placement="start" focusTrigger="always" touchTrigger="none" delay={120} hasHoverIndication={false}>
+      {summary}
     </Tooltip>
   );
 }

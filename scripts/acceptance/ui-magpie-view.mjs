@@ -17,7 +17,7 @@ const usage = { plan: 'Free', until: '2027-01-31T00:00:00.000Z', balance: '1,234
   { name: 'Credits', used: 100, limit: 100, amount: 100, display: '100 / 100', resetsAt: resetAt },
   { name: 'Extra credits', used: 28.9, limit: 375, amount: 108.33, display: '108.33 / 375', resetsAt: resetAt },
   { name: 'Total credits', used: 43.86, limit: 475, amount: 208.33, display: '208.33 / 475', resetsAt: resetAt, aside: true },
-  { name: 'deepseek-v4.1-flash tokens (est.)', used: 100, limit: 5e7, amount: 53.2e6, display: '53.2M / ~50M', resetsAt: resetAt, aside: true },
+  { name: 'deepseek-v4.1-flash tokens (est.)', used: 100, limit: 5e7, amount: 53.2e6, display: '53.2M / ~50M', resetSecs: 2 * 86400, aside: true },
 ] };
 const providers = [{ id: 'acme', spec: '@fixture/acme-auth', name: 'Acme AI', displayName: 'Acme AI', npm: '@ai-sdk/openai-compatible', api: 'https://example.invalid/v1', methods: [{ index: 0, type: 'api', label: 'API key', labels: { zh: 'API 密钥' }, keyless: false, hasPrompts: false, hasSecretPrompt: false }, { index: 1, type: 'oauth', label: 'Sign in with Acme AI', labels: null, keyless: false, hasPrompts: true, hasSecretPrompt: true }], accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }], allModels: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000, maxOutput: 8192, free: true, rate: 0.03, rateWas: 0.1, efforts: [], image: true }], selectedModels: ['acme-fast'], routing: 'quota', usage: true, checkin: false, options: [], optionValues: {} }];
 const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
@@ -111,13 +111,10 @@ console.log('DETAIL_DEBUG', JSON.stringify(await ev('(() => { const roles = {}; 
 const collapsedInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const rings = [...d.querySelectorAll(".cuckoo-detail-ring")]; const tabs = [...d.querySelectorAll("[role=tab]")].map((t) => (t.innerText || "").trim()); const showBtn = [...d.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "显示用量"); return { rings: rings.length, cells: d.querySelectorAll(".cuckoo-usage-cell").length, tabs, showBtn, text: d.innerText.slice(0, 400) }; })()');
 // 高级设置页签只在插件声明了 auth.options 时出现（mock provider 没有 options，所以这里只要求账号/模型两个页签）。
 check('账号详情弹窗打开：页签 + 折叠态进度环（默认不展开明细）', detailOpened && detailOpened.found > 0 && collapsedInfo && collapsedInfo.rings >= 2 && collapsedInfo.cells === 0 && collapsedInfo.showBtn && collapsedInfo.tabs.some((t) => t.startsWith('账号')) && collapsedInfo.tabs.some((t) => t.startsWith('模型')), JSON.stringify({ rings: collapsedInfo && collapsedInfo.rings, cells: collapsedInfo && collapsedInfo.cells, tabs: collapsedInfo && collapsedInfo.tabs, showBtn: collapsedInfo && collapsedInfo.showBtn }));
-// 261229-2hr6wy。验收数据四个窗口共用 resetAt，本机时区由执行环境决定。
+// 261229-c72akp。三个窗口共用重置点，另一个窗口在两天后重置。
 const resetLabels = () => ev('Array.from(document.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-next-reset"), el => el.innerText.replace(/\\s+/g, " "))');
-const resetDate = new Date(resetAt);
-const two = n => String(n).padStart(2, '0');
-const stamp = two(resetDate.getMonth() + 1) + '-' + two(resetDate.getDate()) + ' ' + two(resetDate.getHours()) + ':' + two(resetDate.getMinutes());
 const dates = await resetLabels();
-check('收起时每个账号显示本地重置日期和时间', dates.length === 2 && dates.every(label => label.includes('下次重置') && label.includes(stamp)), JSON.stringify(dates));
+check('账号行合并相同重置点并按先后显示倒计时', dates.length === 2 && dates.every(label => label.includes('3 小时 / 2 天')), JSON.stringify(dates));
 // 见 261229-41op4k。手动开关应只影响目标账号，不能改写批量偏好。
 const rowUsage = async (index, target) => ev(`(async () => {
   const rows = [...document.querySelectorAll('#cuckoo-detail-panel-accounts .cuckoo-detail-account-item')];
@@ -130,7 +127,7 @@ const rowUsage = async (index, target) => ev(`(async () => {
   };
 })()`);
 const single = await rowUsage(0, '.cuckoo-detail-identity [title]');
-check('单独展开不影响列表日期', JSON.stringify(await resetLabels()) === JSON.stringify(dates));
+check('单独展开不影响列表倒计时', JSON.stringify(await resetLabels()) === JSON.stringify(dates));
 check('点账号名称仅展开目标行，不改全局偏好', single.expanded.join() === 'true,false' && single.cells.join() === '4,0' && single.preference === null, JSON.stringify(single));
 const multiple = await rowUsage(1, '.cuckoo-detail-account-line');
 check('允许同时展开多个账号', multiple.expanded.join() === 'true,true' && multiple.cells.join() === '4,4', JSON.stringify(multiple));

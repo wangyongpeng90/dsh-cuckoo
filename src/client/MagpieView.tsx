@@ -15,7 +15,7 @@ import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/Segme
 import { Selector } from '@astryxdesign/core/Selector';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Switch } from '@astryxdesign/core/Switch';
-import { DetailUsageRing, DetailQuota } from './MagpieDetailUsage';
+import { DetailUsageRing, DetailQuota, DetailResetSchedule } from './MagpieDetailUsage';
 import { detailAccountOrder, explicitlyBanned } from './magpieDetailOrder';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
@@ -33,7 +33,6 @@ import {
   AdjustmentsHorizontalIcon,
   ArrowUpTrayIcon,
   BeakerIcon,
-  CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
   ChevronDownIcon,
@@ -63,7 +62,7 @@ import {
   accountStateOf,
   detailTabSummary,
   filterModels,
-  nextUsageReset,
+  usageResetSchedule,
   optionView,
   readHideUsage,
   selectOnlyUsable,
@@ -328,27 +327,27 @@ type LoginState = {
 
 export type MagpieSub = 'installed' | 'market';
 
-// 见 261229-2hr6wy。一次快照只设一个定时器。跨过最近的重置点时切到下一项，
+// 见 261229-c72akp。一次快照只设一个定时器。跨过最近的重置点时移除已过期的项，
 // 不为每个账号轮询，也不在本地改写余额或发起新的用量请求。
 function useAccountWindows(data: any) {
   const snapshotAt = useMemo(() => Date.parse(data?.at) || Date.now(), [data]);
   const [tick, setTick] = useState(0);
   const { byKey, earliest } = useMemo(() => {
     const now = Date.now();
-    const byKey = new Map<string, { rows: ReturnType<typeof tipWindowRows>; next: ReturnType<typeof nextUsageReset> }>();
+    const byKey = new Map<string, { rows: ReturnType<typeof tipWindowRows>; schedule: ReturnType<typeof usageResetSchedule> }>();
     let earliest = Infinity;
     for (const account of data?.accounts || []) {
       const rows = tipWindowRows(account.usage, now, snapshotAt);
-      const next = nextUsageReset(rows, now);
-      if (next) earliest = Math.min(earliest, next.at);
-      byKey.set(account.account, { rows, next });
+      const schedule = usageResetSchedule(rows, now);
+      if (schedule) earliest = Math.min(earliest, schedule.at);
+      byKey.set(account.account, { rows, schedule });
     }
     return { byKey, earliest };
   }, [data, snapshotAt, tick]);
   useEffect(() => {
     if (!Number.isFinite(earliest)) return;
-    // 超长周期分段等待，防止超过浏览器定时器上限后变成连续触发。
-    const delay = Math.min(earliest - Date.now(), 2_147_483_647);
+    // 每分钟刷新倒计时。距离最近的重置不足一分钟时，直接在该时刻刷新。
+    const delay = Math.min(earliest - Date.now(), 60_000);
     const timer = window.setTimeout(() => setTick((n) => n + 1), Math.max(1, delay));
     return () => window.clearTimeout(timer);
   }, [earliest, tick]);
@@ -1854,7 +1853,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       const usageMeta = usage ? accountUsageMeta(usage) : '';
                       const windows = accountWindows.byKey.get(a.key);
                       const rows = windows?.rows || [];
-                      const nextReset = windows?.next;
                       const summaryRing = usageRingSummary(usage);
                       const errorText = String(ua?.error || usage?.error || pd.error || '');
                       const restLine = rest ? [restText(until), restReason(rest.error)].filter(Boolean).join(' · ') : '';
@@ -1912,14 +1910,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                     )}
                                   </HStack>
                                 )}
-                                {accountWindows.hasDates && (
-                                  <HStack gap={1} vAlign="center" className="cuckoo-detail-next-reset"
-                                    title={nextReset?.title || '没有可用的重置时间'}>
-                                    <Icon icon={CalendarDaysIcon} size="xsm" />
-                                    <Text type="supporting" color="secondary">下次重置</Text>
-                                    <Text type="supporting" weight="medium" hasTabularNumbers>{nextReset?.label || '—'}</Text>
-                                  </HStack>
-                                )}
+                                {accountWindows.hasDates && <DetailResetSchedule schedule={windows?.schedule} />}
                                 <HStack gap={1} vAlign="center" hAlign="end" wrap="wrap" className="cuckoo-detail-row-actions">
                                   {Array.isArray(usage?.actions) && usage.actions.map((act: any) => (
                                     <Button

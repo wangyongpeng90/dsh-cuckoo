@@ -2282,9 +2282,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       ) : null}
 
       {accountTransfer && accountTransfer.kind === 'export' ? (
-        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAccountTransfer(); }} purpose="form" width={660}>
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAccountTransfer(); }} purpose="form" width={660} maxHeight="85dvh">
           <DialogHeader title="导出账号" subtitle="勾选要导出的 Magpie 账号，导出成一个 .json 文件" onOpenChange={() => closeAccountTransfer()} />
-          <VStack gap={4}>
+          {/* 外层必须是受 Dialog 高度约束的 flex 列（见 docs/requirements/261229-x7k2pd-export-dialog-scroll.md）：
+              只有外层能收缩，内层 cuckoo-dialog-scroll 的 flex:1 1 auto + overflow-y:auto 才会生效，
+              DialogHeader 与底部按钮区才能固定不动。 */}
+          <VStack gap={4} className="cuckoo-dialog-body">
             <VStack gap={4} className="cuckoo-dialog-scroll">
               {accountTransfer.loading ? (
                 <HStack gap={2} vAlign="center">
@@ -2351,7 +2354,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 onClick={() => void doExportAccounts()}
               />
               <Button label="全选" variant="ghost" size="sm" isDisabled={accountTransfer.loading || accountTransfer.exporting} onClick={() => setAccountTransfer((prev: any) => ({ ...prev, selected: allExportKeys(prev.providers || []), error: '' }))} />
-              <Button label="清空" variant="ghost" size="sm" isDisabled={accountTransfer.loading || accountTransfer.exporting} onClick={() => setAccountTransfer((prev: any) => ({ ...prev, selected: [], error: '' }))} />
+              <Button label="全不选" variant="ghost" size="sm" isDisabled={accountTransfer.loading || accountTransfer.exporting} onClick={() => setAccountTransfer((prev: any) => ({ ...prev, selected: [], error: '' }))} />
               {accountTransfer.content ? <Button label="再次下载" variant="secondary" size="sm" icon={<Icon icon={DocumentArrowDownIcon} size="sm" />} onClick={() => { const ok = downloadTextFile(accountTransfer.fileName || 'cuckoo-magpie-accounts.json', accountTransfer.content || ''); if (!ok) setAccountTransfer((prev: any) => ({ ...prev, showText: true, error: '浏览器未允许下载，请复制下方内容保存为 .json 文件。' })); }} /> : null}
               {accountTransfer.content ? <Button label={accountTransfer.copied ? '已复制' : '复制内容'} variant="secondary" size="sm" icon={<Icon icon={ClipboardIcon} size="sm" />} onClick={() => void copyExportContent()} /> : null}
               <Button label="关闭" variant="ghost" onClick={() => closeAccountTransfer()} />
@@ -2362,9 +2365,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       ) : null}
 
       {accountTransfer && accountTransfer.kind === 'import' ? (
-        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAccountTransfer(); }} purpose="form" width={660}>
+        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAccountTransfer(); }} purpose="form" width={660} maxHeight="85dvh">
           <DialogHeader title="从文件导入账号" subtitle="导入 dsh-cuckoo 导出的 Magpie 账号文件" onOpenChange={() => closeAccountTransfer()} />
-          <VStack gap={4}>
+          <VStack gap={4} className="cuckoo-dialog-body">
             <VStack gap={4} className="cuckoo-dialog-scroll">
               <Banner
                 status="info"

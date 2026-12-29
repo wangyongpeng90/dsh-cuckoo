@@ -1,4 +1,4 @@
-﻿// 加载器端到端兼容性回归测试（见 docs/requirements/261229-d5pl4y-compat-audit.md）：
+// 加载器端到端兼容性回归测试（见 docs/requirements/261229-d5pl4y-compat-audit.md）：
 // - 插件 config 模型的 free / rate / rateWas（含 "x0.03" 字符串）不再被丢弃；
 // - provider.models 返回的模型若把 reasoning / attachment / modalities 放在顶层，会并入 capabilities；
 // - 请求 URL 使用模型级 api.url（modelUrl），loader 给了 provider 级 baseURL 时按 magpie pluginRequestBase 规则处理 /v1；
@@ -38,7 +38,7 @@ fs.writeFileSync(plugin, [
   '    },',
   '    auth: {',
   '      provider: "acme-compat",',
-  '      methods: [{ type: "api", label: "API key", authorize: async (inputs) => ({ type: "success", key: inputs.key, metadata: { uid: inputs.uid, tenant: inputs.tenant } }) }],',
+  '      methods: [{ type: "api", label: "API key", labels: { zh: "API 密钥（中文标签）", "zh-TW": "API 金鑰" }, authorize: async (inputs) => ({ type: "success", key: inputs.key, metadata: { uid: inputs.uid, tenant: inputs.tenant } }) }],',
   '      same(a, b) {',
   '        const ua = a?.metadata?.uid, ub = b?.metadata?.uid;',
   '        if (!ua || !ub) return undefined;',
@@ -116,6 +116,7 @@ try {
   const providers = await request('providers', {});
   const p = providers.find((x) => x.id === 'acme-compat');
   assert.ok(p, '应加载 acme-compat provider');
+  assert.deepEqual(p.methods[0].labels, { zh: "API 密钥（中文标签）", "zh-TW": "API 金鑰" }, '登录方式的 labels 本地化标签透传');
   // 1. config 模型保留 free / rate / rateWas（字符串倍率可解析）
   assert.equal(p.configModels['acme-chat'].free, true);
   assert.equal(p.configModels['acme-chat'].rate, 0.03);

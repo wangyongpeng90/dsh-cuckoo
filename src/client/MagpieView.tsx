@@ -88,6 +88,9 @@ function zhText(text: any): string {
 }
 
 function methodLabel(method: any) {
+  // 插件 auth.methods[].labels（magpie 约定）里若给了中文标签，中文界面优先用它；否则走下方英文句式翻译。
+  const zh = method && method.labels && (method.labels.zh || method.labels['zh-CN']);
+  if (typeof zh === 'string' && zh.trim()) return zh.trim();
   const raw = method.label || (method.type === 'api' ? 'API Key' : 'OAuth 登录');
   const s = String(raw).trim();
   // 插件自带的英文登录方式标签 → 中文

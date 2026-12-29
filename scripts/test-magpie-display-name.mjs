@@ -1,6 +1,6 @@
-// 纯逻辑验证：provider 展示名（magpie 官方内置订阅中文名 + 插件 name 回退）。不启动加载器、不访问网络。
+// 纯逻辑验证：provider 展示名（magpie 官方内置订阅本地化名 + 插件 name 回退）。不启动加载器、不访问网络。
 import assert from 'node:assert/strict';
-import { OFFICIAL_SUBSCRIPTION_NAMES, providerDisplayName, providerDisplayNames } from '../lib/magpie/display-name.js';
+import { OFFICIAL_SUBSCRIPTION_NAMES, normalizeLocale, providerDisplayName, providerDisplayNames } from '../lib/magpie/display-name.js';
 
 // 1. WorkBuddy 国际版：插件 config 给的是 WorkBuddy AI，官方内置订阅表中文名为 WorkBuddy 国际版 (WorkBuddy AI)
 assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI'), 'WorkBuddy 国际版 (WorkBuddy AI)');
@@ -26,4 +26,19 @@ assert.deepEqual(providerDisplayNames(null), []);
 for (const [id, v] of Object.entries(OFFICIAL_SUBSCRIPTION_NAMES)) {
   assert.ok(v && v.en && v.zh, id + ' 缺中英文名');
 }
+// 8. 语言：与 magpie t() 一致——英文界面取官方英文名，中文界面取 i18n 中文译文；缺省按 dsh-cuckoo 中文界面取 zh。
+assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'en'), 'WorkBuddy AI (international)');
+assert.equal(providerDisplayName('qoder', 'Qoder', 'en'), 'Qoder (international)');
+assert.equal(providerDisplayName('qoder-cn', 'Qoder CN', 'en'), 'Qoder CN');
+assert.equal(providerDisplayName('workbuddy', 'WorkBuddy', 'en'), 'WorkBuddy (CodeBuddy)');
+assert.equal(providerDisplayName('codex', 'Codex', 'en'), 'ChatGPT');
+assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'zh'), 'WorkBuddy 国际版 (WorkBuddy AI)');
+assert.equal(providerDisplayName('workbuddy-ai', 'WorkBuddy AI', 'zh-CN'), 'WorkBuddy 国际版 (WorkBuddy AI)');
+assert.deepEqual(providerDisplayNames(['qoder', 'qoder-cn'], 'en'), ['Qoder (international)', 'Qoder CN']);
+assert.equal(normalizeLocale(undefined), 'zh');
+assert.equal(normalizeLocale('en-US'), 'en');
+assert.equal(normalizeLocale('zh-TW'), 'zh');
+// 9. 非内置订阅在英文/中文下都不翻译（没有官方条目）
+assert.equal(providerDisplayName('acme', 'Acme AI', 'en'), 'Acme AI');
+assert.equal(providerDisplayName('acme', 'Acme AI', 'zh'), 'Acme AI');
 console.log('display name tests passed');

@@ -20,7 +20,10 @@ const usage = { plan: 'Free', until: '2027-01-31T00:00:00.000Z', balance: '1,234
   { name: 'deepseek-v4.1-flash tokens (est.)', used: 100, limit: 5e7, amount: 53.2e6, display: '53.2M / ~50M', resetSecs: 2 * 86400, aside: true },
 ] };
 const providers = [{ id: 'acme', spec: '@fixture/acme-auth', name: 'Acme AI', displayName: 'Acme AI', npm: '@ai-sdk/openai-compatible', api: 'https://example.invalid/v1', methods: [{ index: 0, type: 'api', label: 'API key', labels: { zh: 'API 密钥' }, keyless: false, hasPrompts: false, hasSecretPrompt: false }, { index: 1, type: 'oauth', label: 'Sign in with Acme AI', labels: null, keyless: false, hasPrompts: true, hasSecretPrompt: true }], accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }], allModels: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000, maxOutput: 8192, free: true, rate: 0.03, rateWas: 0.1, efforts: [], image: true }], selectedModels: ['acme-fast'], routing: 'quota', usage: true, checkin: false, options: [], optionValues: {} }];
-const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
+const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, activeUse: {}, recentSessions: {}, recentSessionWindowMs: 5 * 60 * 1000, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
+// 见 261229-uo5425：账号详情弹窗打开期间每 2 秒轮询 status，账号行「使用中 · N」跟随实时在途请求数。
+// statusPollCount 用于断言「打开时轮询、关闭后停止轮询」。
+let statusPollCount = 0;
 // 见 261229-n5g5q2：打开详情默认只读快照（refresh:false，不请求上游），点「刷新用量」才传 refresh:true。
 // 上次刷新时间用本地时间展示；这里按同样的规则算出期望文案，避免测试依赖运行机器的时区。
 const snapshotAt = new Date(now - 5 * 60 * 1000);
@@ -66,7 +69,7 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); return; }
     if (u.pathname === '/react-browser.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'tmp/acceptance/react-browser.js'))); return; }
     if (u.pathname === '/client/client.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'client/client.js'))); return; }
-    if (u.pathname === '/cuckoo/magpie/status') { json(status); return; }
+    if (u.pathname === '/cuckoo/magpie/status') { statusPollCount += 1; json(status); return; }
     if (u.pathname === '/cuckoo/magpie/market') { json({ ok: true, items: [], source: 'official' }); return; }
     if (u.pathname === '/cuckoo/magpie/plugin-updates') { json({ ok: true, checkedAt: now, updates: [], updatable: [] }); return; }
     if (u.pathname === '/cuckoo/magpie/usage') { const b = body ? JSON.parse(body) : {}; if (b.refresh === true) { usageRefreshCount += 1; json(usageRefreshedResp()); } else json(usageSnapshotResp()); return; }
@@ -252,6 +255,41 @@ check('无快照打开详情：不请求上游、显示尚未刷新、不显示�
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);
 usageHasSnapshot = true;
+// 见 261229-uo5425：账号详情弹窗打开时每个账号行显示「使用中 · N / 空闲」，并在弹窗打开期间每 2 秒轮询 status 实时更新。
+// mock：先让 acme#b 有 2 个在途请求（inFlight 键为 provider|account），另一个账号空闲；随后改为 1 个并带最近活跃会话，验证数字与悬停说明跟随刷新；关闭弹窗后不再轮询。
+const activeRows = () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; return [...d.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")].map((row) => { const el = row.querySelector(".cuckoo-detail-active"); const dot = el && el.querySelector("[role=img]"); return { name: row.querySelector(".cuckoo-detail-name")?.innerText.trim() || "", text: el ? el.innerText.replace(/\\s+/g, " ").trim() : "", title: el ? el.getAttribute("title") : null, dot: dot ? dot.getAttribute("aria-label") : null }; }); })()');
+status.inFlight = {};
+status.activeUse = {};
+status.recentSessions = {};
+await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(900);
+const activeIdle = await activeRows();
+check('账号行显示使用中状态：初始无在途请求时两个账号都显示「空闲」，并带悬停说明', Array.isArray(activeIdle) && activeIdle.length === 2 && activeIdle.every((r) => r.text === '空闲' && r.dot === '空闲' && r.title === '当前没有在途请求（空闲）。'), JSON.stringify(activeIdle));
+// 让 acme#b 有 2 个在途请求（键为 provider|account），等待弹窗内的 2 秒轮询把数字刷新出来。
+status.inFlight = { 'acme|acme#b': 2 };
+status.activeUse = { acme: { 'acme#b': 2 } };
+status.recentSessions = { acme: { 'acme#b': 1, acme: 9 } };
+await sleep(2600);
+const activeBusy = await activeRows();
+const busyRow = activeBusy && activeBusy.find((r) => r.name === 'acme-b@example.test');
+const idleRow = activeBusy && activeBusy.find((r) => r.name === 'acme@example.test');
+check('弹窗打开期间轮询 status：acme#b 显示「使用中 · 2」，空闲账号仍显示「空闲」', activeBusy && activeBusy.length === 2 && busyRow && busyRow.text === '使用中 · 2' && busyRow.dot === '使用中 · 2' && idleRow && idleRow.text === '空闲' && idleRow.title.includes('当前没有在途请求（空闲）'), JSON.stringify(activeBusy));
+check('使用中悬停说明：在途请求数（含辅助请求）+ 最近活跃会话参考 + 空闲含义', !!busyRow && busyRow.title.includes('当前有 2 个请求正在使用这个账号') && busyRow.title.includes('含正在进行的对话/辅助请求') && busyRow.title.includes('最近 5 分钟有 1 个对话由它回答') && busyRow.title.includes('仅供参考，不代表当前在途') && busyRow.title.includes('空闲表示当前没有在途请求'), JSON.stringify(busyRow));
+// 在途数降为 1：轮询后数字随 mock 更新，不再显示旧的 2。
+status.inFlight = { 'acme|acme#b': 1 };
+await sleep(2600);
+const activeOne = await activeRows();
+const oneRow = activeOne && activeOne.find((r) => r.name === 'acme-b@example.test');
+check('轮询后数字随 inFlight 变化更新：「使用中 · 2」→「使用中 · 1」', oneRow && oneRow.text === '使用中 · 1' && oneRow.title.includes('当前有 1 个请求正在使用这个账号') && activeOne.every((r) => r.name === 'acme-b@example.test' || r.text === '空闲'), JSON.stringify(activeOne));
+// 关闭详情弹窗后不再轮询 status（清理定时器）。
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(350);
+const pollCountClosed = statusPollCount;
+await sleep(2600);
+check('关闭详情弹窗后不再轮询 status（2.6 秒内无额外 status 请求）', statusPollCount === pollCountClosed, JSON.stringify({ closed: pollCountClosed, after: statusPollCount }));
+status.inFlight = {};
+status.activeUse = {};
+status.recentSessions = {};
 // 打开导出账号弹窗
 const exportOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "导出账号"); if (!b) return false; b.click(); return true; })()');
 await sleep(700);

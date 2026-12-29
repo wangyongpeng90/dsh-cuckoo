@@ -68703,6 +68703,15 @@ var cuckoo_default2 = `/*\r
 .cuckoo-root .cuckoo-detail-probe-note {\r
   row-gap: var(--spacing-0-5);\r
 }\r
+/* \u89C1 261229-uo5425\u3002\u8D26\u53F7\u884C\u300C\u4F7F\u7528\u4E2D \xB7 N / \u7A7A\u95F2\u300D\u4E0D\u6362\u884C\uFF1B\u540D\u5B57\u8FC7\u957F\u65F6\u4F18\u5148\u622A\u65AD\u540D\u5B57\uFF0C\u4E0D\u628A\u72B6\u6001\u548C\u64CD\u4F5C\u6324\u51FA\u884C\u3002 */\r
+.cuckoo-root .cuckoo-detail-name {\r
+  min-width: 0;\r
+  flex: 0 1 auto;\r
+}\r
+.cuckoo-root .cuckoo-detail-active {\r
+  flex: none;\r
+  white-space: nowrap;\r
+}\r
 .cuckoo-root .cuckoo-detail-plan {\r
   background: var(--color-background-muted);\r
   border-radius: var(--radius-inner);\r
@@ -101241,6 +101250,35 @@ function tipWindowRows(usage, now4 = Date.now(), snapshotAt = now4) {
     };
   });
 }
+function normalizeActiveCount(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.floor(n);
+}
+function accountInFlightCount(inFlight, providerId, accountKey) {
+  if (!inFlight || typeof inFlight !== "object") return 0;
+  return normalizeActiveCount(inFlight[String(providerId || "") + "|" + String(accountKey || "")]);
+}
+function accountRecentSessions(recentSessions, providerId, accountKey) {
+  if (!recentSessions || typeof recentSessions !== "object") return 0;
+  const byProvider = recentSessions[String(providerId || "")];
+  if (!byProvider || typeof byProvider !== "object") return 0;
+  return normalizeActiveCount(byProvider[String(accountKey || "")]);
+}
+function recentWindowText(windowMs) {
+  const ms = Number(windowMs);
+  const minutes = Number.isFinite(ms) && ms > 0 ? Math.max(1, Math.round(ms / 6e4)) : 5;
+  return "\u6700\u8FD1 " + minutes + " \u5206\u949F";
+}
+function accountActiveView(input) {
+  const count2 = accountInFlightCount(input.inFlight, input.providerId, input.accountKey);
+  const recent = accountRecentSessions(input.recentSessions, input.providerId, input.accountKey);
+  const active = count2 > 0;
+  const label = active ? "\u4F7F\u7528\u4E2D \xB7 " + count2 : "\u7A7A\u95F2";
+  const recentNote = recent > 0 ? "\uFF1B" + recentWindowText(input.windowMs) + "\u6709 " + recent + " \u4E2A\u5BF9\u8BDD\u7531\u5B83\u56DE\u7B54\uFF08\u4EC5\u4F9B\u53C2\u8003\uFF0C\u4E0D\u4EE3\u8868\u5F53\u524D\u5728\u9014\uFF09" : "";
+  const title = active ? "\u5F53\u524D\u6709 " + count2 + " \u4E2A\u8BF7\u6C42\u6B63\u5728\u4F7F\u7528\u8FD9\u4E2A\u8D26\u53F7\uFF08\u542B\u6B63\u5728\u8FDB\u884C\u7684\u5BF9\u8BDD/\u8F85\u52A9\u8BF7\u6C42\uFF09" + recentNote + "\u3002\u7A7A\u95F2\u8868\u793A\u5F53\u524D\u6CA1\u6709\u5728\u9014\u8BF7\u6C42\u3002" : "\u5F53\u524D\u6CA1\u6709\u5728\u9014\u8BF7\u6C42\uFF08\u7A7A\u95F2\uFF09" + recentNote + "\u3002";
+  return { count: count2, recent, active, label, title };
+}
 function ringAriaLabel(name2, state4, summary) {
   const parts = [String(name2 || ""), state4.label];
   if (summary.percent == null) parts.push(summary.mainName ? summary.mainName + " " + summary.text : summary.text);
@@ -102925,6 +102963,7 @@ function activeModelFilters(provider, locale = UI_LOCALE) {
 
 // src/client/MagpieView.tsx
 var import_jsx_runtime88 = __toESM(require_jsx_runtime(), 1);
+var DETAIL_ACTIVE_POLL_MS = 2e3;
 async function api(path, init) {
   const res = await fetch(path, init);
   let data = null;
@@ -103302,6 +103341,14 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     }, 2e3);
     return () => clearInterval(timer2);
   }, [isReady, refreshStatus]);
+  const detailOpen = Boolean(providerDetail);
+  (0, import_react166.useEffect)(() => {
+    if (!detailOpen || !isReady) return void 0;
+    const timer2 = setInterval(() => {
+      void refreshStatus();
+    }, DETAIL_ACTIVE_POLL_MS);
+    return () => clearInterval(timer2);
+  }, [detailOpen, isReady, refreshStatus]);
   (0, import_react166.useEffect)(() => {
     if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
   }, [status, onInstalledCount]);
@@ -104811,6 +104858,13 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                   const restNotice = rest ? [restReason(rest.error), restText(until)].filter(Boolean).join(" \xB7 ") : "";
                   const probe = probeNote[a.key];
                   const name2 = a.label || a.key;
+                  const active = accountActiveView({
+                    inFlight: status && status.inFlight,
+                    recentSessions: status && status.recentSessions,
+                    providerId: pd.id,
+                    accountKey: a.key,
+                    windowMs: status && status.recentSessionWindowMs
+                  });
                   return /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
                     ListItem,
                     {
@@ -104829,7 +104883,11 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                             children: [
                               /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-detail-identity", children: [
                                 (prov.usage || rest || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DetailUsageRing, { label: name2, state: state4, rows, summary: summaryRing, meta: usageMeta, note }),
-                                /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { weight: "semibold", maxLines: 1, title: name2, children: name2 }),
+                                /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { weight: "semibold", maxLines: 1, title: name2, className: "cuckoo-detail-name", children: name2 }),
+                                /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-detail-active", title: active.title, children: [
+                                  /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(StatusDot, { variant: active.active ? "accent" : "neutral", label: active.label, isPulsing: active.active }),
+                                  /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: active.active ? "primary" : "secondary", weight: active.active ? "medium" : void 0, maxLines: 1, hasTabularNumbers: true, children: active.label })
+                                ] }),
                                 usage?.plan && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", className: "cuckoo-detail-plan", color: "secondary", maxLines: 1, title: planLabel(usage.plan), children: planLabel(usage.plan) }),
                                 prov.usage && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
                                   Button,

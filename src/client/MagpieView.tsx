@@ -59,6 +59,7 @@ import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateSta
 import { accountUsageMeta, planLabel } from './magpieUsage';
 import {
   DETAIL_TABS,
+  accountActiveView,
   accountStateOf,
   detailTabSummary,
   filterModels,
@@ -77,6 +78,9 @@ import {
   actionConfirm, actionLabel, actionMessage, activeModelFilters, isTopOption,
   optionConfirm, optionDescription, optionLabel, optionValueOf, pickLang,
 } from './magpieHooks';
+
+/** 账号详情弹窗打开时刷新 status（使用中计数）的间隔；只在弹窗打开且加载器就绪时启用。 */
+const DETAIL_ACTIVE_POLL_MS = 2000;
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, init);
@@ -520,6 +524,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     const timer = setInterval(() => { void refreshStatus(); }, 2000);
     return () => clearInterval(timer);
   }, [isReady, refreshStatus]);
+
+  // 账号详情弹窗打开期间轮询 status：让账号行的「使用中 · N」跟随实时在途请求数更新。
+  // 仅在弹窗打开且加载器已就绪时启动（未就绪时上面的 2 秒轮询已在刷新 status，避免双份请求）；
+  // 关闭弹窗/组件卸载时清理定时器。见 docs/requirements/261229-uo5425-magpie-account-active-count.md。
+  const detailOpen = Boolean(providerDetail);
+  useEffect(() => {
+    if (!detailOpen || !isReady) return undefined;
+    const timer = setInterval(() => { void refreshStatus(); }, DETAIL_ACTIVE_POLL_MS);
+    return () => clearInterval(timer);
+  }, [detailOpen, isReady, refreshStatus]);
 
   useEffect(() => {
     if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
@@ -1909,6 +1923,15 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       const restNotice = rest ? [restReason(rest.error), restText(until)].filter(Boolean).join(' · ') : '';
                       const probe = probeNote[a.key];
                       const name = a.label || a.key;
+                      // 「使用中」：status.inFlight（实时在途请求数）为主信号，recentSessions 只写进悬停说明作参考。
+                      // 见 docs/requirements/261229-uo5425-magpie-account-active-count.md。
+                      const active = accountActiveView({
+                        inFlight: status && status.inFlight,
+                        recentSessions: status && status.recentSessions,
+                        providerId: pd.id,
+                        accountKey: a.key,
+                        windowMs: status && status.recentSessionWindowMs,
+                      });
                       return (
                         <ListItem
                           key={a.key}
@@ -1929,7 +1952,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   {(prov.usage || rest || banned) && (
                                     <DetailUsageRing label={name} state={state} rows={rows} summary={summaryRing} meta={usageMeta} note={note} />
                                   )}
-                                  <Text weight="semibold" maxLines={1} title={name}>{name}</Text>
+                                  <Text weight="semibold" maxLines={1} title={name} className="cuckoo-detail-name">{name}</Text>
+                                  <HStack gap={1} vAlign="center" className="cuckoo-detail-active" title={active.title}>
+                                    <StatusDot variant={active.active ? 'accent' : 'neutral'} label={active.label} isPulsing={active.active} />
+                                    <Text type="supporting" color={active.active ? 'primary' : 'secondary'} weight={active.active ? 'medium' : undefined} maxLines={1} hasTabularNumbers>{active.label}</Text>
+                                  </HStack>
                                   {usage?.plan && <Text type="supporting" className="cuckoo-detail-plan" color="secondary" maxLines={1} title={planLabel(usage.plan)}>{planLabel(usage.plan)}</Text>}
                                   {prov.usage && (
                                     <Button

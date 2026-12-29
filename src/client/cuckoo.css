@@ -636,6 +636,15 @@
 .cuckoo-root .cuckoo-detail-probe-note {
   row-gap: var(--spacing-0-5);
 }
+/* 见 261229-uo5425。账号行「使用中 · N / 空闲」不换行；名字过长时优先截断名字，不把状态和操作挤出行。 */
+.cuckoo-root .cuckoo-detail-name {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.cuckoo-root .cuckoo-detail-active {
+  flex: none;
+  white-space: nowrap;
+}
 .cuckoo-root .cuckoo-detail-plan {
   background: var(--color-background-muted);
   border-radius: var(--radius-inner);

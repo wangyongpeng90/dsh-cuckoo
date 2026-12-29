@@ -42,3 +42,18 @@ updated: 2026-12-29
 - [x] 用隔离目标只读预览真实凭据（仅打印计数）：WorkBuddy 可新增 3 个、已存在 4 个、其它未安装插件账号忽略 10 个；源和隔离副本均未变化。未对真实 profile 执行移交。
 - [ ] 实时 DSH 桌面窗口逐页人工验收（浅/深色、弹窗、实际导入后账号可用）留待集成后在独立 profile 执行；本轮未修改运行中的 profile。
 - [ ] 合入 main 并发布后再把状态改为 done、补发布版本号。
+
+## 集成回归修复（2026-12-29）
+
+集成后反馈：`0bf76ed` 合入 dev 后，点「cuckoo → Magpie 插件 → 已安装」整个面板打不开。原因是 `src/client/MagpieView.tsx` 新增的导入按钮引用了 `ArrowDownTrayIcon`，但文件顶部的 Heroicons import 列表漏了它。按钮在 `installed.length > 0` 的渲染分支中，后端测试覆盖不到；esbuild 打包也不报未定义变量，只有真正渲染到该按钮时才会抛 `ReferenceError: ArrowDownTrayIcon is not defined`。
+
+修复：在 `@heroicons/react/24/outline` 的 import 列表（`ArrowPathIcon` 之前）补上 `ArrowDownTrayIcon`；重新执行 `npm run build:client`，提交重建后的 `client/client.js`。新增代码的其它组件/图标引用均已有导入。
+
+验证记录：
+
+- TypeScript 5.9.3 语义审计 `MagpieView.tsx`：未解析的标识符诊断 0 条；所有新增的 `Button`、`Dialog`、`Banner`、`Text` 等引用已解析。
+- 重建产物审计：按钮处为 `icon: ArrowDownTrayIcon_default`；裸的 `ArrowDownTrayIcon` 只剩 Heroicons 模块内部的函数定义与 `forwardRef`，不存在未导入引用。
+- 隔离真实浏览器渲染（无头 Chrome 158，加载重建后的真实 `client/client.js` 与项目锁定的 React 19.3.1；只拦截并模拟宿主 API，不连接真实 profile）：进入面板后点击侧栏「已安装」，页面标题与「从 Magpie 导入账号信息」按钮正常显示；点击按钮发出且只发出 `POST /cuckoo/magpie/accounts/import`，请求体 `{preview:true}`，弹出确认弹窗并显示新增 3 / 已存在 4 / 忽略 10 的模拟预览；没有执行提交；页面错误 `[]`、控制台错误 `[]`。
+- 同一套浏览器验证对旧提交 `0bf76ed` 的构建包复现了 `ReferenceError: ArrowDownTrayIcon is not defined`（点击「已安装」后标题与按钮均未渲染），修复后通过，确认验证能捕捉原问题。
+- `node --test --test-timeout=30000 scripts/test-magpie-account-import.mjs` 仍为 14/14 通过。
+- 本轮未修改 dev/main，也未改动实时 DSH profile 或独立 Magpie 账号数据；桌面浅/深色及实际账号导入的完整人工验收仍待集成后在独立 profile 执行。

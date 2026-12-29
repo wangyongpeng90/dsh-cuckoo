@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Section } from '@astryxdesign/core/Section';
 import { Button } from '@astryxdesign/core/Button';
 import { TextInput } from '@astryxdesign/core/TextInput';
@@ -33,6 +33,7 @@ import {
   AdjustmentsHorizontalIcon,
   ArrowUpTrayIcon,
   BeakerIcon,
+  CalendarDaysIcon,
   CheckCircleIcon,
   CheckIcon,
   ChevronDownIcon,
@@ -62,6 +63,7 @@ import {
   accountStateOf,
   detailTabSummary,
   filterModels,
+  nextUsageReset,
   optionView,
   readHideUsage,
   selectOnlyUsable,
@@ -326,6 +328,33 @@ type LoginState = {
 
 export type MagpieSub = 'installed' | 'market';
 
+// 见 261229-2hr6wy。一次快照只设一个定时器。跨过最近的重置点时切到下一项，
+// 不为每个账号轮询，也不在本地改写余额或发起新的用量请求。
+function useAccountWindows(data: any) {
+  const snapshotAt = useMemo(() => Date.parse(data?.at) || Date.now(), [data]);
+  const [tick, setTick] = useState(0);
+  const { byKey, earliest } = useMemo(() => {
+    const now = Date.now();
+    const byKey = new Map<string, { rows: ReturnType<typeof tipWindowRows>; next: ReturnType<typeof nextUsageReset> }>();
+    let earliest = Infinity;
+    for (const account of data?.accounts || []) {
+      const rows = tipWindowRows(account.usage, now, snapshotAt);
+      const next = nextUsageReset(rows, now);
+      if (next) earliest = Math.min(earliest, next.at);
+      byKey.set(account.account, { rows, next });
+    }
+    return { byKey, earliest };
+  }, [data, snapshotAt, tick]);
+  useEffect(() => {
+    if (!Number.isFinite(earliest)) return;
+    // 超长周期分段等待，防止超过浏览器定时器上限后变成连续触发。
+    const delay = Math.min(earliest - Date.now(), 2_147_483_647);
+    const timer = window.setTimeout(() => setTick((n) => n + 1), Math.max(1, delay));
+    return () => window.clearTimeout(timer);
+  }, [earliest, tick]);
+  return { byKey, hasDates: Number.isFinite(earliest) };
+}
+
 export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   sub: MagpieSub;
   onNavigate: (sub: MagpieSub) => void;
@@ -354,6 +383,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
   const detailRequest = useRef(0);
   const [providerDetail, setProviderDetail] = useState<{ id: string; loading: boolean; data?: any; error?: string } | null>(null);
+  const accountWindows = useAccountWindows(providerDetail?.data);
   const [checkinBusy, setCheckinBusy] = useState('');
   const [checkinNote, setCheckinNote] = useState<{ account: string; text: string } | null>(null);
   const [autoBusy, setAutoBusy] = useState('');
@@ -1822,7 +1852,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         ua: ua || (pd.error ? { ok: false } : null),
                       });
                       const usageMeta = usage ? accountUsageMeta(usage) : '';
-                      const rows = tipWindowRows(usage, now);
+                      const windows = accountWindows.byKey.get(a.key);
+                      const rows = windows?.rows || [];
+                      const nextReset = windows?.next;
                       const summaryRing = usageRingSummary(usage);
                       const errorText = String(ua?.error || usage?.error || pd.error || '');
                       const restLine = rest ? [restText(until), restReason(rest.error)].filter(Boolean).join(' · ') : '';
@@ -1878,6 +1910,14 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                         onClick={() => void doCheckin(pd.id, a.key)}
                                       />
                                     )}
+                                  </HStack>
+                                )}
+                                {accountWindows.hasDates && (
+                                  <HStack gap={1} vAlign="center" className="cuckoo-detail-next-reset"
+                                    title={nextReset?.title || '没有可用的重置时间'}>
+                                    <Icon icon={CalendarDaysIcon} size="xsm" />
+                                    <Text type="supporting" color="secondary">下次重置</Text>
+                                    <Text type="supporting" weight="medium" hasTabularNumbers>{nextReset?.label || '—'}</Text>
                                   </HStack>
                                 )}
                                 <HStack gap={1} vAlign="center" hAlign="end" wrap="wrap" className="cuckoo-detail-row-actions">

@@ -43,3 +43,4 @@
 | 261229-r9zs8h | Magpie 详情原型突出汇总额度与分项读数 | active | docs/261229-r9zs8h-magpie-quota-layout |
 | 261229-co9vms | 服务商详情对齐交互原型，按路由展示账号、分层展示额度和模型操作 | active | feat/261229-co9vms-magpie-detail-ui |
 | 261229-41op4k | Magpie 详情按账号展开与收起用量 | active | feat/261229-41op4k-magpie-account-toggle |
+| 261229-2hr6wy | Magpie 账号行显示下次额度重置日期 | active | feat/261229-2hr6wy-magpie-next-reset |

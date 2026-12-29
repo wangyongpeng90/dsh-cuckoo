@@ -45,3 +45,4 @@
 | 261229-41op4k | Magpie 详情按账号展开与收起用量 | active | feat/261229-41op4k-magpie-account-toggle |
 | 261229-2hr6wy | Magpie 账号行显示下次额度重置日期 | active | feat/261229-2hr6wy-magpie-next-reset |
 | 261229-c72akp | Magpie 账号列表展示多组额度重置倒计时 | active | feat/261229-c72akp-magpie-reset-countdowns |
+| 261229-n5g5q2 | Magpie 服务商详情默认不自动刷新用量，刷新按钮后显示上次刷新时间 | active | feat/261229-n5g5q2-magpie-manual-usage-refresh |

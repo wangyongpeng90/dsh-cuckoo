@@ -96,6 +96,34 @@ export function accountStateOf(input: {
   return { state: 'ok', label: '正常', tone: 'success', hasData: !!usage };
 }
 
+/**
+ * 「上次刷新」的本地时间文案。时间只来自后端快照（lastRefreshAt / at），不用客户端当前时间冒充。
+ * 今天只显示时分秒；同年显示月-日 时分秒；跨年显示完整日期。无法解析/为空返回空串（调用方显示「尚未刷新」）。
+ * 见 docs/requirements/261229-n5g5q2-magpie-manual-usage-refresh.md。
+ */
+export function formatLastRefresh(iso: string | number | null | undefined, now: number = Date.now()): string {
+  if (iso == null || iso === '') return '';
+  const ms = typeof iso === 'number' ? iso : Date.parse(String(iso));
+  if (!Number.isFinite(ms)) return '';
+  const d = new Date(ms);
+  const n = new Date(now);
+  const pad = (v: number) => String(v).padStart(2, '0');
+  const time = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  if (d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate()) return time;
+  if (d.getFullYear() === n.getFullYear()) return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + time;
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + time;
+}
+
+/** 「上次刷新」完整本地时间（悬停 title 用）。 */
+export function formatLastRefreshFull(iso: string | number | null | undefined): string {
+  if (iso == null || iso === '') return '';
+  const ms = typeof iso === 'number' ? iso : Date.parse(String(iso));
+  if (!Number.isFinite(ms)) return '';
+  const d = new Date(ms);
+  const pad = (v: number) => String(v).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}
+
 export interface UsageRingSummary {
   /** 主窗口已用比例（0–100）；null 表示无读数/无法换算比例，不是 0%。 */
   percent: number | null;

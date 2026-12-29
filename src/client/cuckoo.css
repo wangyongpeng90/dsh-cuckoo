@@ -404,12 +404,6 @@
   padding-inline-end: var(--spacing-2);
 }
 
-/* 供应商详情弹窗：每个账号一块，上面一条分隔线 */
-.cuckoo-root .cuckoo-provider-detail-account {
-  padding-top: var(--spacing-3);
-  border-top: var(--border-width) solid var(--color-border);
-}
-
 /* 账号额度窗口紧凑化（见 docs/requirements/261229-yns4r6-magpie-usage-compact.md）：
    每个窗口「一行文字 + 一条细进度条」，3 个积分窗口并排，token 估算等长名称独占一行。
    进度条高度只在这个区域收细（4px），不改全局 ProgressBar 主题。 */
@@ -435,13 +429,6 @@
 /* 已用 ≥ 90% 或已用完：百分比文字转警示色并加重（ProgressBar 同步转 warning）；文案本身已写明「已用完/已用 N%」，颜色不是唯一信号。 */
 .cuckoo-root .cuckoo-usage-pct-high {
   color: var(--color-text-warning);
-}
-
-/* 账号头行尾部的有效期/余额：空间够时靠右，窄屏随头行折到下一行。 */
-.cuckoo-root .cuckoo-usage-meta {
-  margin-inline-start: auto;
-  min-width: 0;
-  max-width: 100%;
 }
 
 /* 订阅市场卡片：等高、简介可伸展，操作按钮贴底；整张卡片可点开详情 */
@@ -483,54 +470,6 @@
     transition-duration: 1ms;
   }
 }
-
-/* 模型选择：仿 magpie 的胶囊（✓ + 名字 + 徽标），测试/设置按钮跟在同一行 */
-.cuckoo-root .cuckoo-model-chip {
-  border-radius: var(--radius-full);
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-background-surface);
-  padding-inline: var(--spacing-2);
-}
-.cuckoo-root .cuckoo-model-chip[aria-pressed="true"] {
-  border-color: var(--color-accent);
-  background: var(--color-accent-muted);
-  color: var(--color-text-accent);
-}
-
-/* 胶囊里的文字 / 徽标垂直居中（ToggleButton 的 children 包装层默认顶对齐），徽标做小 */
-.cuckoo-root .cuckoo-model-chip > span > span {
-  display: flex;
-  align-items: center;
-}
-.cuckoo-root .cuckoo-model-chip .astryx-badge {
-  height: 16px;
-  min-height: 0;
-  padding: 0 5px;
-  font-size: 10px;
-  line-height: 1;
-}
-.cuckoo-root .cuckoo-model-chip .astryx-badge > span {
-  line-height: 1;
-  font-size: 10px;
-}
-
-/* 测试 / 设置：改成行尾的小图标按钮，平时隐形，悬停、聚焦或测试中才出现 */
-.cuckoo-root .cuckoo-model-actions {
-  opacity: 0;
-  transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
-}
-.cuckoo-root .cuckoo-model-row:hover .cuckoo-model-actions,
-.cuckoo-root .cuckoo-model-row:focus-within .cuckoo-model-actions,
-.cuckoo-root .cuckoo-model-row-busy .cuckoo-model-actions {
-  opacity: 1;
-}
-@media (hover: none) {
-  .cuckoo-root .cuckoo-model-actions {
-    opacity: 1;
-  }
-}
-
-
 
 /* 关于页：QQ 群二维码 */
 .cuckoo-root .cuckoo-qq-qr {
@@ -591,3 +530,181 @@
   box-sizing: border-box;
 }
 
+
+/* 服务商详情弹窗（见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md）：
+   页签条与底部关闭固定，只有当前 pane 滚动；账号用量默认折叠，环上悬停/聚焦看明细。
+   所有颜色/间距/圆角均取自主题 token，不写死 hex/px。 */
+.cuckoo-root .cuckoo-detail-tabbar {
+  flex: none;
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding-bottom: var(--spacing-2);
+}
+
+.cuckoo-root .cuckoo-detail-panes {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cuckoo-root .cuckoo-detail-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cuckoo-root .cuckoo-detail-pane[hidden] {
+  display: none;
+}
+
+.cuckoo-root .cuckoo-detail-controls {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.cuckoo-root .cuckoo-detail-account-row {
+  width: 100%;
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-detail-account-line {
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-detail-identity {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-detail-who {
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-detail-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 折叠态进度环：只表示主窗口用量比例/告警（高用量转警示色），账号状态由旁边 StatusDot + 文字表达。 */
+.cuckoo-root .cuckoo-detail-ring {
+  flex: none;
+  width: var(--spacing-5);
+  height: var(--spacing-5);
+  border-radius: var(--radius-full);
+  color: var(--color-text-accent);
+  cursor: help;
+}
+
+.cuckoo-root .cuckoo-detail-ring-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cuckoo-root .cuckoo-detail-ring-high {
+  color: var(--color-text-warning);
+}
+
+.cuckoo-root .cuckoo-detail-ring-empty {
+  color: var(--color-text-secondary);
+}
+
+.cuckoo-root .cuckoo-detail-tip-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 模型页工具栏吸顶：模型很多时全选/测试入口仍可见；窄屏取消吸顶避免挤占高度。 */
+.cuckoo-root .cuckoo-detail-models-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-background-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.cuckoo-root .cuckoo-detail-model-cell {
+  min-width: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-element);
+  background: var(--color-background-surface);
+}
+
+.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-muted);
+}
+
+.cuckoo-root .cuckoo-detail-model-cell:hover,
+.cuckoo-root .cuckoo-detail-model-cell:focus-within {
+  background: var(--color-background-muted);
+}
+
+.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]):hover,
+.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]):focus-within {
+  background: var(--color-accent-muted);
+}
+
+.cuckoo-root .cuckoo-detail-model-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: auto;
+  padding: var(--spacing-2);
+  justify-content: start;
+  text-align: start;
+  background: transparent;
+}
+
+.cuckoo-root .cuckoo-detail-model-toggle:hover {
+  background: transparent;
+}
+
+.cuckoo-root .cuckoo-detail-model-toggle > span > span {
+  align-items: stretch;
+  justify-content: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-detail-model-toggle > span > span > span:first-child {
+  width: 100%;
+  min-width: 0;
+}
+
+.cuckoo-root .cuckoo-detail-model-text {
+  width: 100%;
+  min-width: 0;
+}
+
+/* 测试 / 设置按钮：平时弱化，悬停、聚焦或测试中恢复；无悬停设备始终可见。 */
+.cuckoo-root .cuckoo-detail-model-actions {
+  flex: none;
+  color: var(--color-text-secondary);
+  opacity: 0.62;
+  transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
+}
+
+.cuckoo-root .cuckoo-detail-model-cell:hover .cuckoo-detail-model-actions,
+.cuckoo-root .cuckoo-detail-model-cell:focus-within .cuckoo-detail-model-actions,
+.cuckoo-root .cuckoo-detail-model-cell-busy .cuckoo-detail-model-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .cuckoo-root .cuckoo-detail-model-actions {
+    opacity: 1;
+  }
+}
+
+.cuckoo-root .cuckoo-detail-footer {
+  flex: none;
+  padding-top: var(--spacing-3);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+@media (max-width: 32rem) {
+  .cuckoo-root .cuckoo-detail-models-toolbar {
+    position: static;
+  }
+}

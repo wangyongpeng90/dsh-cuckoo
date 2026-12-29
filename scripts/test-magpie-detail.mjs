@@ -9,6 +9,7 @@ import {
   detailTabSummary,
   filterModels,
   mainWindowAmountText,
+  nextUsageReset,
   optionView,
   readHideUsage,
   ringAriaLabel,
@@ -173,6 +174,29 @@ const NOW = Date.parse('2026-12-29T08:00:00.000Z');
   assert.deepEqual(usageWindowsOf('x'), []);
   assert.equal(mainWindowAmountText({ balance: 3, unit: 'credits' }), '3 积分', '余额单位按现有 zhBalance 规则中文化');
   assert.equal(mainWindowAmountText({ amount: 2, limit: 10, unit: 'credits' }), '2 / 10 积分');
+}
+
+// 261229-2hr6wy。日期按查看者本地时区展示，不能用账号休息、套餐过期或已过期的倒计时代替。
+{
+  const at = new Date(2026, 11, 30, 8, 0).getTime();
+  const later = new Date(2027, 0, 1, 7, 5);
+  const usage = { windows: [
+    { name: 'Month', resetsAt: later.toISOString(), resetSecs: 5 },
+    { name: 'Elapsed', resetsAt: new Date(at - 1000).toISOString(), resetSecs: 1 },
+    { name: 'Custom', resetSecs: 3600 },
+    { name: 'Shared', resetsAt: new Date(at + 3600_000).toISOString(), aside: true },
+    { name: 'Other', resetsAt: 'invalid', resetSecs: -1 },
+  ] };
+  const rows = tipWindowRows(usage, at + 60000, at);
+  const first = nextUsageReset(rows, at + 60000);
+  assert.equal(first.at, at + 3600_000);
+  assert.equal(first.label, '12-30 09:00');
+  assert.match(first.title, /Custom、Shared/);
+  assert.equal(rows[2].reset, '59 分钟后重置');
+  assert.equal(nextUsageReset(rows, first.at).label, '2027-01-01 07:05');
+  assert.equal(nextUsageReset(rows, later.getTime()), null);
+  assert.equal(nextUsageReset(tipWindowRows({ until: later.toISOString(), windows: [{ used: 25 }] }, at), at), null);
+  assert.equal(nextUsageReset([], at), null);
 }
 
 // 6. 模型筛选、只选可用与页签计数

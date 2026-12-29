@@ -224,6 +224,7 @@ export interface TipWindowRowView {
   amount: string;
   limit: string;
   reset: string;
+  resetAt: number | null;
   remaining: string;
   source: any;
 }
@@ -236,14 +237,45 @@ function compactNumber(v: number) {
   return String(Number((v / scale).toFixed(2))) + unit;
 }
 
+// 见 261229-2hr6wy。窗口的绝对重置时间优先。相对秒数以用量快照为基准，
+// 不能随点击、排序或切页不断往后推。已过期的绝对时间也不能复用旧倒计时续期。
+function windowResetAt(w: any, snapshotAt: number): number | null {
+  if (w.resetsAt) {
+    const at = new Date(w.resetsAt).getTime();
+    if (Number.isFinite(at)) return at;
+  }
+  const seconds = Number(w.resetSecs);
+  const at = snapshotAt + seconds * 1000;
+  return seconds > 0 && Number.isFinite(new Date(at).getTime()) ? at : null;
+}
+
+/** 列表取最近一次仍在未来的额度重置。多个窗口同一时刻重置时，提示里列全名称。 */
+export function nextUsageReset(rows: TipWindowRowView[], now = Date.now()) {
+  let at = Infinity;
+  for (const row of rows) {
+    if (row.resetAt != null && row.resetAt > now && row.resetAt < at) at = row.resetAt;
+  }
+  if (!Number.isFinite(at)) return null;
+  const date = new Date(at);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const short = pad(date.getMonth() + 1) + '-' + pad(date.getDate()) + ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+  const full = date.getFullYear() + '-' + short;
+  const names = [...new Set(rows.filter((row) => row.resetAt === at).map((row) => row.name))];
+  return {
+    at,
+    label: date.getFullYear() === new Date(now).getFullYear() ? short : full,
+    title: names.join('、') + ' · ' + full + ' 重置（本地时间）',
+  };
+}
+
 // 收起气泡与展开读数共用同一份数据，避免无比例的余额型窗口被读成 0%。
-export function tipWindowRows(usage: any, now: number = Date.now()): TipWindowRowView[] {
+export function tipWindowRows(usage: any, now: number = Date.now(), snapshotAt = now): TipWindowRowView[] {
   return usageWindowsOf(usage).map((w, i) => {
     const name = windowName(w.name) || '用量窗口';
     const percent = windowPercent(w);
     const text = mainWindowAmountText(w);
-    const seconds = Number(w.resetSecs);
-    const reset = resetText(w.resetsAt, now) || (seconds > 0 ? resetText(now + seconds * 1000, now) : '');
+    const resetAt = windowResetAt(w, snapshotAt);
+    const reset = resetAt == null ? '' : resetText(resetAt, now);
     const detail = [text.replace(/\s*\/\s*/g, '/'), percentDescription(percent), reset].filter(Boolean).join(' · ') || '—';
     const hasPair = Number(w.limit) > 0 && w.amount != null && w.amount !== '' && Number.isFinite(Number(w.amount))
       && !(Number(w.amount) === 0 && Number(w.used) > 0);
@@ -255,7 +287,7 @@ export function tipWindowRows(usage: any, now: number = Date.now()): TipWindowRo
     const amount = numeric ? compactNumber(Number(w.amount)) : pair ? pair[1].trim() : text;
     const limit = numeric ? compactNumber(Number(w.limit)) + unit : pair ? pair[2].trim() : '';
     return {
-      key: name + '#' + i, name, detail, percent, amount, limit, reset, remaining,
+      key: name + '#' + i, name, detail, percent, amount, limit, reset, resetAt, remaining,
       high: percent != null && percent >= USAGE_WARN_PCT, source: w,
     };
   });

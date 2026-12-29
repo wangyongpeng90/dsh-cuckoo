@@ -111,6 +111,13 @@ console.log('DETAIL_DEBUG', JSON.stringify(await ev('(() => { const roles = {}; 
 const collapsedInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const rings = [...d.querySelectorAll(".cuckoo-detail-ring")]; const tabs = [...d.querySelectorAll("[role=tab]")].map((t) => (t.innerText || "").trim()); const showBtn = [...d.querySelectorAll("button")].some((b) => (b.innerText || "").trim() === "显示用量"); return { rings: rings.length, cells: d.querySelectorAll(".cuckoo-usage-cell").length, tabs, showBtn, text: d.innerText.slice(0, 400) }; })()');
 // 高级设置页签只在插件声明了 auth.options 时出现（mock provider 没有 options，所以这里只要求账号/模型两个页签）。
 check('账号详情弹窗打开：页签 + 折叠态进度环（默认不展开明细）', detailOpened && detailOpened.found > 0 && collapsedInfo && collapsedInfo.rings >= 2 && collapsedInfo.cells === 0 && collapsedInfo.showBtn && collapsedInfo.tabs.some((t) => t.startsWith('账号')) && collapsedInfo.tabs.some((t) => t.startsWith('模型')), JSON.stringify({ rings: collapsedInfo && collapsedInfo.rings, cells: collapsedInfo && collapsedInfo.cells, tabs: collapsedInfo && collapsedInfo.tabs, showBtn: collapsedInfo && collapsedInfo.showBtn }));
+// 261229-2hr6wy。验收数据四个窗口共用 resetAt，本机时区由执行环境决定。
+const resetLabels = () => ev('Array.from(document.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-next-reset"), el => el.innerText.replace(/\\s+/g, " "))');
+const resetDate = new Date(resetAt);
+const two = n => String(n).padStart(2, '0');
+const stamp = two(resetDate.getMonth() + 1) + '-' + two(resetDate.getDate()) + ' ' + two(resetDate.getHours()) + ':' + two(resetDate.getMinutes());
+const dates = await resetLabels();
+check('收起时每个账号显示本地重置日期和时间', dates.length === 2 && dates.every(label => label.includes('下次重置') && label.includes(stamp)), JSON.stringify(dates));
 // 见 261229-41op4k。手动开关应只影响目标账号，不能改写批量偏好。
 const rowUsage = async (index, target) => ev(`(async () => {
   const rows = [...document.querySelectorAll('#cuckoo-detail-panel-accounts .cuckoo-detail-account-item')];
@@ -123,6 +130,7 @@ const rowUsage = async (index, target) => ev(`(async () => {
   };
 })()`);
 const single = await rowUsage(0, '.cuckoo-detail-identity [title]');
+check('单独展开不影响列表日期', JSON.stringify(await resetLabels()) === JSON.stringify(dates));
 check('点账号名称仅展开目标行，不改全局偏好', single.expanded.join() === 'true,false' && single.cells.join() === '4,0' && single.preference === null, JSON.stringify(single));
 const multiple = await rowUsage(1, '.cuckoo-detail-account-line');
 check('允许同时展开多个账号', multiple.expanded.join() === 'true,true' && multiple.cells.join() === '4,4', JSON.stringify(multiple));

@@ -506,7 +506,8 @@ test("13 个账号：加载器错误同账号重试 5 次后直接终止，不�
   assert.equal(host.calls.length, 6, "初始 1 次 + 5 次重试 = 6 次尝试，全部落在首个账号");
   assert.deepEqual(host.calls.map((c) => c.params.account), Array(6).fill(providerId), "加载器问题不换号");
   assert.deepEqual(delays, [400, 800, 1600, 2000, 2000], "内部重试退避");
-  assert.ok(elapsed < 350, "retrySleep 注入下无真实等待，实际 " + elapsed + "ms");
+  // 真实 5 次内部退避合计约 6.8s；并行跑全量测试时 CPU 抖动也可能超过 350ms，用 3s 上限区分是否真的 sleep。
+  assert.ok(elapsed < 3000, "retrySleep 注入下无真实等待，实际 " + elapsed + "ms");
   assert.deepEqual(svc.rest[providerId] || {}, {}, "不把加载器错误算到账号休息里");
   assert.equal(svc.quotaPicks, undefined, "不记 quota 当前账号");
   assert.equal(svc.accountInFlight(providerId, providerId), 0, "在途计数已归零");

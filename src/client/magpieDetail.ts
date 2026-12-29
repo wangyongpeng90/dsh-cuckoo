@@ -335,6 +335,78 @@ export function tipWindowRows(usage: any, now: number = Date.now(), snapshotAt =
   });
 }
 
+/**
+ * 账号「使用中」视图（见 docs/requirements/261229-uo5425-magpie-account-active-count.md）。
+ * 主信号是 status.inFlight（按「provider|account」的实时在途请求数，含对话与辅助请求）；
+ * recentSessions 只作为参考（最近窗口内由该账号回答过的会话数），不参与是否「使用中」的判定。
+ * 纯函数：不读全局时间、不依赖 React，便于 node --test 直接验证。
+ */
+export interface AccountActiveView {
+  /** 当前在途请求数（>= 0 的整数）。 */
+  count: number;
+  /** 最近窗口内由该账号回答过的会话数（参考，>= 0 的整数）。 */
+  recent: number;
+  /** 是否有在途请求。 */
+  active: boolean;
+  /** 账号行可见文案：使用中 · N / 空闲。 */
+  label: string;
+  /** 悬停说明：写清「使用中」= 在途请求数（含辅助请求）以及最近活跃会话的参考窗口。 */
+  title: string;
+}
+
+/** 把任意读到的在途数归一成非负整数；缺失/非法按 0（空闲）处理，不把未知当繁忙。 */
+export function normalizeActiveCount(value: unknown): number {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.floor(n);
+}
+
+/** 读某账号的在途请求数：inFlight 的键是「provider|account」（与 service.inFlightKey 一致）。 */
+export function accountInFlightCount(inFlight: any, providerId: string, accountKey: string): number {
+  if (!inFlight || typeof inFlight !== 'object') return 0;
+  return normalizeActiveCount(inFlight[String(providerId || '') + '|' + String(accountKey || '')]);
+}
+
+/** 读某账号的最近活跃会话数（参考）：recentSessions 是 provider → account → 会话数。 */
+export function accountRecentSessions(recentSessions: any, providerId: string, accountKey: string): number {
+  if (!recentSessions || typeof recentSessions !== 'object') return 0;
+  const byProvider = recentSessions[String(providerId || '')];
+  if (!byProvider || typeof byProvider !== 'object') return 0;
+  return normalizeActiveCount(byProvider[String(accountKey || '')]);
+}
+
+/** 最近活跃会话窗口的分钟文案：默认 5 分钟，窗口非法时回退 5。 */
+function recentWindowText(windowMs: unknown): string {
+  const ms = Number(windowMs);
+  const minutes = Number.isFinite(ms) && ms > 0 ? Math.max(1, Math.round(ms / 60000)) : 5;
+  return '最近 ' + minutes + ' 分钟';
+}
+
+/**
+ * 组合账号行的「使用中 / 空闲」文案与悬停说明。
+ * - active 只看 count > 0；recent 只写进悬停说明，不改变可见文案（避免把「刚才用过、现在空闲」误报成使用中）。
+ * - 悬停说明区分「当前在途请求」与「最近回答过的会话」，不声称是 DSH 会话数。
+ */
+export function accountActiveView(input: {
+  inFlight?: any;
+  recentSessions?: any;
+  providerId: string;
+  accountKey: string;
+  windowMs?: number;
+}): AccountActiveView {
+  const count = accountInFlightCount(input.inFlight, input.providerId, input.accountKey);
+  const recent = accountRecentSessions(input.recentSessions, input.providerId, input.accountKey);
+  const active = count > 0;
+  const label = active ? '使用中 · ' + count : '空闲';
+  const recentNote = recent > 0
+    ? '；' + recentWindowText(input.windowMs) + '有 ' + recent + ' 个对话由它回答（仅供参考，不代表当前在途）'
+    : '';
+  const title = active
+    ? '当前有 ' + count + ' 个请求正在使用这个账号（含正在进行的对话/辅助请求）' + recentNote + '。空闲表示当前没有在途请求。'
+    : '当前没有在途请求（空闲）' + recentNote + '。';
+  return { count, recent, active, label, title };
+}
+
 /** 账号行头部的状态文案（含休息补充），避免在 TSX 里堆条件。 */
 export function accountStatusLine(state: AccountStateView, extras?: { restText?: string }): string {
   const parts: string[] = [state.label];

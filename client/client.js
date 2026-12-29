@@ -68689,6 +68689,20 @@ var cuckoo_default2 = `/*\r
   overflow-wrap: anywhere;\r
   min-width: 0;\r
 }\r
+/* \u89C1 261229-22g7lg\u3002\u4F11\u606F\u63D0\u793A\u5728\u8D26\u53F7\u884C\u5185\u59CB\u7EC8\u53EF\u89C1\uFF0C\u7A84\u5BB9\u5668\u91CC\u5141\u8BB8\u6362\u884C\uFF1B\u6309\u94AE\u4E0E\u63D0\u793A\u540C\u4E00\u884C\u3001\u7A84\u65F6\u81EA\u52A8\u6298\u5230\u4E0B\u4E00\u884C\u3002 */\r
+.cuckoo-root .cuckoo-detail-rest {\r
+  row-gap: var(--spacing-1);\r
+}\r
+.cuckoo-root .cuckoo-detail-rest .cuckoo-detail-meta {\r
+  flex: 1 1 16rem;\r
+  min-width: 0;\r
+}\r
+.cuckoo-root .cuckoo-detail-rest button {\r
+  flex: none;\r
+}\r
+.cuckoo-root .cuckoo-detail-probe-note {\r
+  row-gap: var(--spacing-0-5);\r
+}\r
 .cuckoo-root .cuckoo-detail-plan {\r
   background: var(--color-background-muted);\r
   border-radius: var(--radius-inner);\r
@@ -103173,6 +103187,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [autoBusy, setAutoBusy] = (0, import_react166.useState)("");
   const [actionBusy, setActionBusy] = (0, import_react166.useState)("");
   const [actionNote, setActionNote] = (0, import_react166.useState)({});
+  const [probeBusy, setProbeBusy] = (0, import_react166.useState)("");
+  const [probeNote, setProbeNote] = (0, import_react166.useState)({});
   const [optionConfirmAsk, setOptionConfirmAsk] = (0, import_react166.useState)(null);
   const [pluginImport, setPluginImport] = (0, import_react166.useState)(null);
   const [modelQuery, setModelQuery] = (0, import_react166.useState)("");
@@ -103613,6 +103629,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const openProviderDetail = async (id, options) => {
     const refresh = options?.refresh === true;
     setCheckinNote(null);
+    setProbeNote({});
+    setProbeBusy("");
     setProviderDetail((prev) => prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true });
     void refreshStatus();
     const request = ++detailRequest.current;
@@ -103681,6 +103699,29 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     const ask = actionConfirm(action);
     if (ask) setConfirm({ kind: "usage-action", provider: providerId, account, action, question: ask });
     else void doUsageAction(providerId, account, action);
+  };
+  const doProbeRest = async (providerId, account) => {
+    setProbeBusy(account);
+    setProbeNote((prev) => {
+      const next = { ...prev };
+      delete next[account];
+      return next;
+    });
+    try {
+      const out = await post("/cuckoo/magpie/account/probe-rest", { provider: providerId, account });
+      if (out && out.ok === true) {
+        setProbeNote((prev) => ({ ...prev, [account]: { text: out && out.message || "\u9650\u5236\u5DF2\u89E3\u9664\uFF0C\u8D26\u53F7\u6062\u590D\u53EF\u7528", tone: "success" } }));
+        await refreshStatus();
+      } else {
+        const text = out && (out.message || out.error) || "\u4ECD\u88AB\u9650\u5236";
+        setProbeNote((prev) => ({ ...prev, [account]: { text: String(text), tone: "error" } }));
+        await refreshStatus();
+      }
+    } catch (e) {
+      setProbeNote((prev) => ({ ...prev, [account]: { text: "\u63A2\u6D4B\u5931\u8D25\uFF1A" + message(e), tone: "error" } }));
+    } finally {
+      setProbeBusy("");
+    }
   };
   const requestOptionToggle = (providerId, option, checked) => {
     const ask = optionConfirm(option);
@@ -104558,7 +104599,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       };
       return /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
         if (!open) setProviderDetail(null);
-      }, purpose: "form", width: 820, maxHeight: "85dvh", children: [
+      }, purpose: "form", width: 1040, maxHeight: "90dvh", children: [
         /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DialogHeader, { title: providerLabel(prov), subtitle: prov.id + (prov.spec ? " \xB7 " + prov.spec : ""), onOpenChange: () => setProviderDetail(null) }),
         /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", hAlign: "between", wrap: "wrap", className: "cuckoo-detail-tabbar", children: [
           /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
@@ -104767,6 +104808,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                   const errorText = String(ua?.error || usage?.error || pd.error || "");
                   const restLine = rest ? [restText(until), restReason(rest.error)].filter(Boolean).join(" \xB7 ") : "";
                   const note = [restLine, errorText].filter(Boolean).join(" \xB7 ");
+                  const restNotice = rest ? [restReason(rest.error), restText(until)].filter(Boolean).join(" \xB7 ") : "";
+                  const probe = probeNote[a.key];
                   const name2 = a.label || a.key;
                   return /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
                     ListItem,
@@ -104843,6 +104886,21 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                             ]
                           }
                         ),
+                        rest ? /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-detail-rest", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-detail-meta", title: rest.error, children: restNotice }),
+                          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                            Button,
+                            {
+                              label: "\u6D4B\u8BD5\u662F\u5426\u89E3\u9664\u9650\u5236",
+                              variant: "secondary",
+                              size: "sm",
+                              icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
+                              isLoading: probeBusy === a.key,
+                              onClick: () => void doProbeRest(pd.id, a.key)
+                            }
+                          )
+                        ] }) : null,
+                        probe ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-detail-probe-note", role: "status", children: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: probe.tone === "error" ? "secondary" : "primary", weight: probe.tone === "success" ? "medium" : void 0, children: probe.text }) }) : null,
                         checkinNote && checkinNote.account === a.key ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: checkinNote.text }) : null,
                         actionNote[a.key] ? /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
                           /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: actionNote[a.key].tone === "error" ? "error" : "secondary", children: actionNote[a.key].text }),
@@ -104852,7 +104910,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                         usage?.error && ua?.ok !== false && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: "warning", title: "\u7528\u91CF\u6CA1\u6709\u8BFB\u5230", description: usage.error }),
                         expanded && (prov.usage || rows.length > 0 || restLine || usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { id: panelId, gap: 2, children: [
                           /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DetailQuota, { rows, summary: summaryRing }),
-                          (restLine || usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-detail-meta", title: rest?.error, children: [banned ? state4.label : "", restLine, usageMeta].filter(Boolean).join(" \xB7 ") }),
+                          (usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-detail-meta", children: [banned ? state4.label : "", usageMeta].filter(Boolean).join(" \xB7 ") }),
                           prov.usage && !usageMeta && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: pd.loading ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" : !lastRefreshRaw && state4.state === "unknown" ? "\u5C1A\u672A\u5237\u65B0\u7528\u91CF\uFF0C\u70B9\u51FB\u300C\u5237\u65B0\u7528\u91CF\u300D\u8BFB\u53D6\u3002" : state4.state === "unknown" ? state4.label : "\u6682\u65E0\u7528\u91CF\u6570\u636E" })
                         ] })
                       ] })

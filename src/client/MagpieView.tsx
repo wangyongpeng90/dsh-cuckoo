@@ -392,6 +392,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   // 见 docs/requirements/261229-h00k5x-magpie-hooks-compat.md。
   const [actionBusy, setActionBusy] = useState('');
   const [actionNote, setActionNote] = useState<Record<string, { text: string; tone: 'success' | 'error'; url?: string }>>({});
+  // 休息账号的手动探测（「测试是否解除限制」）：进行中的账号 key、每个账号最近一次探测结果。
+  // 只在用户点击时发请求，不自动轮询。见 docs/requirements/261229-22g7lg-magpie-rest-probe-bigger-detail.md。
+  const [probeBusy, setProbeBusy] = useState('');
+  const [probeNote, setProbeNote] = useState<Record<string, { text: string; tone: 'success' | 'error' }>>({});
   // 选项的确认弹窗（auth.options[].confirm / confirms）：{ provider, key, label, question }。
   const [optionConfirmAsk, setOptionConfirmAsk] = useState<{ provider: string; key: string; label: string; question: string } | null>(null);
   // 插件 auth.import（从文件导入账号）弹窗：{ provider, label, importFrom, text, busy, error, results }。
@@ -787,6 +791,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const openProviderDetail = async (id: string, options?: { refresh?: boolean }) => {
     const refresh = options?.refresh === true;
     setCheckinNote(null);
+    setProbeNote({}); // 换 provider / 重开弹窗时清掉上次的探测提示，避免串到别的账号
+    setProbeBusy('');
     // 用量读取可能要好几秒：先保留上次读到的数据（同一 provider 再次打开/刷新时），账号列表则立刻用 status 渲染，不闪空
     setProviderDetail((prev: any) => (prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true }));
     void refreshStatus(); // 刷新 status.rests，让 429 限流标记是最新的
@@ -851,6 +857,30 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     const ask = actionConfirm(action);
     if (ask) setConfirm({ kind: 'usage-action', provider: providerId, account, action, question: ask });
     else void doUsageAction(providerId, account, action);
+  };
+
+  /**
+   * 休息账号的手动探测：只由用户点击触发，走真实对话同一链路发一个极小请求（后端 probeRest）。
+   *  - ok:true 且 cleared:true → 后端已解除休息，refreshStatus() 让休息标记与按钮消失，并提示「限制已解除」；
+   *  - 仍限流 / 其它错误 → 后端保持休息，页面显示后端返回的提示（或错误原文），休息标记保留。
+   * 见 docs/requirements/261229-22g7lg-magpie-rest-probe-bigger-detail.md。
+   */
+  const doProbeRest = async (providerId: string, account: string) => {
+    setProbeBusy(account);
+    setProbeNote((prev) => { const next = { ...prev }; delete next[account]; return next; });
+    try {
+      const out = await post('/cuckoo/magpie/account/probe-rest', { provider: providerId, account });
+      if (out && out.ok === true) {
+        setProbeNote((prev) => ({ ...prev, [account]: { text: (out && out.message) || '限制已解除，账号恢复可用', tone: 'success' } }));
+        await refreshStatus();
+      } else {
+        const text = (out && (out.message || out.error)) || '仍被限制';
+        setProbeNote((prev) => ({ ...prev, [account]: { text: String(text), tone: 'error' } }));
+        await refreshStatus(); // 429 可能刷新了休息截止时间；保持休息时状态不变
+      }
+    } catch (e) {
+      setProbeNote((prev) => ({ ...prev, [account]: { text: '探测失败：' + message(e), tone: 'error' } }));
+    } finally { setProbeBusy(''); }
   };
 
   /** 切换插件选项：插件给了 confirm/confirms 时先弹确认（开启时才问，与 magpie 一致），确认后提交。 */
@@ -1673,7 +1703,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           : !hideUsage;
         const paneRef = (key: string) => (el: HTMLElement | null) => { detailPaneRefs.current[key] = el; };
         return (
-          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={820} maxHeight="85dvh">
+          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={1040} maxHeight="90dvh">
             <DialogHeader title={providerLabel(prov)} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
             {/* 页签条与底部关闭固定在弹窗内，只有当前页签的 pane 滚动：长列表时入口始终可见。 */}
             <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap" className="cuckoo-detail-tabbar">
@@ -1875,6 +1905,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       const errorText = String(ua?.error || usage?.error || pd.error || '');
                       const restLine = rest ? [restText(until), restReason(rest.error)].filter(Boolean).join(' · ') : '';
                       const note = [restLine, errorText].filter(Boolean).join(' · ');
+                      // 休息提示始终可见（账号行内），旁边就是手动探测按钮；见 docs/requirements/261229-22g7lg-magpie-rest-probe-bigger-detail.md。
+                      const restNotice = rest ? [restReason(rest.error), restText(until)].filter(Boolean).join(' · ') : '';
+                      const probe = probeNote[a.key];
                       const name = a.label || a.key;
                       return (
                         <ListItem
@@ -1949,6 +1982,24 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   />
                                 </HStack>
                               </HStack>
+                              {rest ? (
+                                <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-detail-rest">
+                                  <Text type="supporting" color="secondary" className="cuckoo-detail-meta" title={rest.error}>{restNotice}</Text>
+                                  <Button
+                                    label="测试是否解除限制"
+                                    variant="secondary"
+                                    size="sm"
+                                    icon={<Icon icon={ArrowPathIcon} size="sm" />}
+                                    isLoading={probeBusy === a.key}
+                                    onClick={() => void doProbeRest(pd.id, a.key)}
+                                  />
+                                </HStack>
+                              ) : null}
+                              {probe ? (
+                                <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-detail-probe-note" role="status">
+                                  <Text type="supporting" color={probe.tone === 'error' ? 'secondary' : 'primary'} weight={probe.tone === 'success' ? 'medium' : undefined}>{probe.text}</Text>
+                                </HStack>
+                              ) : null}
                               {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
                               {actionNote[a.key] ? (
                                 <HStack gap={2} vAlign="center" wrap="wrap">
@@ -1961,9 +2012,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               {expanded && (prov.usage || rows.length > 0 || restLine || usageMeta || banned) && (
                                 <VStack id={panelId} gap={2}>
                                   <DetailQuota rows={rows} summary={summaryRing} />
-                                  {(restLine || usageMeta || banned) && (
-                                    <Text type="supporting" color="secondary" className="cuckoo-detail-meta" title={rest?.error}>
-                                      {[banned ? state.label : '', restLine, usageMeta].filter(Boolean).join(' · ')}
+                                  {(usageMeta || banned) && (
+                                    <Text type="supporting" color="secondary" className="cuckoo-detail-meta">
+                                      {[banned ? state.label : '', usageMeta].filter(Boolean).join(' · ')}
                                     </Text>
                                   )}
                                   {prov.usage && !usageMeta && !rows.length && (

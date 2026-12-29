@@ -29,3 +29,4 @@
 | 261229-uz1caq | 状态栏 Magpie 账号胶囊：纯数值轮播、悬停气泡与点击额度详情卡片 | active | feat/261229-uz1caq-magpie-badge-popover |
 | 261229-acc3xp | Magpie 账号选择导出与从导出文件导入 | active | feat/261229-acc3xp-magpie-account-export |
 | 261229-emp2rsp | Magpie 空响应（EMPTY_RESPONSE）纳入自控重试：每账号 5 次重试后切换账号 | active | fix/261229-emp2rsp-magpie-empty-response-retry |
+| 261229-u1m17n | Magpie 服务商详情交互原型 | active | docs/261229-u1m17n-magpie-detail-prototype |

@@ -1,0 +1,248 @@
+/* 独立原型的外壳模拟 DSH 内容区，只在页签面板内部滚动。 */
+.cuckoo-root {
+  margin: 0;
+}
+.cuckoo-root .screen {
+  height: 100dvh;
+  box-sizing: border-box;
+  background: var(--color-background-body);
+  padding: var(--spacing-4);
+  color: var(--color-text-primary);
+}
+.cuckoo-root .screen.active {
+  padding-block-start: max(var(--spacing-4), calc((100dvh - 49rem) / 2));
+}
+.cuckoo-root .sheet {
+  width: min(100%, 51.25rem);
+  height: min(100%, 49rem);
+  overflow: hidden;
+  background: var(--color-background-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-med);
+  box-sizing: border-box;
+}
+.cuckoo-root .titleBar {
+  padding: var(--spacing-5) var(--spacing-5) var(--spacing-3);
+}
+.cuckoo-root .brandMark {
+  width: var(--cuckoo-mark-size-sm);
+  height: var(--cuckoo-mark-size-sm);
+  background: var(--color-text-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-container);
+  flex: none;
+}
+.cuckoo-root .brand,
+.cuckoo-root .brand > *:last-child,
+.cuckoo-root .identity {
+  min-width: 0;
+}
+.cuckoo-root .tabs {
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding-inline: var(--spacing-5);
+}
+.cuckoo-root .pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--spacing-5) var(--spacing-3);
+}
+.cuckoo-root .off {
+  display: none;
+}
+.cuckoo-root .controls {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.cuckoo-root .accountLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--spacing-2);
+}
+.cuckoo-root .accountRow {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.cuckoo-root .plan {
+  background: var(--color-background-muted);
+  border-radius: var(--radius-inner);
+  padding: var(--spacing-0-5) var(--spacing-1-5);
+  white-space: nowrap;
+}
+.cuckoo-root .state-ok {
+  --signal: var(--color-text-teal);
+  --tint: var(--color-border-teal);
+}
+.cuckoo-root .state-limited {
+  --signal: var(--color-text-orange);
+  --tint: var(--color-border-orange);
+}
+.cuckoo-root .state-error {
+  --signal: var(--color-text-purple);
+  --tint: color-mix(in srgb, var(--color-border-purple) 55%, var(--color-border-blue));
+}
+.cuckoo-root .state-banned {
+  --signal: var(--color-text-red);
+  --tint: var(--color-border-red);
+}
+.cuckoo-root .signal {
+  color: color-mix(in srgb, var(--signal) 87%, var(--color-background-surface));
+}
+.cuckoo-root .ring {
+  flex: none;
+  width: var(--spacing-6);
+  height: var(--spacing-6);
+  cursor: help;
+  border-radius: 50%;
+  color: color-mix(in srgb, var(--tint) 73%, var(--signal));
+}
+.cuckoo-root .ring:hover,
+.cuckoo-root .ring:focus-visible {
+  color: var(--signal);
+  outline: var(--border-width) solid var(--color-border-emphasized);
+}
+.cuckoo-root .checkin,
+.cuckoo-root .recovery {
+  color: var(--color-text-secondary);
+}
+.cuckoo-root .checkin > svg {
+  color: var(--color-icon-success);
+}
+.cuckoo-root .meter {
+  color: var(--color-text-accent);
+}
+.cuckoo-root .meter.warn {
+  color: var(--color-text-warning);
+}
+.cuckoo-root .meter svg {
+  flex: none;
+}
+.cuckoo-root .breakdown {
+  padding-inline-start: var(--spacing-8);
+}
+.cuckoo-root .modelTools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-background-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.cuckoo-root .modelCell {
+  min-width: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-element);
+}
+.cuckoo-root .modelCell:has([aria-pressed='true']) {
+  border-color: var(--color-icon-accent);
+  background: color-mix(in srgb, var(--color-accent-muted) 42%, transparent);
+}
+.cuckoo-root .modelCell > button[aria-pressed='false'] {
+  color: var(--color-text-primary);
+}
+.cuckoo-root .modelCell:hover,
+.cuckoo-root .modelCell:focus-within {
+  background: var(--color-background-muted);
+}
+.cuckoo-root .modelCell > button[aria-pressed='true'] {
+  background: transparent;
+}
+.cuckoo-root .modelCell > button > * {
+  min-width: 0;
+}
+.cuckoo-root .settingsSheet {
+  height: min(100%, 26rem);
+}
+.cuckoo-root .accountPage {
+  overflow-anchor: none;
+}
+.cuckoo-root .tabs [role='tab'] {
+  white-space: nowrap;
+}
+.cuckoo-root .modelCell > button {
+  min-width: 0;
+  flex: 1;
+  justify-content: start;
+  height: auto;
+  padding: var(--spacing-2);
+  text-align: start;
+}
+.cuckoo-root .modelActions {
+  color: var(--color-text-secondary);
+  flex: none;
+}
+@media (hover: hover) {
+  .cuckoo-root .modelCell:not(:hover):not(:focus-within) .modelActions {
+    opacity: 0.62;
+  }
+  .cuckoo-root .accountRow:hover {
+    background: var(--color-background-muted);
+  }
+}
+@media (max-width: 44rem) {
+  .cuckoo-root .screen,
+  .cuckoo-root .screen.active {
+    padding: 0;
+  }
+  .cuckoo-root .sheet {
+    height: 100%;
+    border-radius: 0;
+  }
+  .cuckoo-root .titleBar,
+  .cuckoo-root .tabs,
+  .cuckoo-root .pane {
+    padding-inline: var(--spacing-3);
+  }
+  .cuckoo-root .accountLine {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .cuckoo-root .checkin {
+    grid-area: 2/1/3/3;
+    padding-inline-start: var(--spacing-8);
+  }
+  .cuckoo-root .remove {
+    grid-area: 1/3/3/4;
+  }
+  .cuckoo-root .login,
+  .cuckoo-root .plan {
+    display: none;
+  }
+  .cuckoo-root .breakdown {
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 32rem) {
+  .cuckoo-root .tabs [role='tab'] svg,
+  .cuckoo-root .brandMark {
+    display: none;
+  }
+  .cuckoo-root .signal {
+    flex-direction: column;
+    align-items: end;
+    gap: var(--spacing-0-5);
+  }
+  .cuckoo-root .recovery svg {
+    display: none;
+  }
+  .cuckoo-root .modelTools {
+    position: static;
+  }
+  .cuckoo-root .tabs {
+    justify-content: space-between;
+  }
+  .cuckoo-root .tabs > button {
+    padding-inline: var(--spacing-1);
+  }
+  .cuckoo-root .tabs > button svg {
+    display: none;
+  }
+  .cuckoo-root .tabs [role='tablist'] {
+    gap: var(--spacing-1);
+  }
+  .cuckoo-root .tabs {
+    padding-inline: var(--spacing-1);
+  }
+  .cuckoo-root .tabs [role='tab'] {
+    padding-inline: var(--spacing-1);
+  }
+}

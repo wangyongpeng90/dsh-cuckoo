@@ -46,6 +46,13 @@ updated: 2026-12-29
 - `totalTokens`：DSH `normalizeUsage` 对同时带 cacheRead + cacheWrite 的 usage 要求 `totalTokens - outputTokens === inputTokens + cacheRead + cacheWrite`，否则整条丢弃。因此只有「未同时给出两种缓存且上游 total 不小于各项之和」才采用上游 total，否则用 `input + cacheRead + cacheWrite + output`。
 - **口径说明（重要）**：旧代码 `inputTokens` 保留了完整 `prompt_tokens`，DSH 的 `pressureTokens = inputTokens + cacheReadTokens + cacheWriteTokens` 修复前后都等于完整 prompt 大小（如 346798 = 174 + 346624）。本修复纠正的是分桶归属、缓存命中显示、命中率、reasoning 与 total 自洽，**不改变上下文压力总和**。
 - **未解释的差值**：上游 400 的 1,048,804 与最后一次成功请求的 usage（旧口径 664,192）之间约 38 万的差值，不能由本修复解释。已核对：失败前 5 分钟 prompt 平滑增长（660,872 → 664,192），单步增量最大 2,304 tokens；失败前一步的工具结果只有 1,413 字符；会话日志里没有第二条成功 usage 超过 1M；网关侧旧账本（`~/.config/magpie/usage.jsonl`）最后写入停在 2026-12-23，不包含当日请求；上游错误里的数字与同一请求的 usage 字段口径为何不同仍未查明，需要上游侧信息或抓失败请求前的原始 usage 才能定论。
+  - 后续只读排查（2026-12-29 10:00–10:30）补充的线索，均不足以定论：
+    - 差值 `1,048,804 - 664,192 = 384,612`，与「上次 compaction 之后到失败前所有成功回复的 output tokens 之和」`385,395` 只差 783 tokens（0.2%）。数值上高度吻合，但机制上说不通（output 里的 tool-call 参数本来就随历史回放、已在 prompt 里；今日修复后账本里 prompt 增量也不等于上一步 output，如 `prev out 3872 / reasoning 3374 → delta 645`），只能算线索。
+    - 另一种可能的读法：664,192 只是未缓存部分、384,612 是缓存命中部分，两者相加正好是上游的 prompt 总数；但实时抓到的 75 条 WorkBuddy 原始 usage 里 `prompt_tokens` 明确含缓存（346,798 = 346,624 命中 + 174 未命中），与这种读法矛盾，除非大 prompt / 特定路由下上游换了口径。
+    - 失败前最后几分钟在同一会话里从 `deepseek-v4.1-flash` 切到 `deepseek-v4.1-flash-sg`（05:09:19Z 起，切前 prompt 597,163、切后首条 598,184），两模型都声明 1,000,000 上下文、`maxOutput` 分别 393,216 / 128,000；但切模型后仍有 30 分钟、90 次成功请求，解释不了最后一跳。
+    - 失败时 DSH 自己的上下文窗口声明是 1,000,000（`request/context` 记录），上游上限是 1,048,576；即便按 1,000,000 算，664,192 也只到 66%，所以 DSH 既没提前自动压缩，也没在 400 后自动压缩（后者已由 `asContextOverflow` 修复）。
+    - 已排除：WorkBuddy 插件 0.2.92 的 `extra_fields` 推理签名回放（只在客户端消息自带 `reasoning_content` / `reasoning_details` 时才注入 `reasoning`，我们的 Chat 编码器只发 `role/content/tool_calls`，实测编码结果无 reasoning 字段）；插件的 400 重试改写（签名 / 系统提示词 / 工具后空回复）也不改 usage 数字；DSH `isContextWindowExceededError` 对 WorkBuddy 原文返回 false（所以打码是必要的）。
+    - 仍缺的关键证据：失败那一次请求实际发往上游的 body 大小 / 原始 usage。实时账本只在成功响应后记账，失败请求没有 usage 行；要定论需要在下次复现时抓请求字节数或让上游给出 tokenizer 口径。
 
 ### 2. 上下文超限交还 DSH（`lib/magpie/generate.js`）
 

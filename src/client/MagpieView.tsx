@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Section } from '@astryxdesign/core/Section';
 import { Button } from '@astryxdesign/core/Button';
 import { TextInput } from '@astryxdesign/core/TextInput';
@@ -6,6 +6,9 @@ import { Text } from '@astryxdesign/core/Text';
 import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
+import { TabList, Tab } from '@astryxdesign/core/TabList';
+import { Tooltip } from '@astryxdesign/core/Tooltip';
+import { List, ListItem } from '@astryxdesign/core/List';
 import { Banner } from '@astryxdesign/core/Banner';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { Icon } from '@astryxdesign/core/Icon';
@@ -27,10 +30,16 @@ import {
   ArrowDownTrayIcon,
   ArrowPathIcon,
   ArrowRightIcon,
+  AdjustmentsHorizontalIcon,
   ArrowUpTrayIcon,
   BeakerIcon,
   CheckCircleIcon,
   CheckIcon,
+  ChevronDownIcon,
+  ClockIcon,
+  CubeIcon,
+  EyeIcon,
+  EyeSlashIcon,
   DocumentArrowDownIcon,
   DocumentArrowUpIcon,
   Cog6ToothIcon,
@@ -42,11 +51,29 @@ import {
   PuzzlePieceIcon,
   ShoppingBagIcon,
   TrashIcon,
+  UserGroupIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
 import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateState } from './pluginUpdateSignal';
 import { accountUsageMeta, groupUsageWindows, planLabel, type UsageWindowView } from './magpieUsage';
+import {
+  DETAIL_TABS,
+  accountStateOf,
+  detailTabSummary,
+  filterModels,
+  optionView,
+  readHideUsage,
+  ringAriaLabel,
+  selectOnlyUsable,
+  tipWindowRows,
+  usageRingSummary,
+  usageWindowsOf,
+  writeHideUsage,
+  type AccountStateView,
+  type DetailTab,
+  type UsageRingSummary,
+} from './magpieDetail';
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, init);

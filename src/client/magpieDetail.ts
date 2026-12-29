@@ -1,0 +1,280 @@
+/**
+ * Magpie 服务商详情弹窗的纯逻辑（不依赖 React / Astryx，node --test 可直接导入）。
+ * 见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md：
+ *  - 页签定义与用量折叠偏好的 localStorage 读写（不可用时兜底）；
+ *  - 账号状态映射：只依据真实存在的字段（status.rests / usage.error / ua.ok / ua 缺失），
+ *    不凭错误文本猜「封禁」，也不假设后端有统一的封禁字段；
+ *  - 折叠态账号行前的进度环摘要：主窗口用通用规则 pickMainWindow（lib/magpie/badge-quota.js）选出，
+ *    不按插件/窗口名写死，不自行累加不同窗口；无读数（used 缺失）与 0% 用量区分；
+ *  - 模型筛选 / 只选可用、插件选项文案回退、页签计数。
+ */
+
+import { pickMainWindow } from '../../lib/magpie/badge-quota.js';
+import { usageWindowView, windowName, zhBalance } from './magpieUsage.ts';
+
+export type DetailTab = 'accounts' | 'models' | 'advanced';
+
+/** 弹窗页签顺序；高级设置只在插件提供 auth.options 时出现。 */
+export const DETAIL_TABS: DetailTab[] = ['accounts', 'models', 'advanced'];
+
+/** 偏好键：隐藏用量明细（折叠）。不用 preview 字样，语义与原型一致。 */
+export const HIDE_USAGE_KEY = 'cuckoo.magpie.hideUsage';
+
+/**
+ * 读取「折叠用量」偏好：默认 true（折叠），只有明确存了 'false' 才展开；
+ * file:// 或隐私模式下 localStorage 可能抛错，此时静默回退到默认值。
+ */
+export function readHideUsage(storage?: Pick<Storage, 'getItem'> | null): boolean {
+  try {
+    const store = storage !== undefined ? storage : (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store || typeof store.getItem !== 'function') return true;
+    return store.getItem(HIDE_USAGE_KEY) !== 'false';
+  } catch (_) {
+    return true;
+  }
+}
+
+/** 写入「折叠用量」偏好；写不进（配额/隐私模式）不影响 UI 状态，返回是否成功。 */
+export function writeHideUsage(hide: boolean, storage?: Pick<Storage, 'setItem'> | null): boolean {
+  try {
+    const store = storage !== undefined ? storage : (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store || typeof store.setItem !== 'function') return false;
+    store.setItem(HIDE_USAGE_KEY, hide ? 'true' : 'false');
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/**
+ * 账号在详情里的状态。后端没有统一的「封禁」字段：
+ *  - resting：status.rests[provider][account] 里 until 尚未过期（429/402 后休息）；
+ *  - error：该账号用量请求失败（ua.ok === false）或 usage.error 非空；
+ *  - pending：首次加载中、还没拿到该账号的用量结果；
+ *  - unknown：没有用量数据 / 插件没读取 / 返回空窗口（notRead）；
+ *  - ok：拿到用量且无错误。
+ * 注意：不按 error 文案推断封禁；插件若把封禁体现在 usage.error 里，只按「数据获取失败」展示原文。
+ */
+export type AccountState = 'ok' | 'resting' | 'error' | 'pending' | 'unknown';
+
+export interface AccountStateView {
+  state: AccountState;
+  label: string;
+  /** 状态色（用于 StatusDot；必须配可见文字，不能是唯一信号）。 */
+  tone: 'success' | 'warning' | 'error' | 'neutral';
+  /** 是否已拿到用量结果（error 仍可能带上次读数）。 */
+  hasData: boolean;
+}
+
+export function accountStateOf(input: {
+  rest?: { until?: number | string } | null;
+  loading?: boolean;
+  /** 账号用量结果：{ ok: true, usage } | { ok: false, error } | null（还没返回）。 */
+  ua?: any;
+  usage?: any;
+  now?: number;
+}): AccountStateView {
+  const now = typeof input.now === 'number' ? input.now : Date.now();
+  const rest = input.rest;
+  const resting = !!(rest && Number(rest.until) > now);
+  const ua = input.ua || null;
+  const usage = input.usage || (ua && ua.ok ? ua.usage : null) || null;
+  if (resting) return { state: 'resting', label: '休息中', tone: 'warning', hasData: !!usage };
+  if (ua && ua.ok === false) return { state: 'error', label: '数据获取失败', tone: 'error', hasData: false };
+  if (usage && usage.error) return { state: 'error', label: '数据获取失败', tone: 'error', hasData: true };
+  if (usage && usage.notRead === true) return { state: 'unknown', label: '未读取用量', tone: 'neutral', hasData: true };
+  if (!ua && !usage) {
+    if (input.loading) return { state: 'pending', label: '读取中', tone: 'neutral', hasData: false };
+    return { state: 'unknown', label: '未读到用量', tone: 'neutral', hasData: false };
+  }
+  if (usage && usageWindowsOf(usage).length === 0 && !usage.balance && !usage.plan && !usage.until) {
+    return { state: 'unknown', label: '暂无用量数据', tone: 'neutral', hasData: true };
+  }
+  return { state: 'ok', label: '正常', tone: 'success', hasData: !!usage };
+}
+
+export interface UsageRingSummary {
+  /** 主窗口已用比例（0–100）；null 表示无读数/无法换算比例，不是 0%。 */
+  percent: number | null;
+  /** 环形进度（0–100，已夹紧）；无读数时 0。 */
+  progress: number;
+  /** 摘要文案：如「已用 43%」「已用完」「已用 0%」；无比例时回退到主窗口金额或「暂无用量」。 */
+  text: string;
+  /** 主窗口（pickMainWindow 的通用规则选出）；没有窗口时为 null。 */
+  main: any | null;
+  mainName: string;
+  /** 主窗口数值文案（display 或 amount/limit / 余额回退）。 */
+  mainAmount: string;
+  /** 是否达到告警阈值（≥90% 或已用完）。 */
+  high: boolean;
+}
+
+/** 单个窗口的已用比例（0–100）；used 缺失/非法且无法由 amount/limit 换算时返回 null（无读数 ≠ 0%）。 */
+export function windowPercent(w: any): number | null {
+  if (!w || typeof w !== 'object') return null;
+  const clamp = (n: number) => Math.min(100, Math.max(0, n));
+  const rawUsed = w.used;
+  if (rawUsed !== null && rawUsed !== undefined && rawUsed !== '') {
+    const used = Number(rawUsed);
+    if (Number.isFinite(used)) return clamp(used);
+  }
+  const limit = Number(w.limit);
+  const rawAmount = w.amount;
+  if (limit > 0 && rawAmount !== null && rawAmount !== undefined && rawAmount !== '') {
+    const amount = Number(rawAmount);
+    if (Number.isFinite(amount)) return clamp((amount / limit) * 100);
+  }
+  return null;
+}
+
+/** 把 usage.windows 的原始顺序做一份安全数组（供详情明细与环摘要复用）。 */
+export function usageWindowsOf(usage: any): any[] {
+  return (usage && Array.isArray(usage.windows) ? usage.windows : []).filter((w: any) => w && typeof w === 'object');
+}
+
+/** 主窗口的数值文案：优先 display；有 limit 时 amount/limit；余额型窗口回退 balanceText / balance。 */
+export function mainWindowAmountText(main: any): string {
+  if (!main || typeof main !== 'object') return '';
+  const display = String(main.display || '').trim();
+  if (display) return zhBalance(display).replace(/\s*\/\s*/g, '/');
+  const limit = Number(main.limit) || 0;
+  const unit = main.unit ? ' ' + main.unit : '';
+  if (limit > 0) {
+    const amount = main.amount != null ? main.amount : (main.balance != null ? main.balance : main.used);
+    if (amount != null) return zhBalance(String(amount) + ' / ' + String(limit) + unit);
+  }
+  const balanceText = String(main.balanceText || '').trim();
+  if (balanceText) return zhBalance(balanceText);
+  if (main.balance != null) return zhBalance(String(main.balance) + unit);
+  return '';
+}
+
+/**
+ * 折叠态进度环的摘要：只取一个主窗口（不累加不同窗口）。
+ * 主窗口按 pickMainWindow 的通用规则（aside/credits 不参与限额；余额型优先、已用比例最高优先）；
+ * 若主窗口没有可换算的已用比例（例如钱包余额窗口），退回已用比例最高的可读窗口，让环仍能反映额度。
+ */
+export function usageRingSummary(usage: any): UsageRingSummary {
+  const empty: UsageRingSummary = { percent: null, progress: 0, text: '暂无用量', main: null, mainName: '', mainAmount: '', high: false };
+  if (!usage || typeof usage !== 'object') return empty;
+  const wins = usageWindowsOf(usage);
+  if (!wins.length) {
+    // 纯余额/订阅型插件没有 windows：不编造比例，只展示余额文字。
+    const balance = zhBalance(String(usage.balance || '').trim());
+    if (balance) return { ...empty, text: balance, mainAmount: balance };
+    return empty;
+  }
+  let main: any = pickMainWindow(usage) || wins[0];
+  let percent = windowPercent(main);
+  if (percent == null) {
+    let best: any = null;
+    let bestPct = -1;
+    for (const w of wins) {
+      const p = windowPercent(w);
+      if (p != null && p > bestPct) { best = w; bestPct = p; }
+    }
+    if (best) { main = best; percent = bestPct; }
+  }
+  const mainAmount = mainWindowAmountText(main);
+  const rounded = percent == null ? null : Math.round(percent);
+  const text = rounded == null ? (mainAmount || '暂无用量') : (rounded >= 100 ? '已用完' : '已用 ' + rounded + '%');
+  const high = percent != null && percent >= 90;
+  return {
+    percent,
+    progress: percent == null ? 0 : Math.min(100, Math.max(0, percent)),
+    text,
+    main,
+    mainName: windowName(String(main.name || '')),
+    mainAmount,
+    high,
+  };
+}
+
+/** 悬停/聚焦明细里的窗口行：名称 + 用量/百分比/重置时间（无 display 时余额型窗口回退 balanceText/balance）。 */
+export interface TipWindowRowView {
+  key: string;
+  name: string;
+  detail: string;
+  high: boolean;
+}
+
+export function tipWindowRows(usage: any, now: number = Date.now()): TipWindowRowView[] {
+  const wins = usageWindowsOf(usage);
+  return wins.map((w, i) => {
+    const view = usageWindowView(w, now);
+    let detail = view.detailText;
+    if (!detail) {
+      const balanceText = String(w.balanceText || '').trim();
+      const unit = w.unit ? ' ' + w.unit : '';
+      const fallback = balanceText || (w.balance != null ? String(w.balance) + unit : '');
+      detail = zhBalance(fallback) || '—';
+    }
+    return { key: String(w.name || 'window') + '#' + i, name: view.name, detail, high: view.high };
+  });
+}
+
+/** 账号行头部的状态文案（含休息补充），避免在 TSX 里堆条件。 */
+export function accountStatusLine(state: AccountStateView, extras?: { restText?: string }): string {
+  const parts: string[] = [state.label];
+  if (state.state === 'resting' && extras && extras.restText) parts.push(extras.restText);
+  return parts.join(' · ');
+}
+
+/** 进度环的读屏/悬停名称：账号、状态、主窗口与已用比例（无读数时明确说暂无用量，不读成 0%）。 */
+export function ringAriaLabel(name: string, state: AccountStateView, summary: UsageRingSummary): string {
+  const parts: string[] = [String(name || ''), state.label];
+  if (summary.percent == null) parts.push(summary.mainName ? summary.mainName + ' ' + summary.text : summary.text);
+  else parts.push((summary.mainName ? summary.mainName + ' ' : '') + summary.text + (summary.mainAmount ? '（' + summary.mainAmount + '）' : ''));
+  return parts.join('，');
+}
+
+export interface ModelFilterResult {
+  shown: any[];
+  selectedCount: number;
+  total: number;
+  /** 已启用但测试失败的模型 id（只选可用用）。 */
+  failedSelected: string[];
+  failedAny: string[];
+  testingAny: boolean;
+}
+
+/** 模型筛选与测试统计：查询词匹配 name/id（大小写不敏感），不依赖具体 maker/插件。 */
+export function filterModels(catalog: any[], query: string, selected: string[] | Set<string>, tests: Record<string, any>): ModelFilterResult {
+  const list = Array.isArray(catalog) ? catalog.filter((m: any) => m && typeof m === 'object') : [];
+  const q = String(query || '').trim().toLowerCase();
+  const shown = !q ? list : list.filter((m: any) => String(m.name || '').toLowerCase().includes(q) || String(m.id || '').toLowerCase().includes(q));
+  const selectedSet = selected instanceof Set ? selected : new Set(Array.isArray(selected) ? selected : []);
+  const selectedCount = list.filter((m: any) => selectedSet.has(m.id)).length;
+  const failedSelected = list.filter((m: any) => selectedSet.has(m.id) && tests && tests[m.id] && tests[m.id].state === 'error').map((m: any) => m.id);
+  const failedAny = list.filter((m: any) => tests && tests[m.id] && tests[m.id].state === 'error').map((m: any) => m.id);
+  const testingAny = list.some((m: any) => tests && tests[m.id] && tests[m.id].state === 'testing');
+  return { shown, selectedCount, total: list.length, failedSelected, failedAny, testingAny };
+}
+
+/** 只选可用：从当前选择里去掉测试失败的模型，返回新的 id 列表（保持原顺序）。 */
+export function selectOnlyUsable(selected: string[] | Set<string>, failedIds: string[]): string[] {
+  const failed = new Set(Array.isArray(failedIds) ? failedIds : []);
+  return Array.from(selected instanceof Set ? selected : Array.isArray(selected) ? selected : []).filter((id) => !failed.has(id));
+}
+
+/** 高级设置页的插件选项：labels.zh / labels['zh-CN'] 优先，回退 label / key；值优先已保存的 optionValues，否则默认值。 */
+export function optionView(prov: any, o: any): { key: string; label: string; description: string; value: boolean } {
+  const labels = o && o.labels && typeof o.labels === 'object' ? o.labels : {};
+  const descriptions = o && o.descriptions && typeof o.descriptions === 'object' ? o.descriptions : {};
+  const values = prov && prov.optionValues && typeof prov.optionValues === 'object' ? prov.optionValues : {};
+  const key = String((o && o.key) || '');
+  const label = String(labels.zh || labels['zh-CN'] || (o && o.label) || key || '');
+  const description = String(descriptions.zh || descriptions['zh-CN'] || (o && o.description) || '');
+  const value = typeof values[key] === 'boolean' ? values[key] : !!(o && o.default === true);
+  return { key, label, description, value };
+}
+
+/** 页签计数：账号数、已启用/可选模型数；高级设置只有有选项时才返回。 */
+export function detailTabSummary(prov: any, catalog: any[], selected: string[] | Set<string>): { accounts: number; modelsEnabled: number; modelsTotal: number; hasAdvanced: boolean } {
+  const accounts = Array.isArray(prov && prov.accounts) ? prov.accounts.length : 0;
+  const selectedSet = selected instanceof Set ? selected : new Set(Array.isArray(selected) ? selected : []);
+  const list = Array.isArray(catalog) ? catalog : [];
+  const modelsEnabled = list.filter((m: any) => selectedSet.has(m && m.id)).length;
+  const hasAdvanced = Array.isArray(prov && prov.options) && prov.options.length > 0;
+  return { accounts, modelsEnabled, modelsTotal: list.length, hasAdvanced };
+}

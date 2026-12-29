@@ -62,3 +62,27 @@ updated: 2026-12-29
 - [x] 新增 `scripts/test-magpie-display-name.mjs`（纯逻辑）与 `scripts/test-magpie-display-name-loader.mjs`（真实 loader 子进程 + 合成插件）；`node --test scripts/test-magpie-*.mjs` 32/32 通过。
 - [x] `node --check` 通过；`client/client.js` 已重建，diff 仅本次源码改动；未改主 worktree / `~/.dsh` 数据 / 其他模块。
 - [ ] 在实时 DSH 桌面窗口人工确认：已安装插件列表 WorkBuddy 卡片显示「WorkBuddy 国际版 (WorkBuddy AI)」+ 简介、市场卡片 provider 行显示中文名、登录引导/详情标题正确（需重启/热加载到运行中 profile 才能看到；本次按要求不动主 worktree 与运行中 DSH，留给 lead 合并后验收）。
+
+## 复核（2026-12-29，分支 fix/261229-d5pl4y-display-name-audit）
+
+### magpie 官方如何决定名称（逐项核对当前 magpie 源码，HEAD `baf6f86`）
+
+1. **数据源与 key 类型**：`internal/gui/assets/app.js` 的 `SUBS` 表 19 条，`agent` 字段是「订阅 / agent id」（与 provider id 一致：`workbuddy-ai`、`workbuddy`、`qoder`、`qoder-cn`、`codex`、`claude`、`chatgpt-api`、`cursor`、`grok`、`copilot`、`zcode`、`commandcode-plan`、`devin`、`zed`、`factory`、`mimo-app`、`kiro`、`gemini`、`antigravity`）。`subNames(ids)` 用 `SUBS.find(x => x.agent === id)?.name || providers.plugins.find(x => x.id === id)?.name || id`——先查官方表，再查插件 provider 的 name，最后回退 id。我们的 `OFFICIAL_SUBSCRIPTION_NAMES → 插件 config name → id` 回退顺序与它一致。
+2. **语言是动态的**：`SUBS` 里 16 条 `name` 是静态字符串；`workbuddy-ai`、`qoder`、`qoder-cn` 三条用 `get name() { return t("...") }`，经 `i18n.js` 的 `I18N[locale]` 按当前界面语言取译文（`zh`: WorkBuddy 国际版 (WorkBuddy AI) / Qoder 国际版 (qoder.com) / Qoder 中国版 (qoder.cn)；`en` 即英文原名；另有 `zh-TW`/`ja`/`de`/`ko`）。i18n 的 zh 段里这 19 个英文名只有上述 3 条有译文，其余 `t()` 原样返回英文（如 `codex` 在 SUBS 里就是 `name: "ChatGPT"`，不是 `Codex`；`zcode` 是 `ZCode (GLM Coding Plan)`）。
+3. **19 条逐项比对结果**：与 magpie 当前源码 `app.js` 的 `SUBS` + `i18n.js` 的 `zh` 段**逐字一致**（含大小写、括号、空格）；无遗漏、无多余、无翻译错误。脚本比对结论：19/19 OK，`extra keys: []`。
+4. **使用位置**：Add 面板订阅磁贴（`subTile` 用 `shortName(x.name)` 去掉末尾括号）、登录引导/登录弹窗标题与提示（`sub.name` 全文）、Provider 行/卡片名（`p.name` 来自后端 provider 信息，对插件 provider 是 `plugin.Provider.Name` = 插件 config 给的 name，不是 SUBS 名）、Provider 编辑页路径面包屑（`p.name`）。也就是说：**magpie 的 Provider 列表/路由名用插件/配置的 name；SUBS 本地化名用于订阅选择与登录引导**。
+5. **是否所有条目都对应真实插件 provider id**：registry 缓存里实际出现的 SUBS id 有 `workbuddy`、`workbuddy-ai`、`qoder`、`qoder-cn`、`zcode`、`zed`、`devin`、`factory`、`grok`、`cursor`、`kiro`、`mimo-app`、`commandcode-plan`；`claude`/`codex`/`chatgpt-api`/`copilot`/`gemini`/`antigravity` 是 magpie 内置订阅 id（官方表本身也是订阅/agent id 表，插件化后仍沿用同 id；如 copilot 插件 provider id 是 `github-copilot`，不命中表，按插件 name `GitHub Copilot` 显示——正确，不应强行改名）。
+6. **结论：现有映射方式基本正确**。19 条官方表 + 插件 name 回退是 magpie 官方自己的做法（`subNames` 同序），属于「官方目录静态数据」，对所有匹配项一视同仁、未命中回退，不是单插件特判。复核后修正/补充如下：
+   - `providerDisplayName(id, fallback, locale)` / `providerDisplayNames(ids, locale)` 增加 `locale` 参数与 `normalizeLocale()`：与 magpie 的 `t()` 一致，英文界面取 `en`、中文界面取 `zh`；**缺省仍为 `zh`**，因为 dsh-cuckoo 管理页与状态栏胶囊全部是中文文案（且 DSH 未向插件面板暴露当前界面语言），保留参数供调用方/测试显式指定；
+   - 注释明确：官方 `shortName()` 只用于 Add 磁贴等窄空间，dsh-cuckoo 的插件卡片/详情/登录引导/胶囊统一展示完整名（用户要的正是带括号的「WorkBuddy 国际版 (WorkBuddy AI)」）；
+   - `scripts/test-magpie-display-name.mjs` 补 locale 用例（en/zh/zh-CN、缺省、非内置不翻译）。
+   - 路由/provider id 语义保持原样：`snapshot.providers[p.id].name` 仍是插件 name，`snapshot.routes[...].providerId` 仍是原 id，`displayName` 只用于展示与 DSH 路由的展示名（`route.name`），未改任何 provider id / 模型 id / 路由 id。
+
+### 链路一致性复核
+
+- `loader-host.js`：`providers` 返回 `{ id, name, displayName }`，`name` 保持插件 config 值不变；
+- `service.rebuild()`：`meta.name` 不变，新增 `meta.displayName`；DSH 路由 `name` = `displayName`（多账号追加 ` · 账号label` / 轮询后缀），`routeId`/`providerId` 仍是原 id；`sessionAccount().providerName`、`detail().providers[]`、导入预览 `providers[]`、`exportableAccounts()`、`exportMagpieAccounts()` 均带 `displayName`；
+- `market.js` / `service.market()`：`providerNames` 由同一张表生成，旧缓存即时补齐；
+- `account-export.js`：导出文件的 `providerName` 用 `displayName`，导入校验回退 `providerDisplayName`；
+- `MagpieView.tsx`：`providerLabel(p) = displayName || name || id`，已安装列表/市场/登录引导/详情/导入确认/导出勾选/账号选择统一使用；`displayNameOf(pkg)` 优先市场条目的插件名（插件名不是 provider 名，合理）。
+- 未发现 `name` 与 `displayName` 混用导致 DSH 路由/provider id 被改名的问题。

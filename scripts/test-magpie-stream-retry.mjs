@@ -36,7 +36,13 @@ const {
   resetStreamRetryChains,
   reconcileRetryChain,
 } = await import("../lib/magpie/stream-retry.js");
-const { magpieGenerate, REST_MS } = await import("../lib/magpie/generate.js");
+const {
+  magpieGenerate,
+  REST_MS,
+  EMPTY_RESPONSE_CODE,
+  EMPTY_RESPONSE_MESSAGE,
+  isVisibleOutputChunk,
+} = await import("../lib/magpie/generate.js");
 const { MagpieService } = await import("../lib/magpie/service.js");
 const { fetchErrorFacts, errorFromFacts, errorPayload, isTerminatedError } = await import("../lib/magpie/fetch-error.js");
 const { MagpieHost } = await import("../lib/magpie/host.js");
@@ -98,6 +104,67 @@ function httpErrorStream(status, message) {
   return async function* () {
     yield { type: "head", status, headers: {} };
     yield { type: "chunk", data: Buffer.from(JSON.stringify({ error: { message } }), "utf8") };
+  };
+}
+
+// 空响应流：仅 reasoning + usage + stop（复现真实会话 620e7937：只有 reasoning，无正文/工具调用）。
+function emptyReasoningStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [{ delta: { reasoning_content: "think only" } }] }) };
+    yield { type: "chunk", data: sse({ choices: [{ delta: {}, finish_reason: "stop" }], usage: { prompt_tokens: 1, completion_tokens: 2, total_tokens: 3 } }) };
+  };
+}
+
+// 上游直接空 stop：除 head 外只产生 finish stop，没有任何 chunk yield 给 DSH（走内部重试路径）。
+function emptyDirectStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [{ delta: {}, finish_reason: "stop" }] }) };
+  };
+}
+
+function whitespaceOnlyStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [{ delta: { content: "  \n\t " } }] }) };
+  };
+}
+
+function usageOnlyStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [], usage: { prompt_tokens: 5, completion_tokens: 0, total_tokens: 5 } }) };
+  };
+}
+
+function toolCallStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [{ delta: { tool_calls: [{ index: 0, id: "call_1", type: "function", function: { name: "run_code", arguments: "{\"code\":\"1\"}" } }] } }] }) };
+    yield { type: "chunk", data: sse({ choices: [{ delta: {}, finish_reason: "tool_calls" }] }) };
+  };
+}
+
+function reasoningMaxTokensStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [{ delta: { reasoning_content: "thinking until cutoff" } }] }) };
+    yield { type: "chunk", data: sse({ choices: [{ delta: {}, finish_reason: "length" }] }) };
+  };
+}
+
+function emptyMaxTokensStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [{ delta: {}, finish_reason: "length" }] }) };
+  };
+}
+
+function toolCallsFinishWithoutBlockStream() {
+  return async function* () {
+    yield { type: "head", status: 200, headers: {} };
+    yield { type: "chunk", data: sse({ choices: [{ delta: {}, finish_reason: "tool_calls" }] }) };
   };
 }
 
@@ -629,6 +696,300 @@ test("host.js：handleLine / fetchStream 把 loader-host 的 causeCode/status/ha
     assert.equal(error.hasHead, undefined, "控制面错误没有 hasHead 字段");
     return true;
   });
+});
+
+test("isVisibleOutputChunk：非空白正文/tool-call block-end 算可见；reasoning/usage/空白/未完成 tool-call 不算", () => {
+  assert.equal(isVisibleOutputChunk({ type: "text-delta", text: "hi" }), true);
+  assert.equal(isVisibleOutputChunk({ type: "text-delta", text: "  \n\t" }), false, "空白正文不算可见");
+  assert.equal(isVisibleOutputChunk({ type: "block-end", index: 0, block: { type: "text", text: " ok " } }), true);
+  assert.equal(isVisibleOutputChunk({ type: "block-end", index: 0, block: { type: "text", text: " \n" } }), false);
+  assert.equal(isVisibleOutputChunk({ type: "block-end", index: 0, block: { type: "reasoning", text: "lots of reasoning" } }), false, "reasoning 不算可见");
+  assert.equal(isVisibleOutputChunk({ type: "reasoning-delta", index: 0, text: "think" }), false);
+  assert.equal(isVisibleOutputChunk({ type: "block-start", index: 0, blockType: "reasoning" }), false);
+  assert.equal(isVisibleOutputChunk({ type: "block-end", index: 0, block: { type: "tool-call", id: "c", name: "run_code", arguments: "{}" } }), true, "完成 tool-call 算可见");
+  assert.equal(isVisibleOutputChunk({ type: "tool-call" }), true);
+  assert.equal(isVisibleOutputChunk({ type: "block-end", index: 0, block: { type: "image" } }), true);
+  assert.equal(isVisibleOutputChunk({ type: "block-end", index: 0, block: { type: "file" } }), true);
+  assert.equal(isVisibleOutputChunk({ type: "block-start", index: 0, blockType: "tool-call" }), false, "仅 started tool-call 不算已完成输出");
+  assert.equal(isVisibleOutputChunk({ type: "tool-call-delta", index: 0, id: "c", name: "run_code", argumentsDelta: "{" }), false);
+  assert.equal(isVisibleOutputChunk({ type: "block-start", index: 0, blockType: "text" }), false);
+  assert.equal(isVisibleOutputChunk({ type: "usage", usage: { outputTokens: 100 } }), false);
+  assert.equal(isVisibleOutputChunk({ type: "finish", reason: { kind: "stop" } }), false);
+});
+
+test("仅 reasoning + stop：判定空响应，抛 MAGPIE_STREAM_RETRY 并保留链；DSH 重跑成功且只输出新内容", async () => {
+  const providerId = "empty-reasoning";
+  const route = routeFor(providerId, [providerId], "order");
+  const host = makeHost([emptyReasoningStream(), okStream("hello")]);
+  const svc = makeService(host);
+  const state = { service: svc, routes: { [route.routeId]: route } };
+  const options = optionsFor(route);
+  const deps = depsFor(state);
+  const first = await collect(magpieGenerate(options, null, deps));
+  assert.deepEqual(first.chunks.map((c) => c.type), ["block-start", "reasoning-delta", "block-end", "usage"], "reasoning/usage 正常 yield；finish 暂存");
+  assert.equal(first.chunks.some((c) => c.type === "finish"), false, "空响应不能先 yield finish stop（否则同 attempt 双 finish）");
+  assert.equal(first.error.message, EMPTY_RESPONSE_MESSAGE);
+  assert.equal(first.error.code, MAGPIE_STREAM_RETRY_CODE, "已 yield 分片 → 交 DSH 整步重跑");
+  assert.deepEqual(first.error.failure, { message: EMPTY_RESPONSE_MESSAGE, code: MAGPIE_STREAM_RETRY_CODE });
+  assert.equal(host.calls.length, 1, "已 yield reasoning，不在本次生成器内重放");
+  assert.equal(streamRetryChainCount(), 1, "链状态保留给 DSH 重跑");
+  // 模拟 DSH 重试（同一步、同一 options）：从头输出新内容，不重复旧 reasoning
+  const second = await collect(magpieGenerate(options, null, deps));
+  assert.equal(second.error, null);
+  assert.equal(textOfChunks(second.chunks), "hello");
+  assert.deepEqual(second.chunks.map((c) => c.type), ["block-start", "text-delta", "block-end", "finish"]);
+  assert.equal(second.chunks.some((c) => c.type === "finish" && c.reason.kind === "stop"), true, "正常结束仍 yield finish stop");
+  assert.equal(host.calls.length, 2);
+  assert.equal(streamRetryChainCount(), 0, "成功后清理链");
+});
+
+test("同账号连续 6 次空响应（每次已 yield reasoning）→ 第 7 次切到下一账号成功；DSH 重试不放大", async () => {
+  const providerId = "empty-mid-switch";
+  const route = routeFor(providerId, [providerId, providerId + "#2"], "rotate");
+  const plans = [
+    ...Array.from({ length: 6 }, () => emptyReasoningStream()),
+    okStream("from-b"),
+  ];
+  const host = makeHost(plans);
+  const svc = makeService(host);
+  const state = { service: svc, routes: { [route.routeId]: route } };
+  const options = optionsFor(route);
+  const run = await runWithDshRetry(route, options, state, []);
+  assert.equal(run.policy.maxRetries, 11, "2 账号 × 6 次尝试 - 1 = 11");
+  assert.equal(run.retries, 6, "6 次空响应触发 6 次 DSH 重跑");
+  assert.equal(run.attempts.length, 7, "6 次 A + 1 次 B");
+  assert.equal(run.final.error, null);
+  assert.equal(textOfChunks(run.final.chunks), "from-b");
+  assert.deepEqual(host.calls.map((c) => c.params.account), [
+    providerId, providerId, providerId, providerId, providerId, providerId, providerId + "#2",
+  ], "第 6 次空响应后切到 B，第 7 次（DSH 第 6 次重试）落到 B");
+  for (let i = 0; i < 6; i += 1) {
+    assert.equal(run.attempts[i].error.code, MAGPIE_STREAM_RETRY_CODE, "第 " + (i + 1) + " 次交 DSH 重跑");
+    assert.equal(run.attempts[i].error.message, EMPTY_RESPONSE_MESSAGE);
+    assert.equal(run.attempts[i].chunks.some((c) => c.type === "reasoning-delta"), true, "已 yield 半截 reasoning");
+    assert.equal(run.attempts[i].chunks.some((c) => c.type === "finish"), false, "空响应 attempt 不含 finish stop");
+  }
+  assert.equal(streamRetryChainCount(), 0);
+  assert.equal(svc.sticks[providerId][options.sessionId].account, providerId + "#2");
+  assert.equal(svc.serving[options.sessionId].account, providerId + "#2");
+});
+
+test("全部账号耗尽：2×6 次空响应 → exhaustedError，DSH 不再重试（不 5×5 放大）", async () => {
+  const providerId = "empty-mid-exhaust";
+  const route = routeFor(providerId, [providerId, providerId + "#2"], "rotate");
+  const host = makeHost([emptyReasoningStream()]);
+  const svc = makeService(host);
+  const state = { service: svc, routes: { [route.routeId]: route } };
+  const options = optionsFor(route);
+  const run = await runWithDshRetry(route, options, state, []);
+  assert.equal(run.policy.maxRetries, 11);
+  assert.equal(run.attempts.length, 12, "2 账号 × 6 次尝试，总尝试数受控");
+  assert.equal(run.retries, 11, "DSH 重试用满安全上限即停止");
+  assert.equal(run.retryableAtStop, false, "最后一次抛不可重试错误（exhaustedError）");
+  assert.equal(run.final.error.code, undefined, "exhaustedError 不带 MAGPIE_STREAM_RETRY");
+  assert.equal(run.final.error.message.includes("所有 Magpie 账号都请求失败，已依次尝试 2 个账号"), true, run.final.error.message);
+  assert.equal(run.final.error.message.includes(EMPTY_RESPONSE_MESSAGE), true, run.final.error.message);
+  assert.equal(host.calls.length, 12);
+  assert.deepEqual(host.calls.map((c) => c.params.account), [
+    providerId, providerId, providerId, providerId, providerId, providerId,
+    providerId + "#2", providerId + "#2", providerId + "#2", providerId + "#2", providerId + "#2", providerId + "#2",
+  ]);
+  assert.equal(streamRetryChainCount(), 0);
+  for (const a of run.attempts.slice(0, 11)) assert.equal(a.error.code, MAGPIE_STREAM_RETRY_CODE);
+});
+
+test("未 yield 的空响应（上游直接空 stop）：内部重试 5 次后切下一账号；全耗尽报错", async () => {
+  // A) A 连续 6 次空 stop → 第 7 次切 B 成功（内部重试，不需要 DSH 重跑）
+  {
+    const providerId = "empty-direct-switch";
+    const route = routeFor(providerId, [providerId, providerId + "#2"], "quota");
+    const plans = [...Array.from({ length: 6 }, () => emptyDirectStream()), okStream("from-b")];
+    const host = makeHost(plans);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const delays = [];
+    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+    assert.equal(res.error, null);
+    assert.equal(textOfChunks(res.chunks), "from-b");
+    assert.deepEqual(host.calls.map((c) => c.params.account), [
+      providerId, providerId, providerId, providerId, providerId, providerId, providerId + "#2",
+    ], "第 6 次失败后切号，第 7 次落到新账号");
+    assert.deepEqual(delays, [400, 800, 1600, 2000, 2000], "内部退避");
+    assert.equal(streamRetryChainCount(), 0);
+  }
+  // B) 两个账号都 6 次空 stop → 12 次尝试后 exhaustedError（单次调用内完成，不经过 DSH 重试）
+  {
+    const providerId = "empty-direct-exhaust";
+    const route = routeFor(providerId, [providerId, providerId + "#2"], "rotate");
+    const host = makeHost([emptyDirectStream()]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const delays = [];
+    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+    assert.equal(host.calls.length, 12);
+    assert.deepEqual(delays, [400, 800, 1600, 2000, 2000, 400, 800, 1600, 2000, 2000]);
+    assert.equal(res.error.message.includes("所有 Magpie 账号都请求失败，已依次尝试 2 个账号"), true, res.error.message);
+    assert.equal(res.error.message.includes(EMPTY_RESPONSE_MESSAGE), true, res.error.message);
+    assert.equal(res.error.code, undefined);
+    assert.equal(streamRetryChainCount(), 0);
+  }
+});
+
+test("最终错误表现：单账号 6 次空响应后保留 EMPTY_RESPONSE code/failure 与原中文文案", async () => {
+  const providerId = "empty-final";
+  const route = routeFor(providerId, [providerId], "order");
+  const host = makeHost([emptyDirectStream()]);
+  const svc = makeService(host);
+  const state = { service: svc, routes: { [route.routeId]: route } };
+  const delays = [];
+  const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+  assert.equal(host.calls.length, 6, "初始 1 次 + 5 次重试");
+  assert.deepEqual(delays, [400, 800, 1600, 2000, 2000]);
+  assert.equal(res.error.message, EMPTY_RESPONSE_MESSAGE);
+  assert.equal(res.error.code, EMPTY_RESPONSE_CODE, "最终保留 EMPTY_RESPONSE 语义（DSH policy 只重试 STREAM code）");
+  assert.deepEqual(res.error.failure, { message: EMPTY_RESPONSE_MESSAGE, code: EMPTY_RESPONSE_CODE });
+  assert.notEqual(res.error.code, MAGPIE_STREAM_RETRY_CODE);
+  assert.equal(streamRetryChainCount(), 0);
+});
+
+test("空白正文 / 仅有 usage 后 stop 也算空响应；finish tool-calls 但无工具块同样不当作正常回答", async () => {
+  // 仅空白正文：trim 后无可见输出；已 yield 文本分片 → DSH 重跑
+  {
+    const providerId = "empty-whitespace";
+    const route = routeFor(providerId, [providerId], "order");
+    const host = makeHost([whitespaceOnlyStream(), okStream("ok")]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const options = optionsFor(route);
+    const deps = depsFor(state);
+    const first = await collect(magpieGenerate(options, null, deps));
+    assert.equal(first.error.code, MAGPIE_STREAM_RETRY_CODE);
+    assert.equal(first.error.message, EMPTY_RESPONSE_MESSAGE);
+    assert.equal(first.chunks.some((c) => c.type === "text-delta"), true, "空白 text-delta 已 yield");
+    assert.equal(first.chunks.some((c) => c.type === "finish"), false);
+    const second = await collect(magpieGenerate(options, null, deps));
+    assert.equal(second.error, null);
+    assert.equal(textOfChunks(second.chunks), "ok");
+  }
+  // 仅 usage + stop：usage 已 yield（算已触碰 DSH 流）→ DSH 重跑；无可见输出
+  {
+    const providerId = "empty-usage";
+    const route = routeFor(providerId, [providerId], "order");
+    const host = makeHost([usageOnlyStream(), okStream("ok2")]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const options = optionsFor(route);
+    const deps = depsFor(state);
+    const first = await collect(magpieGenerate(options, null, deps));
+    assert.equal(first.error.code, MAGPIE_STREAM_RETRY_CODE);
+    assert.equal(first.chunks.some((c) => c.type === "usage"), true, "usage 已 yield");
+    assert.equal(first.chunks.some((c) => c.type === "finish"), false);
+    const second = await collect(magpieGenerate(options, null, deps));
+    assert.equal(second.error, null);
+    assert.equal(textOfChunks(second.chunks), "ok2");
+  }
+  // finish tool-calls 但没有任何 tool-call 块：按「无可见输出且非 max-tokens」视为空响应（内部重试）
+  {
+    const providerId = "empty-toolcalls";
+    const route = routeFor(providerId, [providerId], "order");
+    const host = makeHost([toolCallsFinishWithoutBlockStream(), okStream("ok3")]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const delays = [];
+    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+    assert.equal(res.error, null);
+    assert.equal(textOfChunks(res.chunks), "ok3");
+    assert.equal(host.calls.length, 2, "第一次空 finish 未 yield 任何分片 → 内部重试一次成功");
+    assert.deepEqual(delays, [400]);
+  }
+});
+
+test("不误判：正常正文 / 完整 tool-call / max-tokens 截断（reasoning-only 或空）保持原行为", async () => {
+  // 正常正文
+  {
+    const providerId = "normal-text";
+    const route = routeFor(providerId, [providerId], "order");
+    const host = makeHost([okStream("hello")]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const delays = [];
+    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+    assert.equal(res.error, null);
+    assert.equal(textOfChunks(res.chunks), "hello");
+    assert.equal(res.chunks.some((c) => c.type === "finish" && c.reason.kind === "stop"), true);
+    assert.equal(host.calls.length, 1);
+    assert.deepEqual(delays, []);
+  }
+  // 完整 tool-call（block-end tool-call + finish tool-calls）
+  {
+    const providerId = "normal-tool";
+    const route = routeFor(providerId, [providerId], "order");
+    const host = makeHost([toolCallStream()]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const delays = [];
+    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+    assert.equal(res.error, null);
+    assert.equal(res.chunks.some((c) => c.type === "block-end" && c.block && c.block.type === "tool-call"), true, "tool-call block 正常输出");
+    assert.equal(res.chunks.some((c) => c.type === "finish" && c.reason.kind === "tool-calls"), true);
+    assert.equal(host.calls.length, 1, "有 tool-call 不重试");
+    assert.deepEqual(delays, []);
+  }
+  // max-tokens 截断：即使只有 reasoning 也不按空响应重试，finish 原样交给 DSH
+  {
+    const providerId = "normal-maxtokens";
+    const route = routeFor(providerId, [providerId], "order");
+    const host = makeHost([reasoningMaxTokensStream()]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const delays = [];
+    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+    assert.equal(res.error, null);
+    assert.equal(res.chunks.some((c) => c.type === "reasoning-delta"), true);
+    assert.equal(res.chunks.some((c) => c.type === "finish" && c.reason.kind === "max-tokens"), true, "max-tokens 原样 yield");
+    assert.equal(host.calls.length, 1);
+    assert.deepEqual(delays, []);
+  }
+  // 直接空 stop 但 finish=max-tokens：同样不按空响应处理
+  {
+    const providerId = "normal-empty-maxtokens";
+    const route = routeFor(providerId, [providerId], "order");
+    const host = makeHost([emptyMaxTokensStream()]);
+    const svc = makeService(host);
+    const state = { service: svc, routes: { [route.routeId]: route } };
+    const delays = [];
+    const res = await collect(magpieGenerate(optionsFor(route), null, depsFor(state, delays)));
+    assert.equal(res.error, null);
+    assert.equal(res.chunks.some((c) => c.type === "finish" && c.reason.kind === "max-tokens"), true);
+    assert.equal(host.calls.length, 1);
+    assert.deepEqual(delays, []);
+  }
+});
+
+test("空响应与其它 transport 失败共享同一账号预算与链：A 空响应 1 次（DSH 重跑）后 A 再 5 次首包前失败 → 内部切 B 成功", async () => {
+  const providerId = "empty-mixed";
+  const route = routeFor(providerId, [providerId, providerId + "#2"], "rotate");
+  const plans = [
+    emptyReasoningStream(),
+    ...Array.from({ length: 5 }, () => failBeforeHead(terminatedBeforeHead())),
+    okStream("from-b"),
+  ];
+  const host = makeHost(plans);
+  const svc = makeService(host);
+  const state = { service: svc, routes: { [route.routeId]: route } };
+  const options = optionsFor(route);
+  const delays = [];
+  const run = await runWithDshRetry(route, options, state, delays);
+  assert.equal(run.retries, 1, "只有第 1 次空响应（已 yield reasoning）需要 DSH 重跑；其余 5 次首包前失败在 generate 内消化");
+  assert.equal(run.attempts.length, 2, "DSH 层只看到 2 次整步尝试");
+  assert.equal(host.calls.length, 7, "A：1 次空响应 + 5 次首包前；B：1 次成功");
+  assert.deepEqual(host.calls.map((c) => c.params.account), [
+    providerId, providerId, providerId, providerId, providerId, providerId, providerId + "#2",
+  ]);
+  assert.deepEqual(delays, [800, 1600, 2000, 2000], "第 2..5 次 A 失败后的内部重试退避；第 6 次耗尽切号");
+  assert.equal(run.final.error, null);
+  assert.equal(textOfChunks(run.final.chunks), "from-b");
+  assert.equal(streamRetryChainCount(), 0);
 });
 
 console.log("stream retry tests done");

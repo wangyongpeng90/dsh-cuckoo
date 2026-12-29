@@ -369,6 +369,20 @@
   align-items: center;
   gap: var(--spacing-2);
   flex-wrap: wrap;
+  flex: none;
+}
+
+/* 弹窗正文列：Dialog 的 inner 容器是 flex 列 + overflow:hidden，但直接子元素
+   默认 flex: 0 1 auto + min-height: auto，内容一多就把整列撑高、绕开内层滚动。
+   这里让正文列自己吃掉剩余高度并允许收缩，内部 .cuckoo-dialog-scroll 才能滚动，
+   DialogHeader 与底部 .cuckoo-dialog-actions 保持固定。
+   见 docs/requirements/261229-x7k2pd-export-dialog-scroll.md */
+.cuckoo-root .cuckoo-dialog-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* 仅键盘聚焦时给原生按钮一个主题色焦点环（Astryx 自带 focus 的组件不重复加）。 */
@@ -396,11 +410,12 @@
   border-top: var(--border-width) solid var(--color-border);
 }
 
-/* 供应商详情弹窗内容较长：在 dialog 的 max-height 内自己滚动，头部保持固定 */
+/* 导出 / 导入等弹窗内容较长：在 dialog 的 max-height 内自己滚动，头部与底部操作固定 */
 .cuckoo-root .cuckoo-dialog-scroll {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding-inline-end: var(--spacing-2);
 }
 

@@ -17,6 +17,7 @@ import { Grid } from '@astryxdesign/core/Grid';
 import { Switch } from '@astryxdesign/core/Switch';
 import { DetailUsageRing, DetailQuota, DetailResetSchedule } from './MagpieDetailUsage';
 import { detailAccountOrder, explicitlyBanned } from './magpieDetailOrder';
+import { parseQuotaLimit, quotaLimitOr } from '../../lib/magpie/quota-limit.js';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { TextArea } from '@astryxdesign/core/TextArea';
@@ -396,6 +397,21 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   // 只在用户点击时发请求，不自动轮询。见 docs/requirements/261229-22g7lg-magpie-rest-probe-bigger-detail.md。
   const [probeBusy, setProbeBusy] = useState('');
   const [probeNote, setProbeNote] = useState<Record<string, { text: string; tone: 'success' | 'error' }>>({});
+  // 额度优先（quota）的「额度使用上限」输入：草稿值、错误/提示、保存中标记。
+  // 只在用户提交时写 prefs；输入非法（非 1–100 整数）不提交并提示。
+  // 见 docs/requirements/261229-o6npsf-magpie-quota-usage-limit.md。
+  const [quotaLimitDraft, setQuotaLimitDraft] = useState('');
+  // 记住草稿属于哪个 provider：换 provider 后旧草稿不能串到新 provider 的输入框。
+  const [quotaLimitDraftFor, setQuotaLimitDraftFor] = useState('');
+  // 用户是否改过输入框：没改过时显示/提交都用当前生效值（避免聚焦后失焦把空草稿当非法输入）。
+  const [quotaLimitDirty, setQuotaLimitDirty] = useState(false);
+  const [quotaLimitNote, setQuotaLimitNote] = useState<{ provider: string; tone: 'error' | 'success'; text: string } | null>(null);
+  const [quotaLimitBusy, setQuotaLimitBusy] = useState('');
+  // 输入框自身的错误态（给 TextInput status 用，只标红不显示消息）；消息统一由下方一行 Text 显示，
+  // 避免 Astryx detached FieldStatus 的离场动画让旧提示在 DOM 中残留。
+  const [quotaLimitInvalid, setQuotaLimitInvalid] = useState(false);
+  // blur 与「保存」点击可能先后触发：用 ref 同步拦截重复提交（state 更新是异步的）。
+  const quotaLimitSavingRef = useRef('');
   // 选项的确认弹窗（auth.options[].confirm / confirms）：{ provider, key, label, question }。
   const [optionConfirmAsk, setOptionConfirmAsk] = useState<{ provider: string; key: string; label: string; question: string } | null>(null);
   // 插件 auth.import（从文件导入账号）弹窗：{ provider, label, importFrom, text, busy, error, results }。
@@ -793,6 +809,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     setCheckinNote(null);
     setProbeNote({}); // 换 provider / 重开弹窗时清掉上次的探测提示，避免串到别的账号
     setProbeBusy('');
+    // 打开/切换 provider 时清掉上一个 provider 的额度上限草稿与提示；真正的初始值在详情渲染里按 prov.quotaLimit 填。
+    setQuotaLimitDraft('');
+    setQuotaLimitDraftFor('');
+    setQuotaLimitDirty(false);
+    setQuotaLimitNote(null);
+    setQuotaLimitInvalid(false);
+    setQuotaLimitBusy('');
     // 用量读取可能要好几秒：先保留上次读到的数据（同一 provider 再次打开/刷新时），账号列表则立刻用 status 渲染，不闪空
     setProviderDetail((prev: any) => (prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true }));
     void refreshStatus(); // 刷新 status.rests，让 429 限流标记是最新的
@@ -1014,6 +1037,47 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       await refreshStatus();
     } catch (e) { setError(message(e)); }
     finally { setBusy(''); }
+  };
+
+  /**
+   * 保存「额度使用上限」：只接受 1–100 的整数（百分比）。前端先校验，非法不提交并给出提示；
+   * 提交成功后 refreshStatus() 让 status.providers[].quotaLimit 与账号列表顺序（detailAccountOrder）随之更新。
+   * 见 docs/requirements/261229-o6npsf-magpie-quota-usage-limit.md。
+   */
+  const saveQuotaLimit = async (providerId: string, current: number) => {
+    if (quotaLimitSavingRef.current === providerId) return;
+    setQuotaLimitDraftFor(providerId);
+    const raw = quotaLimitDirty && quotaLimitDraftFor === providerId ? quotaLimitDraft : String(current);
+    const value = parseQuotaLimit(raw);
+    if (value == null) {
+      // 输入非法：不提交，保留草稿并提示；用户改完后再提交。
+      setQuotaLimitInvalid(true);
+      setQuotaLimitNote({ provider: providerId, tone: 'error', text: '请输入 1–100 的整数百分比（例如 80）。' });
+      return;
+    }
+    if (value === current) {
+      setQuotaLimitDraft('');
+      setQuotaLimitDirty(false);
+      setQuotaLimitInvalid(false);
+      setQuotaLimitNote(null);
+      return;
+    }
+    quotaLimitSavingRef.current = providerId;
+    setQuotaLimitBusy(providerId); setQuotaLimitInvalid(false); setQuotaLimitNote(null);
+    try {
+      const out = await post('/cuckoo/magpie/quota-limit', { provider: providerId, limit: value });
+      if (!out || out.ok === false) {
+        setQuotaLimitNote({ provider: providerId, tone: 'error', text: (out && out.error) || '保存额度使用上限失败' });
+        return;
+      }
+      await refreshStatus();
+      setQuotaLimitDraft(String(value));
+      setQuotaLimitDirty(false);
+      setQuotaLimitInvalid(false);
+      setQuotaLimitNote({ provider: providerId, tone: 'success', text: '已保存：任一额度窗口已用达到 ' + value + '% 的账号不再优先使用。' });
+    } catch (e) {
+      setQuotaLimitNote({ provider: providerId, tone: 'error', text: message(e) });
+    } finally { quotaLimitSavingRef.current = ''; setQuotaLimitBusy(''); }
   };
 
   const pollLogin = (session: string) => {
@@ -1670,6 +1734,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         // 「额度优先」最近一次回答的账号（status.quotaPicks[pd.id].account）
         const quotaKey = status && status.quotaPicks && status.quotaPicks[pd.id] ? status.quotaPicks[pd.id].account : '';
         const quotaAcct = quotaKey ? pdAccounts.find((a: any) => a.key === quotaKey) : null;
+        // 额度优先的「额度使用上限」：当前生效值来自 status.providers[].quotaLimit（缺省 80）；
+        // 输入框显示草稿，未编辑时跟随生效值。见 docs/requirements/261229-o6npsf-magpie-quota-usage-limit.md。
+        const quotaLimit = quotaLimitOr(prov.quotaLimit);
+        const quotaLimitShown = quotaLimitDirty && quotaLimitDraftFor === pd.id ? quotaLimitDraft : String(quotaLimit);
+        const quotaLimitNoteShown = quotaLimitNote && quotaLimitNote.provider === pd.id ? quotaLimitNote : null;
+        const quotaLimitStatus = quotaLimitInvalid && quotaLimitNoteShown && quotaLimitNoteShown.tone === 'error'
+          ? { type: 'error' as const }
+          : undefined;
+        // 输入与生效值不同才可保存（非法值也允许点保存，以触发校验提示）。
+        const quotaLimitCanSave = quotaLimitShown !== String(quotaLimit);
         const modelMap = new Map<string, string>();
         for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
         const catalog: any[] = Array.isArray(prov.allModels) && prov.allModels.length > 0 ? prov.allModels : Array.from(modelMap.entries()).map(([id, name]) => ({ id, name }));
@@ -1694,7 +1768,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const lastRefreshTitle = formatLastRefreshFull(lastRefreshRaw);
         // 只为展示排序，模型目录、登录、移除和路由变更始终使用原始账号及 key。
         const now = Date.now();
-        const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now);
+        // 展示排序使用该 provider 当前生效的额度使用上限，与服务端选号阈值保持一致。
+        const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now, quotaLimit);
         // 用量折叠只对声明了 usage 能力的 provider 生效（没有用量能力的插件不因偏好丢明细）。
         const isExpanded = (a: { key: string }) => !prov.usage || usageExceptions.has(a.key) === hideUsage;
         // 混合状态保持原来的批量操作方向。逐个点到全开或全关时按钮随之反转，单账号也不例外。
@@ -1786,6 +1861,42 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           />
                         </HStack>
                       )}
+                      {pdAccounts.length > 1 && prov.routing === 'quota' && (
+                        <HStack gap={2} vAlign="center" className="cuckoo-quota-limit">
+                          <TextInput
+                            label="额度使用上限（%）"
+                            isLabelHidden
+                            size="sm"
+                            value={quotaLimitShown}
+                            width="var(--cuckoo-quota-limit-max)"
+                            inputMode="numeric"
+                            placeholder="80"
+                            status={quotaLimitStatus}
+                            onChange={(value: string) => {
+                              setQuotaLimitDraft(value);
+                              setQuotaLimitDraftFor(pd.id);
+                              setQuotaLimitDirty(true);
+                              setQuotaLimitInvalid(false);
+                              if (quotaLimitNote) setQuotaLimitNote(null);
+                            }}
+                            onBlur={() => { void saveQuotaLimit(pd.id, quotaLimit); }}
+                            onEnter={() => { void saveQuotaLimit(pd.id, quotaLimit); }}
+                          />
+                          <Button
+                            label="保存"
+                            variant="secondary"
+                            size="sm"
+                            isDisabled={!quotaLimitCanSave}
+                            isLoading={quotaLimitBusy === pd.id}
+                            onClick={() => void saveQuotaLimit(pd.id, quotaLimit)}
+                          />
+                        </HStack>
+                      )}
+                      {pdAccounts.length > 1 && prov.routing === 'quota' && quotaLimitNoteShown ? (
+                        <Text type="supporting" color={quotaLimitNoteShown.tone === 'error' ? 'error' : 'secondary'} role="status" className="cuckoo-quota-limit-note">
+                          {quotaLimitNoteShown.text}
+                        </Text>
+                      ) : null}
                       {prov.checkin && (
                         <Switch
                           size="sm"
@@ -1842,9 +1953,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         ? '每条消息换一个账号，同一轮工具调用保持使用同一账号。列表按初始可用顺序排列。'
                         : prov.routing === 'drain'
                           ? '固定使用一个账号，遇到 429 或 5xx 后按列表顺序切换，不自动切回。' + (drainAcct ? ' 当前账号：' + (drainAcct.label || drainAcct.key) : '')
-                          : prov.routing === 'order'
-                            ? '每个账号对应一条独立路由，可以在模型菜单中分别选择。'
-                            : '优先使用空闲且额度即将重置的账号，兼顾剩余额度。' + (quotaAcct ? ' 上次使用：' + (quotaAcct.label || quotaAcct.key) : '')}
+                            : prov.routing === 'order'
+                              ? '每个账号对应一条独立路由，可以在模型菜单中分别选择。'
+                              : '优先使用空闲且额度即将重置的账号，兼顾剩余额度；任一额度窗口已用达到 ' + quotaLimit + '% 的账号不再优先使用（全部达到时回退到已用最少的账号）。' + (quotaAcct ? ' 上次使用：' + (quotaAcct.label || quotaAcct.key) : '')}
                     </Text>
                   )}
                   {/* placement: 'top' 的插件选项是关于整个插件的（magpie 约定），保留在账号控制区；其余放在高级设置页。 */}

@@ -120,6 +120,8 @@ export const cuckooTheme = defineTheme({
     // 页面布局与图形尺寸也走 token，页面 CSS 不写具体像素。
     '--cuckoo-content-max': '74rem',
     '--cuckoo-field-max': '24rem',
+    // 额度使用上限输入框的宽度（紧凑，够放 3 位数字）；见 docs/requirements/261229-o6npsf-magpie-quota-usage-limit.md。
+    '--cuckoo-quota-limit-max': '6rem',
     '--cuckoo-mark-size': '3rem',
     '--cuckoo-mark-size-sm': '2.5rem',
     '--cuckoo-preview-height': '14rem',

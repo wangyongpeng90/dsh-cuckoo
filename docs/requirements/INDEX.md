@@ -47,3 +47,4 @@
 | 261229-c72akp | Magpie 账号列表展示多组额度重置倒计时 | active | feat/261229-c72akp-magpie-reset-countdowns |
 | 261229-n5g5q2 | Magpie 服务商详情默认不自动刷新用量，刷新按钮后显示上次刷新时间 | active | feat/261229-n5g5q2-magpie-manual-usage-refresh |
 | 261229-22g7lg | 账号休息时手动测试是否解除限制，并把账号详情弹窗调大 | active | feat/261229-22g7lg-magpie-rest-probe-bigger-detail |
+| 261229-o6npsf | 额度优先（quota）路由可配置「额度使用上限」（默认 80%） | active | feat/261229-o6npsf-magpie-quota-usage-limit |

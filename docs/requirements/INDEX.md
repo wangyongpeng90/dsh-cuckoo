@@ -27,3 +27,4 @@
 | 261229-w76ibp | Magpie 插件与 provider 展示名对齐官方（WorkBuddy 国际版等内置订阅中文名） | active | feat/261229-w76ibp-provider-display-name |
 | 261229-yns4r6 | Magpie 插件详情账号额度区紧凑化 | active | feat/261229-yns4r6-magpie-usage-compact |
 | 261229-uz1caq | 状态栏 Magpie 账号胶囊：纯数值轮播、悬停气泡与点击额度详情卡片 | active | feat/261229-uz1caq-magpie-badge-popover |
+| 261229-acc3xp | Magpie 账号选择导出与从导出文件导入 | active | feat/261229-acc3xp-magpie-account-export |

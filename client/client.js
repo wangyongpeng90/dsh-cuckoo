@@ -99707,8 +99707,9 @@ function planLabel(plan) {
 function restReason(error) {
   const raw = String(error || "");
   if (!raw) return "";
-  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF1A\u4F7F\u7528\u9891\u7387\u8D85\u9650\uFF0C\u5230\u6062\u590D\u65F6\u95F4\u540E\u4F1A\u81EA\u52A8\u6362\u56DE\u8FD9\u4E2A\u8D26\u53F7\u3002";
-  if (/HTTP 429/.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF0C\u5230\u6062\u590D\u65F6\u95F4\u540E\u4F1A\u81EA\u52A8\u6362\u56DE\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  if (/HTTP 402/.test(raw)) return "\u989D\u5EA6\u4E0D\u8DB3\uFF08HTTP 402\uFF09\uFF0C\u4F11\u606F 30 \u5206\u949F\u540E\u4F1A\u81EA\u52A8\u518D\u8BD5\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF1A\u4F7F\u7528\u9891\u7387\u8D85\u9650\uFF0C\u4F11\u606F 30 \u5206\u949F\u540E\u4F1A\u81EA\u52A8\u518D\u8BD5\u8FD9\u4E2A\u8D26\u53F7\u3002";
+  if (/HTTP 429/.test(raw)) return "\u4E0A\u6E38\u9650\u6D41\uFF08HTTP 429\uFF09\uFF0C\u4F11\u606F 30 \u5206\u949F\u540E\u4F1A\u81EA\u52A8\u518D\u8BD5\u8FD9\u4E2A\u8D26\u53F7\u3002";
   return raw.length > 120 ? raw.slice(0, 120) + "\u2026" : raw;
 }
 function restText(until) {
@@ -100504,7 +100505,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: loggedIn ? "success" : "neutral", label: loggedIn ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + modelText + (restingCount > 0 ? " \xB7 " + restingCount + " \u4E2A 429 \u9650\u6D41\u4E2D" : "") : "\u672A\u767B\u5F55" })
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: loggedIn ? "\u5DF2\u767B\u5F55 \xB7 " + accounts.length + " \u4E2A\u8D26\u53F7 \xB7 " + modelText + (restingCount > 0 ? " \xB7 " + restingCount + " \u4E2A\u4F11\u606F\u4E2D" : "") : "\u672A\u767B\u5F55" })
                 ] })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
@@ -100878,8 +100879,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", title: cs.detail || cs.text, children: cs.text })
                   ] }),
                   rest ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "warning", label: "429 \u9650\u6D41\u4E2D" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "429 \u9650\u6D41\u4E2D \xB7 " + restText(rest.until) })
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: "warning", label: "\u4F11\u606F\u4E2D" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u4F11\u606F\u4E2D \xB7 " + restText(rest.until) })
                   ] }) : null,
                   prov.checkin ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
                     Button,
@@ -102115,7 +102116,7 @@ function MagpieAccountBadge(props2) {
   const quota = quotaOf(data.usage);
   const usageError = data.usage && data.usage.error;
   let statusText = "\u6B63\u5E38";
-  if (resting) statusText = "429 \u9650\u6D41 \xB7 " + fmtTime(data.rest && data.rest.until) + " \u6062\u590D";
+  if (resting) statusText = "\u4F11\u606F\u4E2D \xB7 " + fmtTime(data.rest && data.rest.until) + " \u6062\u590D";
   else if (usageError) statusText = "\u989D\u5EA6\u8BFB\u53D6\u5931\u8D25";
   const dot = resting ? "#f59e0b" : usageError ? "#9ca3af" : "#22c55e";
   const tipLines = [

@@ -233,12 +233,13 @@ function planLabel(plan: any) {
   return s;
 }
 
-/** 429 休息里存的 error 往往是「上游 HTTP 429：{json}」，直接显示太吓人；提炼成一句中文，原始信息放悬停 title。 */
+/** 休息里存的 error 往往是「上游 HTTP 429：{json}」，直接显示太吓人；提炼成一句中文，原始信息放悬停 title。 */
 function restReason(error: any) {
   const raw = String(error || '');
   if (!raw) return '';
-  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return '上游限流（HTTP 429）：使用频率超限，到恢复时间后会自动换回这个账号。';
-  if (/HTTP 429/.test(raw)) return '上游限流（HTTP 429），到恢复时间后会自动换回这个账号。';
+  if (/HTTP 402/.test(raw)) return '额度不足（HTTP 402），休息 30 分钟后会自动再试这个账号。';
+  if (/usage exceeds frequency limit|frequency limit|rate[ _-]?limit|too many requests/i.test(raw)) return '上游限流（HTTP 429）：使用频率超限，休息 30 分钟后会自动再试这个账号。';
+  if (/HTTP 429/.test(raw)) return '上游限流（HTTP 429），休息 30 分钟后会自动再试这个账号。';
   return raw.length > 120 ? raw.slice(0, 120) + '…' : raw;
 }
 
@@ -957,7 +958,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                 <HStack gap={1} vAlign="center" wrap="wrap">
                                   <StatusDot variant={loggedIn ? 'success' : 'neutral'} label={loggedIn ? '已登录' : '未登录'} />
                                   <Text type="supporting" color="secondary">
-                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + modelText + (restingCount > 0 ? ' · ' + restingCount + ' 个 429 限流中' : '')) : '未登录'}
+                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + modelText + (restingCount > 0 ? ' · ' + restingCount + ' 个休息中' : '')) : '未登录'}
                                   </Text>
                                 </HStack>
                               </VStack>
@@ -1338,8 +1339,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           </HStack>
                           {rest ? (
                             <HStack gap={1} vAlign="center">
-                              <StatusDot variant="warning" label="429 限流中" />
-                              <Text type="supporting" color="secondary">{'429 限流中 · ' + restText(rest.until)}</Text>
+                              <StatusDot variant="warning" label="休息中" />
+                              <Text type="supporting" color="secondary">{'休息中 · ' + restText(rest.until)}</Text>
                             </HStack>
                           ) : null}
                           {prov.checkin ? (

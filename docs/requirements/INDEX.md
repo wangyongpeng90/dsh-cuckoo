@@ -20,3 +20,4 @@
 | 261229-csc6t7 | 重新规划 Magpie 账号轮询 | draft | feat/261229-csc6t7-magpie-account-rotation |
 | 261229-zb9nii | Magpie 稳定性加固、用量分桶修正与图片输入能力修复 | done | feat/261223-t1gvqs-magpie-plugin-updates |
 | 261229-3gi4ls | 修复「检查更新」能查到新版本、点「立即更新」却无法更新（源码链接安装 / 热重载构建版本过期） | active | fix/261229-3gi4ls-update-apply-fix |
+| 261229-k7m2qx | Magpie 加载器生命周期错误自动重试（最多 5 次） | active | fix/261229-k7m2qx-magpie-loader-stopped |

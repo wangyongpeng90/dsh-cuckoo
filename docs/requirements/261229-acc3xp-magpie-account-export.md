@@ -35,7 +35,7 @@ updated: 2026-12-29
   "accounts": [
     {
       "provider": "workbuddy-ai",
-      "providerName": "WorkBuddy 国际版 (WorkBuddy AI)",
+      "providerName": "WorkBuddy AI",
       "key": "workbuddy-ai#4ga93v",
       "label": "账号 2",
       "accountId": "...",
@@ -133,7 +133,7 @@ updated: 2026-12-29
 - 构建说明：worktree 内 `npm run build:client` 在 esbuild 直接写 `client/client.js` 时被环境拒绝（`Access is denied`），改用同配置 esbuild `write:false` + Node `fs.writeFileSync` 重建，`absWorkingDir` 指向主 worktree 的 `node_modules` 以保持与基线一致的模块注释路径；产物 4.68 MB，包含 `accounts/exportable`、`cuckoo-magpie-accounts`、`导出并下载`、`从文件导入账号` 等新字符串以及最新 dev 的 badge popover 代码。
 - 测试：`node --test --test-timeout=30000 scripts/test-magpie-*.mjs` 92/92 通过；新增 `scripts/test-magpie-account-export.mjs` 11/11 通过；`node --check` 通过 `lib/magpie/account-export.js`、`loader-host.js`、`service.js`、`routes.js`。
 - 隔离真实浏览器渲染验证（无头 Chrome + CDP，只加载真实 `client/client.js` 与项目锁定 React 19.3.1，并模拟宿主 API；不连接真实 profile）：
-  - 工具条出现「导出账号」「从文件导入账号」；导出弹窗按 provider 分组显示 `WorkBuddy 国际版 (WorkBuddy AI)` / `Acme AI` 与账号 label/key/类型，默认 5/5 全选，敏感提示 Banner 存在。
+  - 工具条出现「导出账号」「从文件导入账号」；导出弹窗按 provider 分组显示 `WorkBuddy AI` / `Acme AI` 与账号 label/key/类型，默认 5/5 全选，敏感提示 Banner 存在。
   - 点「清空」后 0 勾选；只勾选 `acme`（API Key 账号）后点「导出并下载」：请求体严格为 `{ keys: ['acme'] }`，触发下载 `cuckoo-magpie-accounts-2026-12-29.json`，页面提示「已导出 1 个账号」，弹窗保留「复制内容」且点击后剪贴板收到导出文本。
   - 导入弹窗打开含 `FileInput` + `TextArea` + 只追加说明；粘贴导出内容后「校验并预览」请求 `preview:true`，显示「文件校验通过：共 2 个账号，可新增 1 个，已存在 1 个」、逐账号状态（新增 / 已存在，跳过）与未加载 provider `qoder` 警告；点「确认导入（新增 1 个）」请求 `preview:false`，显示「导入完成：新增 1 个账号，已存在跳过 1 个」与备份/刷新说明，并再次请求 `/cuckoo/magpie/status` 刷新账号列表；全程无控制台错误与未捕获异常。
   - 备注：渲染验证发现并修复一处 Astryx `Text` `color` 属性误用（`success` 不是合法值，改为 `accent`/`secondary`），重建产物后复测通过。

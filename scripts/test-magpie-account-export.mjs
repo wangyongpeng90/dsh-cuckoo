@@ -16,7 +16,7 @@ const oauth = (id, extra = {}) => ({ type: "oauth", access: "access-" + id, refr
 const withTemp = (fn) => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dsh-cuckoo-export-test-")); return Promise.resolve().then(() => fn(dir)).finally(() => fs.rmSync(dir, { recursive: true, force: true })); };
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const PROVIDERS = [
-  { id: "workbuddy-ai", name: "WorkBuddy AI", displayName: "WorkBuddy 国际版 (WorkBuddy AI)" },
+  { id: "workbuddy-ai", name: "WorkBuddy AI" },
   { id: "acme", name: "Acme AI" },
   { id: "qoder", name: "Qoder" },
 ];
@@ -50,7 +50,7 @@ test("导出：只包含选中账号，未选中账号不出现；完整保留 o
   assert.equal(out.text.includes("refresh-wb-main"), false);
   const wb = parsed.accounts.find((a) => a.key === "workbuddy-ai#4ga93v");
   assert.equal(wb.provider, "workbuddy-ai");
-  assert.equal(wb.providerName, "WorkBuddy 国际版 (WorkBuddy AI)");
+  assert.equal(wb.providerName, "WorkBuddy AI", "providerName 用插件 name（不再有内置展示名映射）");
   assert.equal(wb.label, "账号 2");
   assert.equal(wb.type, "oauth");
   assert.equal(wb.accountId, "wb-second");
@@ -80,7 +80,7 @@ test("导出：空选择、未知 key、格式不支持、重复 key 与非法�
   assert.equal(dedup.count, 1, "重复 key 去重");
   const noProviderMeta = exportAccounts({ accounts: SAMPLE, keys: ["workbuddy-ai"] });
   assert.equal(noProviderMeta.ok, true);
-  assert.equal(JSON.parse(noProviderMeta.text).accounts[0].providerName, "WorkBuddy 国际版 (WorkBuddy AI)", "providers 缺省时按官方显示名回退");
+  assert.equal(JSON.parse(noProviderMeta.text).accounts[0].providerName, "workbuddy-ai", "providers 缺省时回退 provider id（不查内置表）");
 });
 
 test("解析：导出→解析往返字段一致；坏 JSON / 非本格式 / 版本/缺字段都给出明确错误", () => {
@@ -420,7 +420,7 @@ test("服务：exportableAccounts 只含元数据；exportMagpieAccounts 只导�
     assert.equal(list.total, 4);
     assert.deepEqual(list.providers.map((p) => p.id), ["workbuddy-ai", "acme", "qoder"]);
     assert.deepEqual(list.providers[0].accounts.map((a) => a.key), ["workbuddy-ai", "workbuddy-ai#4ga93v"]);
-    assert.equal(list.providers[0].displayName, "WorkBuddy 国际版 (WorkBuddy AI)");
+    assert.equal(list.providers[0].displayName, "WorkBuddy AI", "displayName = 插件 name");
     assert.equal(JSON.stringify(list).includes("access-wb-main"), false, "清单不含凭据");
     assert.equal(JSON.stringify(list).includes("sk-acme-secret-key"), false);
     const exported = service.exportMagpieAccounts(["workbuddy-ai#4ga93v", "qoder"]);

@@ -8,6 +8,8 @@ created: 2026-12-29
 updated: 2026-12-29
 ---
 
+> **后续变更（2026-12-29，见 `docs/requirements/261229-n4m7wq-remove-display-name.md`）：** 用户明确要求移除这类 provider 展示名硬映射（「不需要这些映射了 这并不好」）。本档案记录的 19 条 `OFFICIAL_SUBSCRIPTION_NAMES` 内置订阅表已删除，`displayName` 改为直接使用插件 `config.provider[id].name`、没有 `name` 时回退 `id`；不再按 provider id 查表或按 locale 翻译。下文保留原始实现与复核记录作为历史依据。
+
 ## 背景
 
 用户反馈：cuckoo 管理页 → Magpie 插件 → 已安装插件列表里，WorkBuddy 插件下只显示「WorkBuddy AI  workbuddy-ai」，而 magpie 官方界面展示的是「WorkBuddy 国际版 (WorkBuddy AI)」这类带地区/版本的友好名称。用户要求：若这是插件/官方提供的字段而我们没展示，就通用地展示出来，且不能只针对某一个插件特化。
@@ -27,7 +29,7 @@ updated: 2026-12-29
 
 ## 目标
 
-- 用通用规则把 magpie 官方内置订阅的本地化显示名用于插件列表/详情/登录引导/市场卡片，WorkBuddy 国际版显示为「WorkBuddy 国际版 (WorkBuddy AI)」；所有内置订阅与所有第三方插件按同一规则受益，不写任何单插件 `if`。
+- ~~用通用规则把 magpie 官方内置订阅的本地化显示名用于插件列表/详情/登录引导/市场卡片~~（**已按用户要求移除**：不再做任何内置订阅名映射，统一为「插件 `config.provider[id].name` → 回退 `id`」）。
 - 插件原始 `name` 与 provider id 语义保持不变（`name` 仍写 `snapshot` 与插件 hooks 的 `config.provider[id]` 一致；仅新增 `displayName` 展示字段）。
 - 已安装插件卡片补充展示市场条目的简介（summary）与来源标签；市场卡片把 `provider: workbuddy, workbuddy-ai` 改为可读的展示名列表；详情/登录/导入确认等所有面向用户的 provider 名称统一走 `displayName`。
 - 明确不把「合作伙伴」混入插件/provider 展示：官方 Partners 是赞助商分区，WorkBuddy 不在其中，也不存在插件字段。
@@ -56,9 +58,9 @@ updated: 2026-12-29
 ## 验收标准
 
 - [x] 调查结论：确认「WorkBuddy 国际版 (WorkBuddy AI)」来自 magpie 官方 `SUBS` + `i18n.js` 内置订阅表（非插件字段/非 registry 字段/非合作伙伴）；「合作伙伴」来自 usemagpie.ai/api/partners 赞助商分区且不含 WorkBuddy。
-- [x] 新增 `lib/magpie/display-name.js`，覆盖官方全部内置订阅中文名；`providerDisplayName` 通用回退插件 `name` / `id`，无单插件特化。
+- [x] 新增 `lib/magpie/display-name.js`，覆盖官方全部内置订阅中文名；`providerDisplayName` 通用回退插件 `name` / `id`，无单插件特化。（**后续已移除**：见 261229-n4m7wq，`OFFICIAL_SUBSCRIPTION_NAMES` 已删除，仅保留 name → id 回退。）
 - [x] loader `providers`、`service` snapshot/路由/详情/导入预览/sessionAccount、market `providerNames`、前端已安装列表/市场卡片/登录引导/详情/导入确认全部改用 `displayName`；插件原始 `name` 不变。
-- [x] 实跑真实已安装插件（只读）：`workbuddy-ai` → `WorkBuddy 国际版 (WorkBuddy AI)`，`workbuddy` → `WorkBuddy (CodeBuddy)`，`qoder` → `Qoder 国际版 (qoder.com)`，`qoder-cn` → `Qoder 中国版 (qoder.cn)`；第三方 `acme` 保持插件 `Acme AI`。
+- [x] 实跑真实已安装插件（只读）：~~`workbuddy-ai` → `WorkBuddy 国际版 (WorkBuddy AI)`，`workbuddy` → `WorkBuddy (CodeBuddy)`，`qoder` → `Qoder 国际版 (qoder.com)`，`qoder-cn` → `Qoder 中国版 (qoder.cn)`~~；**后续按用户要求改为**：`workbuddy-ai` → `WorkBuddy AI`，`workbuddy` → `WorkBuddy`，`qoder` → `Qoder`，`qoder-cn` → `Qoder CN`（插件 `name` 原值），第三方 `acme` 保持插件 `Acme AI`。
 - [x] 新增 `scripts/test-magpie-display-name.mjs`（纯逻辑）与 `scripts/test-magpie-display-name-loader.mjs`（真实 loader 子进程 + 合成插件）；`node --test scripts/test-magpie-*.mjs` 32/32 通过。
 - [x] `node --check` 通过；`client/client.js` 已重建，diff 仅本次源码改动；未改主 worktree / `~/.dsh` 数据 / 其他模块。
 - [ ] 在实时 DSH 桌面窗口人工确认：已安装插件列表 WorkBuddy 卡片显示「WorkBuddy 国际版 (WorkBuddy AI)」+ 简介、市场卡片 provider 行显示中文名、登录引导/详情标题正确（需重启/热加载到运行中 profile 才能看到；本次按要求不动主 worktree 与运行中 DSH，留给 lead 合并后验收）。

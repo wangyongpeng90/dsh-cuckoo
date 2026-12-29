@@ -35,3 +35,4 @@
 | 261229-d3t4il | 服务商详情弹窗接入账号/模型/高级设置页签与用量折叠 | active | feat/261229-d3t4il-magpie-detail-integrate |
 | 261229-h00k5x | Magpie 插件通用高级 hook / 协议兼容（auth.action / calls / import / 后台续期 / 高级字段 / options） | active | feat/261229-h00k5x-magpie-hooks-compat |
 | 261229-v3r1fy | Magpie 近期改动隔离验收与真实回归测试（loader-host/SSE/热重载/无头浏览器/导出导入） | active | test/261229-v3r1fy-magpie-acceptance |
+| 261229-n4m7wq | 移除 Magpie provider 展示名的内置硬映射，改为插件 name / id 回退 | active | fix/261229-n4m7wq-remove-display-name |

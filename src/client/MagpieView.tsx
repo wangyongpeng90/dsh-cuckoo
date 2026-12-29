@@ -77,6 +77,10 @@ import {
   actionConfirm, actionLabel, actionMessage, activeModelFilters, isTopOption,
   optionConfirm, optionDescription, optionLabel, optionValueOf, pickLang,
 } from './magpieHooks';
+import {
+  probeAllProgressText, probeAllSummaryText, restingAccountKeys, runProbeAll,
+  type ProbeAllProgress,
+} from './magpieProbeAll';
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, init);
@@ -396,6 +400,22 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   // 只在用户点击时发请求，不自动轮询。见 docs/requirements/261229-22g7lg-magpie-rest-probe-bigger-detail.md。
   const [probeBusy, setProbeBusy] = useState('');
   const [probeNote, setProbeNote] = useState<Record<string, { text: string; tone: 'success' | 'error' }>>({});
+  // 一键测试所有休息中账号（见 docs/requirements/261229-gn84a7-magpie-rest-probe-all.md）：
+  // probeAll 是当前批次的进度（null 表示没有批次在跑），probeAllSummary 是最近一次完成/取消后的汇总。
+  // 取消用递增的 run id：关闭详情弹窗、切换 provider、重开详情或点「刷新用量」都会让旧批次失效；
+  // 未开始的账号不再探测，已发出的请求晚到后也不再写提示/进度（doProbeRest 用 token 判断是否仍是当前探测）。
+  const [probeAll, setProbeAll] = useState<ProbeAllProgress | null>(null);
+  const [probeAllSummary, setProbeAllSummary] = useState('');
+  const probeAllRunRef = useRef(0);
+  const probeAllActiveRef = useRef(false);
+  const probeRunRef = useRef(0);
+  const cancelProbeAll = useCallback(() => {
+    probeAllRunRef.current += 1;
+    probeAllActiveRef.current = false;
+    probeRunRef.current += 1; // 让在途的单次/批量探测结果失效，不再写状态
+    setProbeAll(null);
+    setProbeBusy('');
+  }, []);
   // 选项的确认弹窗（auth.options[].confirm / confirms）：{ provider, key, label, question }。
   const [optionConfirmAsk, setOptionConfirmAsk] = useState<{ provider: string; key: string; label: string; question: string } | null>(null);
   // 插件 auth.import（从文件导入账号）弹窗：{ provider, label, importFrom, text, busy, error, results }。
@@ -431,7 +451,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     setUsageExceptions((prev) => prev.size ? new Set<string>() : prev);
     revealAccountRef.current = null;
     usageAnchorRef.current = null;
-  }, [providerDetail?.id]);
+    // 关闭弹窗或切换 provider：中止尚未跑完的一键测试批次，并清掉上一批的进度/汇总。
+    cancelProbeAll();
+    setProbeAllSummary('');
+  }, [providerDetail?.id, cancelProbeAll]);
+
+  // 组件卸载时只让旧批次/在途探测失效，不写状态。
+  useEffect(() => () => {
+    probeAllRunRef.current += 1;
+    probeAllActiveRef.current = false;
+    probeRunRef.current += 1;
+  }, []);
 
   const switchDetailTab = useCallback((next: DetailTab, from: DetailTab) => {
     const pane = detailPaneRefs.current[from];
@@ -793,6 +823,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     setCheckinNote(null);
     setProbeNote({}); // 换 provider / 重开弹窗时清掉上次的探测提示，避免串到别的账号
     setProbeBusy('');
+    // 重开详情 / 点「刷新用量」也中止尚未跑完的一键测试批次，并清掉上一批的进度与汇总。
+    cancelProbeAll();
+    setProbeAllSummary('');
     // 用量读取可能要好几秒：先保留上次读到的数据（同一 provider 再次打开/刷新时），账号列表则立刻用 status 渲染，不闪空
     setProviderDetail((prev: any) => (prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true }));
     void refreshStatus(); // 刷新 status.rests，让 429 限流标记是最新的
@@ -864,12 +897,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
    *  - ok:true 且 cleared:true → 后端已解除休息，refreshStatus() 让休息标记与按钮消失，并提示「限制已解除」；
    *  - 仍限流 / 其它错误 → 后端保持休息，页面显示后端返回的提示（或错误原文），休息标记保留。
    * 见 docs/requirements/261229-22g7lg-magpie-rest-probe-bigger-detail.md。
+   * 用 probeRunRef 令牌判断回包是否仍属当前探测：关闭弹窗/重开详情/切换 provider 后，晚到的回包不再写提示或 loading。
    */
   const doProbeRest = async (providerId: string, account: string) => {
+    // 批量运行期间不并发单账号探测（行内按钮此时也会禁用）。
+    if (probeAllActiveRef.current) return;
+    const token = ++probeRunRef.current;
     setProbeBusy(account);
     setProbeNote((prev) => { const next = { ...prev }; delete next[account]; return next; });
     try {
       const out = await post('/cuckoo/magpie/account/probe-rest', { provider: providerId, account });
+      if (token !== probeRunRef.current) return;
       if (out && out.ok === true) {
         setProbeNote((prev) => ({ ...prev, [account]: { text: (out && out.message) || '限制已解除，账号恢复可用', tone: 'success' } }));
         await refreshStatus();
@@ -879,8 +917,54 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         await refreshStatus(); // 429 可能刷新了休息截止时间；保持休息时状态不变
       }
     } catch (e) {
+      if (token !== probeRunRef.current) return;
       setProbeNote((prev) => ({ ...prev, [account]: { text: '探测失败：' + message(e), tone: 'error' } }));
-    } finally { setProbeBusy(''); }
+    } finally { if (token === probeRunRef.current) setProbeBusy(''); }
+  };
+
+  /**
+   * 一键测试当前所有休息中的账号：按传入顺序逐个复用 POST /cuckoo/magpie/account/probe-rest，
+   * 两次探测之间等待 REST_PROBE_INTERVAL_MS（见 magpieProbeAll.ts），最后一个不等；取消语义见 magpieProbeAll.ts。
+   * 见 docs/requirements/261229-gn84a7-magpie-rest-probe-all.md。
+   */
+  const doProbeRestAll = async (providerId: string, accounts: string[]) => {
+    if (probeAllActiveRef.current || probeBusy !== '' || !accounts.length) return;
+    const run = ++probeAllRunRef.current;
+    probeAllActiveRef.current = true;
+    setProbeAllSummary('');
+    setProbeNote({});
+    // 批次是否仍是当前批次：取消（关闭弹窗/切换 provider/刷新用量/重开详情）会递增 probeAllRunRef。
+    const current = () => probeAllRunRef.current === run;
+    let summary: Awaited<ReturnType<typeof runProbeAll>> | null = null;
+    try {
+      summary = await runProbeAll({
+        accounts,
+        probe: (account: string) => post('/cuckoo/magpie/account/probe-rest', { provider: providerId, account }),
+        isCancelled: () => !current(),
+        onProgress: (progress) => {
+          if (!current()) return;
+          setProbeAll(progress);
+          setProbeBusy(progress.phase === 'probing' ? progress.account : '');
+        },
+        onResult: ({ account, out }) => {
+          if (!current()) return;
+          setProbeBusy('');
+          // 与单账号探测同一套提示：成功（含「已不在休息」）用后端 message，失败用 message || error。
+          const ok = out && out.ok === true;
+          const text = (out && (out.message || out.error)) || (ok ? '限制已解除，账号恢复可用' : '仍被限制');
+          setProbeNote((prev) => ({ ...prev, [account]: { text: String(text), tone: ok ? 'success' : 'error' } }));
+          // 每完成一个就刷新 status，让已解除账号的休息标记及时消失；不 await，避免拖慢下一个账号的间隔。
+          void refreshStatus();
+        },
+      });
+    } finally {
+      if (current()) {
+        probeAllActiveRef.current = false;
+        setProbeAll(null);
+        setProbeBusy('');
+        if (summary) setProbeAllSummary(probeAllSummaryText(summary));
+      }
+    }
   };
 
   /** 切换插件选项：插件给了 confirm/confirms 时先弹确认（开启时才问，与 magpie 一致），确认后提交。 */
@@ -1695,6 +1779,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         // 只为展示排序，模型目录、登录、移除和路由变更始终使用原始账号及 key。
         const now = Date.now();
         const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now);
+        // 当前仍在休息的账号（按页面展示顺序）；一键测试只探测这些账号，入口也只在有休息账号时出现。
+        const restingKeys = restingAccountKeys(orderedAccounts, status && status.rests && status.rests[pd.id], now);
+        const accountLabelOf = (key: string) => {
+          const a = pdAccounts.find((x: any) => x.key === key);
+          return (a && (a.label || a.key)) || key;
+        };
+        const probeAllRunning = probeAll !== null;
         // 用量折叠只对声明了 usage 能力的 provider 生效（没有用量能力的插件不因偏好丢明细）。
         const isExpanded = (a: { key: string }) => !prov.usage || usageExceptions.has(a.key) === hideUsage;
         // 混合状态保持原来的批量操作方向。逐个点到全开或全关时按钮随之反转，单账号也不例外。
@@ -1801,6 +1892,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           <Text type="supporting" color="secondary">{pdAccounts.length ? '已登录' : '未登录'}</Text>
                         </HStack>
                       )}
+                      {restingKeys.length > 0 && (
+                        <Button
+                          label="一键测试休息账号"
+                          variant="secondary"
+                          size="sm"
+                          icon={<Icon icon={BeakerIcon} size="sm" />}
+                          isLoading={probeAllRunning}
+                          isDisabled={probeBusy !== '' && !probeAllRunning}
+                          onClick={() => void doProbeRestAll(pd.id, restingKeys)}
+                        />
+                      )}
                     </HStack>
                     <HStack gap={2} wrap="wrap" vAlign="center">
                       {prov.usage && (
@@ -1877,6 +1979,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     </VStack>
                   ) : null}
                   {pd.loading && prov.usage && <Text type="supporting" role="status" color="secondary">{pd.data ? '正在刷新用量，暂时显示上次记录…' : '正在读取用量…'}</Text>}
+                  {probeAll && (
+                    <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-detail-probe-all" role="status" aria-live="polite">
+                      <Spinner size="sm" aria-label="正在一键测试休息账号" />
+                      <Text type="supporting" color="secondary">{probeAllProgressText(probeAll, accountLabelOf)}</Text>
+                    </HStack>
+                  )}
+                  {!probeAll && probeAllSummary ? (
+                    <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-detail-probe-all" role="status">
+                      <Text type="supporting" color="secondary">{probeAllSummary}</Text>
+                    </HStack>
+                  ) : null}
                   {pd.error ? <Banner status="error" title="读取用量失败" description={pd.error} /> : null}
                 </VStack>
                 {pdAccounts.length === 0 && !pd.loading ? (
@@ -1991,6 +2104,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                     size="sm"
                                     icon={<Icon icon={ArrowPathIcon} size="sm" />}
                                     isLoading={probeBusy === a.key}
+                                    isDisabled={probeAllRunning || (probeBusy !== '' && probeBusy !== a.key)}
                                     onClick={() => void doProbeRest(pd.id, a.key)}
                                   />
                                 </HStack>

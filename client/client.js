@@ -102923,6 +102923,73 @@ function activeModelFilters(provider, locale = UI_LOCALE) {
   return out;
 }
 
+// src/client/magpieProbeAll.ts
+var REST_PROBE_INTERVAL_MS = 3e3;
+var defaultSleep = (ms) => new Promise((resolve3) => setTimeout(resolve3, ms));
+function classifyProbeResult(out) {
+  if (out && out.ok === true) return out.cleared === true ? "cleared" : "unrestricted";
+  if (out && (out.limited === true || Number(out.status) === 429)) return "limited";
+  return "other";
+}
+async function runProbeAll(options) {
+  const accounts = Array.isArray(options.accounts) ? options.accounts.slice() : [];
+  const sleep = options.sleep || defaultSleep;
+  const isCancelled = options.isCancelled || (() => false);
+  const interval = Math.max(0, Number(options.intervalMs ?? REST_PROBE_INTERVAL_MS) || 0);
+  const results = [];
+  let cancelled = false;
+  for (let i = 0; i < accounts.length; i += 1) {
+    if (isCancelled()) {
+      cancelled = true;
+      break;
+    }
+    const account = accounts[i];
+    options.onProgress?.({ phase: "probing", index: i + 1, total: accounts.length, account });
+    let out = null;
+    try {
+      out = await options.probe(account);
+    } catch (e) {
+      out = { ok: false, error: e && e.message ? e.message : String(e) };
+    }
+    const outcome = classifyProbeResult(out);
+    results.push({ account, outcome });
+    options.onResult?.({ account, outcome, out });
+    if (i < accounts.length - 1 && !isCancelled()) {
+      options.onProgress?.({ phase: "waiting", index: i + 1, total: accounts.length, account: accounts[i + 1], waitMs: interval });
+      await sleep(interval);
+      if (isCancelled()) {
+        cancelled = true;
+        break;
+      }
+    }
+  }
+  const summary = { total: accounts.length, cleared: 0, unrestricted: 0, limited: 0, other: 0, results, cancelled };
+  for (const r of results) summary[r.outcome] += 1;
+  return summary;
+}
+function probeAllSummaryText(summary) {
+  const counts = "\u5DF2\u89E3\u9664 " + summary.cleared + " \u4E2A\uFF0C\u5DF2\u4E0D\u5728\u4F11\u606F " + summary.unrestricted + " \u4E2A\uFF0C\u4ECD\u9650\u6D41 " + summary.limited + " \u4E2A\uFF0C\u5176\u5B83 " + summary.other + " \u4E2A";
+  if (summary.cancelled) return "\u5DF2\u53D6\u6D88\u6D4B\u8BD5\uFF1A\u5B8C\u6210 " + summary.results.length + " / " + summary.total + " \u4E2A\uFF08" + counts + "\uFF09";
+  return "\u5DF2\u6D4B\u8BD5 " + summary.total + " \u4E2A\u4F11\u606F\u8D26\u53F7\uFF1A" + counts;
+}
+function probeAllProgressText(progress, labelOf) {
+  const label = labelOf(progress.account) || progress.account;
+  if (progress.phase === "waiting") {
+    const seconds = Math.max(1, Math.ceil(Number(progress.waitMs ?? REST_PROBE_INTERVAL_MS) / 1e3));
+    return "\u5DF2\u5B8C\u6210 " + progress.index + "/" + progress.total + "\uFF0C\u7B49\u5F85 " + seconds + " \u79D2\u540E\u6D4B\u8BD5\u4E0B\u4E00\u4E2A\uFF1A" + label + "\u2026";
+  }
+  return "\u6B63\u5728\u6D4B\u8BD5 " + progress.index + "/" + progress.total + "\uFF1A" + label + "\u2026";
+}
+function restingAccountKeys(accounts, restMap, now4) {
+  const map = restMap && typeof restMap === "object" ? restMap : {};
+  const keys = [];
+  for (const a of accounts) {
+    const entry = map[a.key];
+    if (entry && Number(entry.until ?? entry) > now4) keys.push(a.key);
+  }
+  return keys;
+}
+
 // src/client/MagpieView.tsx
 var import_jsx_runtime88 = __toESM(require_jsx_runtime(), 1);
 async function api(path, init) {
@@ -103189,6 +103256,18 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [actionNote, setActionNote] = (0, import_react166.useState)({});
   const [probeBusy, setProbeBusy] = (0, import_react166.useState)("");
   const [probeNote, setProbeNote] = (0, import_react166.useState)({});
+  const [probeAll, setProbeAll] = (0, import_react166.useState)(null);
+  const [probeAllSummary, setProbeAllSummary] = (0, import_react166.useState)("");
+  const probeAllRunRef = (0, import_react166.useRef)(0);
+  const probeAllActiveRef = (0, import_react166.useRef)(false);
+  const probeRunRef = (0, import_react166.useRef)(0);
+  const cancelProbeAll = (0, import_react166.useCallback)(() => {
+    probeAllRunRef.current += 1;
+    probeAllActiveRef.current = false;
+    probeRunRef.current += 1;
+    setProbeAll(null);
+    setProbeBusy("");
+  }, []);
   const [optionConfirmAsk, setOptionConfirmAsk] = (0, import_react166.useState)(null);
   const [pluginImport, setPluginImport] = (0, import_react166.useState)(null);
   const [modelQuery, setModelQuery] = (0, import_react166.useState)("");
@@ -103216,7 +103295,14 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     setUsageExceptions((prev) => prev.size ? /* @__PURE__ */ new Set() : prev);
     revealAccountRef.current = null;
     usageAnchorRef.current = null;
-  }, [providerDetail?.id]);
+    cancelProbeAll();
+    setProbeAllSummary("");
+  }, [providerDetail?.id, cancelProbeAll]);
+  (0, import_react166.useEffect)(() => () => {
+    probeAllRunRef.current += 1;
+    probeAllActiveRef.current = false;
+    probeRunRef.current += 1;
+  }, []);
   const switchDetailTab = (0, import_react166.useCallback)((next, from) => {
     const pane = detailPaneRefs.current[from];
     if (pane) detailScrollRef.current[from] = pane.scrollTop;
@@ -103631,6 +103717,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     setCheckinNote(null);
     setProbeNote({});
     setProbeBusy("");
+    cancelProbeAll();
+    setProbeAllSummary("");
     setProviderDetail((prev) => prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true });
     void refreshStatus();
     const request = ++detailRequest.current;
@@ -103701,6 +103789,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     else void doUsageAction(providerId, account, action);
   };
   const doProbeRest = async (providerId, account) => {
+    if (probeAllActiveRef.current) return;
+    const token = ++probeRunRef.current;
     setProbeBusy(account);
     setProbeNote((prev) => {
       const next = { ...prev };
@@ -103709,6 +103799,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     });
     try {
       const out = await post("/cuckoo/magpie/account/probe-rest", { provider: providerId, account });
+      if (token !== probeRunRef.current) return;
       if (out && out.ok === true) {
         setProbeNote((prev) => ({ ...prev, [account]: { text: out && out.message || "\u9650\u5236\u5DF2\u89E3\u9664\uFF0C\u8D26\u53F7\u6062\u590D\u53EF\u7528", tone: "success" } }));
         await refreshStatus();
@@ -103718,9 +103809,46 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         await refreshStatus();
       }
     } catch (e) {
+      if (token !== probeRunRef.current) return;
       setProbeNote((prev) => ({ ...prev, [account]: { text: "\u63A2\u6D4B\u5931\u8D25\uFF1A" + message(e), tone: "error" } }));
     } finally {
-      setProbeBusy("");
+      if (token === probeRunRef.current) setProbeBusy("");
+    }
+  };
+  const doProbeRestAll = async (providerId, accounts) => {
+    if (probeAllActiveRef.current || probeBusy !== "" || !accounts.length) return;
+    const run2 = ++probeAllRunRef.current;
+    probeAllActiveRef.current = true;
+    setProbeAllSummary("");
+    setProbeNote({});
+    const current2 = () => probeAllRunRef.current === run2;
+    let summary = null;
+    try {
+      summary = await runProbeAll({
+        accounts,
+        probe: (account) => post("/cuckoo/magpie/account/probe-rest", { provider: providerId, account }),
+        isCancelled: () => !current2(),
+        onProgress: (progress) => {
+          if (!current2()) return;
+          setProbeAll(progress);
+          setProbeBusy(progress.phase === "probing" ? progress.account : "");
+        },
+        onResult: ({ account, out }) => {
+          if (!current2()) return;
+          setProbeBusy("");
+          const ok = out && out.ok === true;
+          const text = out && (out.message || out.error) || (ok ? "\u9650\u5236\u5DF2\u89E3\u9664\uFF0C\u8D26\u53F7\u6062\u590D\u53EF\u7528" : "\u4ECD\u88AB\u9650\u5236");
+          setProbeNote((prev) => ({ ...prev, [account]: { text: String(text), tone: ok ? "success" : "error" } }));
+          void refreshStatus();
+        }
+      });
+    } finally {
+      if (current2()) {
+        probeAllActiveRef.current = false;
+        setProbeAll(null);
+        setProbeBusy("");
+        if (summary) setProbeAllSummary(probeAllSummaryText(summary));
+      }
     }
   };
   const requestOptionToggle = (providerId, option, checked) => {
@@ -104592,6 +104720,12 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       const lastRefreshTitle = formatLastRefreshFull(lastRefreshRaw);
       const now4 = Date.now();
       const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now4);
+      const restingKeys = restingAccountKeys(orderedAccounts, status && status.rests && status.rests[pd.id], now4);
+      const accountLabelOf = (key) => {
+        const a = pdAccounts.find((x) => x.key === key);
+        return a && (a.label || a.key) || key;
+      };
+      const probeAllRunning = probeAll !== null;
       const isExpanded = (a) => !prov.usage || usageExceptions.has(a.key) === hideUsage;
       const hideAll = pdAccounts.length ? hideUsage ? pdAccounts.every(isExpanded) : pdAccounts.some(isExpanded) : !hideUsage;
       const paneRef = (key) => (el) => {
@@ -104710,7 +104844,19 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                       pdAccounts.length <= 1 && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
                         /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(StatusDot, { variant: pdAccounts.length ? "success" : "neutral", label: pdAccounts.length ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" }),
                         /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: pdAccounts.length ? "\u5DF2\u767B\u5F55" : "\u672A\u767B\u5F55" })
-                      ] })
+                      ] }),
+                      restingKeys.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                        Button,
+                        {
+                          label: "\u4E00\u952E\u6D4B\u8BD5\u4F11\u606F\u8D26\u53F7",
+                          variant: "secondary",
+                          size: "sm",
+                          icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: BeakerIcon_default, size: "sm" }),
+                          isLoading: probeAllRunning,
+                          isDisabled: probeBusy !== "" && !probeAllRunning,
+                          onClick: () => void doProbeRestAll(pd.id, restingKeys)
+                        }
+                      )
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
                       prov.usage && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
@@ -104780,6 +104926,11 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                     }) })
                   ] }) : null,
                   pd.loading && prov.usage && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", role: "status", color: "secondary", children: pd.data ? "\u6B63\u5728\u5237\u65B0\u7528\u91CF\uFF0C\u6682\u65F6\u663E\u793A\u4E0A\u6B21\u8BB0\u5F55\u2026" : "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" }),
+                  probeAll && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-detail-probe-all", role: "status", "aria-live": "polite", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Spinner, { size: "sm", "aria-label": "\u6B63\u5728\u4E00\u952E\u6D4B\u8BD5\u4F11\u606F\u8D26\u53F7" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: probeAllProgressText(probeAll, accountLabelOf) })
+                  ] }),
+                  !probeAll && probeAllSummary ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", className: "cuckoo-detail-probe-all", role: "status", children: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: probeAllSummary }) }) : null,
                   pd.error ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: "error", title: "\u8BFB\u53D6\u7528\u91CF\u5931\u8D25", description: pd.error }) : null
                 ] }),
                 pdAccounts.length === 0 && !pd.loading ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(EmptyState, { isCompact: true, title: "\u8FD8\u6CA1\u6709\u8D26\u53F7", description: "\u70B9\u51FB\u300C\u6DFB\u52A0\u8D26\u53F7\u300D\u9009\u62E9\u767B\u5F55\u65B9\u5F0F\u3002" }) : null,
@@ -104896,6 +105047,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                               size: "sm",
                               icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: ArrowPathIcon_default, size: "sm" }),
                               isLoading: probeBusy === a.key,
+                              isDisabled: probeAllRunning || probeBusy !== "" && probeBusy !== a.key,
                               onClick: () => void doProbeRest(pd.id, a.key)
                             }
                           )

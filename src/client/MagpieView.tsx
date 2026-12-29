@@ -110,6 +110,11 @@ function sourceLabel(source: string) {
   return 'magpie 社区';
 }
 
+/** provider 的展示名：后端按 magpie 官方订阅表给出的 displayName 优先，旧数据回退插件 name / id。 */
+function providerLabel(p: any) {
+  return String((p && (p.displayName || p.name || p.id)) || '');
+}
+
 function formatCount(n: any) {
   const v = Number(n) || 0;
   if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1) + 'k';
@@ -404,11 +409,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (!matched) { setOnboarding(null); return; }
     const provs = ((st && st.providers) || []).filter((p: any) => p.spec === matched);
     if (provs.length === 0) { setOnboarding(null); return; }
-    if (provs.length > 1) { setOnboarding({ stage: 'pick-provider', plugin: matched, providers: provs.map((p: any) => ({ id: p.id, name: p.name || p.id, methods: p.methods || [] })) }); return; }
+    if (provs.length > 1) { setOnboarding({ stage: 'pick-provider', plugin: matched, providers: provs.map((p: any) => ({ id: p.id, name: providerLabel(p), methods: p.methods || [] })) }); return; }
     const p = provs[0];
     const methods = p.methods || [];
-    if (methods.length > 1) { setOnboarding({ stage: 'pick-method', plugin: matched, provider: { id: p.id, name: p.name || p.id, methods } }); return; }
-    if (methods.length === 1) { setOnboarding({ stage: 'login', plugin: matched, providerId: p.id, providerName: p.name || p.id }); void startLogin(p, methods[0]); return; }
+    if (methods.length > 1) { setOnboarding({ stage: 'pick-method', plugin: matched, provider: { id: p.id, name: providerLabel(p), methods } }); return; }
+    if (methods.length === 1) { setOnboarding({ stage: 'login', plugin: matched, providerId: p.id, providerName: providerLabel(p) }); void startLogin(p, methods[0]); return; }
     setOnboarding(null);
   };
 
@@ -747,9 +752,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   const startLogin = async (provider: any, method: any) => {
     setError(''); setNotice(''); setCopied(false);
-    setOnboarding((o: any) => o ? { ...o, stage: 'login', providerId: provider.id, providerName: provider.name || provider.id } : o);
+    setOnboarding((o: any) => o ? { ...o, stage: 'login', providerId: provider.id, providerName: providerLabel(provider) } : o);
     const state: LoginState = {
-      provider: provider.id, providerName: provider.name || provider.id, method: method.index, type: method.type, label: method.label || '',
+      provider: provider.id, providerName: providerLabel(provider), method: method.index, type: method.type, label: method.label || '',
       inputs: {}, prompt: null, stage: 'authorizing', value: '', keyValue: '', session: '', url: '', instructions: '', flow: '', error: '', account: '',
       secretPrompt: method.hasSecretPrompt === true, retry: '',
     };
@@ -797,7 +802,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (filter === 'installed' && !installedNames.has(item.package)) return false;
     if (source !== 'all' && item.source !== source) return false;
     if (!needle) return true;
-    return [item.name, item.package, (item.providers || []).join(' '), item.summary && item.summary.zh, item.summary && item.summary.en].join(' ').toLowerCase().includes(needle);
+    return [item.name, item.package, (item.providers || []).join(' '), (item.providerNames || []).join(' '), item.summary && item.summary.zh, item.summary && item.summary.en].join(' ').toLowerCase().includes(needle);
   });
   const byName = (a: any, b: any) => String(a.name || '').localeCompare(String(b.name || ''));
   const byHot = (a: any, b: any) => (Number(b.users) || 0) - (Number(a.users) || 0)
@@ -815,11 +820,19 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     const item = items.find((x: any) => x.package === pkg);
     if (item && item.name) return item.name;
     const prov = providers.find((x: any) => x.spec === pkg);
-    return prov ? prov.name : pkg;
+    return prov ? providerLabel(prov) : pkg;
   };
   const iconOf = (pkg: string) => {
     const item = items.find((x: any) => x.package === pkg);
     return item && item.iconUrl ? String(item.iconUrl) : '';
+  };
+  const summaryOf = (pkg: string) => {
+    const item = items.find((x: any) => x.package === pkg);
+    return item && item.summary ? String(item.summary.zh || item.summary.en || '') : '';
+  };
+  const sourceOf = (pkg: string) => {
+    const item = items.find((x: any) => x.package === pkg);
+    return item && item.source ? String(item.source) : '';
   };
 
   return (
@@ -912,6 +925,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   const provs = providers.filter((p: any) => p.spec === pl.name);
                   const loadFailure = failedLoads.find((x: any) => x.spec === pl.name);
                   const display = displayNameOf(pl.name);
+                  const summary = summaryOf(pl.name);
+                  const source = sourceOf(pl.name);
                   const up = ((pluginUpdates && pluginUpdates.updates) || []).find((u: any) => u.name === pl.name);
                   const hasUpdate = !!(up && up.hasUpdate);
                   return (
@@ -924,6 +939,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           <HStack gap={2} vAlign="center" wrap="wrap">
                             <Text weight="semibold">{display}</Text>
                             <Text type="supporting" color="secondary">{'v' + pl.version}</Text>
+                            {source ? <Text type="supporting" color="secondary">{sourceLabel(source)}</Text> : null}
                             {hasUpdate ? <Text type="supporting" color="secondary">{'→ 可更新 v' + up.latest}</Text> : null}
                             <HStack gap={1} vAlign="center">
                               <StatusDot variant={pl.enabled ? 'success' : 'neutral'} label={pl.enabled ? '已启用' : '已停用'} />
@@ -931,6 +947,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                             </HStack>
                           </HStack>
                           <Text type="code" color="secondary">{pl.name}</Text>
+                          {summary ? <Text type="supporting" color="secondary" maxLines={2}>{summary}</Text> : null}
                         </VStack>
                         <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
                           {hasUpdate ? (
@@ -991,7 +1008,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                             <HStack gap={2} vAlign="center" wrap="wrap">
                               <VStack gap={0} className="cuckoo-plugin-title">
                                 <HStack gap={2} vAlign="center" wrap="wrap">
-                                  <Text weight="medium">{p.name}</Text>
+                                  <Text weight="medium">{providerLabel(p)}</Text>
                                   <Text type="code" color="secondary">{p.id}</Text>
                                 </HStack>
                                 <HStack gap={1} vAlign="center" wrap="wrap">
@@ -1135,7 +1152,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           {(item.summary && (item.summary.zh || item.summary.en)) || '暂无简介'}
                         </Text>
                         <VStack gap={1} className="cuckoo-market-card-meta">
-                          {(item.providers || []).length > 0 ? <Text type="code" color="secondary" maxLines={1}>{'provider: ' + (item.providers || []).join(', ')}</Text> : null}
+                          {(item.providers || []).length > 0
+                            ? <Text type="supporting" color="secondary" maxLines={2}>{'provider: ' + ((Array.isArray(item.providerNames) && item.providerNames.length === item.providers.length ? item.providerNames : item.providers).join(' · '))}</Text>
+                            : null}
                           <HStack gap={2} wrap="wrap" vAlign="center">
                             {(Number(item.users) || 0) > 0 ? <Text type="supporting" color="secondary">{formatCount(item.users) + ' 人在用'}</Text> : null}
                             {(Number(item.likes) || 0) > 0 ? <Text type="supporting" color="secondary">{formatCount(item.likes) + ' 赞'}</Text> : null}
@@ -1182,12 +1201,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               {(onboarding.providers || []).map((p: any) => (
                 <Button
                   key={p.id}
-                  label={p.name + (p.name !== p.id ? '（' + p.id + '）' : '') + ' · ' + (p.methods || []).length + ' 种登录方式'}
+                  label={providerLabel(p) + (providerLabel(p) !== p.id ? '（' + p.id + '）' : '') + ' · ' + (p.methods || []).length + ' 种登录方式'}
                   variant="secondary"
                   onClick={() => {
                     const methods = p.methods || [];
-                    if (methods.length > 1) { setOnboarding({ ...onboarding, stage: 'pick-method', providerId: p.id, providerName: p.name, methods }); return; }
-                    if (methods.length === 1) { setOnboarding({ ...onboarding, stage: 'login', providerId: p.id, providerName: p.name }); void startLogin({ id: p.id, name: p.name }, methods[0]); return; }
+                    if (methods.length > 1) { setOnboarding({ ...onboarding, stage: 'pick-method', providerId: p.id, providerName: providerLabel(p), methods }); return; }
+                    if (methods.length === 1) { setOnboarding({ ...onboarding, stage: 'login', providerId: p.id, providerName: providerLabel(p) }); void startLogin({ id: p.id, name: providerLabel(p) }, methods[0]); return; }
                     setOnboarding(null);
                   }}
                 />
@@ -1229,7 +1248,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       {chooser ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setChooser(null); }} purpose="form" width={620}>
           <DialogHeader
-            title={'用哪种方式登录 ' + (chooser.name || chooser.id) + '？'}
+            title={'用哪种方式登录 ' + providerLabel(chooser) + '？'}
             subtitle="由插件登录并发出请求，dsh-cuckoo 只负责把账号交给 DSH 的模型路由。"
             onOpenChange={() => setChooser(null)}
           />
@@ -1298,7 +1317,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         for (const u of (pd.data && pd.data.accounts) || []) usageByAccount[u.account] = u;
         return (
           <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={820}>
-            <DialogHeader title={prov.name} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
+            <DialogHeader title={providerLabel(prov)} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
             <VStack gap={4} className="cuckoo-dialog-scroll">
               <HStack gap={3} vAlign="center" wrap="wrap">
                 <HStack gap={1} vAlign="center">
@@ -1592,7 +1611,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     <Text weight="semibold">提供的 provider</Text>
                     {detail.data.providers.map((p: any) => (
                       <Text key={p.id} type="supporting" color="secondary">
-                        {(p.name && p.name !== p.id ? p.name + ' (' + p.id + ')' : p.id) + (typeof p.accounts === 'number' ? ' · ' + p.accounts + ' 个账号' : '')}
+                        {(providerLabel(p) !== p.id ? providerLabel(p) + ' (' + p.id + ')' : p.id) + (typeof p.accounts === 'number' ? ' · ' + p.accounts + ' 个账号' : '')}
                       </Text>
                     ))}
                   </VStack>
@@ -1622,7 +1641,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           <VStack gap={3}>
             {confirm.kind === 'import-accounts' ? (
               <>
-                <Text>{'将导入 ' + confirm.preview.imported + ' 个新增账号：' + ((confirm.preview.providers || []).map((p: any) => p.name + ' ' + (confirm.preview.byProvider[p.id] || 0) + ' 个').join('、') || '未列出的 provider') + '。'}</Text>
+                <Text>{'将导入 ' + confirm.preview.imported + ' 个新增账号：' + ((confirm.preview.providers || []).map((p: any) => providerLabel(p) + ' ' + (confirm.preview.byProvider[p.id] || 0) + ' 个').join('、') || '未列出的 provider') + '。'}</Text>
                 <Text>{'已存在于 dsh-cuckoo 的 ' + (confirm.preview.existing || 0) + ' 个账号会保留原样，不覆盖已有令牌。' + ((confirm.preview.ignored || confirm.preview.skipped) ? ' 其他未安装插件或不支持的 ' + ((confirm.preview.ignored || 0) + (confirm.preview.skipped || 0)) + ' 条不导入。' : '')}</Text>
                 <Text type="supporting" color="secondary">只会把新增账号写入 dsh-cuckoo，Magpie 里的账号保持不变：不删除、不移出、不修改。写入前会备份 dsh-cuckoo 原有的账号文件；只复制凭据，不复制插件设置、模型勾选或签到状态。</Text>
               </>

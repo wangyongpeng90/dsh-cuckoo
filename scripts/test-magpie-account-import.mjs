@@ -347,7 +347,7 @@ test("服务：预览不刷新路由，提交后重建并返回真实计数；�
     let refreshes = 0; let release; service.refresh = () => { refreshes += 1; return new Promise((resolve) => { release = resolve; }); };
     const preview = await service.importMagpieAccounts({ preview: true });
     assert.equal(preview.ok, true);
-    assert.deepEqual(preview.providers, [{ id: "acme", name: "Acme" }]);
+    assert.deepEqual(preview.providers, [{ id: "acme", name: "Acme", displayName: "Acme" }]);
     assert.equal(refreshes, 0);
     assert.equal(seen[0][0], "accountsPreview");
     assert.deepEqual(seen[0][1].providers, ["acme"]);

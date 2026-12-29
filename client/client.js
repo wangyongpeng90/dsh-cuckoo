@@ -99596,6 +99596,9 @@ function sourceLabel(source) {
   if (source === "third") return "\u7B2C\u4E09\u65B9";
   return "magpie \u793E\u533A";
 }
+function providerLabel(p) {
+  return String(p && (p.displayName || p.name || p.id) || "");
+}
 function formatCount(n) {
   const v = Number(n) || 0;
   if (v >= 1e3) return (v / 1e3).toFixed(v >= 1e4 ? 0 : 1) + "k";
@@ -99861,17 +99864,17 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       return;
     }
     if (provs.length > 1) {
-      setOnboarding({ stage: "pick-provider", plugin: matched, providers: provs.map((p2) => ({ id: p2.id, name: p2.name || p2.id, methods: p2.methods || [] })) });
+      setOnboarding({ stage: "pick-provider", plugin: matched, providers: provs.map((p2) => ({ id: p2.id, name: providerLabel(p2), methods: p2.methods || [] })) });
       return;
     }
     const p = provs[0];
     const methods = p.methods || [];
     if (methods.length > 1) {
-      setOnboarding({ stage: "pick-method", plugin: matched, provider: { id: p.id, name: p.name || p.id, methods } });
+      setOnboarding({ stage: "pick-method", plugin: matched, provider: { id: p.id, name: providerLabel(p), methods } });
       return;
     }
     if (methods.length === 1) {
-      setOnboarding({ stage: "login", plugin: matched, providerId: p.id, providerName: p.name || p.id });
+      setOnboarding({ stage: "login", plugin: matched, providerId: p.id, providerName: providerLabel(p) });
       void startLogin(p, methods[0]);
       return;
     }
@@ -100278,10 +100281,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     setError("");
     setNotice("");
     setCopied(false);
-    setOnboarding((o) => o ? { ...o, stage: "login", providerId: provider.id, providerName: provider.name || provider.id } : o);
+    setOnboarding((o) => o ? { ...o, stage: "login", providerId: provider.id, providerName: providerLabel(provider) } : o);
     const state4 = {
       provider: provider.id,
-      providerName: provider.name || provider.id,
+      providerName: providerLabel(provider),
       method: method.index,
       type: method.type,
       label: method.label || "",
@@ -100350,7 +100353,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     if (filter === "installed" && !installedNames.has(item.package)) return false;
     if (source !== "all" && item.source !== source) return false;
     if (!needle) return true;
-    return [item.name, item.package, (item.providers || []).join(" "), item.summary && item.summary.zh, item.summary && item.summary.en].join(" ").toLowerCase().includes(needle);
+    return [item.name, item.package, (item.providers || []).join(" "), (item.providerNames || []).join(" "), item.summary && item.summary.zh, item.summary && item.summary.en].join(" ").toLowerCase().includes(needle);
   });
   const byName = (a, b) => String(a.name || "").localeCompare(String(b.name || ""));
   const byHot = (a, b) => (Number(b.users) || 0) - (Number(a.users) || 0) || (b.github && b.github.stars || 0) - (a.github && a.github.stars || 0) || byName(a, b);
@@ -100364,11 +100367,19 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     const item = items.find((x) => x.package === pkg);
     if (item && item.name) return item.name;
     const prov = providers.find((x) => x.spec === pkg);
-    return prov ? prov.name : pkg;
+    return prov ? providerLabel(prov) : pkg;
   };
   const iconOf = (pkg) => {
     const item = items.find((x) => x.package === pkg);
     return item && item.iconUrl ? String(item.iconUrl) : "";
+  };
+  const summaryOf = (pkg) => {
+    const item = items.find((x) => x.package === pkg);
+    return item && item.summary ? String(item.summary.zh || item.summary.en || "") : "";
+  };
+  const sourceOf = (pkg) => {
+    const item = items.find((x) => x.package === pkg);
+    return item && item.source ? String(item.source) : "";
   };
   return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 5, children: [
     sub === "installed" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
@@ -100465,6 +100476,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         const provs = providers.filter((p) => p.spec === pl.name);
         const loadFailure = failedLoads.find((x) => x.spec === pl.name);
         const display = displayNameOf(pl.name);
+        const summary = summaryOf(pl.name);
+        const source2 = sourceOf(pl.name);
         const up = (pluginUpdates && pluginUpdates.updates || []).find((u) => u.name === pl.name);
         const hasUpdate = !!(up && up.hasUpdate);
         return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, className: "cuckoo-provider-block", children: [
@@ -100474,13 +100487,15 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
               /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: display }),
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "v" + pl.version }),
+                source2 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: sourceLabel(source2) }) : null,
                 hasUpdate ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u2192 \u53EF\u66F4\u65B0 v" + up.latest }) : null,
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(StatusDot, { variant: pl.enabled ? "success" : "neutral", label: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" }),
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: pl.enabled ? "\u5DF2\u542F\u7528" : "\u5DF2\u505C\u7528" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: pl.name })
+              /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: pl.name }),
+              summary ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 2, children: summary }) : null
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", className: "cuckoo-plugin-actions", children: [
               hasUpdate ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
@@ -100542,7 +100557,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
             return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 2, className: "cuckoo-magpie-provider", children: /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
               /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 0, className: "cuckoo-plugin-title", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, vAlign: "center", wrap: "wrap", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: p.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "medium", children: providerLabel(p) }),
                   /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", children: p.id })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", wrap: "wrap", children: [
@@ -100668,7 +100683,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 3, className: "cuckoo-market-card-summary", children: item.summary && (item.summary.zh || item.summary.en) || "\u6682\u65E0\u7B80\u4ECB" }),
           /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, className: "cuckoo-market-card-meta", children: [
-            (item.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "code", color: "secondary", maxLines: 1, children: "provider: " + (item.providers || []).join(", ") }) : null,
+            (item.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", maxLines: 2, children: "provider: " + (Array.isArray(item.providerNames) && item.providerNames.length === item.providers.length ? item.providerNames : item.providers).join(" \xB7 ") }) : null,
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 2, wrap: "wrap", vAlign: "center", children: [
               (Number(item.users) || 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(item.users) + " \u4EBA\u5728\u7528" }) : null,
               (Number(item.likes) || 0) > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: formatCount(item.likes) + " \u8D5E" }) : null,
@@ -100717,17 +100732,17 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(VStack, { gap: 2, className: "cuckoo-choice-list", children: (onboarding.providers || []).map((p) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
           Button,
           {
-            label: p.name + (p.name !== p.id ? "\uFF08" + p.id + "\uFF09" : "") + " \xB7 " + (p.methods || []).length + " \u79CD\u767B\u5F55\u65B9\u5F0F",
+            label: providerLabel(p) + (providerLabel(p) !== p.id ? "\uFF08" + p.id + "\uFF09" : "") + " \xB7 " + (p.methods || []).length + " \u79CD\u767B\u5F55\u65B9\u5F0F",
             variant: "secondary",
             onClick: () => {
               const methods = p.methods || [];
               if (methods.length > 1) {
-                setOnboarding({ ...onboarding, stage: "pick-method", providerId: p.id, providerName: p.name, methods });
+                setOnboarding({ ...onboarding, stage: "pick-method", providerId: p.id, providerName: providerLabel(p), methods });
                 return;
               }
               if (methods.length === 1) {
-                setOnboarding({ ...onboarding, stage: "login", providerId: p.id, providerName: p.name });
-                void startLogin({ id: p.id, name: p.name }, methods[0]);
+                setOnboarding({ ...onboarding, stage: "login", providerId: p.id, providerName: providerLabel(p) });
+                void startLogin({ id: p.id, name: providerLabel(p) }, methods[0]);
                 return;
               }
               setOnboarding(null);
@@ -100773,7 +100788,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
         DialogHeader,
         {
-          title: "\u7528\u54EA\u79CD\u65B9\u5F0F\u767B\u5F55 " + (chooser.name || chooser.id) + "\uFF1F",
+          title: "\u7528\u54EA\u79CD\u65B9\u5F0F\u767B\u5F55 " + providerLabel(chooser) + "\uFF1F",
           subtitle: "\u7531\u63D2\u4EF6\u767B\u5F55\u5E76\u53D1\u51FA\u8BF7\u6C42\uFF0Cdsh-cuckoo \u53EA\u8D1F\u8D23\u628A\u8D26\u53F7\u4EA4\u7ED9 DSH \u7684\u6A21\u578B\u8DEF\u7531\u3002",
           onOpenChange: () => setChooser(null)
         }
@@ -100849,7 +100864,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
         if (!open) setProviderDetail(null);
       }, purpose: "form", width: 820, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(DialogHeader, { title: prov.name, subtitle: prov.id + (prov.spec ? " \xB7 " + prov.spec : ""), onOpenChange: () => setProviderDetail(null) }),
+        /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(DialogHeader, { title: providerLabel(prov), subtitle: prov.id + (prov.spec ? " \xB7 " + prov.spec : ""), onOpenChange: () => setProviderDetail(null) }),
         /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 4, className: "cuckoo-dialog-scroll", children: [
           /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 3, vAlign: "center", wrap: "wrap", children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(HStack, { gap: 1, vAlign: "center", children: [
@@ -101128,7 +101143,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
           ] }),
           (detail.data.providers || []).length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: "\u63D0\u4F9B\u7684 provider" }),
-            detail.data.providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: (p.name && p.name !== p.id ? p.name + " (" + p.id + ")" : p.id) + (typeof p.accounts === "number" ? " \xB7 " + p.accounts + " \u4E2A\u8D26\u53F7" : "") }, p.id))
+            detail.data.providers.map((p) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: (providerLabel(p) !== p.id ? providerLabel(p) + " (" + p.id + ")" : p.id) + (typeof p.accounts === "number" ? " \xB7 " + p.accounts + " \u4E2A\u8D26\u53F7" : "") }, p.id))
           ] }) : null,
           detail.data.readme ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 1, children: [
             /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { weight: "semibold", children: "README" }),
@@ -101151,7 +101166,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       ),
       /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(VStack, { gap: 3, children: [
         confirm.kind === "import-accounts" ? /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)(import_jsx_runtime84.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u5C06\u5BFC\u5165 " + confirm.preview.imported + " \u4E2A\u65B0\u589E\u8D26\u53F7\uFF1A" + ((confirm.preview.providers || []).map((p) => p.name + " " + (confirm.preview.byProvider[p.id] || 0) + " \u4E2A").join("\u3001") || "\u672A\u5217\u51FA\u7684 provider") + "\u3002" }),
+          /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u5C06\u5BFC\u5165 " + confirm.preview.imported + " \u4E2A\u65B0\u589E\u8D26\u53F7\uFF1A" + ((confirm.preview.providers || []).map((p) => providerLabel(p) + " " + (confirm.preview.byProvider[p.id] || 0) + " \u4E2A").join("\u3001") || "\u672A\u5217\u51FA\u7684 provider") + "\u3002" }),
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: "\u5DF2\u5B58\u5728\u4E8E dsh-cuckoo \u7684 " + (confirm.preview.existing || 0) + " \u4E2A\u8D26\u53F7\u4F1A\u4FDD\u7559\u539F\u6837\uFF0C\u4E0D\u8986\u76D6\u5DF2\u6709\u4EE4\u724C\u3002" + (confirm.preview.ignored || confirm.preview.skipped ? " \u5176\u4ED6\u672A\u5B89\u88C5\u63D2\u4EF6\u6216\u4E0D\u652F\u6301\u7684 " + ((confirm.preview.ignored || 0) + (confirm.preview.skipped || 0)) + " \u6761\u4E0D\u5BFC\u5165\u3002" : "") }),
           /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { type: "supporting", color: "secondary", children: "\u53EA\u4F1A\u628A\u65B0\u589E\u8D26\u53F7\u5199\u5165 dsh-cuckoo\uFF0CMagpie \u91CC\u7684\u8D26\u53F7\u4FDD\u6301\u4E0D\u53D8\uFF1A\u4E0D\u5220\u9664\u3001\u4E0D\u79FB\u51FA\u3001\u4E0D\u4FEE\u6539\u3002\u5199\u5165\u524D\u4F1A\u5907\u4EFD dsh-cuckoo \u539F\u6709\u7684\u8D26\u53F7\u6587\u4EF6\uFF1B\u53EA\u590D\u5236\u51ED\u636E\uFF0C\u4E0D\u590D\u5236\u63D2\u4EF6\u8BBE\u7F6E\u3001\u6A21\u578B\u52FE\u9009\u6216\u7B7E\u5230\u72B6\u6001\u3002" })
         ] }) : /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(Text, { children: confirm.kind === "uninstall" ? "\u4F1A\u79FB\u9664\u63D2\u4EF6\u6587\u4EF6\u4EE5\u53CA\u5B83\u7684 provider\u3001\u8D26\u53F7\u548C\u6A21\u578B\u8DEF\u7531\uFF1B\u9700\u8981\u91CD\u65B0\u5B89\u88C5\u624D\u80FD\u6062\u590D\u3002" : "\u8FD9\u4E2A\u8D26\u53F7\u7684\u767B\u5F55\u51ED\u636E\u4F1A\u88AB\u5220\u9664\uFF0C\u5BF9\u5E94\u7684\u6A21\u578B\u8DEF\u7531\u4E5F\u4F1A\u91CA\u653E\u3002" }),

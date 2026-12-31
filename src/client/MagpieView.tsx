@@ -84,7 +84,7 @@ import {
   type ProbeAllProgress,
 } from './magpieProbeAll';
 import {
-  DETAIL_MODELS_TAB, detailModelCatalog, detailModelCloseNotice,
+  DETAIL_MODELS_TAB, detailModelCatalog, detailModelMissing, detailModelWarnCopy,
 } from './magpieDetailGuard';
 
 /** 账号详情弹窗打开时刷新 status（使用中计数）的间隔；只在弹窗打开且加载器就绪时启用。 */
@@ -449,10 +449,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [modelEdit, setModelEdit] = useState<any | null>(null);
   const [modelSettingBusy, setModelSettingBusy] = useState(false);
   const [confirm, setConfirm] = useState<any | null>(null);
-  // 详情弹窗关闭后的「未选择模型」提醒：存刚关闭的 provider id（不存整份快照），
-  // 渲染时按当前 status 重新取并走纯逻辑 detailModelCloseNotice，避免刷新后文案/状态过期。
-  // 见 docs/requirements/261231-njdbzx-magpie-detail-model-warn-close.md。
-  const [detailModelNotice, setDetailModelNotice] = useState<string | null>(null);
+  // 详情弹窗关闭前的「未选择模型」提醒弹窗是否打开（弹窗叠在详情之上，详情保持打开）。
+  // 渲染时按当前 providerDetail 从 status.providers 取最新数据并走纯逻辑 detailModelWarnCopy。
+  // 见 docs/requirements/261231-m3zt8l-magpie-detail-model-warn-popup.md。
+  const [detailModelWarn, setDetailModelWarn] = useState(false);
   const [accountTransfer, setAccountTransfer] = useState<any | null>(null);
   const [transferFile, setTransferFile] = useState<File | null>(null);
   const [transferNote, setTransferNote] = useState('');
@@ -469,17 +469,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const revealAccountRef = useRef<Element | null>(null);
   const detailPaneRefs = useRef<Record<string, HTMLElement | null>>({ accounts: null, models: null, advanced: null });
   const detailScrollRef = useRef<Record<string, number>>({});
-  // 提醒里的「去选择模型」重新打开详情时要落到的页签；providerDetail.id 变化时由下方 effect 消费。
-  // 见 261231-njdbzx：页面 effect 默认把页签重置为账号页，用 ref 把「去选择模型」的意图带过这一次重置。
-  const pendingDetailTabRef = useRef<DetailTab | null>(null);
   const usageAnchorRef = useRef<{ node: Element; offset: number } | null>(null);
 
   // 关闭或切换服务商时回到账号页并清空滚动记忆；同一 provider 刷新用量不重置当前页签。
-  // 只有从提醒的「去选择模型」进入时才落到模型页（pendingDetailTabRef 只消费一次）。
   useEffect(() => {
-    const pendingTab = pendingDetailTabRef.current;
-    pendingDetailTabRef.current = null;
-    setDetailTab(pendingTab || 'accounts');
+    setDetailTab('accounts');
+    // 详情关闭或切换 provider 时收起未选模型提醒弹窗，避免残留到下一个 provider。
+    setDetailModelWarn(false);
     detailScrollRef.current = {};
     setUsageExceptions((prev) => prev.size ? new Set<string>() : prev);
     revealAccountRef.current = null;
@@ -504,24 +500,44 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   /**
    * 关闭服务商详情弹窗的统一入口（底部「关闭」、DialogHeader 的 X、Escape）。
-   * 当前 provider 一个模型都没选时照样关闭（不再拦截），同时在页面顶部给出提醒；
-   * 已选模型则清掉提醒。切换 provider、provider 被移除、以及「添加账号」不触发该提醒。
-   * 其它弹窗（模型设置、确认、登录、导出/导入等）不走这里。
-   * 见 docs/requirements/261231-njdbzx-magpie-detail-model-warn-close.md。
+   * 当前 provider 一个模型都没选时不立即关闭详情，而是弹出提醒弹窗（「去选择模型」/「暂不设置」）；
+   * 已选模型则直接关闭。provider 被移除（渲染返回 null）时 detailModelMissing 为 false，照常关闭。
+   * 切换 provider、以及「添加账号」不触发该提醒；其它弹窗（模型设置、确认、登录、导出/导入等）不走这里。
+   * 见 docs/requirements/261231-m3zt8l-magpie-detail-model-warn-popup.md。
    */
   const requestCloseProviderDetail = () => {
     if (!providerDetail) return;
     const current = ((status && status.providers) || []).find((p: any) => p && p.id === providerDetail.id);
-    setDetailModelNotice(detailModelCloseNotice(current) ? providerDetail.id : null);
+    if (detailModelMissing(current)) { setDetailModelWarn(true); return; }
+    setDetailModelWarn(false);
     setProviderDetail(null);
   };
 
-  // 见 261231-njdbzx：提醒只针对仍在 status 里且仍未选模型的 provider；provider 被移除或已选到模型后自动收起。
+  /** 提醒弹窗的「去选择模型」：关闭提醒弹窗、详情保持打开，并切到「模型」页签从顶部展示（不重新请求详情）。 */
+  const goToDetailModelsTab = () => {
+    const from = detailTab;
+    const pane = detailPaneRefs.current[from];
+    if (pane) detailScrollRef.current[from] = pane.scrollTop;
+    // 从提醒进入模型页时总是从顶部开始展示，不恢复上次滚到一半的位置。
+    detailScrollRef.current.models = 0;
+    setDetailModelWarn(false);
+    setDetailTab(DETAIL_MODELS_TAB);
+    const modelsPane = detailPaneRefs.current.models;
+    if (modelsPane) modelsPane.scrollTop = 0;
+  };
+
+  /** 提醒弹窗的「暂不设置」：关闭提醒弹窗并真正关闭详情；不显示页面顶部 Banner，不留其它提醒。 */
+  const closeProviderDetailWithoutModels = () => {
+    setDetailModelWarn(false);
+    setProviderDetail(null);
+  };
+
+  // 见 261231-m3zt8l：提醒弹窗只针对仍在 status 里且仍未选模型的当前 provider；provider 被移除或已选到模型后自动收起。
   useEffect(() => {
-    if (!detailModelNotice) return;
-    const prov = ((status && status.providers) || []).find((p: any) => p && p.id === detailModelNotice);
-    if (!prov || !detailModelCloseNotice(prov)) setDetailModelNotice(null);
-  }, [detailModelNotice, status]);
+    if (!detailModelWarn) return;
+    const prov = providerDetail ? ((status && status.providers) || []).find((p: any) => p && p.id === providerDetail.id) : null;
+    if (!prov || !detailModelWarnCopy(prov)) setDetailModelWarn(false);
+  }, [detailModelWarn, providerDetail, status]);
 
   // 切页签时恢复该页签上次的滚动位置（首次进入为顶部）；只切可见性，不卸载内容，保留筛选/测试等状态。
   useLayoutEffect(() => {
@@ -882,14 +898,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
    * 只有用户点「刷新用量」时传 refresh:true 才实时读取并更新「上次刷新」时间。
    * 见 docs/requirements/261229-n5g5q2-magpie-manual-usage-refresh.md。
    */
-  const openProviderDetail = async (id: string, options?: { refresh?: boolean; tab?: DetailTab }) => {
+  const openProviderDetail = async (id: string, options?: { refresh?: boolean }) => {
     const refresh = options?.refresh === true;
-    // 见 261231-njdbzx：打开详情时收起之前的未选模型提醒；「去选择模型」通过 tab 直接落到模型页。
-    setDetailModelNotice(null);
-    // 每次打开/刷新详情都先重置为账号页；只有带 tab 的「去选择模型」才落到指定页签。
-    // 同一 provider 重新打开（id 未变）不会触发下方的 id 变化 effect，所以这里先归位再由 effect 覆盖为 tab。
-    pendingDetailTabRef.current = options?.tab || null;
-    setDetailTab(options?.tab || 'accounts');
+    // 见 261231-m3zt8l：打开详情时收起可能残留的未选模型提醒弹窗。
+    // 不在这里改 detailTab：同一 provider 的「刷新用量」也走这里，不能把模型/高级设置页签重置回账号页；
+    // 关闭/切换 provider 时的页签复位由下方 providerDetail?.id 变化 effect 负责。
+    setDetailModelWarn(false);
     setCheckinNote(null);
     setProbeNote({}); // 换 provider / 重开弹窗时清掉上次的探测提示，避免串到别的账号
     setProbeBusy('');
@@ -1417,32 +1431,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         description={<>完整功能请下载 magpie 客户端：<Link href="https://github.com/yetone/magpie" isExternalLink>https://github.com/yetone/magpie</Link></>}
       />
       {error ? <Banner status="error" title="操作没有完成" description={error} /> : null}
-      {detailModelNotice ? (() => {
-        // 见 261231-njdbzx：用户主动关闭详情且当前 provider 未选模型时的非阻塞提醒。
-        // 复用页面顶部 Banner 区域与纯逻辑 detailModelCloseNotice；带「去选择模型」按钮，点击重新打开详情并落到模型页。
-        const noticeProv = providers.find((p: any) => p && p.id === detailModelNotice) || null;
-        if (!noticeProv) return null;
-        const copy = detailModelCloseNotice(noticeProv);
-        if (!copy) return null;
-        return (
-          <Banner
-            status={copy.tone}
-            title={copy.title}
-            description={copy.text}
-            isDismissable
-            dismissLabel="关闭提醒"
-            onDismiss={() => setDetailModelNotice(null)}
-            endContent={
-              <Button
-                label={copy.actionLabel}
-                variant="secondary"
-                size="sm"
-                onClick={() => { setDetailModelNotice(null); void openProviderDetail(noticeProv.id, { tab: DETAIL_MODELS_TAB }); }}
-              />
-            }
-          />
-        );
-      })() : null}
       {notice ? (
         <Banner
           status="success"
@@ -2126,8 +2114,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         size="sm"
                         icon={<Icon icon={PlusIcon} size="sm" />}
                         onClick={() => {
-                          // 见 261231-njdbzx：「添加账号」不再被未选模型拦截：正常关闭详情并打开登录方式选择，不触发关闭提醒。
-                          setDetailModelNotice(null);
+                          // 见 261231-m3zt8l：「添加账号」保持允许未选模型时直接进入登录方式选择（不弹未选模型提醒）：
+                          // 用户未特别要求这个入口提醒，直接关详情开选择框更符合「添加账号」的意图；
+                          // 选择框打开后详情已关闭，不再保留任何未选模型提醒。
+                          setDetailModelWarn(false);
                           setProviderDetail(null);
                           setChooser(prov);
                         }}
@@ -2575,6 +2565,37 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
             <HStack gap={2} className="cuckoo-dialog-actions cuckoo-detail-footer">
               <Button label="关闭" variant="ghost" onClick={() => requestCloseProviderDetail()} />
             </HStack>
+          </Dialog>
+        );
+      })() : null}
+
+      {detailModelWarn && providerDetail ? (() => {
+        // 见 261231-m3zt8l：关闭详情前若当前 provider 未选模型，弹出提醒弹窗（叠在详情之上、作为兄弟节点渲染）。
+        // 为什么不用 AlertDialog：它把「取消」按钮与 Escape/遮罩都映射成同一个 onOpenChange(false)，
+        // 无法区分「暂不设置」（应关闭详情）与「Escape/遮罩」（应留在详情）；这里用 Astryx Dialog 显式渲染两个按钮，
+        // 外层 role="alertdialog" 保持警告语义；purpose="info" 让 Escape 与点击遮罩都只关闭提醒弹窗本身（视为取消、留在详情），
+        // 不会穿透关闭下面的详情（详情是 purpose="form"，遮罩点击本就不关闭）。
+        const warnProv = providers.find((p: any) => p && p.id === providerDetail.id) || null;
+        const warnCopy = detailModelWarnCopy(warnProv);
+        if (!warnCopy) return null;
+        return (
+          <Dialog
+            isOpen
+            role="alertdialog"
+            data-cuckoo-detail-model-warn="1"
+            onOpenChange={(open: boolean) => { if (!open) setDetailModelWarn(false); }}
+            purpose="info"
+            width={520}
+          >
+            {/* 不传 onOpenChange：提醒弹窗只有「去选择模型」「暂不设置」两个按钮，不额外给标题栏 X；Escape/遮罩/关闭它本身都视为取消、留在详情。 */}
+            <DialogHeader title={warnCopy.title} />
+            <VStack gap={3}>
+              <Text>{warnCopy.description}</Text>
+              <HStack gap={2} className="cuckoo-dialog-actions">
+                <Button label={warnCopy.actionLabel} variant="primary" onClick={goToDetailModelsTab} />
+                <Button label={warnCopy.cancelLabel} variant="ghost" onClick={closeProviderDetailWithoutModels} />
+              </HStack>
+            </VStack>
           </Dialog>
         );
       })() : null}

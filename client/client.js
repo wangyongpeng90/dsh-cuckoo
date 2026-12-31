@@ -103489,25 +103489,23 @@ function detailModelMissing(prov) {
   if (!prov || typeof prov !== "object") return false;
   return detailSelectedModels(prov).length === 0;
 }
-function detailModelCloseNotice(prov, catalog) {
+function detailModelWarnCopy(prov, catalog) {
   if (!detailModelMissing(prov)) return null;
-  const label = String(prov.displayName || prov.name || prov.id || "").trim() || "\u8FD9\u4E2A\u670D\u52A1\u5546";
   const list = Array.isArray(catalog) ? catalog : detailModelCatalog(prov);
-  const title = "\u5DF2\u5173\u95ED\uFF1A" + label + " \u8FD8\u6CA1\u6709\u9009\u62E9\u6A21\u578B";
   if (list.length === 0) {
     return {
-      tone: "warning",
-      title,
-      text: "\u8FD9\u4E2A\u670D\u52A1\u5546\u76EE\u524D\u6CA1\u6709\u53EF\u7528\u7684\u6A21\u578B\u76EE\u5F55\uFF0C\u4E0D\u4F1A\u51FA\u73B0\u5728 DSH \u6A21\u578B\u83DC\u5355\u91CC\u3002\u8BF7\u91CD\u65B0\u6253\u5F00\u300C\u8BE6\u60C5\u300D\u2192\u300C\u6A21\u578B\u300D\u70B9\u300C\u91CD\u65B0\u83B7\u53D6\u6A21\u578B\u300D\uFF0C\u6216\u68C0\u67E5\u63D2\u4EF6\u548C\u8D26\u53F7\u72B6\u6001\u540E\u518D\u9009\u62E9\u6A21\u578B\u3002",
+      title: "\u8FD8\u6CA1\u6709\u9009\u62E9\u6A21\u578B",
+      description: "\u8FD9\u4E2A\u670D\u52A1\u5546\u76EE\u524D\u6CA1\u6709\u53EF\u7528\u7684\u6A21\u578B\u76EE\u5F55\uFF0C\u4E0D\u4F1A\u51FA\u73B0\u5728 DSH \u6A21\u578B\u83DC\u5355\u91CC\u3002\u8BF7\u5148\u5728\u300C\u6A21\u578B\u300D\u6807\u7B7E\u9875\u70B9\u300C\u91CD\u65B0\u83B7\u53D6\u6A21\u578B\u300D\uFF0C\u6216\u68C0\u67E5\u63D2\u4EF6\u548C\u8D26\u53F7\u72B6\u6001\u540E\u518D\u9009\u62E9\u6A21\u578B\u3002",
       actionLabel: "\u53BB\u9009\u62E9\u6A21\u578B",
+      cancelLabel: "\u6682\u4E0D\u8BBE\u7F6E",
       catalogEmpty: true
     };
   }
   return {
-    tone: "warning",
-    title,
-    text: "\u8FD9\u4E2A\u670D\u52A1\u5546\u8FD8\u6CA1\u6709\u542F\u7528\u4EFB\u4F55\u6A21\u578B\uFF0C\u4E0D\u4F1A\u51FA\u73B0\u5728 DSH \u6A21\u578B\u83DC\u5355\u91CC\u3002\u70B9\u300C\u8BE6\u60C5\u300D\u2192\u300C\u6A21\u578B\u300D\u52FE\u9009\u81F3\u5C11\u4E00\u4E2A\u6A21\u578B\u540E\u5373\u53EF\u4F7F\u7528\u3002",
+    title: "\u8FD8\u6CA1\u6709\u9009\u62E9\u6A21\u578B",
+    description: "\u8FD9\u4E2A\u670D\u52A1\u5546\u8FD8\u6CA1\u6709\u542F\u7528\u4EFB\u4F55\u6A21\u578B\uFF0C\u4E0D\u4F1A\u51FA\u73B0\u5728 DSH \u6A21\u578B\u83DC\u5355\u91CC\u3002\u8BF7\u5148\u5728\u300C\u6A21\u578B\u300D\u6807\u7B7E\u9875\u81F3\u5C11\u52FE\u9009\u4E00\u4E2A\u6A21\u578B\u3002",
     actionLabel: "\u53BB\u9009\u62E9\u6A21\u578B",
+    cancelLabel: "\u6682\u4E0D\u8BBE\u7F6E",
     catalogEmpty: false
   };
 }
@@ -103806,7 +103804,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const [modelEdit, setModelEdit] = (0, import_react166.useState)(null);
   const [modelSettingBusy, setModelSettingBusy] = (0, import_react166.useState)(false);
   const [confirm, setConfirm] = (0, import_react166.useState)(null);
-  const [detailModelNotice, setDetailModelNotice] = (0, import_react166.useState)(null);
+  const [detailModelWarn, setDetailModelWarn] = (0, import_react166.useState)(false);
   const [accountTransfer, setAccountTransfer] = (0, import_react166.useState)(null);
   const [transferFile, setTransferFile] = (0, import_react166.useState)(null);
   const [transferNote, setTransferNote] = (0, import_react166.useState)("");
@@ -103819,12 +103817,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const revealAccountRef = (0, import_react166.useRef)(null);
   const detailPaneRefs = (0, import_react166.useRef)({ accounts: null, models: null, advanced: null });
   const detailScrollRef = (0, import_react166.useRef)({});
-  const pendingDetailTabRef = (0, import_react166.useRef)(null);
   const usageAnchorRef = (0, import_react166.useRef)(null);
   (0, import_react166.useEffect)(() => {
-    const pendingTab = pendingDetailTabRef.current;
-    pendingDetailTabRef.current = null;
-    setDetailTab(pendingTab || "accounts");
+    setDetailTab("accounts");
+    setDetailModelWarn(false);
     detailScrollRef.current = {};
     setUsageExceptions((prev) => prev.size ? /* @__PURE__ */ new Set() : prev);
     revealAccountRef.current = null;
@@ -103845,14 +103841,32 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   const requestCloseProviderDetail = () => {
     if (!providerDetail) return;
     const current2 = (status && status.providers || []).find((p) => p && p.id === providerDetail.id);
-    setDetailModelNotice(detailModelCloseNotice(current2) ? providerDetail.id : null);
+    if (detailModelMissing(current2)) {
+      setDetailModelWarn(true);
+      return;
+    }
+    setDetailModelWarn(false);
+    setProviderDetail(null);
+  };
+  const goToDetailModelsTab = () => {
+    const from = detailTab;
+    const pane = detailPaneRefs.current[from];
+    if (pane) detailScrollRef.current[from] = pane.scrollTop;
+    detailScrollRef.current.models = 0;
+    setDetailModelWarn(false);
+    setDetailTab(DETAIL_MODELS_TAB);
+    const modelsPane = detailPaneRefs.current.models;
+    if (modelsPane) modelsPane.scrollTop = 0;
+  };
+  const closeProviderDetailWithoutModels = () => {
+    setDetailModelWarn(false);
     setProviderDetail(null);
   };
   (0, import_react166.useEffect)(() => {
-    if (!detailModelNotice) return;
-    const prov = (status && status.providers || []).find((p) => p && p.id === detailModelNotice);
-    if (!prov || !detailModelCloseNotice(prov)) setDetailModelNotice(null);
-  }, [detailModelNotice, status]);
+    if (!detailModelWarn) return;
+    const prov = providerDetail ? (status && status.providers || []).find((p) => p && p.id === providerDetail.id) : null;
+    if (!prov || !detailModelWarnCopy(prov)) setDetailModelWarn(false);
+  }, [detailModelWarn, providerDetail, status]);
   (0, import_react166.useLayoutEffect)(() => {
     const pane = detailPaneRefs.current[detailTab];
     if (pane) pane.scrollTop = detailScrollRef.current[detailTab] || 0;
@@ -104267,9 +104281,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   };
   const openProviderDetail = async (id, options) => {
     const refresh = options?.refresh === true;
-    setDetailModelNotice(null);
-    pendingDetailTabRef.current = options?.tab || null;
-    setDetailTab(options?.tab || "accounts");
+    setDetailModelWarn(false);
     setCheckinNote(null);
     setProbeNote({});
     setProbeBusy("");
@@ -104846,35 +104858,6 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       }
     ),
     error ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: "error", title: "\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210", description: error }) : null,
-    detailModelNotice ? (() => {
-      const noticeProv = providers.find((p) => p && p.id === detailModelNotice) || null;
-      if (!noticeProv) return null;
-      const copy = detailModelCloseNotice(noticeProv);
-      if (!copy) return null;
-      return /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-        Banner,
-        {
-          status: copy.tone,
-          title: copy.title,
-          description: copy.text,
-          isDismissable: true,
-          dismissLabel: "\u5173\u95ED\u63D0\u9192",
-          onDismiss: () => setDetailModelNotice(null),
-          endContent: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-            Button,
-            {
-              label: copy.actionLabel,
-              variant: "secondary",
-              size: "sm",
-              onClick: () => {
-                setDetailModelNotice(null);
-                void openProviderDetail(noticeProv.id, { tab: DETAIL_MODELS_TAB });
-              }
-            }
-          )
-        }
-      );
-    })() : null,
     notice ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
       Banner,
       {
@@ -105564,7 +105547,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                           size: "sm",
                           icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: PlusIcon_default, size: "sm" }),
                           onClick: () => {
-                            setDetailModelNotice(null);
+                            setDetailModelWarn(false);
                             setProviderDetail(null);
                             setChooser(prov);
                           }
@@ -105978,6 +105961,34 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(HStack, { gap: 2, className: "cuckoo-dialog-actions cuckoo-detail-footer", children: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: "\u5173\u95ED", variant: "ghost", onClick: () => requestCloseProviderDetail() }) })
       ] });
+    })() : null,
+    detailModelWarn && providerDetail ? (() => {
+      const warnProv = providers.find((p) => p && p.id === providerDetail.id) || null;
+      const warnCopy = detailModelWarnCopy(warnProv);
+      if (!warnCopy) return null;
+      return /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+        Dialog,
+        {
+          isOpen: true,
+          role: "alertdialog",
+          "data-cuckoo-detail-model-warn": "1",
+          onOpenChange: (open) => {
+            if (!open) setDetailModelWarn(false);
+          },
+          purpose: "info",
+          width: 520,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DialogHeader, { title: warnCopy.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 3, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { children: warnCopy.description }),
+              /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, className: "cuckoo-dialog-actions", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: warnCopy.actionLabel, variant: "primary", onClick: goToDetailModelsTab }),
+                /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: warnCopy.cancelLabel, variant: "ghost", onClick: closeProviderDetailWithoutModels })
+              ] })
+            ] })
+          ]
+        }
+      );
     })() : null,
     modelEdit ? /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
       if (!open) setModelEdit(null);

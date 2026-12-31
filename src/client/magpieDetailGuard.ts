@@ -1,12 +1,12 @@
 /**
- * Magpie 服务商详情弹窗的「未选择模型」关闭提醒纯逻辑（不依赖 React / Astryx，node --test 可直接导入）。
- * 见 docs/requirements/261231-njdbzx-magpie-detail-model-warn-close.md：
+ * Magpie 服务商详情弹窗的「未选择模型」关闭前提醒纯逻辑（不依赖 React / Astryx，node --test 可直接导入）。
+ * 见 docs/requirements/261231-m3zt8l-magpie-detail-model-warn-popup.md（对 261231-njdbzx 的调整）：
  *  - 未选模型判定只看 selectedModels（与后端 status().providers[].selectedModels 一致）；
  *    只含已不在模型目录里的旧 id 也算已选，避免与后端保存结果不一致；空数组 / undefined / 非数组视为未选。
  *  - 模型目录口径与详情「模型」页一致：优先 provider.allModels，空时退回账号声明的 models。
- *  - 未选模型时不再阻止关闭：详情照常关闭，由页面顶部 Banner 提醒「还没有选择模型」并引导到「模型」页；
- *    没有可用模型目录（插件没返回模型）时文案区分并提示重新获取模型。
- *  - 提醒只由用户主动关闭详情触发；provider 不存在（弹窗渲染返回 null）或已选模型时返回 null。
+ *  - 未选模型时不再直接关闭详情：关闭前弹出提醒弹窗，主按钮「去选择模型」切到模型页，次要按钮「暂不设置」才真正关闭；
+ *    Escape / 点遮罩只关提醒弹窗、留在详情。没有可用模型目录（插件没返回模型）时文案区分并提示重新获取模型。
+ *  - 文案不再使用「已关闭：…」（此时详情尚未关闭）；provider 不存在或已选模型时返回 null。
  */
 
 import type { DetailTab } from './magpieDetail.ts';
@@ -45,40 +45,40 @@ export function detailModelMissing(prov: any): boolean {
   return detailSelectedModels(prov).length === 0;
 }
 
-export interface DetailModelCloseNotice {
-  /** 提醒语气：未选模型是警告，提醒用户这个服务商暂时不会出现在 DSH 模型菜单里。 */
-  tone: 'warning';
+export interface DetailModelWarnCopy {
   title: string;
-  /** 正文：说明不会出现在 DSH 模型菜单里，并给出下一步。 */
-  text: string;
+  /** 正文：说明不会出现在 DSH 模型菜单里，并给出下一步（去「模型」标签页勾选 / 空目录时重新获取模型）。 */
+  description: string;
+  /** 主按钮：关闭提醒弹窗、保持详情打开并切到「模型」页签。 */
   actionLabel: string;
+  /** 次要按钮：关闭提醒弹窗并真正关闭详情（不再显示页面顶部 Banner）。 */
+  cancelLabel: string;
   /** 模型目录为空：模型页会显示「没有可用模型」空状态，正文提示重新获取模型。 */
   catalogEmpty: boolean;
 }
 
 /**
- * 关闭详情后要显示的提醒；provider 不存在或已选模型时返回 null（不提醒）。
+ * 关闭详情前提醒弹窗的文案；provider 不存在或已选模型时返回 null（不提醒）。
  * 文案区分「有模型但没选」与「没有可用模型目录」，都明确说明 DSH 模型菜单里不会出现它。
+ * 提醒发生在关闭之前，所以标题与正文都不出现「已关闭」措辞。
  */
-export function detailModelCloseNotice(prov: any, catalog?: any[]): DetailModelCloseNotice | null {
+export function detailModelWarnCopy(prov: any, catalog?: any[]): DetailModelWarnCopy | null {
   if (!detailModelMissing(prov)) return null;
-  const label = String(prov.displayName || prov.name || prov.id || '').trim() || '这个服务商';
   const list = Array.isArray(catalog) ? catalog : detailModelCatalog(prov);
-  const title = '已关闭：' + label + ' 还没有选择模型';
   if (list.length === 0) {
     return {
-      tone: 'warning',
-      title,
-      text: '这个服务商目前没有可用的模型目录，不会出现在 DSH 模型菜单里。请重新打开「详情」→「模型」点「重新获取模型」，或检查插件和账号状态后再选择模型。',
+      title: '还没有选择模型',
+      description: '这个服务商目前没有可用的模型目录，不会出现在 DSH 模型菜单里。请先在「模型」标签页点「重新获取模型」，或检查插件和账号状态后再选择模型。',
       actionLabel: '去选择模型',
+      cancelLabel: '暂不设置',
       catalogEmpty: true,
     };
   }
   return {
-    tone: 'warning',
-    title,
-    text: '这个服务商还没有启用任何模型，不会出现在 DSH 模型菜单里。点「详情」→「模型」勾选至少一个模型后即可使用。',
+    title: '还没有选择模型',
+    description: '这个服务商还没有启用任何模型，不会出现在 DSH 模型菜单里。请先在「模型」标签页至少勾选一个模型。',
     actionLabel: '去选择模型',
+    cancelLabel: '暂不设置',
     catalogEmpty: false,
   };
 }

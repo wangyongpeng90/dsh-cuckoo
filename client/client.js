@@ -68569,6 +68569,400 @@ var cuckoo_default2 = `/*\r
     transition-duration: 1ms;\r
   }\r
 }\r
+/* \u72B6\u6001\u680F Magpie\u300C\u989D\u5EA6\u8BE6\u60C5\u300D\u5361\u7247\uFF08\u89C1 docs/requirements/261231-3h8mfg-magpie-badge-detail-restyle.md\uFF09\u3002\r
+   \u5361\u7247 portal \u5230 document.body\uFF0C\u4E0D\u5728 .cuckoo-root \u5185\uFF0C\u53D6\u4E0D\u5230 Astryx \u7684 cuckoo \u4E3B\u9898 --color-* token\uFF1B\r
+   \u6240\u4EE5\u53EA\u7528\u5BBF\u4E3B --dsw-alias-* / --dsw-radius-* / --dsw-elevation-* \u53D8\u91CF + color-mix \u8868\u8FBE\u8D26\u53F7\u9875\u7528\u91CF\u533A\u7684\u89C6\u89C9\u8BED\u8A00\r
+   \uFF08\u5706\u89D2\u6E10\u53D8\u5361\u7247\u3001\u5927\u5706\u73AF\u3001\u8BFB\u6570\u5C42\u7EA7\u3001\u7EC6\u8FDB\u5EA6\u6761\u3001\u5E95\u90E8 chips\uFF09\uFF0C\u6240\u6709\u53D8\u91CF\u90FD\u5E26\u515C\u5E95\u503C\uFF0C\u6D45/\u6DF1\u8272\u7531\u5BBF\u4E3B token \u5207\u6362\u3002\r
+   \u89C4\u5219\u4E0D\u52A0 .cuckoo-root \u9650\u5B9A\uFF0C\u4E0E .cuckoo-account-pill \u4E00\u6837\u4F5C\u7528\u4E8E body \u4E0B\u7684 portal\u3002 */\r
+.cuckoo-badge-pop,\r
+.cuckoo-badge-pop * {\r
+  box-sizing: border-box;\r
+}\r
+\r
+/* \u7528\u91CF\u5206\u6863\uFF1Aok = \u5BBF\u4E3B business \u84DD\uFF08\u4E0E\u8D26\u53F7\u9875\u9ED8\u8BA4\u5F3A\u8C03\u8272\u540C\u6E90\uFF09\u3001warn = \u6A59\u3001full = \u7EA2\u3002\r
+   \u6587\u5B57/\u5706\u73AF/\u8FDB\u5EA6\u6761\u7528\u6DF7\u5165\u4E3B\u6587\u5B57\u8272\u7684\u6DF1\u8272\u7248\u4FDD\u8BC1\u5BF9\u6BD4\u5EA6\uFF08\u6D45/\u6DF1\u8272\u90FD \u2265 4.5:1\uFF09\uFF0C\u5E95\u8272\u53EA\u7528\u540C\u8272 12% \u8F7B\u67D3\u3002 */\r
+.cuckoo-badge-pop[data-tone="ok"],\r
+.cuckoo-badge-pop [data-tone="ok"] {\r
+  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-pop[data-tone="warn"],\r
+.cuckoo-badge-pop [data-tone="warn"] {\r
+  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-pop[data-tone="full"],\r
+.cuckoo-badge-pop [data-tone="full"] {\r
+  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 70%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+.cuckoo-badge-card {\r
+  width: 100%;\r
+  overflow-x: hidden;\r
+  overflow-y: auto;\r
+  padding: 14px 14px 12px;\r
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  border-radius: var(--dsw-radius-xl, 20px);\r
+  background: linear-gradient(\r
+    180deg,\r
+    color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 11%, var(--dsw-alias-bg-layer-2, #fff)) 0%,\r
+    var(--dsw-alias-bg-layer-2, #fff) 46%\r
+  );\r
+  box-shadow: var(--dsw-elevation-prominent, 0 3px 8px rgba(0, 0, 0, 0.08));\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-family: inherit;\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  -webkit-font-smoothing: antialiased;\r
+}\r
+\r
+.cuckoo-badge-icon {\r
+  display: block;\r
+  flex: none;\r
+  width: 12px;\r
+  height: 12px;\r
+}\r
+\r
+/* \u6807\u9898\u884C\uFF1A\u54C1\u724C\u8272\u5C0F\u56FE\u6807 + \u6807\u9898 + \u53F3\u4FA7\u4E3B\u7A97\u53E3\u6C47\u603B\u80F6\u56CA\u3002 */\r
+.cuckoo-badge-head {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 7px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-badge-mark {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: 22px;\r
+  height: 22px;\r
+  border-radius: 7px;\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 14%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-mark .cuckoo-badge-icon {\r
+  width: 13px;\r
+  height: 13px;\r
+}\r
+.cuckoo-badge-title {\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+  font-size: 13px;\r
+  font-weight: 600;\r
+  line-height: 20px;\r
+  letter-spacing: 0.01em;\r
+}\r
+.cuckoo-badge-summary {\r
+  flex: none;\r
+  margin-left: auto;\r
+  padding: 2px 8px;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--cuckoo-badge-signal) 12%, transparent);\r
+  color: var(--cuckoo-badge-signal);\r
+  font-size: 11.5px;\r
+  font-weight: 600;\r
+  line-height: 16px;\r
+  font-variant-numeric: tabular-nums;\r
+  white-space: nowrap;\r
+}\r
+\r
+/* \u8D26\u53F7\u884C\uFF1A\u72B6\u6001\u70B9 + \u8D26\u53F7\u540D + provider + \u53F3\u4FA7\u72B6\u6001\u80F6\u56CA\uFF08\u989C\u8272\u4E0D\u662F\u552F\u4E00\u4FE1\u53F7\uFF0C\u72B6\u6001\u6587\u5B57\u59CB\u7EC8\u53EF\u89C1\uFF09\u3002 */\r
+.cuckoo-badge-account {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  min-width: 0;\r
+  margin-top: 8px;\r
+  padding-bottom: 10px;\r
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-dot {\r
+  flex: none;\r
+  width: 7px;\r
+  height: 7px;\r
+  border-radius: 50%;\r
+}\r
+.cuckoo-badge-dot[data-state="ok"] {\r
+  background: var(--dsw-alias-state-success-primary, #22c55e);\r
+}\r
+.cuckoo-badge-dot[data-state="resting"] {\r
+  background: var(--dsw-alias-state-warn-primary, #f59e0b);\r
+}\r
+.cuckoo-badge-dot[data-state="error"] {\r
+  background: var(--dsw-alias-state-idle-primary, #9ca3af);\r
+}\r
+.cuckoo-badge-account-name {\r
+  flex: 0 1 auto;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+  font-size: 12.5px;\r
+  font-weight: 600;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-provider {\r
+  flex: 0 1 auto;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11.5px;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-status {\r
+  flex: none;\r
+  margin-left: auto;\r
+  padding: 1px 7px;\r
+  border-radius: 999px;\r
+  font-size: 11px;\r
+  font-weight: 500;\r
+  line-height: 16px;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-status[data-state="ok"] {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 12%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 52%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-status[data-state="resting"] {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 14%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-status[data-state="error"] {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 12%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+/* \u4E3B\u7A97\u53E3 hero\uFF1A\u4EFF\u8D26\u53F7\u9875 .cuckoo-quota-strip \u7684\u5706\u89D2\u6E10\u53D8\u6761 + 56px \u5927\u5706\u73AF + \u5927\u53F7\u8BFB\u6570 + \u91CD\u7F6E\u65F6\u95F4\u3002 */\r
+.cuckoo-badge-hero {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 12px;\r
+  min-width: 0;\r
+  margin-top: 10px;\r
+  padding: 12px;\r
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 16%, var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1)));\r
+  border-radius: 14px;\r
+  background: linear-gradient(\r
+    105deg,\r
+    color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 16%, var(--dsw-alias-bg-layer-2, #fff)),\r
+    color-mix(in srgb, var(--dsw-alias-bg-base, #fff) 40%, var(--dsw-alias-bg-layer-2, #fff)) 56%\r
+  );\r
+}\r
+.cuckoo-badge-ring {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: 56px;\r
+  height: 56px;\r
+  color: var(--cuckoo-badge-signal);\r
+}\r
+.cuckoo-badge-ring svg {\r
+  display: block;\r
+  overflow: visible;\r
+}\r
+.cuckoo-badge-hero-info {\r
+  display: flex;\r
+  flex: 1 1 auto;\r
+  flex-direction: column;\r
+  gap: 2px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-badge-hero-name {\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 12px;\r
+  font-weight: 500;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-hero-info .cuckoo-badge-reset {\r
+  margin-top: 2px;\r
+}\r
+\r
+/* \u8BFB\u6570\uFF1A\u5927\u53F7\u52A0\u7C97\u6570\u503C + \u6B21\u8981\u4E0A\u9650\uFF1B\u4E0E\u8D26\u53F7\u9875 Reading \u7684\u5C42\u7EA7\u4E00\u81F4\u3002 */\r
+.cuckoo-badge-reading {\r
+  display: inline-flex;\r
+  align-items: baseline;\r
+  flex-wrap: wrap;\r
+  gap: 4px;\r
+  min-width: 0;\r
+  font-variant-numeric: tabular-nums;\r
+}\r
+.cuckoo-badge-amount {\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+  font-size: 14px;\r
+  font-weight: 600;\r
+  line-height: 20px;\r
+  letter-spacing: -0.01em;\r
+}\r
+.cuckoo-badge-limit {\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11.5px;\r
+  font-weight: 500;\r
+  line-height: 18px;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-reading-main .cuckoo-badge-amount {\r
+  font-size: 22px;\r
+  font-weight: 700;\r
+  line-height: 26px;\r
+  letter-spacing: -0.025em;\r
+}\r
+.cuckoo-badge-reading-main .cuckoo-badge-limit {\r
+  font-size: 12px;\r
+}\r
+.cuckoo-badge-reset {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  font-variant-numeric: tabular-nums;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-reset .cuckoo-badge-icon {\r
+  opacity: 0.85;\r
+}\r
+\r
+/* \u5176\u4F59\u7A97\u53E3\uFF1A\u4EFF\u8D26\u53F7\u9875 .cuckoo-quota-part \u2014\u2014 \u4E0A\u884C\u540D\u79F0 + \u53F3\u4E0A\u767E\u5206\u6BD4\uFF0C\u4E2D\u884C\u8BFB\u6570 + \u91CD\u7F6E\u65F6\u95F4\uFF0C\u4E0B\u884C\u7EC6\u8FDB\u5EA6\u6761\u3002 */\r
+.cuckoo-badge-parts {\r
+  display: flex;\r
+  flex-direction: column;\r
+  margin-top: 8px;\r
+}\r
+.cuckoo-badge-part {\r
+  min-width: 0;\r
+  padding: 9px 2px 2px;\r
+}\r
+.cuckoo-badge-part + .cuckoo-badge-part {\r
+  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-part-label {\r
+  display: flex;\r
+  align-items: baseline;\r
+  justify-content: space-between;\r
+  gap: 8px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-badge-part-name {\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 12px;\r
+  font-weight: 500;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-part-pct {\r
+  flex: none;\r
+  color: var(--cuckoo-badge-signal);\r
+  font-size: 12px;\r
+  font-weight: 600;\r
+  line-height: 18px;\r
+  font-variant-numeric: tabular-nums;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-part-line {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: space-between;\r
+  flex-wrap: wrap;\r
+  gap: 2px 8px;\r
+  min-width: 0;\r
+  margin-top: 1px;\r
+}\r
+.cuckoo-badge-part-line .cuckoo-badge-reset {\r
+  margin-left: auto;\r
+}\r
+.cuckoo-badge-bar {\r
+  height: 6px;\r
+  margin-top: 6px;\r
+  overflow: hidden;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 20%, transparent);\r
+}\r
+.cuckoo-badge-bar-fill {\r
+  display: block;\r
+  height: 100%;\r
+  border-radius: 999px;\r
+  background: var(--cuckoo-badge-signal);\r
+}\r
+.cuckoo-badge-bar[data-tone="ok"] .cuckoo-badge-bar-fill {\r
+  background: linear-gradient(\r
+    to right,\r
+    var(--cuckoo-badge-signal),\r
+    color-mix(in srgb, var(--dsw-alias-chart-messages, #4d93f8) 50%, var(--cuckoo-badge-signal))\r
+  );\r
+}\r
+\r
+.cuckoo-badge-error {\r
+  margin-top: 8px;\r
+  padding: 8px 10px;\r
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 22%, transparent);\r
+  border-radius: 10px;\r
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 9%, transparent);\r
+  color: var(--cuckoo-badge-signal);\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-badge-empty {\r
+  padding: 12px 2px 4px;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+}\r
+\r
+/* \u5E95\u90E8\u5143\u4FE1\u606F\uFF1A\u5C0F chips\uFF0C\u5957\u9910\u7528\u54C1\u724C\u8272\u8F7B\u67D3\uFF0C\u5176\u4F59\u4E2D\u6027\u3002 */\r
+.cuckoo-badge-meta {\r
+  display: flex;\r
+  flex-wrap: wrap;\r
+  gap: 6px;\r
+  margin-top: 10px;\r
+  padding-top: 10px;\r
+  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-chip {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  max-width: 100%;\r
+  padding: 2px 8px;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 12%, transparent);\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11px;\r
+  font-weight: 500;\r
+  line-height: 16px;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-badge-chip-plan {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 12%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+/* \u7BAD\u5934\uFF1A\u5E95\u8272\u4E0E\u5361\u7247\u8FB9\u7F18\u4E00\u81F4\uFF08\u4E0A\u65B9\u6E10\u53D8\u7684\u8D77\u59CB\u8272 / \u4E0B\u65B9\u7EAF\u5E95\u8272\uFF09\uFF0C\u5E26\u540C\u8272\u63CF\u8FB9\u3002 */\r
+.cuckoo-badge-arrow {\r
+  width: 12px;\r
+  height: 12px;\r
+  transform: rotate(45deg);\r
+  background: var(--dsw-alias-bg-layer-2, #fff);\r
+}\r
+.cuckoo-badge-arrow[data-side="top"] {\r
+  border-right: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-arrow[data-side="bottom"] {\r
+  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  border-left: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 11%, var(--dsw-alias-bg-layer-2, #fff));\r
+}\r
+\r
 \r
 /*\r
  * \u53EF\u66F4\u65B0\u63D0\u9192\u7EA2\u70B9\uFF1A\u4E24\u5904\u5171\u7528\u540C\u4E00\u5F62\u72B6\u3002\r
@@ -100980,6 +101374,13 @@ function badgeSlidesOf(usage) {
     };
   });
 }
+function usageToneOf(ratio) {
+  const n = Number(ratio);
+  if (!Number.isFinite(n) || n < 0) return "ok";
+  if (n >= 100) return "full";
+  if (n >= 90) return "warn";
+  return "ok";
+}
 
 // src/client/magpieUsage.ts
 var WINDOW_NAME_ZH = {
@@ -106925,15 +107326,55 @@ var SLIDE_MS = 220;
 var TOOLTIP_DELAY_MS = 120;
 var FLOAT_GAP = 8;
 var POPOVER_GAP = 10;
-var POPOVER_WIDTH = 300;
+var POPOVER_WIDTH = 320;
 var POPOVER_MIN_SPACE = 140;
 var VIEWPORT_PAD = 8;
-var SWATCHES = [
-  "var(--dsw-alias-chart-system, currentColor)",
-  "var(--dsw-alias-chart-tools, currentColor)",
-  "var(--dsw-alias-chart-messages, currentColor)",
-  "var(--dsw-alias-state-business-primary, currentColor)"
-];
+function splitReading(text) {
+  const s = String(text || "").trim();
+  const i = s.indexOf(" / ");
+  if (i > 0) return { amount: s.slice(0, i).trim(), limit: "/ " + s.slice(i + 3).trim() };
+  return { amount: s, limit: "" };
+}
+var ClockIcon2 = () => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, "aria-hidden": "true", className: "cuckoo-badge-icon" }, [
+  h("path", { key: "p", strokeLinecap: "round", strokeLinejoin: "round", d: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" })
+]);
+var ChartIcon = () => h("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, "aria-hidden": "true", className: "cuckoo-badge-icon" }, [
+  h("path", { key: "p", strokeLinecap: "round", strokeLinejoin: "round", d: "M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" })
+]);
+function ringEl(pct, ratio, tone, ariaLabel) {
+  const has = ratio >= 0;
+  const progress = has ? Math.max(0, Math.min(100, ratio)) : 0;
+  const circles = [h("circle", { key: "track", cx: 16, cy: 16, r: 13.5, opacity: has ? 0.14 : 0.48 })];
+  if (progress > 0) circles.push(h("circle", { key: "arc", cx: 16, cy: 16, r: 13.5, pathLength: 100, strokeDasharray: progress + " 100", strokeLinecap: "round", transform: "rotate(-90 16 16)" }));
+  if (has) circles.push(h("text", { key: "txt", x: 16, y: 16.5, textAnchor: "middle", dominantBaseline: "middle", stroke: "none", fill: "currentColor", fontSize: 7.6, fontWeight: 700 }, pct || "\u2014"));
+  else circles.push(h("path", { key: "dash", d: "M12 16h8", strokeWidth: 2, strokeLinecap: "round" }));
+  const aria = has ? { role: "progressbar", "aria-label": ariaLabel, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(progress) } : { role: "img", "aria-label": ariaLabel + "\uFF08\u6682\u65E0\u6BD4\u4F8B\uFF09" };
+  return h("div", { className: "cuckoo-badge-ring", "data-tone": tone, ...aria }, h("svg", { width: 56, height: 56, viewBox: "0 0 32 32", fill: "none", stroke: "currentColor", strokeWidth: 2.7, "aria-hidden": "true" }, circles));
+}
+function readingEl(text, pct, main) {
+  const { amount, limit } = splitReading(text);
+  const shown = amount || pct || "\u2014";
+  return h("span", { className: "cuckoo-badge-reading" + (main ? " cuckoo-badge-reading-main" : "") }, [
+    h("span", { key: "a", className: "cuckoo-badge-amount" }, shown),
+    limit ? h("span", { key: "l", className: "cuckoo-badge-limit" }, limit) : null
+  ]);
+}
+function resetEl(text) {
+  if (!text) return null;
+  return h("span", { className: "cuckoo-badge-reset" }, [h(ClockIcon2, { key: "i" }), h("span", { key: "t" }, text)]);
+}
+function barEl(label, ratio, tone) {
+  const progress = Math.max(0, Math.min(100, ratio));
+  return h("div", {
+    className: "cuckoo-badge-bar",
+    "data-tone": tone,
+    role: "progressbar",
+    "aria-label": label,
+    "aria-valuemin": 0,
+    "aria-valuemax": 100,
+    "aria-valuenow": Math.round(progress)
+  }, h("span", { className: "cuckoo-badge-bar-fill", style: { width: progress + "%" } }));
+}
 function fmtTime(ms) {
   const d = new Date(Number(ms) || 0);
   if (!Number.isFinite(d.getTime()) || d.getTime() <= 0) return "";
@@ -107177,6 +107618,9 @@ function MagpieAccountBadge(props2) {
   const current2 = slides[active] || slides[0] || null;
   const mainSlide = slides[0] || null;
   const mainSummary = usageError ? "\u8BFB\u53D6\u5931\u8D25" : mainSlide ? mainSlide.pct ? "\u5DF2\u7528 " + mainSlide.pct : mainSlide.valueText || "" : "";
+  const stateKey = resting ? "resting" : usageError ? "error" : "ok";
+  const mainTone = mainSlide ? usageToneOf(mainSlide.ratio) : "ok";
+  const cardTone = usageError ? "full" : mainTone;
   const ariaLabel = "Magpie \u8D26\u53F7 " + label + "\uFF0C" + statusText + (mainSummary ? "\uFF0C" + mainSummary : "") + "\uFF0C\u70B9\u51FB\u67E5\u770B\u989D\u5EA6\u8BE6\u60C5";
   const toggleOpen = () => {
     syncAnchor();
@@ -107274,71 +107718,68 @@ function MagpieAccountBadge(props2) {
   ]), portalTarget) : null;
   const cardChildren = [];
   if (open) {
-    cardChildren.push(h("div", {
-      key: "head",
-      style: { display: "flex", alignItems: "baseline", gap: "8px", marginBottom: "6px" }
-    }, [
-      h("span", { key: "title", style: { color: "var(--dsw-alias-label-primary)", fontWeight: 500, fontSize: "13px", lineHeight: "20px" } }, "\u989D\u5EA6\u8BE6\u60C5"),
-      mainSummary ? h("span", { key: "sum", style: { marginLeft: "auto", color: "var(--dsw-alias-label-primary)", fontWeight: 500, fontVariantNumeric: "tabular-nums" } }, mainSummary) : null
+    cardChildren.push(h("div", { key: "head", className: "cuckoo-badge-head" }, [
+      h("span", { key: "mark", className: "cuckoo-badge-mark", "aria-hidden": "true" }, h(ChartIcon)),
+      h("span", { key: "title", className: "cuckoo-badge-title" }, "\u989D\u5EA6\u8BE6\u60C5"),
+      mainSummary ? h("span", { key: "sum", className: "cuckoo-badge-summary", "data-tone": cardTone }, mainSummary) : null
     ]));
-    cardChildren.push(h("div", {
-      key: "sub",
-      style: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px", marginBottom: "4px", color: "var(--dsw-alias-label-tertiary)" }
-    }, [
-      h("span", { key: "dot", "aria-hidden": "true", style: { width: "7px", height: "7px", borderRadius: "50%", background: dot, flex: "none" } }),
-      h("span", { key: "acct", style: { color: "var(--dsw-alias-label-primary)", fontWeight: 500 } }, label),
-      providerName ? h("span", { key: "prov" }, "\xB7 " + providerName) : null,
-      h("span", { key: "st", style: { marginLeft: "auto", color: statusColor, fontWeight: resting || usageError ? 500 : 400 } }, statusText)
+    cardChildren.push(h("div", { key: "sub", className: "cuckoo-badge-account" }, [
+      h("span", { key: "dot", className: "cuckoo-badge-dot", "data-state": stateKey, "aria-hidden": "true" }),
+      h("span", { key: "acct", className: "cuckoo-badge-account-name", title: label }, label),
+      providerName ? h("span", { key: "prov", className: "cuckoo-badge-provider", title: providerName }, "\xB7 " + providerName) : null,
+      h("span", { key: "st", className: "cuckoo-badge-status", "data-state": stateKey }, statusText)
     ]));
     if (usageError) {
-      cardChildren.push(h("div", {
-        key: "err",
-        style: { color: "var(--dsw-alias-state-error-primary, currentColor)", marginTop: "4px", overflowWrap: "anywhere" }
-      }, usageErrorText || "\u989D\u5EA6\u8BFB\u53D6\u5931\u8D25"));
+      cardChildren.push(h("div", { key: "err", className: "cuckoo-badge-error" }, usageErrorText || "\u989D\u5EA6\u8BFB\u53D6\u5931\u8D25"));
     }
     if (slides.length > 0) {
       const mainRatio = mainSlide && mainSlide.ratio >= 0 ? Math.max(0, Math.min(100, mainSlide.ratio)) : -1;
-      if (mainRatio >= 0) {
-        cardChildren.push(h("div", {
-          key: "bar",
-          role: "progressbar",
-          "aria-label": "\u4E3B\u7A97\u53E3\u5DF2\u7528\u6BD4\u4F8B",
-          "aria-valuemin": 0,
-          "aria-valuemax": 100,
-          "aria-valuenow": Math.round(mainRatio),
-          style: { display: "flex", height: "4px", borderRadius: "999px", background: "var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.06))", overflow: "hidden", margin: "8px 0 10px" }
-        }, [h("div", { key: "fill", style: { width: mainRatio + "%", height: "100%", borderRadius: "999px", background: SWATCHES[0] } })]));
-      }
-      cardChildren.push(h("div", { key: "rows", style: { display: "flex", flexDirection: "column", gap: "7px", marginTop: mainRatio >= 0 ? 0 : "8px" } }, slides.map((s, i) => h("div", {
-        key: s.key,
-        style: { display: "flex", alignItems: "flex-start", gap: "8px" }
-      }, [
-        h("span", { key: "sw", "aria-hidden": "true", style: { width: "8px", height: "8px", borderRadius: "2px", background: SWATCHES[i % SWATCHES.length], marginTop: "5px", flex: "none" } }),
-        h("div", { key: "body", style: { flex: "1 1 auto", minWidth: 0 } }, [
-          h("div", { key: "line", style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "10px" } }, [
-            h("span", { key: "name", title: s.fullName, style: { color: "var(--dsw-alias-label-secondary)", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, s.name),
-            h("span", { key: "val", style: { display: "inline-flex", alignItems: "baseline", gap: "6px", flex: "none", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" } }, [
-              s.valueText ? h("span", { key: "v", style: { color: "var(--dsw-alias-label-secondary)" } }, s.valueText) : null,
-              s.pct ? h("span", { key: "p", style: { color: "var(--dsw-alias-label-primary)", fontWeight: 500 } }, s.pct) : null,
-              !s.valueText && !s.pct ? h("span", { key: "none", style: { color: "var(--dsw-alias-label-tertiary)" } }, "\u2014") : null
-            ])
-          ]),
-          s.resetText ? h("div", { key: "reset", style: { color: "var(--dsw-alias-label-tertiary)", fontSize: "11px", lineHeight: "16px", marginTop: "1px" } }, s.resetText) : null
+      const mainFull = mainRatio >= 100;
+      const mainName = mainSlide ? mainSlide.name : "";
+      cardChildren.push(h("div", { key: "hero", className: "cuckoo-badge-hero", "data-tone": mainTone }, [
+        ringEl(mainSlide ? mainSlide.pct : "", mainRatio, mainTone, "\u4E3B\u7A97\u53E3\u5DF2\u7528\u6BD4\u4F8B"),
+        h("div", { key: "info", className: "cuckoo-badge-hero-info" }, [
+          h("div", { key: "name", className: "cuckoo-badge-hero-name", title: mainSlide ? mainSlide.fullName : "" }, mainName + (mainFull ? " \xB7 \u5DF2\u7528\u5B8C" : mainRatio >= 0 ? " \xB7 \u5DF2\u7528" : "")),
+          h("div", { key: "read", className: "cuckoo-badge-hero-read" }, readingEl(mainSlide ? mainSlide.valueText : "", mainSlide ? mainSlide.pct : "", true)),
+          resetEl(mainSlide ? mainSlide.resetText : "")
         ])
-      ]))));
+      ]));
+      const parts = slides.slice(1);
+      if (parts.length) {
+        cardChildren.push(h("div", { key: "rows", className: "cuckoo-badge-parts" }, parts.map((s) => {
+          const ratio = s.ratio >= 0 ? Math.max(0, Math.min(100, s.ratio)) : -1;
+          const tone = usageToneOf(ratio);
+          const hasAmount = !!String(s.valueText || "").trim();
+          const pctShown = s.pct && hasAmount ? s.pct : "";
+          return h("div", {
+            key: s.key,
+            className: "cuckoo-badge-part",
+            "data-tone": tone,
+            role: "group",
+            "aria-label": [s.name, s.valueText, s.pct, s.resetText].filter(Boolean).join(" \xB7 ")
+          }, [
+            h("div", { key: "label", className: "cuckoo-badge-part-label" }, [
+              h("span", { key: "name", className: "cuckoo-badge-part-name", title: s.fullName }, s.name),
+              pctShown ? h("span", { key: "pct", className: "cuckoo-badge-part-pct" }, pctShown) : null
+            ]),
+            h("div", { key: "line", className: "cuckoo-badge-part-line" }, [
+              readingEl(s.valueText, s.pct, false),
+              resetEl(s.resetText)
+            ]),
+            ratio >= 0 ? barEl(s.name + "\u5DF2\u7528", ratio, tone) : null
+          ]);
+        })));
+      }
     } else if (!usageError) {
-      cardChildren.push(h("div", { key: "empty", style: { color: "var(--dsw-alias-label-tertiary)", padding: "2px 0" } }, "\u6CA1\u6709\u53EF\u5C55\u793A\u7684\u989D\u5EA6\u7A97\u53E3"));
+      cardChildren.push(h("div", { key: "empty", className: "cuckoo-badge-empty" }, "\u6CA1\u6709\u53EF\u5C55\u793A\u7684\u989D\u5EA6\u7A97\u53E3"));
     }
     const meta = [];
-    if (data.usage && data.usage.plan) meta.push(h("span", { key: "plan" }, "\u5957\u9910\uFF1A" + planLabel2(data.usage.plan)));
-    if (data.usage && data.usage.balance) meta.push(h("span", { key: "bal" }, "\u4F59\u989D\uFF1A" + String(data.usage.balance)));
+    if (data.usage && data.usage.plan) meta.push(h("span", { key: "plan", className: "cuckoo-badge-chip cuckoo-badge-chip-plan" }, "\u5957\u9910\uFF1A" + planLabel2(data.usage.plan)));
+    if (data.usage && data.usage.balance) meta.push(h("span", { key: "bal", className: "cuckoo-badge-chip" }, "\u4F59\u989D\uFF1A" + String(data.usage.balance)));
     const until = data.usage ? fmtDate(data.usage.until) : "";
-    if (until) meta.push(h("span", { key: "until" }, "\u6709\u6548\u671F\u81F3 " + until));
+    if (until) meta.push(h("span", { key: "until", className: "cuckoo-badge-chip" }, "\u6709\u6548\u671F\u81F3 " + until));
     if (meta.length) {
-      cardChildren.push(h("div", {
-        key: "meta",
-        style: { display: "flex", flexWrap: "wrap", gap: "4px 10px", marginTop: "10px", paddingTop: "8px", borderTop: "0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))", color: "var(--dsw-alias-label-tertiary)", fontSize: "11px", lineHeight: "16px" }
-      }, meta));
+      cardChildren.push(h("div", { key: "meta", className: "cuckoo-badge-meta" }, meta));
     }
   }
   const popoverEl = open && anchor && portalTarget ? (0, import_react_dom19.createPortal)(h("div", {
@@ -107347,6 +107788,9 @@ function MagpieAccountBadge(props2) {
     role: "dialog",
     "aria-label": "\u989D\u5EA6\u8BE6\u60C5",
     tabIndex: -1,
+    className: "cuckoo-badge-pop",
+    "data-tone": cardTone,
+    "data-state": stateKey,
     style: {
       position: "fixed",
       left: popPos ? popPos.left : 0,
@@ -107360,37 +107804,20 @@ function MagpieAccountBadge(props2) {
   }, [
     h("div", {
       key: "card",
-      style: {
-        boxSizing: "border-box",
-        width: "100%",
-        maxHeight: popPlace ? popPlace.maxHeight : 320,
-        overflowY: "auto",
-        background: "var(--dsw-alias-bg-layer-2, #fff)",
-        border: "0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))",
-        borderRadius: "var(--dsw-radius-lg, 16px)",
-        boxShadow: "var(--dsw-elevation-prominent, 0 3px 8px rgba(0, 0, 0, 0.08))",
-        color: "var(--dsw-alias-label-secondary)",
-        padding: "12px",
-        fontSize: "12px",
-        lineHeight: "18px"
-      }
+      className: "cuckoo-badge-card",
+      "data-tone": cardTone,
+      "data-state": stateKey,
+      style: { maxHeight: popPlace ? popPlace.maxHeight : 320 }
     }, cardChildren),
     popPos ? h("span", {
       key: "arrow",
       "aria-hidden": "true",
+      className: "cuckoo-badge-arrow",
+      "data-side": popPos.side,
       style: {
         position: "absolute",
-        left: popPos.arrowX - 5,
-        ...popPos.side === "top" ? { bottom: "-5px" } : { top: "-5px" },
-        width: "10px",
-        height: "10px",
-        boxSizing: "border-box",
-        background: "var(--dsw-alias-bg-layer-2, #fff)",
-        transform: "rotate(45deg)",
-        borderRight: popPos.side === "top" ? "0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))" : "none",
-        borderBottom: popPos.side === "top" ? "0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))" : "none",
-        borderLeft: popPos.side === "bottom" ? "0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))" : "none",
-        borderTop: popPos.side === "bottom" ? "0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))" : "none"
+        left: popPos.arrowX - 6,
+        ...popPos.side === "top" ? { bottom: "-6px" } : { top: "-6px" }
       }
     }) : null
   ]), portalTarget) : null;

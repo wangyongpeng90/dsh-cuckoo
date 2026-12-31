@@ -8,7 +8,7 @@ import * as HostReact from 'host-react';
 import { createPortal } from 'react-dom19';
 // 选主窗口 / 百分比 / 轮播项 / 重置时间文案的纯逻辑放在 lib/magpie/badge-quota.js：不依赖插件名或窗口名，
 // 也能被 node --test 直接覆盖（见 docs/requirements/261229-bpunyo-magpie-install-404.md）。
-import { badgeSlidesOf } from '../../lib/magpie/badge-quota.js';
+import { badgeSlidesOf, usageToneOf } from '../../lib/magpie/badge-quota.js';
 
 const h = HostReact.createElement;
 
@@ -21,16 +21,67 @@ const SLIDE_MS = 220;
 const TOOLTIP_DELAY_MS = 120;
 const FLOAT_GAP = 8;
 const POPOVER_GAP = 10;
-const POPOVER_WIDTH = 300;
+const POPOVER_WIDTH = 320;
 const POPOVER_MIN_SPACE = 140;
 const VIEWPORT_PAD = 8;
-// 明细行色块：沿用宿主上下文 popover 的 chart 色（灰/紫/蓝），第 4 个窗口起用 business 蓝循环。
-const SWATCHES = [
-  'var(--dsw-alias-chart-system, currentColor)',
-  'var(--dsw-alias-chart-tools, currentColor)',
-  'var(--dsw-alias-chart-messages, currentColor)',
-  'var(--dsw-alias-state-business-primary, currentColor)',
-];
+// 卡片读数拆分 / 图标 / 圆环 / 进度条小部件：纯展示函数，不依赖 Astryx 组件。
+// 读数拆成「大号加粗读数 + 次要 / 上限」，与账号页的 Reading 一致；没有「 / 」时整段作为读数。
+function splitReading(text: string) {
+  const s = String(text || '').trim();
+  const i = s.indexOf(' / ');
+  if (i > 0) return { amount: s.slice(0, i).trim(), limit: '/ ' + s.slice(i + 3).trim() };
+  return { amount: s, limit: '' };
+}
+
+const ClockIcon = () => h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, 'aria-hidden': 'true', className: 'cuckoo-badge-icon' }, [
+  h('path', { key: 'p', strokeLinecap: 'round', strokeLinejoin: 'round', d: 'M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z' }),
+]);
+
+const ChartIcon = () => h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, 'aria-hidden': 'true', className: 'cuckoo-badge-icon' }, [
+  h('path', { key: 'p', strokeLinecap: 'round', strokeLinejoin: 'round', d: 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z' }),
+]);
+
+// 主窗口大圆环：参考账号页的 Ring（56px、strokeWidth 2.7、环心显示百分比）。颜色由 data-tone 决定：
+// ok 用宿主 business 蓝（与账号页默认强调色同源）、warn 橙、full 红；无比例（ratio<0）显示减号，不冒充 0%。
+function ringEl(pct: string, ratio: number, tone: string, ariaLabel: string) {
+  const has = ratio >= 0;
+  const progress = has ? Math.max(0, Math.min(100, ratio)) : 0;
+  const circles: any[] = [h('circle', { key: 'track', cx: 16, cy: 16, r: 13.5, opacity: has ? 0.14 : 0.48 })];
+  if (progress > 0) circles.push(h('circle', { key: 'arc', cx: 16, cy: 16, r: 13.5, pathLength: 100, strokeDasharray: progress + ' 100', strokeLinecap: 'round', transform: 'rotate(-90 16 16)' }));
+  if (has) circles.push(h('text', { key: 'txt', x: 16, y: 16.5, textAnchor: 'middle', dominantBaseline: 'middle', stroke: 'none', fill: 'currentColor', fontSize: 7.6, fontWeight: 700 }, pct || '—'));
+  else circles.push(h('path', { key: 'dash', d: 'M12 16h8', strokeWidth: 2, strokeLinecap: 'round' }));
+  const aria: any = has
+    ? { role: 'progressbar', 'aria-label': ariaLabel, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(progress) }
+    : { role: 'img', 'aria-label': ariaLabel + '（暂无比例）' };
+  return h('div', { className: 'cuckoo-badge-ring', 'data-tone': tone, ...aria }, h('svg', { width: 56, height: 56, viewBox: '0 0 32 32', fill: 'none', stroke: 'currentColor', strokeWidth: 2.7, 'aria-hidden': 'true' }, circles));
+}
+
+function readingEl(text: string, pct: string, main: boolean) {
+  const { amount, limit } = splitReading(text);
+  const shown = amount || pct || '—';
+  return h('span', { className: 'cuckoo-badge-reading' + (main ? ' cuckoo-badge-reading-main' : '') }, [
+    h('span', { key: 'a', className: 'cuckoo-badge-amount' }, shown),
+    limit ? h('span', { key: 'l', className: 'cuckoo-badge-limit' }, limit) : null,
+  ]);
+}
+
+function resetEl(text: string) {
+  if (!text) return null;
+  return h('span', { className: 'cuckoo-badge-reset' }, [h(ClockIcon, { key: 'i' }), h('span', { key: 't' }, text)]);
+}
+
+function barEl(label: string, ratio: number, tone: string) {
+  const progress = Math.max(0, Math.min(100, ratio));
+  return h('div', {
+    className: 'cuckoo-badge-bar',
+    'data-tone': tone,
+    role: 'progressbar',
+    'aria-label': label,
+    'aria-valuemin': 0,
+    'aria-valuemax': 100,
+    'aria-valuenow': Math.round(progress),
+  }, h('span', { className: 'cuckoo-badge-bar-fill', style: { width: progress + '%' } }));
+}
 
 function fmtTime(ms: number) {
   const d = new Date(Number(ms) || 0);
@@ -307,6 +358,10 @@ export default function MagpieAccountBadge(props: any) {
   const current = slides[active] || slides[0] || null;
   const mainSlide = slides[0] || null;
   const mainSummary = usageError ? '读取失败' : mainSlide ? (mainSlide.pct ? '已用 ' + mainSlide.pct : (mainSlide.valueText || '')) : '';
+  // 卡片/圆环/进度条共用的分档：主窗口决定整张卡的色调，其余窗口各自按比例分档（见 lib/magpie/badge-quota.js usageToneOf）。
+  const stateKey = resting ? 'resting' : usageError ? 'error' : 'ok';
+  const mainTone = mainSlide ? usageToneOf(mainSlide.ratio) : 'ok';
+  const cardTone = usageError ? 'full' : mainTone;
   const ariaLabel = 'Magpie 账号 ' + label + '，' + statusText + (mainSummary ? '，' + mainSummary : '') + '，点击查看额度详情';
 
   const toggleOpen = () => { syncAnchor(); setOpen((v) => !v); };
@@ -394,75 +449,74 @@ export default function MagpieAccountBadge(props: any) {
     }) : null,
   ]), portalTarget) : null;
 
-  // 点击详情卡片：参考宿主上下文 popover（圆角 16px、细边、浮起阴影、标题行 + 细进度条 + 带色块明细行），
-  // 内容换成我们的额度窗口；用 portal 挂 body 避免被 composer 的 will-change/overflow 裁剪。
+  // 点击详情卡片：对齐账号页用量区（261231-3h8mfg）——圆角渐变卡片 + 标题/账号行 + 主窗口大圆环 hero +
+  // 其余窗口的进度条明细 + 底部元信息 chips。颜色/圆角/阴影只用宿主 --dsw-* 变量 + color-mix（卡片 portal 到 body，
+  // 不在 .cuckoo-root 内，取不到 Astryx 的 cuckoo 主题 token）；用 portal 挂 body 避免被 composer 的 will-change/overflow 裁剪。
   const cardChildren: any[] = [];
   if (open) {
-    cardChildren.push(h('div', {
-      key: 'head',
-      style: { display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '6px' },
-    }, [
-      h('span', { key: 'title', style: { color: 'var(--dsw-alias-label-primary)', fontWeight: 500, fontSize: '13px', lineHeight: '20px' } }, '额度详情'),
-      mainSummary ? h('span', { key: 'sum', style: { marginLeft: 'auto', color: 'var(--dsw-alias-label-primary)', fontWeight: 500, fontVariantNumeric: 'tabular-nums' } }, mainSummary) : null,
+    cardChildren.push(h('div', { key: 'head', className: 'cuckoo-badge-head' }, [
+      h('span', { key: 'mark', className: 'cuckoo-badge-mark', 'aria-hidden': 'true' }, h(ChartIcon)),
+      h('span', { key: 'title', className: 'cuckoo-badge-title' }, '额度详情'),
+      mainSummary ? h('span', { key: 'sum', className: 'cuckoo-badge-summary', 'data-tone': cardTone }, mainSummary) : null,
     ]));
-    cardChildren.push(h('div', {
-      key: 'sub',
-      style: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '4px', color: 'var(--dsw-alias-label-tertiary)' },
-    }, [
-      h('span', { key: 'dot', 'aria-hidden': 'true', style: { width: '7px', height: '7px', borderRadius: '50%', background: dot, flex: 'none' } }),
-      h('span', { key: 'acct', style: { color: 'var(--dsw-alias-label-primary)', fontWeight: 500 } }, label),
-      providerName ? h('span', { key: 'prov' }, '· ' + providerName) : null,
-      h('span', { key: 'st', style: { marginLeft: 'auto', color: statusColor, fontWeight: resting || usageError ? 500 : 400 } }, statusText),
+    cardChildren.push(h('div', { key: 'sub', className: 'cuckoo-badge-account' }, [
+      h('span', { key: 'dot', className: 'cuckoo-badge-dot', 'data-state': stateKey, 'aria-hidden': 'true' }),
+      h('span', { key: 'acct', className: 'cuckoo-badge-account-name', title: label }, label),
+      providerName ? h('span', { key: 'prov', className: 'cuckoo-badge-provider', title: providerName }, '· ' + providerName) : null,
+      h('span', { key: 'st', className: 'cuckoo-badge-status', 'data-state': stateKey }, statusText),
     ]));
     if (usageError) {
-      cardChildren.push(h('div', {
-        key: 'err',
-        style: { color: 'var(--dsw-alias-state-error-primary, currentColor)', marginTop: '4px', overflowWrap: 'anywhere' },
-      }, usageErrorText || '额度读取失败'));
+      cardChildren.push(h('div', { key: 'err', className: 'cuckoo-badge-error' }, usageErrorText || '额度读取失败'));
     }
     if (slides.length > 0) {
       const mainRatio = mainSlide && mainSlide.ratio >= 0 ? Math.max(0, Math.min(100, mainSlide.ratio)) : -1;
-      if (mainRatio >= 0) {
-        cardChildren.push(h('div', {
-          key: 'bar',
-          role: 'progressbar',
-          'aria-label': '主窗口已用比例',
-          'aria-valuemin': 0,
-          'aria-valuemax': 100,
-          'aria-valuenow': Math.round(mainRatio),
-          style: { display: 'flex', height: '4px', borderRadius: '999px', background: 'var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.06))', overflow: 'hidden', margin: '8px 0 10px' },
-        }, [h('div', { key: 'fill', style: { width: mainRatio + '%', height: '100%', borderRadius: '999px', background: SWATCHES[0] } })]));
-      }
-      cardChildren.push(h('div', { key: 'rows', style: { display: 'flex', flexDirection: 'column', gap: '7px', marginTop: mainRatio >= 0 ? 0 : '8px' } }, slides.map((s: any, i: number) => h('div', {
-        key: s.key,
-        style: { display: 'flex', alignItems: 'flex-start', gap: '8px' },
-      }, [
-        h('span', { key: 'sw', 'aria-hidden': 'true', style: { width: '8px', height: '8px', borderRadius: '2px', background: SWATCHES[i % SWATCHES.length], marginTop: '5px', flex: 'none' } }),
-        h('div', { key: 'body', style: { flex: '1 1 auto', minWidth: 0 } }, [
-          h('div', { key: 'line', style: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '10px' } }, [
-            h('span', { key: 'name', title: s.fullName, style: { color: 'var(--dsw-alias-label-secondary)', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, s.name),
-            h('span', { key: 'val', style: { display: 'inline-flex', alignItems: 'baseline', gap: '6px', flex: 'none', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } }, [
-              s.valueText ? h('span', { key: 'v', style: { color: 'var(--dsw-alias-label-secondary)' } }, s.valueText) : null,
-              s.pct ? h('span', { key: 'p', style: { color: 'var(--dsw-alias-label-primary)', fontWeight: 500 } }, s.pct) : null,
-              !s.valueText && !s.pct ? h('span', { key: 'none', style: { color: 'var(--dsw-alias-label-tertiary)' } }, '—') : null,
-            ]),
-          ]),
-          s.resetText ? h('div', { key: 'reset', style: { color: 'var(--dsw-alias-label-tertiary)', fontSize: '11px', lineHeight: '16px', marginTop: '1px' } }, s.resetText) : null,
+      const mainFull = mainRatio >= 100;
+      const mainName = mainSlide ? mainSlide.name : '';
+      cardChildren.push(h('div', { key: 'hero', className: 'cuckoo-badge-hero', 'data-tone': mainTone }, [
+        ringEl(mainSlide ? mainSlide.pct : '', mainRatio, mainTone, '主窗口已用比例'),
+        h('div', { key: 'info', className: 'cuckoo-badge-hero-info' }, [
+          h('div', { key: 'name', className: 'cuckoo-badge-hero-name', title: mainSlide ? mainSlide.fullName : '' }, mainName + (mainFull ? ' · 已用完' : mainRatio >= 0 ? ' · 已用' : '')),
+          h('div', { key: 'read', className: 'cuckoo-badge-hero-read' }, readingEl(mainSlide ? mainSlide.valueText : '', mainSlide ? mainSlide.pct : '', true)),
+          resetEl(mainSlide ? mainSlide.resetText : ''),
         ]),
-      ]))));
+      ]));
+      const parts = slides.slice(1);
+      if (parts.length) {
+        cardChildren.push(h('div', { key: 'rows', className: 'cuckoo-badge-parts' }, parts.map((s: any) => {
+          const ratio = s.ratio >= 0 ? Math.max(0, Math.min(100, s.ratio)) : -1;
+          const tone = usageToneOf(ratio);
+          const hasAmount = !!String(s.valueText || '').trim();
+          // 右上角百分比只在有读数时显示；无读数（如被拒 token 窗口）时百分比回退到读数位置，避免同一行重复出现两次。
+          const pctShown = s.pct && hasAmount ? s.pct : '';
+          return h('div', {
+            key: s.key,
+            className: 'cuckoo-badge-part',
+            'data-tone': tone,
+            role: 'group',
+            'aria-label': [s.name, s.valueText, s.pct, s.resetText].filter(Boolean).join(' · '),
+          }, [
+            h('div', { key: 'label', className: 'cuckoo-badge-part-label' }, [
+              h('span', { key: 'name', className: 'cuckoo-badge-part-name', title: s.fullName }, s.name),
+              pctShown ? h('span', { key: 'pct', className: 'cuckoo-badge-part-pct' }, pctShown) : null,
+            ]),
+            h('div', { key: 'line', className: 'cuckoo-badge-part-line' }, [
+              readingEl(s.valueText, s.pct, false),
+              resetEl(s.resetText),
+            ]),
+            ratio >= 0 ? barEl(s.name + '已用', ratio, tone) : null,
+          ]);
+        })));
+      }
     } else if (!usageError) {
-      cardChildren.push(h('div', { key: 'empty', style: { color: 'var(--dsw-alias-label-tertiary)', padding: '2px 0' } }, '没有可展示的额度窗口'));
+      cardChildren.push(h('div', { key: 'empty', className: 'cuckoo-badge-empty' }, '没有可展示的额度窗口'));
     }
     const meta: any[] = [];
-    if (data.usage && data.usage.plan) meta.push(h('span', { key: 'plan' }, '套餐：' + planLabel(data.usage.plan)));
-    if (data.usage && data.usage.balance) meta.push(h('span', { key: 'bal' }, '余额：' + String(data.usage.balance)));
+    if (data.usage && data.usage.plan) meta.push(h('span', { key: 'plan', className: 'cuckoo-badge-chip cuckoo-badge-chip-plan' }, '套餐：' + planLabel(data.usage.plan)));
+    if (data.usage && data.usage.balance) meta.push(h('span', { key: 'bal', className: 'cuckoo-badge-chip' }, '余额：' + String(data.usage.balance)));
     const until = data.usage ? fmtDate(data.usage.until) : '';
-    if (until) meta.push(h('span', { key: 'until' }, '有效期至 ' + until));
+    if (until) meta.push(h('span', { key: 'until', className: 'cuckoo-badge-chip' }, '有效期至 ' + until));
     if (meta.length) {
-      cardChildren.push(h('div', {
-        key: 'meta',
-        style: { display: 'flex', flexWrap: 'wrap', gap: '4px 10px', marginTop: '10px', paddingTop: '8px', borderTop: '0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))', color: 'var(--dsw-alias-label-tertiary)', fontSize: '11px', lineHeight: '16px' },
-      }, meta));
+      cardChildren.push(h('div', { key: 'meta', className: 'cuckoo-badge-meta' }, meta));
     }
   }
   const popoverEl = open && anchor && portalTarget ? createPortal(h('div', {
@@ -471,6 +525,9 @@ export default function MagpieAccountBadge(props: any) {
     role: 'dialog',
     'aria-label': '额度详情',
     tabIndex: -1,
+    className: 'cuckoo-badge-pop',
+    'data-tone': cardTone,
+    'data-state': stateKey,
     style: {
       position: 'fixed',
       left: popPos ? popPos.left : 0,
@@ -484,37 +541,20 @@ export default function MagpieAccountBadge(props: any) {
   }, [
     h('div', {
       key: 'card',
-      style: {
-        boxSizing: 'border-box',
-        width: '100%',
-        maxHeight: popPlace ? popPlace.maxHeight : 320,
-        overflowY: 'auto',
-        background: 'var(--dsw-alias-bg-layer-2, #fff)',
-        border: '0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))',
-        borderRadius: 'var(--dsw-radius-lg, 16px)',
-        boxShadow: 'var(--dsw-elevation-prominent, 0 3px 8px rgba(0, 0, 0, 0.08))',
-        color: 'var(--dsw-alias-label-secondary)',
-        padding: '12px',
-        fontSize: '12px',
-        lineHeight: '18px',
-      },
+      className: 'cuckoo-badge-card',
+      'data-tone': cardTone,
+      'data-state': stateKey,
+      style: { maxHeight: popPlace ? popPlace.maxHeight : 320 },
     }, cardChildren),
     popPos ? h('span', {
       key: 'arrow',
       'aria-hidden': 'true',
+      className: 'cuckoo-badge-arrow',
+      'data-side': popPos.side,
       style: {
         position: 'absolute',
-        left: popPos.arrowX - 5,
-        ...(popPos.side === 'top' ? { bottom: '-5px' } : { top: '-5px' }),
-        width: '10px',
-        height: '10px',
-        boxSizing: 'border-box',
-        background: 'var(--dsw-alias-bg-layer-2, #fff)',
-        transform: 'rotate(45deg)',
-        borderRight: popPos.side === 'top' ? '0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))' : 'none',
-        borderBottom: popPos.side === 'top' ? '0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))' : 'none',
-        borderLeft: popPos.side === 'bottom' ? '0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))' : 'none',
-        borderTop: popPos.side === 'bottom' ? '0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1))' : 'none',
+        left: popPos.arrowX - 6,
+        ...(popPos.side === 'top' ? { bottom: '-6px' } : { top: '-6px' }),
       },
     }) : null,
   ]), portalTarget) : null;

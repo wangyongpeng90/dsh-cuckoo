@@ -2,10 +2,10 @@
 id: 261229-o6npsf
 type: feat
 title: 额度优先（quota）路由可配置「额度使用上限」（默认 80%）
-status: active
+status: done
 branch: feat/261229-o6npsf-magpie-quota-usage-limit
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 ## 背景
@@ -121,3 +121,5 @@ updated: 2026-12-30
 - 修改：`lib/magpie/service.js`（`quotaLimits`、`quotaSignal` 阈值、`pickQuotaAccount` 回退、`setQuotaLimit`、`rebuild`/`status` 暴露）、`lib/magpie/store.js`（`readPrefs` 清洗 `quotaLimit`）、`lib/magpie/routes.js`（`POST /cuckoo/magpie/quota-limit`）、`src/client/magpieDetailOrder.ts`（阈值镜像 + 回退）、`src/client/MagpieView.tsx`（输入/保存/提示/说明文字/排序传参）、`src/client/cuckoo.css`、`src/themes/cuckoo/cuckooTheme.ts` 及其生成物、`client/client.js`。
 - 测试：`scripts/test-magpie-quota-rotation.mjs` 原 4 组紧迫度用例的已用值从 80/90 调整到 70（保持在默认阈值 80 以下，测试意图不变），并给该文件与 `test-magpie-compat.mjs` 加临时 `DSH_CUCKOO_DATA` 隔离，避免真实 prefs 中自定义阈值影响默认 80 断言；`scripts/acceptance/ui-magpie-view.mjs` 增加 6 条阈值断言。
 - 2026-12-30 首版实现。
+
+发布：0.0.21

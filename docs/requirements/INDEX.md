@@ -1,4 +1,4 @@
-# 需求索引
+﻿# 需求索引
 
 | id | 标题 | 状态 | 分支 |
 | --- | --- | --- | --- |
@@ -76,10 +76,10 @@
 | 261229-c72akp | Magpie 账号列表展示多组额度重置倒计时 | active | feat/261229-c72akp-magpie-reset-countdowns |
 | 261229-n5g5q2 | Magpie 服务商详情默认不自动刷新用量，刷新按钮后显示上次刷新时间 | active | feat/261229-n5g5q2-magpie-manual-usage-refresh |
 | 261229-22g7lg | 账号休息时手动测试是否解除限制，并把账号详情弹窗调大 | active | feat/261229-22g7lg-magpie-rest-probe-bigger-detail |
-| 261229-o6npsf | 额度优先（quota）路由可配置「额度使用上限」（默认 80%） | active | feat/261229-o6npsf-magpie-quota-usage-limit |
-| 261229-uo5425 | 账号详情显示每个账号是否正在使用中以及正在使用的对话/请求数 | active | feat/261229-uo5425-magpie-account-active-count |
-| 261230-ixnzz1 | 服务商详情未选择模型时阻止关闭并提示切到模型页签 | active | feat/261230-ixnzz1-magpie-detail-model-required |
-| 261231-njdbzx | 服务商详情未选择模型时允许关闭并提醒 | active | feat/261231-njdbzx-magpie-detail-model-warn-close |
-| 261231-4plvqy | Magpie 市场搜索并入 npm 搜索源（对齐 magpie 搜索结果） | active | feat/261231-4plvqy-magpie-market-npm-search |
-| 261231-3h8mfg | 状态栏 Magpie 额度详情卡片视觉改版（对齐账号页用量区风格） | active | feat/261231-3h8mfg-magpie-badge-detail-restyle |
-| 261231-m3zt8l | 服务商详情未选择模型时关闭前弹窗提醒（去选择模型 / 暂不设置） | active | feat/261231-m3zt8l-magpie-detail-model-warn-popup |
+| 261229-o6npsf | 额度优先（quota）路由可配置「额度使用上限」（默认 80%） | done | feat/261229-o6npsf-magpie-quota-usage-limit |
+| 261229-uo5425 | 账号详情显示每个账号是否正在使用中以及正在使用的对话/请求数 | done | feat/261229-uo5425-magpie-account-active-count |
+| 261230-ixnzz1 | 服务商详情未选择模型时阻止关闭并提示切到模型页签 | done | feat/261230-ixnzz1-magpie-detail-model-required |
+| 261231-njdbzx | 服务商详情未选择模型时允许关闭并提醒 | done | feat/261231-njdbzx-magpie-detail-model-warn-close |
+| 261231-4plvqy | Magpie 市场搜索并入 npm 搜索源（对齐 magpie 搜索结果） | done | feat/261231-4plvqy-magpie-market-npm-search |
+| 261231-3h8mfg | 状态栏 Magpie 额度详情卡片视觉改版（对齐账号页用量区风格） | done | feat/261231-3h8mfg-magpie-badge-detail-restyle |
+| 261231-m3zt8l | 服务商详情未选择模型时关闭前弹窗提醒（去选择模型 / 暂不设置） | done | feat/261231-m3zt8l-magpie-detail-model-warn-popup |

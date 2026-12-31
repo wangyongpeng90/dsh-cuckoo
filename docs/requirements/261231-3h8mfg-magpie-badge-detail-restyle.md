@@ -2,7 +2,7 @@
 id: 261231-3h8mfg
 type: feat
 title: 状态栏 Magpie 额度详情卡片视觉改版（对齐账号页用量区风格）
-status: active
+status: done
 branch: feat/261231-3h8mfg-magpie-badge-detail-restyle
 created: 2026-12-31
 updated: 2026-12-31
@@ -108,3 +108,5 @@ updated: 2026-12-31
 - [x] `npm run build:client` 成功并提交 `client/client.js`；未修改 `MagpieView.tsx`/`magpieDetailGuard.ts`/`ui-magpie-view.mjs`/`lib/magpie/market.js`；未引入新依赖。
 - [x] 截图目视检查（浅色、深色、warn、休息中、读取失败、空窗口、余额型、窄视口）见 `tmp/n19-shots/`（临时目录，未入库）。
 - [ ] 实时 DSH 桌面窗口里的最终真实验收（真实账号/插件数据、宿主真实状态栏、深色主题切换）由 lead 合并前后完成。
+
+发布：0.0.21

@@ -2,7 +2,7 @@
 id: 261231-njdbzx
 type: feat
 title: 服务商详情未选择模型时允许关闭并提醒
-status: active
+status: done
 branch: feat/261231-njdbzx-magpie-detail-model-warn-close
 created: 2026-12-31
 updated: 2026-12-31
@@ -85,3 +85,5 @@ updated: 2026-12-31
 - 判定以 `selectedModels` 是否为空为准：若 `selectedModels` 里只剩已不在当前模型目录中的旧 id，详情页签会显示「已启用 0 个」但关闭不提醒（与后端保存结果一致）；这类残留 id 由用户在模型页重新勾选/全不选处理。
 - 模型目录为空（插件未返回模型）时提醒文案引导「重新获取模型」或检查插件/账号状态；用户仍需让插件返回模型后才能选到模型，但详情可以正常关闭。
 - 未在实时 DSH 桌面窗口逐页目检（按约束不重启主 DSH、不写 `~/.dsh`）；视觉与交互由真实 `client/client.js` 的无头 Chrome 验收覆盖。
+
+发布：0.0.21

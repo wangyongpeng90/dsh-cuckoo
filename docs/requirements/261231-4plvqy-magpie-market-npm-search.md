@@ -2,7 +2,7 @@
 id: 261231-4plvqy
 type: feat
 title: Magpie 市场搜索并入 npm 搜索源（对齐 magpie 搜索结果）
-status: active
+status: done
 branch: feat/261231-4plvqy-magpie-market-npm-search
 created: 2026-12-31
 updated: 2026-12-31
@@ -119,3 +119,4 @@ npm 搜索响应没有 `package.json` 的 `magpie.kind`，也不对每个包额�
 - 实时搜索没有接入 magpie 的 `q + " opencode"` 与 `keywords:pi-package q` 两路（仅保留通用实现与测试，供后续方案 B 使用）；
 - 真实网络下首次刷新耗时约 20 秒（tagged.json 约 14 MB + npm 5 页）；若 usemagpie.ai / raw dist 都慢，可能先回退实时 GitHub 搜索（条目更少），属原有降级路径。
 
+发布：0.0.21

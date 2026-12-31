@@ -2,10 +2,10 @@
 id: 261230-ixnzz1
 type: feat
 title: 服务商详情未选择模型时阻止关闭并提示切到模型页签
-status: active
+status: done
 branch: feat/261230-ixnzz1-magpie-detail-model-required
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 > **后续调整（2026-12-31）**：用户要求改为可关闭但提醒，见 `docs/requirements/261231-njdbzx-magpie-detail-model-warn-close.md`。本文档保留为历史记录，下方「阻止关闭 / 弹出提示框」相关验收项已被 261231-njdbzx 取代（改为关闭后页面顶部提醒，不再拦截关闭）。
@@ -78,3 +78,5 @@ updated: 2026-12-30
 - 拦截以 `selectedModels` 是否为空为准：如果 `selectedModels` 里只剩已不在当前模型目录中的旧 id，详情页签会显示「已启用 0 个」但关闭不会被拦截（与后端保存结果一致）；这类残留 id 由用户在模型页重新勾选/全不选处理。
 - 模型目录为空（插件未返回模型）时提示框文案引导「重新获取模型」或检查插件/账号状态，用户仍需要让插件返回模型后才能选到模型；在此之前详情不能关闭（符合「不选不让他关闭」）。（已被 261231-njdbzx 取代：现在允许关闭，只在关闭后提醒并提示重新获取模型）
 - 未在实时 DSH 桌面窗口逐页目检（按约束不重启主 DSH、不写 `~/.dsh`）；视觉与交互由真实 `client/client.js` 的无头 Chrome 验收覆盖。
+
+发布：0.0.21

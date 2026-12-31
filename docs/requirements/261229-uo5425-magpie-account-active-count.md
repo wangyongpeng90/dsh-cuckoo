@@ -2,10 +2,10 @@
 id: 261229-uo5425
 type: feat
 title: 账号详情显示每个账号是否正在使用中以及正在使用的对话/请求数
-status: active
+status: done
 branch: feat/261229-uo5425-magpie-account-active-count
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 ## 背景
@@ -72,3 +72,5 @@ updated: 2026-12-30
 - 插件侧拿不到 DSH 的会话活跃列表；`recentSessions` 只基于 `serving.json` 的最近一次主请求记录按 5 分钟窗口统计，是参考值，不是实时会话数；刚启动或从未成功回答过的会话不会出现在 `serving.json`。
 - 在途计数是纯内存态，热重载/重启后归零；弹窗内的数字最多滞后约 2 秒（轮询间隔）。
 - 本仓库 `node_modules` 是指向主 worktree 的 Junction，`npm run build:client` 在本 worktree 直接输出 `client/client.js` 时因 esbuild 子进程写入受限报 Access denied；本次通过 esbuild `write:false` 构建后由 Node 写入 `client/client.js`（与 `scripts/build-client.mjs` 同配置、同 banner/footer），并把依赖注释里的 `../dsh-cuckoo/` 前缀还原为相对路径，提交的 `client/client.js` 与源码一致。
+
+发布：0.0.21

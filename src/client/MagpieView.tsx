@@ -56,6 +56,9 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
+import MagpieConnect, { type AccessTarget } from './MagpieConnect';
+import { accessModels, loginMethods, matchInstallation } from './magpieAccess';
+import type { ServiceChoice } from './magpieServices';
 import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateState } from './pluginUpdateSignal';
 import { accountUsageMeta, planLabel } from './magpieUsage';
 import {
@@ -84,7 +87,7 @@ import {
   type ProbeAllProgress,
 } from './magpieProbeAll';
 import {
-  DETAIL_MODELS_TAB, detailModelCatalog, detailModelMissing, detailModelWarnCopy,
+  DETAIL_MODELS_TAB, detailModelCatalog, detailModelMissing, detailModelWarnCopy, detailSelectedModels,
 } from './magpieDetailGuard';
 
 /** 账号详情弹窗打开时刷新 status（使用中计数）的间隔；只在弹窗打开且加载器就绪时启用。 */
@@ -100,6 +103,10 @@ async function api(path: string, init?: RequestInit) {
 
 function post(path: string, body?: unknown) {
   return api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+}
+
+function readPluginInfo(name: string, signal?: AbortSignal) {
+  return api('/cuckoo/magpie/detail?name=' + encodeURIComponent(name), { signal });
 }
 
 function message(error: unknown) {
@@ -319,6 +326,9 @@ function repoUrl(value: string) {
 }
 
 type LoginState = {
+  run: number;
+  first: boolean;
+  spec: string;
   provider: string;
   providerName: string;
   method: number;
@@ -326,7 +336,7 @@ type LoginState = {
   label: string;
   inputs: Record<string, string>;
   prompt: any;
-  stage: 'prompt' | 'key' | 'authorizing' | 'url' | 'waiting' | 'refreshing' | 'done' | 'error';
+  stage: 'prompt' | 'key' | 'authorizing' | 'url' | 'waiting' | 'refreshing' | 'error';
   value: string;
   keyValue: string;
   session: string;
@@ -339,7 +349,7 @@ type LoginState = {
   retry: 'prompt' | 'key' | 'authorize' | '';
 };
 
-export type MagpieSub = 'installed' | 'market';
+export type MagpieSub = 'auto' | 'connect' | 'installed' | 'market';
 
 // 见 261229-c72akp。一次快照只设一个定时器。跨过最近的重置点时移除已过期的项，
 // 不为每个账号轮询，也不在本地改写余额或发起新的用量请求。
@@ -391,8 +401,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [notice, setNotice] = useState('');
   const [login, setLogin] = useState<LoginState | null>(null);
   const [chooser, setChooser] = useState<any | null>(null);
-  // 安装完成后的引导流程：pick-provider（多种 provider）→ pick-method（多种登录方式）→ login → detail（登录成功打开账号详情）
-  const [onboarding, setOnboarding] = useState<any | null>(null);
+  const [onboarding, setOnboarding] = useState<{ plugin: string; providers: any[] } | null>(null);
+  const [target, setTarget] = useState<AccessTarget | null>(null);
+  const [migrationOpen, setMigrationOpen] = useState(false);
+  const [onlyResting, setOnlyResting] = useState(false);
+  const accessRun = useRef(0);
   const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
   const detailRequest = useRef(0);
   const [providerDetail, setProviderDetail] = useState<{ id: string; loading: boolean; data?: any; error?: string } | null>(null);
@@ -445,7 +458,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [pluginImport, setPluginImport] = useState<any | null>(null);
   const [modelQuery, setModelQuery] = useState('');
   const [optionBusy, setOptionBusy] = useState('');
-  const [modelTests, setModelTests] = useState<Record<string, any>>({});
+  const [testsByProvider, setTestsByProvider] = useState<Map<string, Record<string, any>>>(() => new Map());
   const [modelEdit, setModelEdit] = useState<any | null>(null);
   const [modelSettingBusy, setModelSettingBusy] = useState(false);
   const [confirm, setConfirm] = useState<any | null>(null);
@@ -458,7 +471,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [transferNote, setTransferNote] = useState('');
   const [copied, setCopied] = useState(false);
   const pollRef = useRef<any>(null);
-  const sessionProviders = useRef<Record<string, string>>({});
+  const loginRun = useRef(0);
+  const statusRequest = useRef(0);
   // 服务商详情弹窗：当前页签、用量折叠偏好（默认折叠，localStorage 不可用时回退）、
   // 各页签的滚动位置与「切换折叠时保持首个可见账号」的锚点。
   // 见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md。
@@ -556,7 +570,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   };
 
   const toggleHideUsage = useCallback((next: boolean) => {
-    const pane = detailPaneRefs.current.accounts;
+    const pane: HTMLElement | null = detailPaneRefs.current.accounts;
     if (pane) {
       const top = pane.getBoundingClientRect().top;
       const node = Array.from(pane.querySelectorAll('.cuckoo-detail-account-item')).find((n) => n.getBoundingClientRect().bottom > top);
@@ -591,15 +605,22 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   }, [hideUsage, usageExceptions]);
 
   const stopPolling = useCallback(() => {
-    if (pollRef.current) { clearInterval(pollRef.current); pollRef.current = null; }
+    if (pollRef.current) { clearTimeout(pollRef.current); pollRef.current = null; }
   }, []);
 
   const refreshStatus = useCallback(async () => {
+    const request = ++statusRequest.current;
     try {
       const next = await api('/cuckoo/magpie/status');
+      // 见 261231-o3uhog。轮询的旧快照晚于登录或选模返回时不能把新账号/模型覆盖回去。
+      if (request !== statusRequest.current) return next;
       setStatus(next);
       if (next && next.pluginUpdates) reportPluginUpdateState(next.pluginUpdates);
-    } catch (e) { setError(message(e)); }
+      return next;
+    } catch (e) {
+      if (request === statusRequest.current) setError(message(e));
+      return null;
+    }
   }, []);
 
   const loadMarket = useCallback(async (force?: boolean) => {
@@ -611,8 +632,21 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   useEffect(() => {
     void refreshStatus();
     void loadMarket();
-    return () => stopPolling();
+    return () => { loginRun.current++; stopPolling(); };
   }, [refreshStatus, loadMarket, stopPolling]);
+
+  // 仅初次进入自动分流，安装记录尚未返回时不抢用户手动选择的入口。
+  useEffect(() => {
+    if (sub === 'auto' && Array.isArray(status?.installed)) {
+      onNavigate(status.installed.length ? 'installed' : 'connect');
+    }
+  }, [sub, status, onNavigate]);
+
+  useLayoutEffect(() => {
+    if (sub !== 'connect') setTarget(null);
+    // 用户中途离开，正在安装的插件仍会完成，但不在其他页面突然发起授权。
+    return () => { accessRun.current++; };
+  }, [sub]);
 
   const isReady = Boolean(status && status.ready);
   useEffect(() => {
@@ -646,42 +680,95 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     try { await action(); } catch (e) { setError(message(e)); } finally { setBusy(''); }
   };
 
-  /** 插件装好之后：自动进入「已安装」页；有多种账号类型/登录方式就让用户先选，再引导登录。 */
-  const beginOnboarding = (before: Set<string>, st: any, pluginName: string) => {
-    const inst = ((st && st.installed) || []).map((x: any) => x.name);
-    const matched = inst.find((x: string) => x === pluginName || pluginName.startsWith(x + '@'))
-      || inst.find((x: string) => !before.has(x));
-    if (!matched) { setOnboarding(null); return; }
-    const provs = ((st && st.providers) || []).filter((p: any) => p.spec === matched);
-    if (provs.length === 0) { setOnboarding(null); return; }
-    if (provs.length > 1) { setOnboarding({ stage: 'pick-provider', plugin: matched, providers: provs.map((p: any) => ({ id: p.id, name: providerLabel(p), methods: p.methods || [] })) }); return; }
-    const p = provs[0];
-    const methods = p.methods || [];
-    if (methods.length > 1) { setOnboarding({ stage: 'pick-method', plugin: matched, provider: { id: p.id, name: providerLabel(p), methods } }); return; }
-    if (methods.length === 1) { setOnboarding({ stage: 'login', plugin: matched, providerId: p.id, providerName: providerLabel(p) }); void startLogin(p, methods[0]); return; }
-    setOnboarding(null);
+  const selectModels = (provider: any) => {
+    setNotice(''); setError('');
+    setTarget({ id: provider.id, name: providerLabel(provider), spec: provider.spec });
+    onNavigate('connect');
   };
 
-  const installSpec = async (value: string): Promise<{ ok: boolean; spec?: string }> => {
+  const connectProvider = (p: any) => {
+    setOnboarding(null);
+    if (p.accounts?.length) {
+      if (sub === 'connect' || detailModelMissing(p)) selectModels(p);
+      else void openProviderDetail(p.id);
+      return;
+    }
+    const methods = loginMethods(p);
+    if (methods.length === 1 && !p.importable) void startLogin(p, methods[0]);
+    else if (!methods.length && p.importable) openPluginImport(p);
+    else setChooser(p);
+  };
+
+  // 见 261231-o3uhog。市场元数据可能比已加载的插件旧，不能把失配的预选账号交给另一个服务登录。
+  const beginOnboarding = (st: any, plugin: string, preferred = '') => {
+    const providers = (st?.providers || []).filter((p: any) => plugin && p.spec === plugin);
+    if (!providers.length) {
+      onNavigate('installed');
+      setError('已安装插件，暂未读到可接入的服务。请检查插件是否已启用，或刷新后继续。');
+      return;
+    }
+    const provider = preferred ? providers.find((p: any) => p.id === preferred)
+      : providers.length === 1 ? providers[0] : null;
+    if (provider) connectProvider(provider);
+    else setOnboarding({ plugin, providers });
+  };
+
+  const installSpec = async (value: string, expectedPackage = '', preferred = '') => {
+    const current = ++accessRun.current;
     setBusy('install:' + value); setError(''); setNotice('');
     try {
-      const before = new Set(((status && status.installed) || []).map((x: any) => x.name));
+      const before = new Set<string>((status?.installed || []).map((x: any) => x.name));
       const out = await post('/cuckoo/magpie/install', { spec: value });
       if (!out.ok) { setError(out.error || '安装失败'); return { ok: false }; }
-      setNotice(out.installSource === 'dist'
-        ? ('已从社区 dist 分支安装 ' + value + (out.version ? ' v' + out.version : '') + '（npm 上尚未发布）')
-        : ('已安装 ' + value + (out.version ? ' v' + out.version : '')));
       if (value === spec.trim()) setSpec('');
-      await refreshStatus(); await loadMarket();
-      // 装好就自动切到「已安装」并开始账号引导（等状态刷新后再判断有哪些 provider / 登录方式）
-      onNavigate('installed');
-      let st = await api('/cuckoo/magpie/status').catch(() => null);
-      if (!st) st = await api('/cuckoo/magpie/status').catch(() => null);
-      beginOnboarding(before, st || status, value);
-      return { ok: true, spec: value };
+      // 登录只依赖本地状态。市场数据已在本页，避免慢速远端请求阻塞授权。
+      const st = await refreshStatus();
+      if (current === accessRun.current) {
+        if (sub !== 'connect') {
+          setNotice((out.installSource === 'dist' ? '已从社区 dist 分支安装 ' : '已安装 ') + value + (out.version ? ' v' + out.version : ''));
+          onNavigate('installed');
+        }
+        beginOnboarding(st, matchInstallation(st, before, out.spec || value, expectedPackage), preferred);
+      }
+      return { ok: true };
     } catch (e) { setError(message(e)); return { ok: false }; }
     finally { setBusy(''); }
   };
+
+  const connectService = ({ item, providerId }: ServiceChoice) => {
+    setError(''); setNotice('');
+    if (status?.installed?.some((p: any) => p.name === item.package)) {
+      beginOnboarding(status, item.package, providerId);
+    } else {
+      void installSpec(item.installSpec || item.package, item.package, providerId);
+    }
+  };
+
+  const syncModels = () => run('sync', async () => {
+    const out = await post('/cuckoo/magpie/refresh');
+    if (out?.ok === false) throw new Error(out.error || '同步模型失败');
+    await refreshStatus();
+  });
+
+  const enableModel = (provider: any, id: string) => run('enable:' + id, async () => {
+    const current = accessRun.current;
+    // 选择接口整体替换列表。提交前更新快照，保留其他窗口已经启用的模型。
+    const find = (st: any) => st?.providers?.find((p: any) => p.id === provider.id && p.spec === provider.spec);
+    const fresh = find(await refreshStatus());
+    if (current !== accessRun.current) return;
+    if (!fresh?.accounts?.length || !accessModels(fresh).some(m => m.id === id)) {
+      throw new Error('账号或模型目录已变动，请重新同步后选择。');
+    }
+    const ids = detailSelectedModels(fresh);
+    if (!ids.includes(id)) {
+      const out = await post('/cuckoo/magpie/models', { provider: provider.id, ids: [...ids, id] });
+      if (!out?.ok) throw new Error(out?.error || '启用失败，请重试。');
+      const saved = find(await refreshStatus());
+      if (current !== accessRun.current) return;
+      if (!detailSelectedModels(saved).includes(id)) throw new Error('暂时无法确认已启用，请重新同步后查看。');
+    }
+    setTarget(prev => prev?.id === provider.id ? { ...prev, enabledId: id } : prev);
+  });
 
   const togglePlugin = (name: string, enabled: boolean) => run('toggle:' + name, async () => {
     const out = await post('/cuckoo/magpie/toggle', { name, enabled });
@@ -722,8 +809,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     const out = await post('/cuckoo/magpie/plugin-updates/check');
     if (out && out.ok === false) { setError(out.error || '查询更新失败'); return; }
     reportPluginUpdateState({ ok: true, checkedAt: out.checkedAt || Date.now(), updates: out.updates || [], updatable: (out.updates || []).filter((u: any) => u.hasUpdate) });
-    const n = (out.updates || []).filter((u: any) => u.hasUpdate).length;
-    setNotice(n > 0 ? ('有 ' + n + ' 个插件可更新') : '全部插件已是最新版本');
+    const failed = (out.updates || []).filter((u: any) => u.error).length;
+    if (failed) setError(failed + ' 个插件检查失败，请稍后重试。');
   });
 
   const updateOnePlugin = (name: string, display: string) => run('update:' + name, async () => {
@@ -887,7 +974,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const openDetail = async (name: string) => {
     setDetail({ name, loading: true });
     try {
-      const out = await api('/cuckoo/magpie/detail?name=' + encodeURIComponent(name));
+      const out = await readPluginInfo(name);
       if (out && out.ok === false) setDetail({ name, loading: false, error: out.error || '读取失败' });
       else setDetail({ name, loading: false, data: out });
     } catch (e) { setDetail({ name, loading: false, error: message(e) }); }
@@ -898,8 +985,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
    * 只有用户点「刷新用量」时传 refresh:true 才实时读取并更新「上次刷新」时间。
    * 见 docs/requirements/261229-n5g5q2-magpie-manual-usage-refresh.md。
    */
-  const openProviderDetail = async (id: string, options?: { refresh?: boolean }) => {
+  const openProviderDetail = async (id: string, options?: { refresh?: boolean; resting?: boolean }) => {
     const refresh = options?.refresh === true;
+    if (!refresh) setOnlyResting(options?.resting === true);
     // 见 261231-m3zt8l：打开详情时收起可能残留的未选模型提醒弹窗。
     // 不在这里改 detailTab：同一 provider 的「刷新用量」也走这里，不能把模型/高级设置页签重置回账号页；
     // 关闭/切换 provider 时的页签复位由下方 providerDetail?.id 变化 effect 负责。
@@ -1081,8 +1169,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         setPluginImport((prev: any) => ({ ...prev, busy: false, error: (out && out.error) || '导入账号失败', results: Array.isArray(out && out.results) ? out.results : null }));
         return;
       }
-      setPluginImport((prev: any) => ({ ...prev, busy: false, results: out }));
-      if (out.added || out.updated) { await refreshStatus(); }
+      if (out.added || out.updated) {
+        const st = await refreshStatus();
+        const p = st?.providers?.find((p: any) => p.id === pluginImport.provider);
+        if (sub === 'connect' && p?.accounts?.length) selectModels(p);
+      }
+      setPluginImport((prev: any) => prev && ({ ...prev, busy: false, results: out }));
     } catch (e) {
       setPluginImport((prev: any) => ({ ...prev, busy: false, error: message(e) }));
     }
@@ -1111,18 +1203,23 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   const runModelTest = async (providerId: string, ids: string[]) => {
     if (!ids.length) return;
-    setModelTests((prev) => { const next = { ...prev }; for (const id of ids) next[id] = { state: 'testing' }; return next; });
+    // 不同服务可能使用相同模型 ID。按服务和请求分开记，失败或部分返回时也要结束等待。
+    const batch = Symbol();
+    const apply = (results?: Map<string, any>, error?: string) => setTestsByProvider(prev => {
+      const next = Object.assign(Object.create(null), prev.get(providerId));
+      for (const id of ids) {
+        if (!results) { next[id] = { state: 'testing', batch }; continue; }
+        if (next[id]?.batch !== batch) continue;
+        const r = results.get(id);
+        next[id] = r?.ok ? { state: 'ok', ms: r.ms } : { state: 'error', error: r?.error || error || '未收到测试结果', ms: r?.ms };
+      }
+      return new Map(prev).set(providerId, next);
+    });
+    apply();
     try {
       const out = await post('/cuckoo/magpie/test', { provider: providerId, ids });
-      if (out && out.ok === false) setError(out.error || '测试失败');
-      if (out && Array.isArray(out.results)) {
-        setModelTests((prev) => {
-          const next = { ...prev };
-          for (const r of out.results) next[r.id] = r.ok ? { state: 'ok', ms: r.ms } : { state: 'error', error: r.error || '失败', ms: r.ms };
-          return next;
-        });
-      }
-    } catch (e) { setError(message(e)); }
+      apply(new Map((out?.results || []).map((r: any) => [r.id, r])), out?.error);
+    } catch (e) { apply(new Map(), message(e)); }
   };
 
   const openModelEdit = (m: any) => {
@@ -1232,111 +1329,114 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     } finally { quotaLimitSavingRef.current = ''; setQuotaLimitBusy(''); }
   };
 
-  const pollLogin = (session: string) => {
+  // 见 261231-o3uhog。API Key 和浏览器授权共用一次完成路径；取消或重新登录后，旧响应不能再打开弹窗。
+  const finishLogin = async (state: LoginState, account: string) => {
+    if (state.run !== loginRun.current) return;
     stopPolling();
-    let count = 0;
-    pollRef.current = setInterval(async () => {
-      count += 1;
-      if (count > 600) { stopPolling(); setLogin((l) => l ? { ...l, stage: 'error', error: '等待登录超时', retry: 'authorize' } : l); return; }
+    setLogin({ ...state, stage: 'refreshing', account, retry: '' });
+    const st = await refreshStatus();
+    if (state.run !== loginRun.current) return;
+    const p = st?.providers?.find((item: any) => item.id === state.provider && item.spec === state.spec);
+    setLogin(null);
+    if (state.first && (!p?.accounts?.length || detailModelMissing(p) || sub === 'connect')) {
+      selectModels(p || { id: state.provider, spec: state.spec, name: state.providerName });
+    } else {
+      void openProviderDetail(state.provider);
+    }
+  };
+
+  const loginFailure = (state: LoginState, error: unknown, retry: LoginState['retry']) => {
+    if (state.run === loginRun.current) setLogin({ ...state, stage: 'error', error: message(error), retry });
+  };
+
+  const pollLogin = (state: LoginState) => {
+    stopPolling();
+    const deadline = Date.now() + 600_000;
+    // 上次请求结束再排下一次，避免慢网络下多份成功响应反复切页。
+    const check = async () => {
+      if (state.run !== loginRun.current) return;
+      if (Date.now() > deadline) { loginFailure(state, '等待登录超时', 'authorize'); return; }
       try {
-        const r = await api('/cuckoo/magpie/login/result?session=' + encodeURIComponent(session));
+        const r = await api('/cuckoo/magpie/login/result?session=' + encodeURIComponent(state.session));
+        if (state.run !== loginRun.current) return;
+        if (r.status === 'ok') return finishLogin(state, r.account || '');
+        if (r.status === 'unknown') { loginFailure(state, '登录会话已失效，请重新授权。', 'authorize'); return; }
+        if (r.status === 'error') { loginFailure(state, r.error || '登录失败', 'authorize'); return; }
         if (r.status === 'pending' && r.stage === 'refreshing') {
-          // 插件已经拿到凭据、后端正在把新账号/模型同步进 status：先告诉用户「登录成功，正在同步」，别让他干等
-          setLogin((l) => l && l.stage !== 'refreshing' ? { ...l, stage: 'refreshing', account: r.account || '', retry: '' } : l);
-          return;
+          setLogin(l => l && l.stage !== 'refreshing' ? { ...l, stage: 'refreshing', account: r.account || '' } : l);
         }
-        if (r.status === 'ok') {
-          stopPolling();
-          const prov = sessionProviders.current[session];
-          // 后端在 loginResult 报 ok 之前已经 refresh 完；这里再拉一次 status，等新账号进了页面状态再打开详情
-          await refreshStatus();
-          setLogin((l) => l ? { ...l, stage: 'done', account: r.account || '', retry: '' } : l);
-          void finishOnboardingLogin(prov);
-        } else if (r.status === 'error') {
-          stopPolling();
-          setLogin((l) => l ? { ...l, stage: 'error', error: r.error || '登录失败', retry: 'authorize' } : l);
-        }
-      } catch (e) { /* keep polling */ }
-    }, 1000);
+      } catch { /* 网络瞬断时继续查询原会话，不重新提交登录。 */ }
+      if (state.run === loginRun.current) pollRef.current = window.setTimeout(check, 1000);
+    };
+    pollRef.current = window.setTimeout(check, 1000);
   };
 
   const beginCallback = async (state: LoginState, session: string, code: string) => {
-    sessionProviders.current[session] = state.provider;
-    setLogin({ ...state, session, stage: 'waiting', retry: '' });
+    const pending: LoginState = { ...state, session, stage: 'waiting', retry: '' };
+    setLogin(pending);
     try {
-      await post('/cuckoo/magpie/login/callback', { session, code });
-      pollLogin(session);
-    } catch (e) {
-      setLogin({ ...state, session, stage: 'error', error: message(e), retry: 'authorize' });
-    }
+      const result = await post('/cuckoo/magpie/login/callback', { session, code });
+      if (result?.ok === false) throw new Error(result.error || '无法提交授权');
+      if (state.run === loginRun.current) pollLogin(pending);
+    } catch (e) { loginFailure(pending, e, 'authorize'); }
   };
 
   const submitApiKey = async (state: LoginState, key: string) => {
     setLogin({ ...state, stage: 'authorizing', keyValue: key, retry: '' });
     try {
       const out = await post('/cuckoo/magpie/login/apikey', { provider: state.provider, method: state.method, inputs: state.inputs, key });
-      if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '登录失败', keyValue: key, retry: 'key' }); return; }
-      await refreshStatus(); // 后端在返回 ok 之前已经 refresh 完；等页面 status 拿到新账号再继续
-      setLogin({ ...state, stage: 'done', account: out.account || '', retry: '' });
-      void finishOnboardingLogin(state.provider);
-    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), keyValue: key, retry: 'key' }); }
+      if (!out?.ok) throw new Error(out?.error || '登录失败');
+      await finishLogin(state, out.account || '');
+    } catch (e) { loginFailure({ ...state, keyValue: key }, e, 'key'); }
   };
 
   const authorizeNow = async (state: LoginState) => {
     setLogin({ ...state, stage: 'authorizing', retry: '' });
     try {
       const out = await post('/cuckoo/magpie/login/authorize', { provider: state.provider, method: state.method, inputs: state.inputs });
-      if (!out.ok) { setLogin({ ...state, stage: 'error', error: out.error || '无法开始登录', retry: 'authorize' }); return; }
+      if (!out?.ok) throw new Error(out?.error || '无法开始登录');
+      if (state.run !== loginRun.current) {
+        if (out.session) void post('/cuckoo/magpie/login/cancel', { session: out.session }).catch(() => {});
+        return;
+      }
       const next: LoginState = { ...state, session: out.session, url: out.url || '', instructions: out.instructions || '', flow: out.method || 'auto' };
-      if (out.method === 'code') setLogin({ ...next, stage: 'url' });
+      if (out.method === 'code') setLogin({ ...next, stage: 'url', value: '' });
       else await beginCallback(next, out.session, '');
-    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), retry: 'authorize' }); }
+    } catch (e) { loginFailure(state, e, 'authorize'); }
   };
 
   const advancePrompt = async (state: LoginState) => {
     setLogin({ ...state, stage: 'authorizing', retry: '' });
     try {
       const out = await post('/cuckoo/magpie/login/next', { provider: state.provider, method: state.method, inputs: state.inputs });
-      const prompt = out && out.prompt ? out.prompt : null;
-      if (prompt) { setLogin({ ...state, prompt, stage: 'prompt', value: '', retry: '' }); return; }
+      if (state.run !== loginRun.current) return;
+      if (out?.ok === false) throw new Error(out.error || '读取登录步骤失败');
+      if (out?.prompt) { setLogin({ ...state, prompt: out.prompt, stage: 'prompt', value: '', retry: '' }); return; }
       if (state.type === 'api') {
         if (state.keyValue !== '' || state.secretPrompt) { await submitApiKey(state, state.keyValue); return; }
         setLogin({ ...state, prompt: null, stage: 'key', retry: '' });
         return;
       }
       await authorizeNow(state);
-    } catch (e) { setLogin({ ...state, stage: 'error', error: message(e), retry: 'prompt' }); }
-  };
-
-  /** 登录成功（安装引导或手动「添加账号」都算）→ 关掉登录弹窗 → 自动打开该 provider 的账号详情页。 */
-  const finishOnboardingLogin = async (providerId: string) => {
-    const pid = providerId || (onboarding && onboarding.providerId) || '';
-    if (!pid) return;
-    if (onboarding) setOnboarding({ stage: 'detail', providerId: pid, plugin: onboarding.plugin });
-    await new Promise((r) => setTimeout(r, 250));
-    stopPolling();
-    setLogin(null);
-    void openProviderDetail(pid);
+    } catch (e) { loginFailure(state, e, 'prompt'); }
   };
 
   const startLogin = async (provider: any, method: any) => {
     setError(''); setNotice(''); setCopied(false);
-    setOnboarding((o: any) => o ? { ...o, stage: 'login', providerId: provider.id, providerName: providerLabel(provider) } : o);
     const state: LoginState = {
+      run: ++loginRun.current, first: !provider.accounts?.length, spec: provider.spec,
       provider: provider.id, providerName: providerLabel(provider), method: method.index, type: method.type, label: method.label || '',
       inputs: {}, prompt: null, stage: 'authorizing', value: '', keyValue: '', session: '', url: '', instructions: '', flow: '', error: '', account: '',
       secretPrompt: method.hasSecretPrompt === true, retry: '',
     };
-    setLogin(state);
     if (method.type === 'api' && method.keyless) { await submitApiKey(state, ''); return; }
     await advancePrompt(state);
   };
 
   const closeLogin = () => {
+    loginRun.current++;
     stopPolling();
-    if (login && (login.stage === 'waiting' || login.stage === 'url' || login.stage === 'authorizing')) {
-      if (login.session) { post('/cuckoo/magpie/login/cancel', { session: login.session }).catch(() => {}); }
-    }
+    if (login?.session && login.stage !== 'refreshing') void post('/cuckoo/magpie/login/cancel', { session: login.session }).catch(() => {});
     setLogin(null);
   };
 
@@ -1350,9 +1450,12 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   const retryLogin = () => {
     if (!login) return;
-    if (login.retry === 'prompt') void advancePrompt(login);
-    else if (login.retry === 'key') void submitApiKey(login, login.keyValue);
-    else void authorizeNow(login);
+    const next = { ...login, run: ++loginRun.current, error: '' };
+    if (login.retry === 'prompt') void advancePrompt(next);
+    else if (login.retry === 'key') {
+      if (login.keyValue) setLogin({ ...next, stage: 'key', retry: '' });
+      else void submitApiKey(next, '');
+    } else void authorizeNow(next);
   };
 
   const copyLoginUrl = async () => {
@@ -1406,10 +1509,20 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   return (
     <VStack gap={5}>
-      {sub === 'installed' ? (
+      {sub === 'auto' ? (
+        <PageHeader title="模型接入" description="正在读取已安装的插件…" statusLabel={statusLabel} onRefresh={() => void refreshStatus()} />
+      ) : sub === 'connect' ? (
+        <MagpieConnect status={status} market={market} marketLoading={marketLoading} error={error} busy={busy} readInfo={readPluginInfo}
+          target={target} onConnect={connectService} onEnable={enableModel}
+          onRefresh={syncModels} onReloadMarket={refreshMarket}
+          onManage={() => { setError(''); setNotice(''); onNavigate('installed'); }}
+          onMarket={() => { setError(''); onNavigate('market'); }}
+          onBack={() => setError('')}
+          onMore={() => { setError(''); setTarget(prev => prev ? { ...prev, enabledId: undefined } : null); }} />
+      ) : sub === 'installed' ? (
         <PageHeader
           title="已安装插件"
-          description="管理已安装的 Magpie 订阅插件：查看 provider 的登录状态、添加账号、启停或卸载。"
+          description="管理服务账号、选择模型，或更新和停用插件。"
           statusVariant={statusVariant}
           statusLabel={statusLabel}
           onRefresh={refreshAll}
@@ -1425,13 +1538,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           isRefreshing={busy === 'refresh'}
         />
       )}
-      <Banner
+      {sub === 'market' ? <Banner
         status="info"
         title="本插件只是方便 DSH 用户快速使用 magpie 插件"
         description={<>完整功能请下载 magpie 客户端：<Link href="https://github.com/yetone/magpie" isExternalLink>https://github.com/yetone/magpie</Link></>}
-      />
-      {error ? <Banner status="error" title="操作没有完成" description={error} /> : null}
-      {notice ? (
+      /> : null}
+      {error && sub !== 'connect' ? <Banner status="error" title="操作没有完成" description={error} /> : null}
+      {notice && sub !== 'connect' ? (
         <Banner
           status="success"
           title={notice}
@@ -1445,55 +1558,38 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
             <SectionHead
               icon={PuzzlePieceIcon}
               title="插件列表"
-              meta={installed.length + ' 个插件 · ' + providers.length + ' 个 provider · ' + accountCount + ' 个账号'}
-              description="插件由 DSH 自带的 pnpm 安装；停用会释放它注册的模型路由。"
+              meta={installed.length + ' 个插件 · ' + providers.length + ' 个服务商 · ' + accountCount + ' 个账号'}
             />
             {installed.length > 0 ? (() => {
-              const updatable = (pluginUpdates && pluginUpdates.updatable) || [];
-              const checkedAt = pluginUpdates && pluginUpdates.checkedAt ? new Date(pluginUpdates.checkedAt) : null;
+              const updatable = pluginUpdates?.updatable || [];
+              const failed = (pluginUpdates?.updates || []).filter((u: any) => u.error).length;
+              const checkedAt = pluginUpdates?.checkedAt ? new Date(pluginUpdates.checkedAt) : null;
+              const summary = failed || updatable.length
+                ? [updatable.length && (updatable.length + ' 个可更新'), failed && (failed + ' 个检查失败')].filter(Boolean).join(' · ')
+                : '全部已是最新';
               return (
-                <HStack gap={2} wrap="wrap" vAlign="center">
-                  <Button
-                    label="查询更新"
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon icon={ArrowPathIcon} size="sm" />}
-                    isLoading={busy === 'plugin-updates:check'}
-                    onClick={() => void checkPluginUpdates()}
-                  />
-                  <Button
-                    label="从 Magpie 导入账号信息"
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon icon={ArrowDownTrayIcon} size="sm" />}
-                    isLoading={busy === 'accounts:preview' || busy === 'accounts:import'}
-                    isDisabled={!!busy || installed.length === 0 || providers.length === 0}
-                    onClick={() => void previewMagpieAccounts()}
-                  />
-                  <Button
-                    label="导出账号"
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon icon={DocumentArrowDownIcon} size="sm" />}
-                    isDisabled={!!busy || installed.length === 0 || providers.length === 0 || accountCount === 0}
-                    onClick={() => void openAccountExport()}
-                  />
-                  <Button
-                    label="从文件导入账号"
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon icon={DocumentArrowUpIcon} size="sm" />}
-                    isDisabled={!!busy || installed.length === 0}
-                    onClick={() => openAccountImport()}
-                  />
-                  <Text type="supporting" color="secondary">
-                    {checkedAt
-                      ? (updatable.length > 0
-                        ? ('有 ' + updatable.length + ' 个插件可更新（检查于 ' + checkedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '）')
-                        : ('全部已是最新（检查于 ' + checkedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '）'))
-                      : '点击「查询更新」检查 npm 上是否有新版本'}
-                  </Text>
-                </HStack>
+                <VStack gap={2}>
+                  <HStack gap={2} wrap="wrap" vAlign="center">
+                    <Button label="查询更新" variant="secondary" size="sm" icon={<Icon icon={ArrowPathIcon} size="sm" />}
+                      isLoading={busy === 'plugin-updates:check'} onClick={() => void checkPluginUpdates()} />
+                    <Button label="账号迁移" variant="secondary" size="sm" icon={<Icon icon={migrationOpen ? ChevronDownIcon : ChevronRightIcon} size="sm" />}
+                      aria-expanded={migrationOpen} onClick={() => setMigrationOpen(open => !open)} />
+                    {checkedAt ? <Text type="supporting" color="secondary">
+                      {summary + '（检查于 ' + checkedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '）'}
+                    </Text> : null}
+                  </HStack>
+                  {migrationOpen ? (
+                    <HStack gap={2} wrap="wrap" vAlign="center">
+                      <Button label="从本机 Magpie 复制" variant="secondary" size="sm" icon={<Icon icon={ArrowDownTrayIcon} size="sm" />}
+                        isLoading={busy === 'accounts:preview' || busy === 'accounts:import'} isDisabled={!!busy || !providers.length}
+                        onClick={() => void previewMagpieAccounts()} />
+                      <Button label="恢复 Cuckoo 备份" variant="secondary" size="sm" icon={<Icon icon={DocumentArrowUpIcon} size="sm" />}
+                        isDisabled={!!busy} onClick={openAccountImport} />
+                      <Button label="导出账号" variant="secondary" size="sm" icon={<Icon icon={DocumentArrowDownIcon} size="sm" />}
+                        isDisabled={!!busy || !accountCount} onClick={() => void openAccountExport()} />
+                    </HStack>
+                  ) : null}
+                </VStack>
               );
             })() : null}
             {installed.length === 0 ? (
@@ -1501,8 +1597,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 isCompact
                 headingLevel={3}
                 title="还没有安装插件"
-                description="到订阅市场里挑一个插件，装好后在这里登录账号。"
-                actions={<Button label="去订阅市场" variant="primary" size="sm" icon={<Icon icon={ArrowRightIcon} size="sm" />} onClick={() => onNavigate('market')} />}
+                description="选择你已有账号的服务，登录后就能启用模型。"
+                actions={<Button label="接入模型" variant="primary" size="sm" icon={<Icon icon={ArrowRightIcon} size="sm" />} onClick={() => onNavigate('connect')} />}
               />
             ) : (
               <VStack gap={4}>
@@ -1575,7 +1671,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         />
                       ) : null}
                       {provs.length === 0 && !loadFailure ? (
-                        <Text type="supporting" color="secondary">{pl.enabled ? '这个插件没有提供可用的 provider。' : '插件已停用，启用后会显示它提供的 provider。'}</Text>
+                        <Text type="supporting" color="secondary">{pl.enabled ? '这个插件暂未提供可接入的服务。' : '启用插件后即可查看账号和模型。'}</Text>
                       ) : null}
                       {provs.map((p: any) => {
                         const accounts = p.accounts || [];
@@ -1587,7 +1683,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           : '0 个模型';
                         const loggedIn = accounts.length > 0;
                         const restMap = (status && status.rests && status.rests[p.id]) || {};
-                        const restingCount = accounts.filter((a: any) => restMap[a.key] && Number(restMap[a.key].until) > Date.now()).length;
+                        const restingCount = restingAccountKeys(accounts, restMap, Date.now()).length;
                         return (
                           <VStack key={p.id} gap={2} className="cuckoo-magpie-provider">
                             <HStack gap={2} vAlign="center" wrap="wrap">
@@ -1599,13 +1695,19 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                 <HStack gap={1} vAlign="center" wrap="wrap">
                                   <StatusDot variant={loggedIn ? 'success' : 'neutral'} label={loggedIn ? '已登录' : '未登录'} />
                                   <Text type="supporting" color="secondary">
-                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + modelText + (restingCount > 0 ? ' · ' + restingCount + ' 个休息中' : '')) : '未登录'}
+                                    {loggedIn ? ('已登录 · ' + accounts.length + ' 个账号 · ' + modelText) : '未登录'}
                                   </Text>
+                                  {restingCount > 0 ? (
+                                    <Button label={restingCount + ' 个休息中'} size="sm" variant="ghost" onClick={() => void openProviderDetail(p.id, { resting: true })} />
+                                  ) : null}
                                 </HStack>
                               </VStack>
                               <HStack gap={2} wrap="wrap" vAlign="center" className="cuckoo-plugin-actions">
                                 <Button label="详情" variant="ghost" size="sm" onClick={() => void openProviderDetail(p.id)} />
-                                <Button label="添加账号" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => setChooser(p)} />
+                                {loggedIn && !pModels ? (
+                                  <Button label="选择模型" variant="primary" size="sm" onClick={() => selectModels(p)} />
+                                ) : null}
+                                <Button label="添加账号" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} onClick={() => loggedIn ? setChooser(p) : connectProvider(p)} />
                               </HStack>
                             </HStack>
                           </VStack>
@@ -1751,7 +1853,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           <Button label="详情" variant="ghost" size="sm" onClick={(ev: any) => { ev.stopPropagation(); void openDetail(item.package); }} />
                           {isInstalled
                             ? <Button label="已安装" variant="secondary" size="sm" onClick={(ev: any) => { ev.stopPropagation(); onNavigate('installed'); }} />
-                            : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + (item.installSpec || item.package)} onClick={(ev: any) => { ev.stopPropagation(); void installSpec(item.installSpec || item.package); }} />}
+                            : <Button label="安装" variant="secondary" size="sm" icon={<Icon icon={PlusIcon} size="sm" />} isLoading={busy === 'install:' + (item.installSpec || item.package)} onClick={(ev: any) => { ev.stopPropagation(); void installSpec(item.installSpec || item.package, item.package); }} />}
                         </HStack>
                       </VStack>
                     </Card>
@@ -1773,57 +1875,17 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         </Section>
       ) : null}
 
-      {onboarding && onboarding.stage === 'pick-provider' ? (
+      {onboarding ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setOnboarding(null); }} purpose="form" width={620}>
-          <DialogHeader
-            title={'选择账号类型'}
-            subtitle={'插件 ' + (displayNameOf(onboarding.plugin) || onboarding.plugin) + ' 提供多种账号，选一种来登录。'}
-            onOpenChange={() => setOnboarding(null)}
-          />
+          <DialogHeader title="选择要接入的服务" subtitle={displayNameOf(onboarding.plugin)} onOpenChange={() => setOnboarding(null)} />
           <VStack gap={3}>
-            <Text type="supporting" color="secondary">选好之后会引导你登录，登录成功自动打开该账号的详情页。</Text>
             <VStack gap={2} className="cuckoo-choice-list">
-              {(onboarding.providers || []).map((p: any) => (
-                <Button
-                  key={p.id}
-                  label={providerLabel(p) + (providerLabel(p) !== p.id ? '（' + p.id + '）' : '') + ' · ' + (p.methods || []).length + ' 种登录方式'}
-                  variant="secondary"
-                  onClick={() => {
-                    const methods = p.methods || [];
-                    if (methods.length > 1) { setOnboarding({ ...onboarding, stage: 'pick-method', providerId: p.id, providerName: providerLabel(p), methods }); return; }
-                    if (methods.length === 1) { setOnboarding({ ...onboarding, stage: 'login', providerId: p.id, providerName: providerLabel(p) }); void startLogin({ id: p.id, name: providerLabel(p) }, methods[0]); return; }
-                    setOnboarding(null);
-                  }}
-                />
+              {onboarding.providers.map(p => (
+                <Button key={p.id} label={providerLabel(p) + (providerLabel(p) !== p.id ? '（' + p.id + '）' : '')}
+                  variant="secondary" onClick={() => connectProvider(p)} />
               ))}
             </VStack>
             <HStack gap={2} className="cuckoo-dialog-actions">
-              <Button label="稍后再说" variant="ghost" onClick={() => setOnboarding(null)} />
-            </HStack>
-          </VStack>
-        </Dialog>
-      ) : null}
-
-      {onboarding && onboarding.stage === 'pick-method' ? (
-        <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setOnboarding(null); }} purpose="form" width={620}>
-          <DialogHeader
-            title={'用哪种方式登录 ' + (onboarding.providerName || onboarding.providerId) + '？'}
-            subtitle="选一种登录方式，接下来按插件的流程完成登录。"
-            onOpenChange={() => setOnboarding(null)}
-          />
-          <VStack gap={3}>
-            <VStack gap={2} className="cuckoo-choice-list">
-              {(onboarding.methods || []).map((m: any) => (
-                <Button
-                  key={m.index}
-                  label={methodLabel(m) + '（' + methodKind(m) + '）'}
-                  variant="secondary"
-                  onClick={() => { void startLogin({ id: onboarding.providerId, name: onboarding.providerName }, m); }}
-                />
-              ))}
-            </VStack>
-            <HStack gap={2} className="cuckoo-dialog-actions">
-              <Button label="返回" variant="ghost" onClick={() => setOnboarding((o: any) => o ? { ...o, stage: 'pick-provider' } : o)} />
               <Button label="稍后再说" variant="ghost" onClick={() => setOnboarding(null)} />
             </HStack>
           </VStack>
@@ -1834,19 +1896,24 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setChooser(null); }} purpose="form" width={620}>
           <DialogHeader
             title={'用哪种方式登录 ' + providerLabel(chooser) + '？'}
-            subtitle="由插件登录并发出请求，dsh-cuckoo 只负责把账号交给 DSH 的模型路由。"
+            subtitle="选择你常用的登录方式。"
             onOpenChange={() => setChooser(null)}
           />
           <VStack gap={3}>
             <VStack gap={2} className="cuckoo-choice-list">
-              {(chooser.methods || []).map((m: any) => (
+              {loginMethods(chooser).map((m: any) => (
                 <Button
                   key={m.index}
                   label={methodLabel(m) + '（' + methodKind(m) + '）'}
                   variant="secondary"
-                  onClick={() => { const p = chooser; setChooser(null); void startLogin(p, m); }}
+                  onClick={() => { setChooser(null); void startLogin(chooser, m); }}
                 />
               ))}
+              {chooser.importable ? <Button label="用服务商文件导入账号" variant="secondary"
+                onClick={() => { setChooser(null); openPluginImport(chooser); }} /> : null}
+              {!chooser.importable && !loginMethods(chooser).length ? (
+                <Text color="secondary">该服务未提供可用的登录方式。请在已安装页面导入已有账号，或查看插件说明。</Text>
+              ) : null}
             </VStack>
             <HStack gap={2} className="cuckoo-dialog-actions">
               <Button label="取消" variant="ghost" onClick={() => setChooser(null)} />
@@ -1901,11 +1968,14 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const catalog: any[] = detailModelCatalog(prov);
         const selectedModels: string[] = Array.isArray(prov.selectedModels) ? prov.selectedModels : [];
         const selectedSet = new Set(selectedModels);
-        // 模型筛选与测试统计统一走纯逻辑 filterModels（见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md）：
-        // 全选/全不选/测试模型作用于完整目录，筛选只影响展示。
+        // 搜索后批量勾选只改屏幕上的结果，保留其他已选模型。测试仍按完整的启用清单执行。
+        const modelTests = testsByProvider.get(pd.id) || {};
         const fm = filterModels(catalog, modelQuery, selectedSet, modelTests);
         const shownModels = fm.shown;
-        const failedTested = fm.failedSelected;
+        const filtering = !!modelQuery.trim();
+        const visibleIds = new Set<string>(shownModels.map((m: any) => m.id));
+        const enabledIds = catalog.filter((m: any) => selectedSet.has(m.id)).map((m: any) => m.id);
+        const failedTested = fm.failedSelected.filter(id => visibleIds.has(id));
         const testingAny = fm.testingAny;
         const summary = detailTabSummary(prov, catalog, selectedSet);
         const tabs = DETAIL_TABS.filter((t) => t !== 'advanced' || summary.hasAdvanced);
@@ -1924,6 +1994,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now, quotaLimit);
         // 当前仍在休息的账号（按页面展示顺序）；一键测试只探测这些账号，入口也只在有休息账号时出现。
         const restingKeys = restingAccountKeys(orderedAccounts, status && status.rests && status.rests[pd.id], now);
+        // 筛选只取当前路由顺序的子集，不改变策略或后台选号。轮询解除休息后仍给用户返回全部的入口。
+        const restingSet = new Set(restingKeys);
+        const visibleAccounts = onlyResting ? orderedAccounts.filter(a => restingSet.has(a.key)) : orderedAccounts;
         const accountLabelOf = (key: string) => {
           const a = pdAccounts.find((x: any) => x.key === key);
           return (a && (a.label || a.key)) || key;
@@ -2052,9 +2125,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         </HStack>
                       )}
                       {pdAccounts.length > 1 && prov.routing === 'quota' && quotaLimitNoteShown ? (
-                        <Text type="supporting" color={quotaLimitNoteShown.tone === 'error' ? 'error' : 'secondary'} role="status" className="cuckoo-quota-limit-note">
-                          {quotaLimitNoteShown.text}
-                        </Text>
+                        <HStack gap={1} vAlign="center" role="status" className="cuckoo-quota-limit-note">
+                          {quotaLimitNoteShown.tone === 'error' ? <StatusDot variant="error" label="保存失败" /> : null}
+                          <Text type="supporting" color="secondary">{quotaLimitNoteShown.text}</Text>
+                        </HStack>
                       ) : null}
                       {prov.checkin && (
                         <Switch
@@ -2101,7 +2175,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       )}
                       {prov.importable && (
                         <Button
-                          label="从文件导入账号"
+                          label="用服务商文件导入账号"
                           variant="secondary"
                           size="sm"
                           icon={<Icon icon={DocumentArrowUpIcon} size="sm" />}
@@ -2181,9 +2255,18 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 {pdAccounts.length === 0 && !pd.loading ? (
                   <EmptyState isCompact title="还没有账号" description="点击「添加账号」选择登录方式。" />
                 ) : null}
-                {pdAccounts.length > 0 ? (
+                {pdAccounts.length > 0 && (onlyResting || restingKeys.length > 0) ? (
+                  <HStack gap={2} vAlign="center" wrap="wrap">
+                    <SegmentedControl label="显示账号" size="sm" value={onlyResting ? 'rest' : 'all'} onChange={(value: string) => setOnlyResting(value === 'rest')}>
+                      <SegmentedControlItem value="all" label={'全部 ' + pdAccounts.length} />
+                      <SegmentedControlItem value="rest" label={'休息中 ' + restingKeys.length} />
+                    </SegmentedControl>
+                    {onlyResting && !restingKeys.length ? <Text color="secondary">当前没有休息中的账号。</Text> : null}
+                  </HStack>
+                ) : null}
+                {visibleAccounts.length > 0 ? (
                   <List density="compact" hasDividers edge="flush" className="cuckoo-detail-accounts">
-                    {orderedAccounts.map((a: any, index: number) => {
+                    {visibleAccounts.map((a: any, index: number) => {
                       const expanded = isExpanded(a);
                       const panelId = 'cuckoo-detail-usage-' + index;
                       const ua = usageByAccount[a.key] || null;
@@ -2316,7 +2399,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                               {checkinNote && checkinNote.account === a.key ? <Text type="supporting" color="secondary">{checkinNote.text}</Text> : null}
                               {actionNote[a.key] ? (
                                 <HStack gap={2} vAlign="center" wrap="wrap">
-                                  <Text type="supporting" color={actionNote[a.key].tone === 'error' ? 'error' : 'secondary'}>{actionNote[a.key].text}</Text>
+                                  {actionNote[a.key].tone === 'error' ? <StatusDot variant="error" label="操作失败" /> : null}
+                                  <Text type="supporting" color="secondary">{actionNote[a.key].text}</Text>
                                   {actionNote[a.key].url ? <Link href={actionNote[a.key].url} isExternalLink>{actionNote[a.key].url}</Link> : null}
                                 </HStack>
                               ) : null}
@@ -2367,11 +2451,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       <Text weight="semibold">模型目录</Text>
                       <Badge label={catalog.length} />
                       <Text type="supporting" color="secondary">{'已启用 ' + summary.modelsEnabled + ' 个'}</Text>
-                      <Button label="全选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, catalog.map((m: any) => m.id))} />
-                      <Button label="全不选" variant="ghost" size="sm" onClick={() => void setModels(pd.id, [])} />
+                      <Button label={filtering ? '选中结果 ' + visibleIds.size + ' 项' : '全选'} variant="ghost" size="sm" isDisabled={!visibleIds.size}
+                        onClick={() => void setModels(pd.id, [...new Set([...selectedSet, ...visibleIds])])} />
+                      <Button label={filtering ? '取消结果 ' + visibleIds.size + ' 项' : '全不选'} variant="ghost" size="sm" isDisabled={!visibleIds.size}
+                        onClick={() => void setModels(pd.id, filtering ? selectedModels.filter(id => !visibleIds.has(id)) : [])} />
                       {failedTested.length > 0 ? (
                         <Button
-                          label={'只选可用（取消 ' + failedTested.length + ' 个）'}
+                          label={'取消勾选测试失败的 ' + failedTested.length + ' 个'}
                           variant="ghost"
                           size="sm"
                           onClick={() => void setModels(pd.id, selectOnlyUsable(selectedSet, failedTested))}
@@ -2388,12 +2474,13 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         onClick={refreshAll}
                       />
                       <Button
-                        label="测试模型"
+                        label={'测试已启用的 ' + enabledIds.length + ' 个'}
+                        isDisabled={!enabledIds.length}
                         variant="secondary"
                         size="sm"
                         icon={<Icon icon={BeakerIcon} size="sm" />}
                         isLoading={testingAny}
-                        onClick={() => void runModelTest(pd.id, catalog.filter((m: any) => selectedSet.has(m.id)).map((m: any) => m.id))}
+                        onClick={() => void runModelTest(pd.id, enabledIds)}
                       />
                     </HStack>
                   </HStack>
@@ -2406,9 +2493,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                     startIcon={<Icon icon={MagnifyingGlassIcon} size="sm" />}
                     onChange={(value: string) => setModelQuery(value)}
                   />
-                  {modelQuery.trim() ? (
-                    <Text type="supporting" color="secondary">{'找到 ' + shownModels.length + ' 个模型 · 全选和全不选作用于完整目录'}</Text>
-                  ) : null}
+                  <Text type="supporting" color="secondary">
+                    {(filtering ? '结果外已启用 ' + enabledIds.filter(id => !visibleIds.has(id)).length + ' 个，批量测试也会包含它们。' : '') + '测试会发送真实请求，可能消耗额度。'}
+                  </Text>
                   {/* filtersModels 选项打开时，插件的模型列表可能只列出部分模型（magpie 约定），提示用户 */}
                   {activeModelFilters(prov).length > 0 ? (
                     <Text type="supporting" color="secondary">{'只列出部分模型：插件选项「' + activeModelFilters(prov).join('」「') + '」已打开，关闭它会列出全部模型。'}</Text>
@@ -2894,21 +2981,25 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
       {pluginImport ? (
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open && !pluginImport.busy) setPluginImport(null); }} purpose="form" width={660}>
-          <DialogHeader title={'从文件导入账号 · ' + pluginImport.label} subtitle="由插件 auth.import 校验并保存" onOpenChange={() => { if (!pluginImport.busy) setPluginImport(null); }} />
+          <DialogHeader title={'用服务商文件导入账号 · ' + pluginImport.label} subtitle="由服务商插件校验并保存，重复账号的登录凭据可能会被更新。" onOpenChange={() => { if (!pluginImport.busy) setPluginImport(null); }} />
           <VStack gap={3}>
             {/* 选文件提示来自插件 auth.importFrom / importFroms */}
             {pluginImport.importFrom ? <Text type="supporting" color="secondary">{pluginImport.importFrom}</Text> : null}
             <FileInput
               label="选择文件"
+              value={pluginImport.file || null}
+              isDisabled={pluginImport.busy}
               accept=".json,.txt,.info,application/json,text/plain"
               onChange={async (files: File | File[] | null) => {
                 const file = Array.isArray(files) ? files[0] : files;
+                // 清除或换文件时立即清空旧凭据。读完前切换文件、粘贴或关闭后，旧读取结果不得回填。
+                setPluginImport((prev: any) => prev && { ...prev, file, text: '', error: '', results: null });
                 if (!file) return;
-                try { const text = await file.text(); setPluginImport((prev: any) => (prev ? { ...prev, text, error: '', results: null } : prev)); }
-                catch (e) { setPluginImport((prev: any) => (prev ? { ...prev, error: '读取文件失败：' + message(e) } : prev)); }
+                try { const text = await file.text(); setPluginImport((prev: any) => prev?.file === file ? { ...prev, text } : prev); }
+                catch (e) { setPluginImport((prev: any) => prev?.file === file ? { ...prev, error: '读取文件失败：' + message(e) } : prev); }
               }}
             />
-            <TextArea label="或粘贴文件内容" value={pluginImport.text} placeholder="把插件要求的导出内容粘贴到这里" rows={6} onChange={(value: string) => setPluginImport((prev: any) => (prev ? { ...prev, text: value, error: '', results: null } : prev))} />
+            <TextArea label="或粘贴文件内容" value={pluginImport.text} isDisabled={pluginImport.busy} placeholder="把插件要求的导出内容粘贴到这里" rows={6} onChange={(value: string) => setPluginImport((prev: any) => (prev ? { ...prev, file: null, text: value, error: '', results: null } : prev))} />
             {pluginImport.error ? <Banner status="error" title="导入没有完成" description={pluginImport.error} /> : null}
             {pluginImport.results ? (
               <VStack gap={1}>
@@ -2920,7 +3011,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 {(pluginImport.results.results || []).map((x: any, i: number) => (
                   <HStack key={i} gap={2} vAlign="center" wrap="wrap">
                     <Text weight="semibold">{x.user || x.account || ('第 ' + (i + 1) + ' 条')}</Text>
-                    <Text type="supporting" color={x.status === 'failed' ? 'error' : 'secondary'}>{x.status === 'added' ? '新增' : x.status === 'updated' ? '更新' : ('失败：' + (x.error || '未知原因'))}</Text>
+                    {x.status === 'failed' ? <StatusDot variant="error" label="导入失败" /> : null}
+                    <Text type="supporting" color="secondary">{x.status === 'added' ? '新增' : x.status === 'updated' ? '更新' : ('失败：' + (x.error || '未知原因'))}</Text>
                   </HStack>
                 ))}
               </VStack>
@@ -2955,7 +3047,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               </>
             ) : (
               <Text>{confirm.kind === 'uninstall'
-              ? '会移除插件文件以及它的 provider、账号和模型路由；需要重新安装才能恢复。'
+              ? '卸载后，该插件的所有服务和模型入口都会消失。卸载不会清除本地登录凭据，如需清除请先移除账号。'
               : '这个账号的登录凭据会被删除，对应的模型路由也会释放。'}</Text>
             )}
             <HStack gap={2} className="cuckoo-dialog-actions">
@@ -2989,7 +3081,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeLogin(); }} purpose="form" width={620}>
           <DialogHeader
             title={'登录 ' + login.providerName + (login.label ? ' · ' + methodLabel({ label: login.label, type: login.type }) : '')}
-            subtitle={login.stage === 'done' ? '登录成功' : login.stage === 'refreshing' ? '登录成功 · 正在同步账号' : '按插件的登录流程完成'}
+            subtitle={login.stage === 'refreshing' ? '登录成功 · 正在同步账号' : '按插件的登录流程完成'}
             onOpenChange={() => closeLogin()}
           />
           <VStack gap={4}>
@@ -3019,7 +3111,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               <VStack gap={3}>
                 <Text>请输入 API Key。</Text>
                 <HStack gap={2} vAlign="end" wrap="wrap">
-                  <TextInput label="API Key" value={login.keyValue} onChange={(value: string) => setLogin({ ...login, keyValue: value })} />
+                  <TextInput type="password" label="API Key" value={login.keyValue} onChange={(value: string) => setLogin({ ...login, keyValue: value })} />
                   <Button label="提交" variant="primary" isDisabled={login.keyValue === ''} onClick={() => void submitApiKey(login, login.keyValue)} />
                 </HStack>
               </VStack>
@@ -3067,29 +3159,14 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 </HStack>
               </VStack>
             ) : null}
-            {login.stage === 'done' ? (
-              <VStack gap={2}>
-                <HStack gap={1} vAlign="center">
-                  <StatusDot variant="success" label="登录成功" />
-                  <Text>{'登录成功，账号 ' + (login.account || '') + ' 已保存。'}</Text>
-                </HStack>
-                <HStack gap={2} vAlign="center" className="cuckoo-sync-hint" role="status" aria-live="polite">
-                  <Spinner size="md" aria-label="正在打开账号详情" />
-                  <Text type="body" weight="medium">正在打开账号详情…</Text>
-                </HStack>
-              </VStack>
-            ) : null}
             {login.stage === 'error' ? (
               <VStack gap={2}>
                 <Banner status="error" title="登录没有完成" description={login.error || '登录失败'} />
-                {login.retry ? <Button label="重试" variant="secondary" size="sm" onClick={retryLogin} /> : null}
+                {login.retry ? <Button label={login.retry === 'key' && login.keyValue ? '修改密钥' : '重试'} variant="secondary" size="sm" onClick={retryLogin} /> : null}
               </VStack>
             ) : null}
             <HStack gap={2} className="cuckoo-dialog-actions">
-              <Button label={login.stage === 'done' ? '完成' : '取消'} variant="ghost" onClick={() => {
-                if (login.stage === 'done') { stopPolling(); setLogin(null); void openProviderDetail(login.provider); return; }
-                closeLogin();
-              }} />
+              <Button label={login.stage === 'refreshing' ? '关闭' : login.stage === 'waiting' ? '停止等待' : '取消'} variant="ghost" onClick={closeLogin} />
             </HStack>
           </VStack>
         </Dialog>

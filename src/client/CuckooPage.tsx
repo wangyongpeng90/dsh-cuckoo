@@ -52,7 +52,7 @@ import {
   SparklesIcon as SparklesSolid,
 } from '@heroicons/react/24/solid';
 import { PELICAN_HTML } from './pelicanAssets';
-import MagpieView from './MagpieView';
+import MagpieView, { type MagpieSub } from './MagpieView';
 import { BrandMark, PageHeader, ProviderMark, SectionHead, UpdateDot } from './ui';
 import type { SvgIcon } from './ui';
 import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
@@ -193,7 +193,8 @@ function tunnelLabel(tunnel: string) {
 
 export default function CuckooPage() {
   const [view, setView] = useState<ViewId>('magpie');
-  const [magpieSub, setMagpieSub] = useState<'installed' | 'market'>('market');
+  // 首次进入只在拿到本地安装记录后决定落点，显式导航优先。见 261231-o3uhog。
+  const [magpieSub, setMagpieSub] = useState<MagpieSub>('auto');
   const [magpieOpen, setMagpieOpen] = useState(true);
   const [capyOpen, setCapyOpen] = useState(true);
   const [magpieInstalled, setMagpieInstalled] = useState(0);
@@ -418,6 +419,11 @@ export default function CuckooPage() {
                 isSelected={view === 'magpie' && !magpieOpen}
                 collapsible={{ isCollapsed: !magpieOpen, onCollapsedChange: (collapsed: boolean) => setMagpieOpen(!collapsed) }}
               >
+                <SideNavItem
+                  label="模型接入"
+                  isSelected={view === 'magpie' && magpieSub === 'connect'}
+                  onClick={() => { setView('magpie'); setMagpieSub('connect'); }}
+                />
                 <SideNavItem
                   label="已安装"
                   isSelected={view === 'magpie' && magpieSub === 'installed'}

@@ -79,3 +79,4 @@
 | 261229-o6npsf | 额度优先（quota）路由可配置「额度使用上限」（默认 80%） | active | feat/261229-o6npsf-magpie-quota-usage-limit |
 | 261229-uo5425 | 账号详情显示每个账号是否正在使用中以及正在使用的对话/请求数 | active | feat/261229-uo5425-magpie-account-active-count |
 | 261230-ixnzz1 | 服务商详情未选择模型时阻止关闭并提示切到模型页签 | active | feat/261230-ixnzz1-magpie-detail-model-required |
+| 261231-3h8mfg | 状态栏 Magpie 额度详情卡片视觉改版（对齐账号页用量区风格） | active | feat/261231-3h8mfg-magpie-badge-detail-restyle |

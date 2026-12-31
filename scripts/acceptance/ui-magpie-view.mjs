@@ -453,13 +453,15 @@ const reopenedInfo = await probeAllInfo();
 check('取消后重新打开详情：不残留进度与汇总，无休息账号时不显示「一键测试休息账号」', reopenedInfo && reopenedInfo.progress === '' && reopenedInfo.hasBatchBtn === false && reopenedInfo.rows.every((r) => !r.hasRest && r.note === ''), JSON.stringify(reopenedInfo));
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);
-// 见 261231-njdbzx：服务商详情弹窗未选择模型时不再阻止关闭，而是关闭后在页面顶部 Banner 提醒「还没有选择模型」，
-// 并带「去选择模型」按钮（重新打开详情并落到「模型」页签）。Escape / 标题栏 X 同样可关闭并提醒；
-// 选到模型后关闭不再提醒；「添加账号」不再被拦截；模型设置子弹窗的 Escape 只关闭它自己。
+// 见 261231-m3zt8l（调整自 261231-njdbzx）：服务商详情弹窗未选择模型时，关闭前先弹提醒弹窗（不再关闭后在页面顶部显示 Banner）。
+// 弹窗有「去选择模型」（关闭提醒、详情保持打开并切到「模型」页签）与「暂不设置」（关闭提醒并真正关闭详情）两个按钮；
+// 底部「关闭」/ 标题栏 X / 详情内 Escape 未选模型时都先弹提醒；提醒弹窗 Escape / 点遮罩视为取消、只关提醒、留在详情；
+// 选到模型后关闭不再提醒；「添加账号」保持不提醒直接进入登录方式选择框；模型设置子弹窗的 Escape 只关闭它自己。
 const closeNoticeInfo = () => ev(`(() => {
   const alerts = [...document.querySelectorAll('[role=alertdialog]')];
   const details = [...document.querySelectorAll('dialog.astryx-dialog')];
   const detail = details.find((d) => d.querySelector('#cuckoo-detail-panel-models')) || null;
+  const warn = alerts.find((a) => a.getAttribute('data-cuckoo-detail-model-warn') === '1') || null;
   const tabs = detail ? [...detail.querySelectorAll('[role=tab]')] : [];
   const selectedTab = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || null;
   const modelsPanel = detail ? detail.querySelector('#cuckoo-detail-panel-models') : null;
@@ -469,19 +471,23 @@ const closeNoticeInfo = () => ev(`(() => {
     status: b.getAttribute('data-status') || '',
     text: (b.innerText || '').replace(/\\s+/g, ' ').trim(),
   }));
-  const modelNotice = banners.find((b) => b.text.includes('还没有选择模型')) || null;
+  const warnButtons = warn ? [...warn.querySelectorAll('button')].map((b) => (b.innerText || '').trim()).filter(Boolean) : [];
   return {
     alertCount: alerts.length,
+    warnOpen: !!warn && warn.open === true && warn.getBoundingClientRect().height > 0,
+    warnText: warn ? (warn.innerText || '').replace(/\\s+/g, ' ').trim() : '',
+    warnButtons,
     detailOpen: !!detail,
+    detailVisible: !!detail && detail.open === true && detail.getBoundingClientRect().height > 0,
     detailCount: details.length,
     selectedTab: selectedTab ? (selectedTab.innerText || '').replace(/\\s+/g, ' ').trim() : '',
     modelsHidden: modelsPanel ? modelsPanel.hasAttribute('hidden') : null,
     modelsVisible: !!modelsPane && !modelsPane.hasAttribute('hidden') && modelsPane.getBoundingClientRect().height > 0,
+    modelsScrollTop: modelsPane ? modelsPane.scrollTop : null,
     toolbarVisible: !!toolbar && toolbar.getBoundingClientRect().height > 0,
     toolbarText: toolbar ? toolbar.innerText.replace(/\\s+/g, ' ').trim().slice(0, 120) : '',
     bannerCount: banners.length,
-    modelNotice,
-    modelNoticeCount: banners.filter((b) => b.text.includes('还没有选择模型')).length,
+    modelNoticeCount: banners.filter((b) => b.text.includes('还没有选择模型') || b.text.includes('已关闭：')).length,
     noticeHasGoBtn: [...document.querySelectorAll('.astryx-banner button')].some((b) => (b.innerText || '').trim() === '去选择模型'),
     chooserOpen: !!document.querySelector('.cuckoo-choice-list'),
   };
@@ -498,39 +504,54 @@ const refreshStatusForNotice = async () => {
   await ev('(() => { const b = [...document.querySelectorAll("button")].find((e) => (e.getAttribute("aria-label") || "").includes("刷新") || (e.innerText || "").trim() === "刷新"); if (b) b.click(); })()');
   await sleep(700);
 };
-const clickBannerGo = () => ev('(() => { const b = [...document.querySelectorAll(".astryx-banner button")].find((e) => (e.innerText || "").trim() === "去选择模型"); if (!b) return false; b.click(); return true; })()');
-const clickBannerDismiss = () => ev('(() => { const b = [...document.querySelectorAll(".astryx-banner button")].find((e) => (e.getAttribute("aria-label") || "").includes("关闭提醒")); if (!b) return false; b.click(); return true; })()');
+const clickWarnButton = (label) => ev('(() => { const a = document.querySelector("[role=alertdialog]"); if (!a) return false; const b = [...a.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === ' + JSON.stringify(label) + '); if (!b) return false; b.click(); return true; })()');
+const clickWarnBackdrop = () => ev('(() => { const a = document.querySelector("[role=alertdialog]"); if (!a) return false; a.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true })); a.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true })); a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); return true; })()');
+const detailUsageReqs = () => log.filter((x) => x.path === '/cuckoo/magpie/usage').length;
 // 先把 mock provider 的模型清空（模拟用户默认一个都不选），再打开详情。
 providers[0].selectedModels = [];
 providers[0].accounts = providers[0].accounts.map((a) => ({ ...a, models: [] }));
 await openAcmeDetail();
 const noticeOpen = await closeNoticeInfo();
 check('未选模型打开详情：正常显示（无提示框、无提醒），默认在「账号」页签', noticeOpen.detailOpen === true && noticeOpen.alertCount === 0 && noticeOpen.modelNoticeCount === 0 && noticeOpen.selectedTab.startsWith('账号') && noticeOpen.modelsHidden === true, JSON.stringify(noticeOpen));
-// a) 点底部「关闭」→ 详情正常关闭，页面顶部出现「还没有选择模型」提醒（warning Banner + 「去选择模型」按钮）。
+// a) 点底部「关闭」→ 详情不关闭，弹出提醒弹窗（role=alertdialog），没有 #17 那种「已关闭：…」Banner。
 const noticeClose1 = await clickDetailClose();
 await sleep(500);
 const noticeAfterClose1 = await closeNoticeInfo();
-check('未选模型点「关闭」：详情正常关闭，页面顶部出现含「还没有选择模型」「DSH 模型菜单」的提醒与「去选择模型」按钮', noticeClose1 === true && noticeAfterClose1.detailOpen === false && noticeAfterClose1.detailCount === 0 && noticeAfterClose1.alertCount === 0 && noticeAfterClose1.modelNoticeCount === 1 && noticeAfterClose1.modelNotice.status === 'warning' && noticeAfterClose1.modelNotice.text.includes('已关闭：Acme AI 还没有选择模型') && noticeAfterClose1.modelNotice.text.includes('DSH 模型菜单') && noticeAfterClose1.modelNotice.text.includes('勾选至少一个模型') && noticeAfterClose1.noticeHasGoBtn === true, JSON.stringify(noticeAfterClose1));
-// b) 点提醒里的「去选择模型」→ 重新打开该 provider 详情并直接停在「模型」页签，提醒收起。
-const noticeGo = await clickBannerGo();
-await sleep(900);
+check('未选模型点「关闭」：详情保持打开，弹出含「还没有选择模型」「DSH 模型菜单」的提醒弹窗，不再出现已关闭 Banner', noticeClose1 === true && noticeAfterClose1.detailOpen === true && noticeAfterClose1.detailVisible === true && noticeAfterClose1.warnOpen === true && noticeAfterClose1.warnText.includes('还没有选择模型') && noticeAfterClose1.warnText.includes('DSH 模型菜单') && noticeAfterClose1.warnText.includes('至少勾选一个模型') && !noticeAfterClose1.warnText.includes('已关闭') && noticeAfterClose1.modelNoticeCount === 0 && noticeAfterClose1.noticeHasGoBtn === false, JSON.stringify(noticeAfterClose1));
+// b) 提醒弹窗有「去选择模型」和「暂不设置」两个按钮。
+check('提醒弹窗带「去选择模型」「暂不设置」两个按钮', noticeAfterClose1.warnButtons.includes('去选择模型') && noticeAfterClose1.warnButtons.includes('暂不设置') && noticeAfterClose1.warnButtons.length === 2, JSON.stringify(noticeAfterClose1.warnButtons));
+// c) 点「去选择模型」→ 提醒弹窗消失、详情仍打开且当前页签为「模型」，模型目录可见、从顶部展示，不重新请求详情用量。
+const usageBeforeGo = detailUsageReqs();
+const noticeGo = await clickWarnButton('去选择模型');
+await sleep(700);
 const noticeAfterGo = await closeNoticeInfo();
-check('点提醒里的「去选择模型」：重新打开详情并停在「模型」页签（模型目录可见），提醒收起', noticeGo === true && noticeAfterGo.detailOpen === true && noticeAfterGo.selectedTab.startsWith('模型') && noticeAfterGo.modelsHidden === false && noticeAfterGo.modelsVisible === true && noticeAfterGo.toolbarVisible === true && noticeAfterGo.toolbarText.includes('模型目录') && noticeAfterGo.modelNoticeCount === 0 && noticeAfterGo.alertCount === 0, JSON.stringify(noticeAfterGo));
-// 详情内按 Escape（未选模型）→ 正常关闭并再次提醒（同一条提醒刷新）。
+check('提醒弹窗点「去选择模型」：提醒消失、详情保持打开并切到「模型」页签（模型目录可见、从顶部展示），不重新请求详情', noticeGo === true && noticeAfterGo.warnOpen === false && noticeAfterGo.alertCount === 0 && noticeAfterGo.detailOpen === true && noticeAfterGo.detailVisible === true && noticeAfterGo.selectedTab.startsWith('模型') && noticeAfterGo.modelsHidden === false && noticeAfterGo.modelsVisible === true && noticeAfterGo.modelsScrollTop === 0 && noticeAfterGo.toolbarVisible === true && noticeAfterGo.toolbarText.includes('模型目录') && detailUsageReqs() === usageBeforeGo && noticeAfterGo.modelNoticeCount === 0, JSON.stringify({ after: noticeAfterGo, usageBeforeGo, usageAfter: detailUsageReqs() }));
+// 仍在模型页且未选模型时再点「关闭」→ 再次弹出提醒（详情不关闭）。
+const noticeCloseAgain = await clickDetailClose();
+await sleep(450);
+const noticeAgain = await closeNoticeInfo();
+check('仍未选模型时再次点「关闭」：再次弹出提醒弹窗，详情保持打开', noticeCloseAgain === true && noticeAgain.detailOpen === true && noticeAgain.warnOpen === true && noticeAgain.warnText.includes('还没有选择模型') && noticeAgain.selectedTab.startsWith('模型'), JSON.stringify(noticeAgain));
+// 提醒弹窗按 Escape → 只关提醒、详情仍在（不关闭详情）；随后在详情内按 Escape（未选模型）→ 弹出提醒、详情不关闭。
 await pressEscape();
-await sleep(500);
+await sleep(450);
+const noticeWarnEsc = await closeNoticeInfo();
+check('提醒弹窗按 Escape：只关闭提醒弹窗（视为取消、留在详情），详情保持打开且仍在「模型」页签', noticeWarnEsc.warnOpen === false && noticeWarnEsc.alertCount === 0 && noticeWarnEsc.detailOpen === true && noticeWarnEsc.detailVisible === true && noticeWarnEsc.selectedTab.startsWith('模型') && noticeWarnEsc.modelsVisible === true && noticeWarnEsc.modelNoticeCount === 0, JSON.stringify(noticeWarnEsc));
+await pressEscape();
+await sleep(450);
 const noticeAfterEsc = await closeNoticeInfo();
-check('未选模型在详情内按 Escape：详情正常关闭，再次出现「还没有选择模型」提醒', noticeAfterEsc.detailOpen === false && noticeAfterEsc.detailCount === 0 && noticeAfterEsc.modelNoticeCount === 1 && noticeAfterEsc.modelNotice.text.includes('还没有选择模型') && noticeAfterEsc.alertCount === 0, JSON.stringify(noticeAfterEsc));
-// c) 标题栏 X（未选模型）→ 正常关闭并提醒。
-await openAcmeDetail();
-const noticeXOpen = await closeNoticeInfo();
+check('未选模型在详情内按 Escape：详情不关闭，弹出提醒弹窗', noticeAfterEsc.detailOpen === true && noticeAfterEsc.detailVisible === true && noticeAfterEsc.warnOpen === true && noticeAfterEsc.warnText.includes('还没有选择模型') && noticeAfterEsc.modelNoticeCount === 0, JSON.stringify(noticeAfterEsc));
+// 提醒弹窗点遮罩（点它自己）→ 只关提醒、留在详情；提醒弹窗不误关详情。
+const warnBackdropClick = await clickWarnBackdrop();
+await sleep(450);
+const noticeWarnBackdrop = await closeNoticeInfo();
+check('提醒弹窗点遮罩：只关闭提醒弹窗（视为取消、留在详情），详情保持打开', warnBackdropClick === true && noticeWarnBackdrop.warnOpen === false && noticeWarnBackdrop.alertCount === 0 && noticeWarnBackdrop.detailOpen === true && noticeWarnBackdrop.detailVisible === true, JSON.stringify(noticeWarnBackdrop));
+// 标题栏 X（未选模型）→ 同样只弹提醒、详情不关闭；随后点「去选择模型」回到模型页。
 const noticeHeaderX = await clickDetailHeaderX();
 await sleep(500);
 const noticeAfterX = await closeNoticeInfo();
-check('未选模型打开详情后点标题栏关闭（X）：详情正常关闭并出现「还没有选择模型」提醒', noticeXOpen.detailOpen === true && noticeXOpen.modelNoticeCount === 0 && noticeHeaderX === true && noticeAfterX.detailOpen === false && noticeAfterX.detailCount === 0 && noticeAfterX.modelNoticeCount === 1 && noticeAfterX.modelNotice.text.includes('还没有选择模型') && noticeAfterX.alertCount === 0, JSON.stringify({ open: noticeXOpen, closed: noticeAfterX }));
-// 点提醒里的「去选择模型」回到模型页，再验证「重新获取模型」后仍未选模型时关闭仍正常关闭并提醒。
-await clickBannerGo();
-await sleep(900);
+check('未选模型点标题栏关闭（X）：不关闭详情，弹出提醒弹窗', noticeHeaderX === true && noticeAfterX.detailOpen === true && noticeAfterX.detailVisible === true && noticeAfterX.warnOpen === true && noticeAfterX.warnText.includes('还没有选择模型') && noticeAfterX.modelNoticeCount === 0, JSON.stringify(noticeAfterX));
+await clickWarnButton('去选择模型');
+await sleep(500);
 const noticeBeforeRefresh = await closeNoticeInfo();
 const refreshModelsClick = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const b = pane && [...pane.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "重新获取模型"); if (!b) return false; b.click(); return true; })()');
 await sleep(900);
@@ -539,39 +560,39 @@ const noticeCloseAfterRefresh = await clickDetailClose();
 await sleep(500);
 const noticeAfterRefreshClose = await closeNoticeInfo();
 const noticeRefreshReqs = log.filter((x) => x.path === '/cuckoo/magpie/refresh');
-check('模型页「重新获取模型」后 selectedModels 仍为空：点「关闭」仍正常关闭并提醒', refreshModelsClick === true && noticeRefreshReqs.length === 1 && noticeBeforeRefresh.detailOpen === true && noticeBeforeRefresh.selectedTab.startsWith('模型') && noticeAfterRefresh.detailOpen === true && noticeAfterRefresh.modelsVisible === true && noticeCloseAfterRefresh === true && noticeAfterRefreshClose.detailOpen === false && noticeAfterRefreshClose.detailCount === 0 && noticeAfterRefreshClose.modelNoticeCount === 1 && noticeAfterRefreshClose.modelNotice.text.includes('还没有选择模型'), JSON.stringify({ refreshModelsClick, refreshReqs: noticeRefreshReqs.length, before: noticeBeforeRefresh, afterRefresh: noticeAfterRefresh, closed: noticeAfterRefreshClose }));
-// 提醒的关闭按钮可手动收起提醒（非阻塞）。
-const noticeDismissClick = await clickBannerDismiss();
-await sleep(400);
-const noticeAfterDismiss = await closeNoticeInfo();
-check('提醒可手动关闭：点提醒的关闭按钮后提醒消失，页面其余内容不受影响', noticeDismissClick === true && noticeAfterDismiss.modelNoticeCount === 0 && noticeAfterDismiss.detailOpen === false && noticeAfterDismiss.bannerCount >= 1, JSON.stringify(noticeAfterDismiss));
-// 重新打开详情并关闭以出现提醒，点「去选择模型」回到模型页，随后在模型页勾选一个模型 → POST /cuckoo/magpie/models {provider:'acme', ids:['acme-fast']}。
+check('模型页「重新获取模型」后 selectedModels 仍为空：点「关闭」仍只弹提醒、详情不关闭', refreshModelsClick === true && noticeRefreshReqs.length === 1 && noticeBeforeRefresh.detailOpen === true && noticeBeforeRefresh.selectedTab.startsWith('模型') && noticeAfterRefresh.detailOpen === true && noticeAfterRefresh.modelsVisible === true && noticeCloseAfterRefresh === true && noticeAfterRefreshClose.detailOpen === true && noticeAfterRefreshClose.detailVisible === true && noticeAfterRefreshClose.warnOpen === true && noticeAfterRefreshClose.warnText.includes('还没有选择模型') && noticeAfterRefreshClose.modelNoticeCount === 0, JSON.stringify({ refreshModelsClick, refreshReqs: noticeRefreshReqs.length, before: noticeBeforeRefresh, afterRefresh: noticeAfterRefresh, closed: noticeAfterRefreshClose }));
+// d) 点提醒弹窗「暂不设置」→ 提醒消失、详情真正关闭，不出现任何残留提醒/Banner。
+const noticeCancel = await clickWarnButton('暂不设置');
+await sleep(500);
+const noticeAfterCancel = await closeNoticeInfo();
+check('提醒弹窗点「暂不设置」：提醒消失、详情真正关闭，无残留提醒与 Banner', noticeCancel === true && noticeAfterCancel.warnOpen === false && noticeAfterCancel.alertCount === 0 && noticeAfterCancel.detailOpen === false && noticeAfterCancel.detailCount === 0 && noticeAfterCancel.modelNoticeCount === 0 && noticeAfterCancel.noticeHasGoBtn === false, JSON.stringify(noticeAfterCancel));
+// 重新打开详情并点「关闭」弹出提醒，点「去选择模型」回到模型页，随后在模型页勾选一个模型 → POST /cuckoo/magpie/models {provider:'acme', ids:['acme-fast']}。
 await openAcmeDetail();
 await clickDetailClose();
 await sleep(450);
 const noticeBeforeGoPick = await closeNoticeInfo();
-await clickBannerGo();
-await sleep(900);
+await clickWarnButton('去选择模型');
+await sleep(600);
 const noticeBeforePick = await closeNoticeInfo();
 const pickModel = () => ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const btn = pane && [...pane.querySelectorAll("button[aria-pressed]")].find((b) => (b.innerText || "").includes("Acme Fast")); if (!btn) return { clicked: false }; const before = btn.getAttribute("aria-pressed"); btn.click(); return { clicked: true, before }; })()');
 const pickResult = await pickModel();
 await sleep(700);
 const picked = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const btn = pane && [...pane.querySelectorAll("button[aria-pressed]")].find((b) => (b.innerText || "").includes("Acme Fast")); const tab = d && [...d.querySelectorAll("[role=tab]")].find((t) => (t.innerText || "").trim().startsWith("模型")); return { pressed: btn ? btn.getAttribute("aria-pressed") : null, tabText: tab ? (tab.innerText || "").replace(/\\s+/g, " ").trim() : "", detailOpen: !!d }; })()');
 const pickReqs = log.filter((x) => x.path === '/cuckoo/magpie/models');
-check('模型页勾选一个模型：POST /cuckoo/magpie/models {provider:\'acme\', ids:[\'acme-fast\']}，勾选态与页签计数更新', noticeBeforeGoPick.modelNoticeCount === 1 && noticeBeforePick.modelsVisible === true && noticeBeforePick.selectedTab.startsWith('模型') && pickResult.clicked === true && pickResult.before === 'false' && pickReqs.length === 1 && pickReqs[0].body && pickReqs[0].body.provider === 'acme' && Array.isArray(pickReqs[0].body.ids) && pickReqs[0].body.ids.join() === 'acme-fast' && picked.pressed === 'true' && picked.tabText.includes('1 / 1') && providers[0].selectedModels.join() === 'acme-fast', JSON.stringify({ before: noticeBeforePick, pick: pickResult, picked, reqs: pickReqs.map((x) => x.body) }));
-// d) 选了模型后点「关闭」→ 详情正常关闭，不出现未选模型提醒。
+check('模型页勾选一个模型：POST /cuckoo/magpie/models {provider:\'acme\', ids:[\'acme-fast\']}，勾选态与页签计数更新', noticeBeforeGoPick.warnOpen === true && noticeBeforePick.modelsVisible === true && noticeBeforePick.selectedTab.startsWith('模型') && pickResult.clicked === true && pickResult.before === 'false' && pickReqs.length === 1 && pickReqs[0].body && pickReqs[0].body.provider === 'acme' && Array.isArray(pickReqs[0].body.ids) && pickReqs[0].body.ids.join() === 'acme-fast' && picked.pressed === 'true' && picked.tabText.includes('1 / 1') && providers[0].selectedModels.join() === 'acme-fast', JSON.stringify({ before: noticeBeforePick, pick: pickResult, picked, reqs: pickReqs.map((x) => x.body) }));
+// e) 选了模型后点「关闭」→ 详情直接关闭，不出现提醒弹窗。
 const noticeClose3 = await clickDetailClose();
 await sleep(500);
 const noticeAfterClose3 = await closeNoticeInfo();
-check('选了模型后点「关闭」：详情正常关闭，不出现未选模型提醒', noticeClose3 === true && noticeAfterClose3.detailOpen === false && noticeAfterClose3.detailCount === 0 && noticeAfterClose3.modelNoticeCount === 0 && noticeAfterClose3.alertCount === 0, JSON.stringify(noticeAfterClose3));
-// e) 回归：已选模型的 provider 打开详情后点「关闭」直接关闭、不提醒。
+check('选了模型后点「关闭」：详情直接关闭，不出现未选模型提醒弹窗', noticeClose3 === true && noticeAfterClose3.detailOpen === false && noticeAfterClose3.detailCount === 0 && noticeAfterClose3.warnOpen === false && noticeAfterClose3.alertCount === 0 && noticeAfterClose3.modelNoticeCount === 0, JSON.stringify(noticeAfterClose3));
+// f) 回归：已选模型的 provider 打开详情后点「关闭」直接关闭、不提醒。
 await openAcmeDetail();
 const selectedOpen = await closeNoticeInfo();
 const noticeClose4 = await clickDetailClose();
 await sleep(450);
 const closedSelected = await closeNoticeInfo();
-check('已选模型的 provider：打开详情后点「关闭」直接关闭，不出现未选模型提醒', selectedOpen.detailOpen === true && selectedOpen.modelNoticeCount === 0 && noticeClose4 === true && closedSelected.detailCount === 0 && closedSelected.modelNoticeCount === 0 && closedSelected.alertCount === 0, JSON.stringify({ open: selectedOpen, closed: closedSelected }));
-// 模型设置子弹窗（嵌套 Dialog）：未选模型时按 Escape 只关闭子弹窗，不关闭详情、不触发关闭提醒。
+check('已选模型的 provider：打开详情后点「关闭」直接关闭，不出现未选模型提醒', selectedOpen.detailOpen === true && selectedOpen.warnOpen === false && noticeClose4 === true && closedSelected.detailCount === 0 && closedSelected.warnOpen === false && closedSelected.alertCount === 0 && closedSelected.modelNoticeCount === 0, JSON.stringify({ open: selectedOpen, closed: closedSelected }));
+// 模型设置子弹窗（嵌套 Dialog）：未选模型时按 Escape 只关闭子弹窗，不关闭详情、不弹出未选模型提醒。
 providers[0].selectedModels = [];
 providers[0].accounts = providers[0].accounts.map((a) => ({ ...a, models: [] }));
 await openAcmeDetail();
@@ -583,8 +604,21 @@ const settingsBeforeEsc = await ev('(() => ({ dialogs: document.querySelectorAll
 await pressEscape();
 await sleep(450);
 const settingsAfterEsc = await closeNoticeInfo();
-check('未选模型时打开「模型设置」子弹窗按 Escape：只关闭子弹窗，详情保持打开且不出现未选模型提醒', settingsOpened === true && settingsBeforeEsc.settingsOpen === true && settingsAfterEsc.modelNoticeCount === 0 && settingsAfterEsc.detailOpen === true && settingsAfterEsc.selectedTab.startsWith('模型'), JSON.stringify({ settingsOpened, before: settingsBeforeEsc, after: settingsAfterEsc }));
-// f) 「添加账号」不再被拦截：未选模型时也正常关闭详情并打开登录方式选择框，不出现关闭提醒。
+check('未选模型时打开「模型设置」子弹窗按 Escape：只关闭子弹窗，详情保持打开且不弹出未选模型提醒', settingsOpened === true && settingsBeforeEsc.settingsOpen === true && settingsAfterEsc.warnOpen === false && settingsAfterEsc.modelNoticeCount === 0 && settingsAfterEsc.detailOpen === true && settingsAfterEsc.selectedTab.startsWith('模型'), JSON.stringify({ settingsOpened, before: settingsBeforeEsc, after: settingsAfterEsc }));
+// 提醒弹窗打开时模型设置等其它行为不回归：先点「关闭」弹提醒，按 Escape 关掉提醒回到详情，再打开模型设置并用 Escape 只关它自己。
+await clickDetailClose();
+await sleep(450);
+const reopenWarn = await closeNoticeInfo();
+await pressEscape();
+await sleep(400);
+const afterReopenWarnEsc = await closeNoticeInfo();
+const settingsOpened2 = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const b = pane && [...pane.querySelectorAll("button")].find((e) => (e.getAttribute("aria-label") || "").startsWith("设置 ")); if (!b) return false; b.click(); return true; })()');
+await sleep(500);
+await pressEscape();
+await sleep(450);
+const settingsAfterEsc2 = await closeNoticeInfo();
+check('提醒弹窗打开后按 Escape 关掉提醒再打开「模型设置」：Escape 只关子弹窗，详情保持打开且不残留提醒', reopenWarn.warnOpen === true && afterReopenWarnEsc.warnOpen === false && afterReopenWarnEsc.detailOpen === true && settingsOpened2 === true && settingsAfterEsc2.warnOpen === false && settingsAfterEsc2.detailOpen === true && settingsAfterEsc2.selectedTab.startsWith('模型'), JSON.stringify({ reopenWarn: reopenWarn.warnOpen, afterReopenWarnEsc, settingsOpened2, settingsAfterEsc2 }));
+// g) 「添加账号」保持不提醒：未选模型时正常关闭详情并打开登录方式选择框，不出现未选模型提醒。
 await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const tab = d && [...d.querySelectorAll("[role=tab]")].find((t) => (t.innerText || "").trim().startsWith("账号")); if (tab) tab.click(); })()');
 await sleep(450);
 const addAccountClick = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "添加账号"); if (!b) return false; b.click(); return true; })()');
@@ -592,14 +626,14 @@ await sleep(500);
 const addAccountAfter = await closeNoticeInfo();
 const chooserOpen = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => (x.innerText || "").includes("用哪种方式登录 Acme AI")); return !!d && !!d.querySelector(".cuckoo-choice-list"); })()');
 // 关闭动画期间旧详情可能还在 DOM 里，断言看详情面板是否仍可见/可交互，而不是只看节点数。
-check('未选模型点「添加账号」：不再被拦截，详情关闭并打开登录方式选择框，不出现未选模型提醒', addAccountClick === true && addAccountAfter.detailOpen === false && addAccountAfter.chooserOpen === true && addAccountAfter.modelNoticeCount === 0 && addAccountAfter.alertCount === 0 && chooserOpen === true, JSON.stringify({ addAccountClick, after: addAccountAfter, chooserOpen }));
+check('未选模型点「添加账号」：直接关闭详情并打开登录方式选择框，不弹出未选模型提醒', addAccountClick === true && addAccountAfter.detailOpen === false && addAccountAfter.chooserOpen === true && addAccountAfter.warnOpen === false && addAccountAfter.alertCount === 0 && addAccountAfter.modelNoticeCount === 0 && chooserOpen === true, JSON.stringify({ addAccountClick, after: addAccountAfter, chooserOpen }));
 // 关掉选择框，恢复原状（已选 acme-fast、账号带模型）再关闭详情，继续原有验收用例。
 await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => (x.innerText || "").includes("用哪种方式登录 Acme AI")); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "取消"); if (b) b.click(); })()');
 await sleep(450);
 providers[0].selectedModels = ['acme-fast'];
 providers[0].accounts = providers[0].accounts.map((a) => ({ ...a, models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }));
 await refreshStatusForNotice();
-const guardReset = await ev('(() => ({ details: document.querySelectorAll("dialog.astryx-dialog").length, alerts: document.querySelectorAll("[role=alertdialog]").length, notices: [...document.querySelectorAll(".astryx-banner")].filter((b) => (b.innerText || "").includes("还没有选择模型")).length }))()');
+const guardReset = await ev('(() => ({ details: document.querySelectorAll("dialog.astryx-dialog").length, alerts: document.querySelectorAll("[role=alertdialog]").length, notices: [...document.querySelectorAll(".astryx-banner")].filter((b) => (b.innerText || "").includes("还没有选择模型") || (b.innerText || "").includes("已关闭：")).length }))()');
 if (guardReset.details !== 0 || guardReset.alerts !== 0 || guardReset.notices !== 0) { console.log('GUARD_RESET_WARN', JSON.stringify(guardReset)); }
 // 见 261229-uo5425：账号详情弹窗打开时每个账号行显示「使用中 · N / 空闲」，并在弹窗打开期间每 2 秒轮询 status 实时更新。
 // mock：先让 acme#b 有 2 个在途请求（inFlight 键为 provider|account），另一个账号空闲；随后改为 1 个并带最近活跃会话，验证数字与悬停说明跟随刷新；关闭弹窗后不再轮询。

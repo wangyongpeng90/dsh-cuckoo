@@ -82,3 +82,4 @@
 | 261231-njdbzx | 服务商详情未选择模型时允许关闭并提醒 | active | feat/261231-njdbzx-magpie-detail-model-warn-close |
 | 261231-4plvqy | Magpie 市场搜索并入 npm 搜索源（对齐 magpie 搜索结果） | active | feat/261231-4plvqy-magpie-market-npm-search |
 | 261231-3h8mfg | 状态栏 Magpie 额度详情卡片视觉改版（对齐账号页用量区风格） | active | feat/261231-3h8mfg-magpie-badge-detail-restyle |
+| 261231-m3zt8l | 服务商详情未选择模型时关闭前弹窗提醒（去选择模型 / 暂不设置） | active | feat/261231-m3zt8l-magpie-detail-model-warn-popup |

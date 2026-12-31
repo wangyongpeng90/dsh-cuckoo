@@ -83,7 +83,7 @@ export function PageHeader({
         <Text color="secondary">{description}</Text>
       </VStack>
       <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-page-head-actions">
-        <StatusPill variant={statusVariant} label={statusLabel} />
+        {statusLabel ? <StatusPill variant={statusVariant} label={statusLabel} /> : null}
         {onRefresh ? (
           <Button
             label="刷新"

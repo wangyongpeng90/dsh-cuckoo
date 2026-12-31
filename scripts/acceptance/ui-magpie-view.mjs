@@ -69,12 +69,70 @@ const importPreviewBase = { ok: true, preview: true, total: 1, selected: 1, impo
 const importPreviewLargeResp = { ok: true, preview: true, total: manyExportAccounts.length, selected: manyExportAccounts.length, imported: manyExportAccounts.length, existing: 0, ignored: 0, skipped: 0, byProvider: { acme: manyExportAccounts.length }, accounts: manyExportAccounts.map((a) => ({ key: a.key, provider: 'acme', providerName: 'Acme AI', label: a.label, status: 'new' })), missingProviders: [] };
 const exportedContent = JSON.stringify({ format: 'cuckoo-magpie-accounts', version: 1, exportedAt: '2026-12-29T08:00:00.000Z', accounts: [{ provider: 'acme', key: 'acme', credential: { type: 'api', key: 'sk-acme-secret' } }] }, null, 2);
 const log = [];
+// 见 261231-o3uhog。另起一份空配置，避免沿用管理页验收留下的账号、模型和登录弹窗。
+// 只在后面的整页导航时切换，所有请求仍在同一个本地模拟宿主内处理。
+let firstRun = false;
+const fresh = { ...structuredClone(status), installed: [], loadResults: [], providers: [], routes: [] };
+const listings = ['Aurora', 'Nimbus'].map((name) => {
+  const id = name.toLowerCase();
+  const pkg = '@fixture/' + id + '-auth';
+  return {
+    package: pkg, name: name + ' AI', providers: [id], providerNames: [id], installSpec: pkg,
+    source: 'community', community: true, summary: { zh: name + ' AI 接入', en: name + ' AI' },
+    version: '1.0.0', users: 0, likes: 0,
+  };
+});
+const nimbus = {
+  id: 'nimbus', spec: listings[1].package, name: 'Nimbus AI', displayName: 'Nimbus AI',
+  methods: [{ index: 0, type: 'api', label: 'API key', keyless: false, hasPrompts: false, hasSecretPrompt: false }],
+  accounts: [], selectedModels: [], allModels: [], routing: 'drain', usage: false, checkin: false, options: [], optionValues: {},
+};
+const routeName = 'Nimbus AI · 账号轮询（用尽再换）';
+function firstRunResponse(endpoint, body) {
+  if (endpoint === '/cuckoo/magpie/status') return fresh;
+  if (endpoint === '/cuckoo/magpie/market') return { ok: true, items: listings, source: 'official' };
+  if (endpoint === '/cuckoo/magpie/detail') return { ok: true, installable: true, installSpec: nimbus.spec, version: '1.0.0' };
+  if (endpoint === '/cuckoo/magpie/install') {
+    if (body.spec !== nimbus.spec || fresh.installed.length) return { ok: false, error: '安装项错误或重复安装' };
+    fresh.installed = [{ name: nimbus.spec, version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }];
+    fresh.loadResults = [{ spec: nimbus.spec, ok: true }];
+    fresh.providers = [nimbus];
+    return { ok: true, version: '1.0.0' };
+  }
+  if (endpoint === '/cuckoo/magpie/login/next' || endpoint === '/cuckoo/magpie/login/apikey') {
+    if (!fresh.providers.length || body.provider !== nimbus.id || body.method !== 0 || nimbus.accounts.length) {
+      return { ok: false, error: '登录目标错误或重复登录' };
+    }
+    if (endpoint.endsWith('/next')) return { ok: true, prompt: null };
+    if (body.key !== 'fixture-only') return { ok: false, error: '未收到测试输入' };
+    nimbus.accounts = [{ key: 'nimbus', label: 'pilot@example.test', type: 'api', models: [] }];
+    nimbus.allModels = [
+      { id: 'nimbus-pro', name: 'Nimbus Pro', contextWindow: 64000, free: false },
+      { id: 'nimbus-lite', name: 'Nimbus Lite', contextWindow: 32000, free: true },
+    ];
+    fresh.routes = [{ routeId: 'cuckoo-magpie-nimbus', providerId: nimbus.id, account: 'nimbus', name: routeName, modelCount: 0, listError: '' }];
+    return { ok: true, account: 'nimbus' };
+  }
+  if (endpoint === '/cuckoo/magpie/models') {
+    if (!nimbus.accounts.length || body.provider !== nimbus.id || !Array.isArray(body.ids)) return { ok: false, error: '选择模型请求无效' };
+    const models = nimbus.allModels.filter((m) => body.ids.includes(m.id));
+    nimbus.selectedModels = models.map((m) => m.id);
+    nimbus.accounts[0].models = models;
+    fresh.routes[0].modelCount = models.length;
+    return { ok: true, provider: nimbus.id, selectedModels: nimbus.selectedModels };
+  }
+  return null;
+}
 const server = http.createServer((req, res) => {
   let body = ''; req.on('data', (c) => body += c);
   req.on('end', () => {
     const u = new URL(req.url, 'http://127.0.0.1');
     const json = (obj, code = 200) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
     log.push({ method: req.method, path: u.pathname, body: body ? JSON.parse(body) : null });
+    if (firstRun) {
+      const reply = firstRunResponse(u.pathname, log.at(-1).body || {});
+      if (reply) { json(reply); return; }
+    }
     if (u.pathname === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); return; }
     if (u.pathname === '/react-browser.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'tmp/acceptance/react-browser.js'))); return; }
     if (u.pathname === '/client/client.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'client/client.js'))); return; }
@@ -191,6 +249,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 await send('Page.enable'); await send('Runtime.enable');
 for (let i = 0; i < 80; i += 1) { if (await ev('!!document.querySelector(".cuckoo-root")')) break; await sleep(150); }
 await sleep(900);
+check('有插件时首次打开直接进入已安装', await ev('document.body.innerText.includes("Acme AI") && document.body.innerText.includes("已登录 · 2 个账号")'));
 // 切到「已安装」
 const navOk = await ev('(() => { const els = [...document.querySelectorAll("button, a, [role=button], [role=tab], li")]; const all = els.filter((e) => (e.innerText || "").trim().replace(/\\s+/g, " ") === "已安装 1" || (e.innerText || "").trim() === "已安装"); return all.map((e) => ({ tag: e.tagName, cls: e.className && String(e.className).slice(0, 80), text: (e.innerText || "").trim().slice(0, 40) })); })()');
 console.log('NAV_CANDIDATES', JSON.stringify(navOk));
@@ -670,6 +729,10 @@ check('关闭详情弹窗后不再轮询 status（2.6 秒内无额外 status 请
 status.inFlight = {};
 status.activeUse = {};
 status.recentSessions = {};
+// 迁移操作按需展开，保留导出与备份恢复各自的流程。
+const showMigration = await ev('(() => { const buttons = [...document.querySelectorAll("button")]; const b = buttons.find(e => e.innerText.trim() === "账号迁移"); if (!b || buttons.some(e => e.innerText.trim() === "导出账号")) return false; b.click(); return true; })()');
+await sleep(200);
+check('展开账号迁移后区分本机复制、恢复备份和导出', showMigration && await ev('["从本机 Magpie 复制", "恢复 Cuckoo 备份", "导出账号"].every(t => document.body.innerText.includes(t))'));
 // 打开导出账号弹窗
 const exportOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "导出账号"); if (!b) return false; b.click(); return true; })()');
 await sleep(700);
@@ -714,7 +777,7 @@ await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); con
 await sleep(300);
 exportable = exportableBase;
 // 打开从文件导入弹窗，粘贴内容并校验预览
-const importOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "从文件导入账号"); if (!b) return false; b.click(); return true; })()');
+const importOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "恢复 Cuckoo 备份"); if (!b) return false; b.click(); return true; })()');
 await sleep(600);
 const importInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const ta = d.querySelector("textarea"); return { text: d.innerText.slice(0, 700), hasTextarea: !!ta }; })()');
 check('从文件导入弹窗打开并含粘贴文本框', importOpened === true && importInfo && importInfo.hasTextarea, JSON.stringify(importInfo));
@@ -750,6 +813,112 @@ await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); con
 await sleep(900);
 const pwInfo = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const inputs = [...d.querySelectorAll("input")]; return { text: d.innerText.slice(0, 700), inputs: inputs.map((i) => ({ type: i.type, placeholder: i.placeholder, value: i.value })) }; })()');
 check('password 类型 prompt 渲染为密码输入框', pwInfo && pwInfo.inputs.length === 1 && pwInfo.inputs[0].type === 'password' && pwInfo.text.includes('Password'), JSON.stringify(pwInfo));
+
+// 使用全新页面重新挂载主面板。等目标控件真的可操作再继续，避免把安装或授权中的过渡态当成结果。
+async function checkFirstRun() {
+  firstRun = true;
+  const start = log.length;
+  const requests = (path) => log.slice(start).filter((r) => r.path === '/cuckoo/magpie/' + path);
+  await send('Page.navigate', { url: 'http://127.0.0.1:' + port + '/?first-run' });
+  const until = async (name, fn, ...args) => {
+    const expression = '(' + fn.toString() + ')(...' + JSON.stringify(args) + ')';
+    for (let i = 0; i < 60; i++) {
+      if (await ev(expression)) return;
+      await sleep(100);
+    }
+    throw new Error(name + '，页面：' + await ev('document.body?.innerText.slice(0, 600)'));
+  };
+  const click = (label, rowText = '') => until('找不到可用按钮「' + label + '」', (name, row) => {
+    const buttons = [...document.querySelectorAll('button')].filter((b) => b.innerText.trim() === name &&
+      b.getClientRects().length && !b.disabled && b.getAttribute('aria-disabled') !== 'true');
+    // 同名「启用」按钮按目标模型所在行定位，避免依赖付费和免费模型的排列次序。
+    const button = !row ? buttons[0] : buttons.find((b) => {
+      for (let el = b.parentElement; el; el = el.parentElement) {
+        if (buttons.some((other) => other !== b && el.contains(other))) return false;
+        if (el.innerText.includes(row)) return true;
+      }
+      return false;
+    });
+    if (!button) return false;
+    button.click();
+    return true;
+  }, label, rowText);
+  const fill = (selector, value) => until('未找到输入框 ' + selector, (sel, input) => {
+    const node = document.querySelector(sel);
+    if (!node || node.disabled) return false;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(node, input);
+    node.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+  }, selector, value);
+
+  await until('无插件时未自动进入模型接入', () => location.search === '?first-run' &&
+    document.body?.innerText.includes('模型接入') && document.body.innerText.includes('你想用哪个服务？'));
+  check('空配置直接进入模型接入，未自动安装', !requests('install').length);
+  await send('Emulation.setDeviceMetricsOverride', { width: 860, height: 800, deviceScaleFactor: 1, mobile: false });
+  await ev('window.__previousScheme = document.documentElement.style.colorScheme; document.documentElement.style.colorScheme = "dark"');
+  await fill('input[placeholder="搜索服务名或插件名"]', 'Nimbus');
+  await until('市场搜索没有筛出目标服务', () => /nimbus/i.test(document.body.innerText) && !/aurora/i.test(document.body.innerText));
+  check('深色窄屏可搜索目标服务，内容列无横向溢出', await ev(`(() => {
+    const content = document.querySelector('.astryx-layout-content');
+    return innerWidth === 860 && getComputedStyle(document.documentElement).colorScheme === 'dark' &&
+      document.documentElement.scrollWidth <= innerWidth && !!content && content.scrollWidth <= content.clientWidth + 1;
+  })()`));
+  await click('接入');
+  await until('安装前缺少来源确认', (pkg) => document.body.innerText.includes(pkg) &&
+    document.body.innerText.includes('安装并登录'), nimbus.spec);
+  check('确认前未安装、未尝试登录', !requests('install').length && !requests('login/next').length);
+  await click('安装并登录');
+  await fill('dialog.astryx-dialog input', 'fixture-only');
+  await click('提交');
+  await until('登录后未显示可启用的免费模型', () => ['选一个模型开始', 'Nimbus Lite', '免费'].every((s) => document.body.innerText.includes(s)));
+  check('登录后等待用户选择，不自动启用或测试', !requests('models').length && !requests('test').length && !nimbus.selectedModels.length);
+  await click('启用', 'Nimbus Lite');
+  await until('成功页缺少实际模型或路由名称', (route) => ['模型已启用', 'Nimbus Lite', route].every((s) => document.body.innerText.includes(s)), routeName);
+  const saves = requests('models');
+  check('只保存一次，启用明确标记免费的模型，成功页展示实际路由', saves.length === 1 &&
+    saves[0].body.provider === nimbus.id && JSON.stringify(saves[0].body.ids) === '["nimbus-lite"]');
+  await click('完成');
+  await until('完成后未返回已安装列表', () => document.body.innerText.includes('Nimbus AI') &&
+    document.body.innerText.includes('已登录') && [...document.querySelectorAll('button')].some((b) => b.innerText.trim() === '详情'));
+  const actions = log.slice(start).filter((r) => r.path.startsWith('/cuckoo/magpie/') &&
+    /\/(install|login\/[^/]+|models|test)$/.test(r.path)).map((r) => r.path.slice('/cuckoo/magpie/'.length));
+  check('完成后返回管理，未重复安装、登录、保存或自动发起测试',
+    actions.join(',') === 'install,login/next,login/apikey,models', actions.join(' → '));
+
+  // 接入后继续管理。刷新页面模拟再次进入，只有一个账号正在休息。
+  nimbus.accounts.push({ key: 'nimbus#two', label: 'second@example.test', type: 'api', models: [] });
+  fresh.rests = { nimbus: { 'nimbus#two': { until: Date.now() + 600000, status: 429, error: 'HTTP 429' } } };
+  await send('Page.navigate', { url: 'http://127.0.0.1:' + port + '/?returning' });
+  await click('1 个休息中');
+  await until('没有定位休息账号', () => {
+    const rows = document.querySelectorAll('#cuckoo-detail-panel-accounts .cuckoo-detail-account-item');
+    return rows.length === 1 && rows[0].innerText.includes('second@example.test');
+  });
+  await until('没有显示全部账号的选项', () => {
+    const item = [...document.querySelectorAll('[role=radio]')].find(el => el.innerText.includes('全部 2'));
+    if (!item) return false;
+    item.click();
+    return true;
+  });
+  await until('未恢复完整账号列表', () => document.querySelectorAll('#cuckoo-detail-panel-accounts .cuckoo-detail-account-item').length === 2);
+  check('休息中入口直接筛出目标，返回全部账号不改路由', !requests('routing').length);
+  await ev('document.getElementById("cuckoo-detail-tab-models").click()');
+  await fill('input[placeholder="模型名 / id"]', 'Pro');
+  await click('选中结果 1 项');
+  await sleep(250);
+  check('批量勾选只追加筛选结果', nimbus.selectedModels.length === 2 && nimbus.selectedModels.includes('nimbus-lite'));
+  await click('取消结果 1 项');
+  await sleep(250);
+  check('批量取消不影响筛选外的原有选择', nimbus.selectedModels.join() === 'nimbus-lite' && !requests('test').length);
+}
+try {
+  await checkFirstRun();
+} catch (e) {
+  check('首次接入流程', false, e.message);
+} finally {
+  await ev('if ("__previousScheme" in window) { document.documentElement.style.colorScheme = window.__previousScheme; delete window.__previousScheme; }');
+  await send('Emulation.clearDeviceMetricsOverride');
+}
 ws.close();
 try { child.kill(); } catch (_) {}
 server.close();

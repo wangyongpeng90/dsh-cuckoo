@@ -1328,6 +1328,18 @@
   min-width: 0;
 }
 
+/* 见 261231-o3uhog。接入只呈现一个决策，长包名在固定侧栏旁也应可读。 */
+.cuckoo-root .cuckoo-connect {
+  width: 100%;
+  min-width: 0;
+  max-width: calc(var(--cuckoo-content-max) * 0.58);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.cuckoo-root .cuckoo-connect-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .cuckoo-root .cuckoo-detail-free {
   color: var(--color-on-success);
   background: var(--color-success);

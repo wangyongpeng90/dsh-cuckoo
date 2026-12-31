@@ -1,4 +1,4 @@
-﻿# 需求索引
+# 需求索引
 
 | id | 标题 | 状态 | 分支 |
 | --- | --- | --- | --- |
@@ -80,3 +80,4 @@
 | 261229-uo5425 | 账号详情显示每个账号是否正在使用中以及正在使用的对话/请求数 | active | feat/261229-uo5425-magpie-account-active-count |
 | 261230-ixnzz1 | 服务商详情未选择模型时阻止关闭并提示切到模型页签 | active | feat/261230-ixnzz1-magpie-detail-model-required |
 | 261231-njdbzx | 服务商详情未选择模型时允许关闭并提醒 | active | feat/261231-njdbzx-magpie-detail-model-warn-close |
+| 261231-4plvqy | Magpie 市场搜索并入 npm 搜索源（对齐 magpie 搜索结果） | active | feat/261231-4plvqy-magpie-market-npm-search |

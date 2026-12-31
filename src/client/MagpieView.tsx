@@ -17,6 +17,7 @@ import { Grid } from '@astryxdesign/core/Grid';
 import { Switch } from '@astryxdesign/core/Switch';
 import { DetailUsageRing, DetailQuota, DetailResetSchedule } from './MagpieDetailUsage';
 import { detailAccountOrder, explicitlyBanned } from './magpieDetailOrder';
+import { parseQuotaLimit, quotaLimitOr } from '../../lib/magpie/quota-limit.js';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { TextArea } from '@astryxdesign/core/TextArea';
@@ -59,6 +60,7 @@ import { getPluginUpdateState, reportPluginUpdateState, subscribePluginUpdateSta
 import { accountUsageMeta, planLabel } from './magpieUsage';
 import {
   DETAIL_TABS,
+  accountActiveView,
   accountStateOf,
   detailTabSummary,
   filterModels,
@@ -81,6 +83,12 @@ import {
   probeAllProgressText, probeAllSummaryText, restingAccountKeys, runProbeAll,
   type ProbeAllProgress,
 } from './magpieProbeAll';
+import {
+  DETAIL_MODELS_TAB, detailModelCatalog, detailModelMissing, detailModelWarnCopy,
+} from './magpieDetailGuard';
+
+/** 账号详情弹窗打开时刷新 status（使用中计数）的间隔；只在弹窗打开且加载器就绪时启用。 */
+const DETAIL_ACTIVE_POLL_MS = 2000;
 
 async function api(path: string, init?: RequestInit) {
   const res = await fetch(path, init);
@@ -416,6 +424,21 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     setProbeAll(null);
     setProbeBusy('');
   }, []);
+  // 额度优先（quota）的「额度使用上限」输入：草稿值、错误/提示、保存中标记。
+  // 只在用户提交时写 prefs；输入非法（非 1–100 整数）不提交并提示。
+  // 见 docs/requirements/261229-o6npsf-magpie-quota-usage-limit.md。
+  const [quotaLimitDraft, setQuotaLimitDraft] = useState('');
+  // 记住草稿属于哪个 provider：换 provider 后旧草稿不能串到新 provider 的输入框。
+  const [quotaLimitDraftFor, setQuotaLimitDraftFor] = useState('');
+  // 用户是否改过输入框：没改过时显示/提交都用当前生效值（避免聚焦后失焦把空草稿当非法输入）。
+  const [quotaLimitDirty, setQuotaLimitDirty] = useState(false);
+  const [quotaLimitNote, setQuotaLimitNote] = useState<{ provider: string; tone: 'error' | 'success'; text: string } | null>(null);
+  const [quotaLimitBusy, setQuotaLimitBusy] = useState('');
+  // 输入框自身的错误态（给 TextInput status 用，只标红不显示消息）；消息统一由下方一行 Text 显示，
+  // 避免 Astryx detached FieldStatus 的离场动画让旧提示在 DOM 中残留。
+  const [quotaLimitInvalid, setQuotaLimitInvalid] = useState(false);
+  // blur 与「保存」点击可能先后触发：用 ref 同步拦截重复提交（state 更新是异步的）。
+  const quotaLimitSavingRef = useRef('');
   // 选项的确认弹窗（auth.options[].confirm / confirms）：{ provider, key, label, question }。
   const [optionConfirmAsk, setOptionConfirmAsk] = useState<{ provider: string; key: string; label: string; question: string } | null>(null);
   // 插件 auth.import（从文件导入账号）弹窗：{ provider, label, importFrom, text, busy, error, results }。
@@ -426,6 +449,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [modelEdit, setModelEdit] = useState<any | null>(null);
   const [modelSettingBusy, setModelSettingBusy] = useState(false);
   const [confirm, setConfirm] = useState<any | null>(null);
+  // 详情弹窗关闭前的「未选择模型」提醒弹窗是否打开（弹窗叠在详情之上，详情保持打开）。
+  // 渲染时按当前 providerDetail 从 status.providers 取最新数据并走纯逻辑 detailModelWarnCopy。
+  // 见 docs/requirements/261231-m3zt8l-magpie-detail-model-warn-popup.md。
+  const [detailModelWarn, setDetailModelWarn] = useState(false);
   const [accountTransfer, setAccountTransfer] = useState<any | null>(null);
   const [transferFile, setTransferFile] = useState<File | null>(null);
   const [transferNote, setTransferNote] = useState('');
@@ -447,6 +474,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   // 关闭或切换服务商时回到账号页并清空滚动记忆；同一 provider 刷新用量不重置当前页签。
   useEffect(() => {
     setDetailTab('accounts');
+    // 详情关闭或切换 provider 时收起未选模型提醒弹窗，避免残留到下一个 provider。
+    setDetailModelWarn(false);
     detailScrollRef.current = {};
     setUsageExceptions((prev) => prev.size ? new Set<string>() : prev);
     revealAccountRef.current = null;
@@ -468,6 +497,47 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (pane) detailScrollRef.current[from] = pane.scrollTop;
     setDetailTab(next);
   }, []);
+
+  /**
+   * 关闭服务商详情弹窗的统一入口（底部「关闭」、DialogHeader 的 X、Escape）。
+   * 当前 provider 一个模型都没选时不立即关闭详情，而是弹出提醒弹窗（「去选择模型」/「暂不设置」）；
+   * 已选模型则直接关闭。provider 被移除（渲染返回 null）时 detailModelMissing 为 false，照常关闭。
+   * 切换 provider、以及「添加账号」不触发该提醒；其它弹窗（模型设置、确认、登录、导出/导入等）不走这里。
+   * 见 docs/requirements/261231-m3zt8l-magpie-detail-model-warn-popup.md。
+   */
+  const requestCloseProviderDetail = () => {
+    if (!providerDetail) return;
+    const current = ((status && status.providers) || []).find((p: any) => p && p.id === providerDetail.id);
+    if (detailModelMissing(current)) { setDetailModelWarn(true); return; }
+    setDetailModelWarn(false);
+    setProviderDetail(null);
+  };
+
+  /** 提醒弹窗的「去选择模型」：关闭提醒弹窗、详情保持打开，并切到「模型」页签从顶部展示（不重新请求详情）。 */
+  const goToDetailModelsTab = () => {
+    const from = detailTab;
+    const pane = detailPaneRefs.current[from];
+    if (pane) detailScrollRef.current[from] = pane.scrollTop;
+    // 从提醒进入模型页时总是从顶部开始展示，不恢复上次滚到一半的位置。
+    detailScrollRef.current.models = 0;
+    setDetailModelWarn(false);
+    setDetailTab(DETAIL_MODELS_TAB);
+    const modelsPane = detailPaneRefs.current.models;
+    if (modelsPane) modelsPane.scrollTop = 0;
+  };
+
+  /** 提醒弹窗的「暂不设置」：关闭提醒弹窗并真正关闭详情；不显示页面顶部 Banner，不留其它提醒。 */
+  const closeProviderDetailWithoutModels = () => {
+    setDetailModelWarn(false);
+    setProviderDetail(null);
+  };
+
+  // 见 261231-m3zt8l：提醒弹窗只针对仍在 status 里且仍未选模型的当前 provider；provider 被移除或已选到模型后自动收起。
+  useEffect(() => {
+    if (!detailModelWarn) return;
+    const prov = providerDetail ? ((status && status.providers) || []).find((p: any) => p && p.id === providerDetail.id) : null;
+    if (!prov || !detailModelWarnCopy(prov)) setDetailModelWarn(false);
+  }, [detailModelWarn, providerDetail, status]);
 
   // 切页签时恢复该页签上次的滚动位置（首次进入为顶部）；只切可见性，不卸载内容，保留筛选/测试等状态。
   useLayoutEffect(() => {
@@ -550,6 +620,16 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     const timer = setInterval(() => { void refreshStatus(); }, 2000);
     return () => clearInterval(timer);
   }, [isReady, refreshStatus]);
+
+  // 账号详情弹窗打开期间轮询 status：让账号行的「使用中 · N」跟随实时在途请求数更新。
+  // 仅在弹窗打开且加载器已就绪时启动（未就绪时上面的 2 秒轮询已在刷新 status，避免双份请求）；
+  // 关闭弹窗/组件卸载时清理定时器。见 docs/requirements/261229-uo5425-magpie-account-active-count.md。
+  const detailOpen = Boolean(providerDetail);
+  useEffect(() => {
+    if (!detailOpen || !isReady) return undefined;
+    const timer = setInterval(() => { void refreshStatus(); }, DETAIL_ACTIVE_POLL_MS);
+    return () => clearInterval(timer);
+  }, [detailOpen, isReady, refreshStatus]);
 
   useEffect(() => {
     if (status) onInstalledCount?.(Array.isArray(status.installed) ? status.installed.length : 0);
@@ -820,12 +900,23 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
    */
   const openProviderDetail = async (id: string, options?: { refresh?: boolean }) => {
     const refresh = options?.refresh === true;
+    // 见 261231-m3zt8l：打开详情时收起可能残留的未选模型提醒弹窗。
+    // 不在这里改 detailTab：同一 provider 的「刷新用量」也走这里，不能把模型/高级设置页签重置回账号页；
+    // 关闭/切换 provider 时的页签复位由下方 providerDetail?.id 变化 effect 负责。
+    setDetailModelWarn(false);
     setCheckinNote(null);
     setProbeNote({}); // 换 provider / 重开弹窗时清掉上次的探测提示，避免串到别的账号
     setProbeBusy('');
     // 重开详情 / 点「刷新用量」也中止尚未跑完的一键测试批次，并清掉上一批的进度与汇总。
     cancelProbeAll();
     setProbeAllSummary('');
+    // 打开/切换 provider 时清掉上一个 provider 的额度上限草稿与提示；真正的初始值在详情渲染里按 prov.quotaLimit 填。
+    setQuotaLimitDraft('');
+    setQuotaLimitDraftFor('');
+    setQuotaLimitDirty(false);
+    setQuotaLimitNote(null);
+    setQuotaLimitInvalid(false);
+    setQuotaLimitBusy('');
     // 用量读取可能要好几秒：先保留上次读到的数据（同一 provider 再次打开/刷新时），账号列表则立刻用 status 渲染，不闪空
     setProviderDetail((prev: any) => (prev && prev.id === id && prev.data ? { ...prev, loading: true } : { id, loading: true }));
     void refreshStatus(); // 刷新 status.rests，让 429 限流标记是最新的
@@ -1098,6 +1189,47 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
       await refreshStatus();
     } catch (e) { setError(message(e)); }
     finally { setBusy(''); }
+  };
+
+  /**
+   * 保存「额度使用上限」：只接受 1–100 的整数（百分比）。前端先校验，非法不提交并给出提示；
+   * 提交成功后 refreshStatus() 让 status.providers[].quotaLimit 与账号列表顺序（detailAccountOrder）随之更新。
+   * 见 docs/requirements/261229-o6npsf-magpie-quota-usage-limit.md。
+   */
+  const saveQuotaLimit = async (providerId: string, current: number) => {
+    if (quotaLimitSavingRef.current === providerId) return;
+    setQuotaLimitDraftFor(providerId);
+    const raw = quotaLimitDirty && quotaLimitDraftFor === providerId ? quotaLimitDraft : String(current);
+    const value = parseQuotaLimit(raw);
+    if (value == null) {
+      // 输入非法：不提交，保留草稿并提示；用户改完后再提交。
+      setQuotaLimitInvalid(true);
+      setQuotaLimitNote({ provider: providerId, tone: 'error', text: '请输入 1–100 的整数百分比（例如 80）。' });
+      return;
+    }
+    if (value === current) {
+      setQuotaLimitDraft('');
+      setQuotaLimitDirty(false);
+      setQuotaLimitInvalid(false);
+      setQuotaLimitNote(null);
+      return;
+    }
+    quotaLimitSavingRef.current = providerId;
+    setQuotaLimitBusy(providerId); setQuotaLimitInvalid(false); setQuotaLimitNote(null);
+    try {
+      const out = await post('/cuckoo/magpie/quota-limit', { provider: providerId, limit: value });
+      if (!out || out.ok === false) {
+        setQuotaLimitNote({ provider: providerId, tone: 'error', text: (out && out.error) || '保存额度使用上限失败' });
+        return;
+      }
+      await refreshStatus();
+      setQuotaLimitDraft(String(value));
+      setQuotaLimitDirty(false);
+      setQuotaLimitInvalid(false);
+      setQuotaLimitNote({ provider: providerId, tone: 'success', text: '已保存：任一额度窗口已用达到 ' + value + '% 的账号不再优先使用。' });
+    } catch (e) {
+      setQuotaLimitNote({ provider: providerId, tone: 'error', text: message(e) });
+    } finally { quotaLimitSavingRef.current = ''; setQuotaLimitBusy(''); }
   };
 
   const pollLogin = (session: string) => {
@@ -1754,9 +1886,19 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         // 「额度优先」最近一次回答的账号（status.quotaPicks[pd.id].account）
         const quotaKey = status && status.quotaPicks && status.quotaPicks[pd.id] ? status.quotaPicks[pd.id].account : '';
         const quotaAcct = quotaKey ? pdAccounts.find((a: any) => a.key === quotaKey) : null;
-        const modelMap = new Map<string, string>();
-        for (const a of pdAccounts) for (const m of a.models || []) if (!modelMap.has(m.id)) modelMap.set(m.id, m.name || m.id);
-        const catalog: any[] = Array.isArray(prov.allModels) && prov.allModels.length > 0 ? prov.allModels : Array.from(modelMap.entries()).map(([id, name]) => ({ id, name }));
+        // 额度优先的「额度使用上限」：当前生效值来自 status.providers[].quotaLimit（缺省 80）；
+        // 输入框显示草稿，未编辑时跟随生效值。见 docs/requirements/261229-o6npsf-magpie-quota-usage-limit.md。
+        const quotaLimit = quotaLimitOr(prov.quotaLimit);
+        const quotaLimitShown = quotaLimitDirty && quotaLimitDraftFor === pd.id ? quotaLimitDraft : String(quotaLimit);
+        const quotaLimitNoteShown = quotaLimitNote && quotaLimitNote.provider === pd.id ? quotaLimitNote : null;
+        const quotaLimitStatus = quotaLimitInvalid && quotaLimitNoteShown && quotaLimitNoteShown.tone === 'error'
+          ? { type: 'error' as const }
+          : undefined;
+        // 输入与生效值不同才可保存（非法值也允许点保存，以触发校验提示）。
+        const quotaLimitCanSave = quotaLimitShown !== String(quotaLimit);
+        // 模型目录走纯逻辑 detailModelCatalog（优先 allModels，空时退回账号 models）；
+        // 已选模型沿用原来的归一化（只用于页签计数与勾选态），关闭守卫的判定见 magpieDetailGuard.ts。
+        const catalog: any[] = detailModelCatalog(prov);
         const selectedModels: string[] = Array.isArray(prov.selectedModels) ? prov.selectedModels : [];
         const selectedSet = new Set(selectedModels);
         // 模型筛选与测试统计统一走纯逻辑 filterModels（见 docs/requirements/261229-d3t4il-magpie-detail-integrate.md）：
@@ -1778,7 +1920,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         const lastRefreshTitle = formatLastRefreshFull(lastRefreshRaw);
         // 只为展示排序，模型目录、登录、移除和路由变更始终使用原始账号及 key。
         const now = Date.now();
-        const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now);
+        // 展示排序使用该 provider 当前生效的额度使用上限，与服务端选号阈值保持一致。
+        const orderedAccounts = detailAccountOrder(pdAccounts, pd.id, prov.routing, status, usageByAccount, now, quotaLimit);
         // 当前仍在休息的账号（按页面展示顺序）；一键测试只探测这些账号，入口也只在有休息账号时出现。
         const restingKeys = restingAccountKeys(orderedAccounts, status && status.rests && status.rests[pd.id], now);
         const accountLabelOf = (key: string) => {
@@ -1794,8 +1937,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           : !hideUsage;
         const paneRef = (key: string) => (el: HTMLElement | null) => { detailPaneRefs.current[key] = el; };
         return (
-          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) setProviderDetail(null); }} purpose="form" width={1040} maxHeight="90dvh">
-            <DialogHeader title={providerLabel(prov)} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => setProviderDetail(null)} />
+          <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) requestCloseProviderDetail(); }} purpose="form" width={1040} maxHeight="90dvh">
+            <DialogHeader title={providerLabel(prov)} subtitle={prov.id + (prov.spec ? ' · ' + prov.spec : '')} onOpenChange={() => requestCloseProviderDetail()} />
             {/* 页签条与底部关闭固定在弹窗内，只有当前页签的 pane 滚动：长列表时入口始终可见。 */}
             <HStack gap={2} vAlign="center" hAlign="between" wrap="wrap" className="cuckoo-detail-tabbar">
               <TabList
@@ -1877,6 +2020,42 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                           />
                         </HStack>
                       )}
+                      {pdAccounts.length > 1 && prov.routing === 'quota' && (
+                        <HStack gap={2} vAlign="center" className="cuckoo-quota-limit">
+                          <TextInput
+                            label="额度使用上限（%）"
+                            isLabelHidden
+                            size="sm"
+                            value={quotaLimitShown}
+                            width="var(--cuckoo-quota-limit-max)"
+                            inputMode="numeric"
+                            placeholder="80"
+                            status={quotaLimitStatus}
+                            onChange={(value: string) => {
+                              setQuotaLimitDraft(value);
+                              setQuotaLimitDraftFor(pd.id);
+                              setQuotaLimitDirty(true);
+                              setQuotaLimitInvalid(false);
+                              if (quotaLimitNote) setQuotaLimitNote(null);
+                            }}
+                            onBlur={() => { void saveQuotaLimit(pd.id, quotaLimit); }}
+                            onEnter={() => { void saveQuotaLimit(pd.id, quotaLimit); }}
+                          />
+                          <Button
+                            label="保存"
+                            variant="secondary"
+                            size="sm"
+                            isDisabled={!quotaLimitCanSave}
+                            isLoading={quotaLimitBusy === pd.id}
+                            onClick={() => void saveQuotaLimit(pd.id, quotaLimit)}
+                          />
+                        </HStack>
+                      )}
+                      {pdAccounts.length > 1 && prov.routing === 'quota' && quotaLimitNoteShown ? (
+                        <Text type="supporting" color={quotaLimitNoteShown.tone === 'error' ? 'error' : 'secondary'} role="status" className="cuckoo-quota-limit-note">
+                          {quotaLimitNoteShown.text}
+                        </Text>
+                      ) : null}
                       {prov.checkin && (
                         <Switch
                           size="sm"
@@ -1934,7 +2113,14 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         variant="primary"
                         size="sm"
                         icon={<Icon icon={PlusIcon} size="sm" />}
-                        onClick={() => { setProviderDetail(null); setChooser(prov); }}
+                        onClick={() => {
+                          // 见 261231-m3zt8l：「添加账号」保持允许未选模型时直接进入登录方式选择（不弹未选模型提醒）：
+                          // 用户未特别要求这个入口提醒，直接关详情开选择框更符合「添加账号」的意图；
+                          // 选择框打开后详情已关闭，不再保留任何未选模型提醒。
+                          setDetailModelWarn(false);
+                          setProviderDetail(null);
+                          setChooser(prov);
+                        }}
                       />
                     </HStack>
                   </HStack>
@@ -1944,9 +2130,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         ? '每条消息换一个账号，同一轮工具调用保持使用同一账号。列表按初始可用顺序排列。'
                         : prov.routing === 'drain'
                           ? '固定使用一个账号，遇到 429 或 5xx 后按列表顺序切换，不自动切回。' + (drainAcct ? ' 当前账号：' + (drainAcct.label || drainAcct.key) : '')
-                          : prov.routing === 'order'
-                            ? '每个账号对应一条独立路由，可以在模型菜单中分别选择。'
-                            : '优先使用空闲且额度即将重置的账号，兼顾剩余额度。' + (quotaAcct ? ' 上次使用：' + (quotaAcct.label || quotaAcct.key) : '')}
+                            : prov.routing === 'order'
+                              ? '每个账号对应一条独立路由，可以在模型菜单中分别选择。'
+                              : '优先使用空闲且额度即将重置的账号，兼顾剩余额度；任一额度窗口已用达到 ' + quotaLimit + '% 的账号不再优先使用（全部达到时回退到已用最少的账号）。' + (quotaAcct ? ' 上次使用：' + (quotaAcct.label || quotaAcct.key) : '')}
                     </Text>
                   )}
                   {/* placement: 'top' 的插件选项是关于整个插件的（magpie 约定），保留在账号控制区；其余放在高级设置页。 */}
@@ -2022,6 +2208,15 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                       const restNotice = rest ? [restReason(rest.error), restText(until)].filter(Boolean).join(' · ') : '';
                       const probe = probeNote[a.key];
                       const name = a.label || a.key;
+                      // 「使用中」：status.inFlight（实时在途请求数）为主信号，recentSessions 只写进悬停说明作参考。
+                      // 见 docs/requirements/261229-uo5425-magpie-account-active-count.md。
+                      const active = accountActiveView({
+                        inFlight: status && status.inFlight,
+                        recentSessions: status && status.recentSessions,
+                        providerId: pd.id,
+                        accountKey: a.key,
+                        windowMs: status && status.recentSessionWindowMs,
+                      });
                       return (
                         <ListItem
                           key={a.key}
@@ -2042,7 +2237,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                                   {(prov.usage || rest || banned) && (
                                     <DetailUsageRing label={name} state={state} rows={rows} summary={summaryRing} meta={usageMeta} note={note} />
                                   )}
-                                  <Text weight="semibold" maxLines={1} title={name}>{name}</Text>
+                                  <Text weight="semibold" maxLines={1} title={name} className="cuckoo-detail-name">{name}</Text>
+                                  <HStack gap={1} vAlign="center" className="cuckoo-detail-active" title={active.title}>
+                                    <StatusDot variant={active.active ? 'accent' : 'neutral'} label={active.label} isPulsing={active.active} />
+                                    <Text type="supporting" color={active.active ? 'primary' : 'secondary'} weight={active.active ? 'medium' : undefined} maxLines={1} hasTabularNumbers>{active.label}</Text>
+                                  </HStack>
                                   {usage?.plan && <Text type="supporting" className="cuckoo-detail-plan" color="secondary" maxLines={1} title={planLabel(usage.plan)}>{planLabel(usage.plan)}</Text>}
                                   {prov.usage && (
                                     <Button
@@ -2158,7 +2357,11 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 paddingInlineEnd={2}
                 ref={paneRef('models')}
               >
-                <VStack gap={2} className="cuckoo-detail-models-toolbar" paddingBlock={2}>
+                <VStack
+                  gap={2}
+                  className="cuckoo-detail-models-toolbar"
+                  paddingBlock={2}
+                >
                   <HStack gap={2} vAlign="center" wrap="wrap" hAlign="between">
                     <HStack gap={2} vAlign="center" wrap="wrap">
                       <Text weight="semibold">模型目录</Text>
@@ -2360,8 +2563,39 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               ) : null}
             </VStack>
             <HStack gap={2} className="cuckoo-dialog-actions cuckoo-detail-footer">
-              <Button label="关闭" variant="ghost" onClick={() => setProviderDetail(null)} />
+              <Button label="关闭" variant="ghost" onClick={() => requestCloseProviderDetail()} />
             </HStack>
+          </Dialog>
+        );
+      })() : null}
+
+      {detailModelWarn && providerDetail ? (() => {
+        // 见 261231-m3zt8l：关闭详情前若当前 provider 未选模型，弹出提醒弹窗（叠在详情之上、作为兄弟节点渲染）。
+        // 为什么不用 AlertDialog：它把「取消」按钮与 Escape/遮罩都映射成同一个 onOpenChange(false)，
+        // 无法区分「暂不设置」（应关闭详情）与「Escape/遮罩」（应留在详情）；这里用 Astryx Dialog 显式渲染两个按钮，
+        // 外层 role="alertdialog" 保持警告语义；purpose="info" 让 Escape 与点击遮罩都只关闭提醒弹窗本身（视为取消、留在详情），
+        // 不会穿透关闭下面的详情（详情是 purpose="form"，遮罩点击本就不关闭）。
+        const warnProv = providers.find((p: any) => p && p.id === providerDetail.id) || null;
+        const warnCopy = detailModelWarnCopy(warnProv);
+        if (!warnCopy) return null;
+        return (
+          <Dialog
+            isOpen
+            role="alertdialog"
+            data-cuckoo-detail-model-warn="1"
+            onOpenChange={(open: boolean) => { if (!open) setDetailModelWarn(false); }}
+            purpose="info"
+            width={520}
+          >
+            {/* 不传 onOpenChange：提醒弹窗只有「去选择模型」「暂不设置」两个按钮，不额外给标题栏 X；Escape/遮罩/关闭它本身都视为取消、留在详情。 */}
+            <DialogHeader title={warnCopy.title} />
+            <VStack gap={3}>
+              <Text>{warnCopy.description}</Text>
+              <HStack gap={2} className="cuckoo-dialog-actions">
+                <Button label={warnCopy.actionLabel} variant="primary" onClick={goToDetailModelsTab} />
+                <Button label={warnCopy.cancelLabel} variant="ghost" onClick={closeProviderDetailWithoutModels} />
+              </HStack>
+            </VStack>
           </Dialog>
         );
       })() : null}

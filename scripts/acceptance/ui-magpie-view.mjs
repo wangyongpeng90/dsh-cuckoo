@@ -20,7 +20,15 @@ const usage = { plan: 'Free', until: '2027-01-31T00:00:00.000Z', balance: '1,234
   { name: 'deepseek-v4.1-flash tokens (est.)', used: 100, limit: 5e7, amount: 53.2e6, display: '53.2M / ~50M', resetSecs: 2 * 86400, aside: true },
 ] };
 const providers = [{ id: 'acme', spec: '@fixture/acme-auth', name: 'Acme AI', displayName: 'Acme AI', npm: '@ai-sdk/openai-compatible', api: 'https://example.invalid/v1', methods: [{ index: 0, type: 'api', label: 'API key', labels: { zh: 'API 密钥' }, keyless: false, hasPrompts: false, hasSecretPrompt: false }, { index: 1, type: 'oauth', label: 'Sign in with Acme AI', labels: null, keyless: false, hasPrompts: true, hasSecretPrompt: true }], accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }, { key: 'acme#b', label: 'acme-b@example.test', type: 'oauth', models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }], allModels: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000, maxOutput: 8192, free: true, rate: 0.03, rateWas: 0.1, efforts: [], image: true }], selectedModels: ['acme-fast'], routing: 'quota', usage: true, checkin: false, options: [], optionValues: {} }];
-const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
+// 见 261229-o6npsf：额度优先（quota）的「额度使用上限」。mock provider 初始 quotaLimit=80；
+// POST /cuckoo/magpie/quota-limit 更新 status.providers[0].quotaLimit，非法值返回 ok:false（不写盘）。
+let quotaLimitCalls = [];
+let quotaLimitMode = 'ok';
+const status = { ok: true, ready: true, error: '', installed: [{ name: '@fixture/acme-auth', version: '1.0.0', spec: '1.0.0', source: 'npm', enabled: true }], loadResults: [{ spec: '@fixture/acme-auth', ok: true }], providers, routes: [{ routeId: 'cuckoo-magpie-acme', providerId: 'acme', account: 'acme', name: 'Acme AI · 账号轮询（额度优先）', modelCount: 1, listError: '' }], rests: {}, drains: {}, quotaPicks: {}, inFlight: {}, activeUse: {}, recentSessions: {}, recentSessionWindowMs: 5 * 60 * 1000, pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official' };
+
+// 见 261229-uo5425：账号详情弹窗打开期间每 2 秒轮询 status，账号行「使用中 · N」跟随实时在途请求数。
+// statusPollCount 用于断言「打开时轮询、关闭后停止轮询」。
+let statusPollCount = 0;
 // 见 261229-n5g5q2：打开详情默认只读快照（refresh:false，不请求上游），点「刷新用量」才传 refresh:true。
 // 上次刷新时间用本地时间展示；这里按同样的规则算出期望文案，避免测试依赖运行机器的时区。
 const snapshotAt = new Date(now - 5 * 60 * 1000);
@@ -70,10 +78,21 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); return; }
     if (u.pathname === '/react-browser.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'tmp/acceptance/react-browser.js'))); return; }
     if (u.pathname === '/client/client.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'client/client.js'))); return; }
-    if (u.pathname === '/cuckoo/magpie/status') { json(status); return; }
+    if (u.pathname === '/cuckoo/magpie/status') { statusPollCount += 1; json(status); return; }
     if (u.pathname === '/cuckoo/magpie/market') { json({ ok: true, items: [], source: 'official' }); return; }
     if (u.pathname === '/cuckoo/magpie/plugin-updates') { json({ ok: true, checkedAt: now, updates: [], updatable: [] }); return; }
     if (u.pathname === '/cuckoo/magpie/usage') { const b = body ? JSON.parse(body) : {}; if (b.refresh === true) { usageRefreshCount += 1; json(usageRefreshedResp()); } else json(usageSnapshotResp()); return; }
+    if (u.pathname === '/cuckoo/magpie/quota-limit') {
+      const b = body ? JSON.parse(body) : {};
+      quotaLimitCalls.push(b);
+      const n = typeof b.limit === 'number' && Number.isInteger(b.limit) && b.limit >= 1 && b.limit <= 100 ? b.limit : null;
+      if (quotaLimitMode === 'error') { json({ ok: false, error: '模拟保存失败' }); return; }
+      if (n == null) { json({ ok: false, error: '额度使用上限必须是 1–100 的整数（百分比）' }); return; }
+      if (b.provider !== 'acme') { json({ ok: false, error: '没有这个 provider：' + String(b.provider || '') }); return; }
+      providers[0].quotaLimit = n;
+      json({ ok: true, provider: b.provider, quotaLimit: n });
+      return;
+    }
     if (u.pathname === '/cuckoo/magpie/account/probe-rest') {
       const b = body ? JSON.parse(body) : {};
       probeCalls.push(b);
@@ -109,6 +128,21 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/cuckoo/magpie/accounts/exportable') { json(exportable); return; }
     if (u.pathname === '/cuckoo/magpie/accounts/export') { const keys = (body ? JSON.parse(body) : {}).keys || []; json({ ok: true, fileName: 'cuckoo-magpie-accounts-2026-12-29.json', content: exportedContent, count: keys.length, exportedAt: '2026-12-29T08:00:00.000Z', providers: [] }); return; }
     if (u.pathname === '/cuckoo/magpie/accounts/import-file') { const b = body ? JSON.parse(body) : {}; if (b.preview) json(importPreviewLarge ? importPreviewLargeResp : importPreviewBase); else json({ ok: true, imported: 1, existing: 0, ignored: 0, skipped: 0, byProvider: { acme: 1 }, total: 1, selected: 1, accounts: [{ key: 'acme', provider: 'acme', providerName: 'Acme AI', label: 'acme@example.test', status: 'new' }], missingProviders: [], backupCreated: true }); return; }
+    // 见 261230-ixnzz1：模型勾选保存（详情未选模型守卫的验收）。按 provider 更新 selectedModels 与 accounts[].models，返回与后端一致的 {ok, provider, selectedModels}。
+    if (u.pathname === '/cuckoo/magpie/models') {
+      const b = body ? JSON.parse(body) : {};
+      const p = providers.find((x) => x.id === b.provider);
+      if (!p) { json({ ok: false, error: '没有这个 provider：' + String(b.provider || '') }); return; }
+      const all = new Set((p.allModels || []).map((m) => m.id));
+      const ids = Array.isArray(b.ids) ? Array.from(new Set(b.ids.map(String).filter((id) => all.has(id)))) : [];
+      p.selectedModels = ids;
+      const models = (p.allModels || []).filter((m) => ids.includes(m.id)).map((m) => ({ id: m.id, name: m.name, contextWindow: m.contextWindow || 0 }));
+      p.accounts = (p.accounts || []).map((a) => ({ ...a, models }));
+      json({ ok: true, provider: b.provider, selectedModels: ids });
+      return;
+    }
+    // 见 261230-ixnzz1：模型页「重新获取模型」只刷新 status，不改变 selectedModels。
+    if (u.pathname === '/cuckoo/magpie/refresh') { json({ ok: true }); return; }
     if (u.pathname === '/cuckoo/magpie/login/next') { json({ ok: true, prompt: { type: 'password', key: 'password', message: 'Password' } }); return; }
     if (u.pathname === '/cuckoo/magpie/login/authorize') { json({ ok: false, error: '未在验收中真实登录' }); return; }
     if (u.pathname === '/cuckoo/status') { json({ ok: true, flow: { step: 'idle', message: '' }, accounts: [], models: [], gateways: [], update: { current: '0.0.19', latest: '0.0.19', available: false } }); return; }
@@ -168,6 +202,56 @@ check('已安装页展示插件、provider 与账号', installedText.includes('A
 // 打开账号详情弹窗
 const detailOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
 await sleep(1200);
+// 见 261229-o6npsf：quota 模式且多账号时显示「额度使用上限（%）」输入，默认 80；非 quota 模式不显示。
+const quotaLimitInfo = () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; const row = d.querySelector(".cuckoo-quota-limit"); const input = row ? row.querySelector("input") : null; const save = row && [...row.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "保存"); const desc = [...d.querySelectorAll(".astryx-text")].map((e) => e.innerText || "").find((t) => t.includes("额度即将重置")); const label = input && input.id ? [...d.querySelectorAll("label")].find((l) => l.getAttribute("for") === input.id) : null; const note = d.querySelector(".cuckoo-quota-limit-note"); return { found: !!input, value: input ? input.value : null, placeholder: input ? input.placeholder : null, ariaLabel: label ? label.innerText : null, hasSave: !!save, saveDisabled: !!save && (save.disabled || save.getAttribute("aria-disabled") === "true"), invalid: !!input && input.getAttribute("aria-invalid") === "true", desc: desc || null, note: note ? note.innerText.trim() : "", statusText: row ? row.innerText.replace(/\\s+/g, " ").trim() : "", dialogText: d.innerText.slice(0, 700) }; })()');
+const quotaBefore = await quotaLimitInfo();
+check('quota 模式多账号：账号控制区显示「额度使用上限（%）」输入，默认值 80，说明文字包含 80%', quotaBefore && quotaBefore.found === true && quotaBefore.value === '80' && quotaBefore.hasSave === true && quotaBefore.desc && quotaBefore.desc.includes('80%') && quotaBefore.desc.includes('额度即将重置') && quotaBefore.desc.includes('回退到已用最少的账号'), JSON.stringify(quotaBefore));
+// 见 261229-o6npsf：输入非法（0 / 150 / abc）不提交并提示；输入 50 点保存 → POST /cuckoo/magpie/quota-limit {provider:'acme', limit:50}，说明文字与输入框更新为 50%。
+const setQuotaDraft = (value) => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const row = d && d.querySelector(".cuckoo-quota-limit"); const input = row && row.querySelector("input"); if (!input) return null; input.focus(); const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set; setter.call(input, ' + JSON.stringify(value) + '); input.dispatchEvent(new Event("input", { bubbles: true })); return input.value; })()');
+const clickQuotaSave = () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return false; const row = d.querySelector(".cuckoo-quota-limit"); const b = row && [...row.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "保存"); if (!b || b.disabled || b.getAttribute("aria-disabled") === "true") return false; b.click(); return true; })()');
+const invalidDrafts = ['0', '150', 'abc'];
+const invalidResults = [];
+for (const bad of invalidDrafts) {
+  const before = quotaLimitCalls.length;
+  await setQuotaDraft(bad);
+  await sleep(120);
+  const clicked = await clickQuotaSave();
+  await sleep(300);
+  const info = await quotaLimitInfo();
+  invalidResults.push({ bad, clicked, posts: quotaLimitCalls.length - before, value: info && info.value, note: info && info.note, invalid: info && info.invalid, hasError: !!(info && info.note.includes("1–100 的整数百分比") && info.invalid === true) });
+}
+check('额度使用上限非法输入（0 / 150 / abc）：不提交请求并提示 1–100 的整数百分比', invalidResults.length === 3 && invalidResults.every((x) => x.clicked === true && x.posts === 0 && x.hasError === true) && quotaLimitCalls.length === 0, JSON.stringify(invalidResults));
+// 清空输入后点保存同样不提交并提示（不把空串当 0）。
+await setQuotaDraft('');
+await sleep(120);
+const emptyClicked = await clickQuotaSave();
+await sleep(300);
+const emptyInfo = await quotaLimitInfo();
+check('额度使用上限为空：不提交请求并提示', emptyClicked === true && quotaLimitCalls.length === 0 && emptyInfo && emptyInfo.note.includes("1–100 的整数百分比") && emptyInfo.invalid === true, JSON.stringify({ emptyClicked, calls: quotaLimitCalls.length, note: emptyInfo && emptyInfo.note, invalid: emptyInfo && emptyInfo.invalid }));
+// 合法值 50：点击保存 → 请求体 {provider:'acme', limit:50}；refreshStatus 后输入框与说明文字更新为 50%。
+await setQuotaDraft('50');
+await sleep(120);
+const save50 = await clickQuotaSave();
+await sleep(700);
+const after50 = await quotaLimitInfo();
+const quotaReqs = log.filter((x) => x.path === '/cuckoo/magpie/quota-limit');
+check('额度使用上限改为 50 并保存：POST {provider:\'acme\', limit:50}，说明文字与输入框更新为 50%', save50 === true && quotaReqs.length === 1 && quotaReqs[0].body && quotaReqs[0].body.provider === 'acme' && quotaReqs[0].body.limit === 50 && providers[0].quotaLimit === 50 && after50 && after50.value === '50' && after50.desc && after50.desc.includes('50%') && after50.desc.includes('回退到已用最少的账号') && after50.note.includes('已保存') && after50.note.includes('50%') && after50.invalid === false && after50.saveDisabled === true, JSON.stringify({ save50, reqs: quotaReqs.map((x) => x.body), after50, quotaLimit: providers[0].quotaLimit }));
+// 保存失败：mock 返回 ok:false → 显示错误，不把输入框/说明改成新值。
+quotaLimitMode = 'error';
+await setQuotaDraft('60');
+await sleep(120);
+const saveFail = await clickQuotaSave();
+await sleep(500);
+const afterFail = await quotaLimitInfo();
+check('额度使用上限保存失败：显示后端错误，生效值保持 50%', saveFail === true && afterFail && afterFail.note.includes('模拟保存失败') && afterFail.desc && afterFail.desc.includes('50%') && providers[0].quotaLimit === 50, JSON.stringify({ saveFail, afterFail, quotaLimit: providers[0].quotaLimit }));
+quotaLimitMode = 'ok';
+// 恢复 50 的输入状态：保存失败后草稿仍是 60，这里改回 50（与生效值相同 → 不发请求）。
+await setQuotaDraft('50');
+await sleep(120);
+const sameSave = await clickQuotaSave();
+await sleep(300);
+const afterSame = await quotaLimitInfo();
+check('额度使用上限改回当前生效值：保存按钮禁用、不重复提交请求，提示清空', sameSave === false && log.filter((x) => x.path === '/cuckoo/magpie/quota-limit').length === 2 && afterSame && afterSame.value === '50' && afterSame.desc.includes('50%') && afterSame.note === '' && afterSame.saveDisabled === true && afterSame.invalid === false, JSON.stringify({ sameSave, calls: log.filter((x) => x.path === '/cuckoo/magpie/quota-limit').map((x) => x.body), afterSame }));
 // 见 261229-n5g5q2：打开详情默认不自动刷新积分（只读后端快照），刷新按钮后显示上次刷新时间。
 const usageReqsOnOpen = log.filter((x) => x.path === '/cuckoo/magpie/usage');
 check('打开详情默认不自动刷新用量（未发送 refresh:true 的 usage 请求）', detailOpened && detailOpened.found > 0 && usageReqsOnOpen.length === 1 && usageReqsOnOpen[0].body && usageReqsOnOpen[0].body.refresh === false && usageRefreshCount === 0, JSON.stringify({ reqs: usageReqsOnOpen.map((x) => x.body), refreshCount: usageRefreshCount }));
@@ -369,6 +453,223 @@ const reopenedInfo = await probeAllInfo();
 check('取消后重新打开详情：不残留进度与汇总，无休息账号时不显示「一键测试休息账号」', reopenedInfo && reopenedInfo.progress === '' && reopenedInfo.hasBatchBtn === false && reopenedInfo.rows.every((r) => !r.hasRest && r.note === ''), JSON.stringify(reopenedInfo));
 await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
 await sleep(300);
+// 见 261231-m3zt8l（调整自 261231-njdbzx）：服务商详情弹窗未选择模型时，关闭前先弹提醒弹窗（不再关闭后在页面顶部显示 Banner）。
+// 弹窗有「去选择模型」（关闭提醒、详情保持打开并切到「模型」页签）与「暂不设置」（关闭提醒并真正关闭详情）两个按钮；
+// 底部「关闭」/ 标题栏 X / 详情内 Escape 未选模型时都先弹提醒；提醒弹窗 Escape / 点遮罩视为取消、只关提醒、留在详情；
+// 选到模型后关闭不再提醒；「添加账号」保持不提醒直接进入登录方式选择框；模型设置子弹窗的 Escape 只关闭它自己。
+const closeNoticeInfo = () => ev(`(() => {
+  const alerts = [...document.querySelectorAll('[role=alertdialog]')];
+  const details = [...document.querySelectorAll('dialog.astryx-dialog')];
+  const detail = details.find((d) => d.querySelector('#cuckoo-detail-panel-models')) || null;
+  const warn = alerts.find((a) => a.getAttribute('data-cuckoo-detail-model-warn') === '1') || null;
+  const tabs = detail ? [...detail.querySelectorAll('[role=tab]')] : [];
+  const selectedTab = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || null;
+  const modelsPanel = detail ? detail.querySelector('#cuckoo-detail-panel-models') : null;
+  const modelsPane = detail ? detail.querySelector('.cuckoo-detail-pane[role=tabpanel][id=cuckoo-detail-panel-models]') : null;
+  const toolbar = detail ? detail.querySelector('.cuckoo-detail-models-toolbar') : null;
+  const banners = [...document.querySelectorAll('.astryx-banner')].map((b) => ({
+    status: b.getAttribute('data-status') || '',
+    text: (b.innerText || '').replace(/\\s+/g, ' ').trim(),
+  }));
+  const warnButtons = warn ? [...warn.querySelectorAll('button')].map((b) => (b.innerText || '').trim()).filter(Boolean) : [];
+  return {
+    alertCount: alerts.length,
+    warnOpen: !!warn && warn.open === true && warn.getBoundingClientRect().height > 0,
+    warnText: warn ? (warn.innerText || '').replace(/\\s+/g, ' ').trim() : '',
+    warnButtons,
+    detailOpen: !!detail,
+    detailVisible: !!detail && detail.open === true && detail.getBoundingClientRect().height > 0,
+    detailCount: details.length,
+    selectedTab: selectedTab ? (selectedTab.innerText || '').replace(/\\s+/g, ' ').trim() : '',
+    modelsHidden: modelsPanel ? modelsPanel.hasAttribute('hidden') : null,
+    modelsVisible: !!modelsPane && !modelsPane.hasAttribute('hidden') && modelsPane.getBoundingClientRect().height > 0,
+    modelsScrollTop: modelsPane ? modelsPane.scrollTop : null,
+    toolbarVisible: !!toolbar && toolbar.getBoundingClientRect().height > 0,
+    toolbarText: toolbar ? toolbar.innerText.replace(/\\s+/g, ' ').trim().slice(0, 120) : '',
+    bannerCount: banners.length,
+    modelNoticeCount: banners.filter((b) => b.text.includes('还没有选择模型') || b.text.includes('已关闭：')).length,
+    noticeHasGoBtn: [...document.querySelectorAll('.astryx-banner button')].some((b) => (b.innerText || '').trim() === '去选择模型'),
+    chooserOpen: !!document.querySelector('.cuckoo-choice-list'),
+  };
+})()`);
+const clickDetailClose = () => ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); if (!d) return false; const b = [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (!b) return false; b.click(); return true; })()');
+const clickDetailHeaderX = () => ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); if (!d) return false; const h = d.querySelector(".astryx-dialog-header"); const b = h && [...h.querySelectorAll("button")].find((e) => e.getAttribute("aria-label") === "Close" || (e.innerText || "").trim() === "Close"); if (!b) return false; b.click(); return true; })()');
+const pressEscape = () => ev('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))');
+const openAcmeDetail = async () => {
+  await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (all.length) all[0].click(); })()');
+  await sleep(900);
+};
+// 页面内刷新 status（模拟页面重新拉取 /cuckoo/magpie/status），让 UI 拿到恢复后的 mock 状态；不依赖内部 refreshStatus。
+const refreshStatusForNotice = async () => {
+  await ev('(() => { const b = [...document.querySelectorAll("button")].find((e) => (e.getAttribute("aria-label") || "").includes("刷新") || (e.innerText || "").trim() === "刷新"); if (b) b.click(); })()');
+  await sleep(700);
+};
+const clickWarnButton = (label) => ev('(() => { const a = document.querySelector("[role=alertdialog]"); if (!a) return false; const b = [...a.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === ' + JSON.stringify(label) + '); if (!b) return false; b.click(); return true; })()');
+const clickWarnBackdrop = () => ev('(() => { const a = document.querySelector("[role=alertdialog]"); if (!a) return false; a.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true })); a.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, cancelable: true })); a.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); return true; })()');
+const detailUsageReqs = () => log.filter((x) => x.path === '/cuckoo/magpie/usage').length;
+// 先把 mock provider 的模型清空（模拟用户默认一个都不选），再打开详情。
+providers[0].selectedModels = [];
+providers[0].accounts = providers[0].accounts.map((a) => ({ ...a, models: [] }));
+await openAcmeDetail();
+const noticeOpen = await closeNoticeInfo();
+check('未选模型打开详情：正常显示（无提示框、无提醒），默认在「账号」页签', noticeOpen.detailOpen === true && noticeOpen.alertCount === 0 && noticeOpen.modelNoticeCount === 0 && noticeOpen.selectedTab.startsWith('账号') && noticeOpen.modelsHidden === true, JSON.stringify(noticeOpen));
+// a) 点底部「关闭」→ 详情不关闭，弹出提醒弹窗（role=alertdialog），没有 #17 那种「已关闭：…」Banner。
+const noticeClose1 = await clickDetailClose();
+await sleep(500);
+const noticeAfterClose1 = await closeNoticeInfo();
+check('未选模型点「关闭」：详情保持打开，弹出含「还没有选择模型」「DSH 模型菜单」的提醒弹窗，不再出现已关闭 Banner', noticeClose1 === true && noticeAfterClose1.detailOpen === true && noticeAfterClose1.detailVisible === true && noticeAfterClose1.warnOpen === true && noticeAfterClose1.warnText.includes('还没有选择模型') && noticeAfterClose1.warnText.includes('DSH 模型菜单') && noticeAfterClose1.warnText.includes('至少勾选一个模型') && !noticeAfterClose1.warnText.includes('已关闭') && noticeAfterClose1.modelNoticeCount === 0 && noticeAfterClose1.noticeHasGoBtn === false, JSON.stringify(noticeAfterClose1));
+// b) 提醒弹窗有「去选择模型」和「暂不设置」两个按钮。
+check('提醒弹窗带「去选择模型」「暂不设置」两个按钮', noticeAfterClose1.warnButtons.includes('去选择模型') && noticeAfterClose1.warnButtons.includes('暂不设置') && noticeAfterClose1.warnButtons.length === 2, JSON.stringify(noticeAfterClose1.warnButtons));
+// c) 点「去选择模型」→ 提醒弹窗消失、详情仍打开且当前页签为「模型」，模型目录可见、从顶部展示，不重新请求详情用量。
+const usageBeforeGo = detailUsageReqs();
+const noticeGo = await clickWarnButton('去选择模型');
+await sleep(700);
+const noticeAfterGo = await closeNoticeInfo();
+check('提醒弹窗点「去选择模型」：提醒消失、详情保持打开并切到「模型」页签（模型目录可见、从顶部展示），不重新请求详情', noticeGo === true && noticeAfterGo.warnOpen === false && noticeAfterGo.alertCount === 0 && noticeAfterGo.detailOpen === true && noticeAfterGo.detailVisible === true && noticeAfterGo.selectedTab.startsWith('模型') && noticeAfterGo.modelsHidden === false && noticeAfterGo.modelsVisible === true && noticeAfterGo.modelsScrollTop === 0 && noticeAfterGo.toolbarVisible === true && noticeAfterGo.toolbarText.includes('模型目录') && detailUsageReqs() === usageBeforeGo && noticeAfterGo.modelNoticeCount === 0, JSON.stringify({ after: noticeAfterGo, usageBeforeGo, usageAfter: detailUsageReqs() }));
+// 仍在模型页且未选模型时再点「关闭」→ 再次弹出提醒（详情不关闭）。
+const noticeCloseAgain = await clickDetailClose();
+await sleep(450);
+const noticeAgain = await closeNoticeInfo();
+check('仍未选模型时再次点「关闭」：再次弹出提醒弹窗，详情保持打开', noticeCloseAgain === true && noticeAgain.detailOpen === true && noticeAgain.warnOpen === true && noticeAgain.warnText.includes('还没有选择模型') && noticeAgain.selectedTab.startsWith('模型'), JSON.stringify(noticeAgain));
+// 提醒弹窗按 Escape → 只关提醒、详情仍在（不关闭详情）；随后在详情内按 Escape（未选模型）→ 弹出提醒、详情不关闭。
+await pressEscape();
+await sleep(450);
+const noticeWarnEsc = await closeNoticeInfo();
+check('提醒弹窗按 Escape：只关闭提醒弹窗（视为取消、留在详情），详情保持打开且仍在「模型」页签', noticeWarnEsc.warnOpen === false && noticeWarnEsc.alertCount === 0 && noticeWarnEsc.detailOpen === true && noticeWarnEsc.detailVisible === true && noticeWarnEsc.selectedTab.startsWith('模型') && noticeWarnEsc.modelsVisible === true && noticeWarnEsc.modelNoticeCount === 0, JSON.stringify(noticeWarnEsc));
+await pressEscape();
+await sleep(450);
+const noticeAfterEsc = await closeNoticeInfo();
+check('未选模型在详情内按 Escape：详情不关闭，弹出提醒弹窗', noticeAfterEsc.detailOpen === true && noticeAfterEsc.detailVisible === true && noticeAfterEsc.warnOpen === true && noticeAfterEsc.warnText.includes('还没有选择模型') && noticeAfterEsc.modelNoticeCount === 0, JSON.stringify(noticeAfterEsc));
+// 提醒弹窗点遮罩（点它自己）→ 只关提醒、留在详情；提醒弹窗不误关详情。
+const warnBackdropClick = await clickWarnBackdrop();
+await sleep(450);
+const noticeWarnBackdrop = await closeNoticeInfo();
+check('提醒弹窗点遮罩：只关闭提醒弹窗（视为取消、留在详情），详情保持打开', warnBackdropClick === true && noticeWarnBackdrop.warnOpen === false && noticeWarnBackdrop.alertCount === 0 && noticeWarnBackdrop.detailOpen === true && noticeWarnBackdrop.detailVisible === true, JSON.stringify(noticeWarnBackdrop));
+// 标题栏 X（未选模型）→ 同样只弹提醒、详情不关闭；随后点「去选择模型」回到模型页。
+const noticeHeaderX = await clickDetailHeaderX();
+await sleep(500);
+const noticeAfterX = await closeNoticeInfo();
+check('未选模型点标题栏关闭（X）：不关闭详情，弹出提醒弹窗', noticeHeaderX === true && noticeAfterX.detailOpen === true && noticeAfterX.detailVisible === true && noticeAfterX.warnOpen === true && noticeAfterX.warnText.includes('还没有选择模型') && noticeAfterX.modelNoticeCount === 0, JSON.stringify(noticeAfterX));
+await clickWarnButton('去选择模型');
+await sleep(500);
+const noticeBeforeRefresh = await closeNoticeInfo();
+const refreshModelsClick = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const b = pane && [...pane.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "重新获取模型"); if (!b) return false; b.click(); return true; })()');
+await sleep(900);
+const noticeAfterRefresh = await closeNoticeInfo();
+const noticeCloseAfterRefresh = await clickDetailClose();
+await sleep(500);
+const noticeAfterRefreshClose = await closeNoticeInfo();
+const noticeRefreshReqs = log.filter((x) => x.path === '/cuckoo/magpie/refresh');
+check('模型页「重新获取模型」后 selectedModels 仍为空：点「关闭」仍只弹提醒、详情不关闭', refreshModelsClick === true && noticeRefreshReqs.length === 1 && noticeBeforeRefresh.detailOpen === true && noticeBeforeRefresh.selectedTab.startsWith('模型') && noticeAfterRefresh.detailOpen === true && noticeAfterRefresh.modelsVisible === true && noticeCloseAfterRefresh === true && noticeAfterRefreshClose.detailOpen === true && noticeAfterRefreshClose.detailVisible === true && noticeAfterRefreshClose.warnOpen === true && noticeAfterRefreshClose.warnText.includes('还没有选择模型') && noticeAfterRefreshClose.modelNoticeCount === 0, JSON.stringify({ refreshModelsClick, refreshReqs: noticeRefreshReqs.length, before: noticeBeforeRefresh, afterRefresh: noticeAfterRefresh, closed: noticeAfterRefreshClose }));
+// d) 点提醒弹窗「暂不设置」→ 提醒消失、详情真正关闭，不出现任何残留提醒/Banner。
+const noticeCancel = await clickWarnButton('暂不设置');
+await sleep(500);
+const noticeAfterCancel = await closeNoticeInfo();
+check('提醒弹窗点「暂不设置」：提醒消失、详情真正关闭，无残留提醒与 Banner', noticeCancel === true && noticeAfterCancel.warnOpen === false && noticeAfterCancel.alertCount === 0 && noticeAfterCancel.detailOpen === false && noticeAfterCancel.detailCount === 0 && noticeAfterCancel.modelNoticeCount === 0 && noticeAfterCancel.noticeHasGoBtn === false, JSON.stringify(noticeAfterCancel));
+// 重新打开详情并点「关闭」弹出提醒，点「去选择模型」回到模型页，随后在模型页勾选一个模型 → POST /cuckoo/magpie/models {provider:'acme', ids:['acme-fast']}。
+await openAcmeDetail();
+await clickDetailClose();
+await sleep(450);
+const noticeBeforeGoPick = await closeNoticeInfo();
+await clickWarnButton('去选择模型');
+await sleep(600);
+const noticeBeforePick = await closeNoticeInfo();
+const pickModel = () => ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const btn = pane && [...pane.querySelectorAll("button[aria-pressed]")].find((b) => (b.innerText || "").includes("Acme Fast")); if (!btn) return { clicked: false }; const before = btn.getAttribute("aria-pressed"); btn.click(); return { clicked: true, before }; })()');
+const pickResult = await pickModel();
+await sleep(700);
+const picked = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const btn = pane && [...pane.querySelectorAll("button[aria-pressed]")].find((b) => (b.innerText || "").includes("Acme Fast")); const tab = d && [...d.querySelectorAll("[role=tab]")].find((t) => (t.innerText || "").trim().startsWith("模型")); return { pressed: btn ? btn.getAttribute("aria-pressed") : null, tabText: tab ? (tab.innerText || "").replace(/\\s+/g, " ").trim() : "", detailOpen: !!d }; })()');
+const pickReqs = log.filter((x) => x.path === '/cuckoo/magpie/models');
+check('模型页勾选一个模型：POST /cuckoo/magpie/models {provider:\'acme\', ids:[\'acme-fast\']}，勾选态与页签计数更新', noticeBeforeGoPick.warnOpen === true && noticeBeforePick.modelsVisible === true && noticeBeforePick.selectedTab.startsWith('模型') && pickResult.clicked === true && pickResult.before === 'false' && pickReqs.length === 1 && pickReqs[0].body && pickReqs[0].body.provider === 'acme' && Array.isArray(pickReqs[0].body.ids) && pickReqs[0].body.ids.join() === 'acme-fast' && picked.pressed === 'true' && picked.tabText.includes('1 / 1') && providers[0].selectedModels.join() === 'acme-fast', JSON.stringify({ before: noticeBeforePick, pick: pickResult, picked, reqs: pickReqs.map((x) => x.body) }));
+// e) 选了模型后点「关闭」→ 详情直接关闭，不出现提醒弹窗。
+const noticeClose3 = await clickDetailClose();
+await sleep(500);
+const noticeAfterClose3 = await closeNoticeInfo();
+check('选了模型后点「关闭」：详情直接关闭，不出现未选模型提醒弹窗', noticeClose3 === true && noticeAfterClose3.detailOpen === false && noticeAfterClose3.detailCount === 0 && noticeAfterClose3.warnOpen === false && noticeAfterClose3.alertCount === 0 && noticeAfterClose3.modelNoticeCount === 0, JSON.stringify(noticeAfterClose3));
+// f) 回归：已选模型的 provider 打开详情后点「关闭」直接关闭、不提醒。
+await openAcmeDetail();
+const selectedOpen = await closeNoticeInfo();
+const noticeClose4 = await clickDetailClose();
+await sleep(450);
+const closedSelected = await closeNoticeInfo();
+check('已选模型的 provider：打开详情后点「关闭」直接关闭，不出现未选模型提醒', selectedOpen.detailOpen === true && selectedOpen.warnOpen === false && noticeClose4 === true && closedSelected.detailCount === 0 && closedSelected.warnOpen === false && closedSelected.alertCount === 0 && closedSelected.modelNoticeCount === 0, JSON.stringify({ open: selectedOpen, closed: closedSelected }));
+// 模型设置子弹窗（嵌套 Dialog）：未选模型时按 Escape 只关闭子弹窗，不关闭详情、不弹出未选模型提醒。
+providers[0].selectedModels = [];
+providers[0].accounts = providers[0].accounts.map((a) => ({ ...a, models: [] }));
+await openAcmeDetail();
+await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const tab = d && [...d.querySelectorAll("[role=tab]")].find((t) => (t.innerText || "").trim().startsWith("模型")); if (tab) tab.click(); })()');
+await sleep(450);
+const settingsOpened = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const b = pane && [...pane.querySelectorAll("button")].find((e) => (e.getAttribute("aria-label") || "").startsWith("设置 ")); if (!b) return false; b.click(); return true; })()');
+await sleep(500);
+const settingsBeforeEsc = await ev('(() => ({ dialogs: document.querySelectorAll("dialog.astryx-dialog").length, settingsOpen: [...document.querySelectorAll("dialog.astryx-dialog")].some((d) => (d.innerText || "").includes("模型设置")) }))()');
+await pressEscape();
+await sleep(450);
+const settingsAfterEsc = await closeNoticeInfo();
+check('未选模型时打开「模型设置」子弹窗按 Escape：只关闭子弹窗，详情保持打开且不弹出未选模型提醒', settingsOpened === true && settingsBeforeEsc.settingsOpen === true && settingsAfterEsc.warnOpen === false && settingsAfterEsc.modelNoticeCount === 0 && settingsAfterEsc.detailOpen === true && settingsAfterEsc.selectedTab.startsWith('模型'), JSON.stringify({ settingsOpened, before: settingsBeforeEsc, after: settingsAfterEsc }));
+// 提醒弹窗打开时模型设置等其它行为不回归：先点「关闭」弹提醒，按 Escape 关掉提醒回到详情，再打开模型设置并用 Escape 只关它自己。
+await clickDetailClose();
+await sleep(450);
+const reopenWarn = await closeNoticeInfo();
+await pressEscape();
+await sleep(400);
+const afterReopenWarnEsc = await closeNoticeInfo();
+const settingsOpened2 = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const pane = d && d.querySelector("#cuckoo-detail-panel-models"); const b = pane && [...pane.querySelectorAll("button")].find((e) => (e.getAttribute("aria-label") || "").startsWith("设置 ")); if (!b) return false; b.click(); return true; })()');
+await sleep(500);
+await pressEscape();
+await sleep(450);
+const settingsAfterEsc2 = await closeNoticeInfo();
+check('提醒弹窗打开后按 Escape 关掉提醒再打开「模型设置」：Escape 只关子弹窗，详情保持打开且不残留提醒', reopenWarn.warnOpen === true && afterReopenWarnEsc.warnOpen === false && afterReopenWarnEsc.detailOpen === true && settingsOpened2 === true && settingsAfterEsc2.warnOpen === false && settingsAfterEsc2.detailOpen === true && settingsAfterEsc2.selectedTab.startsWith('模型'), JSON.stringify({ reopenWarn: reopenWarn.warnOpen, afterReopenWarnEsc, settingsOpened2, settingsAfterEsc2 }));
+// g) 「添加账号」保持不提醒：未选模型时正常关闭详情并打开登录方式选择框，不出现未选模型提醒。
+await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const tab = d && [...d.querySelectorAll("[role=tab]")].find((t) => (t.innerText || "").trim().startsWith("账号")); if (tab) tab.click(); })()');
+await sleep(450);
+const addAccountClick = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => x.querySelector("#cuckoo-detail-panel-models")); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "添加账号"); if (!b) return false; b.click(); return true; })()');
+await sleep(500);
+const addAccountAfter = await closeNoticeInfo();
+const chooserOpen = await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => (x.innerText || "").includes("用哪种方式登录 Acme AI")); return !!d && !!d.querySelector(".cuckoo-choice-list"); })()');
+// 关闭动画期间旧详情可能还在 DOM 里，断言看详情面板是否仍可见/可交互，而不是只看节点数。
+check('未选模型点「添加账号」：直接关闭详情并打开登录方式选择框，不弹出未选模型提醒', addAccountClick === true && addAccountAfter.detailOpen === false && addAccountAfter.chooserOpen === true && addAccountAfter.warnOpen === false && addAccountAfter.alertCount === 0 && addAccountAfter.modelNoticeCount === 0 && chooserOpen === true, JSON.stringify({ addAccountClick, after: addAccountAfter, chooserOpen }));
+// 关掉选择框，恢复原状（已选 acme-fast、账号带模型）再关闭详情，继续原有验收用例。
+await ev('(() => { const d = [...document.querySelectorAll("dialog.astryx-dialog")].find((x) => (x.innerText || "").includes("用哪种方式登录 Acme AI")); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "取消"); if (b) b.click(); })()');
+await sleep(450);
+providers[0].selectedModels = ['acme-fast'];
+providers[0].accounts = providers[0].accounts.map((a) => ({ ...a, models: [{ id: 'acme-fast', name: 'Acme Fast', contextWindow: 128000 }] }));
+await refreshStatusForNotice();
+const guardReset = await ev('(() => ({ details: document.querySelectorAll("dialog.astryx-dialog").length, alerts: document.querySelectorAll("[role=alertdialog]").length, notices: [...document.querySelectorAll(".astryx-banner")].filter((b) => (b.innerText || "").includes("还没有选择模型") || (b.innerText || "").includes("已关闭：")).length }))()');
+if (guardReset.details !== 0 || guardReset.alerts !== 0 || guardReset.notices !== 0) { console.log('GUARD_RESET_WARN', JSON.stringify(guardReset)); }
+// 见 261229-uo5425：账号详情弹窗打开时每个账号行显示「使用中 · N / 空闲」，并在弹窗打开期间每 2 秒轮询 status 实时更新。
+// mock：先让 acme#b 有 2 个在途请求（inFlight 键为 provider|account），另一个账号空闲；随后改为 1 个并带最近活跃会话，验证数字与悬停说明跟随刷新；关闭弹窗后不再轮询。
+const activeRows = () => ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); if (!d) return null; return [...d.querySelectorAll("#cuckoo-detail-panel-accounts .cuckoo-detail-account-item")].map((row) => { const el = row.querySelector(".cuckoo-detail-active"); const dot = el && el.querySelector("[role=img]"); return { name: row.querySelector(".cuckoo-detail-name")?.innerText.trim() || "", text: el ? el.innerText.replace(/\\s+/g, " ").trim() : "", title: el ? el.getAttribute("title") : null, dot: dot ? dot.getAttribute("aria-label") : null }; }); })()');
+status.inFlight = {};
+status.activeUse = {};
+status.recentSessions = {};
+await ev('(() => { const btns = [...document.querySelectorAll("button")]; const all = btns.filter((e) => (e.innerText || "").trim() === "详情"); if (!all.length) return { found: 0 }; all[0].click(); return { found: all.length }; })()');
+await sleep(900);
+const activeIdle = await activeRows();
+check('账号行显示使用中状态：初始无在途请求时两个账号都显示「空闲」，并带悬停说明', Array.isArray(activeIdle) && activeIdle.length === 2 && activeIdle.every((r) => r.text === '空闲' && r.dot === '空闲' && r.title === '当前没有在途请求（空闲）。'), JSON.stringify(activeIdle));
+// 让 acme#b 有 2 个在途请求（键为 provider|account），等待弹窗内的 2 秒轮询把数字刷新出来。
+status.inFlight = { 'acme|acme#b': 2 };
+status.activeUse = { acme: { 'acme#b': 2 } };
+status.recentSessions = { acme: { 'acme#b': 1, acme: 9 } };
+await sleep(2600);
+const activeBusy = await activeRows();
+const busyRow = activeBusy && activeBusy.find((r) => r.name === 'acme-b@example.test');
+const idleRow = activeBusy && activeBusy.find((r) => r.name === 'acme@example.test');
+check('弹窗打开期间轮询 status：acme#b 显示「使用中 · 2」，空闲账号仍显示「空闲」', activeBusy && activeBusy.length === 2 && busyRow && busyRow.text === '使用中 · 2' && busyRow.dot === '使用中 · 2' && idleRow && idleRow.text === '空闲' && idleRow.title.includes('当前没有在途请求（空闲）'), JSON.stringify(activeBusy));
+check('使用中悬停说明：在途请求数（含辅助请求）+ 最近活跃会话参考 + 空闲含义', !!busyRow && busyRow.title.includes('当前有 2 个请求正在使用这个账号') && busyRow.title.includes('含正在进行的对话/辅助请求') && busyRow.title.includes('最近 5 分钟有 1 个对话由它回答') && busyRow.title.includes('仅供参考，不代表当前在途') && busyRow.title.includes('空闲表示当前没有在途请求'), JSON.stringify(busyRow));
+// 在途数降为 1：轮询后数字随 mock 更新，不再显示旧的 2。
+status.inFlight = { 'acme|acme#b': 1 };
+await sleep(2600);
+const activeOne = await activeRows();
+const oneRow = activeOne && activeOne.find((r) => r.name === 'acme-b@example.test');
+check('轮询后数字随 inFlight 变化更新：「使用中 · 2」→「使用中 · 1」', oneRow && oneRow.text === '使用中 · 1' && oneRow.title.includes('当前有 1 个请求正在使用这个账号') && activeOne.every((r) => r.name === 'acme-b@example.test' || r.text === '空闲'), JSON.stringify(activeOne));
+// 关闭详情弹窗后不再轮询 status（清理定时器）。
+await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = d && [...d.querySelectorAll("button")].find((e) => (e.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
+await sleep(350);
+const pollCountClosed = statusPollCount;
+await sleep(2600);
+check('关闭详情弹窗后不再轮询 status（2.6 秒内无额外 status 请求）', statusPollCount === pollCountClosed, JSON.stringify({ closed: pollCountClosed, after: statusPollCount }));
+status.inFlight = {};
+status.activeUse = {};
+status.recentSessions = {};
 // 打开导出账号弹窗
 const exportOpened = await ev('(() => { const btns = [...document.querySelectorAll("button")]; const b = btns.find((e) => (e.innerText || "").trim() === "导出账号"); if (!b) return false; b.click(); return true; })()');
 await sleep(700);

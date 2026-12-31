@@ -4,8 +4,15 @@
 // - quotaSignal：按插件返回的窗口通用计算，不依赖窗口名。
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
-import { pickMainWindow, windowRatio, pctOf, badgeQuotaOf, badgeSlidesOf, shortWindowName, resetInText } from "../lib/magpie/badge-quota.js";
+// 隔离用户数据：MagpieService 构造时读 prefs.json 的 quotaLimit（261229-o6npsf），这里按默认 80 断言。
+const tmpData = fs.mkdtempSync(path.join(os.tmpdir(), "cuckoo-compat-"));
+process.env.DSH_CUCKOO_DATA = tmpData;
+
+import { pickMainWindow, windowRatio, pctOf, badgeQuotaOf, badgeSlidesOf, shortWindowName, resetInText, usageToneOf } from "../lib/magpie/badge-quota.js";
 import { normalizeUsage } from "../lib/magpie/usage.js";
 import { MagpieService } from "../lib/magpie/service.js";
 
@@ -115,6 +122,20 @@ test("badge-quota：边界窗口的数值/百分比回退与短名规则", () =>
   assert.equal(resetInText("bad", now), "");
 });
 
+test("badge-quota：usageToneOf 按 90% / 100% 分档，无比例回退 ok", () => {
+  assert.equal(usageToneOf(-1), "ok");
+  assert.equal(usageToneOf(NaN), "ok");
+  assert.equal(usageToneOf(undefined), "ok");
+  assert.equal(usageToneOf(0), "ok");
+  assert.equal(usageToneOf(89.9), "ok");
+  assert.equal(usageToneOf(90), "warn");
+  assert.equal(usageToneOf(99.9), "warn");
+  assert.equal(usageToneOf(100), "full");
+  assert.equal(usageToneOf(120), "full");
+  // 与 badgeSlidesOf 的 ratio 字段配合：分档只看比例，不依赖窗口名/插件名
+  const slides = badgeSlidesOf({ windows: [{ name: "Credits", used: 100, limit: 100 }, { name: "Extra", used: 95, limit: 100, aside: true }, { name: "Prepaid", balance: 12.5 }] });
+  assert.deepEqual(slides.map((s) => usageToneOf(s.ratio)), ["full", "warn", "ok"]);
+});
 test("normalizeUsage：保留 kind / startsAt / actions，未知字段与缺失字段不报错", () => {
   // actions 只在插件实现了 auth.action 时保留（hasAction: true，magpie actionsOf 约定）；未声明时丢掉。
   const out = normalizeUsage({
@@ -154,3 +175,5 @@ test("quotaSignal：通用窗口选择不受 aside/credits/窗口名影响", () 
   svc.usageCache.set("p|p", { at: now, value: { windows: [{ name: "Credits", used: 100, limit: 100, resetsAt: iso(now - 1000) }] } });
   assert.equal(svc.quotaSignal("p", "p", now).blocked, false);
 });
+
+try { fs.rmSync(tmpData, { recursive: true, force: true }); } catch (_) { /* ignore */ }

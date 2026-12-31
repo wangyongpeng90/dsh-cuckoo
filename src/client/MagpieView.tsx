@@ -6,7 +6,6 @@ import { Text } from '@astryxdesign/core/Text';
 import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { StatusDot } from '@astryxdesign/core/StatusDot';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
-import { AlertDialog } from '@astryxdesign/core/AlertDialog';
 import { TabList, Tab } from '@astryxdesign/core/TabList';
 import { List, ListItem } from '@astryxdesign/core/List';
 import { Banner } from '@astryxdesign/core/Banner';
@@ -85,7 +84,7 @@ import {
   type ProbeAllProgress,
 } from './magpieProbeAll';
 import {
-  DETAIL_GUARD_TAB, detailModelCatalog, detailModelGuardCopy, shouldBlockDetailClose,
+  DETAIL_MODELS_TAB, detailModelCatalog, detailModelCloseNotice,
 } from './magpieDetailGuard';
 
 /** 账号详情弹窗打开时刷新 status（使用中计数）的间隔；只在弹窗打开且加载器就绪时启用。 */
@@ -450,9 +449,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [modelEdit, setModelEdit] = useState<any | null>(null);
   const [modelSettingBusy, setModelSettingBusy] = useState(false);
   const [confirm, setConfirm] = useState<any | null>(null);
-  // 详情弹窗的「未选择模型」提示框：关闭详情被拦截时打开，见 docs/requirements/261230-ixnzz1-magpie-detail-model-required.md。
-  // 只存 provider id（不存整份 provider 快照），渲染时按当前 status 重新取，避免刷新后文案/状态过期。
-  const [detailModelGuard, setDetailModelGuard] = useState<string | null>(null);
+  // 详情弹窗关闭后的「未选择模型」提醒：存刚关闭的 provider id（不存整份快照），
+  // 渲染时按当前 status 重新取并走纯逻辑 detailModelCloseNotice，避免刷新后文案/状态过期。
+  // 见 docs/requirements/261231-njdbzx-magpie-detail-model-warn-close.md。
+  const [detailModelNotice, setDetailModelNotice] = useState<string | null>(null);
   const [accountTransfer, setAccountTransfer] = useState<any | null>(null);
   const [transferFile, setTransferFile] = useState<File | null>(null);
   const [transferNote, setTransferNote] = useState('');
@@ -469,21 +469,21 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const revealAccountRef = useRef<Element | null>(null);
   const detailPaneRefs = useRef<Record<string, HTMLElement | null>>({ accounts: null, models: null, advanced: null });
   const detailScrollRef = useRef<Record<string, number>>({});
-  // 模型页顶部的「模型目录」工具条与当前页签：拦截关闭后把滚动/焦点落到模型页；见 261230-ixnzz1。
-  const detailModelsToolbarRef = useRef<HTMLElement | null>(null);
-  const detailTabRef = useRef<DetailTab>('accounts');
-  const pendingModelsFocusRef = useRef(false);
-  const [detailModelsFocusTick, setDetailModelsFocusTick] = useState(0);
+  // 提醒里的「去选择模型」重新打开详情时要落到的页签；providerDetail.id 变化时由下方 effect 消费。
+  // 见 261231-njdbzx：页面 effect 默认把页签重置为账号页，用 ref 把「去选择模型」的意图带过这一次重置。
+  const pendingDetailTabRef = useRef<DetailTab | null>(null);
   const usageAnchorRef = useRef<{ node: Element; offset: number } | null>(null);
 
   // 关闭或切换服务商时回到账号页并清空滚动记忆；同一 provider 刷新用量不重置当前页签。
+  // 只有从提醒的「去选择模型」进入时才落到模型页（pendingDetailTabRef 只消费一次）。
   useEffect(() => {
-    setDetailTab('accounts');
+    const pendingTab = pendingDetailTabRef.current;
+    pendingDetailTabRef.current = null;
+    setDetailTab(pendingTab || 'accounts');
     detailScrollRef.current = {};
     setUsageExceptions((prev) => prev.size ? new Set<string>() : prev);
     revealAccountRef.current = null;
     usageAnchorRef.current = null;
-    pendingModelsFocusRef.current = false;
     // 关闭弹窗或切换 provider：中止尚未跑完的一键测试批次，并清掉上一批的进度/汇总。
     cancelProbeAll();
     setProbeAllSummary('');
@@ -501,59 +501,27 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     if (pane) detailScrollRef.current[from] = pane.scrollTop;
     setDetailTab(next);
   }, []);
-  detailTabRef.current = detailTab;
-
-  // 见 261230-ixnzz1：模型页工具条挂载后滚到顶部并把焦点放上去（键盘/读屏用户立刻落在「模型目录」）。
-  const bindDetailModelsToolbar = useCallback((node: HTMLElement | null) => {
-    detailModelsToolbarRef.current = node;
-  }, []);
-  useEffect(() => {
-    if (!pendingModelsFocusRef.current || detailTab !== DETAIL_GUARD_TAB || !providerDetail) return;
-    pendingModelsFocusRef.current = false;
-    const pane = detailPaneRefs.current.models;
-    if (pane) pane.scrollTop = 0;
-    const toolbar = detailModelsToolbarRef.current;
-    if (toolbar && typeof toolbar.focus === 'function') toolbar.focus({ preventScroll: true });
-  }, [detailTab, providerDetail, detailModelsFocusTick]);
-
-  // 见 261230-ixnzz1：提示框只针对当前打开的详情；详情关闭/切换 provider 或 provider 被移除时自动收起，避免残留孤立提示框。
-  useEffect(() => {
-    if (!detailModelGuard) return;
-    if (!providerDetail || providerDetail.id !== detailModelGuard) { setDetailModelGuard(null); return; }
-    const list = (status && status.providers) || [];
-    if (status && !list.some((p: any) => p && p.id === detailModelGuard)) setDetailModelGuard(null);
-  }, [detailModelGuard, providerDetail, status]);
 
   /**
-   * 关闭服务商详情弹窗的统一入口（底部「关闭」、DialogHeader 的 X、Escape、以及「添加账号」先关详情）。
-   * 当前 provider 一个模型都没选时不关闭，而是弹出提示框并切到「模型」页签；提示框的任何关闭方式都不关闭详情。
+   * 关闭服务商详情弹窗的统一入口（底部「关闭」、DialogHeader 的 X、Escape）。
+   * 当前 provider 一个模型都没选时照样关闭（不再拦截），同时在页面顶部给出提醒；
+   * 已选模型则清掉提醒。切换 provider、provider 被移除、以及「添加账号」不触发该提醒。
    * 其它弹窗（模型设置、确认、登录、导出/导入等）不走这里。
-   * 见 docs/requirements/261230-ixnzz1-magpie-detail-model-required.md。
+   * 见 docs/requirements/261231-njdbzx-magpie-detail-model-warn-close.md。
    */
   const requestCloseProviderDetail = () => {
     if (!providerDetail) return;
     const current = ((status && status.providers) || []).find((p: any) => p && p.id === providerDetail.id);
-    if (shouldBlockDetailClose(current)) {
-      setDetailModelGuard(providerDetail.id);
-      return;
-    }
-    setDetailModelGuard(null);
+    setDetailModelNotice(detailModelCloseNotice(current) ? providerDetail.id : null);
     setProviderDetail(null);
   };
 
-  /** 从「未选择模型」提示框切到模型页签：关闭提示框本身、保持详情打开、滚到顶部并聚焦「模型目录」。 */
-  const goToDetailModelsTab = () => {
-    const from = detailTabRef.current;
-    const pane = detailPaneRefs.current[from];
-    if (pane) detailScrollRef.current[from] = pane.scrollTop;
-    // 模型页本次总是从顶部开始展示（不恢复上次滚到一半的位置）。
-    detailScrollRef.current.models = 0;
-    setDetailModelGuard(null);
-    pendingModelsFocusRef.current = true;
-    if (from !== DETAIL_GUARD_TAB) setDetailTab(DETAIL_GUARD_TAB);
-    // 即使已在模型页也递增一次，让聚焦发生在提示框卸载之后（提示框打开时详情被遮罩为 inert，直接聚焦会失败）。
-    setDetailModelsFocusTick((n) => n + 1);
-  };
+  // 见 261231-njdbzx：提醒只针对仍在 status 里且仍未选模型的 provider；provider 被移除或已选到模型后自动收起。
+  useEffect(() => {
+    if (!detailModelNotice) return;
+    const prov = ((status && status.providers) || []).find((p: any) => p && p.id === detailModelNotice);
+    if (!prov || !detailModelCloseNotice(prov)) setDetailModelNotice(null);
+  }, [detailModelNotice, status]);
 
   // 切页签时恢复该页签上次的滚动位置（首次进入为顶部）；只切可见性，不卸载内容，保留筛选/测试等状态。
   useLayoutEffect(() => {
@@ -914,8 +882,14 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
    * 只有用户点「刷新用量」时传 refresh:true 才实时读取并更新「上次刷新」时间。
    * 见 docs/requirements/261229-n5g5q2-magpie-manual-usage-refresh.md。
    */
-  const openProviderDetail = async (id: string, options?: { refresh?: boolean }) => {
+  const openProviderDetail = async (id: string, options?: { refresh?: boolean; tab?: DetailTab }) => {
     const refresh = options?.refresh === true;
+    // 见 261231-njdbzx：打开详情时收起之前的未选模型提醒；「去选择模型」通过 tab 直接落到模型页。
+    setDetailModelNotice(null);
+    // 每次打开/刷新详情都先重置为账号页；只有带 tab 的「去选择模型」才落到指定页签。
+    // 同一 provider 重新打开（id 未变）不会触发下方的 id 变化 effect，所以这里先归位再由 effect 覆盖为 tab。
+    pendingDetailTabRef.current = options?.tab || null;
+    setDetailTab(options?.tab || 'accounts');
     setCheckinNote(null);
     setProbeNote({}); // 换 provider / 重开弹窗时清掉上次的探测提示，避免串到别的账号
     setProbeBusy('');
@@ -1443,6 +1417,32 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
         description={<>完整功能请下载 magpie 客户端：<Link href="https://github.com/yetone/magpie" isExternalLink>https://github.com/yetone/magpie</Link></>}
       />
       {error ? <Banner status="error" title="操作没有完成" description={error} /> : null}
+      {detailModelNotice ? (() => {
+        // 见 261231-njdbzx：用户主动关闭详情且当前 provider 未选模型时的非阻塞提醒。
+        // 复用页面顶部 Banner 区域与纯逻辑 detailModelCloseNotice；带「去选择模型」按钮，点击重新打开详情并落到模型页。
+        const noticeProv = providers.find((p: any) => p && p.id === detailModelNotice) || null;
+        if (!noticeProv) return null;
+        const copy = detailModelCloseNotice(noticeProv);
+        if (!copy) return null;
+        return (
+          <Banner
+            status={copy.tone}
+            title={copy.title}
+            description={copy.text}
+            isDismissable
+            dismissLabel="关闭提醒"
+            onDismiss={() => setDetailModelNotice(null)}
+            endContent={
+              <Button
+                label={copy.actionLabel}
+                variant="secondary"
+                size="sm"
+                onClick={() => { setDetailModelNotice(null); void openProviderDetail(noticeProv.id, { tab: DETAIL_MODELS_TAB }); }}
+              />
+            }
+          />
+        );
+      })() : null}
       {notice ? (
         <Banner
           status="success"
@@ -2126,12 +2126,8 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                         size="sm"
                         icon={<Icon icon={PlusIcon} size="sm" />}
                         onClick={() => {
-                          // 见 261230-ixnzz1：先关详情再开登录方式选择；未选模型时同样被守卫拦下（不关闭详情、不打开选择框）。
-                          if (shouldBlockDetailClose(prov)) {
-                            setDetailModelGuard(prov.id);
-                            return;
-                          }
-                          setDetailModelGuard(null);
+                          // 见 261231-njdbzx：「添加账号」不再被未选模型拦截：正常关闭详情并打开登录方式选择，不触发关闭提醒。
+                          setDetailModelNotice(null);
                           setProviderDetail(null);
                           setChooser(prov);
                         }}
@@ -2375,10 +2371,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                   gap={2}
                   className="cuckoo-detail-models-toolbar"
                   paddingBlock={2}
-                  ref={bindDetailModelsToolbar}
-                  role="region"
-                  aria-label="模型目录"
-                  tabIndex={-1}
                 >
                   <HStack gap={2} vAlign="center" wrap="wrap" hAlign="between">
                     <HStack gap={2} vAlign="center" wrap="wrap">
@@ -2584,28 +2576,6 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
               <Button label="关闭" variant="ghost" onClick={() => requestCloseProviderDetail()} />
             </HStack>
           </Dialog>
-        );
-      })() : null}
-
-      {detailModelGuard ? (() => {
-        // 见 261230-ixnzz1：详情弹窗未选模型时的提示框。AlertDialog 自带 role="alertdialog" 与遮罩；
-        // 它叠在详情之上（嵌套图层，Escape 只关它自己），无论点确认还是按 Escape/取消，都只关闭提示框并切到模型页，
-        // 绝不关闭详情弹窗——用户必须选到至少一个模型才能离开。
-        const guardProv = providers.find((x: any) => x && x.id === detailModelGuard) || null;
-        if (!guardProv) return null;
-        const guardCopy = detailModelGuardCopy(guardProv, detailModelCatalog(guardProv));
-        return (
-          <AlertDialog
-            isOpen
-            onOpenChange={(open: boolean) => { if (!open) goToDetailModelsTab(); }}
-            title={guardCopy.title}
-            description={guardCopy.description}
-            actionLabel={guardCopy.actionLabel}
-            actionVariant="primary"
-            onAction={() => goToDetailModelsTab()}
-            cancelLabel="留在这里"
-            width={520}
-          />
         );
       })() : null}
 

@@ -2,7 +2,7 @@
 id: 261231-gd8f3i
 type: fix
 title: 修复更新 Magpie 插件后加载失败（ENOENT 旧 .pnpm 版本目录）：入口按 realpath 加载并与 pnpm 改写串行
-status: active
+status: done
 branch: fix/261231-gd8f3i-magpie-plugin-update-reload
 created: 2026-12-31
 updated: 2026-12-31
@@ -52,4 +52,6 @@ Error: ENOENT: no such file or directory, open 'C:\Users\Administrator\.dsh\cuck
 - [x] `node --check lib/magpie/loader-host.js lib/magpie/service.js` 通过。
 - [x] 新增 `scripts/test-magpie-plugin-update-reload.mjs` 3/3 通过；全量 `node --test --test-timeout=60000 scripts/test-magpie-*.mjs` 184/184 通过。
 - [x] 修复通用：不按插件名/包名/provider id 特判；仅依赖 pnpm 的 `node_modules/<pkg>` 符号链接布局与 Node ESM 的真实路径解析约定。
-- [ ] 合并 dev / 发布版本：待用户确认是否发布 0.0.22。
+- [x] 合并 dev / 发布版本：0.0.22。
+
+发布：0.0.22

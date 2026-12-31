@@ -83,4 +83,4 @@
 | 261231-4plvqy | Magpie 市场搜索并入 npm 搜索源（对齐 magpie 搜索结果） | done | feat/261231-4plvqy-magpie-market-npm-search |
 | 261231-3h8mfg | 状态栏 Magpie 额度详情卡片视觉改版（对齐账号页用量区风格） | done | feat/261231-3h8mfg-magpie-badge-detail-restyle |
 | 261231-m3zt8l | 服务商详情未选择模型时关闭前弹窗提醒（去选择模型 / 暂不设置） | done | feat/261231-m3zt8l-magpie-detail-model-warn-popup |
-| 261231-gd8f3i | 修复更新 Magpie 插件后加载失败（ENOENT 旧 .pnpm 版本目录） | active | fix/261231-gd8f3i-magpie-plugin-update-reload |
+| 261231-gd8f3i | 修复更新 Magpie 插件后加载失败（ENOENT 旧 .pnpm 版本目录） | done | fix/261231-gd8f3i-magpie-plugin-update-reload |

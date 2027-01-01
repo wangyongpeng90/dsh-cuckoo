@@ -86,3 +86,4 @@
 | 261231-gd8f3i | 修复更新 Magpie 插件后加载失败（ENOENT 旧 .pnpm 版本目录） | done | fix/261231-gd8f3i-magpie-plugin-update-reload |
 | 261231-o3uhog | Magpie 首次接入与模型选择 | active | feat/261231-o3uhog-magpie-onboarding |
 | 270101-vn587t | Magpie AI 引导使用（工具、/cuckoo 命令、指南与管理页问 AI） | active | feat/270101-vn587t-magpie-ai-guide |
+| 270102-d7jqux | 修复 macOS 上安装 Magpie 插件报「pnpm 启动失败：spawn pnpm ENOENT」 | active | fix/270102-d7jqux-magpie-macos-pnpm-runtime |

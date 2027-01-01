@@ -54,7 +54,6 @@ import {
 import { PELICAN_HTML } from './pelicanAssets';
 import MagpieView, { type MagpieSub } from './MagpieView';
 import AskAiDialog from './AskAi';
-import { subscribeUiNav, getUiNavRequest, type UiNavRequest } from './magpieUiNav';
 import { BrandMark, PageHeader, ProviderMark, SectionHead, UpdateDot } from './ui';
 import type { SvgIcon } from './ui';
 import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
@@ -197,8 +196,6 @@ export default function CuckooPage() {
   const [view, setView] = useState<ViewId>('magpie');
   // 首次进入只在拿到本地安装记录后决定落点，显式导航优先。见 261231-o3uhog。
   const [magpieSub, setMagpieSub] = useState<MagpieSub>('auto');
-  // AI 工具 / /cuckoo 命令发来的导航请求（见 magpieUiNav.ts）：切到对应视图，并把服务商详情定位交给 MagpieView。
-  const [magpieFocus, setMagpieFocus] = useState<UiNavRequest | null>(() => getUiNavRequest());
   const [magpieOpen, setMagpieOpen] = useState(true);
   const [capyOpen, setCapyOpen] = useState(true);
   const [magpieInstalled, setMagpieInstalled] = useState(0);
@@ -261,14 +258,6 @@ export default function CuckooPage() {
 
   // 订阅可更新插件数：首次订阅会立刻拉一次后端缓存状态并开始 30s 轮询，卸载时退订。
   useEffect(() => subscribePluginUpdateState(() => setMagpieUpdatable(getPluginUpdateCount())), []);
-
-  // AI 导航：收到新的导航请求时切到 Magpie 对应子页，并把请求交给 MagpieView 打开服务商详情。
-  useEffect(() => subscribeUiNav((request) => {
-    if (!request) return;
-    setView('magpie');
-    setMagpieSub(request.target.view);
-    setMagpieFocus(request);
-  }), []);
 
   const run = async (key: string, action: () => Promise<void>) => {
     setBusy(key);
@@ -434,7 +423,7 @@ export default function CuckooPage() {
                 <SideNavItem
                   label="快速开始"
                   isSelected={view === 'magpie' && magpieSub === 'connect'}
-                  onClick={() => { setView('magpie'); setMagpieSub('connect'); setMagpieFocus(null); }}
+                  onClick={() => { setView('magpie'); setMagpieSub('connect'); }}
                 />
                 <SideNavItem
                   label="已安装"
@@ -445,12 +434,12 @@ export default function CuckooPage() {
                       {magpieInstalled > 0 ? <Badge variant="neutral" label={String(magpieInstalled)} /> : null}
                     </HStack>
                   ) : undefined}
-                  onClick={() => { setView('magpie'); setMagpieSub('installed'); setMagpieFocus(null); }}
+                  onClick={() => { setView('magpie'); setMagpieSub('installed'); }}
                 />
                 <SideNavItem
                   label="订阅市场"
                   isSelected={view === 'magpie' && magpieSub === 'market'}
-                  onClick={() => { setView('magpie'); setMagpieSub('market'); setMagpieFocus(null); }}
+                  onClick={() => { setView('magpie'); setMagpieSub('market'); }}
                 />
               </SideNavItem>
             ))}
@@ -767,7 +756,7 @@ export default function CuckooPage() {
           </VStack>
         ) : null}
 
-        {view === 'magpie' ? <MagpieView sub={magpieSub} onNavigate={setMagpieSub} onInstalledCount={setMagpieInstalled} focus={magpieFocus} /> : null}
+        {view === 'magpie' ? <MagpieView sub={magpieSub} onNavigate={setMagpieSub} onInstalledCount={setMagpieInstalled} /> : null}
 
         {view === 'jifen' ? (
           jifenProvider === '' ? (

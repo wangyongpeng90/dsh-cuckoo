@@ -6,7 +6,7 @@
  *  1. 新建一个独立的 DSH 对话（sessions.create + uiWorkspace.openSession）；
  *  2. 请求宿主只为这个新会话的作用域注册 magpie_* 工具（POST /cuckoo/magpie/ai-session）；
  *  3. 把提问写进新对话的输入框并聚焦（不自动发送）——用户点一下发送按钮就发出去。
- * 提问文本自带使用说明：先读 magpie_guide / docs/magpie-guide.md，写操作先预览再确认，不索要凭据。
+ * 提问文本自带使用说明：先读 magpie_guide / docs/magpie-guide.md，写操作直接调用工具执行（不再确认令牌预览），登录走 magpie_login_start 并把链接发成 Markdown 链接，不索要凭据。
  * 宿主服务不可用（独立预览/旧宿主）时回退到剪贴板并广播事件，绝不复用当前会话。
  * 见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
  */
@@ -21,15 +21,16 @@ export const ASK_AI_QUICK_QUESTIONS: string[] = [
   '怎么更新已安装的 Magpie 插件？',
 ];
 
-/** 把用户问题包装成给 AI 的提问：附带指南、工具与写操作确认规则。 */
+/** 把用户问题包装成给 AI 的提问：附带指南、工具与直接执行规则、登录链接引导。 */
 export function buildAskAiPrompt(question: string): string {
   const q = String(question || '').trim();
   return [
     '【dsh-cuckoo · Magpie 使用助手】请帮我处理这个 Magpie 问题：' + q,
     '',
     '请先调用 magpie_guide 工具（或阅读 dsh-cuckoo 插件目录下的 docs/magpie-guide.md），再用 magpie_status / magpie_provider_detail 等只读工具确认实际状态后回答或处理。',
-    '涉及写操作（安装、卸载、更新、启用/停用插件、选择模型、改路由策略、改额度上限）时，先调用对应工具获取待确认预览，用中文向我复述并取得明确同意后，再带 confirmToken 调用执行；用户没有同意前不要执行。',
-    '不要向我索要密码、验证码、API Key 或 Cookie；需要登录或输入凭据时，请用 magpie_open 带我到管理页对应界面操作。',
+    '推荐插件时用 magpie_market_search（默认 sort=hot 按热度排序），把每个插件的 links.npm 或 links.github 用 Markdown 链接发给我，并说明热度/是否已安装。',
+    '用户明确要求安装、卸载、更新、启用/停用插件、选择模型、改路由策略或改额度上限时，直接调用对应 magpie_* 工具执行，不需要再向用户要确认；有多个候选或不确定时先说明你的选择。',
+    '需要登录时调用 magpie_login_start 获取登录链接，把链接用 Markdown 链接发给我（我点击后会在 DSH 侧栏浏览器打开）；完成后调用 magpie_login_status 确认结果。不要向我索要密码、验证码、API Key 或 Cookie；遇到必须在管理页输入的方式（密码或普通 API Key），直接告诉我到「cuckoo 管理页 → Magpie → 已安装 → 该服务商 → 账号 → 添加账号」操作，不要自动跳转页面。',
   ].join('\n');
 }
 

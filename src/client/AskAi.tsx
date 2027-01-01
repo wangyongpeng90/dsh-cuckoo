@@ -117,7 +117,7 @@ export default function AskAiDialog() {
           <Banner status={s.feedbackTone} title={s.feedbackTone === 'success' ? '已打开新对话' : '没有打开新对话'} description={s.feedback} />
         ) : (
           <Text type="supporting" color="secondary">
-            点击后会新建一个对话并把提问写进输入框；Magpie 助手只在这次新对话里启用，其它对话不受影响。涉及安装、卸载、更新、选模型、改路由策略或额度上限时，AI 会先给出预览并征求你的同意，再执行。
+            点击后会新建一个对话并把提问写进输入框；Magpie 助手只在这次新对话里启用，其它对话不受影响。涉及安装、卸载、更新、选模型、改路由策略或额度上限时，AI 会直接调用工具执行；需要登录时会把登录链接发给你，点击后在 DSH 侧栏浏览器打开。
           </Text>
         )}
         <HStack gap={2} hAlign="end" wrap="wrap" className="cuckoo-dialog-actions">

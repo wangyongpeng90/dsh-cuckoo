@@ -1,5 +1,6 @@
-// Magpie AI 引导（270101-vn587t）回归测试：指南定位、工具定义与只读输出、写操作预览→确认→执行、
-// /cuckoo 命令、按会话作用域启用工具（不常驻）、UI 导航信号与客户端「问 AI」/导航纯逻辑。
+// Magpie AI 引导（270101-vn587t）回归测试：指南定位、工具定义与只读输出、写操作直接执行、市场排序与链接、
+// 登录工具（OAuth / API Key / 状态轮询 / 取消）、/cuckoo 命令（只返回提示、不自动跳转）、
+// 按会话作用域启用工具（不常驻）与客户端「问 AI」纯逻辑。
 // 纯逻辑 + 临时 DSH_CUCKOO_DATA；不启动加载器子进程、不访问网络、不写 ~/.dsh。
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
@@ -14,14 +15,12 @@ const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "cuckoo-magpie-ai-guide-")
 process.env.DSH_CUCKOO_DATA = dataDir;
 
 const { guidePath, readGuide } = await import("../lib/magpie/guide.js");
-const { requestUiNav, getUiNav, normalizeUiTarget, resetUiNav } = await import("../lib/magpie/ui-nav.js");
 const {
   createMagpieTools, registerMagpieAssistant, handleCuckooCommand, summarizeStatus, describeProvider,
-  resetPendingConfirmations, CONFIRM_TTL_MS, armAiSession, disarmAiSession, armedAiSessions,
+  armAiSession, disarmAiSession, armedAiSessions,
 } = await import("../lib/magpie/assistant.js");
 const { mountMagpieRoutes } = await import("../lib/magpie/routes.js");
 const { buildAskAiPrompt, askAi, setAskAiHost, setAskAiServicesForTests, resetAskAiHostForTests, ASK_AI_QUICK_QUESTIONS } = await import("../src/client/magpieAskAi.ts");
-const uiNav = await import("../src/client/magpieUiNav.ts");
 
 after(() => { try { fs.rmSync(dataDir, { recursive: true, force: true }); } catch (_) { /* ignore */ } });
 
@@ -59,10 +58,12 @@ function makeService(overrides = {}) {
   const svc = {
     calls, status: () => status,
     market: async () => ({ ok: true, source: "official", stale: false, items: [
-      { package: "@vendor/alpha-plugin", name: "Alpha AI", summary: { zh: "Alpha 服务", en: "Alpha" }, providers: ["alpha"], providerNames: ["Alpha AI"], source: "community", installSpec: "@vendor/alpha-plugin", installed: true, users: 100, likes: 10 },
-      { package: "@vendor/gamma-plugin", name: "Gamma", summary: { zh: "Gamma 服务", en: "Gamma" }, providers: ["gamma"], providerNames: ["Gamma"], source: "github", installSpec: "@vendor/gamma-plugin", installed: false, users: 50, likes: 5 },
+      { package: "@vendor/alpha-plugin", name: "Alpha AI", summary: { zh: "Alpha 服务", en: "Alpha" }, providers: ["alpha"], providerNames: ["Alpha AI"], source: "community", installSpec: "@vendor/alpha-plugin", installed: true, users: 100, likes: 10, version: "1.2.0", github: { url: "https://github.com/vendor/alpha", stars: 30 }, npm: { version: "1.2.0", homepage: "https://alpha.example.test" } },
+      { package: "@vendor/gamma-plugin", name: "Gamma", summary: { zh: "Gamma 服务", en: "Gamma" }, providers: ["gamma"], providerNames: ["Gamma"], source: "github", installSpec: "@vendor/gamma-plugin", installed: false, users: 50, likes: 5, github: { url: "https://github.com/vendor/gamma", stars: 70 } },
+      { package: "@vendor/delta-plugin", name: "Delta", summary: { zh: "Delta 服务", en: "Delta" }, providers: ["delta"], providerNames: ["Delta"], source: "community", installSpec: "@vendor/delta-plugin", installed: false, users: 50, likes: 20, homepage: "https://delta.example.test", github: { url: "https://github.com/vendor/delta", stars: 5 } },
+      { package: "@vendor/omega-plugin", name: "Omega", summary: { zh: "Omega 服务", en: "Omega" }, providers: ["omega"], providerNames: ["Omega"], source: "third", installSpec: "@vendor/omega-plugin", installed: false, users: 10, likes: 40, github: { url: "https://github.com/vendor/omega", stars: 1 } },
     ] }),
-    detail: async (name) => ({ ok: true, installed: name === "@vendor/alpha-plugin", name, version: "1.2.0", description: "Alpha 插件", source: "community", installSpec: name, installable: true, readme: "# Alpha\n" + "x".repeat(5000), providers: [{ id: "alpha", name: "Alpha" }] }),
+    detail: async (name) => ({ ok: true, installed: name === "@vendor/alpha-plugin", name, version: "1.2.0", description: "Alpha 插件", source: "community", installSpec: name, installable: true, readme: "# Alpha\n" + "x".repeat(5000), providers: [{ id: "alpha", name: "Alpha" }], homepage: "https://alpha.example.test", repository: "https://github.com/vendor/alpha", github: { url: "https://github.com/vendor/alpha", stars: 30 } }),
     usage: async (provider, options) => ({ ok: true, provider, at: "2027-01-01T00:00:00.000Z", lastRefreshAt: "2027-01-01T00:00:00.000Z", cached: options?.refresh !== true, refreshed: options?.refresh === true, accounts: [{ account: provider, label: "a@example.test", ok: true, usage: { windows: [{ name: "Credits", used: 10, limit: 100 }] } }] }),
     checkPluginUpdates: async (force) => ({ ok: true, checkedAt: 1700000001000, source: "official", updates: [{ name: "@vendor/alpha-plugin", version: "1.0.0", latest: "1.2.0", latestSource: "npm", hasUpdate: true, error: "" }] }),
     pluginUpdatesState: () => status.pluginUpdates,
@@ -73,6 +74,12 @@ function makeService(overrides = {}) {
     setModelSelection: async (provider, ids) => { calls.push(["setModelSelection", provider, ids]); return { ok: true, provider, selectedModels: ids }; },
     setRouting: async (provider, routing) => { calls.push(["setRouting", provider, routing]); return { ok: true, provider, routing }; },
     setQuotaLimit: async (provider, limit) => { calls.push(["setQuotaLimit", provider, limit]); return { ok: true, provider, quotaLimit: limit }; },
+    loginNext: async (provider, method, inputs) => { calls.push(["loginNext", provider, method, inputs]); return null; },
+    loginAuthorize: async (provider, method, inputs) => { calls.push(["loginAuthorize", provider, method, inputs]); return { ok: true, session: "sess-1", url: "https://auth.example.test/authorize?state=1", instructions: "打开链接完成授权", method: "auto" }; },
+    loginCallback: (session, code) => { calls.push(["loginCallback", session, code]); return { pending: true }; },
+    loginResult: (session) => { calls.push(["loginResult", session]); return { status: "ok", provider: "alpha", account: "a@example.test" }; },
+    loginApiKey: async (provider, method, inputs, key, account) => { calls.push(["loginApiKey", provider, method, inputs, key, account]); return { ok: true, provider, account: "api-account" }; },
+    loginCancel: async (session) => { calls.push(["loginCancel", session]); return { ok: true }; },
     ...overrides,
   };
   return svc;
@@ -107,7 +114,11 @@ test("指南随包定位：install.json 优先，回退源码目录；readGuide 
   assert.equal(guide.ok, true);
   assert.equal(guide.path, real);
   assert.match(guide.text, /magpie_guide/);
-  assert.match(guide.text, /confirmToken/);
+  assert.doesNotMatch(guide.text, /confirmToken|pending_confirmation|预览 → 确认/);
+  assert.match(guide.text, /写操作直接执行/);
+  assert.match(guide.text, /magpie_login_start/);
+  assert.match(guide.text, /侧栏浏览器/);
+  assert.ok(guide.text.includes("[打开登录页](url)"), "指南包含 Markdown 登录链接写法");
   assert.match(guide.text, /AI 工具清单/);
   assert.match(guide.text, /快速开始/);
   assert.match(guide.text, /\/cuckoo/);
@@ -133,14 +144,18 @@ test("工具定义符合 DSH JSON Schema 子集：名称、参数、输出 rende
   const names = list.map((t) => t.name);
   const expected = [
     "magpie_guide", "magpie_status", "magpie_provider_detail", "magpie_market_search", "magpie_plugin_detail",
-    "magpie_usage", "magpie_check_plugin_updates", "magpie_open",
+    "magpie_usage", "magpie_check_plugin_updates",
     "magpie_install", "magpie_uninstall", "magpie_update_plugin", "magpie_set_plugin_enabled",
     "magpie_select_models", "magpie_set_routing", "magpie_set_quota_limit",
+    "magpie_login_start", "magpie_login_status", "magpie_login_cancel",
   ];
   assert.deepEqual(names.slice().sort(), expected.slice().sort());
+  assert.equal(names.length, 17, "工具总数 17");
+  assert.ok(!names.includes("magpie_open"), "没有自动跳转页面的导航工具");
   assert.equal(new Set(names).size, names.length, "工具名不重复");
   for (const tool of list) {
     assert.ok(typeof tool.description === "string" && tool.description.length > 10, tool.name + " description");
+    assert.equal(tool.parameters.properties.confirmToken, undefined, tool.name + " 不再有 confirmToken 参数");
     assertSchemaSubset(tool.parameters, tool.name + ".parameters");
     assert.equal(tool.parameters.type, "object");
     assert.equal(tool.parameters.additionalProperties, false);
@@ -148,6 +163,13 @@ test("工具定义符合 DSH JSON Schema 子集：名称、参数、输出 rende
     assert.equal(typeof tool.output.render, "function");
     const rendered = tool.output.render({}, "hello");
     assert.deepEqual(rendered, [{ type: "text", text: "hello" }]);
+  }
+  // 写操作工具描述明确「直接执行；仅在用户明确要求时调用」
+  for (const name of ["magpie_install", "magpie_uninstall", "magpie_update_plugin", "magpie_set_plugin_enabled", "magpie_select_models", "magpie_set_routing", "magpie_set_quota_limit"]) {
+    const desc = list.find((t) => t.name === name).description;
+    assert.match(desc, /直接执行/, name + " 描述直接执行");
+    assert.match(desc, /仅在用户明确要求时才调用/, name + " 描述调用条件");
+    assert.doesNotMatch(desc, /confirmToken|预览|确认后/, name + " 描述不含旧流程");
   }
 });
 
@@ -179,6 +201,8 @@ test("只读工具：指南、总览、服务商详情、市场搜索、插件�
   assert.equal(detail.provider.accounts.find((a) => a.key === "alpha").resting, false);
   assert.deepEqual(detail.provider.allModels.map((m) => m.id), ["alpha-fast", "alpha-pro"]);
   assert.equal(detail.provider.methods[0].label, "授权登录");
+  assert.deepEqual(detail.provider.methods[0].labels, { zh: "授权登录" });
+  assert.equal(detail.provider.methods[0].placeholder, "");
   const missing = await callTool(byName.get("magpie_provider_detail"), { provider: "nope" });
   assert.equal(missing.ok, false);
   assert.match(missing.error, /没有这个 provider：nope/);
@@ -190,7 +214,8 @@ test("只读工具：指南、总览、服务商详情、市场搜索、插件�
   assert.equal(market.items[0].package, "@vendor/gamma-plugin");
   assert.equal(market.items[0].installed, false);
   const all = await callTool(byName.get("magpie_market_search"), {});
-  assert.equal(all.items.length, 2);
+  assert.equal(all.items.length, 4);
+  assert.equal(all.sort, "hot");
   const byProvider = await callTool(byName.get("magpie_market_search"), { query: "Alpha AI" });
   assert.equal(byProvider.items.length, 1);
   assert.equal(byProvider.items[0].package, "@vendor/alpha-plugin");
@@ -200,6 +225,12 @@ test("只读工具：指南、总览、服务商详情、市场搜索、插件�
   assert.equal(plugin.version, "1.2.0");
   assert.equal(plugin.readmeTruncated, true);
   assert.equal(plugin.readme.length, 4000);
+  assert.deepEqual(plugin.links, {
+    npm: "https://www.npmjs.com/package/@vendor/alpha-plugin",
+    github: "https://github.com/vendor/alpha",
+    homepage: "https://alpha.example.test",
+    repository: "https://github.com/vendor/alpha",
+  });
 
   const usageCached = await callTool(byName.get("magpie_usage"), { provider: "alpha" });
   assert.equal(usageCached.ok, true);
@@ -213,195 +244,635 @@ test("只读工具：指南、总览、服务商详情、市场搜索、插件�
   assert.equal(updates.ok, true);
   assert.equal(updates.updates[0].hasUpdate, true);
 
-  const nav = await callTool(byName.get("magpie_open"), { view: "installed", provider: "alpha", tab: "models" });
-  assert.equal(nav.ok, true);
-  assert.deepEqual(nav.target, { view: "installed", provider: "alpha", tab: "models" });
-  const badNav = await callTool(byName.get("magpie_open"), { view: "nope" });
-  assert.equal(badNav.ok, false);
+  assert.equal(byName.get("magpie_open"), undefined, "不提供自动导航工具");
   assert.equal(svc.calls.length, 0, "只读工具不调用写方法");
 });
 
-/* ---------- write tools: preview → confirm ---------- */
+/* ---------- market sorting / links, plugin detail links ---------- */
 
-test("写操作先预览不执行，带 confirmToken 确认后才执行；令牌一次性", async () => {
-  resetPendingConfirmations();
-  const { byName, svc } = toolsByService(makeService());
-  const tool = byName.get("magpie_set_quota_limit");
-  const preview = await callTool(tool, { provider: "alpha", limit: 50 });
-  assert.equal(preview.status, "pending_confirmation");
-  assert.ok(preview.confirmToken && preview.confirmToken.length >= 16);
-  assert.match(preview.preview, /从 80% 调整为 50%/);
-  assert.equal(preview.details.from, 80);
-  assert.equal(preview.details.to, 50);
-  assert.equal(svc.calls.length, 0, "预览阶段不执行写操作");
+function marketPackages(out) {
+  return out.items.map((item) => item.package);
+}
 
-  const done = await callTool(tool, { provider: "alpha", limit: 50, confirmToken: preview.confirmToken });
-  assert.equal(done.status, "done");
-  assert.equal(done.result.quotaLimit, 50);
-  assert.deepEqual(svc.calls, [["setQuotaLimit", "alpha", 50]]);
+test("市场搜索：hot/liked/name 排序、limit 截断与 links/version/stars 字段", async () => {
+  const { byName } = toolsByService(makeService());
+  const tool = byName.get("magpie_market_search");
 
-  const replay = await callTool(tool, { provider: "alpha", limit: 50, confirmToken: preview.confirmToken });
-  assert.equal(replay.status, "error");
-  assert.match(replay.error, /无效、已使用或已过期/);
-  assert.equal(svc.calls.length, 1, "令牌不能重复使用");
+  const hot = await callTool(tool, {});
+  assert.equal(hot.ok, true);
+  assert.equal(hot.sort, "hot");
+  assert.equal(hot.source, "official");
+  assert.equal(hot.stale, false);
+  assert.equal(hot.total, 4);
+  assert.equal(hot.shown, 4);
+  // hot：users 降序 → github.stars 降序 → name 升序（gamma 与 delta 同为 50 用户，gamma 星数 70 > delta 5）
+  assert.deepEqual(marketPackages(hot), ["@vendor/alpha-plugin", "@vendor/gamma-plugin", "@vendor/delta-plugin", "@vendor/omega-plugin"]);
+
+  const liked = await callTool(tool, { sort: "liked" });
+  assert.equal(liked.sort, "liked");
+  assert.deepEqual(marketPackages(liked), ["@vendor/omega-plugin", "@vendor/delta-plugin", "@vendor/alpha-plugin", "@vendor/gamma-plugin"]);
+
+  const byNameSort = await callTool(tool, { sort: "name" });
+  assert.equal(byNameSort.sort, "name");
+  assert.deepEqual(marketPackages(byNameSort), ["@vendor/alpha-plugin", "@vendor/delta-plugin", "@vendor/gamma-plugin", "@vendor/omega-plugin"]);
+
+  // 未知 sort 回退 hot；limit 截断并反映在 shown 上
+  const fallback = await callTool(tool, { sort: "bogus", limit: 2 });
+  assert.equal(fallback.sort, "hot");
+  assert.equal(fallback.total, 4);
+  assert.equal(fallback.shown, 2);
+  assert.deepEqual(marketPackages(fallback), ["@vendor/alpha-plugin", "@vendor/gamma-plugin"]);
+  // limit 低于 1 时钳到 1
+  const tiny = await callTool(tool, { limit: 0 });
+  assert.equal(tiny.shown, 1);
+  assert.equal(tiny.items.length, 1);
+  // 搜索后再排序：query 过滤 total 为过滤后的数量
+  const searched = await callTool(tool, { query: "服务", sort: "liked", limit: 2 });
+  assert.equal(searched.total, 4);
+  assert.equal(searched.shown, 2);
+  assert.deepEqual(marketPackages(searched), ["@vendor/omega-plugin", "@vendor/delta-plugin"]);
+
+  // 每条返回 links（npm 始终有；github/homepage 可为空串）、stars、version、github
+  const alpha = hot.items.find((x) => x.package === "@vendor/alpha-plugin");
+  assert.equal(alpha.links.npm, "https://www.npmjs.com/package/@vendor/alpha-plugin");
+  assert.equal(alpha.links.github, "https://github.com/vendor/alpha");
+  assert.equal(alpha.links.homepage, "https://alpha.example.test");
+  assert.equal(alpha.stars, 30);
+  assert.equal(alpha.version, "1.2.0");
+  assert.equal(alpha.github.url, "https://github.com/vendor/alpha");
+  assert.equal(alpha.users, 100);
+  assert.equal(alpha.likes, 10);
+  assert.equal(alpha.installed, true);
+  assert.equal(alpha.installSpec, "@vendor/alpha-plugin");
+  assert.deepEqual(alpha.providers, ["alpha"]);
+  assert.deepEqual(alpha.providerNames, ["Alpha AI"]);
+  const gamma = hot.items.find((x) => x.package === "@vendor/gamma-plugin");
+  assert.equal(gamma.links.npm, "https://www.npmjs.com/package/@vendor/gamma-plugin");
+  assert.equal(gamma.links.github, "https://github.com/vendor/gamma");
+  assert.equal(gamma.links.homepage, "");
+  assert.equal(gamma.version, "");
+  assert.equal(gamma.stars, 70);
+  const delta = hot.items.find((x) => x.package === "@vendor/delta-plugin");
+  assert.equal(delta.links.homepage, "https://delta.example.test");
+  assert.equal(delta.stars, 5);
+  assert.equal(delta.version, "");
+  const omega = hot.items.find((x) => x.package === "@vendor/omega-plugin");
+  assert.equal(omega.links.npm, "https://www.npmjs.com/package/@vendor/omega-plugin");
+  assert.equal(omega.links.github, "https://github.com/vendor/omega");
+  assert.equal(omega.stars, 1);
 });
 
-test("确认令牌与动作/参数绑定：改参数或换动作都会作废", async () => {
-  resetPendingConfirmations();
+test("插件详情 links：repository 回退 github.url，homepage 取 out.homepage", async () => {
+  const base = makeService();
+  const svc = {
+    ...base,
+    detail: async (name) => (name === "@vendor/gamma-plugin"
+      ? { ok: true, installed: false, name, version: "2.0.0", description: "", source: "github", installSpec: name, installable: true, readme: "", repository: "", homepage: "", github: { url: "https://github.com/vendor/gamma-plugin", stars: 3 } }
+      : { ok: false, error: "没有找到这个插件：" + name }),
+  };
+  const { byName } = toolsByService(svc);
+  const out = await callTool(byName.get("magpie_plugin_detail"), { name: "@vendor/gamma-plugin" });
+  assert.equal(out.ok, true);
+  assert.equal(out.links.npm, "https://www.npmjs.com/package/@vendor/gamma-plugin");
+  assert.equal(out.links.github, "https://github.com/vendor/gamma-plugin");
+  assert.equal(out.links.repository, "https://github.com/vendor/gamma-plugin");
+  assert.equal(out.links.homepage, "");
+  assert.equal(out.repository, "https://github.com/vendor/gamma-plugin");
+  const blank = await callTool(byName.get("magpie_plugin_detail"), { name: "  " });
+  assert.equal(blank.ok, false);
+  assert.match(blank.error, /name 不能为空/);
+  const missing = await callTool(byName.get("magpie_plugin_detail"), { name: "@vendor/nope" });
+  assert.equal(missing.ok, false);
+  assert.match(missing.error, /没有找到这个插件：@vendor\/nope/);
+});
+
+/* ---------- write tools: direct execution ---------- */
+
+test("写操作直接执行并返回结果：非法参数与未知 provider 不调用 service；同值返回 unchanged", async () => {
   const { byName, svc } = toolsByService(makeService());
   const quota = byName.get("magpie_set_quota_limit");
-  const routing = byName.get("magpie_set_routing");
 
-  const p1 = await callTool(quota, { provider: "alpha", limit: 60 });
-  const changed = await callTool(quota, { provider: "alpha", limit: 70, confirmToken: p1.confirmToken });
-  assert.equal(changed.status, "error");
-  assert.match(changed.error, /参数不匹配/);
-  const afterChange = await callTool(quota, { provider: "alpha", limit: 60, confirmToken: p1.confirmToken });
-  assert.equal(afterChange.status, "error", "参数不匹配后令牌作废");
-  assert.equal(svc.calls.length, 0);
+  const done = await callTool(quota, { provider: "alpha", limit: 50 });
+  assert.equal(done.ok, true);
+  assert.equal(done.quotaLimit, 50);
+  assert.equal(done.provider, "alpha");
+  assert.deepEqual(svc.calls, [["setQuotaLimit", "alpha", 50]]);
 
-  const p2 = await callTool(quota, { provider: "alpha", limit: 60 });
-  const cross = await callTool(routing, { provider: "alpha", routing: "rotate", confirmToken: p2.confirmToken });
-  assert.equal(cross.status, "error");
-  assert.match(cross.error, /与操作不匹配/);
-  const afterCross = await callTool(quota, { provider: "alpha", limit: 60, confirmToken: p2.confirmToken });
-  assert.equal(afterCross.status, "error");
-  assert.equal(svc.calls.length, 0);
+  const invalid = await callTool(quota, { provider: "alpha", limit: 150 });
+  assert.equal(invalid.ok, false);
+  assert.match(invalid.error, /1–100/);
+  const zero = await callTool(quota, { provider: "alpha", limit: 0 });
+  assert.equal(zero.ok, false);
+  assert.match(zero.error, /1–100/);
+  const unknown = await callTool(quota, { provider: "ghost", limit: 50 });
+  assert.equal(unknown.ok, false);
+  assert.match(unknown.error, /没有这个 provider：ghost/);
+  const blank = await callTool(quota, { provider: "  ", limit: 50 });
+  assert.equal(blank.ok, false);
+  assert.match(blank.error, /provider 不能为空/);
+  assert.equal(svc.calls.length, 1, "校验失败不调用 service");
 
-  const p3 = await callTool(quota, { provider: "alpha", limit: 60 });
-  const ok = await callTool(quota, { provider: "alpha", limit: 60, confirmToken: p3.confirmToken });
-  assert.equal(ok.status, "done");
+  // 同值：返回 unchanged，不重复调用 service
+  const same = await callTool(quota, { provider: "alpha", limit: 80 });
+  assert.equal(same.ok, true);
+  assert.equal(same.unchanged, true);
+  assert.equal(same.quotaLimit, 80);
+  assert.match(same.message, /已经是 80%/);
   assert.equal(svc.calls.length, 1);
 });
 
-test("确认令牌 5 分钟过期；无变化与非法参数不产生令牌", async () => {
-  resetPendingConfirmations();
-  const { byName, svc } = toolsByService(makeService());
-  const tool = byName.get("magpie_set_quota_limit");
-  const preview = await callTool(tool, { provider: "alpha", limit: 55 });
-  const realNow = Date.now;
-  try {
-    Date.now = () => realNow() + CONFIRM_TTL_MS + 1000;
-    const expired = await callTool(tool, { provider: "alpha", limit: 55, confirmToken: preview.confirmToken });
-    assert.equal(expired.status, "error");
-    assert.match(expired.error, /无效、已使用或已过期/);
-  } finally { Date.now = realNow; }
-  assert.equal(svc.calls.length, 0);
-
-  const noChange = await callTool(tool, { provider: "alpha", limit: 80 });
-  assert.equal(noChange.status, "no_change");
-  assert.equal(noChange.confirmToken, undefined);
-  const invalid = await callTool(tool, { provider: "alpha", limit: 150 });
-  assert.equal(invalid.status, "error");
-  assert.match(invalid.error, /1–100/);
-  const unknown = await callTool(tool, { provider: "ghost", limit: 50 });
-  assert.equal(unknown.status, "error");
-  assert.match(unknown.error, /没有这个 provider：ghost/);
-  assert.equal(svc.calls.length, 0);
-});
-
-test("选模型预览列出新增/移除并做 id 校验；确认后调用 setModelSelection", async () => {
-  resetPendingConfirmations();
+test("选模型：直接替换并校验模型 id；同值 unchanged；空数组清空", async () => {
   const { byName, svc } = toolsByService(makeService());
   const tool = byName.get("magpie_select_models");
+
   const bad = await callTool(tool, { provider: "alpha", models: ["alpha-fast", "ghost-model"] });
-  assert.equal(bad.status, "error");
+  assert.equal(bad.ok, false);
   assert.match(bad.error, /ghost-model/);
   assert.match(bad.error, /alpha-pro/);
+  const notArray = await callTool(tool, { provider: "alpha", models: "alpha-fast" });
+  assert.equal(notArray.ok, false);
+  assert.match(notArray.error, /models 必须是模型 id 数组/);
+  const unknown = await callTool(tool, { provider: "ghost", models: ["x"] });
+  assert.equal(unknown.ok, false);
+  assert.match(unknown.error, /没有这个 provider：ghost/);
   assert.equal(svc.calls.length, 0);
 
   const same = await callTool(tool, { provider: "alpha", models: ["alpha-fast"] });
-  assert.equal(same.status, "no_change");
-
-  const preview = await callTool(tool, { provider: "alpha", models: ["alpha-pro"] });
-  assert.equal(preview.status, "pending_confirmation");
-  assert.match(preview.preview, /从 1 个改为 1 个/);
-  assert.match(preview.preview, /新增 Alpha Pro（alpha-pro）/);
-  assert.match(preview.preview, /移除 Alpha Fast（alpha-fast）/);
-  assert.deepEqual(preview.details.added, ["alpha-pro"]);
-  assert.deepEqual(preview.details.removed, ["alpha-fast"]);
+  assert.equal(same.ok, true);
+  assert.equal(same.unchanged, true);
+  assert.deepEqual(same.selectedModels, ["alpha-fast"]);
   assert.equal(svc.calls.length, 0);
 
-  const done = await callTool(tool, { provider: "alpha", models: ["alpha-pro"], confirmToken: preview.confirmToken });
-  assert.equal(done.status, "done");
+  const done = await callTool(tool, { provider: "alpha", models: ["alpha-pro"] });
+  assert.equal(done.ok, true);
+  assert.equal(done.provider, "alpha");
+  assert.deepEqual(done.selectedModels, ["alpha-pro"]);
+  assert.deepEqual(done.added, ["alpha-pro"]);
+  assert.deepEqual(done.removed, ["alpha-fast"]);
   assert.deepEqual(svc.calls, [["setModelSelection", "alpha", ["alpha-pro"]]]);
 
   const clear = await callTool(tool, { provider: "alpha", models: [] });
-  assert.equal(clear.status, "pending_confirmation");
-  assert.match(clear.preview, /从 1 个改为 0 个/);
+  assert.equal(clear.ok, true);
+  assert.deepEqual(clear.selectedModels, []);
+  assert.deepEqual(svc.calls.pop(), ["setModelSelection", "alpha", []]);
+
+  // 去重：重复 id 只保留一个
+  const dup = await callTool(tool, { provider: "alpha", models: ["alpha-pro", "alpha-pro"] });
+  assert.equal(dup.ok, true);
+  assert.deepEqual(svc.calls.pop(), ["setModelSelection", "alpha", ["alpha-pro"]]);
 });
 
-test("路由策略/启停/安装/卸载/更新的预览与校验（通用 provider，无单插件特判）", async () => {
-  resetPendingConfirmations();
+test("路由策略/启停/安装/卸载/更新：直接执行、校验与同值处理（通用 provider，无单插件特判）", async () => {
   const { byName, svc } = toolsByService(makeService());
   const routing = byName.get("magpie_set_routing");
   const bad = await callTool(routing, { provider: "alpha", routing: "round-robin" });
-  assert.equal(bad.status, "error");
+  assert.equal(bad.ok, false);
   assert.match(bad.error, /quota \/ drain \/ rotate \/ order/);
   const single = await callTool(routing, { provider: "beta", routing: "rotate" });
-  assert.equal(single.status, "error");
+  assert.equal(single.ok, false);
   assert.match(single.error, /只能使用 order/);
   const same = await callTool(routing, { provider: "alpha", routing: "quota" });
-  assert.equal(same.status, "no_change");
-  const rp = await callTool(routing, { provider: "alpha", routing: "rotate" });
-  assert.equal(rp.status, "pending_confirmation");
-  assert.match(rp.preview, /从 额度优先（quota） 改为 轮询（rotate）/);
-  const rdone = await callTool(routing, { provider: "alpha", routing: "rotate", confirmToken: rp.confirmToken });
-  assert.equal(rdone.status, "done");
+  assert.equal(same.ok, true);
+  assert.equal(same.unchanged, true);
+  assert.equal(svc.calls.length, 0);
+  const rdone = await callTool(routing, { provider: "alpha", routing: "rotate" });
+  assert.equal(rdone.ok, true);
+  assert.equal(rdone.routing, "rotate");
   assert.deepEqual(svc.calls.pop(), ["setRouting", "alpha", "rotate"]);
 
   const enabled = byName.get("magpie_set_plugin_enabled");
   const noChange = await callTool(enabled, { name: "@vendor/alpha-plugin", enabled: true });
-  assert.equal(noChange.status, "no_change");
-  const ep = await callTool(enabled, { name: "@vendor/alpha-plugin", enabled: false });
-  assert.equal(ep.status, "pending_confirmation");
-  assert.match(ep.preview, /停用 Magpie 插件：@vendor\/alpha-plugin/);
-  const edone = await callTool(enabled, { name: "@vendor/alpha-plugin", enabled: false, confirmToken: ep.confirmToken });
-  assert.equal(edone.status, "done");
+  assert.equal(noChange.ok, true);
+  assert.equal(noChange.unchanged, true);
+  const badEnabled = await callTool(enabled, { name: "@vendor/alpha-plugin", enabled: "yes" });
+  assert.equal(badEnabled.ok, false);
+  assert.match(badEnabled.error, /enabled 必须是 true 或 false/);
+  const edone = await callTool(enabled, { name: "@vendor/alpha-plugin", enabled: false });
+  assert.equal(edone.ok, true);
   assert.deepEqual(svc.calls.pop(), ["setEnabled", "@vendor/alpha-plugin", false]);
   const missing = await callTool(enabled, { name: "@vendor/nope", enabled: false });
-  assert.equal(missing.status, "error");
+  assert.equal(missing.ok, false);
   assert.match(missing.error, /没有安装这个插件/);
 
   const install = byName.get("magpie_install");
-  const ip = await callTool(install, { spec: "@vendor/gamma-plugin" });
-  assert.equal(ip.status, "pending_confirmation");
-  assert.match(ip.preview, /安装 Magpie 订阅插件：@vendor\/gamma-plugin/);
-  const idone = await callTool(install, { spec: "@vendor/gamma-plugin", confirmToken: ip.confirmToken });
-  assert.equal(idone.status, "done");
+  const idone = await callTool(install, { spec: "@vendor/gamma-plugin" });
+  assert.equal(idone.ok, true);
+  assert.equal(idone.spec, "@vendor/gamma-plugin");
+  assert.equal(idone.version, "1.2.0");
   assert.deepEqual(svc.calls.pop(), ["install", "@vendor/gamma-plugin"]);
   const blank = await callTool(install, { spec: "  " });
-  assert.equal(blank.status, "error");
+  assert.equal(blank.ok, false);
+  assert.match(blank.error, /spec 不能为空/);
+  const spaced = await callTool(install, { spec: "@vendor/bad plugin" });
+  assert.equal(spaced.ok, false);
+  assert.match(spaced.error, /spec 不能包含空白字符/);
 
   const uninstall = byName.get("magpie_uninstall");
-  const up = await callTool(uninstall, { name: "@vendor/alpha-plugin" });
-  assert.equal(up.status, "pending_confirmation");
-  assert.match(up.preview, /卸载已安装的 Magpie 插件：@vendor\/alpha-plugin/);
-  assert.deepEqual(up.details.providers, ["alpha"]);
-  const udone = await callTool(uninstall, { name: "@vendor/alpha-plugin", confirmToken: up.confirmToken });
-  assert.equal(udone.status, "done");
+  const udone = await callTool(uninstall, { name: "@vendor/alpha-plugin" });
+  assert.equal(udone.ok, true);
   assert.deepEqual(svc.calls.pop(), ["uninstall", "@vendor/alpha-plugin"]);
+  const missingUninstall = await callTool(uninstall, { name: "@vendor/nope" });
+  assert.equal(missingUninstall.ok, false);
+  assert.match(missingUninstall.error, /没有安装这个插件/);
 
   const update = byName.get("magpie_update_plugin");
-  const pp = await callTool(update, { name: "@vendor/alpha-plugin" });
-  assert.equal(pp.status, "pending_confirmation");
-  assert.match(pp.preview, /已知最新版本 1.2.0/);
-  const pdone = await callTool(update, { name: "@vendor/alpha-plugin", confirmToken: pp.confirmToken });
-  assert.equal(pdone.status, "done");
+  const pdone = await callTool(update, { name: "@vendor/alpha-plugin" });
+  assert.equal(pdone.ok, true);
+  assert.equal(pdone.name, "@vendor/alpha-plugin");
+  assert.equal(pdone.to, "1.2.0");
   assert.deepEqual(svc.calls.pop(), ["updatePlugin", "@vendor/alpha-plugin"]);
+  const missingUpdate = await callTool(update, { name: "@vendor/nope" });
+  assert.equal(missingUpdate.ok, false);
+  assert.match(missingUpdate.error, /没有安装这个插件/);
 });
 
-test("执行失败时返回 failed 且令牌已消耗", async () => {
-  resetPendingConfirmations();
-  const svc = makeService({ setQuotaLimit: async () => ({ ok: false, error: "磁盘写入失败" }) });
+test("写操作失败或抛错时返回 { ok:false, error }，不再有令牌/预览状态", async () => {
+  const failing = makeService({
+    setQuotaLimit: async () => ({ ok: false, error: "磁盘写入失败" }),
+    setRouting: async () => { throw new Error("路由写入异常"); },
+  });
+  const { byName } = toolsByService(failing);
+  const failed = await callTool(byName.get("magpie_set_quota_limit"), { provider: "alpha", limit: 30 });
+  assert.deepEqual(failed, { ok: false, error: "磁盘写入失败" });
+  assert.equal(failed.status, undefined);
+  assert.equal(failed.confirmToken, undefined);
+  const thrown = await callTool(byName.get("magpie_set_routing"), { provider: "alpha", routing: "rotate" });
+  assert.deepEqual(thrown, { ok: false, error: "路由写入异常" });
+});
+
+test("magpie_install 成功后返回 providers（id/displayName/accounts/methods，按 spec 或 npm 匹配）", async () => {
+  const base = makeService();
+  const providers = [
+    {
+      id: "newp", displayName: "New Provider", spec: "@vendor/new-plugin", routing: "quota",
+      accounts: [{ key: "newp", label: "a@example.test" }, { key: "newp#2", label: "b@example.test" }],
+      allModels: [], selectedModels: [], options: [],
+      methods: [
+        { index: 0, type: "oauth", label: "OAuth 登录", labels: { zh: "授权登录" }, placeholder: "粘贴回调", keyless: false, hasPrompts: true, hasSecretPrompt: false },
+        { index: 1, type: "api", label: "API Key", labels: null, placeholder: "", keyless: true, hasPrompts: false, hasSecretPrompt: true },
+      ],
+    },
+    { id: "other", displayName: "Other", spec: "@vendor/other-plugin", accounts: [], allModels: [], selectedModels: [], methods: [], options: [] },
+  ];
+  const svc = { ...base, status: () => ({ ...base.status(), providers }) };
   const { byName } = toolsByService(svc);
-  const tool = byName.get("magpie_set_quota_limit");
-  const p = await callTool(tool, { provider: "alpha", limit: 30 });
-  const failed = await callTool(tool, { provider: "alpha", limit: 30, confirmToken: p.confirmToken });
-  assert.equal(failed.status, "failed");
-  assert.match(failed.error, /磁盘写入失败/);
-  const again = await callTool(tool, { provider: "alpha", limit: 30, confirmToken: p.confirmToken });
-  assert.equal(again.status, "error");
+  const install = byName.get("magpie_install");
+
+  const out = await callTool(install, { spec: "@vendor/new-plugin" });
+  assert.equal(out.ok, true);
+  assert.equal(out.spec, "@vendor/new-plugin");
+  assert.deepEqual(out.providers, [{
+    id: "newp",
+    displayName: "New Provider",
+    accounts: 2,
+    methods: [
+      { index: 0, type: "oauth", label: "OAuth 登录", labels: { zh: "授权登录" }, placeholder: "粘贴回调", keyless: false, hasPrompts: true, hasSecretPrompt: false },
+      { index: 1, type: "api", label: "API Key", labels: null, placeholder: "", keyless: true, hasPrompts: false, hasSecretPrompt: true },
+    ],
+  }]);
+
+  // 通过 npm 字段匹配（provider.spec 为空、p.npm === spec）
+  const npmSvc = { ...base, status: () => ({ ...base.status(), providers: [{ id: "npmp", displayName: "NPM P", spec: "", npm: "@vendor/npm-plugin", accounts: [], methods: [{ index: 0, type: "oauth", label: "OAuth 登录", hasPrompts: false }], allModels: [], selectedModels: [] }] }) };
+  const npmOut = await callTool(toolsByService(npmSvc).byName.get("magpie_install"), { spec: "@vendor/npm-plugin" });
+  assert.equal(npmOut.ok, true);
+  assert.equal(npmOut.providers.length, 1);
+  assert.equal(npmOut.providers[0].id, "npmp");
+  assert.equal(npmOut.providers[0].methods[0].label, "OAuth 登录");
+  assert.equal(npmOut.providers[0].methods[0].labels, null);
+
+  // 没有匹配 provider 时返回空数组
+  const none = await callTool(install, { spec: "@vendor/gamma-plugin" });
+  assert.equal(none.ok, true);
+  assert.deepEqual(none.providers, []);
+
+  // 安装失败时不带 providers
+  const failSvc = makeService({ install: async () => ({ ok: false, error: "网络失败" }) });
+  const failed = await callTool(toolsByService(failSvc).byName.get("magpie_install"), { spec: "@vendor/new-plugin" });
+  assert.deepEqual(failed, { ok: false, error: "网络失败" });
+});
+
+/* ---------- login tools ---------- */
+
+function providerWithMethods(base, providers) {
+  return { ...base, status: () => ({ ...base.status(), providers }) };
+}
+
+test("登录：OAuth auto 流程（无 prompts → authorize → callback → status ok）", async () => {
+  const { byName, svc } = toolsByService(makeService());
+  const start = await callTool(byName.get("magpie_login_start"), { provider: "alpha" });
+  assert.equal(start.ok, true);
+  assert.equal(start.status, "authorize");
+  assert.equal(start.flow, "auto");
+  assert.equal(start.session, "sess-1");
+  assert.equal(start.url, "https://auth.example.test/authorize?state=1");
+  assert.equal(start.instructions, "打开链接完成授权");
+  assert.match(start.message, /完成后告诉我/);
+  assert.deepEqual(svc.calls, [
+    ["loginNext", "alpha", 0, {}],
+    ["loginAuthorize", "alpha", 0, {}],
+    ["loginCallback", "sess-1", ""],
+  ]);
+
+  const status = await callTool(byName.get("magpie_login_status"), { session: "sess-1" });
+  assert.equal(status.ok, true);
+  assert.equal(status.status, "ok");
+  assert.equal(status.provider, "alpha");
+  assert.equal(status.account, "a@example.test");
+  assert.deepEqual(svc.calls.pop(), ["loginResult", "sess-1"]);
+});
+
+test("登录：OAuth 带 select prompt → need_input → 带 inputs 再调 → authorize", async () => {
+  const base = makeService();
+  const svc = {
+    ...base,
+    loginNext: async (provider, method, inputs) => {
+      base.calls.push(["loginNext", provider, method, inputs]);
+      if (!inputs || !inputs.region) {
+        return { type: "select", key: "region", message: "选择区域", placeholder: "", options: [{ label: "中国", value: "cn" }, { label: "美国", value: "us" }] };
+      }
+      return null;
+    },
+  };
+  const { byName } = toolsByService(svc);
+  const first = await callTool(byName.get("magpie_login_start"), { provider: "alpha" });
+  assert.equal(first.ok, true);
+  assert.equal(first.status, "need_input");
+  assert.equal(first.prompt.type, "select");
+  assert.equal(first.prompt.key, "region");
+  assert.equal(first.prompt.message, "选择区域");
+  assert.equal(first.prompt.placeholder, "");
+  assert.deepEqual(first.prompt.options, [{ label: "中国", value: "cn" }, { label: "美国", value: "us" }]);
+  assert.deepEqual(first.inputs, {});
+  assert.ok(!svc.calls.some((c) => c[0] === "loginAuthorize" || c[0] === "loginCallback"), "need_input 时不启动授权");
+
+  const second = await callTool(byName.get("magpie_login_start"), { provider: "alpha", inputs: { region: "cn" } });
+  assert.equal(second.ok, true);
+  assert.equal(second.status, "authorize");
+  assert.equal(second.flow, "auto");
+  assert.equal(second.session, "sess-1");
+  const authCall = svc.calls.find((c) => c[0] === "loginAuthorize");
+  assert.deepEqual(authCall, ["loginAuthorize", "alpha", 0, { region: "cn" }]);
+  assert.deepEqual(svc.calls.find((c) => c[0] === "loginCallback"), ["loginCallback", "sess-1", ""]);
+});
+
+test("登录：password prompt → manual_required，不返回密码值也不启动授权", async () => {
+  const base = makeService();
+  const svc = {
+    ...base,
+    loginNext: async (provider, method, inputs) => {
+      base.calls.push(["loginNext", provider, method, inputs]);
+      return { type: "password", key: "pwd", message: "请输入密码", placeholder: "密码", options: undefined };
+    },
+  };
+  const { byName } = toolsByService(svc);
+  const out = await callTool(byName.get("magpie_login_start"), { provider: "alpha" });
+  assert.equal(out.ok, false);
+  assert.equal(out.status, "manual_required");
+  assert.equal(out.reason, "该登录方式需要在管理页输入密码");
+  assert.deepEqual(out.prompt, { type: "password", key: "pwd", message: "请输入密码", placeholder: "密码" });
+  assert.equal(out.prompt.options, undefined);
+  assert.equal(out.method.index, 0);
+  assert.equal(out.method.type, "oauth");
+  assert.ok(!svc.calls.some((c) => c[0] === "loginAuthorize" || c[0] === "loginCallback"), "password 提示不调用 authorize");
+});
+
+test("登录：code flow 返回 authorize flow code，不启动后台 callback；authorize 失败返回 error", async () => {
+  const base = makeService();
+  const codeSvc = {
+    ...base,
+    loginAuthorize: async (provider, method, inputs) => {
+      base.calls.push(["loginAuthorize", provider, method, inputs]);
+      return { ok: true, session: "sess-code", url: "https://auth.example.test/code", instructions: "复制回调地址", method: "code" };
+    },
+  };
+  const { byName, svc } = toolsByService(codeSvc);
+  const out = await callTool(byName.get("magpie_login_start"), { provider: "alpha" });
+  assert.equal(out.ok, true);
+  assert.equal(out.status, "authorize");
+  assert.equal(out.flow, "code");
+  assert.equal(out.session, "sess-code");
+  assert.equal(out.url, "https://auth.example.test/code");
+  assert.equal(out.instructions, "复制回调地址");
+  assert.match(out.message, /管理页登录弹窗粘贴回调地址或授权码/);
+  assert.ok(!svc.calls.some((c) => c[0] === "loginCallback"), "code flow 不启动后台 callback");
+
+  const failSvc = makeService({ loginAuthorize: async () => ({ ok: false, error: "授权被拒绝" }) });
+  const failed = await callTool(toolsByService(failSvc).byName.get("magpie_login_start"), { provider: "alpha" });
+  assert.deepEqual(failed, { ok: false, error: "授权被拒绝" });
+  assert.ok(!failSvc.calls.some((c) => c[0] === "loginCallback"));
+});
+
+test("登录：need_method（多方法未指定）、按 index 匹配、无登录方式/未知 provider/未知 method", async () => {
+  const base = makeService();
+  const svc = providerWithMethods(base, [{
+    id: "multi", displayName: "Multi", spec: "@vendor/multi-plugin", routing: "quota",
+    accounts: [], allModels: [], selectedModels: [], options: [],
+    methods: [
+      { index: 0, type: "api", label: "API Key", labels: { zh: "密钥" }, placeholder: "sk-...", keyless: false, hasPrompts: false, hasSecretPrompt: false },
+      { index: 2, type: "oauth", label: "OAuth 登录", labels: null, placeholder: "", keyless: false, hasPrompts: false, hasSecretPrompt: false },
+    ],
+  }, { id: "nomethods", displayName: "No Methods", spec: "@vendor/none", accounts: [], allModels: [], selectedModels: [], methods: [], options: [] }]);
+  const { byName } = toolsByService(svc);
+  const start = byName.get("magpie_login_start");
+
+  const need = await callTool(start, { provider: "multi" });
+  assert.equal(need.ok, true);
+  assert.equal(need.status, "need_method");
+  assert.equal(need.provider, "multi");
+  assert.deepEqual(need.methods, [
+    { index: 0, type: "api", label: "API Key", keyless: false, hasPrompts: false, hasSecretPrompt: false },
+    { index: 2, type: "oauth", label: "OAuth 登录", keyless: false, hasPrompts: false, hasSecretPrompt: false },
+  ]);
+  assert.equal(base.calls.length, 0, "need_method 不调用登录方法");
+
+  // method 按 methods[].index 匹配（index=2，不是数组下标）
+  const chosen = await callTool(start, { provider: "multi", method: 2 });
+  assert.equal(chosen.ok, true);
+  assert.equal(chosen.status, "authorize");
+  assert.deepEqual(base.calls.find((c) => c[0] === "loginAuthorize"), ["loginAuthorize", "multi", 2, {}]);
+
+  const badMethod = await callTool(start, { provider: "multi", method: 1 });
+  assert.equal(badMethod.ok, false);
+  assert.match(badMethod.error, /没有这个登录方式：multi \/ 1/);
+  assert.match(badMethod.error, /0（API Key）/);
+  assert.match(badMethod.error, /2（OAuth 登录）/);
+
+  const noMethods = await callTool(start, { provider: "nomethods" });
+  assert.equal(noMethods.ok, false);
+  assert.match(noMethods.error, /没有可用的登录方式/);
+  const ghost = await callTool(start, { provider: "ghost" });
+  assert.equal(ghost.ok, false);
+  assert.match(ghost.error, /没有这个 provider：ghost/);
+  const blank = await callTool(start, { provider: " " });
+  assert.equal(blank.ok, false);
+  assert.match(blank.error, /provider 不能为空/);
+});
+
+test("登录：API keyless 直接完成（含 need_input）；非 keyless → manual_required", async () => {
+  const base = makeService();
+  const svc = providerWithMethods(base, [
+    { id: "keyless", displayName: "Keyless", spec: "@vendor/keyless", routing: "quota", accounts: [], allModels: [], selectedModels: [], options: [], methods: [{ index: 0, type: "api", label: "免密钥", keyless: true, hasPrompts: false }] },
+    { id: "apikey", displayName: "API Key Cloud", spec: "@vendor/apikey", routing: "quota", accounts: [], allModels: [], selectedModels: [], options: [], methods: [{ index: 0, type: "api", label: "API Key", keyless: false }] },
+    { id: "othertype", displayName: "Other", spec: "@vendor/other", routing: "quota", accounts: [], allModels: [], selectedModels: [], options: [], methods: [{ index: 0, type: "import", label: "从文件导入" }] },
+  ]);
+  const { byName } = toolsByService(svc);
+  const start = byName.get("magpie_login_start");
+
+  const keyless = await callTool(start, { provider: "keyless" });
+  assert.equal(keyless.ok, true);
+  assert.equal(keyless.status, "done");
+  assert.equal(keyless.provider, "keyless");
+  assert.equal(keyless.account, "api-account");
+  assert.deepEqual(base.calls.find((c) => c[0] === "loginApiKey"), ["loginApiKey", "keyless", 0, {}, "", ""]);
+
+  const manual = await callTool(start, { provider: "apikey" });
+  assert.equal(manual.ok, false);
+  assert.equal(manual.status, "manual_required");
+  assert.match(manual.reason, /需要 API Key/);
+  assert.equal(manual.method.index, 0);
+  assert.ok(!base.calls.some((c) => c[0] === "loginApiKey" && c[1] === "apikey"), "非 keyless 不调用 loginApiKey");
+
+  const other = await callTool(start, { provider: "othertype" });
+  assert.equal(other.ok, false);
+  assert.equal(other.status, "manual_required");
+  assert.match(other.reason, /管理页/);
+  assert.equal(other.method.index, 0);
+
+  // keyless 但需要 select/text 输入：先 need_input，带 inputs 再调后完成
+  const promptBase = makeService();
+  const promptSvc = {
+    ...promptBase,
+    status: () => ({ ...promptBase.status(), providers: [{ id: "keylessp", displayName: "Keyless P", spec: "@vendor/keylessp", routing: "quota", accounts: [], allModels: [], selectedModels: [], options: [], methods: [{ index: 0, type: "api", label: "免密钥", keyless: true, hasPrompts: true }] }] }),
+    loginNext: async (provider, method, inputs) => {
+      promptBase.calls.push(["loginNext", provider, method, inputs]);
+      if (!inputs || !inputs.workspace) return { type: "text", key: "workspace", message: "填写工作区标识", placeholder: "例如 acme" };
+      return null;
+    },
+  };
+  const pTools = toolsByService(promptSvc);
+  const pStart = pTools.byName.get("magpie_login_start");
+  const needInput = await callTool(pStart, { provider: "keylessp" });
+  assert.equal(needInput.ok, true);
+  assert.equal(needInput.status, "need_input");
+  assert.deepEqual(needInput.prompt, { type: "text", key: "workspace", message: "填写工作区标识", placeholder: "例如 acme" });
+  assert.equal(needInput.inputs.workspace, undefined);
+  assert.ok(!promptBase.calls.some((c) => c[0] === "loginApiKey"), "need_input 时不调用 loginApiKey");
+  const done = await callTool(pStart, { provider: "keylessp", inputs: { workspace: "acme" } });
+  assert.equal(done.ok, true);
+  assert.equal(done.status, "done");
+  assert.deepEqual(promptBase.calls.find((c) => c[0] === "loginApiKey"), ["loginApiKey", "keylessp", 0, { workspace: "acme" }, "", ""]);
+
+  // keyless + password prompt → manual_required
+  const pwdBase = makeService();
+  const pwdSvc = {
+    ...pwdBase,
+    status: () => ({ ...pwdBase.status(), providers: [{ id: "keylesspw", displayName: "Keyless PW", spec: "@vendor/keylesspw", routing: "quota", accounts: [], allModels: [], selectedModels: [], options: [], methods: [{ index: 0, type: "api", label: "免密钥", keyless: true, hasPrompts: true }] }] }),
+    loginNext: async () => ({ type: "password", key: "secret", message: "请输入密码", placeholder: "" }),
+  };
+  const pwdOut = await callTool(toolsByService(pwdSvc).byName.get("magpie_login_start"), { provider: "keylesspw" });
+  assert.equal(pwdOut.ok, false);
+  assert.equal(pwdOut.status, "manual_required");
+  assert.equal(pwdOut.prompt.type, "password");
+  assert.ok(!pwdBase.calls.some((c) => c[0] === "loginApiKey"));
+
+  // loginApiKey 失败返回 { ok:false, error }
+  const failSvc = providerWithMethods(makeService({ loginApiKey: async () => ({ ok: false, error: "上游拒绝" }) }), [{ id: "keyless", displayName: "Keyless", spec: "@vendor/keyless", routing: "quota", accounts: [], allModels: [], selectedModels: [], options: [], methods: [{ index: 0, type: "api", label: "免密钥", keyless: true, hasPrompts: false }] }]);
+  const failOut = await callTool(toolsByService(failSvc).byName.get("magpie_login_start"), { provider: "keyless" });
+  assert.deepEqual(failOut, { ok: false, error: "上游拒绝" });
+});
+
+test("登录状态轮询：pending（waitSeconds:0 立即返回）、pending→ok（waitSeconds:1 每秒轮询）、error、unknown、超时 pending", async () => {
+  // 立即返回 pending，带 stage/provider/account
+  const pendingSvc = makeService();
+  pendingSvc.loginResult = (session) => { pendingSvc.calls.push(["loginResult", session]); return { status: "pending", stage: "refreshing", provider: "alpha", account: "a@example.test" }; };
+  const pendingOut = await callTool(toolsByService(pendingSvc).byName.get("magpie_login_status"), { session: "sess-p" });
+  assert.deepEqual(pendingOut, { ok: true, status: "pending", stage: "refreshing", provider: "alpha", account: "a@example.test" });
+  assert.equal(pendingSvc.calls.length, 1, "waitSeconds 默认 0 只查询一次");
+
+  // 无 stage 字段时 pending 只含 status
+  const plainPending = makeService();
+  plainPending.loginResult = (session) => { plainPending.calls.push(["loginResult", session]); return { status: "pending" }; };
+  const plainOut = await callTool(toolsByService(plainPending).byName.get("magpie_login_status"), { session: "sess-p2", waitSeconds: 0 });
+  assert.deepEqual(plainOut, { ok: true, status: "pending" });
+  assert.equal(plainPending.calls.length, 1);
+  // 非数字/负数 waitSeconds 按 0 处理
+  const badWait = await callTool(toolsByService(makeService({ loginResult: () => ({ status: "pending" }) })).byName.get("magpie_login_status"), { session: "s", waitSeconds: "abc" });
+  assert.deepEqual(badWait, { ok: true, status: "pending" });
+
+  // 第一次 pending、第二次 ok：waitSeconds:1 会等待约 1 秒后返回 ok
+  let polls = 0;
+  const polling = makeService({
+    loginResult: (session) => {
+      polls += 1;
+      return polls === 1 ? { status: "pending", stage: "refreshing" } : { status: "ok", provider: "alpha", account: "acct-1" };
+    },
+  });
+  const startedAt = Date.now();
+  const polled = await callTool(toolsByService(polling).byName.get("magpie_login_status"), { session: "sess-wait", waitSeconds: 1 });
+  const elapsed = Date.now() - startedAt;
+  assert.deepEqual(polled, { ok: true, status: "ok", provider: "alpha", account: "acct-1" });
+  assert.equal(polls, 2, "轮询两次：pending 后再次查询得到 ok");
+  assert.ok(elapsed >= 900, "每秒轮询一次，实际等待约 1 秒，实际 " + elapsed + "ms");
+
+  // error 分支
+  const errorSvc = makeService({ loginResult: () => ({ status: "error", error: "授权被拒绝" }) });
+  const errorOut = await callTool(toolsByService(errorSvc).byName.get("magpie_login_status"), { session: "sess-e" });
+  assert.deepEqual(errorOut, { ok: false, status: "error", error: "授权被拒绝" });
+  const errorNoMsg = makeService({ loginResult: () => ({ status: "error" }) });
+  const errorNoMsgOut = await callTool(toolsByService(errorNoMsg).byName.get("magpie_login_status"), { session: "sess-e2" });
+  assert.deepEqual(errorNoMsgOut, { ok: false, status: "error", error: "登录失败" });
+
+  // unknown 分支
+  const unknownSvc = makeService({ loginResult: () => ({ status: "unknown" }) });
+  const unknownOut = await callTool(toolsByService(unknownSvc).byName.get("magpie_login_status"), { session: "sess-u" });
+  assert.deepEqual(unknownOut, { ok: false, status: "unknown", error: "登录会话已失效，请重新开始登录" });
+
+  // loginResult 抛错 → error
+  const throwSvc = makeService({ loginResult: () => { throw new Error("查询异常"); } });
+  const throwOut = await callTool(toolsByService(throwSvc).byName.get("magpie_login_status"), { session: "sess-t" });
+  assert.deepEqual(throwOut, { ok: false, status: "error", error: "查询异常" });
+
+  // session 为空
+  const blank = await callTool(toolsByService(makeService()).byName.get("magpie_login_status"), { session: "  " });
+  assert.equal(blank.ok, false);
+  assert.match(blank.error, /session 不能为空/);
+
+  // 一直 pending：waitSeconds:1 等待约 1 秒后仍返回 pending（不当作失败）
+  let stuckPolls = 0;
+  const stuck = makeService();
+  stuck.loginResult = () => { stuckPolls += 1; return { status: "pending", stage: "refreshing" }; };
+  const stuckStartedAt = Date.now();
+  const stuckOut = await callTool(toolsByService(stuck).byName.get("magpie_login_status"), { session: "sess-stuck", waitSeconds: 1 });
+  assert.deepEqual(stuckOut, { ok: true, status: "pending" }, "等待超时仍 pending 只返回最简 pending");
+  assert.equal(stuckPolls, 2, "等待 1 秒期间共查询两次");
+  assert.ok(Date.now() - stuckStartedAt >= 900, "超时返回前确实等待了约 1 秒");
+});
+
+test("magpie_login_cancel：调用 loginCancel 并返回 { ok:true }；取消失败也返回 ok", async () => {
+  const { byName, svc } = toolsByService(makeService());
+  const out = await callTool(byName.get("magpie_login_cancel"), { session: "sess-1" });
+  assert.deepEqual(out, { ok: true });
+  assert.deepEqual(svc.calls, [["loginCancel", "sess-1"]]);
+
+  const failSvc = makeService({ loginCancel: async () => { throw new Error("会话不存在"); } });
+  const failed = await callTool(toolsByService(failSvc).byName.get("magpie_login_cancel"), { session: "sess-2" });
+  assert.deepEqual(failed, { ok: true });
+
+  const blank = await callTool(byName.get("magpie_login_cancel"), { session: "" });
+  assert.equal(blank.ok, false);
+  assert.match(blank.error, /session 不能为空/);
+});
+
+test("登录：loginNext / loginAuthorize / loginApiKey 抛错时返回 { ok:false, error }", async () => {
+  const nextFail = makeService({ loginNext: async () => { throw new Error("提示读取失败"); } });
+  const a = await callTool(toolsByService(nextFail).byName.get("magpie_login_start"), { provider: "alpha" });
+  assert.deepEqual(a, { ok: false, error: "提示读取失败" });
+  const authFail = makeService({ loginAuthorize: async () => { throw new Error("授权异常"); } });
+  const b = await callTool(toolsByService(authFail).byName.get("magpie_login_start"), { provider: "alpha" });
+  assert.deepEqual(b, { ok: false, error: "授权异常" });
+  const keyFail = providerWithMethods(makeService({ loginApiKey: async () => { throw new Error("Key 写入异常"); } }), [{ id: "keyless", displayName: "Keyless", spec: "@vendor/keyless", routing: "quota", accounts: [], allModels: [], selectedModels: [], options: [], methods: [{ index: 0, type: "api", label: "免密钥", keyless: true, hasPrompts: false }] }]);
+  const c = await callTool(toolsByService(keyFail).byName.get("magpie_login_start"), { provider: "keyless" });
+  assert.deepEqual(c, { ok: false, error: "Key 写入异常" });
 });
 
 /* ---------- registration, prompt section, /cuckoo ---------- */
@@ -465,18 +936,18 @@ test("按会话启用工具：只注册到目标会话的 agent.ctx，其它会�
   const armed = armAiSession("sess-a");
   assert.equal(armed.ok, true);
   assert.equal(armed.armed, true);
-  assert.equal(armed.tools, 15);
-  assert.equal(a.state.tools.length, 15);
+  assert.equal(armed.tools, 17);
+  assert.equal(a.state.tools.length, 17);
   assert.equal(b.state.tools.length, 0, "其它会话不受影响");
   assert.ok(a.state.tools.every((t) => t.name.startsWith("magpie_")));
   assert.deepEqual(armedAiSessions(), ["sess-a"]);
   // 重复启用幂等
   const again = armAiSession("sess-a");
   assert.equal(again.ok, true);
-  assert.equal(a.state.tools.length, 15);
+  assert.equal(a.state.tools.length, 17);
   // 会话销毁自动释放
   state.emit("agent/disposed", { agent: a });
-  assert.equal(a.state.disposed, 15);
+  assert.equal(a.state.disposed, 17);
   assert.deepEqual(armedAiSessions(), []);
   // 会话尚未创建时先挂起，agent/created 后再注册
   const pending = armAiSession("sess-late");
@@ -485,16 +956,16 @@ test("按会话启用工具：只注册到目标会话的 agent.ctx，其它会�
   assert.equal(pending.armed, false);
   const late = state.addAgent("sess-late");
   state.emit("agent/created", { agent: late });
-  assert.equal(late.state.tools.length, 15);
+  assert.equal(late.state.tools.length, 17);
   assert.deepEqual(armedAiSessions(), ["sess-late"]);
   // 手动释放
   assert.equal(disarmAiSession("sess-late").ok, true);
-  assert.equal(late.state.disposed, 15);
+  assert.equal(late.state.disposed, 17);
   // 卸载插件：已启用的会话工具全部释放，之后不能再启用
   armAiSession("sess-a");
-  assert.equal(a.state.tools.length, 30);
+  assert.equal(a.state.tools.length, 34);
   dispose();
-  assert.equal(a.state.disposed, 30);
+  assert.equal(a.state.disposed, 34);
   assert.deepEqual(armedAiSessions(), []);
   assert.equal(armAiSession("sess-a").ok, false);
   assert.equal(armAiSession("").ok, false);
@@ -519,29 +990,25 @@ test("registerMagpieAssistant 在服务缺失或注册抛错时不崩，且不�
   d2();
 });
 
-test("/cuckoo 命令：菜单、导航子命令、状态、指南、open 与未知子命令", async () => {
-  resetUiNav();
+test("/cuckoo 命令：只返回入口提示（不自动跳转）、状态、指南、open 与未知子命令", async () => {
   const svc = makeService();
   const run = (rawInput) => handleCuckooCommand({ rawInput }, () => svc);
 
   const menu = run("");
   assert.equal(menu.kind, "success");
-  for (const s of ["/cuckoo start", "/cuckoo installed", "/cuckoo market", "/cuckoo status", "/cuckoo guide", "/cuckoo open <provider>", "快速开始", "订阅市场"]) {
+  for (const s of ["/cuckoo start", "/cuckoo installed", "/cuckoo market", "/cuckoo status", "/cuckoo guide", "/cuckoo open <provider>", "快速开始", "订阅市场", "不会自动跳转页面"]) {
     assert.ok(menu.text.includes(s), "菜单包含 " + s);
   }
   assert.equal(run("help").kind, "success");
 
-  assert.equal(run("start").kind, "success");
-  assert.deepEqual(getUiNav(0).target, { view: "connect" });
-  const seq1 = getUiNav(0).seq;
-  assert.equal(run("快速开始").kind, "success");
-  assert.equal(getUiNav(seq1).target.view, "connect", "重复请求产生新 seq");
-  assert.ok(getUiNav(seq1).seq > seq1);
-
-  assert.equal(run("installed").kind, "success");
-  assert.deepEqual(getUiNav(0).target, { view: "installed" });
-  assert.equal(run("market").kind, "success");
-  assert.deepEqual(getUiNav(0).target, { view: "market" });
+  // 导航类子命令只返回入口路径提示，不写任何导航信号、不切页。
+  for (const [cmd, expected] of [["start", "快速开始"], ["快速开始", "快速开始"], ["connect", "快速开始"], ["installed", "已安装"], ["已安装", "已安装"], ["market", "订阅市场"], ["订阅市场", "订阅市场"]]) {
+    const out = run(cmd);
+    assert.equal(out.kind, "success", cmd);
+    assert.ok(out.text.includes(expected), cmd + " 提示包含 " + expected);
+    assert.ok(out.text.includes("不会自动跳转页面"), cmd + " 明确不跳转");
+    assert.ok(out.text.includes("cuckoo 管理页"), cmd + " 给出管理页路径");
+  }
 
   const status = run("status");
   assert.equal(status.kind, "success");
@@ -562,7 +1029,8 @@ test("/cuckoo 命令：菜单、导航子命令、状态、指南、open 与未�
   const open = run("open alpha");
   assert.equal(open.kind, "success");
   assert.match(open.text, /Alpha AI/);
-  assert.deepEqual(getUiNav(0).target, { view: "installed", provider: "alpha" });
+  assert.ok(open.text.includes("详情入口"));
+  assert.ok(open.text.includes("不会自动跳转页面"));
   const openMissing = run("open ghost");
   assert.equal(openMissing.kind, "error");
   assert.match(openMissing.text, /没有这个 provider：ghost/);
@@ -581,32 +1049,10 @@ test("/cuckoo 命令：菜单、导航子命令、状态、指南、open 与未�
   assert.equal(noSvc("status").kind, "error");
   assert.match(noSvc("status").text, /尚未启动/);
   assert.equal(noSvc("open alpha").kind, "error");
-});
 
-/* ---------- ui-nav state & route ---------- */
-
-test("ui-nav 信号：校验、递增 seq、after 去重", () => {
-  resetUiNav();
-  assert.equal(normalizeUiTarget({ view: "nope" }).ok, false);
-  assert.equal(normalizeUiTarget({ view: "connect", provider: "alpha", tab: "bad" }).ok, false);
-  assert.equal(normalizeUiTarget({ view: "connect", tab: "models" }).ok, false);
-  assert.deepEqual(normalizeUiTarget({ provider: "alpha" }).target, { view: "installed", provider: "alpha" });
-  assert.deepEqual(normalizeUiTarget({ view: "connect", provider: "alpha" }).target, { view: "connect", provider: "alpha" });
-  assert.equal(requestUiNav({ view: "bogus" }).ok, false);
-  assert.deepEqual(getUiNav(0), { ok: true, seq: 0, target: null, at: 0 });
-  const first = requestUiNav({ view: "connect" });
-  assert.equal(first.ok, true);
-  assert.equal(first.seq, 1);
-  assert.deepEqual(getUiNav(0).target, { view: "connect" });
-  assert.equal(getUiNav(1).target, null);
-  const second = requestUiNav({ view: "installed", provider: "alpha", tab: "models" });
-  assert.equal(second.seq, 2);
-  assert.deepEqual(getUiNav(1).target, { view: "installed", provider: "alpha", tab: "models" });
-  assert.equal(getUiNav(2).target, null);
-});
-
-test("GET /cuckoo/magpie/ui-nav 返回最新导航目标并按 after 去重（不依赖 MagpieService）", async () => {
-  resetUiNav();
+  // 不自动跳转：导航信号模块、路由与客户端导航接收器都已移除
+  assert.equal(fs.existsSync(path.join(ROOT, "lib", "magpie", "ui-nav.js")), false, "宿主 ui-nav 模块已移除");
+  assert.equal(fs.existsSync(path.join(ROOT, "src", "client", "magpieUiNav.ts")), false, "客户端导航接收器已移除");
   const routes = new Map();
   mountMagpieRoutes(
     (route, fn) => routes.set(route, fn),
@@ -614,24 +1060,8 @@ test("GET /cuckoo/magpie/ui-nav 返回最新导航目标并按 after 去重（�
     (res, status, body) => { res.result = { status, body }; },
     () => null,
   );
-  const get = async (url) => {
-    const req = Readable.from([]);
-    req.method = "GET"; req.url = url;
-    const res = {};
-    await routes.get("/cuckoo/magpie/ui-nav")(req, res);
-    return res.result;
-  };
-  let out = await get("/cuckoo/magpie/ui-nav?after=0");
-  assert.deepEqual(out, { status: 200, body: { ok: true, seq: 0, target: null, at: 0 } });
-  requestUiNav({ view: "connect" });
-  out = await get("/cuckoo/magpie/ui-nav?after=0");
-  assert.equal(out.body.ok, true);
-  assert.equal(out.body.seq, 1);
-  assert.deepEqual(out.body.target, { view: "connect" });
-  out = await get("/cuckoo/magpie/ui-nav?after=1");
-  assert.equal(out.body.target, null);
-  out = await get("/cuckoo/magpie/ui-nav");
-  assert.deepEqual(out.body.target, { view: "connect" }, "缺省 after=0：尚未见过任何 seq 的客户端能拿到最新目标");
+  assert.equal(routes.has("/cuckoo/magpie/ui-nav"), false, "不再暴露导航路由");
+  assert.equal(routes.has("/cuckoo/magpie/ai-session"), true, "按会话启用工具路由仍在");
 });
 
 test("POST /cuckoo/magpie/ai-session 为指定会话启用工具；GET 列出已启用会话", async () => {
@@ -661,8 +1091,8 @@ test("POST /cuckoo/magpie/ai-session 为指定会话启用工具；GET 列出已
     out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "sess-route" });
     assert.equal(out.body.ok, true);
     assert.equal(out.body.armed, true);
-    assert.equal(out.body.tools, 15);
-    assert.equal(agent.state.tools.length, 15);
+    assert.equal(out.body.tools, 17);
+    assert.equal(agent.state.tools.length, 17);
     out = await call("GET", "/cuckoo/magpie/ai-session");
     assert.deepEqual(out.body.armed, ["sess-route"]);
     out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "" });
@@ -670,14 +1100,14 @@ test("POST /cuckoo/magpie/ai-session 为指定会话启用工具；GET 列出已
     assert.match(out.body.error, /缺少 sessionId/);
     out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "sess-route", disarm: true });
     assert.equal(out.body.ok, true);
-    assert.equal(agent.state.disposed, 15);
+    assert.equal(agent.state.disposed, 17);
     // 未知会话先挂起，等 agent/created 后自动注册
     out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "sess-future" });
     assert.equal(out.body.ok, true);
     assert.equal(out.body.pending, true);
     const future = state.addAgent("sess-future");
     state.emit("agent/created", { agent: future });
-    assert.equal(future.state.tools.length, 15);
+    assert.equal(future.state.tools.length, 17);
   } finally {
     dispose();
   }
@@ -685,14 +1115,20 @@ test("POST /cuckoo/magpie/ai-session 为指定会话启用工具；GET 列出已
 
 /* ---------- client pure logic: ask AI & navigation receiver ---------- */
 
-test("问 AI 提问构造：附带指南路径、只读优先与写操作确认规则、不索要凭据", () => {
+test("问 AI 提问构造：附带指南路径、写操作直接执行、登录链接与不索要凭据", () => {
   const prompt = buildAskAiPrompt("账号为什么在休息？");
   assert.match(prompt, /账号为什么在休息？/);
   assert.match(prompt, /magpie_guide/);
   assert.match(prompt, /docs[\\/]magpie-guide\.md/);
-  assert.match(prompt, /confirmToken/);
-  assert.match(prompt, /取得明确同意/);
+  assert.match(prompt, /直接调用/);
+  assert.match(prompt, /magpie_market_search/);
+  assert.match(prompt, /sort=hot/);
+  assert.match(prompt, /Markdown 链接/);
+  assert.match(prompt, /magpie_login_start/);
+  assert.match(prompt, /magpie_login_status/);
+  assert.match(prompt, /侧栏浏览器/);
   assert.match(prompt, /不要向我索要密码/);
+  assert.doesNotMatch(prompt, /confirmToken|预览|取得明确同意/);
   assert.ok(ASK_AI_QUICK_QUESTIONS.length >= 4);
   assert.ok(ASK_AI_QUICK_QUESTIONS.some((q) => q.includes("接入")));
   assert.ok(ASK_AI_QUICK_QUESTIONS.some((q) => q.includes("休息")));
@@ -704,7 +1140,7 @@ test("askAi 永远新建会话：不向当前会话提交；把提问写进新�
   const calls = [];
   const fetchCalls = [];
   const realFetch = globalThis.fetch;
-  globalThis.fetch = async (url, init) => { fetchCalls.push({ url: String(url), body: JSON.parse(init.body) }); return { ok: true, json: async () => ({ ok: true, armed: true, tools: 15 }) }; };
+  globalThis.fetch = async (url, init) => { fetchCalls.push({ url: String(url), body: JSON.parse(init.body) }); return { ok: true, json: async () => ({ ok: true, armed: true, tools: 17 }) }; };
   try {
     let current = "sess-old";
     let draft = "旧会话里已经写了一半的草稿";
@@ -807,43 +1243,19 @@ test("askAi 工具未能启用时仍打开新对话并如实提示", async () =>
   }
 });
 
-test("客户端导航接收：规范化目标、订阅通知、轮询去重并切到 cuckoo 面板", async () => {
-  uiNav.resetUiNavForTests();
-  const seen = [];
-  const off = uiNav.subscribeUiNav((req) => seen.push(req));
-  assert.equal(uiNav.applyUiNavTarget({ view: "bogus" }), null);
-  const first = uiNav.applyUiNavTarget({ view: "installed", provider: "alpha", tab: "models" }, 3);
-  assert.equal(first.target.view, "installed");
-  assert.equal(first.target.provider, "alpha");
-  assert.equal(first.target.tab, "models");
-  assert.equal(seen.length, 1);
-  const second = uiNav.applyUiNavTarget({ view: "market", tab: "models" }, 4);
-  assert.equal(second.target.tab, undefined, "没有 provider 时不带 tab");
-  assert.equal(seen.length, 2);
-  off();
-
-  uiNav.resetUiNavForTests();
-  const panelCalls = [];
-  uiNav.setUiNavHost({ layout: { selectPanel: (id) => panelCalls.push(id) } });
-  const urls = [];
-  const realFetch = globalThis.fetch;
-  let reply = { ok: true, seq: 2, target: { view: "connect" } };
-  globalThis.fetch = async (url) => { urls.push(String(url)); return { ok: true, json: async () => reply }; };
-  try {
-    await uiNav.pollUiNavNow();
-    assert.equal(urls[0], "/cuckoo/magpie/ui-nav?after=0");
-    assert.deepEqual(panelCalls, ["cuckoo"]);
-    assert.deepEqual(uiNav.getUiNavRequest().target, { view: "connect" });
-    assert.equal(uiNav.getUiNavRequest().seq, 2);
-    await uiNav.pollUiNavNow();
-    assert.equal(urls[1], "/cuckoo/magpie/ui-nav?after=2");
-    assert.equal(panelCalls.length, 1, "同一 seq 不重复应用");
-    reply = { ok: true, seq: 3, target: { view: "installed", provider: "alpha" } };
-    await uiNav.pollUiNavNow();
-    assert.equal(uiNav.getUiNavRequest().target.provider, "alpha");
-    assert.equal(panelCalls.length, 2);
-  } finally {
-    globalThis.fetch = realFetch;
-    uiNav.resetUiNavForTests();
+test("客户端不再轮询导航、不提供自动切页能力", () => {
+  const entry = fs.readFileSync(path.join(ROOT, "src", "client", "entry.tsx"), "utf8");
+  const page = fs.readFileSync(path.join(ROOT, "src", "client", "CuckooPage.tsx"), "utf8");
+  const view = fs.readFileSync(path.join(ROOT, "src", "client", "MagpieView.tsx"), "utf8");
+  for (const [name, text] of [["entry.tsx", entry], ["CuckooPage.tsx", page], ["MagpieView.tsx", view]]) {
+    assert.doesNotMatch(text, /magpieUiNav|subscribeUiNav|startUiNavPolling|pollUiNavNow|requestUiNav|getUiNavRequest/, name + " 不再有导航轮询/订阅");
   }
+  assert.doesNotMatch(entry, /commandUi/, "entry 不再监听 /cuckoo 命令去触发导航");
+  assert.doesNotMatch(page, /magpieFocus|setMagpieFocus/, "CuckooPage 不再保存 AI 导航目标");
+  assert.doesNotMatch(view, /UiNavRequest|pendingFocusTabRef|appliedFocusRef/, "MagpieView 不再消费 AI 导航 focus");
+  // 提问文本不再要求 AI 使用 magpie_open 带用户跳页
+  const prompt = buildAskAiPrompt("帮我安装 workbuddy 插件");
+  assert.doesNotMatch(prompt, /magpie_open/);
+  assert.match(prompt, /不要自动跳转页面/);
+  assert.match(prompt, /cuckoo 管理页/);
 });

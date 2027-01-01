@@ -1,4 +1,5 @@
-// 真实浏览器验收：Magpie「问 AI」入口 + AI 导航（/cuckoo/magpie/ui-nav 轮询切换视图/服务商详情）。
+// 真实浏览器验收：Magpie「问 AI」入口（新建独立对话 + 只为该会话启用工具 + 预填提问不自动发送）；
+// 确认不再有 /cuckoo/magpie/ui-nav 轮询与自动跳转。
 // 使用真实 client/client.js，无头 Chrome + 本地 mock 路由；不触碰真实 ~/.dsh / ~/.config/magpie。
 // 见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
 import fs from 'node:fs';
@@ -39,11 +40,8 @@ const status = {
   pluginUpdates: { checkedAt: now, updates: [], updatable: [] }, marketSource: 'official',
 };
 
-// 宿主导航信号：客户端轮询 /cuckoo/magpie/ui-nav?after=<lastSeq>；测试通过设置 navState 模拟 AI 工具/命令写入。
-let navState = { seq: 0, target: null, at: 0 };
-const uiNavPolls = [];
 const aiSessionCalls = [];
-let aiSessionReply = { ok: true, armed: true, tools: 15 };
+let aiSessionReply = { ok: true, armed: true, tools: 17 };
 const log = [];
 
 const server = http.createServer((req, res) => {
@@ -56,12 +54,6 @@ const server = http.createServer((req, res) => {
     if (u.pathname === '/') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); return; }
     if (u.pathname === '/react-browser.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'tmp/acceptance/react-browser.js'))); return; }
     if (u.pathname === '/client/client.js') { res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' }); res.end(fs.readFileSync(path.join(ROOT, 'client/client.js'))); return; }
-    if (u.pathname === '/cuckoo/magpie/ui-nav') {
-      const after = Number(u.searchParams.get('after') || 0);
-      uiNavPolls.push(after);
-      json({ ok: true, seq: navState.seq, target: navState.seq > after ? navState.target : null, at: navState.at });
-      return;
-    }
     if (u.pathname === '/cuckoo/magpie/ai-session') {
       const b = body ? JSON.parse(body) : {};
       aiSessionCalls.push(b);
@@ -96,7 +88,7 @@ const html = [
   '  (function(){',
   '    const mod = window.__plugin.factory((spec) => { if (spec === "react") return window.React; throw new Error("require " + spec); });',
   '    const slots = {};',
-  '    const harness = window.__harness = { panelCalls: [], creates: [], opens: [], inits: [], submits: [], focuses: [], commandListeners: [], sessionId: "sess-old", drafts: {} };',
+  '    const harness = window.__harness = { panelCalls: [], creates: [], opens: [], inits: [], submits: [], focuses: [], sessionId: "sess-old", drafts: {} };',
   '    const shellFor = (id) => ({',
   '      get snapshot() { return { phase: "plain", draft: harness.drafts[id] || "" }; },',
   '      requestDraftInitialization: (options) => { harness.inits.push({ id, options }); if (options.whenDraftExists === "replace") harness.drafts[id] = options.prompt || ""; return "applied"; },',
@@ -116,7 +108,6 @@ const html = [
   '      create: async (opts) => { harness.creates.push(opts); return "sess-ai-" + (harness.creates.length); },',
   '    };',
   '    const workspaces = { list: { getSnapshot: () => ({ items: [{ workspaceId: "ws-1", sessionIds: ["sess-old"] }] }) } };',
-  '    const commandUi = { on: (name, fn) => { harness.commandListeners.push({ name, fn }); } };',
   '    const ctx = {',
   '      slots: { inject(name, fn) { fn(); }, register(spec, comp) { slots[spec.name + ":" + (spec.id || spec.key || "")] = comp; } },',
   '      layout: { selectPanel: (id) => { harness.panelCalls.push(id); } },',
@@ -126,7 +117,6 @@ const html = [
   '        if (deps.includes("uiWorkspace")) host.uiWorkspace = uiWorkspace;',
   '        if (deps.includes("sessions")) host.sessions = sessions;',
   '        if (deps.includes("workspaces")) host.workspaces = workspaces;',
-  '        if (deps.includes("commandUi")) host.commandUi = commandUi;',
   '        return cb(host);',
   '      },',
   '    };',
@@ -189,9 +179,8 @@ try {
   await until('首次进入未落在已安装页', () => document.body.innerText.includes('已安装插件') && document.body.innerText.includes('Acme AI'));
   const header = await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "问 AI"); return btn ? { found: true, text: document.querySelector(".cuckoo-page-head")?.innerText.slice(0, 200) || "" } : { found: false }; })()');
   check('已安装页头出现「问 AI」按钮', header && header.found === true && header.text.includes('问 AI'), JSON.stringify(header));
-  const pollsBefore = uiNavPolls.length;
   await sleep(1500);
-  check('客户端在轮询 /cuckoo/magpie/ui-nav', uiNavPolls.length > pollsBefore && uiNavPolls.every((n) => n === 0), 'polls=' + uiNavPolls.length + ' after=' + JSON.stringify(uiNavPolls.slice(0, 4)));
+  check('客户端不再请求 /cuckoo/magpie/ui-nav（无自动导航轮询）', !log.some((x) => x.path === '/cuckoo/magpie/ui-nav'), 'requests=' + log.filter((x) => x.path.startsWith('/cuckoo/magpie/')).map((x) => x.path).join(','));
 
   // 2. 点击「问 AI」打开弹窗：快捷问题 + 输入框 + 「在新对话中打开」按钮
   await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "问 AI"); btn.click(); })()');
@@ -218,7 +207,7 @@ try {
   const init = opened.inits[0];
   const prompt = (init && init.options && init.options.prompt) || '';
   check('把写好的提问填进新对话输入框（替换草稿），不自动发送', init && init.id === 'sess-ai-1' && init.options.whenDraftExists === 'replace' && prompt.includes('账号为什么在休息中？怎么恢复？') && opened.submits.length === 0, 'inits=' + opened.inits.length + ' submits=' + opened.submits.length);
-  check('提问附带指南与写操作确认规则、不索要凭据', prompt.includes('magpie_guide') && prompt.includes('docs/magpie-guide.md') && prompt.includes('confirmToken') && prompt.includes('取得明确同意') && prompt.includes('不要向我索要密码'), prompt.slice(0, 260).replace(/\n/g, ' / '));
+  check('提问附带指南、写操作直接执行、登录链接与不索要凭据规则', prompt.includes('【dsh-cuckoo · Magpie 使用助手】请帮我处理这个 Magpie 问题：') && prompt.includes('magpie_guide') && prompt.includes('docs/magpie-guide.md') && prompt.includes('magpie_login_start') && prompt.includes('直接调用') && prompt.includes('侧栏浏览器') && prompt.includes('不要向我索要密码'), prompt.slice(0, 320).replace(/\n/g, ' / '));
   check('新会话输入框获得焦点', opened.focuses.length === 1 && opened.focuses[0] === 'sess-ai-1', JSON.stringify(opened.focuses));
   check('打开新对话后切回对话主面板（layout.selectPanel(null)）', opened.panelCalls.includes(null), JSON.stringify(opened.panelCalls));
   const feedback = await until('弹窗未显示已打开反馈', () => {
@@ -231,53 +220,12 @@ try {
   await sleep(300);
   check('关闭后弹窗从 DOM 移除（不再多占一个 dialog 节点）', await ev('document.querySelectorAll("dialog.astryx-dialog").length === 0'));
 
-  // 4. AI 导航：目标 view=connect → 轮询后自动切到快速开始
-  navState = { seq: 1, target: { view: 'connect' }, at: Date.now() };
-  const connectView = await until('AI 导航未切到快速开始', () => {
-    const text = document.body.innerText;
-    return text.includes('你想用哪个服务？') && !text.includes('已安装插件');
-  });
-  const connectHeader = await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "问 AI"); return !!btn; })()');
-  check('AI 导航切到「快速开始」并显示问 AI 按钮', connectView === true && connectHeader === true);
-  const panelsAfterConnect = await ev('window.__harness.panelCalls.slice()');
-  check('AI 导航把主面板切到 cuckoo', panelsAfterConnect.includes('cuckoo'), JSON.stringify(panelsAfterConnect));
-
-  // 5. AI 导航：目标 view=installed + provider=acme + tab=models → 打开服务商详情并落在「模型」页签
-  navState = { seq: 2, target: { view: 'installed', provider: 'acme', tab: 'models' }, at: Date.now() };
-  const detailState = await until('AI 导航未打开服务商详情', () => {
-    const details = [...document.querySelectorAll('dialog.astryx-dialog')];
-    const detail = details.find((d) => d.querySelector('#cuckoo-detail-panel-models')) || null;
-    if (!detail) return null;
-    const tabs = [...detail.querySelectorAll('[role=tab]')];
-    const selected = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || null;
-    const pane = detail.querySelector('#cuckoo-detail-panel-models');
-    return { tab: selected ? selected.innerText.replace(/\s+/g, ' ').trim() : '', visible: !!pane && !pane.hasAttribute('hidden') && pane.getBoundingClientRect().height > 0, text: detail.innerText.slice(0, 220) };
-  }, 10000);
-  check('AI 导航打开指定服务商详情并直接落在「模型」页签', detailState.tab.startsWith('模型') && detailState.visible === true && detailState.text.includes('Acme AI'), JSON.stringify(detailState).slice(0, 260));
-  const usageReqs = log.filter((x) => x.path === '/cuckoo/magpie/usage');
-  check('打开详情只读用量快照一次（不反复请求）', usageReqs.length === 1 && usageReqs[0].body.refresh === false, 'usage=' + usageReqs.length);
-
-  // 6. 同一目标再次请求（新 seq）且详情已打开：只切页签，不重新请求用量
-  await ev('document.getElementById("cuckoo-detail-tab-accounts").click()');
-  await sleep(250);
-  navState = { seq: 3, target: { view: 'installed', provider: 'acme', tab: 'advanced' }, at: Date.now() };
-  const advanced = await until('再次导航未切到高级设置页签', () => {
-    const detail = [...document.querySelectorAll('dialog.astryx-dialog')].find((d) => d.querySelector('#cuckoo-detail-panel-models'));
-    if (!detail) return null;
-    const tabs = [...detail.querySelectorAll('[role=tab]')];
-    const selected = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || null;
-    return selected && selected.innerText.includes('高级') ? selected.innerText : null;
-  }, 6000);
-  check('详情已打开时再次导航只切页签', advanced && advanced.includes('高级'), String(advanced));
-  check('再次导航不重复请求用量', log.filter((x) => x.path === '/cuckoo/magpie/usage').length === 1, 'usage=' + log.filter((x) => x.path === '/cuckoo/magpie/usage').length);
-
-  // 7. /cuckoo 命令执行成功后立即触发一次导航轮询（commandUi 事件）
-  navState = { seq: 4, target: { view: 'market' }, at: Date.now() };
-  const before = uiNavPolls.length;
-  await ev('(() => { const h = window.__harness; const l = h.commandListeners.find((x) => x.name === "command/executed"); if (l) l.fn("sess-1", "cuckoo", { kind: "success" }); })()');
-  await until('command/executed 未触发立即轮询', () => window.__harness.panelCalls.length > 0 && document.body.innerText.includes('订阅市场'));
-  await sleep(250);
-  check('/cuckoo 命令成功后立即轮询并切到订阅市场', uiNavPolls.length > before && uiNavPolls[uiNavPolls.length - 1] === 3, 'polls=' + JSON.stringify(uiNavPolls.slice(-3)));
+  // 4. 不自动跳转：宿主不再下发导航信号，客户端也不监听 /cuckoo 命令去切页；页面保持在当前视图（不会自动打开服务商详情或切换子页）
+  await sleep(1800);
+  const afterOpen = await ev('(() => { const h = window.__harness; return { dialogs: document.querySelectorAll("dialog.astryx-dialog").length, creates: h.creates.length, opens: h.opens.slice(), inits: h.inits.length, submits: h.submits.length, bodyHasInstalled: document.body.innerText.includes("已安装插件") }; })()');
+  check('打开新对话后不再自动切换管理页视图/弹详情', afterOpen.dialogs === 0 && afterOpen.bodyHasInstalled === true && afterOpen.creates === 1 && afterOpen.opens.length === 1, JSON.stringify(afterOpen));
+  check('全程未请求 /cuckoo/magpie/ui-nav', !log.some((x) => x.path === '/cuckoo/magpie/ui-nav'));
+  check('仅新会话启用工具一次（tools=17）', aiSessionCalls.length === 1 && aiSessionReply.tools === 17, JSON.stringify(aiSessionCalls));
 } catch (e) {
   check('Magpie AI 引导验收', false, e.message);
 } finally {

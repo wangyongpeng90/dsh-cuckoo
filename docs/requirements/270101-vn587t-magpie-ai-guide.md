@@ -2,10 +2,10 @@
 id: 270101-vn587t
 type: feat
 title: Magpie AI 引导使用（工具、/cuckoo 命令、指南与管理页问 AI）
-status: active
+status: done
 branch: feat/270101-vn587t-magpie-ai-guide
 created: 2026-01-01
-updated: 2026-01-01
+updated: 2026-01-02
 ---
 
 ## 背景
@@ -94,3 +94,5 @@ Magpie 已经能接入任意订阅插件，但用户要自己记住概念（prov
 - [x] 无头浏览器验收（`scripts/acceptance/ui-magpie-ai-guide.mjs`，使用更新后的 `client/client.js`）：已安装页头出现「不会用？问 AI」大号主按钮；弹窗标题「不会用？问 AI 关于 Magpie」，含快捷问题与「在新对话中打开」按钮并说明会新建对话、不常驻、直接执行、登录链接在侧栏浏览器打开；点快捷问题填入后点击，新建独立会话并打开（沿用当前工作区）、只为新会话请求启用工具（tools=17）、把提问写入新会话输入框并聚焦、不自动发送；提问含指南路径、写操作直接执行、登录链接与不索要凭据规则；切回对话面板并显示「已打开新对话」反馈；全程不请求 `/cuckoo/magpie/ui-nav`，不自动切换视图/弹详情；关闭后弹窗不残留。
 - [x] `scripts/test-magpie-ai-guide.mjs` 29/29 通过；`scripts/acceptance/ui-magpie-view.mjs` 85/85 通过；`npm run build:client` 成功且 `client/client.js` 已更新（与源码一致、无 `magpieUiNav`/ui-nav 残留）。
 - [x] 通用性：测试使用虚构 provider/插件（alpha/beta/gamma），未按具体插件名、provider id、模型 id 或窗口名写死逻辑。
+
+发布：0.0.23

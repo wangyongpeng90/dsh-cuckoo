@@ -84,6 +84,6 @@
 | 261231-3h8mfg | 状态栏 Magpie 额度详情卡片视觉改版（对齐账号页用量区风格） | done | feat/261231-3h8mfg-magpie-badge-detail-restyle |
 | 261231-m3zt8l | 服务商详情未选择模型时关闭前弹窗提醒（去选择模型 / 暂不设置） | done | feat/261231-m3zt8l-magpie-detail-model-warn-popup |
 | 261231-gd8f3i | 修复更新 Magpie 插件后加载失败（ENOENT 旧 .pnpm 版本目录） | done | fix/261231-gd8f3i-magpie-plugin-update-reload |
-| 261231-o3uhog | Magpie 首次接入与模型选择 | active | feat/261231-o3uhog-magpie-onboarding |
-| 270101-vn587t | Magpie AI 引导使用（工具、/cuckoo 命令、指南与管理页问 AI） | active | feat/270101-vn587t-magpie-ai-guide |
-| 270102-d7jqux | 修复 macOS 上安装 Magpie 插件报「pnpm 启动失败：spawn pnpm ENOENT」 | active | fix/270102-d7jqux-magpie-macos-pnpm-runtime |
+| 261231-o3uhog | Magpie 首次接入与模型选择 | done | feat/261231-o3uhog-magpie-onboarding |
+| 270101-vn587t | Magpie AI 引导使用（工具、/cuckoo 命令、指南与管理页问 AI） | done | feat/270101-vn587t-magpie-ai-guide |
+| 270102-d7jqux | 修复 macOS 上安装 Magpie 插件报「pnpm 启动失败：spawn pnpm ENOENT」 | done | fix/270102-d7jqux-magpie-macos-pnpm-runtime |

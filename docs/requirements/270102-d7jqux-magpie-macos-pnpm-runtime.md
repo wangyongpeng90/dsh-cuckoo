@@ -2,7 +2,7 @@
 id: 270102-d7jqux
 type: fix
 title: 修复 macOS 上安装 Magpie 插件报「pnpm 启动失败：spawn pnpm ENOENT」
-status: active
+status: done
 branch: fix/270102-d7jqux-magpie-macos-pnpm-runtime
 created: 2026-01-02
 updated: 2026-01-02
@@ -68,3 +68,5 @@ DSH 桌面版不要求用户安装 Node/pnpm，而是随应用自带一份运行
 - [x] Windows / Linux 原有解析结果不变；`scripts/test-magpie-install-404.mjs` 15/15 通过；`scripts/test-magpie-install-runtime.mjs` 7/7 通过。
 - [x] 通用性：改动只涉及 DSH 运行时目录约定与平台路径解析，不针对任何具体插件。
 - [ ] macOS 真机验证：安装 `@magpie-community/opencode-zcode-auth` 成功（待用户在 macOS 上实测；本开发机为 Windows，仅以平台路径单测覆盖）。
+
+发布：0.0.23

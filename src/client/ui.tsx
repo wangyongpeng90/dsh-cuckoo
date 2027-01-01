@@ -61,6 +61,7 @@ export function PageHeader({
   isRefreshing = false,
   backLabel,
   onBack,
+  actions,
 }: {
   title: string;
   description: string;
@@ -70,6 +71,8 @@ export function PageHeader({
   isRefreshing?: boolean;
   backLabel?: string;
   onBack?: () => void;
+  /** 额外页头动作（如 Magpie 的「问 AI」按钮），排在状态与刷新之前。 */
+  actions?: ReactNode;
 }) {
   return (
     <HStack className="cuckoo-page-head" gap={4} vAlign="end" wrap="wrap">
@@ -83,6 +86,7 @@ export function PageHeader({
         <Text color="secondary">{description}</Text>
       </VStack>
       <HStack gap={2} vAlign="center" wrap="wrap" className="cuckoo-page-head-actions">
+        {actions}
         {statusLabel ? <StatusPill variant={statusVariant} label={statusLabel} /> : null}
         {onRefresh ? (
           <Button

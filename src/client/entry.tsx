@@ -12,6 +12,8 @@ import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
 import MagpieAccountBadge from './MagpieAccountBadge';
 import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
+import { setAskAiHost } from './magpieAskAi';
+import { startUiNavPolling, setUiNavHost, pollUiNavNow } from './magpieUiNav';
 
 const PANEL_ID = 'cuckoo';
 const STYLE_ID = 'cuckoo-astryx';
@@ -66,6 +68,22 @@ export const inject = ['slots', 'layout'];
 
 export function apply(ctx: any) {
   ensureStyles();
+  // 「问 AI」入口需要宿主 ctx 的 conversation / uiWorkspace 服务；AI 导航需要 ctx.layout。
+  // 见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
+  setAskAiHost(ctx);
+  setUiNavHost(ctx);
+  startUiNavPolling(ctx);
+  // /cuckoo 命令执行成功后立即轮询一次导航信号，避免等一个轮询周期。
+  try {
+    if (typeof ctx.inject === 'function') {
+      ctx.inject(['commandUi'], (scope: any) => {
+        if (!scope || typeof scope.on !== 'function') return;
+        scope.on('command/executed', (_sessionId: string, name: string, result: any) => {
+          if (name === 'cuckoo' && result && result.kind === 'success') void pollUiNavNow();
+        });
+      });
+    }
+  } catch (_) { /* 旧宿主没有 commandUi 时只靠轮询 */ }
   ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL_ID, locale: 'cuckoo' }, CuckooHost));
   ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
     name: 'sidebar.panellist', id: PANEL_ID, order: 20,

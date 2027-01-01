@@ -56,6 +56,8 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark, SectionHead } from './ui';
+import { AskAiButton } from './AskAi';
+import type { UiNavRequest } from './magpieUiNav';
 import MagpieConnect, { type AccessTarget } from './MagpieConnect';
 import { accessModels, loginMethods, matchInstallation } from './magpieAccess';
 import type { ServiceChoice } from './magpieServices';
@@ -378,10 +380,12 @@ function useAccountWindows(data: any) {
   return { byKey, hasDates: Number.isFinite(earliest) };
 }
 
-export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
+export default function MagpieView({ sub, onNavigate, onInstalledCount, focus }: {
   sub: MagpieSub;
   onNavigate: (sub: MagpieSub) => void;
   onInstalledCount?: (count: number) => void;
+  /** AI 工具 / /cuckoo 命令请求的导航：带 provider 时打开该服务商详情并切到指定页签。 */
+  focus?: UiNavRequest | null;
 }) {
   const [status, setStatus] = useState<any>(null);
   // 更新状态放共享 store（pluginUpdateSignal.ts）：侧栏入口与「已安装」红点、以及这里的三处更新 UI 读同一份快照。
@@ -409,6 +413,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   const [detail, setDetail] = useState<{ name: string; loading: boolean; data?: any; error?: string } | null>(null);
   const detailRequest = useRef(0);
   const [providerDetail, setProviderDetail] = useState<{ id: string; loading: boolean; data?: any; error?: string } | null>(null);
+  // AI 导航：已消费的 focus 请求 id、以及打开详情后要切换到的页签（由 providerDetail.id 变化 effect 消费）。
+  const appliedFocusRef = useRef(0);
+  const pendingFocusTabRef = useRef<DetailTab | null>(null);
   const accountWindows = useAccountWindows(providerDetail?.data);
   const [checkinBusy, setCheckinBusy] = useState('');
   const [checkinNote, setCheckinNote] = useState<{ account: string; text: string } | null>(null);
@@ -487,7 +494,10 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
 
   // 关闭或切换服务商时回到账号页并清空滚动记忆；同一 provider 刷新用量不重置当前页签。
   useEffect(() => {
-    setDetailTab('accounts');
+    // AI 导航可能要求打开详情后直接落在「模型」或「高级设置」页签；只消费一次。
+    const focusTab = pendingFocusTabRef.current;
+    pendingFocusTabRef.current = null;
+    setDetailTab(focusTab || 'accounts');
     // 详情关闭或切换 provider 时收起未选模型提醒弹窗，避免残留到下一个 provider。
     setDetailModelWarn(false);
     detailScrollRef.current = {};
@@ -1022,6 +1032,25 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
     } catch (e) { finish(undefined, message(e)); }
   };
 
+  // AI 导航：打开指定服务商详情（可带页签）。等 status 加载到该 provider 后再打开；同一个 focus 只消费一次。
+  useEffect(() => {
+    const req = focus;
+    const targetId = req && req.target ? req.target.provider : '';
+    if (!req || !targetId || appliedFocusRef.current === req.id) return;
+    const list = (status && status.providers) || [];
+    if (!list.some((p: any) => p && p.id === targetId)) return;
+    appliedFocusRef.current = req.id;
+    const wantedTab = req.target.tab || 'accounts';
+    if (providerDetail && providerDetail.id === targetId) {
+      // 详情已经打开：不重新请求用量，只切换页签。
+      pendingFocusTabRef.current = null;
+      setDetailTab(wantedTab);
+      return;
+    }
+    pendingFocusTabRef.current = wantedTab;
+    void openProviderDetail(targetId);
+  }, [focus, status, providerDetail]);
+
   const doCheckin = async (providerId: string, account: string) => {
     setCheckinBusy(account); setCheckinNote(null);
     try {
@@ -1510,7 +1539,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   return (
     <VStack gap={5}>
       {sub === 'auto' ? (
-        <PageHeader title="快速开始" description="正在读取已安装的插件…" statusLabel={statusLabel} onRefresh={() => void refreshStatus()} />
+        <PageHeader title="快速开始" description="正在读取已安装的插件…" statusLabel={statusLabel} onRefresh={() => void refreshStatus()} actions={<AskAiButton />} />
       ) : sub === 'connect' ? (
         <MagpieConnect status={status} market={market} marketLoading={marketLoading} error={error} busy={busy} readInfo={readPluginInfo}
           target={target} onConnect={connectService} onEnable={enableModel}
@@ -1527,6 +1556,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           statusLabel={statusLabel}
           onRefresh={refreshAll}
           isRefreshing={busy === 'refresh'}
+          actions={<AskAiButton />}
         />
       ) : (
         <PageHeader
@@ -1536,6 +1566,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
           statusLabel={statusLabel}
           onRefresh={refreshAll}
           isRefreshing={busy === 'refresh'}
+          actions={<AskAiButton />}
         />
       )}
       {sub === 'market' ? <Banner

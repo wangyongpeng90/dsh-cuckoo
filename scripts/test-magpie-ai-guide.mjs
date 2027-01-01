@@ -1,5 +1,5 @@
-// Magpie AI 引导（270101-vn587t）回归测试：指南定位、工具注册与只读输出、写操作预览→确认→执行、
-// /cuckoo 命令、系统提示词段、UI 导航信号与客户端「问 AI」/导航纯逻辑。
+// Magpie AI 引导（270101-vn587t）回归测试：指南定位、工具定义与只读输出、写操作预览→确认→执行、
+// /cuckoo 命令、按会话作用域启用工具（不常驻）、UI 导航信号与客户端「问 AI」/导航纯逻辑。
 // 纯逻辑 + 临时 DSH_CUCKOO_DATA；不启动加载器子进程、不访问网络、不写 ~/.dsh。
 import test, { after } from "node:test";
 import assert from "node:assert/strict";
@@ -17,7 +17,7 @@ const { guidePath, readGuide } = await import("../lib/magpie/guide.js");
 const { requestUiNav, getUiNav, normalizeUiTarget, resetUiNav } = await import("../lib/magpie/ui-nav.js");
 const {
   createMagpieTools, registerMagpieAssistant, handleCuckooCommand, summarizeStatus, describeProvider,
-  resetPendingConfirmations, CONFIRM_TTL_MS, GUIDE_SECTION_NAME,
+  resetPendingConfirmations, CONFIRM_TTL_MS, armAiSession, disarmAiSession, armedAiSessions,
 } = await import("../lib/magpie/assistant.js");
 const { mountMagpieRoutes } = await import("../lib/magpie/routes.js");
 const { buildAskAiPrompt, askAi, setAskAiHost, setAskAiServicesForTests, resetAskAiHostForTests, ASK_AI_QUICK_QUESTIONS } = await import("../src/client/magpieAskAi.ts");
@@ -406,65 +406,116 @@ test("执行失败时返回 failed 且令牌已消耗", async () => {
 
 /* ---------- registration, prompt section, /cuckoo ---------- */
 
+function fakeAgent(id) {
+  const state = { id, tools: [], disposed: 0 };
+  return {
+    id,
+    state,
+    ctx: { tools: { register(def) { state.tools.push(def); return () => { state.disposed += 1; }; } } },
+  };
+}
+
+/** 假宿主：提供 commands 与 agents 两个注入目标（没有 tools / systemPrompt）。 */
 function fakeHostCtx(opts = {}) {
-  const state = { tools: [], commands: [], sections: [], toolDisposed: 0, commandDisposed: 0, sectionDisposed: 0 };
+  const state = { globalTools: [], commands: [], sections: [], commandDisposed: 0, agents: new Map(), listeners: {}, offs: [] };
+  state.addAgent = (id) => { const agent = fakeAgent(id); state.agents.set(id, agent); return agent; };
   const ctx = {
     inject(deps, cb) {
-      const host = {};
-      if (deps.includes("tools")) host.tools = { register(def) { state.tools.push(def); return () => { state.toolDisposed += 1; }; } };
+      const host = {
+        on(name, fn) { (state.listeners[name] ||= []).push(fn); return () => { state.listeners[name] = (state.listeners[name] || []).filter((f) => f !== fn); }; },
+      };
+      if (deps.includes("tools")) host.tools = { register(def) { state.globalTools.push(def); return () => {}; } };
       if (deps.includes("commands")) host.commands = { register(def) { state.commands.push(def); return () => { state.commandDisposed += 1; }; } };
-      if (deps.includes("systemPrompt")) host.systemPrompt = { section(sec) { state.sections.push(sec); return () => { state.sectionDisposed += 1; }; } };
+      if (deps.includes("systemPrompt")) host.systemPrompt = { section(sec) { state.sections.push(sec); return () => {}; } };
+      if (deps.includes("agents")) host.agents = { get: (id) => state.agents.get(id), list: () => Array.from(state.agents.values()) };
       if (opts.injectImpl) return opts.injectImpl(deps, cb, host);
       return cb(host);
     },
   };
+  state.emit = (name, payload) => { for (const fn of (state.listeners[name] || []).slice()) fn(payload); };
   return { ctx, state };
 }
 
-test("registerMagpieAssistant 注册工具、/cuckoo 命令与提示词段，dispose 时全部释放", async () => {
+test("registerMagpieAssistant 不注册全局工具与系统提示词段；只注册 /cuckoo 命令与 agents 作用域", async () => {
   const svc = makeService();
   const { ctx, state } = fakeHostCtx();
   const dispose = await registerMagpieAssistant(ctx, svc);
-  assert.equal(state.tools.length, 15);
+  assert.equal(state.globalTools.length, 0, "不注册任何全局工具（不常驻）");
+  assert.equal(state.sections.length, 0, "不注册系统提示词段（不常驻）");
   assert.equal(state.commands.length, 1);
   assert.equal(state.commands[0].name, "cuckoo");
   assert.ok(state.commands[0].input.hint.includes("start"));
-  assert.equal(state.sections.length, 1);
-  const section = state.sections[0];
-  assert.equal(section.name, GUIDE_SECTION_NAME);
-  assert.equal(section.order, 3500);
-  assert.equal(section.interpolate, false);
-  assert.equal(typeof section.text, "function");
-  const text = section.text({});
-  assert.match(text, /magpie_guide/);
-  assert.match(text, /docs[\\/]magpie-guide\.md/);
-  assert.match(text, /confirmToken/);
-  assert.match(text, /不要向用户索要密码/);
-  assert.ok(text.length < 1200, "提示词段保持简短：" + text.length);
+  assert.deepEqual(armedAiSessions(), []);
   assert.equal(typeof dispose, "function");
   dispose();
-  assert.equal(state.toolDisposed, 15);
   assert.equal(state.commandDisposed, 1);
-  assert.equal(state.sectionDisposed, 1);
+  assert.deepEqual(armedAiSessions(), []);
+});
+
+test("按会话启用工具：只注册到目标会话的 agent.ctx，其它会话看不到；会话销毁/插件卸载时释放", async () => {
+  const svc = makeService();
+  const { ctx, state } = fakeHostCtx();
+  const dispose = await registerMagpieAssistant(ctx, svc);
+  const a = state.addAgent("sess-a");
+  const b = state.addAgent("sess-b");
+  // 未启用前：任何会话都没有 magpie_* 工具
+  assert.equal(a.state.tools.length, 0);
+  assert.equal(b.state.tools.length, 0);
+  // 为 sess-a 启用
+  const armed = armAiSession("sess-a");
+  assert.equal(armed.ok, true);
+  assert.equal(armed.armed, true);
+  assert.equal(armed.tools, 15);
+  assert.equal(a.state.tools.length, 15);
+  assert.equal(b.state.tools.length, 0, "其它会话不受影响");
+  assert.ok(a.state.tools.every((t) => t.name.startsWith("magpie_")));
+  assert.deepEqual(armedAiSessions(), ["sess-a"]);
+  // 重复启用幂等
+  const again = armAiSession("sess-a");
+  assert.equal(again.ok, true);
+  assert.equal(a.state.tools.length, 15);
+  // 会话销毁自动释放
+  state.emit("agent/disposed", { agent: a });
+  assert.equal(a.state.disposed, 15);
+  assert.deepEqual(armedAiSessions(), []);
+  // 会话尚未创建时先挂起，agent/created 后再注册
+  const pending = armAiSession("sess-late");
+  assert.equal(pending.ok, true);
+  assert.equal(pending.pending, true);
+  assert.equal(pending.armed, false);
+  const late = state.addAgent("sess-late");
+  state.emit("agent/created", { agent: late });
+  assert.equal(late.state.tools.length, 15);
+  assert.deepEqual(armedAiSessions(), ["sess-late"]);
+  // 手动释放
+  assert.equal(disarmAiSession("sess-late").ok, true);
+  assert.equal(late.state.disposed, 15);
+  // 卸载插件：已启用的会话工具全部释放，之后不能再启用
+  armAiSession("sess-a");
+  assert.equal(a.state.tools.length, 30);
+  dispose();
+  assert.equal(a.state.disposed, 30);
+  assert.deepEqual(armedAiSessions(), []);
+  assert.equal(armAiSession("sess-a").ok, false);
+  assert.equal(armAiSession("").ok, false);
 });
 
 test("registerMagpieAssistant 在服务缺失或注册抛错时不崩，且不注册 Skill", async () => {
   const svc = makeService();
-  const { ctx, state } = fakeHostCtx({
+  const { ctx } = fakeHostCtx({
     injectImpl(deps, cb, host) {
-      if (deps.includes("tools")) { host.tools = { register() { throw new Error("already registered"); } }; return cb(host); }
       if (deps.includes("commands")) { host.commands = { register() { throw new Error("command \"cuckoo\" is already registered"); } }; return cb(host); }
       return cb(host);
     },
   });
   const dispose = await registerMagpieAssistant(ctx, svc);
   assert.equal(typeof dispose, "function");
-  assert.equal(state.sections.length, 1, "工具/命令失败不影响提示词段");
   dispose();
-  // 宿主没有 tools/commands/systemPrompt 服务
+  // 宿主没有 commands / agents 服务
   const empty = { inject() { return undefined; } };
   const d2 = await registerMagpieAssistant(empty, svc);
   assert.equal(typeof d2, "function");
+  assert.equal(armAiSession("sess-x").ok, false);
   d2();
 });
 
@@ -583,6 +634,55 @@ test("GET /cuckoo/magpie/ui-nav 返回最新导航目标并按 after 去重（�
   assert.deepEqual(out.body.target, { view: "connect" }, "缺省 after=0：尚未见过任何 seq 的客户端能拿到最新目标");
 });
 
+test("POST /cuckoo/magpie/ai-session 为指定会话启用工具；GET 列出已启用会话", async () => {
+  resetAskAiHostForTests();
+  const svc = makeService();
+  const { ctx, state } = fakeHostCtx();
+  const dispose = await registerMagpieAssistant(ctx, svc);
+  const agent = state.addAgent("sess-route");
+  const routes = new Map();
+  mountMagpieRoutes(
+    (route, fn) => routes.set(route, fn),
+    async (req) => { let raw = ""; for await (const c of req) raw += c; return raw ? JSON.parse(raw) : {}; },
+    (res, status, body) => { res.result = { status, body }; },
+    () => svc,
+  );
+  const call = async (method, url, body) => {
+    const req = Readable.from(body !== undefined ? [Buffer.from(JSON.stringify(body))] : []);
+    req.method = method; req.url = url;
+    const res = {};
+    await routes.get("/cuckoo/magpie/ai-session")(req, res);
+    return res.result;
+  };
+  try {
+    let out = await call("GET", "/cuckoo/magpie/ai-session");
+    assert.equal(out.body.ok, true);
+    assert.deepEqual(out.body.armed, []);
+    out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "sess-route" });
+    assert.equal(out.body.ok, true);
+    assert.equal(out.body.armed, true);
+    assert.equal(out.body.tools, 15);
+    assert.equal(agent.state.tools.length, 15);
+    out = await call("GET", "/cuckoo/magpie/ai-session");
+    assert.deepEqual(out.body.armed, ["sess-route"]);
+    out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "" });
+    assert.equal(out.body.ok, false);
+    assert.match(out.body.error, /缺少 sessionId/);
+    out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "sess-route", disarm: true });
+    assert.equal(out.body.ok, true);
+    assert.equal(agent.state.disposed, 15);
+    // 未知会话先挂起，等 agent/created 后自动注册
+    out = await call("POST", "/cuckoo/magpie/ai-session", { sessionId: "sess-future" });
+    assert.equal(out.body.ok, true);
+    assert.equal(out.body.pending, true);
+    const future = state.addAgent("sess-future");
+    state.emit("agent/created", { agent: future });
+    assert.equal(future.state.tools.length, 15);
+  } finally {
+    dispose();
+  }
+});
+
 /* ---------- client pure logic: ask AI & navigation receiver ---------- */
 
 test("问 AI 提问构造：附带指南路径、只读优先与写操作确认规则、不索要凭据", () => {
@@ -599,56 +699,110 @@ test("问 AI 提问构造：附带指南路径、只读优先与写操作确认�
   assert.ok(ASK_AI_QUICK_QUESTIONS.some((q) => q.includes("额度")));
 });
 
-test("askAi 优先走当前会话输入框（setDraft + submit）", async () => {
+test("askAi 永远新建会话：不向当前会话提交；把提问写进新会话草稿并聚焦，等待用户点发送", async () => {
   resetAskAiHostForTests();
   const calls = [];
-  setAskAiServicesForTests({
-    uiWorkspace: { selection: { getSnapshot: () => ({ sessionId: "sess-1" }) } },
-    conversation: { input: { shell: (id) => ({ snapshot: { phase: "plain" }, actions: { setDraft: (t) => calls.push(["draft", id, t]), submit: () => calls.push(["submit", id]) } }) } },
-  });
-  const result = await askAi("模型为什么没出现？");
-  assert.equal(result.ok, true);
-  assert.equal(result.mode, "sent");
-  assert.equal(result.sessionId, "sess-1");
-  assert.deepEqual(calls.map((c) => c[0]), ["draft", "submit"]);
-  assert.equal(calls[0][1], "sess-1");
-  assert.match(calls[0][2], /模型为什么没出现/);
-  assert.match(calls[0][2], /magpie_guide/);
+  const fetchCalls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { fetchCalls.push({ url: String(url), body: JSON.parse(init.body) }); return { ok: true, json: async () => ({ ok: true, armed: true, tools: 15 }) }; };
+  try {
+    let current = "sess-old";
+    let draft = "旧会话里已经写了一半的草稿";
+    let focused = 0;
+    const shell = {
+      snapshot: { phase: "plain", get draft() { return draft; } },
+      requestDraftInitialization: (options) => { calls.push(["init", options]); if (options.whenDraftExists === "replace") draft = options.prompt; return "applied"; },
+      focus: () => { focused += 1; },
+      actions: { setDraft: (t) => { draft = t; }, submit: () => calls.push(["submit"]) },
+    };
+    setAskAiServicesForTests({
+      uiWorkspace: {
+        selection: { getSnapshot: () => ({ sessionId: current }) },
+        openSession: (id) => { calls.push(["openSession", id]); current = id; },
+        startSession: () => { calls.push(["startSession"]); },
+      },
+      sessions: { create: async (opts) => { calls.push(["create", opts]); return "sess-new"; } },
+      workspaces: { list: { getSnapshot: () => ({ items: [{ workspaceId: "ws-1", sessionIds: ["sess-old"] }] }) } },
+      conversation: { input: { shell: (id) => (id === "sess-new" ? shell : { snapshot: { phase: "plain" }, actions: { setDraft: () => calls.push(["old-draft"]), submit: () => calls.push(["old-submit"]) } }) } },
+    });
+    const result = await askAi("模型为什么没出现？");
+    assert.equal(result.ok, true);
+    assert.equal(result.mode, "draft");
+    assert.equal(result.sessionId, "sess-new");
+    assert.equal(result.toolsArmed, true);
+    assert.deepEqual(calls[0], ["create", { workspaceId: "ws-1" }], "新建会话沿用当前工作区");
+    assert.deepEqual(calls[1], ["openSession", "sess-new"]);
+    assert.equal(calls[2][0], "init");
+    assert.equal(calls[2][1].whenDraftExists, "replace");
+    assert.match(calls[2][1].prompt, /模型为什么没出现/);
+    assert.match(calls[2][1].prompt, /magpie_guide/);
+    assert.ok(!calls.some((c) => c[0] === "submit" || c[0] === "old-submit" || c[0] === "old-draft" || c[0] === "startSession"), "不自动发送、不复用当前会话");
+    assert.equal(focused, 1, "输入框获得焦点，用户点一下发送即可");
+    assert.equal(fetchCalls.length, 1);
+    assert.equal(fetchCalls[0].url, "/cuckoo/magpie/ai-session");
+    assert.deepEqual(fetchCalls[0].body, { sessionId: "sess-new" });
+  } finally {
+    globalThis.fetch = realFetch;
+    resetAskAiHostForTests();
+  }
 });
 
-test("askAi 无当前会话时走 startSession 填入并等待就绪后提交；无宿主服务时回退剪贴板", async () => {
+test("askAi 新建会话失败或无宿主服务时回退剪贴板，不复用当前会话", async () => {
   resetAskAiHostForTests();
-  const calls = [];
-  let sid = "";
-  let draft = "";
-  const shell = { snapshot: { phase: "plain", get draft() { return draft; } }, actions: { setDraft: (t) => { draft = t; calls.push(["draft", t]); }, submit: () => calls.push(["submit"]) } };
-  setAskAiServicesForTests({
-    uiWorkspace: {
-      selection: { getSnapshot: () => ({ sessionId: sid }) },
-      startSession: (_ws, options) => { calls.push(["startSession", options.prompt]); sid = "sess-new"; draft = options.prompt; },
-    },
-    conversation: { input: { shell: () => shell } },
-  });
-  const started = await askAi("怎么接入新服务？");
-  assert.equal(started.ok, true);
-  assert.equal(started.mode, "sent");
-  assert.equal(started.sessionId, "sess-new");
-  assert.equal(calls[0][0], "startSession");
-  assert.ok(calls.some((c) => c[0] === "submit"));
-  resetAskAiHostForTests();
-
   const realNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
   let copied = "";
   Object.defineProperty(globalThis, "navigator", { configurable: true, value: { clipboard: { writeText: async (t) => { copied = t; } } } });
   try {
-    const result = await askAi("额度上限怎么改？");
-    assert.equal(result.ok, true);
-    assert.equal(result.mode, "clipboard");
+    const calls = [];
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({ sessionId: "sess-old" }) }, openSession: () => calls.push(["open"]), startSession: () => calls.push(["start"]) },
+      sessions: { create: async () => { throw new Error("宿主拒绝创建"); } },
+      workspaces: { list: { getSnapshot: () => ({ items: [] }) } },
+      conversation: { input: { shell: () => ({ actions: { setDraft: () => calls.push(["draft"]), submit: () => calls.push(["submit"]) } }) } },
+    });
+    const failed = await askAi("额度上限怎么改？");
+    assert.equal(failed.ok, true);
+    assert.equal(failed.mode, "clipboard");
+    assert.match(failed.message, /新建对话失败：宿主拒绝创建/);
     assert.match(copied, /额度上限怎么改/);
     assert.match(copied, /magpie_guide/);
+    assert.deepEqual(calls, [], "不向当前会话填草稿或提交");
+    resetAskAiHostForTests();
+
+    copied = "";
+    const result = await askAi("怎么接入新服务？");
+    assert.equal(result.ok, true);
+    assert.equal(result.mode, "clipboard");
+    assert.match(copied, /怎么接入新服务/);
   } finally {
     if (realNavigator) Object.defineProperty(globalThis, "navigator", realNavigator);
     else delete globalThis.navigator;
+    resetAskAiHostForTests();
+  }
+});
+
+test("askAi 工具未能启用时仍打开新对话并如实提示", async () => {
+  resetAskAiHostForTests();
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ ok: false, error: "agents 不可用" }) });
+  try {
+    const calls = [];
+    let draft = "";
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({ sessionId: "" }) }, openSession: (id) => calls.push(["open", id]) },
+      sessions: { create: async () => "sess-2" },
+      workspaces: { list: { getSnapshot: () => ({ items: [] }) } },
+      conversation: { input: { shell: () => ({ snapshot: { phase: "plain" }, requestDraftInitialization: (o) => { draft = o.prompt; return "applied"; }, focus: () => {} }) } },
+    });
+    const result = await askAi("账号为什么在休息？");
+    assert.equal(result.ok, true);
+    assert.equal(result.mode, "draft");
+    assert.equal(result.toolsArmed, false);
+    assert.match(result.message, /Magpie 工具未能启用/);
+    assert.match(draft, /账号为什么在休息/);
+    assert.deepEqual(calls, [["open", "sess-2"]]);
+  } finally {
+    globalThis.fetch = realFetch;
     resetAskAiHostForTests();
   }
 });

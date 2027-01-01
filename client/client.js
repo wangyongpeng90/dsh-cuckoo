@@ -103351,6 +103351,7 @@ function setAskAiHost(ctx) {
   services.conversation = void 0;
   services.uiWorkspace = void 0;
   services.sessions = void 0;
+  services.workspaces = void 0;
   if (!hostCtx || typeof hostCtx.inject !== "function") return;
   const attach2 = (name2, deps) => {
     try {
@@ -103364,6 +103365,7 @@ function setAskAiHost(ctx) {
   attach2("conversation", ["conversation"]);
   attach2("uiWorkspace", ["uiWorkspace"]);
   attach2("sessions", ["sessions"]);
+  attach2("workspaces", ["workspaces"]);
 }
 function revealConversation() {
   try {
@@ -103400,62 +103402,106 @@ function currentSessionId() {
   }
   return "";
 }
-function submitViaShell(sessionId, prompt) {
-  if (!sessionId) return false;
-  const conversation = readService("conversation");
+function resolveWorkspace() {
+  const workspaces = readService("workspaces");
   try {
-    const shell = conversation && conversation.input && typeof conversation.input.shell === "function" ? conversation.input.shell(sessionId) : null;
-    if (!shell) return false;
-    const phase = shell.snapshot && shell.snapshot.phase;
-    if (phase && phase !== "plain" && phase !== "claimed") return false;
-    const actions = shell.actions || {};
-    if (typeof actions.setDraft !== "function" || typeof actions.submit !== "function") return false;
-    actions.setDraft(prompt);
-    actions.submit();
-    return true;
+    const snap = workspaces && workspaces.list && typeof workspaces.list.getSnapshot === "function" ? workspaces.list.getSnapshot() : null;
+    const items = Array.isArray(snap && snap.items) ? snap.items : [];
+    if (!items.length) return {};
+    const current3 = currentSessionId();
+    const currentItem = current3 ? items.find((item) => item && Array.isArray(item.sessionIds) && item.sessionIds.includes(current3)) : null;
+    const chosen = currentItem || items[0];
+    if (!chosen) return {};
+    if (typeof chosen.workspaceId === "string" && chosen.workspaceId) return { workspaceId: chosen.workspaceId };
+    if (typeof chosen.path === "string" && chosen.path) return { cwd: chosen.path };
   } catch (_) {
-    return false;
   }
+  return {};
 }
 function delay(ms) {
   return new Promise((resolve3) => setTimeout(resolve3, ms));
 }
-async function askAi(question) {
-  const prompt = buildAskAiPrompt(question);
-  const existing = currentSessionId();
-  if (existing && submitViaShell(existing, prompt)) {
-    return { ok: true, mode: "sent", sessionId: existing, message: "\u5DF2\u53D1\u9001\u5230\u5F53\u524D\u5BF9\u8BDD\uFF0CAI \u6B63\u5728\u5904\u7406\u3002" };
+async function armSessionTools(sessionId) {
+  try {
+    const res = await fetch("/cuckoo/magpie/ai-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId })
+    });
+    if (!res || !res.ok) return false;
+    const data = await res.json();
+    return !!(data && data.ok === true && data.armed === true);
+  } catch (_) {
+    return false;
   }
-  const ws = readService("uiWorkspace");
-  if (ws && typeof ws.startSession === "function") {
+}
+async function fillDraft(sessionId, prompt) {
+  const conversation = readService("conversation");
+  for (let i = 0; i < 30; i += 1) {
     try {
-      ws.startSession(void 0, { prompt, whenDraftExists: "append" });
+      const shell = conversation && conversation.input && typeof conversation.input.shell === "function" ? conversation.input.shell(sessionId) : null;
+      if (shell) {
+        const phase = shell.snapshot && shell.snapshot.phase;
+        if (!phase || phase === "plain" || phase === "claimed") {
+          if (typeof shell.requestDraftInitialization === "function") {
+            const outcome = shell.requestDraftInitialization({ prompt, whenDraftExists: "replace" });
+            if (outcome === "blocked") {
+              await delay(100);
+              continue;
+            }
+          } else if (shell.actions && typeof shell.actions.setDraft === "function") {
+            shell.actions.setDraft(prompt);
+          } else {
+            await delay(100);
+            continue;
+          }
+          try {
+            if (typeof shell.focus === "function") shell.focus();
+          } catch (_) {
+          }
+          return true;
+        }
+      }
     } catch (_) {
     }
-    for (let i = 0; i < 25; i += 1) {
-      await delay(200);
-      const sid = currentSessionId();
-      if (!sid) continue;
-      const conversation = readService("conversation");
-      let shell = null;
-      try {
-        shell = conversation && conversation.input && typeof conversation.input.shell === "function" ? conversation.input.shell(sid) : null;
-      } catch (_) {
-        shell = null;
-      }
-      const draft = shell && shell.snapshot && typeof shell.snapshot.draft === "string" ? shell.snapshot.draft : "";
-      if (!shell || !draft || !draft.includes("Magpie")) continue;
-      if (submitViaShell(sid, prompt)) {
-        return { ok: true, mode: "sent", sessionId: sid, message: "\u5DF2\u5728\u65B0\u5BF9\u8BDD\u4E2D\u53D1\u9001\u7ED9 AI\u3002" };
-      }
-      if (i >= 3) return { ok: true, mode: "draft", sessionId: sid, message: "\u5DF2\u628A\u95EE\u9898\u586B\u5165\u5BF9\u8BDD\u8F93\u5165\u6846\uFF0C\u8BF7\u6309\u56DE\u8F66\u53D1\u9001\u3002" };
-    }
-    return { ok: true, mode: "draft", message: "\u5DF2\u628A\u95EE\u9898\u586B\u5165\u5BF9\u8BDD\u8F93\u5165\u6846\uFF0C\u8BF7\u6309\u56DE\u8F66\u53D1\u9001\u3002" };
+    await delay(100);
   }
+  return false;
+}
+async function askAi(question) {
+  const prompt = buildAskAiPrompt(question);
+  const sessions = readService("sessions");
+  const ws = readService("uiWorkspace");
+  if (sessions && typeof sessions.create === "function" && ws && typeof ws.openSession === "function") {
+    try {
+      const where = resolveWorkspace();
+      const sessionId = await sessions.create(where.workspaceId ? { workspaceId: where.workspaceId } : where.cwd ? { cwd: where.cwd } : {});
+      if (typeof sessionId !== "string" || !sessionId) throw new Error("\u65B0\u5EFA\u5BF9\u8BDD\u6CA1\u6709\u8FD4\u56DE\u4F1A\u8BDD id");
+      const toolsArmed = await armSessionTools(sessionId);
+      ws.openSession(sessionId);
+      const filled = await fillDraft(sessionId, prompt);
+      if (filled) {
+        return {
+          ok: true,
+          mode: "draft",
+          sessionId,
+          toolsArmed,
+          message: toolsArmed ? "\u5DF2\u5728\u65B0\u5BF9\u8BDD\u4E2D\u586B\u597D\u63D0\u95EE\uFF0C\u70B9\u51FB\u53D1\u9001\u5373\u53EF\u3002" : "\u5DF2\u5728\u65B0\u5BF9\u8BDD\u4E2D\u586B\u597D\u63D0\u95EE\uFF0C\u70B9\u51FB\u53D1\u9001\u5373\u53EF\uFF08Magpie \u5DE5\u5177\u672A\u80FD\u542F\u7528\uFF0CAI \u53EF\u80FD\u53EA\u80FD\u9605\u8BFB\u6307\u5357\u6587\u4EF6\uFF09\u3002"
+        };
+      }
+      return { ok: false, mode: "unavailable", sessionId, toolsArmed, message: "\u65B0\u5BF9\u8BDD\u5DF2\u6253\u5F00\uFF0C\u4F46\u8F93\u5165\u6846\u6CA1\u6709\u5C31\u7EEA\uFF1B\u8BF7\u5728\u65B0\u5BF9\u8BDD\u91CC\u7C98\u8D34\u95EE\u9898\u53D1\u9001\u3002" };
+    } catch (error) {
+      const text2 = error && error.message ? error.message : String(error);
+      return copyFallback(prompt, question, "\u65B0\u5EFA\u5BF9\u8BDD\u5931\u8D25\uFF1A" + text2);
+    }
+  }
+  return copyFallback(prompt, question, "\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u53EF\u7528\u7684\u5BF9\u8BDD\u5165\u53E3");
+}
+async function copyFallback(prompt, question, reason) {
   try {
     if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       await navigator.clipboard.writeText(prompt);
-      return { ok: true, mode: "clipboard", message: "\u5F53\u524D\u73AF\u5883\u65E0\u6CD5\u76F4\u63A5\u6253\u5F00\u5BF9\u8BDD\uFF0C\u5DF2\u628A\u63D0\u95EE\u590D\u5236\u5230\u526A\u8D34\u677F\uFF0C\u8BF7\u7C98\u8D34\u5230 DSH \u5BF9\u8BDD\u8F93\u5165\u6846\u53D1\u9001\u3002" };
+      return { ok: true, mode: "clipboard", message: reason + "\uFF1B\u5DF2\u628A\u63D0\u95EE\u590D\u5236\u5230\u526A\u8D34\u677F\uFF0C\u8BF7\u5230\u65B0\u5BF9\u8BDD\u7C98\u8D34\u53D1\u9001\u3002" };
     }
   } catch (_) {
   }
@@ -103465,7 +103511,7 @@ async function askAi(question) {
     }
   } catch (_) {
   }
-  return { ok: false, mode: "unavailable", message: "\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u53EF\u7528\u7684\u5BF9\u8BDD\u5165\u53E3\u3002\u8BF7\u6253\u5F00 DSH \u5BF9\u8BDD\uFF0C\u8F93\u5165\u95EE\u9898\u5E76\u63D0\u53CA Magpie\u3002" };
+  return { ok: false, mode: "unavailable", message: reason + "\u3002\u8BF7\u6253\u5F00 DSH \u5BF9\u8BDD\uFF0C\u8F93\u5165\u95EE\u9898\u5E76\u63D0\u53CA Magpie\u3002" };
 }
 
 // src/client/AskAi.tsx
@@ -103523,16 +103569,16 @@ function AskAiDialog() {
         feedback: result.message,
         feedbackTone: result.ok ? "success" : "warning"
       });
-      if (result.ok && (result.mode === "sent" || result.mode === "draft")) revealConversation();
+      if (result.ok && result.mode === "draft") revealConversation();
     } catch (error) {
-      setState({ busy: false, feedback: "\u53D1\u9001\u5931\u8D25\uFF1A" + (error && error.message ? error.message : String(error)), feedbackTone: "warning" });
+      setState({ busy: false, feedback: "\u6253\u5F00\u65B0\u5BF9\u8BDD\u5931\u8D25\uFF1A" + (error && error.message ? error.message : String(error)), feedbackTone: "warning" });
     }
   };
   if (!s.open) return null;
   return /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Dialog, { isOpen: true, onOpenChange: (open) => {
     if (!open) closeAskAi();
   }, purpose: "form", width: 580, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DialogHeader, { title: "\u95EE AI \u5173\u4E8E Magpie", subtitle: "AI \u4F1A\u5148\u8BFB Magpie \u6307\u5357\u3001\u67E5\u770B\u5F53\u524D\u72B6\u6001\uFF0C\u518D\u7ED9\u51FA\u5EFA\u8BAE\u6216\u64CD\u4F5C\u9884\u89C8\u3002", onOpenChange: () => closeAskAi() }),
+    /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(DialogHeader, { title: "\u95EE AI \u5173\u4E8E Magpie", subtitle: "\u4F1A\u6253\u5F00\u4E00\u4E2A\u5168\u65B0\u7684\u5BF9\u8BDD\uFF0C\u5E76\u628A\u5199\u597D\u7684\u63D0\u95EE\u653E\u8FDB\u8F93\u5165\u6846\uFF0C\u4F60\u70B9\u53D1\u9001\u5373\u53EF\u3002", onOpenChange: () => closeAskAi() }),
     /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 4, children: [
       /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(VStack, { gap: 2, children: [
         /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E38\u89C1\u95EE\u9898\uFF08\u70B9\u51FB\u586B\u5165\uFF0C\u53EF\u518D\u4FEE\u6539\uFF09" }),
@@ -103548,13 +103594,13 @@ function AskAiDialog() {
           onChange: (value) => setState({ draft: value, feedback: "" })
         }
       ),
-      s.feedback ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: s.feedbackTone, title: s.feedbackTone === "success" ? "\u5DF2\u4EA4\u7ED9 AI" : "\u6CA1\u6709\u53D1\u9001", description: s.feedback }) : /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: "\u6D89\u53CA\u5B89\u88C5\u3001\u5378\u8F7D\u3001\u66F4\u65B0\u3001\u9009\u6A21\u578B\u3001\u6539\u8DEF\u7531\u7B56\u7565\u6216\u989D\u5EA6\u4E0A\u9650\u65F6\uFF0CAI \u4F1A\u5148\u7ED9\u51FA\u9884\u89C8\u5E76\u5F81\u6C42\u4F60\u7684\u540C\u610F\uFF0C\u518D\u6267\u884C\u3002" }),
+      s.feedback ? /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Banner, { status: s.feedbackTone, title: s.feedbackTone === "success" ? "\u5DF2\u6253\u5F00\u65B0\u5BF9\u8BDD" : "\u6CA1\u6709\u6253\u5F00\u65B0\u5BF9\u8BDD", description: s.feedback }) : /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u51FB\u540E\u4F1A\u65B0\u5EFA\u4E00\u4E2A\u5BF9\u8BDD\u5E76\u628A\u63D0\u95EE\u5199\u8FDB\u8F93\u5165\u6846\uFF1BMagpie \u52A9\u624B\u53EA\u5728\u8FD9\u6B21\u65B0\u5BF9\u8BDD\u91CC\u542F\u7528\uFF0C\u5176\u5B83\u5BF9\u8BDD\u4E0D\u53D7\u5F71\u54CD\u3002\u6D89\u53CA\u5B89\u88C5\u3001\u5378\u8F7D\u3001\u66F4\u65B0\u3001\u9009\u6A21\u578B\u3001\u6539\u8DEF\u7531\u7B56\u7565\u6216\u989D\u5EA6\u4E0A\u9650\u65F6\uFF0CAI \u4F1A\u5148\u7ED9\u51FA\u9884\u89C8\u5E76\u5F81\u6C42\u4F60\u7684\u540C\u610F\uFF0C\u518D\u6267\u884C\u3002" }),
       /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(HStack, { gap: 2, hAlign: "end", wrap: "wrap", className: "cuckoo-dialog-actions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button, { label: s.feedback ? "\u5173\u95ED" : "\u53D6\u6D88", variant: "ghost", isDisabled: s.busy, onClick: () => closeAskAi() }),
         /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
           Button,
           {
-            label: "\u53D1\u9001\u7ED9 AI",
+            label: "\u5728\u65B0\u5BF9\u8BDD\u4E2D\u6253\u5F00",
             variant: "primary",
             icon: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Icon2, { icon: SparklesIcon_default, size: "sm" }),
             isLoading: s.busy,

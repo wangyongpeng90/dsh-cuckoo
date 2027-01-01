@@ -42,6 +42,8 @@ const status = {
 // 宿主导航信号：客户端轮询 /cuckoo/magpie/ui-nav?after=<lastSeq>；测试通过设置 navState 模拟 AI 工具/命令写入。
 let navState = { seq: 0, target: null, at: 0 };
 const uiNavPolls = [];
+const aiSessionCalls = [];
+let aiSessionReply = { ok: true, armed: true, tools: 15 };
 const log = [];
 
 const server = http.createServer((req, res) => {
@@ -58,6 +60,12 @@ const server = http.createServer((req, res) => {
       const after = Number(u.searchParams.get('after') || 0);
       uiNavPolls.push(after);
       json({ ok: true, seq: navState.seq, target: navState.seq > after ? navState.target : null, at: navState.at });
+      return;
+    }
+    if (u.pathname === '/cuckoo/magpie/ai-session') {
+      const b = body ? JSON.parse(body) : {};
+      aiSessionCalls.push(b);
+      json({ ...aiSessionReply, ...(b.sessionId ? {} : { ok: false, error: '缺少 sessionId' }) });
       return;
     }
     if (u.pathname === '/cuckoo/magpie/status') { json(status); return; }
@@ -88,20 +96,26 @@ const html = [
   '  (function(){',
   '    const mod = window.__plugin.factory((spec) => { if (spec === "react") return window.React; throw new Error("require " + spec); });',
   '    const slots = {};',
-  '    const harness = window.__harness = { panelCalls: [], drafts: [], submits: [], commandListeners: [], sessionId: "sess-1", draft: "", clipboard: "" };',
-  '    const shell = {',
-  '      get snapshot() { return { phase: "plain", draft: harness.draft }; },',
+  '    const harness = window.__harness = { panelCalls: [], creates: [], opens: [], inits: [], submits: [], focuses: [], commandListeners: [], sessionId: "sess-old", drafts: {} };',
+  '    const shellFor = (id) => ({',
+  '      get snapshot() { return { phase: "plain", draft: harness.drafts[id] || "" }; },',
+  '      requestDraftInitialization: (options) => { harness.inits.push({ id, options }); if (options.whenDraftExists === "replace") harness.drafts[id] = options.prompt || ""; return "applied"; },',
+  '      focus: () => { harness.focuses.push(id); },',
   '      actions: {',
-  '        setDraft: (text) => { harness.draft = text; harness.drafts.push(text); },',
-  '        submit: () => { harness.submits.push(harness.draft); harness.draft = ""; },',
+  '        setDraft: (text) => { harness.drafts[id] = text; },',
+  '        submit: () => { harness.submits.push({ id, text: harness.drafts[id] || "" }); },',
   '      },',
-  '    };',
-  '    const conversation = { input: { shell: (id) => { if (!id) throw new Error("no session"); return shell; } } };',
+  '    });',
+  '    const conversation = { input: { shell: (id) => { if (!id) throw new Error("no session"); return shellFor(id); } } };',
   '    const uiWorkspace = {',
   '      selection: { getSnapshot: () => ({ sessionId: harness.sessionId }) },',
-  '      startSession: (_ws, options) => { harness.startSession = options; harness.draft = options.prompt || ""; },',
+  '      openSession: (id) => { harness.opens.push(id); harness.sessionId = id; },',
   '    };',
-  '    const sessions = { list: { getSnapshot: () => ({ current: harness.sessionId }) } };',
+  '    const sessions = {',
+  '      list: { getSnapshot: () => ({ current: harness.sessionId }) },',
+  '      create: async (opts) => { harness.creates.push(opts); return "sess-ai-" + (harness.creates.length); },',
+  '    };',
+  '    const workspaces = { list: { getSnapshot: () => ({ items: [{ workspaceId: "ws-1", sessionIds: ["sess-old"] }] }) } };',
   '    const commandUi = { on: (name, fn) => { harness.commandListeners.push({ name, fn }); } };',
   '    const ctx = {',
   '      slots: { inject(name, fn) { fn(); }, register(spec, comp) { slots[spec.name + ":" + (spec.id || spec.key || "")] = comp; } },',
@@ -111,6 +125,7 @@ const html = [
   '        if (deps.includes("conversation")) host.conversation = conversation;',
   '        if (deps.includes("uiWorkspace")) host.uiWorkspace = uiWorkspace;',
   '        if (deps.includes("sessions")) host.sessions = sessions;',
+  '        if (deps.includes("workspaces")) host.workspaces = workspaces;',
   '        if (deps.includes("commandUi")) host.commandUi = commandUi;',
   '        return cb(host);',
   '      },',
@@ -178,35 +193,40 @@ try {
   await sleep(1500);
   check('客户端在轮询 /cuckoo/magpie/ui-nav', uiNavPolls.length > pollsBefore && uiNavPolls.every((n) => n === 0), 'polls=' + uiNavPolls.length + ' after=' + JSON.stringify(uiNavPolls.slice(0, 4)));
 
-  // 2. 点击「问 AI」打开弹窗：快捷问题 + 输入框 + 发送按钮
+  // 2. 点击「问 AI」打开弹窗：快捷问题 + 输入框 + 「在新对话中打开」按钮
   await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "问 AI"); btn.click(); })()');
   const dialogOpened = await until('问 AI 弹窗未打开', () => {
     const d = document.querySelector('dialog.astryx-dialog');
     if (!d) return null;
-    return { text: d.innerText.slice(0, 600), buttons: [...d.querySelectorAll('button')].map((b) => (b.innerText || '').trim()).filter(Boolean) };
+    return { text: d.innerText.slice(0, 700), buttons: [...d.querySelectorAll('button')].map((b) => (b.innerText || '').trim()).filter(Boolean) };
   });
-  check('弹窗包含标题、快捷问题与发送按钮', dialogOpened && dialogOpened.text.includes('问 AI 关于 Magpie') && dialogOpened.text.includes('怎么接入一个新服务？') && dialogOpened.text.includes('账号为什么在休息中？') && dialogOpened.buttons.includes('发送给 AI'), JSON.stringify(dialogOpened).slice(0, 300));
+  check('弹窗包含标题、快捷问题与「在新对话中打开」按钮', dialogOpened && dialogOpened.text.includes('问 AI 关于 Magpie') && dialogOpened.text.includes('怎么接入一个新服务？') && dialogOpened.text.includes('账号为什么在休息中？') && dialogOpened.buttons.includes('在新对话中打开'), JSON.stringify(dialogOpened).slice(0, 300));
+  check('弹窗说明会新建对话、不常驻', dialogOpened.text.includes('全新的对话') && dialogOpened.text.includes('点发送即可') && dialogOpened.text.includes('其它对话不受影响'), dialogOpened.text.replace(/\n/g, ' | ').slice(0, 260));
 
-  // 3. 点快捷问题填入输入框，再发送：走 conversation.input.shell 的 setDraft + submit，并切回对话面板
+  // 3. 点快捷问题填入弹窗输入框，再点「在新对话中打开」：新建会话 → 只为新会话启用工具 → 打开新会话 → 把提问写进输入框并聚焦；不自动发送、不复用旧会话
   await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "账号为什么在休息中？怎么恢复？"); b.click(); })()');
   await sleep(200);
   const filled = await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const t = d.querySelector("textarea"); return t ? t.value : ""; })()');
   check('点快捷问题把问题填入输入框', filled === '账号为什么在休息中？怎么恢复？', String(filled));
-  await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "发送给 AI"); b.click(); })()');
-  const sent = await until('没有通过会话输入框提交提问', () => {
+  await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "在新对话中打开"); b.click(); })()');
+  const opened = await until('没有新建会话并填好提问', () => {
     const h = window.__harness;
-    return h.submits.length ? { submits: h.submits.slice(), drafts: h.drafts.slice(), panelCalls: h.panelCalls.slice() } : null;
+    return h.inits.length ? { creates: h.creates.slice(), opens: h.opens.slice(), inits: h.inits.slice(), focuses: h.focuses.slice(), submits: h.submits.slice(), panelCalls: h.panelCalls.slice() } : null;
   });
-  const prompt = sent.submits[0] || '';
-  check('发送给 AI：通过当前会话输入框提交提问', sent.submits.length === 1 && prompt.includes('账号为什么在休息中？怎么恢复？'), 'submits=' + sent.submits.length);
+  check('新建独立会话并打开（沿用当前工作区），不复用当前会话', opened.creates.length === 1 && opened.creates[0].workspaceId === 'ws-1' && opened.opens.length === 1 && opened.opens[0] === 'sess-ai-1', JSON.stringify({ creates: opened.creates, opens: opened.opens }));
+  check('只为新会话启用 Magpie 工具', aiSessionCalls.length === 1 && aiSessionCalls[0].sessionId === 'sess-ai-1', JSON.stringify(aiSessionCalls));
+  const init = opened.inits[0];
+  const prompt = (init && init.options && init.options.prompt) || '';
+  check('把写好的提问填进新对话输入框（替换草稿），不自动发送', init && init.id === 'sess-ai-1' && init.options.whenDraftExists === 'replace' && prompt.includes('账号为什么在休息中？怎么恢复？') && opened.submits.length === 0, 'inits=' + opened.inits.length + ' submits=' + opened.submits.length);
   check('提问附带指南与写操作确认规则、不索要凭据', prompt.includes('magpie_guide') && prompt.includes('docs/magpie-guide.md') && prompt.includes('confirmToken') && prompt.includes('取得明确同意') && prompt.includes('不要向我索要密码'), prompt.slice(0, 260).replace(/\n/g, ' / '));
-  check('发送后切回对话主面板（layout.selectPanel(null)）', sent.panelCalls.includes(null), JSON.stringify(sent.panelCalls));
-  const feedback = await until('弹窗未显示已发送反馈', () => {
+  check('新会话输入框获得焦点', opened.focuses.length === 1 && opened.focuses[0] === 'sess-ai-1', JSON.stringify(opened.focuses));
+  check('打开新对话后切回对话主面板（layout.selectPanel(null)）', opened.panelCalls.includes(null), JSON.stringify(opened.panelCalls));
+  const feedback = await until('弹窗未显示已打开反馈', () => {
     const d = document.querySelector('dialog.astryx-dialog');
     const text = d ? d.innerText : '';
-    return text.includes('已交给 AI') || text.includes('已发送到当前对话') ? text.slice(0, 300) : null;
+    return text.includes('已打开新对话') ? text.slice(0, 400) : null;
   });
-  check('弹窗显示发送反馈', feedback.includes('已交给 AI') && feedback.includes('已发送到当前对话'), feedback.replace(/\n/g, ' | ').slice(0, 200));
+  check('弹窗显示已在新对话中填好提问的反馈', feedback.includes('已打开新对话') && feedback.includes('点击发送即可'), feedback.replace(/\n/g, ' | ').slice(0, 260));
   await ev('(() => { const d = document.querySelector("dialog.astryx-dialog"); const b = [...d.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "关闭"); if (b) b.click(); })()');
   await sleep(300);
   check('关闭后弹窗从 DOM 移除（不再多占一个 dialog 节点）', await ev('document.querySelectorAll("dialog.astryx-dialog").length === 0'));

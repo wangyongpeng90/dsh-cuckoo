@@ -851,9 +851,9 @@ async function checkFirstRun() {
     return true;
   }, selector, value);
 
-  await until('无插件时未自动进入模型接入', () => location.search === '?first-run' &&
-    document.body?.innerText.includes('模型接入') && document.body.innerText.includes('你想用哪个服务？'));
-  check('空配置直接进入模型接入，未自动安装', !requests('install').length);
+  await until('无插件时未自动进入快速开始', () => location.search === '?first-run' &&
+    document.body?.innerText.includes('快速开始') && document.body.innerText.includes('你想用哪个服务？'));
+  check('空配置直接进入快速开始，未自动安装', !requests('install').length);
   await send('Emulation.setDeviceMetricsOverride', { width: 860, height: 800, deviceScaleFactor: 1, mobile: false });
   await ev('window.__previousScheme = document.documentElement.style.colorScheme; document.documentElement.style.colorScheme = "dark"');
   await fill('input[placeholder="搜索服务名或插件名"]', 'Nimbus');

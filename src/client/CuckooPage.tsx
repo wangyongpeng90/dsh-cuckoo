@@ -420,7 +420,7 @@ export default function CuckooPage() {
                 collapsible={{ isCollapsed: !magpieOpen, onCollapsedChange: (collapsed: boolean) => setMagpieOpen(!collapsed) }}
               >
                 <SideNavItem
-                  label="模型接入"
+                  label="快速开始"
                   isSelected={view === 'magpie' && magpieSub === 'connect'}
                   onClick={() => { setView('magpie'); setMagpieSub('connect'); }}
                 />

@@ -1510,7 +1510,7 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
   return (
     <VStack gap={5}>
       {sub === 'auto' ? (
-        <PageHeader title="模型接入" description="正在读取已安装的插件…" statusLabel={statusLabel} onRefresh={() => void refreshStatus()} />
+        <PageHeader title="快速开始" description="正在读取已安装的插件…" statusLabel={statusLabel} onRefresh={() => void refreshStatus()} />
       ) : sub === 'connect' ? (
         <MagpieConnect status={status} market={market} marketLoading={marketLoading} error={error} busy={busy} readInfo={readPluginInfo}
           target={target} onConnect={connectService} onEnable={enableModel}

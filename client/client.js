@@ -105222,7 +105222,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     return item && item.source ? String(item.source) : "";
   };
   return /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(VStack, { gap: 5, children: [
-    sub === "auto" ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(PageHeader, { title: "\u6A21\u578B\u63A5\u5165", description: "\u6B63\u5728\u8BFB\u53D6\u5DF2\u5B89\u88C5\u7684\u63D2\u4EF6\u2026", statusLabel, onRefresh: () => void refreshStatus() }) : sub === "connect" ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+    sub === "auto" ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(PageHeader, { title: "\u5FEB\u901F\u5F00\u59CB", description: "\u6B63\u5728\u8BFB\u53D6\u5DF2\u5B89\u88C5\u7684\u63D2\u4EF6\u2026", statusLabel, onRefresh: () => void refreshStatus() }) : sub === "connect" ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
       MagpieConnect,
       {
         status,
@@ -107268,7 +107268,7 @@ function CuckooPage() {
                   /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
                     SideNavItem,
                     {
-                      label: "\u6A21\u578B\u63A5\u5165",
+                      label: "\u5FEB\u901F\u5F00\u59CB",
                       isSelected: view2 === "magpie" && magpieSub === "connect",
                       onClick: () => {
                         setView("magpie");

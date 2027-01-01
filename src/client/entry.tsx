@@ -12,6 +12,7 @@ import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
 import MagpieAccountBadge from './MagpieAccountBadge';
 import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
+import { setAskAiHost } from './magpieAskAi';
 
 const PANEL_ID = 'cuckoo';
 const STYLE_ID = 'cuckoo-astryx';
@@ -66,6 +67,9 @@ export const inject = ['slots', 'layout'];
 
 export function apply(ctx: any) {
   ensureStyles();
+  // 「问 AI」入口需要宿主 ctx 的 conversation / uiWorkspace 服务；AI 与 /cuckoo 不再自动跳转页面，
+  // 因此不订阅任何导航信号。见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
+  setAskAiHost(ctx);
   ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL_ID, locale: 'cuckoo' }, CuckooHost));
   ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
     name: 'sidebar.panellist', id: PANEL_ID, order: 20,

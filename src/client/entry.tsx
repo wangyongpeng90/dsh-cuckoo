@@ -11,6 +11,7 @@ import cuckooLayoutCss from './cuckoo.css';
 import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
 import MagpieAccountBadge from './MagpieAccountBadge';
+import MagpieSessionAccounts from './MagpieSessionAccounts';
 import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
 import { setAskAiHost } from './magpieAskAi';
 
@@ -85,4 +86,11 @@ export function apply(ctx: any) {
     id: 'cuckoo-magpie-account',
     order: 50,
   }, MagpieAccountBadge));
+  // 会话面板「环境」区块里的 Magpie 账号列表（按轮询排序、最多 3 条折叠；只有当前会话走过 magpie 路由时才显示，数据来自 /cuckoo/magpie/session-account）。
+  // 见 docs/requirements/270102-k3m9xw-session-panel-accounts.md。
+  ctx.slots.inject('conversation.session.panel.environment.row', () => ctx.slots.register({
+    name: 'conversation.session.panel.environment.row',
+    id: 'cuckoo-magpie-accounts',
+    order: 20,
+  }, MagpieSessionAccounts));
 }

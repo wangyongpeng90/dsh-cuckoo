@@ -87,3 +87,4 @@
 | 261231-o3uhog | Magpie 首次接入与模型选择 | done | feat/261231-o3uhog-magpie-onboarding |
 | 270101-vn587t | Magpie AI 引导使用（工具、/cuckoo 命令、指南与管理页问 AI） | done | feat/270101-vn587t-magpie-ai-guide |
 | 270102-d7jqux | 修复 macOS 上安装 Magpie 插件报「pnpm 启动失败：spawn pnpm ENOENT」 | done | fix/270102-d7jqux-magpie-macos-pnpm-runtime |
+| 270102-k3m9xw | 会话面板「环境」区块展示当前会话的 Magpie 账号列表（按轮询排序、最多 3 条折叠） | active | feat/270102-session-accounts |

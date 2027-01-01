@@ -980,7 +980,7 @@ export default function CuckooPage() {
           </Dialog>
         ) : null}
 
-        {/* 「问 AI」弹窗：Magpie 各视图页头的「问 AI」按钮共用。 */}
+        {/* 「不会用？问 AI」弹窗：Magpie 各视图页头的「不会用？问 AI」主按钮共用。 */}
         <AskAiDialog />
       </VStack>
     </AppShell>

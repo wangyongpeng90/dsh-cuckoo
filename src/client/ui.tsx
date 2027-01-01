@@ -71,7 +71,7 @@ export function PageHeader({
   isRefreshing?: boolean;
   backLabel?: string;
   onBack?: () => void;
-  /** 额外页头动作（如 Magpie 的「问 AI」按钮），排在状态与刷新之前。 */
+  /** 额外页头动作（如 Magpie 的「不会用？问 AI」主按钮），排在状态与刷新之前。 */
   actions?: ReactNode;
 }) {
   return (

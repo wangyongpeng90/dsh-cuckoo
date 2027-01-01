@@ -103,6 +103,32 @@
   flex-wrap: wrap;
 }
 
+/* 「不会用？问 AI」主入口：实心强调色 + 更大字号/内边距，比旁边的状态胶囊和刷新按钮更显眼。
+   颜色全部走主题 token（浅深成对），不写具体色值；形状用圆角胶囊，与状态胶囊呼应但更重。 */
+/* Astryx 的按钮尺寸由 StyleX 原子类（:not(#\#) 重复选择器）锁定，普通类选择器优先级不够，
+   所以这里只对这个主入口按钮用 !important 覆盖尺寸/底色/文字色；其余样式仍来自主题 token。 */
+.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai {
+  height: auto !important;
+  min-height: calc(var(--size-element-lg) + var(--spacing-2)) !important;
+  padding: var(--spacing-2) var(--spacing-5) !important;
+  border-radius: var(--radius-full) !important;
+  background-color: var(--color-accent) !important;
+  color: var(--color-on-accent) !important;
+  font-size: var(--font-size-lg) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  box-shadow: var(--shadow-low) !important;
+}
+
+.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  background-color: var(--color-accent) !important;
+  box-shadow: var(--shadow-med) !important;
+}
+
+.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai svg {
+  width: 1.25em !important;
+  height: 1.25em !important;
+}
+
 /* 运行状态胶囊：圆点 + 文案，浅底，不用实心徽标抢注意力 */
 .cuckoo-root .cuckoo-live {
   display: inline-flex;

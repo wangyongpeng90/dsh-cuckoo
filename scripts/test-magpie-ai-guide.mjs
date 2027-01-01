@@ -1259,3 +1259,20 @@ test("客户端不再轮询导航、不提供自动切页能力", () => {
   assert.match(prompt, /不要自动跳转页面/);
   assert.match(prompt, /cuckoo 管理页/);
 });
+
+test("「不会用？问 AI」入口文案与显眼样式：primary/lg 胶囊按钮 + 主题 token 覆盖", () => {
+  const ask = fs.readFileSync(path.join(ROOT, "src", "client", "AskAi.tsx"), "utf8");
+  assert.ok(ask.includes("label = '不会用？问 AI'"), "按钮默认文案为「不会用？问 AI」");
+  assert.ok(ask.includes('variant="primary"'), "按钮使用 primary 变体");
+  assert.ok(ask.includes('size="lg"'), "按钮使用 lg 尺寸");
+  assert.ok(ask.includes('className="cuckoo-ask-ai"'), "按钮带 cuckoo-ask-ai 强调类");
+  assert.ok(ask.includes('title="不会用？问 AI 关于 Magpie"'), "弹窗标题同步新文案");
+  assert.ok(!ask.includes("ChatBubbleLeftRightIcon"), "不再用旧的次级对话气泡图标");
+  const css = fs.readFileSync(path.join(ROOT, "src", "client", "cuckoo.css"), "utf8");
+  assert.match(css, /\.cuckoo-root \.cuckoo-page-head-actions \.cuckoo-ask-ai \{/, "有主入口按钮样式");
+  assert.ok(css.includes("background-color: var(--color-accent) !important"), "实心强调色底（走主题 token）");
+  assert.ok(css.includes("color: var(--color-on-accent) !important"), "强调色上的文字色（走主题 token）");
+  assert.ok(css.includes("font-size: var(--font-size-lg) !important"), "字号比普通按钮大一档");
+  assert.ok(css.includes("border-radius: var(--radius-full) !important"), "胶囊圆角");
+  assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css.slice(css.indexOf(".cuckoo-ask-ai") - 600, css.indexOf(".cuckoo-ask-ai") + 1200)), "新增样式不写具体色值");
+});

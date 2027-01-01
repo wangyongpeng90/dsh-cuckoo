@@ -1,7 +1,8 @@
 /**
- * 管理页的「问 AI」弹窗：快捷问题 + 输入框 + 发送。
+ * 管理页的「问 AI」弹窗：快捷问题 + 输入框 + 「在新对话中打开」。
  * 弹窗状态放在模块级 store，CuckooPage 只挂载一次 <AskAiDialog />，Magpie 各视图的页头按钮通过 openAskAi() 打开。
- * 发送走 askAi.ts（当前会话输入框 / 新会话草稿 / 剪贴板兜底）；发送成功后切回对话面板让用户看到 AI 回复。
+ * 点击后永远新建一个对话，把提问写进新对话输入框并聚焦（不自动发送）；用户点发送即可发出。
+ * 不常驻：Magpie 工具只在新会话的作用域里启用，其它对话不受影响。
  * 见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
  */
 import { useEffect, useState } from 'react';
@@ -84,10 +85,10 @@ export default function AskAiDialog() {
         feedback: result.message,
         feedbackTone: result.ok ? 'success' : 'warning',
       });
-      // 发送/填入草稿后切回对话面板，让用户直接看到 AI 的回复或待发送草稿。
-      if (result.ok && (result.mode === 'sent' || result.mode === 'draft')) revealConversation();
+      // 已在新对话输入框填好提问：切到对话面板，用户点一下发送即可。
+      if (result.ok && result.mode === 'draft') revealConversation();
     } catch (error) {
-      setState({ busy: false, feedback: '发送失败：' + (error && (error as Error).message ? (error as Error).message : String(error)), feedbackTone: 'warning' });
+      setState({ busy: false, feedback: '打开新对话失败：' + (error && (error as Error).message ? (error as Error).message : String(error)), feedbackTone: 'warning' });
     }
   };
 
@@ -95,7 +96,7 @@ export default function AskAiDialog() {
   if (!s.open) return null;
   return (
     <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAskAi(); }} purpose="form" width={580}>
-      <DialogHeader title="问 AI 关于 Magpie" subtitle="AI 会先读 Magpie 指南、查看当前状态，再给出建议或操作预览。" onOpenChange={() => closeAskAi()} />
+      <DialogHeader title="问 AI 关于 Magpie" subtitle="会打开一个全新的对话，并把写好的提问放进输入框，你点发送即可。" onOpenChange={() => closeAskAi()} />
       <VStack gap={4}>
         <VStack gap={2}>
           <Text type="supporting" color="secondary">常见问题（点击填入，可再修改）</Text>
@@ -113,16 +114,16 @@ export default function AskAiDialog() {
           onChange={(value: string) => setState({ draft: value, feedback: '' })}
         />
         {s.feedback ? (
-          <Banner status={s.feedbackTone} title={s.feedbackTone === 'success' ? '已交给 AI' : '没有发送'} description={s.feedback} />
+          <Banner status={s.feedbackTone} title={s.feedbackTone === 'success' ? '已打开新对话' : '没有打开新对话'} description={s.feedback} />
         ) : (
           <Text type="supporting" color="secondary">
-            涉及安装、卸载、更新、选模型、改路由策略或额度上限时，AI 会先给出预览并征求你的同意，再执行。
+            点击后会新建一个对话并把提问写进输入框；Magpie 助手只在这次新对话里启用，其它对话不受影响。涉及安装、卸载、更新、选模型、改路由策略或额度上限时，AI 会先给出预览并征求你的同意，再执行。
           </Text>
         )}
         <HStack gap={2} hAlign="end" wrap="wrap" className="cuckoo-dialog-actions">
           <Button label={s.feedback ? '关闭' : '取消'} variant="ghost" isDisabled={s.busy} onClick={() => closeAskAi()} />
           <Button
-            label="发送给 AI"
+            label="在新对话中打开"
             variant="primary"
             icon={<Icon icon={SparklesIcon} size="sm" />}
             isLoading={s.busy}

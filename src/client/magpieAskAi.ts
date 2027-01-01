@@ -1,12 +1,13 @@
 /**
- * 管理页「问 AI」入口的客户端桥接。
+ * 管理页「问 AI」入口的客户端桥接（按需、只在新会话里生效）。
  *
- * 管理页是 DSH 插件客户端面板（自带 React 19 树），不能直接调用宿主服务；apply(ctx) 时把宿主 ctx
- * 记下来，点击「问 AI」时：
- *  1. 若当前有会话：通过 conversation.input.shell(sessionId) 填入提问并提交（等价于用户按回车）；
- *  2. 否则用 uiWorkspace.startSession 新建/复用空白会话并填入提问，等会话就绪后再提交；
- *  3. 宿主服务都不可用（例如独立预览/旧宿主）：退回复制到剪贴板，并把提问以 CustomEvent 广播。
- * 提问文本自带使用说明：先读 magpie_guide / docs/magpie-guide.md，写操作先预览再确认。
+ * 不常驻：dsh-cuckoo 不在全局注册任何 magpie_* 工具或系统提示词段，其它对话的模型上下文里
+ * 不会出现 Magpie 相关内容。只有用户点击「问 AI」并确认提问时，才：
+ *  1. 新建一个独立的 DSH 对话（sessions.create + uiWorkspace.openSession）；
+ *  2. 请求宿主只为这个新会话的作用域注册 magpie_* 工具（POST /cuckoo/magpie/ai-session）；
+ *  3. 把提问写进新对话的输入框并聚焦（不自动发送）——用户点一下发送按钮就发出去。
+ * 提问文本自带使用说明：先读 magpie_guide / docs/magpie-guide.md，写操作先预览再确认，不索要凭据。
+ * 宿主服务不可用（独立预览/旧宿主）时回退到剪贴板并广播事件，绝不复用当前会话。
  * 见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
  */
 
@@ -34,9 +35,11 @@ export function buildAskAiPrompt(question: string): string {
 
 export interface AskAiResult {
   ok: boolean;
-  /** sent=已发到当前会话；draft=已填入新会话草稿；clipboard=已复制；unavailable=没有可用对话通道。 */
-  mode: 'sent' | 'draft' | 'clipboard' | 'unavailable';
+  /** draft=已在新对话输入框填好提问（等待用户点发送）；clipboard=已复制；unavailable=没有可用对话通道。 */
+  mode: 'draft' | 'clipboard' | 'unavailable';
   sessionId?: string;
+  /** 新会话的 Magpie 工具是否已成功启用（仅该会话生效）。 */
+  toolsArmed?: boolean;
   message: string;
 }
 
@@ -44,6 +47,7 @@ interface AskAiServices {
   conversation?: any;
   uiWorkspace?: any;
   sessions?: any;
+  workspaces?: any;
 }
 
 let hostCtx: any = null;
@@ -55,6 +59,7 @@ export function setAskAiHost(ctx: any): void {
   services.conversation = undefined;
   services.uiWorkspace = undefined;
   services.sessions = undefined;
+  services.workspaces = undefined;
   if (!hostCtx || typeof hostCtx.inject !== 'function') return;
   const attach = (name: keyof AskAiServices, deps: string[]) => {
     try {
@@ -62,14 +67,15 @@ export function setAskAiHost(ctx: any): void {
         const value = scope && (scope[name] || (typeof scope.get === 'function' ? scope.get(deps[0]) : undefined));
         if (value) services[name] = value;
       });
-    } catch (_) { /* 宿主没有该服务时退回复制/事件兜底 */ }
+    } catch (_) { /* 宿主没有该服务时退回剪贴板兜底 */ }
   };
   attach('conversation', ['conversation']);
   attach('uiWorkspace', ['uiWorkspace']);
   attach('sessions', ['sessions']);
+  attach('workspaces', ['workspaces']);
 }
 
-/** 切回对话主面板（layout.selectPanel(null) 显示 Conversation）。发送后调用，让用户看到 AI 回复或草稿。 */
+/** 切回对话主面板（layout.selectPanel(null) 显示 Conversation）。 */
 export function revealConversation(): void {
   try {
     const layout = hostCtx && hostCtx.layout ? hostCtx.layout : null;
@@ -83,6 +89,7 @@ export function resetAskAiHostForTests(): void {
   services.conversation = undefined;
   services.uiWorkspace = undefined;
   services.sessions = undefined;
+  services.workspaces = undefined;
 }
 
 /** 测试用：注入服务替身（不经过 Cordis）。 */
@@ -90,6 +97,7 @@ export function setAskAiServicesForTests(next: AskAiServices): void {
   services.conversation = next.conversation;
   services.uiWorkspace = next.uiWorkspace;
   services.sessions = next.sessions;
+  services.workspaces = next.workspaces;
 }
 
 function readService(name: keyof AskAiServices): any {
@@ -119,68 +127,113 @@ function currentSessionId(): string {
   return '';
 }
 
-/** 通过会话输入 shell 填入草稿并提交；返回是否成功提交。 */
-function submitViaShell(sessionId: string, prompt: string): boolean {
-  if (!sessionId) return false;
-  const conversation = readService('conversation');
+/** 当前会话所在的工作区；找不到时退回第一个工作区。 */
+function resolveWorkspace(): { workspaceId?: string; cwd?: string } {
+  const workspaces = readService('workspaces');
   try {
-    const shell = conversation && conversation.input && typeof conversation.input.shell === 'function'
-      ? conversation.input.shell(sessionId) : null;
-    if (!shell) return false;
-    const phase = shell.snapshot && shell.snapshot.phase;
-    if (phase && phase !== 'plain' && phase !== 'claimed') return false;
-    const actions = shell.actions || {};
-    if (typeof actions.setDraft !== 'function' || typeof actions.submit !== 'function') return false;
-    actions.setDraft(prompt);
-    actions.submit();
-    return true;
-  } catch (_) { return false; }
+    const snap = workspaces && workspaces.list && typeof workspaces.list.getSnapshot === 'function' ? workspaces.list.getSnapshot() : null;
+    const items = Array.isArray(snap && snap.items) ? snap.items : [];
+    if (!items.length) return {};
+    const current = currentSessionId();
+    const currentItem = current ? items.find((item: any) => item && Array.isArray(item.sessionIds) && item.sessionIds.includes(current)) : null;
+    const chosen = currentItem || items[0];
+    if (!chosen) return {};
+    if (typeof chosen.workspaceId === 'string' && chosen.workspaceId) return { workspaceId: chosen.workspaceId };
+    if (typeof chosen.path === 'string' && chosen.path) return { cwd: chosen.path };
+  } catch (_) { /* fall through */ }
+  return {};
 }
 
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/** 请宿主只为该会话的作用域启用 magpie_* 工具；返回是否成功。 */
+async function armSessionTools(sessionId: string): Promise<boolean> {
+  try {
+    const res = await fetch('/cuckoo/magpie/ai-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId }),
+    });
+    if (!res || !res.ok) return false;
+    const data = await res.json();
+    return !!(data && data.ok === true && data.armed === true);
+  } catch (_) { return false; }
+}
+
+/** 等待新会话的输入 shell 可用，把提问填进输入框并聚焦（不提交）。 */
+async function fillDraft(sessionId: string, prompt: string): Promise<boolean> {
+  const conversation = readService('conversation');
+  for (let i = 0; i < 30; i += 1) {
+    try {
+      const shell = conversation && conversation.input && typeof conversation.input.shell === 'function'
+        ? conversation.input.shell(sessionId) : null;
+      if (shell) {
+        const phase = shell.snapshot && shell.snapshot.phase;
+        if (!phase || phase === 'plain' || phase === 'claimed') {
+          if (typeof shell.requestDraftInitialization === 'function') {
+            const outcome = shell.requestDraftInitialization({ prompt, whenDraftExists: 'replace' });
+            if (outcome === 'blocked') { await delay(100); continue; }
+          } else if (shell.actions && typeof shell.actions.setDraft === 'function') {
+            shell.actions.setDraft(prompt);
+          } else {
+            await delay(100);
+            continue;
+          }
+          try { if (typeof shell.focus === 'function') shell.focus(); } catch (_) { /* 聚焦失败不影响草稿 */ }
+          return true;
+        }
+      }
+    } catch (_) { /* 会话绑定尚未建立，稍后重试 */ }
+    await delay(100);
+  }
+  return false;
+}
+
 /**
- * 让 AI 处理一个 Magpie 问题。
+ * 打开一个新的对话并填好 Magpie 提问；用户点击发送即可发出。
+ * 永远新建会话，不复用当前会话；也不自动提交。
  * @param question 用户问题（或快捷问题）
  */
 export async function askAi(question: string): Promise<AskAiResult> {
   const prompt = buildAskAiPrompt(question);
-  const existing = currentSessionId();
-  if (existing && submitViaShell(existing, prompt)) {
-    return { ok: true, mode: 'sent', sessionId: existing, message: '已发送到当前对话，AI 正在处理。' };
-  }
+  const sessions = readService('sessions');
   const ws = readService('uiWorkspace');
-  if (ws && typeof ws.startSession === 'function') {
+  if (sessions && typeof sessions.create === 'function' && ws && typeof ws.openSession === 'function') {
     try {
-      ws.startSession(undefined, { prompt, whenDraftExists: 'append' });
-    } catch (_) { /* fall through to clipboard */ }
-    // 新会话/空白会话的绑定是异步建立的：等它就绪后提交。最多等约 5 秒；失败时草稿已填好，用户按回车即可。
-    for (let i = 0; i < 25; i += 1) {
-      await delay(200);
-      const sid = currentSessionId();
-      if (!sid) continue;
-      const conversation = readService('conversation');
-      let shell: any = null;
-      try {
-        shell = conversation && conversation.input && typeof conversation.input.shell === 'function'
-          ? conversation.input.shell(sid) : null;
-      } catch (_) { shell = null; }
-      const draft = shell && shell.snapshot && typeof shell.snapshot.draft === 'string' ? shell.snapshot.draft : '';
-      if (!shell || !draft || !draft.includes('Magpie')) continue;
-      if (submitViaShell(sid, prompt)) {
-        return { ok: true, mode: 'sent', sessionId: sid, message: '已在新对话中发送给 AI。' };
+      const where = resolveWorkspace();
+      const sessionId = await sessions.create(where.workspaceId ? { workspaceId: where.workspaceId } : where.cwd ? { cwd: where.cwd } : {});
+      if (typeof sessionId !== 'string' || !sessionId) throw new Error('新建对话没有返回会话 id');
+      const toolsArmed = await armSessionTools(sessionId);
+      ws.openSession(sessionId);
+      const filled = await fillDraft(sessionId, prompt);
+      if (filled) {
+        return {
+          ok: true,
+          mode: 'draft',
+          sessionId,
+          toolsArmed,
+          message: toolsArmed
+            ? '已在新对话中填好提问，点击发送即可。'
+            : '已在新对话中填好提问，点击发送即可（Magpie 工具未能启用，AI 可能只能阅读指南文件）。',
+        };
       }
-      if (i >= 3) return { ok: true, mode: 'draft', sessionId: sid, message: '已把问题填入对话输入框，请按回车发送。' };
+      return { ok: false, mode: 'unavailable', sessionId, toolsArmed, message: '新对话已打开，但输入框没有就绪；请在新对话里粘贴问题发送。' };
+    } catch (error) {
+      const text = error && (error as Error).message ? (error as Error).message : String(error);
+      // 新建失败时不悄悄复用当前会话：回退到剪贴板，由用户决定贴到哪里。
+      return copyFallback(prompt, question, '新建对话失败：' + text);
     }
-    return { ok: true, mode: 'draft', message: '已把问题填入对话输入框，请按回车发送。' };
   }
-  // 兜底：复制到剪贴板 + 广播事件（独立预览/旧宿主）。
+  return copyFallback(prompt, question, '当前环境没有可用的对话入口');
+}
+
+async function copyFallback(prompt: string, question: string, reason: string): Promise<AskAiResult> {
   try {
     if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       await navigator.clipboard.writeText(prompt);
-      return { ok: true, mode: 'clipboard', message: '当前环境无法直接打开对话，已把提问复制到剪贴板，请粘贴到 DSH 对话输入框发送。' };
+      return { ok: true, mode: 'clipboard', message: reason + '；已把提问复制到剪贴板，请到新对话粘贴发送。' };
     }
   } catch (_) { /* ignore */ }
   try {
@@ -188,5 +241,5 @@ export async function askAi(question: string): Promise<AskAiResult> {
       window.dispatchEvent(new CustomEvent(ASK_AI_EVENT, { detail: { question: String(question || ''), prompt } }));
     }
   } catch (_) { /* ignore */ }
-  return { ok: false, mode: 'unavailable', message: '当前环境没有可用的对话入口。请打开 DSH 对话，输入问题并提及 Magpie。' };
+  return { ok: false, mode: 'unavailable', message: reason + '。请打开 DSH 对话，输入问题并提及 Magpie。' };
 }

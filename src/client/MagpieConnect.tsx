@@ -12,6 +12,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { CheckCircleIcon, MagnifyingGlassIcon, PuzzlePieceIcon } from '@heroicons/react/24/outline';
 import { PageHeader, ProviderMark } from './ui';
+import { AskAiButton } from './AskAi';
 import { serviceChoices, type ServiceChoice } from './magpieServices';
 import { accessModels, modelRouteNames } from './magpieAccess';
 import { detailSelectedModels } from './magpieDetailGuard';
@@ -79,7 +80,7 @@ function ServicePicker({ status, market, busy, marketLoading, readInfo, onConnec
     const unavailable = info?.installable === false || item.installable === false;
     return (
       <>
-        <PageHeader title={'接入 ' + pending.name} description="安装后按服务商的提示登录，再选择模型。" statusLabel="" />
+        <PageHeader title={'接入 ' + pending.name} description="安装后按服务商的提示登录，再选择模型。" statusLabel="" actions={<AskAiButton />} />
         <Section padding={6}>
           <VStack gap={4}>
             <HStack gap={3} vAlign="center">
@@ -105,7 +106,7 @@ function ServicePicker({ status, market, busy, marketLoading, readInfo, onConnec
 
   return (
     <>
-      <PageHeader title="你想用哪个服务？" description="用已有账号接入，在 DSH 对话里选择模型。" statusLabel="" />
+      <PageHeader title="你想用哪个服务？" description="用已有账号接入，在 DSH 对话里选择模型。" statusLabel="" actions={<AskAiButton />} />
       <Section padding={6}>
         <VStack gap={4}>
           <TextInput label="搜索服务名或插件名" isLabelHidden placeholder="搜索服务名或插件名" value={query} onChange={changeQuery} startIcon={searchIcon} hasClear />
@@ -173,7 +174,7 @@ function ModelPicker({ status, target, busy, onEnable, onRefresh, onManage, onMo
   if (enabled) return (
     <>
       <PageHeader title={routes.length ? '模型已启用' : '选择已保存，等待同步'}
-        description={routes.length ? '回到 DSH 对话，在输入框附近的模型菜单中选择它。' : '暂未读到对应的模型入口，重新同步后再确认。'} statusLabel="" />
+        description={routes.length ? '回到 DSH 对话，在输入框附近的模型菜单中选择它。' : '暂未读到对应的模型入口，重新同步后再确认。'} statusLabel="" actions={<AskAiButton />} />
       <Section padding={6}>
         <VStack gap={4}>
           <HStack gap={3} vAlign="center">
@@ -195,7 +196,7 @@ function ModelPicker({ status, target, busy, onEnable, onRefresh, onManage, onMo
 
   return (
     <>
-      <PageHeader title={selected.size ? '选择更多模型' : '选一个模型开始'} description={target.name + (short ? ' · 以下模型由服务商标为免费。' : ' · 启用时不发起测试，实际费用以服务商为准。')} statusLabel="" />
+      <PageHeader title={selected.size ? '选择更多模型' : '选一个模型开始'} description={target.name + (short ? ' · 以下模型由服务商标为免费。' : ' · 启用时不发起测试，实际费用以服务商为准。')} statusLabel="" actions={<AskAiButton />} />
       <Section padding={6}>
         <VStack gap={4}>
           {!p?.accounts?.length || !catalog.length ? (

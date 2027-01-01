@@ -1,4 +1,4 @@
-// 真实浏览器验收：Magpie「问 AI」入口（新建独立对话 + 只为该会话启用工具 + 预填提问不自动发送）；
+// 真实浏览器验收：Magpie「不会用？问 AI」入口（新建独立对话 + 只为该会话启用工具 + 预填提问不自动发送）；
 // 确认不再有 /cuckoo/magpie/ui-nav 轮询与自动跳转。
 // 使用真实 client/client.js，无头 Chrome + 本地 mock 路由；不触碰真实 ~/.dsh / ~/.config/magpie。
 // 见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
@@ -175,21 +175,21 @@ for (let i = 0; i < 80; i += 1) { if (await ev('!!document.querySelector(".cucko
 await sleep(900);
 
 try {
-  // 1. 首次进入已安装页：页头有「问 AI」按钮
+  // 1. 首次进入已安装页：页头有「不会用？问 AI」主按钮（大号实心强调色）
   await until('首次进入未落在已安装页', () => document.body.innerText.includes('已安装插件') && document.body.innerText.includes('Acme AI'));
-  const header = await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "问 AI"); return btn ? { found: true, text: document.querySelector(".cuckoo-page-head")?.innerText.slice(0, 200) || "" } : { found: false }; })()');
-  check('已安装页头出现「问 AI」按钮', header && header.found === true && header.text.includes('问 AI'), JSON.stringify(header));
+  const header = await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "不会用？问 AI"); return btn ? { found: true, text: document.querySelector(".cuckoo-page-head")?.innerText.slice(0, 200) || "" } : { found: false }; })()');
+  check('已安装页头出现「不会用？问 AI」按钮', header && header.found === true && header.text.includes('不会用？问 AI'), JSON.stringify(header));
   await sleep(1500);
   check('客户端不再请求 /cuckoo/magpie/ui-nav（无自动导航轮询）', !log.some((x) => x.path === '/cuckoo/magpie/ui-nav'), 'requests=' + log.filter((x) => x.path.startsWith('/cuckoo/magpie/')).map((x) => x.path).join(','));
 
-  // 2. 点击「问 AI」打开弹窗：快捷问题 + 输入框 + 「在新对话中打开」按钮
-  await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "问 AI"); btn.click(); })()');
-  const dialogOpened = await until('问 AI 弹窗未打开', () => {
+  // 2. 点击「不会用？问 AI」打开弹窗：快捷问题 + 输入框 + 「在新对话中打开」按钮
+  await ev('(() => { const btn = [...document.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "不会用？问 AI"); btn.click(); })()');
+  const dialogOpened = await until('「不会用？问 AI」弹窗未打开', () => {
     const d = document.querySelector('dialog.astryx-dialog');
     if (!d) return null;
     return { text: d.innerText.slice(0, 700), buttons: [...d.querySelectorAll('button')].map((b) => (b.innerText || '').trim()).filter(Boolean) };
   });
-  check('弹窗包含标题、快捷问题与「在新对话中打开」按钮', dialogOpened && dialogOpened.text.includes('问 AI 关于 Magpie') && dialogOpened.text.includes('怎么接入一个新服务？') && dialogOpened.text.includes('账号为什么在休息中？') && dialogOpened.buttons.includes('在新对话中打开'), JSON.stringify(dialogOpened).slice(0, 300));
+  check('弹窗包含「不会用？问 AI 关于 Magpie」标题、快捷问题与「在新对话中打开」按钮', dialogOpened && dialogOpened.text.includes('不会用？问 AI 关于 Magpie') && dialogOpened.text.includes('怎么接入一个新服务？') && dialogOpened.text.includes('账号为什么在休息中？') && dialogOpened.buttons.includes('在新对话中打开'), JSON.stringify(dialogOpened).slice(0, 300));
   check('弹窗说明会新建对话、不常驻', dialogOpened.text.includes('全新的对话') && dialogOpened.text.includes('点发送即可') && dialogOpened.text.includes('其它对话不受影响'), dialogOpened.text.replace(/\n/g, ' | ').slice(0, 260));
 
   // 3. 点快捷问题填入弹窗输入框，再点「在新对话中打开」：新建会话 → 只为新会话启用工具 → 打开新会话 → 把提问写进输入框并聚焦；不自动发送、不复用旧会话

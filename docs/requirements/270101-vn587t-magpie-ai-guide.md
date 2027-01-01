@@ -64,7 +64,7 @@ Magpie 已经能接入任意订阅插件，但用户要自己记住概念（prov
 
 ### 「问 AI」入口（`src/client/magpieAskAi.ts` + `src/client/AskAi.tsx`）
 
-- 页头入口：`ui.tsx` 的 `PageHeader` 可选 `actions` 插槽，`MagpieView` 三个子页与 `MagpieConnect` 的四个页头放 `<AskAiButton />`（`secondary` + 对话气泡图标）。
+- 页头入口：`ui.tsx` 的 `PageHeader` 可选 `actions` 插槽，`MagpieView` 三个子页与 `MagpieConnect` 的四个页头放 `<AskAiButton />`（`primary` 实心强调色胶囊、`size="lg"`、Sparkles 图标，文案「不会用？问 AI」，比状态胶囊与刷新按钮更显眼）。
 - 弹窗：`AskAiDialog` 挂在 `CuckooPage` 根部，模块级 store 控制开关；快捷问题 5 条（接入新服务 / 模型没出现 / 账号休息 / 额度上限 50% / 更新插件），输入框可修改，主按钮为「在新对话中打开」（`isLoading`）。关闭时返回 `null`（Astryx Dialog 关闭后仍留在 DOM，始终挂载会让现有验收的 dialog 计数多一个）。
 - 提问文本：`buildAskAiPrompt(question)` 拼出提问（问题 + 先读 `magpie_guide`/`docs/magpie-guide.md` 与只读确认 + 写操作直接调用工具执行 + 登录走 `magpie_login_start` 并把链接以 Markdown 发给用户、点击在 DSH 侧栏浏览器打开 + 不索要密码/验证码/API Key/Cookie + 遇到必须管理页输入的方式给路径且不自动跳转页面）。
 - 点击「在新对话中打开」：`askAi` **永远新建会话**，不复用当前会话、不自动发送：
@@ -91,6 +91,6 @@ Magpie 已经能接入任意订阅插件，但用户要自己记住概念（prov
 - [x] 不自动跳转：`lib/magpie/ui-nav.js`、`src/client/magpieUiNav.ts` 已删除；`/cuckoo/magpie/ui-nav` 路由不存在；`entry.tsx`/`CuckooPage.tsx`/`MagpieView.tsx` 不再轮询/订阅/消费导航；`magpie_open` 不存在。
 - [x] 不常驻：不注册任何全局 `magpie_*` 工具、不注册系统提示词段、不注册 Skill；普通对话的工具列表与系统提示词里没有 Magpie 内容。`armAiSession(sessionId)` 只把 17 个工具注册到目标会话的 `agent.ctx` 作用域，其它会话看不到；`agent/disposed`、手动 `disarm` 与插件 `dispose` 都会释放；`/cuckoo` 命令仍全局可用（不占模型上下文）。
 - [x] `POST /cuckoo/magpie/ai-session` 为指定会话启用 17 个工具、`GET` 列出已启用会话、`disarm` 释放、未知会话挂起并在 `agent/created` 后自动注册；空 `sessionId` 返回错误。
-- [x] 无头浏览器验收（`scripts/acceptance/ui-magpie-ai-guide.mjs`，使用更新后的 `client/client.js`）：已安装页头出现「问 AI」；弹窗含快捷问题与「在新对话中打开」按钮并说明会新建对话、不常驻、直接执行、登录链接在侧栏浏览器打开；点快捷问题填入后点击，新建独立会话并打开（沿用当前工作区）、只为新会话请求启用工具（tools=17）、把提问写入新会话输入框并聚焦、不自动发送；提问含指南路径、写操作直接执行、登录链接与不索要凭据规则；切回对话面板并显示「已打开新对话」反馈；全程不请求 `/cuckoo/magpie/ui-nav`，不自动切换视图/弹详情；关闭后弹窗不残留。
+- [x] 无头浏览器验收（`scripts/acceptance/ui-magpie-ai-guide.mjs`，使用更新后的 `client/client.js`）：已安装页头出现「不会用？问 AI」大号主按钮；弹窗标题「不会用？问 AI 关于 Magpie」，含快捷问题与「在新对话中打开」按钮并说明会新建对话、不常驻、直接执行、登录链接在侧栏浏览器打开；点快捷问题填入后点击，新建独立会话并打开（沿用当前工作区）、只为新会话请求启用工具（tools=17）、把提问写入新会话输入框并聚焦、不自动发送；提问含指南路径、写操作直接执行、登录链接与不索要凭据规则；切回对话面板并显示「已打开新对话」反馈；全程不请求 `/cuckoo/magpie/ui-nav`，不自动切换视图/弹详情；关闭后弹窗不残留。
 - [x] `scripts/test-magpie-ai-guide.mjs` 29/29 通过；`scripts/acceptance/ui-magpie-view.mjs` 85/85 通过；`npm run build:client` 成功且 `client/client.js` 已更新（与源码一致、无 `magpieUiNav`/ui-nav 残留）。
 - [x] 通用性：测试使用虚构 provider/插件（alpha/beta/gamma），未按具体插件名、provider id、模型 id 或窗口名写死逻辑。

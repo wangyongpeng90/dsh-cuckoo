@@ -1,5 +1,5 @@
 /**
- * 管理页的「问 AI」弹窗：快捷问题 + 输入框 + 「在新对话中打开」。
+ * 管理页的「不会用？问 AI」弹窗：快捷问题 + 输入框 + 「在新对话中打开」。
  * 弹窗状态放在模块级 store，CuckooPage 只挂载一次 <AskAiDialog />，Magpie 各视图的页头按钮通过 openAskAi() 打开。
  * 点击后永远新建一个对话，把提问写进新对话输入框并聚焦（不自动发送）；用户点发送即可发出。
  * 不常驻：Magpie 工具只在新会话的作用域里启用，其它对话不受影响。
@@ -13,7 +13,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { Banner } from '@astryxdesign/core/Banner';
 import { Icon } from '@astryxdesign/core/Icon';
-import { ChatBubbleLeftRightIcon, SparklesIcon } from '@heroicons/react/24/outline';
+import { SparklesIcon } from '@heroicons/react/24/outline';
 import { ASK_AI_QUICK_QUESTIONS, askAi, revealConversation } from './magpieAskAi';
 
 export interface AskAiDialogState {
@@ -33,7 +33,7 @@ function setState(patch: Partial<AskAiDialogState>) {
   listeners.forEach((fn) => { try { fn(state); } catch (_) { /* ignore */ } });
 }
 
-/** 打开「问 AI」弹窗；可预填一个问题。 */
+/** 打开「不会用？问 AI」弹窗；可预填一个问题。 */
 export function openAskAi(question = ''): void {
   setState({ open: true, draft: String(question || ''), busy: false, feedback: '' });
 }
@@ -52,14 +52,15 @@ export function resetAskAiDialogForTests(): void {
   listeners.clear();
 }
 
-/** 页头的「问 AI」按钮（Magpie 各视图共用）。 */
-export function AskAiButton({ label = '问 AI', onOpen }: { label?: string; onOpen?: () => void }) {
+/** 页头的「不会用？问 AI」主入口按钮（Magpie 各视图共用）：大号实心强调色，比状态/刷新等次级操作更显眼。 */
+export function AskAiButton({ label = '不会用？问 AI', onOpen }: { label?: string; onOpen?: () => void }) {
   return (
     <Button
       label={label}
-      variant="secondary"
-      size="sm"
-      icon={<Icon icon={ChatBubbleLeftRightIcon} size="sm" />}
+      variant="primary"
+      size="lg"
+      className="cuckoo-ask-ai"
+      icon={<Icon icon={SparklesIcon} size="sm" />}
       onClick={() => { if (onOpen) onOpen(); else openAskAi(); }}
     />
   );
@@ -96,7 +97,7 @@ export default function AskAiDialog() {
   if (!s.open) return null;
   return (
     <Dialog isOpen onOpenChange={(open: boolean) => { if (!open) closeAskAi(); }} purpose="form" width={580}>
-      <DialogHeader title="问 AI 关于 Magpie" subtitle="会打开一个全新的对话，并把写好的提问放进输入框，你点发送即可。" onOpenChange={() => closeAskAi()} />
+      <DialogHeader title="不会用？问 AI 关于 Magpie" subtitle="会打开一个全新的对话，并把写好的提问放进输入框，你点发送即可。" onOpenChange={() => closeAskAi()} />
       <VStack gap={4}>
         <VStack gap={2}>
           <Text type="supporting" color="secondary">常见问题（点击填入，可再修改）</Text>

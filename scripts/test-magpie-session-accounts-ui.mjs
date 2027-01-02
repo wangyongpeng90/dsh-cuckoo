@@ -171,7 +171,9 @@ check('entry.tsx 在 conversation.composer.dock 之后注册 environment.row（i
   const envAt = entry.indexOf("'conversation.session.panel.environment.row'");
   assert.ok(dockAt > 0 && envAt > dockAt, 'environment.row 注册应在 composer.dock 之后');
   const reg = entry.slice(envAt - 80, envAt + 420);
-  assert.match(reg, /ctx\.slots\.inject\('conversation\.session\.panel\.environment\.row', \(\) => ctx\.slots\.register\(\{/);
+  assert.match(reg, /registerSlot\(ctx, 'conversation\.session\.panel\.environment\.row', \(\) => ctx\.slots\.register\(\{/);
+  assert.match(entry, /import \{ registerSlot as registerHostSlot \} from '\.\/slotCompat'/, '注册走带容错的 slotCompat.registerSlot（缺 slot 不报错）');
+  assert.match(entry, /registerHostSlot\(ctx, key, factory,/, 'entry 的 registerSlot 委托给 slotCompat');
   assert.match(reg, /name: 'conversation\.session\.panel\.environment\.row'/);
   assert.match(reg, /id: 'cuckoo-magpie-accounts'/);
   assert.match(reg, /order: 20/);

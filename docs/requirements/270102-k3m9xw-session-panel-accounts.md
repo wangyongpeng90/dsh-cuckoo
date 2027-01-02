@@ -2,7 +2,7 @@
 id: 270102-k3m9xw
 type: feat
 title: 会话面板「环境」区块展示当前会话的 Magpie 账号列表（按轮询排序、最多 3 条折叠）
-status: active
+status: done
 branch: feat/270102-session-accounts
 created: 2026-01-02
 updated: 2026-01-02
@@ -68,3 +68,6 @@ updated: 2026-01-02
 ### 说明
 - 本会话沙箱内无法启动无头浏览器（`mojo` 拒绝访问），实时 DSH 窗口的视觉验收未在本轮实跑；组件只复用宿主 `data-session-panel-row`/`data-row-part` 结构与 `--dsw-*` 变量，未在 `.cuckoo-root` 外新增硬编码主题色（fallback 为宿主变量缺省值）。
 - 构建：`npm run build:client` 因沙箱 `spawn EPERM` 不可用，改用 `node_modules/@esbuild/win32-x64/esbuild.exe` CLI 等价参数重建 `client/client.js`。
+- 客户端 slot 注册现在走 `src/client/slotCompat.ts` 的 `registerSlot` 容错：缺少右侧会话面板等 slot 的旧版 DSH 只 `console.warn` 一次，不影响插件安装与管理页。
+
+发布：0.0.24

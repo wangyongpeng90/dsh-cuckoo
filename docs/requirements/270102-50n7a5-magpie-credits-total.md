@@ -2,7 +2,7 @@
 id: 270102-50n7a5
 type: feat
 title: 服务商详情「账号」页签顶部展示所有账号的总积分
-status: active
+status: done
 branch: feat/270102-50n7a5-credits-total
 created: 2026-01-02
 updated: 2026-01-02
@@ -111,3 +111,5 @@ updated: 2026-01-02
 - 实测口径核对（用真实快照形状、虚构账号）：汇总窗口 `Total credits`（375，分项 `Credits` 100 + `Extra credits` 275 均为 aside）→ 单账号剩余 294.04 / 共 375、已用 80.96；两个账号汇总 → 剩余 419.04 / 共 500、已用 80.96（16%）· 共 2 个账号 · 1 个无数据。纯余额窗口与顶层 `usage.balance` 字符串均能识别；token 估算窗口不参与。
 - 新增 CSS 段插在 `cuckoo.css` 的 `.cuckoo-detail-*` 区域（「会话面板环境区块」样式段之前），避免落在 session-accounts 测试的扫描区间内；`test-magpie-session-accounts-ui.mjs` 仍 16/16。
 - 本会话沙箱无法启动无头浏览器，实时 DSH 桌面窗口的视觉验收未实跑（由用户在桌面窗口确认）；组件仅用 Astryx 组件与主题 token，CSS 仅 4 条 `.cuckoo-root .cuckoo-detail-credits-total*` 规则。
+
+发布：0.0.24

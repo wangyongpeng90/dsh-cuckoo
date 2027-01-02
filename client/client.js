@@ -42,9 +42,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// ../../../node_modules/react19/cjs/react.production.js
+// node_modules/react19/cjs/react.production.js
 var require_react_production = __commonJS({
-  "../../../node_modules/react19/cjs/react.production.js"(exports) {
+  "node_modules/react19/cjs/react.production.js"(exports) {
     "use strict";
     var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
     var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
@@ -494,9 +494,9 @@ var require_react_production = __commonJS({
   }
 });
 
-// ../../../node_modules/react19/index.js
+// node_modules/react19/index.js
 var require_react19 = __commonJS({
-  "../../../node_modules/react19/index.js"(exports, module2) {
+  "node_modules/react19/index.js"(exports, module2) {
     "use strict";
     if (true) {
       module2.exports = require_react_production();
@@ -506,9 +506,9 @@ var require_react19 = __commonJS({
   }
 });
 
-// ../../../node_modules/scheduler/cjs/scheduler.production.js
+// node_modules/scheduler/cjs/scheduler.production.js
 var require_scheduler_production = __commonJS({
-  "../../../node_modules/scheduler/cjs/scheduler.production.js"(exports) {
+  "node_modules/scheduler/cjs/scheduler.production.js"(exports) {
     "use strict";
     function push(heap, node) {
       var index = heap.length;
@@ -779,9 +779,9 @@ var require_scheduler_production = __commonJS({
   }
 });
 
-// ../../../node_modules/scheduler/index.js
+// node_modules/scheduler/index.js
 var require_scheduler = __commonJS({
-  "../../../node_modules/scheduler/index.js"(exports, module2) {
+  "node_modules/scheduler/index.js"(exports, module2) {
     "use strict";
     if (true) {
       module2.exports = require_scheduler_production();
@@ -791,9 +791,9 @@ var require_scheduler = __commonJS({
   }
 });
 
-// ../../../node_modules/react-dom19/cjs/react-dom.production.js
+// node_modules/react-dom19/cjs/react-dom.production.js
 var require_react_dom_production = __commonJS({
-  "../../../node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
+  "node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
     "use strict";
     var React64 = require_react19();
     function formatProdErrorMessage(code) {
@@ -948,9 +948,9 @@ var require_react_dom_production = __commonJS({
   }
 });
 
-// ../../../node_modules/react-dom19/index.js
+// node_modules/react-dom19/index.js
 var require_react_dom19 = __commonJS({
-  "../../../node_modules/react-dom19/index.js"(exports, module2) {
+  "node_modules/react-dom19/index.js"(exports, module2) {
     "use strict";
     function checkDCE() {
       if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") {
@@ -974,9 +974,9 @@ var require_react_dom19 = __commonJS({
   }
 });
 
-// ../../../node_modules/react-dom19/cjs/react-dom-client.production.js
+// node_modules/react-dom19/cjs/react-dom-client.production.js
 var require_react_dom_client_production = __commonJS({
-  "../../../node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
+  "node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
     "use strict";
     var Scheduler = require_scheduler();
     var React64 = require_react19();
@@ -14518,9 +14518,9 @@ var require_react_dom_client_production = __commonJS({
   }
 });
 
-// ../../../node_modules/react-dom19/client.js
+// node_modules/react-dom19/client.js
 var require_client = __commonJS({
-  "../../../node_modules/react-dom19/client.js"(exports, module2) {
+  "node_modules/react-dom19/client.js"(exports, module2) {
     "use strict";
     function checkDCE() {
       if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") {
@@ -14544,17 +14544,17 @@ var require_client = __commonJS({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js
+// node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js
 var import_react, useIsomorphicLayoutEffect;
 var init_useIsomorphicLayoutEffect = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js"() {
     "use client";
     import_react = __toESM(require_react19(), 1);
     useIsomorphicLayoutEffect = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
   }
 });
 
-// ../../../node_modules/@stylexjs/stylex/lib/es/stylex.mjs
+// node_modules/@stylexjs/stylex/lib/es/stylex.mjs
 function requireStyleq() {
   if (hasRequiredStyleq) return styleq;
   hasRequiredStyleq = 1;
@@ -14695,17 +14695,17 @@ function props(...styles64) {
 }
 var styleq, hasRequiredStyleq, styleqExports, env;
 var init_stylex = __esm({
-  "../../../node_modules/@stylexjs/stylex/lib/es/stylex.mjs"() {
+  "node_modules/@stylexjs/stylex/lib/es/stylex.mjs"() {
     styleq = {};
     styleqExports = /* @__PURE__ */ requireStyleq();
     env = Object.freeze({});
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js
+// node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js
 var colorDefaults, colorVars, spacingVars, sizeVars, borderVars, focusVars, shadowVars, durationDefaults, durationVars, easeDefaults, easeVars, textSizeDefaults, typeScaleDefaults, typeScaleVars;
 var init_tokens_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js"() {
     colorDefaults = {
       // Core semantic
       "--color-accent": "light-dark(#0064E0, #0171E3)",
@@ -15204,7 +15204,7 @@ var init_tokens_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/tokenReferences.js
+// node_modules/@astryxdesign/core/dist/theme/tokenReferences.js
 function scanTopLevel(input, visit) {
   let depth = 0;
   let quote = null;
@@ -15330,11 +15330,11 @@ function resolveTokenReferences(raw, evaluate = (expr) => expr) {
   return cache;
 }
 var init_tokenReferences = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/tokenReferences.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/tokenReferences.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/color.js
+// node_modules/@astryxdesign/core/dist/utils/color.js
 function expandShorthand(body) {
   return body.split("").map((c) => c + c).join("");
 }
@@ -15412,7 +15412,7 @@ function formatHex(r, g, b) {
 }
 var NAMED_COLORS, clamp;
 var init_color = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/color.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/color.js"() {
     NAMED_COLORS = {
       transparent: {
         r: 0,
@@ -15437,7 +15437,7 @@ var init_color = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/breakpoints.js
+// node_modules/@astryxdesign/core/dist/theme/breakpoints.js
 function widthBelowFeature(px2) {
   return `(width < ${px2}px)`;
 }
@@ -15459,7 +15459,7 @@ function compactDefinition(points = DEFAULT_WIDTH_BREAKPOINTS) {
 }
 var WIDTH_BREAKPOINT_NAMES, DEFAULT_WIDTH_BREAKPOINTS, COMPACT_HEIGHT_BELOW, DEFAULT_COMPACT_DEFINITION;
 var init_breakpoints = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/breakpoints.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/breakpoints.js"() {
     WIDTH_BREAKPOINT_NAMES = ["sm", "md", "lg", "xl", "2xl"];
     DEFAULT_WIDTH_BREAKPOINTS = Object.freeze({
       sm: 640,
@@ -15473,7 +15473,7 @@ var init_breakpoints = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js
 function themeColorsMarkProps(setsColors) {
   return setsColors ? {
     [THEME_COLORS]: ""
@@ -15481,12 +15481,12 @@ function themeColorsMarkProps(setsColors) {
 }
 var THEME_COLORS;
 var init_themeColors = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js"() {
     THEME_COLORS = "data-astryx-theme-colors";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/sharedRealm.js
+// node_modules/@astryxdesign/core/dist/utils/sharedRealm.js
 function sharedKey(name2, version) {
   return /* @__PURE__ */ Symbol.for(`@astryxdesign/core/${name2}/v${version}`);
 }
@@ -15535,11 +15535,11 @@ function createStore(initial) {
   };
 }
 var init_sharedRealm = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/sharedRealm.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/sharedRealm.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/sharedForReact.js
+// node_modules/@astryxdesign/core/dist/utils/sharedForReact.js
 function sharedForReact(name2, version, create2) {
   const byReact = realmValue(sharedKey(`react/${name2}`, version), () => /* @__PURE__ */ new WeakMap(), (value2) => value2 instanceof WeakMap);
   if (byReact.has(import_react2.createElement)) {
@@ -15551,13 +15551,13 @@ function sharedForReact(name2, version, create2) {
 }
 var import_react2;
 var init_sharedForReact = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/sharedForReact.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/sharedForReact.js"() {
     import_react2 = __toESM(require_react19(), 1);
     init_sharedRealm();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/themeRegistry.js
+// node_modules/@astryxdesign/core/dist/theme/themeRegistry.js
 function registerTheme(theme) {
   themeRegistry.set(theme.name, theme);
 }
@@ -15569,13 +15569,13 @@ function getRegisteredTheme(name2) {
 }
 var themeRegistry;
 var init_themeRegistry = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/themeRegistry.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/themeRegistry.js"() {
     init_sharedForReact();
     themeRegistry = sharedForReact("theme/theme-registry/themes", 1, () => /* @__PURE__ */ new Map());
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/naming.js
+// node_modules/@astryxdesign/core/dist/naming.js
 function stableClassName(component) {
   return `${classPrefix}-${component}`;
 }
@@ -15587,7 +15587,7 @@ function cssVar(name2) {
 }
 var NAMESPACE, classPrefix, dataAttrNamespace, cssVarNamespace;
 var init_naming = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/naming.js"() {
+  "node_modules/@astryxdesign/core/dist/naming.js"() {
     NAMESPACE = "astryx";
     classPrefix = NAMESPACE;
     dataAttrNamespace = NAMESPACE;
@@ -15595,7 +15595,7 @@ var init_naming = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/themeProps.js
+// node_modules/@astryxdesign/core/dist/utils/themeProps.js
 function themeDataAttributeName(prop) {
   if (isLowercaseAscii(prop)) {
     return `data-${prop}`;
@@ -15645,12 +15645,12 @@ function themeProps(component, props2) {
   };
 }
 var init_themeProps = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/themeProps.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/themeProps.js"() {
     init_naming();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/statusColor.js
+// node_modules/@astryxdesign/core/dist/theme/statusColor.js
 function composite(top, under) {
   const a = top.a;
   return {
@@ -15800,7 +15800,7 @@ function toHex(color) {
 }
 var toLinear, fromLinear, STATUS_CHROMA_FLOOR, STATUS_LIGHTNESS_RANGE;
 var init_statusColor = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/statusColor.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/statusColor.js"() {
     init_color();
     toLinear = (v) => {
       const c = v / 255;
@@ -15815,7 +15815,7 @@ var init_statusColor = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js
+// node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js
 function statusSourceToken(status) {
   return `--color-${status}`;
 }
@@ -15994,7 +15994,7 @@ function deriveStatusRoleTokens(tokens, localTokens = {}) {
 }
 var STATUS_NAMES, TEXT_RATIO, SOLVE_RATIO, MODES, CORE_TOKENS, coreCache, ROLE_TOKENS;
 var init_statusRoleDerivation = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js"() {
     init_tokens_stylex();
     init_statusColor();
     STATUS_NAMES = ["info", "success", "warning", "error"];
@@ -16010,7 +16010,7 @@ var init_statusRoleDerivation = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js
+// node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js
 function isNewline(ch) {
   return ch === "\n" || ch === "\r" || ch === "\f";
 }
@@ -16587,7 +16587,7 @@ function checkDeclarationName(input) {
 }
 var NON_PRINTABLE, CLOSER, DECLARATION_ANALYSIS_CACHE, MAX_DECLARATION_ANALYSIS_CACHE;
 var init_declarationBoundary = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js"() {
     NON_PRINTABLE = /[\x01-\x08\x0b\x0e-\x1f\x7f]/;
     CLOSER = {
       "(": ")",
@@ -16599,7 +16599,7 @@ var init_declarationBoundary = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js
+// node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js
 function stringifyTokenValue(value) {
   if (typeof value === "string") {
     return value;
@@ -16740,7 +16740,7 @@ function authoredStatusRoleEntries(tokens) {
 }
 var SCOPED_REFERENCE_DEFAULTS, STATUS_ROLE_ORDER, WIDTH_CELL_RANK, REACHABLE_MATCH_SET_CACHE;
 var init_statusRoleDefaults = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js"() {
     init_statusRoleDerivation();
     init_declarationBoundary();
     SCOPED_REFERENCE_DEFAULTS = [
@@ -16776,7 +16776,7 @@ var init_statusRoleDefaults = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js
+// node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js
 function getObserver() {
   if (typeof ResizeObserver === "undefined") {
     return null;
@@ -16888,26 +16888,26 @@ function unobserveResize(element, callback) {
 }
 var observer, callbacks;
 var init_sharedResizeObserver = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js"() {
     "use client";
     observer = null;
     callbacks = /* @__PURE__ */ new Map();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/touchQueries.js
+// node_modules/@astryxdesign/core/dist/utils/touchQueries.js
 function isIosWebKit(view2 = globalThis) {
   return view2?.CSS?.supports?.(IOS_SUPPORTS_QUERY) === true;
 }
 var TOUCH_QUERY, IOS_SUPPORTS_QUERY;
 var init_touchQueries = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/touchQueries.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/touchQueries.js"() {
     TOUCH_QUERY = "(pointer: coarse)";
     IOS_SUPPORTS_QUERY = "(-webkit-touch-callout: none)";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/coarsePointer.js
+// node_modules/@astryxdesign/core/dist/utils/coarsePointer.js
 function isCoarsePointer(view2) {
   return matchesMediaQuery(view2, TOUCH_QUERY);
 }
@@ -16932,12 +16932,12 @@ function watchCoarsePointer(view2, listener) {
   return watchMediaQuery(view2, TOUCH_QUERY, listener);
 }
 var init_coarsePointer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/coarsePointer.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/coarsePointer.js"() {
     init_touchQueries();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js
+// node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js
 function subscribeToQuery(query, reader) {
   if (typeof window.matchMedia !== "function") {
     return () => {
@@ -16975,7 +16975,7 @@ function useMediaQuery(query, serverDefault = false) {
 }
 var import_react3, watches;
 var init_useMediaQuery = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js"() {
     "use client";
     import_react3 = __toESM(require_react19(), 1);
     init_coarsePointer();
@@ -16983,7 +16983,7 @@ var init_useMediaQuery = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/sharedContext.js
+// node_modules/@astryxdesign/core/dist/utils/sharedContext.js
 function createSharedContext(name2, version, defaultValue2) {
   const byReact = realmValue(sharedKey(`context/${name2}`, version), () => /* @__PURE__ */ new WeakMap(), (value) => value instanceof WeakMap);
   const existing = byReact.get(import_react4.createContext);
@@ -16997,14 +16997,14 @@ function createSharedContext(name2, version, defaultValue2) {
 }
 var import_react4;
 var init_sharedContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/sharedContext.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/sharedContext.js"() {
     "use client";
     import_react4 = __toESM(require_react19(), 1);
     init_sharedRealm();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/useTheme.js
+// node_modules/@astryxdesign/core/dist/theme/useTheme.js
 function createThemeSource(initial) {
   let current2 = initial;
   const listeners4 = /* @__PURE__ */ new Set();
@@ -17182,7 +17182,7 @@ function useThemeDefinition(enabled = true) {
 }
 var import_react5, ThemeContext, ThemeSourceContext, ThemeModeContext, SystemSchemeContext, rootNameAttrListeners, rootNameAttrObserver, rootScheme, STYLE_NODES, SCHEME_META;
 var init_useTheme = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/theme/useTheme.js"() {
+  "node_modules/@astryxdesign/core/dist/theme/useTheme.js"() {
     "use client";
     import_react5 = __toESM(require_react19(), 1);
     init_themeRegistry();
@@ -17209,7 +17209,7 @@ var init_useTheme = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/devWarning.js
+// node_modules/@astryxdesign/core/dist/utils/devWarning.js
 function formatDevMessage(component, message3) {
   return `${component}: ${message3}`;
 }
@@ -17238,13 +17238,13 @@ function warnOnce(key, component, message3, ...args) {
 }
 var isDev, warnedKeys;
 var init_devWarning = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/devWarning.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/devWarning.js"() {
     isDev = false;
     warnedKeys = /* @__PURE__ */ new Set();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js
 function reducedMotionMarkProps(isMarked) {
   return isMarked ? {
     [REDUCED_MOTION]: ""
@@ -17273,7 +17273,7 @@ function useReducesMotion() {
 }
 var import_react6, REDUCED_MOTION, REDUCE_MOTION_QUERY, ThemeReducesMotionContext;
 var init_reducedMotion_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js"() {
     "use client";
     import_react6 = __toESM(require_react19(), 1);
     init_useMediaQuery();
@@ -17286,9 +17286,9 @@ var init_reducedMotion_stylex = __esm({
   }
 });
 
-// ../../../node_modules/react19/cjs/react-jsx-runtime.production.js
+// node_modules/react19/cjs/react-jsx-runtime.production.js
 var require_react_jsx_runtime_production = __commonJS({
-  "../../../node_modules/react19/cjs/react-jsx-runtime.production.js"(exports) {
+  "node_modules/react19/cjs/react-jsx-runtime.production.js"(exports) {
     "use strict";
     var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
     var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
@@ -17316,9 +17316,9 @@ var require_react_jsx_runtime_production = __commonJS({
   }
 });
 
-// ../../../node_modules/react19/jsx-runtime.js
+// node_modules/react19/jsx-runtime.js
 var require_jsx_runtime = __commonJS({
-  "../../../node_modules/react19/jsx-runtime.js"(exports, module2) {
+  "node_modules/react19/jsx-runtime.js"(exports, module2) {
     "use strict";
     if (true) {
       module2.exports = require_react_jsx_runtime_production();
@@ -17328,7 +17328,7 @@ var require_jsx_runtime = __commonJS({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js
+// node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js
 function createLayerScopedContext(name2, version, defaultValue2) {
   const Context = createSharedContext(name2, version, defaultValue2);
   if (!reactResets.has(Context)) {
@@ -17347,7 +17347,7 @@ function LayerContentBoundary({
 }
 var import_react11, import_jsx_runtime4, resetsByReact, resets, reactResets;
 var init_layerScopedContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js"() {
     "use client";
     import_react11 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -17363,7 +17363,7 @@ var init_layerScopedContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/mergeProps.js
+// node_modules/@astryxdesign/core/dist/utils/mergeProps.js
 function mergeProps(xdsClassOrStylexResult, stylexResultOrClassName, classNameOrStyle, style) {
   if (typeof xdsClassOrStylexResult === "string") {
     const xdsClass = xdsClassOrStylexResult;
@@ -17444,23 +17444,23 @@ function mergeProps(xdsClassOrStylexResult, stylexResultOrClassName, classNameOr
   return merged;
 }
 var init_mergeProps = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/mergeProps.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/mergeProps.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/isRenderable.js
+// node_modules/@astryxdesign/core/dist/utils/isRenderable.js
 function isRenderable(node) {
   return node != null && typeof node !== "boolean" && node !== "";
 }
 var init_isRenderable = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/isRenderable.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/isRenderable.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js
 var paddingStyles;
 var init_paddingStyles_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     paddingStyles = {
@@ -17545,10 +17545,10 @@ var init_paddingStyles_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js
 var overlayPaddingReset;
 var init_overlayPaddingReset_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js"() {
     overlayPaddingReset = {
       reset: {
         "--container-padding-inline-start": "xrhngw9",
@@ -17574,10 +17574,10 @@ var init_overlayPaddingReset_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js
 var spacingStepToToken, containerPaddingInlineVarStyles, containerPaddingBlockStartVarStyles, containerPaddingBlockEndVarStyles, layoutPaddingOuterXVarStyles, layoutPaddingOuterYVarStyles, paddingInlineStyles, paddingBlockStyles, paddingInlineStartStyles, paddingInlineEndStyles, containerPaddingInlineStartVarStyles, containerPaddingInlineEndVarStyles, paddingBlockStartStyles, paddingBlockEndStyles, sectionPaddingPropagationStyles;
 var init_padding_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_paddingStyles_stylex();
@@ -18275,10 +18275,10 @@ var init_padding_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js
 var LayoutContainerContext;
 var init_LayoutContainerContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js"() {
     "use client";
     init_layerScopedContext();
     LayoutContainerContext = createLayerScopedContext("LayoutContainerContext", 1, null);
@@ -18286,10 +18286,10 @@ var init_LayoutContainerContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js
 var containerBlockBleedStyles;
 var init_containerBlockBleed_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js"() {
     containerBlockBleedStyles = {
       publish: {
         "--_container-bleed-block-start": "x19rxvyz xlimi1b x1o1bq0k",
@@ -18300,7 +18300,7 @@ var init_containerBlockBleed_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/mergeRefs.js
+// node_modules/@astryxdesign/core/dist/utils/mergeRefs.js
 function mergeRefs(...refs) {
   return (value) => {
     const cleanups = [];
@@ -18326,37 +18326,37 @@ function mergeRefs(...refs) {
   };
 }
 var init_mergeRefs = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/mergeRefs.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/mergeRefs.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js
+// node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js
 function useMergedRefs(refA, refB, refC, refD, refE, refF) {
   return (0, import_react14.useMemo)(() => mergeRefs(refA, refB, refC, refD, refE, refF), [refA, refB, refC, refD, refE, refF]);
 }
 var import_react14;
 var init_useMergedRefs = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js"() {
     "use client";
     import_react14 = __toESM(require_react19(), 1);
     init_mergeRefs();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js
+// node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js
 var defaultTranslator;
 var init_defaultTranslator = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js"() {
     "use client";
     init_sharedRealm();
     defaultTranslator = sharedState("i18n/default-translator/default-translator", 1, () => ({}));
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js
+// node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js
 var InternationalizationContext;
 var init_InternationalizationContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js"() {
     "use client";
     init_sharedContext();
     init_defaultTranslator();
@@ -18370,7 +18370,7 @@ var init_InternationalizationContext = __esm({
   }
 });
 
-// ../../../node_modules/@formatjs/fast-memoize/index.js
+// node_modules/@formatjs/fast-memoize/index.js
 function memoize(fn, options) {
   const cache = options && options.cache ? options.cache : cacheDefault;
   const serializer = options && options.serializer ? options.serializer : serializerDefault;
@@ -18416,7 +18416,7 @@ function strategyMonadic(fn, options) {
 }
 var serializerDefault, ObjectWithoutPrototypeCache, cacheDefault, strategies;
 var init_fast_memoize = __esm({
-  "../../../node_modules/@formatjs/fast-memoize/index.js"() {
+  "node_modules/@formatjs/fast-memoize/index.js"() {
     serializerDefault = function() {
       return JSON.stringify(arguments);
     };
@@ -18441,7 +18441,7 @@ var init_fast_memoize = __esm({
   }
 });
 
-// ../../../node_modules/@formatjs/icu-skeleton-parser/index.js
+// node_modules/@formatjs/icu-skeleton-parser/index.js
 function parseDateTimeSkeleton(skeleton) {
   const result = {};
   skeleton.replace(DATE_TIME_REGEX, (match) => {
@@ -18810,7 +18810,7 @@ function parseNumberSkeleton(tokens) {
 }
 var DATE_TIME_REGEX, WHITE_SPACE_REGEX, FRACTION_PRECISION_REGEX, SIGNIFICANT_PRECISION_REGEX, INTEGER_WIDTH_REGEX, CONCISE_INTEGER_WIDTH_REGEX;
 var init_icu_skeleton_parser = __esm({
-  "../../../node_modules/@formatjs/icu-skeleton-parser/index.js"() {
+  "node_modules/@formatjs/icu-skeleton-parser/index.js"() {
     DATE_TIME_REGEX = /(?:[Eec]{1,6}|G{1,5}|[Qq]{1,5}|(?:[yYur]+|U{1,5})|[ML]{1,5}|d{1,2}|D{1,3}|F{1}|[abB]{1,5}|[hkHK]{1,2}|w{1,2}|W{1}|m{1,2}|s{1,2}|[zZOvVxX]{1,4})(?=([^']*'[^']*')*[^']*$)/g;
     WHITE_SPACE_REGEX = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i;
     FRACTION_PRECISION_REGEX = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g;
@@ -18820,7 +18820,7 @@ var init_icu_skeleton_parser = __esm({
   }
 });
 
-// ../../../node_modules/@formatjs/icu-messageformat-parser/index.js
+// node_modules/@formatjs/icu-messageformat-parser/index.js
 function isLiteralElement(el) {
   return el.type === 0;
 }
@@ -18983,7 +18983,7 @@ function parse(message3, opts = {}) {
 }
 var ErrorKind, SPACE_SEPARATOR_REGEX, timeData, SPACE_SEPARATOR_START_REGEX, SPACE_SEPARATOR_END_REGEX, hasNativeFromEntries, hasTrimStart, hasTrimEnd, fromEntries, trimStart, trimEnd, IDENTIFIER_PREFIX_RE, Parser;
 var init_icu_messageformat_parser = __esm({
-  "../../../node_modules/@formatjs/icu-messageformat-parser/index.js"() {
+  "node_modules/@formatjs/icu-messageformat-parser/index.js"() {
     init_icu_skeleton_parser();
     ErrorKind = /* @__PURE__ */ (function(ErrorKind2) {
       ErrorKind2[ErrorKind2["EXPECT_ARGUMENT_CLOSING_BRACE"] = 1] = "EXPECT_ARGUMENT_CLOSING_BRACE";
@@ -20826,7 +20826,7 @@ var init_icu_messageformat_parser = __esm({
   }
 });
 
-// ../../../node_modules/intl-messageformat/index.js
+// node_modules/intl-messageformat/index.js
 function mergeLiteral(parts) {
   if (parts.length < 2) return parts;
   return parts.reduce((all, part) => {
@@ -20996,7 +20996,7 @@ function createDefaultFormatters(cache = {
 }
 var FormatError, InvalidValueError, InvalidValueTypeError, MissingValueError, IntlMessageFormat, intl_messageformat_default;
 var init_intl_messageformat = __esm({
-  "../../../node_modules/intl-messageformat/index.js"() {
+  "node_modules/intl-messageformat/index.js"() {
     init_fast_memoize();
     init_icu_messageformat_parser();
     FormatError = class extends Error {
@@ -21138,20 +21138,20 @@ var init_intl_messageformat = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/englishFallback.js
+// node_modules/@astryxdesign/core/dist/i18n/englishFallback.js
 function registerEnglishFallback(messages) {
   Object.assign(registered, messages);
 }
 var registered, englishFallback;
 var init_englishFallback = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/englishFallback.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/englishFallback.js"() {
     init_sharedRealm();
     registered = realmValue(sharedKey("i18n/english-fallback", 1), () => ({}));
     englishFallback = registered;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/resolve.js
+// node_modules/@astryxdesign/core/dist/i18n/resolve.js
 function getFormatter(message3, locale) {
   const cacheKey = `${locale}::${message3}`;
   let f = formatterCache.get(cacheKey);
@@ -21218,7 +21218,7 @@ function getResolve(locale, messages, overrides, english31 = englishFallback) {
 }
 var formatterCache;
 var init_resolve = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/resolve.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/resolve.js"() {
     init_intl_messageformat();
     init_englishFallback();
     init_devWarning();
@@ -21226,10 +21226,10 @@ var init_resolve = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/translatingContext.js
+// node_modules/@astryxdesign/core/dist/i18n/translatingContext.js
 var InternationalizationContext2;
 var init_translatingContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/translatingContext.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/translatingContext.js"() {
     "use client";
     init_InternationalizationContext();
     init_defaultTranslator();
@@ -21239,14 +21239,14 @@ var init_translatingContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js
+// node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js
 function useComponentTranslator() {
   const ctx = (0, import_react15.use)(InternationalizationContext2);
   return ctx.translate;
 }
 var import_react15;
 var init_useComponentTranslator = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js"() {
     "use client";
     import_react15 = __toESM(require_react19(), 1);
     init_translatingContext();
@@ -21254,7 +21254,7 @@ var init_useComponentTranslator = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js
+// node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js
 function getLogicalAxisMapping(writingMode, direction) {
   const mode = writingMode.toLowerCase();
   const isVertical = mode.startsWith("vertical") || mode.startsWith("sideways");
@@ -21348,7 +21348,7 @@ function measureLogicalScrollPosition(element, logicalAxis, mapping) {
 }
 var SCROLL_OVERFLOW_TOLERANCE, INACTIVE_AXIS_STATE;
 var init_scrollGeometry = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js"() {
     SCROLL_OVERFLOW_TOLERANCE = 1;
     INACTIVE_AXIS_STATE = {
       isScrollable: false,
@@ -21358,7 +21358,7 @@ var init_scrollGeometry = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js
+// node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js
 function optionsKey(options) {
   return JSON.stringify([options.attributes === true, options.attributeFilter == null ? null : [...options.attributeFilter].sort(), options.attributeOldValue === true, options.characterData === true, options.childList === true, options.subtree === true]);
 }
@@ -21444,7 +21444,7 @@ function flushMutations(options) {
 }
 var CONTENT_OPTIONS, observers;
 var init_sharedMutationObserver = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js"() {
     "use client";
     CONTENT_OPTIONS = {
       characterData: true,
@@ -21455,17 +21455,17 @@ var init_sharedMutationObserver = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js
+// node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js
 function isFocusDetached(doc = document) {
   const active = doc.activeElement;
   return active == null || active === doc.body || active === doc.documentElement;
 }
 var init_isFocusDetached = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js
+// node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js
 function composeEventHandlers(...handlers) {
   return (event) => {
     for (const handler of handlers) {
@@ -21477,11 +21477,11 @@ function composeEventHandlers(...handlers) {
   };
 }
 var init_composeEventHandlers = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
+// node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
 function makeFocusOutlineProps(style) {
   return (...styles64) => (
     // Caller styles LAST, so a component can deliberately re-color its ring —
@@ -21499,7 +21499,7 @@ function makeFocusOutlineProps(style) {
 }
 var FOCUS_OUTLINE_WIDTH, FOCUS_OUTLINE_STYLE, FOCUS_OUTLINE_COLOR, FOCUS_OUTLINE_OFFSET, FOCUS_OUTLINE, FOCUS_OUTLINE_PARTS, FOCUS_OUTLINE_PARTS_NONE, focusOutlineStyles, focusOutlineProps;
 var init_focusOutline_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js"() {
     init_stylex();
     init_tokens_stylex();
     init_tokens_stylex();
@@ -21577,21 +21577,21 @@ var init_focusOutline_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/ime.js
+// node_modules/@astryxdesign/core/dist/utils/ime.js
 function isImeKeyEvent(event) {
   return event.isComposing === true || event.keyCode === IME_PROCESSING_KEY_CODE;
 }
 var IME_PROCESSING_KEY_CODE;
 var init_ime = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/ime.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/ime.js"() {
     IME_PROCESSING_KEY_CODE = 229;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js
+// node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js
 var reducedMotionFadeConsts;
 var init_reducedMotion_stylex2 = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js"() {
     reducedMotionFadeConsts = {
       duration: "200ms",
       easing: "cubic-bezier(0.42, 0, 0.58, 1)"
@@ -21599,10 +21599,10 @@ var init_reducedMotion_stylex2 = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js
+// node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js
 var pressVars, PRESS_RELEASE_DURATION, PRESS_RELEASE_DURATION_REDUCED, PRESS_ALPHA, hoverImage, mousePressed, pressedImage, neutralImage, pressedOverlayColor, RELEASE_EASE, interactionOverlayStyles;
 var init_interactionOverlay_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js"() {
     init_reducedMotion_stylex2();
     init_reducedMotion_stylex2();
     init_tokens_stylex();
@@ -21689,7 +21689,7 @@ var init_interactionOverlay_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js
+// node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js
 function useCommittedRef(value) {
   const ref = (0, import_react17.useRef)(value);
   useCommittedRefInto(ref, value);
@@ -21702,13 +21702,13 @@ function useCommittedRefInto(ref, value) {
 }
 var import_react17;
 var init_useCommittedRef = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js"() {
     "use client";
     import_react17 = __toESM(require_react19(), 1);
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/spring.js
+// node_modules/@astryxdesign/core/dist/motion/spring.js
 function assertPositiveFinite(name2, value) {
   if (!(Number.isFinite(value) && value > 0)) {
     throw new RangeError(`spring: ${name2} must be a positive number, got ${value}`);
@@ -21888,14 +21888,14 @@ function settlingDuration(spring, {
 }
 var TAU, CRITICAL_TOLERANCE, SETTLING_EPSILON;
 var init_spring = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/spring.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/spring.js"() {
     TAU = 2 * Math.PI;
     CRITICAL_TOLERANCE = 1e-6;
     SETTLING_EPSILON = 1e-3;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/roleValue.js
+// node_modules/@astryxdesign/core/dist/motion/roleValue.js
 function isMotionRoleId(id) {
   return ROLE_ID.test(id);
 }
@@ -21947,13 +21947,13 @@ function formatMotionRoleValue(kind, value) {
 }
 var ROLE_ID;
 var init_roleValue = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/roleValue.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/roleValue.js"() {
     init_spring();
     ROLE_ID = /^[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+$/;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/roles.js
+// node_modules/@astryxdesign/core/dist/motion/roles.js
 function registerMotionTable(id, table, {
   roles = [],
   exclude = [],
@@ -22086,7 +22086,7 @@ function parseCssEasing(text2) {
 }
 var rolesById, tablesById, roleOfLeaf, pathOfGroup, roleIdOfPath, NUMBER, SPRING_VALUE, DURATION_VALUE, CURVE_VALUE, EASING_KEYWORDS;
 var init_roles = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/roles.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/roles.js"() {
     init_roleValue();
     rolesById = /* @__PURE__ */ new Map();
     tablesById = /* @__PURE__ */ new Map();
@@ -22107,10 +22107,10 @@ var init_roles = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js
 var DELAYS_CONTENT_TOUCHES_MS, scroll;
 var init_scroll = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js"() {
     DELAYS_CONTENT_TOUCHES_MS = 150;
     scroll = {
       decelerationRate: {
@@ -22204,7 +22204,7 @@ var init_scroll = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/projection.js
+// node_modules/@astryxdesign/core/dist/motion/projection.js
 function projectDistance(velocity, rate = scroll.decelerationRate.normal) {
   if (!(rate > 0 && rate < 1)) {
     throw new RangeError(`projection: rate must be in (0, 1), got ${rate}`);
@@ -22250,12 +22250,12 @@ function selectSnapPoint(points, {
   };
 }
 var init_projection = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/projection.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/projection.js"() {
     init_scroll();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/rubberBand.js
+// node_modules/@astryxdesign/core/dist/motion/rubberBand.js
 function rubberBand(overflow, dimension, coefficient = scroll.rubberBand.coefficient) {
   if (!(dimension > 0)) {
     return 0;
@@ -22301,24 +22301,24 @@ function rubberBandUnclamp(displayed, min, max, dimension, coefficient = scroll.
   return displayed;
 }
 var init_rubberBand = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/rubberBand.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/rubberBand.js"() {
     init_scroll();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js
 var LONG_PRESS_DURATION_MS, LONG_PRESS_ALLOWABLE_MOVEMENT_PX;
 var init_longPress = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js"() {
     LONG_PRESS_DURATION_MS = 500;
     LONG_PRESS_ALLOWABLE_MOVEMENT_PX = 10;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js
 var UIKIT_TAP, UIKIT_LONG_PRESS, UIKIT_PAN, UIKIT_SWIPE, UIKIT_PINCH, UIKIT_ROTATION, UIKIT_SCREEN_EDGE_PAN, UIKIT_CONTROL, UIKIT_PRESS, UIKIT_MENU_PRESS, UIKIT_VELOCITY, UIKIT_GESTURES;
 var init_gestures = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js"() {
     init_scroll();
     init_longPress();
     UIKIT_TAP = {
@@ -22662,7 +22662,7 @@ var init_gestures = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js
+// node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js
 function blend(weight, current2, previous) {
   return {
     x: weight * current2.x + (1 - weight) * previous.x,
@@ -22692,7 +22692,7 @@ function pairVelocity(start, end) {
 }
 var ZERO, PAN_CURRENT_WEIGHT, SCROLL_CURRENT_WEIGHT, VelocityTracker;
 var init_VelocityTracker = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js"() {
     init_gestures();
     ZERO = {
       x: 0,
@@ -22845,15 +22845,15 @@ var init_VelocityTracker = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/frameBlock.js
+// node_modules/@astryxdesign/core/dist/motion/frameBlock.js
 var LATE_START_MS;
 var init_frameBlock = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/frameBlock.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/frameBlock.js"() {
     LATE_START_MS = 34;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/linearEasing.js
+// node_modules/@astryxdesign/core/dist/motion/linearEasing.js
 function sampleCount(durationMs) {
   return Math.max(2, Math.ceil(durationMs / 1e3 * SAMPLES_PER_SECOND) + 1);
 }
@@ -22868,12 +22868,12 @@ function linearEasing(durationMs, done) {
 }
 var SAMPLES_PER_SECOND;
 var init_linearEasing = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/linearEasing.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/linearEasing.js"() {
     SAMPLES_PER_SECOND = 60;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/carryAnimations.js
+// node_modules/@astryxdesign/core/dist/motion/carryAnimations.js
 function writableAccessors(object) {
   const names = /* @__PURE__ */ new Set();
   for (let proto = Object.getPrototypeOf(object); proto != null && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
@@ -23098,13 +23098,13 @@ function carryAnimations(saved, copy, copyOf) {
 }
 var ORDERED, IDENTITY_MEMBERS;
 var init_carryAnimations = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/carryAnimations.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/carryAnimations.js"() {
     ORDERED = /* @__PURE__ */ new Set(["effect", "timeline", "rangeStart", "rangeEnd", "playbackRate", "startTime", "currentTime"]);
     IDENTITY_MEMBERS = /* @__PURE__ */ new Set(["id", "onfinish", "oncancel", "onremove"]);
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/bezier.js
+// node_modules/@astryxdesign/core/dist/motion/bezier.js
 function cubicBezier([x1, y1, x2, y2]) {
   const cx = 3 * x1;
   const bx = 3 * (x2 - x1) - cx;
@@ -23148,11 +23148,11 @@ function cubicBezier([x1, y1, x2, y2]) {
   return (x) => x <= 0 ? 0 : x >= 1 ? 1 : sampleY(solveT(x));
 }
 var init_bezier = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/bezier.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/bezier.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/themeTiming.js
+// node_modules/@astryxdesign/core/dist/motion/themeTiming.js
 function easedProgress(seconds, ease, {
   jumps = false
 } = {}) {
@@ -23314,7 +23314,7 @@ function readThemeTiming(element, tokens) {
 }
 var declaredTimingTokens;
 var init_themeTiming = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/themeTiming.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/themeTiming.js"() {
     init_bezier();
     init_roles();
     init_tokenReferences();
@@ -23337,7 +23337,7 @@ var init_themeTiming = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/timing.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/timing.js
 function registerReducedMotionCrossFade() {
   registerMotionTable("timing", reducedMotionCrossFadeRoles, {
     roles: ["curves.move"]
@@ -23345,7 +23345,7 @@ function registerReducedMotionCrossFade() {
 }
 var press, reducedMotionCrossFade, reducedMotionCrossFadeMs, move, timing, reducedMotionCrossFadeRoles;
 var init_timing = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/timing.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/uikit/timing.js"() {
     init_roles();
     press = {
       /**
@@ -23496,7 +23496,7 @@ var init_timing = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/nodeType.js
+// node_modules/@astryxdesign/core/dist/utils/nodeType.js
 function isNode(value) {
   return typeof value === "object" && value !== null && typeof value.nodeType === "number";
 }
@@ -23533,11 +23533,11 @@ function isDisplayedWhileClosed(dialog) {
   return !isDialogShown(dialog) && dialog.getClientRects().length > 0;
 }
 var init_nodeType = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/nodeType.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/nodeType.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/flatTree.js
+// node_modules/@astryxdesign/core/dist/utils/flatTree.js
 function parentAcrossShadow(node) {
   const slot = node.assignedSlot;
   if (slot != null) {
@@ -23577,12 +23577,12 @@ function shadowRootsOutward(node) {
   return roots;
 }
 var init_flatTree = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/flatTree.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/flatTree.js"() {
     init_nodeType();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/presentation.js
+// node_modules/@astryxdesign/core/dist/motion/presentation.js
 function notifyWatchers() {
   if (presented.batchDepth > 0) {
     presented.isChanged = true;
@@ -23662,7 +23662,7 @@ function resolvePresented(elements) {
 }
 var ZERO2, presented, sources, watchers, RESOLVE_PROPERTY;
 var init_presentation = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/presentation.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/presentation.js"() {
     init_flatTree();
     init_nodeType();
     init_sharedRealm();
@@ -23685,7 +23685,7 @@ var init_presentation = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/themeTempo.js
+// node_modules/@astryxdesign/core/dist/motion/themeTempo.js
 function themeTempo(element) {
   const view2 = element?.ownerDocument?.defaultView;
   if (element == null || view2 == null) {
@@ -23697,12 +23697,12 @@ function themeTempo(element) {
 }
 var TEMPO_PROPERTY;
 var init_themeTempo = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/themeTempo.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/themeTempo.js"() {
     TEMPO_PROPERTY = "--_astryx-motion-tempo";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/resolveMotion.js
+// node_modules/@astryxdesign/core/dist/motion/resolveMotion.js
 function springAtTempo(spring, tempo) {
   let byTempo = springsAtTempo.get(spring);
   if (byTempo == null) {
@@ -23774,7 +23774,7 @@ function resolveMoveTiming(element, spring, move2, doneAt = move2.to) {
 }
 var FIXED_ROLES, springsAtTempo;
 var init_resolveMotion = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/resolveMotion.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/resolveMotion.js"() {
     init_roles();
     init_roleValue();
     init_spring();
@@ -23785,7 +23785,7 @@ var init_resolveMotion = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js
+// node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js
 function planReducedMotion(view2, time, targets2, properties, fade, role) {
   const holds2 = {};
   if (!fade) {
@@ -23917,14 +23917,14 @@ function planReducedMotion(view2, time, targets2, properties, fade, role) {
 }
 var TRAVEL_PROPERTIES, IDENTITY_OPACITY;
 var init_reducedMotionPlan = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js"() {
     init_timing();
     TRAVEL_PROPERTIES = ["x", "y", "rotate", "scaleX", "scaleY"];
     IDENTITY_OPACITY = 1;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/animator.js
+// node_modules/@astryxdesign/core/dist/motion/animator.js
 function markTask(time, clock) {
   if (openTask == null) {
     const task = {
@@ -26723,7 +26723,7 @@ function expandList(properties) {
 }
 var curveEnds, PROPERTIES, DECAY_PROPERTIES, IDENTITY, SETTLE_THRESHOLD, SAMPLE_TOLERANCE, SAMPLE_GRID_MS, REST_DISTANCE_TOLERANCES, REST_FRAMES_PER_SECOND, MAX_DURATION_MS, SAME_VALUE, openTask, frameDepth, frameRead, openCall, sheetReads, waitingCalls, waitingRead, taskBakes, MAX_KEYFRAMES, END_HOLD_MS, RETIRE_RECHECK_MS, END_RECHECK_MS, PROMOTION_LINGER_MS, CHANNELS, CHANNEL_OF, shared, IDENTITY_TEXT, REDUCED_TRANSITION;
 var init_animator = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/animator.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/animator.js"() {
     init_bezier();
     init_frameBlock();
     init_spring();
@@ -26809,7 +26809,7 @@ var init_animator = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/springs.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/springs.js
 function springRole(name2, spring) {
   return registerSpringRole(`springs.${name2}`, spring);
 }
@@ -26820,7 +26820,7 @@ function registerSpringsTable() {
 }
 var SETTLE_SPRING, QUICK_CHANGE_SPRING, EMPHASIS_SPRING, FINGER_TRACKING_SPRING, STATE_CHANGE_SPRING, DIRECT_CHANGE_SPRING, TIMED_CHANGE_SPRING, VIEW_CHANGE_SPRING, NAVIGATION_PUSH_SPRING, NAVIGATION_POP_SPRING, NAVIGATION_INTERACTIVE_POP_FINISH_SPRING, NAVIGATION_BAR_ELEMENTS_SPRING, SHEET_PRESENT_SPRING, SHEET_DISMISS_SPRING, SHEET_DETENT_SPRING, SHEET_RELEASE_FAST_SPRING, SHEET_DISMISS_SWIPE_SPRING, ALERT_PRESENT_SPRING, ALERT_DISMISS_SPRING, ACTION_SHEET_PRESENT_SPRING, ACTION_SHEET_DISMISS_SPRING, MENU_OPEN_SPRING, MENU_CLOSE_SPRING, SUB_MENU_OPEN_SPRING, SUB_MENU_BACK_SPRING, CONTEXT_MENU_LIFT_SPRING, CONTEXT_MENU_DISMISS_SPRING, CONTEXT_MENU_MORPH_SPRING, MENU_REDUCED_MOTION_SPRING, SWITCH_THUMB_MOVE_SPRING, KEYBOARD_SPRING, BANNER_SPRING, SLIDER_RELEASE_SPRING, SLIDER_LIFT_SPRING, SLIDER_DROP_SPRING, springs, SPRING_ROLES;
 var init_springs = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/springs.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/uikit/springs.js"() {
     init_roles();
     SETTLE_SPRING = /* @__PURE__ */ springRole("settle", {
       duration: 0.5,
@@ -27032,7 +27032,7 @@ var init_springs = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js
+// node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js
 function isDisabledWithin(element, container2) {
   const disabled = element.closest('[aria-disabled="true"]');
   return disabled != null && container2.contains(disabled);
@@ -27125,7 +27125,7 @@ function inTabOrder(elements) {
 }
 var FOCUSABLE_SELECTOR, popoverSources;
 var init_focusableSelector = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js"() {
     init_nodeType();
     init_sharedRealm();
     FOCUSABLE_SELECTOR = 'button:not([disabled]), a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled]), [contenteditable]:not([contenteditable="false"]), audio[controls], video[controls], iframe, details > summary:first-child';
@@ -27133,18 +27133,18 @@ var init_focusableSelector = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js
 function isHapticSwitch(target) {
   return target instanceof Element && target.hasAttribute(HAPTIC_SWITCH);
 }
 var HAPTIC_SWITCH;
 var init_hapticSwitch_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js"() {
     HAPTIC_SWITCH = "data-astryx-haptic-switch";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/inputStream.js
+// node_modules/@astryxdesign/core/dist/utils/inputStream.js
 function getLastPointerType(view2) {
   return lastPointerTypes.get(view2) ?? null;
 }
@@ -27365,7 +27365,7 @@ function report(error) {
 }
 var inputState, streams, lastPointerTypes, lastMousePoints, downPresses, NO_PRESSES, NO_TOUCHES, touchRecords, mouseMoves;
 var init_inputStream = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/inputStream.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/inputStream.js"() {
     init_sharedRealm();
     inputState = realmValue(sharedKey("input-stream", 1), () => ({
       streams: /* @__PURE__ */ new WeakMap(),
@@ -27392,7 +27392,7 @@ var init_inputStream = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/touchEndMark.js
+// node_modules/@astryxdesign/core/dist/utils/touchEndMark.js
 function markTouchEndCancelled() {
   mark.isSet = true;
 }
@@ -27404,7 +27404,7 @@ function clearTouchEndMark() {
 }
 var mark;
 var init_touchEndMark = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/touchEndMark.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/touchEndMark.js"() {
     init_sharedRealm();
     mark = sharedState("utils/touch-end-mark/state", 1, () => ({
       isSet: false
@@ -27412,7 +27412,7 @@ var init_touchEndMark = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/clickGuard.js
+// node_modules/@astryxdesign/core/dist/utils/clickGuard.js
 function isUserAgentEvent(event) {
   return trust.read(event);
 }
@@ -27565,7 +27565,7 @@ function isExempt(event) {
 }
 var readIsTrusted, trust, CLICK_GUARD_WINDOW_MS, guardState, guards, stayingClickListeners;
 var init_clickGuard = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/clickGuard.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/clickGuard.js"() {
     init_hapticSwitch_stylex();
     init_inputStream();
     init_sharedRealm();
@@ -27588,7 +27588,7 @@ var init_clickGuard = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/layoutViewport.js
+// node_modules/@astryxdesign/core/dist/utils/layoutViewport.js
 function layoutViewportHeight(win) {
   const viewport = win.visualViewport;
   const width = viewport?.width ?? 0;
@@ -27637,12 +27637,12 @@ function measureScrollbarThickness(doc) {
 }
 var thicknesses;
 var init_layoutViewport = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/layoutViewport.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/layoutViewport.js"() {
     thicknesses = /* @__PURE__ */ new WeakMap();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/pressGesture.js
+// node_modules/@astryxdesign/core/dist/utils/pressGesture.js
 function travelled(gesture, x, y) {
   return Math.hypot(x - gesture.originX, y - gesture.originY) > PRESS_SLOP_PX;
 }
@@ -27792,7 +27792,7 @@ function idlePressGesture() {
 }
 var PRESS_ONSET_MS, PRESS_SLOP_PX, PRESS_FLASH_MS, PRESS_FADE_MS, PRESS_SCROLL_BRAKE_MS, IDLE;
 var init_pressGesture = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/pressGesture.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/pressGesture.js"() {
     init_tokenReferences();
     init_tokens_stylex();
     PRESS_ONSET_MS = 150;
@@ -27808,7 +27808,7 @@ var init_pressGesture = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/caretAt.js
+// node_modules/@astryxdesign/core/dist/utils/caretAt.js
 function caretAt(doc, x, y, shadowRoots) {
   const queries = doc;
   if (typeof queries.caretPositionFromPoint === "function") {
@@ -27830,11 +27830,11 @@ function caretAt(doc, x, y, shadowRoots) {
   return null;
 }
 var init_caretAt = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/caretAt.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/caretAt.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js
+// node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js
 function isKeyboardMeasurable(win) {
   return win.visualViewport != null && win.self === win.top;
 }
@@ -28287,7 +28287,7 @@ function focusAtPoint(editable, x, y) {
 }
 var KEYBOARD_EPSILON, REDUCED_MOTION_QUERY, HIDE_STEP_WAIT_MS, HIDE_STEP_LIMIT_MS, NON_TEXT_INPUT_TYPES, stores, focusTakeovers, touchStartWatches, CENTRING_SLACK_PX;
 var init_keyboardHeight = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js"() {
+  "node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js"() {
     "use client";
     init_clickGuard();
     init_coarsePointer();
@@ -28309,7 +28309,7 @@ var init_keyboardHeight = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/interactionModality.js
+// node_modules/@astryxdesign/core/dist/utils/interactionModality.js
 function getStore(targetDocument) {
   const singletonDocument = targetDocument;
   const existingStore = singletonDocument[interactionModalityStoreKey];
@@ -28464,7 +28464,7 @@ function isTextEntrySincePointer(target) {
 }
 var import_react20, interactionModalityStoreKey, TEXT_ENTRY_NAMED_KEYS;
 var init_interactionModality = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/interactionModality.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/interactionModality.js"() {
     "use client";
     import_react20 = __toESM(require_react19(), 1);
     init_keyboardHeight();
@@ -28473,7 +28473,7 @@ var init_interactionModality = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/scrollView.js
+// node_modules/@astryxdesign/core/dist/utils/scrollView.js
 function parseTouchAction(value) {
   const tokens = value.trim().split(/\s+/);
   if (tokens.includes("auto") || tokens.includes("manipulation")) {
@@ -28560,7 +28560,7 @@ function isInsideScrollView(element, {
 }
 var SCROLLABLE_OVERFLOW, OVERFLOW_TOLERANCE_PX;
 var init_scrollView = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/scrollView.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/scrollView.js"() {
     init_flatTree();
     init_nodeType();
     SCROLLABLE_OVERFLOW = /* @__PURE__ */ new Set(["auto", "scroll", "overlay"]);
@@ -28568,7 +28568,7 @@ var init_scrollView = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/focusReturn.js
+// node_modules/@astryxdesign/core/dist/utils/focusReturn.js
 function focusRoot(node) {
   const root = node.getRootNode();
   if (!("activeElement" in root)) {
@@ -29099,7 +29099,7 @@ function cancelLayerFocus(record) {
 }
 var temporaryFocus, focusDetachedAtRemovalStart, openLayerRecords, RECORDED_PLACES;
 var init_focusReturn = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/focusReturn.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/focusReturn.js"() {
     init_focusableSelector();
     init_sharedRealm();
     init_interactionModality();
@@ -29114,7 +29114,7 @@ var init_focusReturn = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/getNodeText.js
+// node_modules/@astryxdesign/core/dist/utils/getNodeText.js
 function edgesOf(pieces) {
   const edge = (ordered, isStart) => {
     for (const piece of ordered) {
@@ -29189,20 +29189,20 @@ function getNodeText(node) {
 }
 var import_react24, BLOCK_ELEMENTS;
 var init_getNodeText = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/getNodeText.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/getNodeText.js"() {
     import_react24 = __toESM(require_react19(), 1);
     init_isRenderable();
     BLOCK_ELEMENTS = /* @__PURE__ */ new Set(["address", "article", "aside", "blockquote", "br", "caption", "dd", "details", "dialog", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "ol", "p", "pre", "section", "summary", "table", "tbody", "td", "tfoot", "th", "thead", "tr", "ul"]);
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js
+// node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js
 function tooltipIdOf(describedBy) {
   return describedBy.endsWith(DESCRIPTION_SUFFIX) ? describedBy.slice(0, -DESCRIPTION_SUFFIX.length) : describedBy;
 }
 var TooltipPresentInterestContext, TooltipDescribesContext, TooltipDescriptionIdContext, DESCRIPTION_SUFFIX;
 var init_tooltipPresentInterest = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js"() {
+  "node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js"() {
     "use client";
     init_sharedContext();
     TooltipPresentInterestContext = createSharedContext("TooltipPresentInterestContext", 1, null);
@@ -29215,7 +29215,7 @@ var init_tooltipPresentInterest = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/triggerFocus.js
+// node_modules/@astryxdesign/core/dist/utils/triggerFocus.js
 function isFocusableTrigger(element) {
   if (element.hasAttribute("tabindex")) {
     return element.tabIndex >= 0;
@@ -29255,11 +29255,11 @@ function createTriggerFocusGate() {
   };
 }
 var init_triggerFocus = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/triggerFocus.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/triggerFocus.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js
 function isLayerRoot(element) {
   return element.hasAttribute(LAYER_ROOT);
 }
@@ -29268,7 +29268,7 @@ function hasLayerRootWithin(element) {
 }
 var LAYER_ROOT, layerRootProps;
 var init_layerRoot_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js"() {
     LAYER_ROOT = "data-astryx-layer-root";
     layerRootProps = {
       [LAYER_ROOT]: ""
@@ -29276,7 +29276,7 @@ var init_layerRoot_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js
+// node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js
 function stopInReactTree(event) {
   event.isPropagationStopped = returnTrue;
 }
@@ -29298,7 +29298,7 @@ function layerClickBoundary(own = {}) {
 }
 var BOUNDARY_EVENTS, returnTrue;
 var init_layerClickBoundary = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js"() {
     "use client";
     init_layerRoot_stylex();
     BOUNDARY_EVENTS = ["onClick", "onAuxClick", "onDoubleClick", "onContextMenu", "onMouseDown", "onMouseUp", "onMouseMove", "onMouseOver", "onMouseOut", "onPointerDown", "onPointerUp", "onPointerMove", "onPointerOver", "onPointerOut", "onPointerCancel", "onGotPointerCapture", "onLostPointerCapture", "onTouchStart", "onTouchMove", "onTouchEnd", "onTouchCancel"];
@@ -29306,7 +29306,7 @@ var init_layerClickBoundary = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/anchorName.js
+// node_modules/@astryxdesign/core/dist/Layer/anchorName.js
 function readAnchorNames(el) {
   const value = el.style.anchorName ?? "";
   return value.split(",").map((name2) => name2.trim()).filter(Boolean);
@@ -29328,11 +29328,11 @@ function removeAnchorName(el, name2) {
   }
 }
 var init_anchorName = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/anchorName.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/anchorName.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js
+// node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js
 function ensureFields() {
   if (state.releasingGesture === void 0) {
     state.releasingGesture = null;
@@ -29703,7 +29703,7 @@ function createTapRecognizer() {
 }
 var import_react25, TAP_ALLOWABLE_MOVEMENT_PX, state, TOUCH_POINTER_TYPES;
 var init_gestureCounter = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js"() {
     "use client";
     import_react25 = __toESM(require_react19(), 1);
     init_inputStream();
@@ -29741,13 +29741,13 @@ var init_gestureCounter = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js
 function isRendererManagedRoot(element) {
   return element.getAttribute(LAYER_PORTAL_BOUNDARY) === RENDERER_MANAGED;
 }
 var LAYER_PORTAL_BOUNDARY, RENDERER_MANAGED, rendererManagedRootProps;
 var init_layerPortalBoundary_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js"() {
     LAYER_PORTAL_BOUNDARY = "data-astryx-layer-portal-boundary";
     RENDERER_MANAGED = "external";
     rendererManagedRootProps = {
@@ -29756,7 +29756,7 @@ var init_layerPortalBoundary_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerHost.js
+// node_modules/@astryxdesign/core/dist/Layer/layerHost.js
 function resolveLayerPortalTarget(inlineParent) {
   if (!inlineParent) {
     return null;
@@ -29784,7 +29784,7 @@ function resolveLayerPortalTarget(inlineParent) {
 }
 var UNSAFE_HOSTS;
 var init_layerHost = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerHost.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerHost.js"() {
     init_layerPortalBoundary_stylex();
     init_layerRoot_stylex();
     UNSAFE_HOSTS = /* @__PURE__ */ new Set([
@@ -29859,10 +29859,10 @@ var init_layerHost = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js
+// node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js
 var layerTextReset;
 var init_layerTextReset_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     layerTextReset = {
@@ -29889,10 +29889,10 @@ var init_layerTextReset_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js
+// node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js
 var layerStructureReset;
 var init_layerStructureReset_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js"() {
     layerStructureReset = {
       reset: {
         "--step-connector-gap": "x1qkaldv",
@@ -29903,10 +29903,10 @@ var init_layerStructureReset_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js
+// node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js
 var SPACING, INSET_BLOCK_START, INSET_BLOCK_END, INSET_INLINE_START, INSET_INLINE_END, GUTTER_BLOCK_START, GUTTER_BLOCK_END, GUTTER_INLINE_LEFT, GUTTER_INLINE_RIGHT, GUTTER_INLINE, GUTTER_BLOCK, layerViewportInset;
 var init_layerViewportInset_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js"() {
     SPACING = "var(--spacing-4)";
     INSET_BLOCK_START = "var(--astryx-layer-inset-block-start, 0px)";
     INSET_BLOCK_END = "var(--astryx-layer-inset-block-end, 0px)";
@@ -29935,10 +29935,10 @@ var init_layerViewportInset_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/android/keyboard.js
+// node_modules/@astryxdesign/core/dist/motion/android/keyboard.js
 var keyboard;
 var init_keyboard = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/android/keyboard.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/android/keyboard.js"() {
     keyboard = {
       /**
        * How long Gboard takes to slide up, in ms: from its first moved frame to
@@ -30013,7 +30013,7 @@ var init_keyboard = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js
+// node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js
 function createKeyboardModel(initialInset = 0) {
   let transition = {
     kind: "change",
@@ -30162,14 +30162,14 @@ function createKeyboardModel(initialInset = 0) {
 }
 var EPSILON;
 var init_keyboardModel = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js"() {
+  "node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js"() {
     init_keyboard();
     init_bezier();
     EPSILON = 0.5;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js
+// node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js
 function keyboardProfileOf(win) {
   return hasVirtualKeyboard(win) ? "chromium" : null;
 }
@@ -30311,7 +30311,7 @@ function createGuide(win) {
 }
 var VERIFY_SLACK_MS, FOCUS_HANDOFF_MS, PICKER_INPUT_TYPES, guides;
 var init_keyboardLayoutGuide = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js"() {
+  "node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js"() {
     init_keyboardHeight();
     init_keyboardModel();
     init_sharedRealm();
@@ -30322,7 +30322,7 @@ var init_keyboardLayoutGuide = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js
+// node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js
 function keyboardClearanceCap(box, viewportHeight2, inset) {
   if (inset <= 0) {
     return null;
@@ -30335,13 +30335,13 @@ function keyboardClearanceCap(box, viewportHeight2, inset) {
 }
 var LAYER_KEYBOARD_CLEARANCE_PX, LAYER_ANCHORED_ATTRIBUTE;
 var init_layerKeyboardClearance = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js"() {
     LAYER_KEYBOARD_CLEARANCE_PX = 10;
     LAYER_ANCHORED_ATTRIBUTE = "data-layer-anchored";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js
+// node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js
 function slideRuleName(placement, side) {
   return `--astryx-layer-slide-${placement}-${side}`;
 }
@@ -30413,7 +30413,7 @@ function ensureSlideRules(doc) {
 }
 var LAYER_CLEARANCE_PROPERTY, LAYER_LIFT_PROPERTY, CLEARANCE, LIFT, OPPOSITE, PLACEMENTS, SLIDE_RULES_ID;
 var init_layerSlideRules = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js"() {
     init_layerViewportInset_stylex();
     LAYER_CLEARANCE_PROPERTY = "--_astryx-layer-clearance";
     LAYER_LIFT_PROPERTY = "--_astryx-layer-lift";
@@ -30430,7 +30430,7 @@ var init_layerSlideRules = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/settledBox.js
+// node_modules/@astryxdesign/core/dist/Layer/settledBox.js
 function hasTransform(style) {
   return TRANSFORM_PROPERTIES2.some((name2) => {
     const value = style.getPropertyValue(name2);
@@ -30578,7 +30578,7 @@ function settledBox(layer) {
 }
 var TRANSFORM_PROPERTIES2, IDENTITY2, LAYOUT_UNITS_PER_PX, GRID_TOLERANCE_PX, SCALE_TOLERANCE_PX;
 var init_settledBox = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/settledBox.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/settledBox.js"() {
     TRANSFORM_PROPERTIES2 = ["transform", "translate", "scale", "rotate"];
     IDENTITY2 = [1, 0, 0, 1, 0, 0];
     LAYOUT_UNITS_PER_PX = 64;
@@ -30587,7 +30587,7 @@ var init_settledBox = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/browserClickWait.js
+// node_modules/@astryxdesign/core/dist/utils/browserClickWait.js
 function awaitBrowserClick(target, {
   onClicked,
   onNoClick
@@ -30664,14 +30664,14 @@ function clickForLift(element) {
 }
 var BROWSER_CLICK_WAIT_MS;
 var init_browserClickWait = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/browserClickWait.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/browserClickWait.js"() {
     init_clickGuard();
     init_inputStream();
     BROWSER_CLICK_WAIT_MS = 300;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js
+// node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js
 function keepInView(layer, target) {
   const view2 = layer.ownerDocument.defaultView;
   for (let box = target.parentElement; box != null; box = box === layer ? null : box.parentElement) {
@@ -30949,7 +30949,7 @@ function useLayerKeyboardClearance(isOpen, layerRef) {
 }
 var import_react26, import_react_dom, LAYER_KEYBOARD_INSET_PROPERTY;
 var init_useLayerKeyboardClearance = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js"() {
     "use client";
     import_react26 = __toESM(require_react19(), 1);
     import_react_dom = __toESM(require_react_dom19(), 1);
@@ -30967,15 +30967,15 @@ var init_useLayerKeyboardClearance = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js
+// node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js
 var init_LayerTouch = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js"() {
     "use client";
     init_useLayerKeyboardClearance();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js
+// node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js
 function layerEntranceSide(layer, anchor) {
   if (layer.width <= 0 || layer.height <= 0) {
     return null;
@@ -31029,7 +31029,7 @@ function writeLayerEntranceSide(layer, side) {
 }
 var LAYER_ENTER_X_PROPERTY, LAYER_ENTER_Y_PROPERTY, LAYER_ENTER_ORIGIN_PROPERTY, LAYER_ENTER_GAP_PROPERTY, clamp2, px;
 var init_layerEntranceSide = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js"() {
     init_settledBox();
     LAYER_ENTER_X_PROPERTY = "--_astryx-layer-enter-x";
     LAYER_ENTER_Y_PROPERTY = "--_astryx-layer-enter-y";
@@ -31040,7 +31040,7 @@ var init_layerEntranceSide = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerInset.js
+// node_modules/@astryxdesign/core/dist/Layer/layerInset.js
 function toCssLength(value) {
   return typeof value === "number" ? `${value}px` : value;
 }
@@ -31058,12 +31058,12 @@ function layerInsetProperties(inset) {
 }
 var INSET_PROPERTIES;
 var init_layerInset = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerInset.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerInset.js"() {
     INSET_PROPERTIES = [["blockStart", "--astryx-layer-inset-block-start"], ["blockEnd", "--astryx-layer-inset-block-end"], ["inlineStart", "--astryx-layer-inset-inline-start"], ["inlineEnd", "--astryx-layer-inset-inline-end"]];
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js
+// node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js
 function count(map, doc, delta) {
   map.set(doc, Math.max(0, (map.get(doc) ?? 0) + delta));
 }
@@ -31144,7 +31144,7 @@ function afterPopoverOperations(doc, callback) {
 }
 var ownOperationsByDocument, browserHidesByDocument, settledCallbacksByDocument, browserHidesInFlight;
 var init_popoverOperations = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js"() {
     init_sharedRealm();
     ownOperationsByDocument = sharedWeakMap("layer/popover-operations/own-operations-by-document", 1);
     browserHidesByDocument = sharedWeakMap("layer/popover-operations/browser-hides-by-document", 1);
@@ -31153,7 +31153,7 @@ var init_popoverOperations = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js
+// node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js
 function preserveAnimations(root, reset) {
   if (typeof root.getAnimations !== "function") {
     reset();
@@ -31167,18 +31167,18 @@ function preserveAnimations(root, reset) {
   restoreAnimations(root, saved, new Set(before));
 }
 var init_preserveAnimations = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js"() {
     init_carryAnimations();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/LayerContext.js
+// node_modules/@astryxdesign/core/dist/Layer/LayerContext.js
 function useLayerContext() {
   return (0, import_react27.use)(LayerContext);
 }
 var import_react27, LayerContext;
 var init_LayerContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/LayerContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/LayerContext.js"() {
     "use client";
     import_react27 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -31187,7 +31187,7 @@ var init_LayerContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/useLayer.js
+// node_modules/@astryxdesign/core/dist/Layer/useLayer.js
 function toCssLength2(value) {
   return typeof value === "number" ? `${value}px` : value;
 }
@@ -32418,7 +32418,7 @@ function useLayerInternal(options) {
 }
 var import_react28, import_react_dom2, import_jsx_runtime9, _temp4, _temp22, _temp32, _temp42, styles5, noInvoker, SCROLL_STILL_MS, readNoMount;
 var init_useLayer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/useLayer.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/useLayer.js"() {
     "use client";
     import_react28 = __toESM(require_react19(), 1);
     init_focusableSelector();
@@ -32624,7 +32624,7 @@ var init_useLayer = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/outsidePress.js
+// node_modules/@astryxdesign/core/dist/Layer/outsidePress.js
 function hasPanBegun(start, point) {
   return Math.max(Math.abs(point.clientX - start.x), Math.abs(point.clientY - start.y)) >= UIKIT_PAN.hysteresis.value;
 }
@@ -32794,7 +32794,7 @@ function useOutsidePress() {
 }
 var import_react29, outsideDismissals;
 var init_outsidePress = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/outsidePress.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/outsidePress.js"() {
     "use client";
     import_react29 = __toESM(require_react19(), 1);
     init_gestures();
@@ -32807,7 +32807,7 @@ var init_outsidePress = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js
+// node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js
 function registerLayerSurface(element) {
   if (element == null) {
     return;
@@ -32823,13 +32823,13 @@ function isLayerSurface(element) {
 }
 var surfaces;
 var init_layerSurfacePress = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js"() {
     init_sharedRealm();
     surfaces = sharedWeakSet("layer/layer-surface-press/surfaces", 1);
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/safeUrl.js
+// node_modules/@astryxdesign/core/dist/utils/safeUrl.js
 function normalizeUrl(url) {
   return url.replace(/[\x00-\x1f\x7f]/g, "").trim();
 }
@@ -32890,19 +32890,19 @@ function isSafeDestination(destination) {
   return true;
 }
 var init_safeUrl = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/safeUrl.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/safeUrl.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js
+// node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js
 var MENU_PRESS_MARKER;
 var init_menuPressMarker = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js"() {
     MENU_PRESS_MARKER = "data-astryx-menu-press";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js
 function setPressHeld(surface, isHeld) {
   surface.toggleAttribute(PRESS_HELD, isHeld);
 }
@@ -32911,12 +32911,12 @@ function isPressHeld(surface) {
 }
 var PRESS_HELD;
 var init_pressHeld_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js"() {
     PRESS_HELD = "data-astryx-press-held";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/inputAge.js
+// node_modules/@astryxdesign/core/dist/utils/inputAge.js
 function clockOf2(source) {
   const view2 = isNode(source) ? (isDocument(source) ? source : source.ownerDocument)?.defaultView : source?.view;
   return view2?.performance ?? (typeof performance === "undefined" ? null : performance);
@@ -32936,12 +32936,12 @@ function msSinceInput(time, source) {
   return clock == null || at == null ? 0 : Math.max(0, clock.now() - at);
 }
 var init_inputAge = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/inputAge.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/inputAge.js"() {
     init_nodeType();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/touchPresentation.js
+// node_modules/@astryxdesign/core/dist/utils/touchPresentation.js
 function useCompactDefinition() {
   const points = useThemeDefinition()?.__adaptations?.widthBreakpoints;
   return (0, import_react30.useMemo)(() => points == null ? DEFAULT_COMPACT_DEFINITION : compactDefinition(points), [points]);
@@ -32957,7 +32957,7 @@ function useTouchPresentation(serverDefault = {}) {
 }
 var import_react30, COMPACT_QUERY, COMPACT_TOUCH_QUERY, IOS_TOUCH_STYLE_KEYS, IOS_PLATFORM_STYLE_KEY;
 var init_touchPresentation = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/touchPresentation.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/touchPresentation.js"() {
     "use client";
     import_react30 = __toESM(require_react19(), 1);
     init_useMediaQuery();
@@ -32971,7 +32971,7 @@ var init_touchPresentation = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js
 function pressBoxAt(target, surface) {
   if (!(target instanceof Element)) {
     return null;
@@ -32984,7 +32984,7 @@ function pressBoxesIn(surface) {
 }
 var PRESS_BOX, PRESSABLE2, pressBoxProps;
 var init_pressBox_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js"() {
     PRESS_BOX = "data-astryx-press-box";
     PRESSABLE2 = "[data-astryx-pressable]";
     pressBoxProps = {
@@ -32993,7 +32993,7 @@ var init_pressBox_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js
 function setPressDelegate(control, isDelegate) {
   control.toggleAttribute(PRESS_DELEGATE, isDelegate);
 }
@@ -33005,13 +33005,13 @@ function pressDelegateRow(surface) {
 }
 var PRESS_DELEGATE, PRESSABLE3;
 var init_pressDelegate_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js"() {
     PRESS_DELEGATE = "data-astryx-press-delegate";
     PRESSABLE3 = "[data-astryx-pressable]";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js
+// node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js
 function isApplePlatform() {
   if (typeof navigator === "undefined") {
     return false;
@@ -33027,21 +33027,21 @@ function isApplePlatform() {
   return /Mac|iPhone|iPad|iPod/.test(navigator.platform ?? "");
 }
 var init_isApplePlatform = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/primaryClick.js
+// node_modules/@astryxdesign/core/dist/utils/primaryClick.js
 function isPrimaryClick(event) {
   return event.button === 0 && !(event.ctrlKey && isApplePlatform());
 }
 var init_primaryClick = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/primaryClick.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/primaryClick.js"() {
     init_isApplePlatform();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js
 function pressHoldsDragProps(holdsDrag) {
   return holdsDrag ? {
     [PRESS_HOLDS_DRAG]: ""
@@ -33052,12 +33052,12 @@ function holdsPressThroughDrag(element) {
 }
 var PRESS_HOLDS_DRAG;
 var init_pressHoldsDrag_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js"() {
     PRESS_HOLDS_DRAG = "data-astryx-press-holds-drag";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js
 function pressGroupItemProps(pointerTypes) {
   return {
     [PRESS_GROUP_ITEM]: pointerTypes.join(" ")
@@ -33072,12 +33072,12 @@ function isTrackedByGroup(element, pointerType = null) {
 }
 var PRESS_GROUP_ITEM;
 var init_pressGroupItem_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js"() {
     PRESS_GROUP_ITEM = "data-astryx-press-group-item";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/pressFeedback.js
+// node_modules/@astryxdesign/core/dist/utils/pressFeedback.js
 function endContact(isStillLift) {
   const ended2 = contact;
   contact = null;
@@ -33552,7 +33552,7 @@ function installPressFeedback() {
 }
 var PRESSABLE_ATTRIBUTE, PRESSED_ATTRIBUTE, pressableProps, PRESS_GESTURE_MEMORY_MS, DISABLED, SPACE_ACTIVATED_INPUT_TYPES, MENU_PRESS_ROOT, finger, contact, boxHold, button, holders, lastScrollAt, lastScroller, lastTouchAt, lastTouchTarget, TIMER_MS, TIMER_EVENT, unsubscribers, stopTouchCancel, stopWatchingPointer, PASSIVE_CAPTURE, PASSIVE, keyHeld;
 var init_pressFeedback = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/pressFeedback.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/pressFeedback.js"() {
     init_menuPressMarker();
     init_pressGesture();
     init_coarsePointer();
@@ -33616,7 +33616,7 @@ var init_pressFeedback = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js
+// node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js
 function matchesInteractiveSelectors(element) {
   return element.matches(INTERACTIVE_SELECTORS) && !element.matches(NON_INTERACTIVE_SELECTORS);
 }
@@ -33846,7 +33846,7 @@ function useClickableContainerProxy({
 }
 var import_react31, PRESSABLE_CONTAINER_ATTRIBUTE, INTERACTIVE_SELECTORS, NON_INTERACTIVE_SELECTORS, NESTED_PRESS_PAINT;
 var init_useClickableContainer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js"() {
     "use client";
     import_react31 = __toESM(require_react19(), 1);
     init_layerSurfacePress();
@@ -33862,7 +33862,7 @@ var init_useClickableContainer = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/pressDisabled.js
+// node_modules/@astryxdesign/core/dist/utils/pressDisabled.js
 function isDisabledControl(element) {
   if (element.getAttribute("aria-disabled") === "true") {
     return true;
@@ -33874,11 +33874,11 @@ function isDisabledControl(element) {
   }
 }
 var init_pressDisabled = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/pressDisabled.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/pressDisabled.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js
+// node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js
 function isActionTrigger(element) {
   if (isDisabledControl(element)) {
     return false;
@@ -34052,7 +34052,7 @@ function useTouchTriggerInternal(options, onReleaseInLayer, isTextEntryTapIgnore
 }
 var import_react32, ACTION_ROLES;
 var init_useTouchTrigger = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js"() {
     "use client";
     import_react32 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -34067,7 +34067,7 @@ var init_useTouchTrigger = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js
+// node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js
 function handleOf(receipt) {
   return () => {
     const withdraw2 = receipt.withdraw;
@@ -34362,7 +34362,7 @@ function withdrawPendingAnnouncement(joined, politeness) {
 }
 var import_react33, CONTAINER_ATTR, VISUALLY_HIDDEN_CSS, CLEAR_DELAY_MS, channel, MODAL_REGION_ATTR, ModalAnnounceContext, pendingByRegion;
 var init_useAnnounce = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js"() {
     "use client";
     import_react33 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -34403,13 +34403,13 @@ var init_useAnnounce = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js
+// node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js
 function useIsHydrating() {
   return (0, import_react34.useSyncExternalStore)(subscribe, getSnapshot, getServerSnapshot);
 }
 var import_react34, subscribe, getSnapshot, getServerSnapshot;
 var init_useIsHydrating = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js"() {
     "use client";
     import_react34 = __toESM(require_react19(), 1);
     subscribe = () => () => {
@@ -34419,7 +34419,7 @@ var init_useIsHydrating = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js
+// node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js
 function blockText(element, exclude) {
   return Array.from(element.childNodes).map((child) => {
     if (child.nodeType === Node.TEXT_NODE) {
@@ -34523,7 +34523,7 @@ function useAnnounceRenderedText(ref, isShown, occasion, {
 }
 var import_react35, LIVE_CONTAINER, HIDDEN, BLOCKS;
 var init_useAnnounceRenderedText = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js"() {
     "use client";
     import_react35 = __toESM(require_react19(), 1);
     init_useAnnounce();
@@ -34534,10 +34534,10 @@ var init_useAnnounceRenderedText = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js
+// node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js
 var ENTER_ORIGIN, ENTER_GAP, STEP, animationBase, layerAnimations;
 var init_layerAnimations_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js"() {
     init_reducedMotion_stylex2();
     init_reducedMotion_stylex2();
     init_tokens_stylex();
@@ -34593,7 +34593,7 @@ var init_layerAnimations_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js
+// node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js
 function useLayerDepth() {
   return (0, import_react36.use)(LayerDepthContext);
 }
@@ -34608,7 +34608,7 @@ function LayerDepthProvider({
 }
 var import_react36, import_jsx_runtime10, LayerDepthContext;
 var init_LayerDepthContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js"() {
     "use client";
     import_react36 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -34619,7 +34619,7 @@ var init_LayerDepthContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/layerStack.js
+// node_modules/@astryxdesign/core/dist/Layer/layerStack.js
 function seqFor(token) {
   const existing = stack2.seqByToken.get(token);
   if (existing !== void 0) {
@@ -34764,7 +34764,7 @@ function registerLayer(entry) {
 }
 var stack2;
 var init_layerStack = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/layerStack.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/layerStack.js"() {
     "use client";
     init_ime();
     init_sharedRealm();
@@ -34791,7 +34791,7 @@ var init_layerStack = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js
+// node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js
 function useLayerDismissal(options) {
   return useKeyedLayerDismissal(options, null);
 }
@@ -34841,7 +34841,7 @@ function useKeyedLayerDismissal(options, registrationKey) {
 }
 var import_react37;
 var init_useLayerDismissal = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js"() {
     "use client";
     import_react37 = __toESM(require_react19(), 1);
     init_LayerDepthContext();
@@ -34849,13 +34849,13 @@ var init_useLayerDismissal = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js
 function isTooltipDescription(element) {
   return element.hasAttribute("data-astryx-tooltip-description");
 }
 var tooltipDescriptionProps, MEMBER, IS_LAST_MEMBER, IS_LAST_RENDERED_MEMBER, GROUP_CHILD_FOLLOWED, groupEndStyles;
 var init_tooltipDescription_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     tooltipDescriptionProps = {
@@ -34916,7 +34916,7 @@ var init_tooltipDescription_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js
+// node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js
 function isTextField(element) {
   if (element.localName === "input") {
     return !NON_TEXT_INPUT_TYPES.has((element.getAttribute("type") ?? "text").toLowerCase());
@@ -35535,7 +35535,7 @@ function useTooltip(options = {}) {
 }
 var import_react38, import_react_dom3, import_jsx_runtime11, HOVER_BRIDGE_DELAY, styles6, readNoHost, createHostStore;
 var init_useTooltip = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js"() {
+  "node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js"() {
     "use client";
     import_react38 = __toESM(require_react19(), 1);
     import_react_dom3 = __toESM(require_react_dom19(), 1);
@@ -35578,7 +35578,7 @@ var init_useTooltip = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/moduleLoader.js
+// node_modules/@astryxdesign/core/dist/utils/moduleLoader.js
 function createModuleLoader(importModule, {
   onLoadFailure
 } = {}) {
@@ -35619,11 +35619,11 @@ function createModuleLoader(importModule, {
   };
 }
 var init_moduleLoader = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/moduleLoader.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/moduleLoader.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/accessibleName.js
+// node_modules/@astryxdesign/core/dist/utils/accessibleName.js
 function visibleText(element) {
   const copy = element.cloneNode(true);
   for (const hidden of copy.querySelectorAll('[aria-hidden="true"], [hidden]')) {
@@ -35677,11 +35677,11 @@ function readAccessibleName(element) {
   return element.getAttribute("title")?.trim() || void 0;
 }
 var init_accessibleName = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/accessibleName.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/accessibleName.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js
+// node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js
 var Tooltip_exports = {};
 __export(Tooltip_exports, {
   Tooltip: () => Tooltip,
@@ -35879,7 +35879,7 @@ function UndescribedTooltipLayer({
 }
 var import_react39, import_jsx_runtime12, styles7;
 var init_Tooltip = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js"() {
+  "node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js"() {
     "use client";
     import_react39 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
@@ -35907,7 +35907,7 @@ var init_Tooltip = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/cutText.js
+// node_modules/@astryxdesign/core/dist/Text/cutText.js
 var cutText_exports = {};
 __export(cutText_exports, {
   UndescribedTooltip: () => UndescribedTooltip,
@@ -35957,7 +35957,7 @@ function cutTextFor(anchorRef, measureRef, target, yieldsToCallerTooltip) {
 }
 var FIELD_SELECTOR;
 var init_cutText = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Text/cutText.js"() {
+  "node_modules/@astryxdesign/core/dist/Text/cutText.js"() {
     "use client";
     init_Tooltip();
     init_tooltipDescription_stylex();
@@ -35965,7 +35965,7 @@ var init_cutText = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js
+// node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js
 function useCutTextOnKeyboardFocus({
   anchorRef,
   measureRef,
@@ -36032,7 +36032,7 @@ function useCutTextOnKeyboardFocus({
 }
 var import_react40, import_jsx_runtime13, cutTextModule;
 var init_cutTextOnKeyboardFocus = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js"() {
+  "node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js"() {
     "use client";
     import_react40 = __toESM(require_react19(), 1);
     init_interactionModality();
@@ -36050,10 +36050,10 @@ var init_cutTextOnKeyboardFocus = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js
+// node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js
 var SpinnerOwnerContext;
 var init_SpinnerOwnerContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js"() {
     "use client";
     init_sharedContext();
     SpinnerOwnerContext = createSharedContext("SpinnerOwnerContext", 1, false);
@@ -36061,10 +36061,10 @@ var init_SpinnerOwnerContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/text.stylex.js
+// node_modules/@astryxdesign/core/dist/Text/text.stylex.js
 var colorStyles, weightStyles, defaultWeightByTypeStyles, sizeByTypeStyles, sizeStyles2, sizeByLevelStyles, displayStyles, truncationStyles, wordBreakStyles, textWrapStyles, capsizeStyles, decorationStyles, tabularNumbersStyle, justifyStyles, truncationTooltipStyles;
 var init_text_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Text/text.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Text/text.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     colorStyles = {
@@ -36381,7 +36381,7 @@ var init_text_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/useTruncation.js
+// node_modules/@astryxdesign/core/dist/Text/useTruncation.js
 function hasAxisAlignedFrame(element) {
   let node = element;
   for (; node?.nodeType === 1; node = parentAcrossShadow(node)) {
@@ -36548,7 +36548,7 @@ function useTruncationMeasure(options) {
 }
 var import_react41;
 var init_useTruncation = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Text/useTruncation.js"() {
+  "node_modules/@astryxdesign/core/dist/Text/useTruncation.js"() {
     "use client";
     import_react41 = __toESM(require_react19(), 1);
     init_sharedResizeObserver();
@@ -36557,7 +36557,7 @@ var init_useTruncation = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js
+// node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js
 function useTruncationTooltipInterest(isEnabled, measure2, elementRef) {
   const [isWanted, setIsWanted] = (0, import_react42.useState)(false);
   const [tooltip, setTooltip] = (0, import_react42.useState)(() => tooltipModule.loaded()?.UndescribedTooltip ?? null);
@@ -36680,7 +36680,7 @@ function TruncationTooltip({
 }
 var import_react42, import_jsx_runtime14, tooltipModule, afterPaintModule, loadAfterNextPaint;
 var init_TruncationTooltip = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js"() {
+  "node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js"() {
     "use client";
     import_react42 = __toESM(require_react19(), 1);
     init_moduleLoader();
@@ -36702,10 +36702,10 @@ var init_TruncationTooltip = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/textClampContext.js
+// node_modules/@astryxdesign/core/dist/Text/textClampContext.js
 var TextClampContext, TextMeasureOnInterestContext;
 var init_textClampContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Text/textClampContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Text/textClampContext.js"() {
     "use client";
     init_layerScopedContext();
     TextClampContext = createLayerScopedContext("TextClampContext", 1, false);
@@ -36713,7 +36713,7 @@ var init_textClampContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/Text.js
+// node_modules/@astryxdesign/core/dist/Text/Text.js
 function resolveStyleType(type) {
   if (type in sizeByTypeStyles) {
     return type;
@@ -36823,7 +36823,7 @@ function Text({
 }
 var import_react43, import_jsx_runtime15, defaultColorByType;
 var init_Text = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Text/Text.js"() {
+  "node_modules/@astryxdesign/core/dist/Text/Text.js"() {
     "use client";
     import_react43 = __toESM(require_react19(), 1);
     init_stylex();
@@ -36851,10 +36851,10 @@ var init_Text = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js
 var english3, Spinner_generated_default;
 var init_Spinner_generated = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js"() {
     english3 = {
       "@astryx.spinner.loading": "Loading"
     };
@@ -36862,7 +36862,7 @@ var init_Spinner_generated = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js
+// node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js
 function pinRotorsToTimelineOrigin() {
   rotors.flushScheduled = false;
   const animations = [];
@@ -36892,7 +36892,7 @@ function syncRotationPhase(rotor) {
 }
 var spinnerRotorStyles, rotors;
 var init_spinnerRotor = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js"() {
+  "node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js"() {
     "use client";
     init_tokens_stylex();
     init_tokens_stylex();
@@ -36914,7 +36914,7 @@ var init_spinnerRotor = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js
+// node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js
 function getThemeIndicators(source) {
   if (source == null) {
     return null;
@@ -36923,24 +36923,24 @@ function getThemeIndicators(source) {
   return theme?.indicators ?? null;
 }
 var init_themeIndicators = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js"() {
+  "node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js"() {
     init_themeRegistry();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js
+// node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js
 function useThemeIndicator(name2) {
   return getThemeIndicators(useThemeName())?.[name2];
 }
 var init_useThemeIndicator = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js"() {
+  "node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js"() {
     "use client";
     init_useTheme();
     init_themeIndicators();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Spinner/Spinner.js
+// node_modules/@astryxdesign/core/dist/Spinner/Spinner.js
 function registerSpinnerVars() {
   if (typeof CSS === "undefined" || typeof CSS.registerProperty !== "function") {
     return;
@@ -37095,7 +37095,7 @@ function Spinner({
 }
 var import_react44, import_jsx_runtime16, ARC_FRACTION, SIZES, TRACK_OPACITY, RESOLVED_DIAMETER, RESOLVED_STROKE, RESOLVED_GEOMETRY_VARS, BOX_SIZE, styles8, sizeStyles3, shadeStyles, trackOpacityStyles;
 var init_Spinner = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Spinner/Spinner.js"() {
+  "node_modules/@astryxdesign/core/dist/Spinner/Spinner.js"() {
     "use client";
     import_react44 = __toESM(require_react19(), 1);
     init_SpinnerOwnerContext();
@@ -37259,10 +37259,10 @@ var init_Spinner = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js
+// node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js
 var import_jsx_runtime17, svgProps, solidSvgProps, defaultIcons;
 var init_defaultIcons = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js"() {
+  "node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js"() {
     import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
     svgProps = {
       xmlns: "http://www.w3.org/2000/svg",
@@ -37576,7 +37576,7 @@ var init_defaultIcons = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js
+// node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js
 function getTheme(source) {
   return typeof source === "string" ? getRegisteredTheme(source) : source ?? null;
 }
@@ -37632,7 +37632,7 @@ function resolveIcon(name2, source, request) {
 }
 var registry;
 var init_globalIconRegistry = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js"() {
+  "node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js"() {
     init_defaultIcons();
     init_themeRegistry();
     init_sharedForReact();
@@ -37642,14 +37642,14 @@ var init_globalIconRegistry = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js
+// node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js
 function useIconSize(size) {
   const contextualSize = (0, import_react45.use)(IconDefaultSizeContext);
   return size ?? contextualSize ?? "md";
 }
 var import_react45, IconDefaultSizeContext, IconDefaultSizeProvider;
 var init_IconDefaultSizeContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js"() {
     "use client";
     import_react45 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -37659,7 +37659,7 @@ var init_IconDefaultSizeContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js
+// node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js
 function useDevWarning(component, message3, condition = true) {
   useWarning(component, message3, condition, false);
 }
@@ -37673,17 +37673,17 @@ function useWarning(component, message3, condition, isPerMessage) {
 }
 var import_react46;
 var init_useDevWarning = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js"() {
     "use client";
     import_react46 = __toESM(require_react19(), 1);
     init_devWarning();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js
+// node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js
 var iconSizeStyles, iconBoxSizeStyles;
 var init_IconSize_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js"() {
     iconSizeStyles = {
       xsm: {
         kzqmXN: "x13u0t82",
@@ -37735,7 +37735,7 @@ var init_IconSize_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Icon/Icon.js
+// node_modules/@astryxdesign/core/dist/Icon/Icon.js
 function getIconA11yProps(label) {
   return label != null && label !== "" ? {
     role: "img",
@@ -37862,7 +37862,7 @@ function renderIconSlot(icon, props2) {
 }
 var import_react47, import_jsx_runtime18, styles9, registrySizeStyles, colorStyles2, objectComponentTypes;
 var init_Icon = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Icon/Icon.js"() {
+  "node_modules/@astryxdesign/core/dist/Icon/Icon.js"() {
     "use client";
     import_react47 = __toESM(require_react19(), 1);
     init_stylex();
@@ -38003,7 +38003,7 @@ var init_Icon = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js
+// node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js
 function VisuallyHidden({
   children,
   as: element = "span",
@@ -38031,16 +38031,16 @@ function VisuallyHidden({
 }
 var import_react48;
 var init_VisuallyHidden = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js"() {
+  "node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js"() {
     import_react48 = __toESM(require_react19(), 1);
     VisuallyHidden.displayName = "VisuallyHidden";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js
 var EDGE_COMP_ATTR, _temp5, edgeCompSlot;
 var init_edgeCompensation_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js"() {
     EDGE_COMP_ATTR = "data-astryx-edge-comp";
     _temp5 = {
       keTefX: "x1kftj4p",
@@ -38056,14 +38056,14 @@ var init_edgeCompensation_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js
+// node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js
 function useSize(sizeProp, defaultSize = "md") {
   const inherited = (0, import_react49.use)(SizeContext);
   return sizeProp ?? inherited ?? defaultSize;
 }
 var import_react49, SizeContext, SizeProvider;
 var init_SizeContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js"() {
+  "node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js"() {
     "use client";
     import_react49 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -38073,13 +38073,13 @@ var init_SizeContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js
+// node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js
 function useButtonGroup() {
   return (0, import_react50.use)(ButtonGroupContext);
 }
 var import_react50, ButtonGroupContext;
 var init_ButtonGroupContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js"() {
+  "node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js"() {
     "use client";
     import_react50 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -38088,10 +38088,10 @@ var init_ButtonGroupContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js
+// node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js
 var GROUP_PRESS_POINTERS, PressGroupContext, PressGroupBandContext;
 var init_pressGroupContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js"() {
     "use client";
     init_layerScopedContext();
     init_pressGroupItem_stylex();
@@ -38103,13 +38103,13 @@ var init_pressGroupContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js
+// node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js
 function useInputGroup() {
   return (0, import_react51.use)(InputGroupContext);
 }
 var import_react51, InputGroupContext;
 var init_InputGroupContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js"() {
+  "node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js"() {
     "use client";
     import_react51 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -38118,10 +38118,10 @@ var init_InputGroupContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js
+// node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js
 var InputGroupInternalContext;
 var init_InputGroupInternalContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js"() {
+  "node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js"() {
     "use client";
     init_layerScopedContext();
     InputGroupInternalContext = createLayerScopedContext("InputGroupInternalContext", 1, {
@@ -38131,10 +38131,10 @@ var init_InputGroupInternalContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js
+// node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js
 var inputGroupItemProps, MEMBER2, DIRECT_INPUT_GROUP_ADDON, DIRECT_INPUT_GROUP_ADDON_FOCUS_VISIBLE, DIRECT_INPUT_GROUP_ADDON_NOT_FIRST, baseGroupStyles, groupStyles;
 var init_groupStyles = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js"() {
+  "node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_tooltipDescription_stylex();
@@ -38172,7 +38172,7 @@ var init_groupStyles = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/hitArea.js
+// node_modules/@astryxdesign/core/dist/utils/hitArea.js
 function gaps(a, b) {
   return {
     x: Math.max(b.left - a.right, a.left - b.right),
@@ -39002,7 +39002,7 @@ function watchHitArea(element, onInsets, {
 }
 var MIN_TOUCH_TARGET, NO_HIT_INSETS, HIT_INSET_PROPERTIES, INTERACTIVE_SELECTOR, FIELD_FRAME_SELECTOR, TOUCH_QUERY2, FRAME_BUDGET_MS, CONTENT_SETTLE_MS, SCROLL_STILL_MS2, PASSIVE_CAPTURE2, CANDIDATE_MUTATIONS, watched, pending, observedSizes, scopeTimers, frame, view, pressDocument, pointer, visibility, resize, isCoarse, interactive, interactiveDocument, stopInteractiveWatch, scrollGate, UNSCALED, HIT_AREA_TOLERANCE, BOX_MOTION;
 var init_hitArea = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/hitArea.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/hitArea.js"() {
     "use client";
     init_naming();
     init_inputStream();
@@ -39070,7 +39070,7 @@ var init_hitArea = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/touchHitArea.js
+// node_modules/@astryxdesign/core/dist/utils/touchHitArea.js
 function watchAtRest(element, minSize, {
   growth,
   checkAtPress,
@@ -39164,7 +39164,7 @@ function useTouchHitArea(enabled, options = NO_OPTIONS) {
 }
 var import_react52, NO_OPTIONS, heldWatches;
 var init_touchHitArea = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/touchHitArea.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/touchHitArea.js"() {
     "use client";
     import_react52 = __toESM(require_react19(), 1);
     init_hitArea();
@@ -39173,10 +39173,10 @@ var init_touchHitArea = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js
+// node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js
 var BUTTON_HIT_AREA, ButtonHitAreaContext;
 var init_buttonHitArea = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js"() {
+  "node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js"() {
     "use client";
     init_sharedContext();
     BUTTON_HIT_AREA = {
@@ -39187,10 +39187,10 @@ var init_buttonHitArea = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js
+// node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js
 var TOP, RIGHT, BOTTOM, LEFT, BORDER_TOP, BORDER_RIGHT, BORDER_BOTTOM, BORDER_LEFT, BAND, touchHitAreaStyles;
 var init_touchHitArea_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js"() {
     TOP = "var(--astryx-hit-inset-top, 0px)";
     RIGHT = "var(--astryx-hit-inset-right, 0px)";
     BOTTOM = "var(--astryx-hit-inset-bottom, 0px)";
@@ -39237,10 +39237,10 @@ var init_touchHitArea_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/LinkContext.js
+// node_modules/@astryxdesign/core/dist/Link/LinkContext.js
 var LinkContext;
 var init_LinkContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Link/LinkContext.js"() {
+  "node_modules/@astryxdesign/core/dist/Link/LinkContext.js"() {
     "use client";
     init_sharedContext();
     LinkContext = createSharedContext("LinkContext", 1, null);
@@ -39248,7 +39248,7 @@ var init_LinkContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js
+// node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js
 function createSafeLink(Component2) {
   function SafeLink({
     href,
@@ -39286,7 +39286,7 @@ function useLinkComponent(as) {
 }
 var import_react53;
 var init_useLinkComponent = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js"() {
+  "node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js"() {
     "use client";
     import_react53 = __toESM(require_react19(), 1);
     init_LinkContext();
@@ -39294,7 +39294,7 @@ var init_useLinkComponent = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js
+// node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js
 function disabledInteractionProps(onKeyDown2) {
   return {
     onClick: (event) => {
@@ -39317,20 +39317,20 @@ function withholdCallerHandlers(props2, isDisabled2) {
   return Object.fromEntries(Object.entries(props2).filter(([key]) => !/^on[A-Z]/.test(key) || /^on(Focus|Blur)/.test(key)));
 }
 var init_disabledInteraction = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js
 function isInMeasureCopy(element) {
   return element.closest("[data-astryx-measure-copy]") != null;
 }
 var init_measureCopy_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js
+// node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js
 function isNativeTarget(value) {
   return isHTMLElement(value) && typeof value.getRootNode === "function" && typeof value.focus === "function";
 }
@@ -39406,7 +39406,7 @@ function useFocusAcrossSwap(ref, {
 }
 var import_react54, FOCUSABLE_CONTROL;
 var init_useFocusAcrossSwap = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js"() {
     "use client";
     import_react54 = __toESM(require_react19(), 1);
     init_focusReturn();
@@ -39417,10 +39417,10 @@ var init_useFocusAcrossSwap = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js
+// node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js
 var indicatorScope;
 var init_indicator_markers_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js"() {
     indicatorScope = {
       x1odsvnm: "x1odsvnm",
       $$css: true
@@ -39428,10 +39428,10 @@ var init_indicator_markers_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js
 var PRESSED_ON, PRESSED_FADING, ACTIVE_UNPAINTED, PRESS_ALPHA2, hoverImage2, mousePressed2, pressedImage2, CELL_RELEASE, CELL_RELEASE_REDUCED, RELEASE_EASE2, DIVIDER_WIDTH, PAST_DIVIDER, TRAVELLING_SURFACE_LAYER, TINT_ABOVE_PRESSED, TINT_ABOVE_HOVER, TINT_ABOVE_PRESS_PAINT, rowPressLayerStyles, controlPressLayerStyles, indicatorPressPaintStyles;
 var init_press_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_reducedMotion_stylex2();
@@ -39527,24 +39527,24 @@ var init_press_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js
+// node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js
 function usePressFeedback() {
   (0, import_react55.useEffect)(() => installPressFeedback(), []);
   return pressableProps;
 }
 var import_react55;
 var init_usePressFeedback = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js"() {
     "use client";
     import_react55 = __toESM(require_react19(), 1);
     init_pressFeedback();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js
 var english4, Button_generated_default;
 var init_Button_generated = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js"() {
     english4 = {
       "@astryx.button.loading": "Loading"
     };
@@ -39552,7 +39552,7 @@ var init_Button_generated = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js
+// node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js
 function hasStrongRightToLeft(text2) {
   for (const character of text2) {
     if (STRONG_RTL.test(character)) {
@@ -39563,14 +39563,14 @@ function hasStrongRightToLeft(text2) {
 }
 var STRONG_RTL, STRONG_LTR, COMBINING_MARK;
 var init_firstStrongDirection = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js"() {
     STRONG_RTL = new RegExp(String.raw`[\p{Script=Adlam}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Mandaic}\p{Script=Nko}\p{Script=Samaritan}\p{Script=Syriac}\p{Script=Thaana}\u061B\u061C\u061F\u0640\u200F\u{10800}-\u{10FFF}\u{1E800}-\u{1EFFF}]`, "u");
     STRONG_LTR = new RegExp(String.raw`[\p{Letter}\p{Nl}\p{Nd}\u200E]`, "u");
     COMBINING_MARK = new RegExp(String.raw`\p{Mark}`, "u");
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/textDirection.js
+// node_modules/@astryxdesign/core/dist/utils/textDirection.js
 function textDirectionProps(content) {
   if (typeof content !== "string" && typeof content !== "number") {
     return {};
@@ -39614,7 +39614,7 @@ function withTextDirection(content) {
 }
 var import_react56, LETTER, truncatedTextStyles;
 var init_textDirection = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/textDirection.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/textDirection.js"() {
     import_react56 = __toESM(require_react19(), 1);
     init_firstStrongDirection();
     LETTER = new RegExp(String.raw`\p{Letter}`, "u");
@@ -39627,7 +39627,7 @@ var init_textDirection = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Button/Button.js
+// node_modules/@astryxdesign/core/dist/Button/Button.js
 function addsNoName(node) {
   if (!isRenderable(node)) {
     return true;
@@ -39925,7 +39925,7 @@ function Button({
 }
 var import_react57, import_jsx_runtime19, MENU_POPUPS, styles10, dynamicStyles4, sizeStyles4, iconOnlySizeStyles, elevationStyles, variants, ButtonTooltipInNameContext, iconSizeByButtonSize, SPINNER_DELAY, loadingStyles, groupStyles2, forcedColorsEdge, forcedColorsEdgeColor, getButtonFocusTarget;
 var init_Button = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Button/Button.js"() {
+  "node_modules/@astryxdesign/core/dist/Button/Button.js"() {
     "use client";
     import_react57 = __toESM(require_react19(), 1);
     init_stylex();
@@ -40248,13 +40248,13 @@ var init_Button = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js
+// node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js
 function useAppShellMobile() {
   return (0, import_react58.use)(AppShellMobileContext);
 }
 var import_react58, MAX_CLOSE_DELAY_MS, defaultValue, AppShellMobileContext;
 var init_AppShellMobileContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js"() {
+  "node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js"() {
     "use client";
     import_react58 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -40276,7 +40276,7 @@ var init_AppShellMobileContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/presentationHold.js
+// node_modules/@astryxdesign/core/dist/Layer/presentationHold.js
 function createPresentationHold() {
   let held3 = null;
   return {
@@ -40313,13 +40313,13 @@ function usePresentationHold({
 }
 var import_react59;
 var init_presentationHold = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/presentationHold.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/presentationHold.js"() {
     "use client";
     import_react59 = __toESM(require_react19(), 1);
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Heading/Heading.js
+// node_modules/@astryxdesign/core/dist/Heading/Heading.js
 function isBuiltinHeadingType(type) {
   return type === "display-1" || type === "display-2" || type === "display-3";
 }
@@ -40420,7 +40420,7 @@ function Heading({
 }
 var import_react60, import_jsx_runtime20, levelToTag, FALLBACK_LEVEL;
 var init_Heading = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Heading/Heading.js"() {
+  "node_modules/@astryxdesign/core/dist/Heading/Heading.js"() {
     "use client";
     import_react60 = __toESM(require_react19(), 1);
     init_stylex();
@@ -40447,7 +40447,7 @@ var init_Heading = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js
+// node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js
 function notify(change) {
   for (const listener of modalState.listeners) {
     listener(change);
@@ -40552,7 +40552,7 @@ function useOutletSupply(ref, isActive2, isLatest, group, hostKey) {
 }
 var import_react61, modalState;
 var init_modalOutlet = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js"() {
     "use client";
     import_react61 = __toESM(require_react19(), 1);
     init_sharedRealm();
@@ -40568,7 +40568,7 @@ var init_modalOutlet = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/inputHold.js
+// node_modules/@astryxdesign/core/dist/Layer/inputHold.js
 function isMouseLast(doc) {
   const view2 = doc?.defaultView;
   return view2 != null && getLastPointerType(view2) === "mouse";
@@ -41631,7 +41631,7 @@ function restoreInert(content) {
 }
 var curveEnds2, held, heldDocuments, pressHolds, liveShields, outsideScopes, SWALLOWED, swallow, MOUSE_OPENING_HALF_SIDE_PX, presentationEntrances, KEPT_INSIDE_KEYS, HELD_POINTERS, CLICK_WINDOW_MS, STRAY_PRESS_MS, LATE_PRESS_MS, LATE_RELEASE_FRAMES, DEFAULT_FRAME_MS, POINTER_EVENTS, TOUCH_EVENTS, PRESS_EVENTS;
 var init_inputHold = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/inputHold.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/inputHold.js"() {
     "use client";
     init_flatTree();
     init_inputStream();
@@ -41677,7 +41677,7 @@ var init_inputHold = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js
+// node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js
 function holdEntranceInput(layer, {
   isModal = true,
   entrance: animated = layer,
@@ -41714,14 +41714,14 @@ function isEntrance(animation, timeline) {
   return typeof end === "number" && Number.isFinite(end);
 }
 var init_holdEntranceInput = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js"() {
     "use client";
     init_coarsePointer();
     init_inputHold();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js
+// node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js
 function isExposed(dialog) {
   return isOpenModal(dialog) && !dialog.inert && dialog.getAttribute("aria-hidden") !== "true";
 }
@@ -41990,7 +41990,7 @@ function announceFromScope(scope, message3, politeness) {
 }
 var presented2, held2, deferredByScope;
 var init_modalAnnounce = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js"() {
     "use client";
     init_useAnnounce();
     init_sharedRealm();
@@ -42004,7 +42004,7 @@ var init_modalAnnounce = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js
+// node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js
 function ModalAnnounceProvider({
   dialogRef,
   isOpen,
@@ -42078,7 +42078,7 @@ function ModalAnnounceProvider({
 }
 var import_react62, import_jsx_runtime21;
 var init_ModalAnnounceProvider = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js"() {
     "use client";
     import_react62 = __toESM(require_react19(), 1);
     init_modalAnnounce();
@@ -42089,7 +42089,7 @@ var init_ModalAnnounceProvider = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js
+// node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js
 function isRtlElement(el) {
   if (!el || typeof window === "undefined") {
     return false;
@@ -42097,12 +42097,12 @@ function isRtlElement(el) {
   return window.getComputedStyle(el).direction === "rtl";
 }
 var init_isRtlElement = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js"() {
     "use client";
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js
+// node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js
 function overflowTarget(doc) {
   const root = doc.documentElement;
   const {
@@ -42219,7 +42219,7 @@ function reportScrollLock(delta) {
 }
 var PROPERTIES2, SAVED, state2;
 var init_rootScrollStyles = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js"() {
     "use client";
     init_sharedRealm();
     PROPERTIES2 = ["overflow", "overscrollBehaviorY", "scrollbarGutter"];
@@ -42245,16 +42245,16 @@ var init_rootScrollStyles = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js
+// node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js
 var gestureHosts;
 var init_hostRegistry = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js"() {
     init_sharedRealm();
     gestureHosts = realmValue(sharedKey("gestures/host", 1), () => /* @__PURE__ */ new WeakMap());
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/pageHold.js
+// node_modules/@astryxdesign/core/dist/gestures/pageHold.js
 function fingersOf(event) {
   return event.touches == null ? [] : Array.from(event.touches);
 }
@@ -42388,7 +42388,7 @@ function holdPageScroll(doc, decide) {
 }
 var PAGE_HOLD_SLOP, holdsByDocument;
 var init_pageHold = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/pageHold.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/pageHold.js"() {
     init_inputStream();
     init_coarsePointer();
     init_hostRegistry();
@@ -42398,7 +42398,7 @@ var init_pageHold = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js
+// node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js
 function buildChain(target, readsTouchAction) {
   const doc = target.ownerDocument;
   const view2 = doc.defaultView;
@@ -42548,7 +42548,7 @@ function createNativeScrollProbe(target, {
 }
 var EDGE_TOLERANCE;
 var init_nativeScroll = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js"() {
     init_isRtlElement();
     init_flatTree();
     init_scrollView();
@@ -42557,7 +42557,7 @@ var init_nativeScroll = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js
+// node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js
 function takesPan(element, style, isVertical, dx, dy) {
   const x = isVertical ? 0 : dx;
   const y = isVertical ? dy : 0;
@@ -42614,14 +42614,14 @@ function isPanAbsorbedBeforePage(target, dx, dy) {
   return false;
 }
 var init_scrollLockTouchGuard = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js"() {
     "use client";
     init_nativeScroll();
     init_flatTree();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js
+// node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js
 function supportsScrollbarGutter() {
   return typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("scrollbar-gutter", "stable");
 }
@@ -42676,7 +42676,7 @@ function holdScrollbarGutter(element) {
 }
 var NOOP;
 var init_scrollbarGutter = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js"() {
     init_rootScrollStyles();
     NOOP = {
       settle() {
@@ -42687,7 +42687,7 @@ var init_scrollbarGutter = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js
+// node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js
 function useScrollLock(isLocked) {
   (0, import_react63.useEffect)(() => {
     if (!isLocked) {
@@ -42730,7 +42730,7 @@ function useScrollLock(isLocked) {
 }
 var import_react63, lock;
 var init_useScrollLock = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js"() {
     "use client";
     import_react63 = __toESM(require_react19(), 1);
     init_rootScrollStyles();
@@ -42745,7 +42745,7 @@ var init_useScrollLock = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js
+// node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js
 function useFocusTrapEscapeCompatibilitySignal(isActive2) {
   (0, import_react64.useEffect)(() => {
     if (!isActive2) {
@@ -43047,7 +43047,7 @@ function useFocusTrapInternal(options) {
 }
 var import_react64, escapeTraps, activeRegionContainers;
 var init_useFocusTrap = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js"() {
     "use client";
     import_react64 = __toESM(require_react19(), 1);
     init_focusReturn();
@@ -43063,10 +43063,10 @@ var init_useFocusTrap = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js
 var english6, MobileNav_generated_default;
 var init_MobileNav_generated = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js"() {
+  "node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js"() {
     english6 = {
       "@astryx.mobileNav.closeNavigation": "Close navigation",
       "@astryx.mobileNav.navigation": "Navigation"
@@ -43075,7 +43075,7 @@ var init_MobileNav_generated = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js
+// node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js
 var MobileNav_exports = {};
 __export(MobileNav_exports, {
   MAX_CLOSE_DELAY_MS: () => MAX_CLOSE_DELAY_MS,
@@ -43315,7 +43315,7 @@ function MobileNav({
 }
 var import_react65, import_jsx_runtime22, styles11, _temp6, dynamicStyles5, MAX_EXIT_MS, CLOSE_WITHIN_HOLD;
 var init_MobileNav = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js"() {
+  "node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js"() {
     "use client";
     init_presentationHold();
     import_react65 = __toESM(require_react19(), 1);
@@ -43452,7 +43452,7 @@ var init_MobileNav = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js
+// node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js
 function registerScrollOwner(element, state5) {
   owners.set(element, state5);
 }
@@ -43464,13 +43464,13 @@ function getRegisteredScrollOwnerState(element) {
 }
 var owners;
 var init_scrollOwnerRegistry = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js"() {
     init_sharedRealm();
     owners = sharedWeakMap("hooks/scroll-owner-registry/owners", 1);
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js
+// node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js
 function isSequential(element) {
   if (element.tabIndex < 0 || element.matches(":disabled") || element.closest("[inert], [hidden]") != null || element.getClientRects().length === 0) {
     return false;
@@ -43592,14 +43592,14 @@ function attachScrollKeyboardDelegation(viewport, content) {
 }
 var PASSIVE_ROLES;
 var init_scrollKeyboardDelegation = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js"() {
     init_focusableSelector();
     init_scrollOwnerRegistry();
     PASSIVE_ROLES = /* @__PURE__ */ new Set(["article", "banner", "complementary", "contentinfo", "definition", "directory", "document", "figure", "form", "generic", "group", "heading", "list", "listitem", "main", "navigation", "none", "note", "paragraph", "presentation", "region", "section", "status", "table", "term"]);
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useAttachment.js
+// node_modules/@astryxdesign/core/dist/hooks/useAttachment.js
 function useAttachment(target, attach2, key) {
   useAttachedNodes([target], ([node]) => attach2(node), key);
 }
@@ -43625,14 +43625,14 @@ function useAttachedNodes(targets2, attach2, key) {
 }
 var import_react84;
 var init_useAttachment = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useAttachment.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useAttachment.js"() {
     "use client";
     import_react84 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/container.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/container.stylex.js
 function container({
   padding = "spacing4",
   paddingOuterX,
@@ -43655,7 +43655,7 @@ function container({
 }
 var baseStyles2, SP4, SP6, cardShorthand, cardInline, cardInlineStart, cardInlineEnd, cardBlockStart, cardBlockEnd, sectionThemeShorthand, sectionShorthand, sectionInline, sectionInlineStart, sectionInlineEnd, sectionBlockStart, sectionBlockEnd, dialogShorthand, dialogInline, dialogInlineStart, dialogInlineEnd, dialogBlockStart, dialogBlockEnd, bottomSheetShorthand, bottomSheetInline, bottomSheetInlineStart, bottomSheetInlineEnd, bottomSheetBlockStart, bottomSheetBlockEnd, bottomSheetBlockStartClear, drawerShorthand, drawerInline, drawerInlineStart, drawerInlineEnd, drawerBlockStart, drawerBlockEnd, cardDefaultPaddingStyles, sectionDefaultPaddingStyles, dialogDefaultPaddingStyles, bottomSheetDefaultPaddingStyles, drawerDefaultPaddingStyles, themeDefaultStyles, containerPaddingInlineStartStyles, containerPaddingInlineEndStyles, containerPaddingBlockStartStyles, containerPaddingBlockEndStyles, paddingOuterXStyles, paddingOuterYStyles, paddingInnerXStyles, paddingInnerYStyles, maxHeightStyles;
 var init_container_stylex = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layout/container.stylex.js"() {
+  "node_modules/@astryxdesign/core/dist/Layout/container.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_containerBlockBleed_stylex();
@@ -44389,7 +44389,7 @@ var init_container_stylex = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Section/Section.js
+// node_modules/@astryxdesign/core/dist/Section/Section.js
 function Section({
   variant = "section",
   width,
@@ -44472,7 +44472,7 @@ function Section({
 }
 var import_jsx_runtime33, variantStyles, nestedStyles, minHeightFillStyles, dividerStyles, dynamicStyles7;
 var init_Section = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Section/Section.js"() {
+  "node_modules/@astryxdesign/core/dist/Section/Section.js"() {
     init_stylex();
     init_tokens_stylex();
     init_tokens_stylex();
@@ -44568,7 +44568,7 @@ var init_Section = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/selectionLock.js
+// node_modules/@astryxdesign/core/dist/utils/selectionLock.js
 function locksSelectionFor(pointerType) {
   return pointerType !== "mouse";
 }
@@ -44948,7 +44948,7 @@ function styleOf(element) {
 }
 var SELECTION_LOCK, TEXT_ENTRY_TYPES, locks;
 var init_selectionLock = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/selectionLock.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/selectionLock.js"() {
     init_flatTree();
     init_inputStream();
     init_caretAt();
@@ -44961,10 +44961,10 @@ var init_selectionLock = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/types.js
+// node_modules/@astryxdesign/core/dist/gestures/types.js
 var DEFAULT_ENVIRONMENT;
 var init_types = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/types.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/types.js"() {
     init_nodeType();
     DEFAULT_ENVIRONMENT = {
       viewportSize() {
@@ -45006,7 +45006,7 @@ var init_types = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js
+// node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js
 function isTransitionAllowed(from, to) {
   return ALLOWED[from].includes(to);
 }
@@ -45018,7 +45018,7 @@ function isActive(state5) {
 }
 var ACTION_STATES, ALLOWED, ALL_NATIVE_TOUCH, MANIPULATION, nextRecognizerId, GestureRecognizer;
 var init_GestureRecognizer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js"() {
     init_types();
     ACTION_STATES = /* @__PURE__ */ new Set(["began", "changed", "ended", "cancelled"]);
     ALLOWED = {
@@ -45460,16 +45460,16 @@ var init_GestureRecognizer = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js
+// node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js
 function internals2(recognizer) {
   return recognizer;
 }
 var init_recognizerInternals = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/GestureArena.js
+// node_modules/@astryxdesign/core/dist/gestures/GestureArena.js
 function isFingerOrPen(pointerType) {
   return pointerType === "touch" || pointerType === "pen";
 }
@@ -45510,7 +45510,7 @@ function sharesTouches(a, b) {
 }
 var LATE_TIMER_MS, LATE_INPUT_MS, LATE_INPUT_WAIT_MS, browserClock, GestureArena;
 var init_GestureArena = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/GestureArena.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/GestureArena.js"() {
     init_GestureRecognizer();
     init_types();
     init_recognizerInternals();
@@ -46442,13 +46442,13 @@ var init_GestureArena = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js
+// node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js
 function isBunched(intervalMs) {
   return intervalMs <= BUNCHED_MS;
 }
 var MOMENTUM_GAP_MS, BUNCHED_MS, LIFT_RUN, LIFT_DECAY, FIT_PX, FIT_SHARE, MAX_STEPS, LATE_FIT_SHARE, RISE_PX, FRAME_MS, SLOWEST_FRAME_MS, FIRST_PACES, WheelSegmenter;
 var init_wheelSegmenter = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js"() {
     MOMENTUM_GAP_MS = 50;
     BUNCHED_MS = 1.5;
     LIFT_RUN = 4;
@@ -46678,7 +46678,7 @@ var init_wheelSegmenter = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/touchAction.js
+// node_modules/@astryxdesign/core/dist/gestures/touchAction.js
 function combinedNativeBehavior(recognizers) {
   let panX = true;
   let panY = true;
@@ -46774,13 +46774,13 @@ function intersectTouchAction(derived, caller) {
 }
 var ALL_PANS;
 var init_touchAction = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/touchAction.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/touchAction.js"() {
     init_recognizerInternals();
     ALL_PANS = ["pan-left", "pan-right", "pan-up", "pan-down", "pinch-zoom"];
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js
+// node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js
 function sheetOf(root) {
   let entry = sheets.get(root);
   if (entry == null) {
@@ -46864,7 +46864,7 @@ function unmarkTouchAction(element) {
 }
 var TOUCH_ACTION_ATTRIBUTE, RULE_LAYER, sheets, markedRoots;
 var init_touchActionRule = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js"() {
     TOUCH_ACTION_ATTRIBUTE = "data-astryx-touch-action";
     RULE_LAYER = "reset";
     sheets = /* @__PURE__ */ new WeakMap();
@@ -46872,7 +46872,7 @@ var init_touchActionRule = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/GestureHost.js
+// node_modules/@astryxdesign/core/dist/gestures/GestureHost.js
 function isCssWideKeyword(value) {
   return CSS_WIDE_KEYWORDS.has(value.trim().toLowerCase());
 }
@@ -47033,7 +47033,7 @@ function getGestureHost(doc) {
 }
 var STYLE_PROPERTIES, CSS_WIDE_KEYWORDS, PASSIVE_CAPTURE3, CLAIMED_LIFT_MS, CLAIMED_LIFT_LIMIT, WHEEL_END_MS, WHEEL_FOLLOW_END_V_MS, WHEEL_FOLLOW_END_MS, WHEEL_LINE_PX, WHEEL_PINCH_SPAN, GestureHost;
 var init_GestureHost = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/GestureHost.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/GestureHost.js"() {
     init_isRtlElement();
     init_presentation();
     init_gestures();
@@ -50029,7 +50029,7 @@ var init_GestureHost = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/geometry.js
+// node_modules/@astryxdesign/core/dist/gestures/geometry.js
 function centroid(touches, excluding) {
   let x = 0;
   let y = 0;
@@ -50057,22 +50057,22 @@ function travel(touch) {
   return Math.hypot(touch.x - touch.startX, touch.y - touch.startY);
 }
 var init_geometry = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/geometry.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/geometry.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/tapWobble.js
+// node_modules/@astryxdesign/core/dist/gestures/tapWobble.js
 var TAP_WOBBLE;
 var init_tapWobble = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/tapWobble.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/tapWobble.js"() {
     TAP_WOBBLE = 5;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js
+// node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js
 var ZERO3, DIRECTION_VECTORS, PanGestureRecognizer;
 var init_PanGestureRecognizer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js"() {
     init_gestures();
     init_geometry();
     init_GestureRecognizer();
@@ -50426,7 +50426,7 @@ var init_PanGestureRecognizer = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js
+// node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js
 function createPan(element, options) {
   const {
     axis,
@@ -50478,7 +50478,7 @@ function createPan(element, options) {
 }
 var ZERO4;
 var init_createPanGesture = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js"() {
     init_GestureHost();
     init_PanGestureRecognizer();
     ZERO4 = {
@@ -50488,7 +50488,7 @@ var init_createPanGesture = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js
+// node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js
 function rateForProjection(seconds) {
   const ms = seconds * 1e3;
   return ms / (1 + ms);
@@ -50572,12 +50572,12 @@ function resolveSnapPoint({
   };
 }
 var init_resolveSnapPoint = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js"() {
     init_projection();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js
+// node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js
 function playCompositorSettle({
   curve,
   parts,
@@ -50684,14 +50684,14 @@ function playCompositorSettle({
 }
 var SAMPLE_HZ, MAX_MS;
 var init_compositorSettle = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js"() {
+  "node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js"() {
     init_animator();
     SAMPLE_HZ = 120;
     MAX_MS = 3e3;
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js
+// node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js
 function requestFrame2(callback) {
   if (typeof requestAnimationFrame === "function") {
     requestAnimationFrame(() => callback());
@@ -51095,7 +51095,7 @@ function createSnapDrag(element, options) {
 }
 var now2, DEFAULT_FLICK_THRESHOLD;
 var init_createDragToSnapPoints = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js"() {
+  "node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js"() {
     "use client";
     init_createPanGesture();
     init_animator();
@@ -51110,7 +51110,7 @@ var init_createDragToSnapPoints = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js
+// node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js
 function centerOf(points) {
   let x = 0;
   let y = 0;
@@ -51130,7 +51130,7 @@ function centerOf(points) {
 }
 var TAP, TapGestureRecognizer;
 var init_TapGestureRecognizer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js"() {
     init_gestures();
     init_geometry();
     init_GestureRecognizer();
@@ -51248,7 +51248,7 @@ var init_TapGestureRecognizer = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/gestureSync.js
+// node_modules/@astryxdesign/core/dist/gestures/gestureSync.js
 function syncingGestures(body) {
   sync.syncingDepth += 1;
   try {
@@ -51272,7 +51272,7 @@ function useIsUnmountedRef() {
 }
 var import_react104, sync;
 var init_gestureSync = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/gestureSync.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/gestureSync.js"() {
     "use client";
     import_react104 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
@@ -51283,7 +51283,7 @@ var init_gestureSync = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js
+// node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js
 function deferringResolution(recognizer, body) {
   const {
     arena
@@ -51337,7 +51337,7 @@ function useGestureRecognizer(ref, create2, onGesture, options = {}) {
 }
 var import_react105;
 var init_useGestureRecognizer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js"() {
+  "node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js"() {
     "use client";
     import_react105 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
@@ -51348,7 +51348,7 @@ var init_useGestureRecognizer = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.js
+// node_modules/@astryxdesign/core/dist/motion/reducedMotion.js
 function reducedMotionFade(element, options = {}) {
   if (!reducesMotion(element)) {
     return null;
@@ -51370,7 +51370,7 @@ function reducedMotionFade(element, options = {}) {
   };
 }
 var init_reducedMotion = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/reducedMotion.js"() {
     init_animator();
     init_resolveMotion();
     init_reducedMotion_stylex();
@@ -51378,10 +51378,10 @@ var init_reducedMotion = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js
 var swipeActions;
 var init_swipeActions = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js"() {
     swipeActions = {
       /**
        * Sideways travel at which the row claims the touch from the browser, NOT a
@@ -51505,7 +51505,7 @@ var init_swipeActions = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js
+// node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js
 function resolveRelease({
   travel: travel2,
   velocity,
@@ -52237,7 +52237,7 @@ function useSwipeAction({
 }
 var import_react106, SWIPE_TRAVEL_PROPERTY, SWIPE_CONFIRM_PROPERTY, SWIPE_PIN_PROPERTY, SWIPE_SIGN_PROPERTY, SWIPE_OPEN_PROPERTY, SWIPE_SLIDE_PROPERTY, FINGER_SWIPE_START, LEAD_REST, IDLE_STATE, AT_REST_PX;
 var init_useSwipeAction = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js"() {
+  "node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js"() {
     "use client";
     import_react106 = __toESM(require_react19(), 1);
     init_createDragToSnapPoints();
@@ -52273,7 +52273,7 @@ var init_useSwipeAction = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js
+// node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js
 var SwipeActionsLayer_exports = {};
 __export(SwipeActionsLayer_exports, {
   default: () => SwipeActionsLayer
@@ -52409,7 +52409,7 @@ function SwipeActionsLayer({
 }
 var import_react107, import_jsx_runtime43, SWIPE_TRAVEL, SWIPE_PIN, SWIPE_SIGN, SWIPE_OPEN, SWIPE_ENTRIES_X, styles32, swipeVariantStyles, swipeTrackFillStyles;
 var init_SwipeActionsLayer = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js"() {
+  "node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js"() {
     "use client";
     import_react107 = __toESM(require_react19(), 1);
     init_stylex();
@@ -52555,7 +52555,7 @@ var init_SwipeActionsLayer = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js
+// node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js
 function scrollingAncestor(element, bound) {
   const view2 = element.ownerDocument.defaultView;
   if (view2 == null) {
@@ -52577,12 +52577,12 @@ function nearestScroller(element) {
   return scroller == null || scroller === doc.body || scroller === doc.documentElement ? doc.scrollingElement ?? doc.documentElement : scroller;
 }
 var init_scrollingAncestor = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js"() {
+  "node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js"() {
     init_scrollView();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/keyboard/revealBand.js
+// node_modules/@astryxdesign/core/dist/keyboard/revealBand.js
 function distanceIntoBand(top, bottom, safeTop, safeBottom) {
   if (safeBottom <= safeTop) {
     return 0;
@@ -52596,11 +52596,11 @@ function distanceIntoBand(top, bottom, safeTop, safeBottom) {
   return 0;
 }
 var init_revealBand = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/keyboard/revealBand.js"() {
+  "node_modules/@astryxdesign/core/dist/keyboard/revealBand.js"() {
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js
+// node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js
 function rideKeyboard(animator, to, transition, {
   entrance = false
 } = {}) {
@@ -52636,12 +52636,12 @@ function rideKeyboard(animator, to, transition, {
   return animator.play(curves, options);
 }
 var init_rideKeyboard = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js"() {
+  "node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js"() {
     init_bezier();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js
+// node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js
 function registerKeyboardTarget(element) {
   targets.add(element);
   return () => {
@@ -53437,7 +53437,7 @@ function awaitFoldedReveal(win, scroller, from, at) {
 }
 var FIELD_OFFSET, FIELD_CLEARANCE_AT_REPORT, targets, riddenAnimators, POSITION_PROPERTIES, KEYFRAME_FIELDS, currentRides, addedScrolls, stopsOf2, foldWaitsOf, claimants, FOLD_WAIT_MS;
 var init_keyboardTarget = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js"() {
+  "node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js"() {
     init_animator();
     init_reducedMotion();
     init_coarsePointer();
@@ -53465,7 +53465,7 @@ var init_keyboardTarget = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js
+// node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js
 function getObstructionTop() {
   return layoutViewportHeight(window) - getKeyboardHeight(window);
 }
@@ -54037,7 +54037,7 @@ function useMobileKeyboard(targetRef, {
 }
 var import_react113, import_react_dom4, reveals;
 var init_useMobileKeyboard = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js"() {
+  "node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js"() {
     "use client";
     import_react113 = __toESM(require_react19(), 1);
     import_react_dom4 = __toESM(require_react_dom19(), 1);
@@ -54065,7 +54065,7 @@ var init_useMobileKeyboard = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js
+// node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js
 function useSettledOpen(requested, current2, none) {
   const isHydrating = useIsHydrating();
   const [settled, setSettled] = (0, import_react117.useState)(() => isHydrating ? requested : none);
@@ -54077,14 +54077,14 @@ function useSettledOpen(requested, current2, none) {
 }
 var import_react117;
 var init_useSettledOpen = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js"() {
     "use client";
     import_react117 = __toESM(require_react19(), 1);
     init_useIsHydrating();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js
+// node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js
 function isPopoverShowing(element) {
   try {
     return element.matches(":popover-open");
@@ -54135,14 +54135,14 @@ function useBackdropPress(onBackdropPress, isEnabled) {
 }
 var import_react118;
 var init_useBackdropPress = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js"() {
+  "node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js"() {
     "use client";
     import_react118 = __toESM(require_react19(), 1);
     init_outsidePress();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js
+// node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js
 function publishScrollGeometry(viewport, hasContentInvalidation = false, hasLayoutInvalidation = false) {
   for (const listener of listeners.get(viewport) ?? []) {
     listener(hasContentInvalidation || hasLayoutInvalidation, hasLayoutInvalidation);
@@ -54150,12 +54150,12 @@ function publishScrollGeometry(viewport, hasContentInvalidation = false, hasLayo
 }
 var listeners;
 var init_scrollGeometrySubscriptions = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js"() {
     listeners = /* @__PURE__ */ new WeakMap();
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js
+// node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js
 function inlineDeclaration(cssText, property) {
   if (cssText == null || !cssText.includes(property)) {
     return null;
@@ -54546,7 +54546,7 @@ function useScrollableArea({
 }
 var import_react146, INACTIVE_AXIS_STATE2, INITIAL_STATE, INITIAL_OVERFLOW, INITIAL_MAPPING, LOGICAL_AXES, styles55, ANCESTOR_STYLE_PROPERTIES;
 var init_useScrollableArea = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js"() {
+  "node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js"() {
     "use client";
     import_react146 = __toESM(require_react19(), 1);
     init_stylex();
@@ -54592,7 +54592,7 @@ var init_useScrollableArea = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js
 function parseSnapPoint(point, viewportPx) {
   if (typeof point === "number") {
     return Number.isFinite(point) && point > 0 && point <= 1 ? point * viewportPx : null;
@@ -54673,7 +54673,7 @@ function resolveSettleOffset(value, offsets, dir, baseOffset) {
 }
 var DETENT_DEDUP_PX, PEEK_MAX_HEIGHT_RATIO, SNAP_POINT_PATTERN, MIN_PEEK_SCRIM_OPACITY;
 var init_snapOffsets = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js"() {
     DETENT_DEDUP_PX = 48;
     PEEK_MAX_HEIGHT_RATIO = 0.25;
     SNAP_POINT_PATTERN = /^(\d+(?:\.\d+)?|\.\d+)(px|%)$/i;
@@ -54681,10 +54681,10 @@ var init_snapOffsets = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js
 var sheet;
 var init_sheet = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js"() {
+  "node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js"() {
     sheet = {
       release: {
         /**
@@ -54745,7 +54745,7 @@ var init_sheet = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js
 function isSyntheticTouch(event) {
   return event.syntheticTouch === true;
 }
@@ -55745,7 +55745,7 @@ function useSheetGestures({
 }
 var import_react147, DECELERATION_RATE, PROJECTION_FACTOR, PROJECTION_MIN_TRAVEL, DISMISS_OVERSHOOT_RATIO, MAGNET_RANGE, OVERSCROLL_RESISTANCE, OVERSCROLL_MAX, CONTENT_END_HANDOFF_SLOP, DRAG_PROMOTION_SLOP;
 var init_useSheetGestures = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js"() {
     "use client";
     import_react147 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -55770,7 +55770,7 @@ var init_useSheetGestures = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js
 function sheetReserve(viewportHeight2) {
   return Math.max(MIN_RESERVE, Math.ceil(viewportHeight2 * RESERVE_VIEWPORT_SHARE));
 }
@@ -56355,7 +56355,7 @@ function BottomSheetPanel({
 }
 var import_react148, import_jsx_runtime74, HEIGHT_BUDGETS, MIN_RESERVE, RESERVE_VIEWPORT_SHARE, MOBILE_KEYBOARD_BOTTOM_CLEARANCE, MAX_SCRIM_FADE_ADOPT_FRAMES, TRANSITION_BACKSTOP_BUFFER_MS, HANDLE_BAR_HEIGHT, BLOCK_SIZE_PROPERTIES, viewportHeight, viewportHeightListeners, stopViewportResize, pastGrabBarStyles, _temp12, styles56;
 var init_BottomSheetPanel = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js"() {
     "use client";
     import_react148 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -56562,7 +56562,7 @@ var init_BottomSheetPanel = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js
 function BottomSheetEdgeTint() {
   return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", {
     ...{
@@ -56574,7 +56574,7 @@ function BottomSheetEdgeTint() {
 }
 var import_jsx_runtime75;
 var init_BottomSheetEdgeTint = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js"() {
     "use client";
     init_tokens_stylex();
     init_tokens_stylex();
@@ -56582,10 +56582,10 @@ var init_BottomSheetEdgeTint = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js
 var BottomSheetHostContext, OPEN_BOTTOM_SHEET_HOST, CLOSED_BOTTOM_SHEET_HOST;
 var init_BottomSheetHostContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js"() {
     "use client";
     init_sharedContext();
     BottomSheetHostContext = createSharedContext("BottomSheetHostContext", 1, null);
@@ -56599,7 +56599,7 @@ var init_BottomSheetHostContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js
 function createStackState() {
   return {
     shape: STACK_STATE_SHAPE,
@@ -57606,7 +57606,7 @@ function focusSheetPanel(panel, reason, isModal) {
 }
 var BOTTOM_SHEET_STACK_DEFAULT_VIEW, ALIGNMENT_THRESHOLD_PX, STACK_PROTOCOL_VERSION, STACK_STATE_KEY, STACK_STATE_SHAPE, state3, PRESS_ACTOR_WINDOW_MS, showFocusesContainer;
 var init_bottomSheetStack = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js"() {
     "use client";
     init_modalOutlet();
     init_focusReturn();
@@ -57635,10 +57635,10 @@ var init_bottomSheetStack = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js
 var BottomSheetSwitcherContext;
 var init_BottomSheetSwitcherContext = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js"() {
     "use client";
     init_sharedContext();
     BottomSheetSwitcherContext = createSharedContext("BottomSheetSwitcherContext", 1, null);
@@ -57646,10 +57646,10 @@ var init_BottomSheetSwitcherContext = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js
 var BottomSheetEscapeContext;
 var init_bottomSheetEscape = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js"() {
     "use client";
     init_sharedContext();
     BottomSheetEscapeContext = createSharedContext("BottomSheetEscapeContext", 1, true);
@@ -57657,7 +57657,7 @@ var init_bottomSheetEscape = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js
+// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js
 function stackPositionerStyles(view2) {
   return [view2.isStacked && styles57.positionerStackMotion, view2.depth === 1 && styles57.positionerReceded1, view2.depth >= 2 && styles57.positionerReceded2];
 }
@@ -58376,7 +58376,7 @@ function BottomSheet(props2) {
 }
 var import_react149, import_jsx_runtime76, styles57;
 var init_BottomSheet = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js"() {
+  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js"() {
     "use client";
     import_react149 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -58511,7 +58511,7 @@ var init_BottomSheet = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js
+// node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js
 var SelectorBottomSheetFrame_exports = {};
 __export(SelectorBottomSheetFrame_exports, {
   SelectorBottomSheetFrame: () => SelectorBottomSheetFrame
@@ -58570,7 +58570,7 @@ function SelectorBottomSheetFrame({
 }
 var import_react150, import_jsx_runtime77, styles58;
 var init_SelectorBottomSheetFrame = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js"() {
+  "node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js"() {
     "use client";
     import_react150 = __toESM(require_react19(), 1);
     init_BottomSheet();
@@ -58590,7 +58590,7 @@ var init_SelectorBottomSheetFrame = __esm({
   }
 });
 
-// ../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js
+// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js
 var ProgressBarMarkTooltip_exports = {};
 __export(ProgressBarMarkTooltip_exports, {
   default: () => ProgressBarMarkTooltip
@@ -58608,7 +58608,7 @@ function ProgressBarMarkTooltip({
 }
 var import_jsx_runtime81;
 var init_ProgressBarMarkTooltip = __esm({
-  "../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js"() {
+  "node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js"() {
     "use client";
     init_Tooltip();
     import_jsx_runtime81 = __toESM(require_jsx_runtime(), 1);
@@ -58627,7 +58627,7 @@ var HostReact3 = __toESM(require("react"), 1);
 var React192 = __toESM(require_react19(), 1);
 var import_client = __toESM(require_client(), 1);
 
-// ../../../node_modules/@astryxdesign/core/src/reset.css
+// node_modules/@astryxdesign/core/src/reset.css
 var reset_default = `/* Copyright (c) Meta Platforms, Inc. and affiliates. */
 
 /**
@@ -59040,7 +59040,7 @@ var reset_default = `/* Copyright (c) Meta Platforms, Inc. and affiliates. */
 }
 `;
 
-// ../../../node_modules/@astryxdesign/core/dist/astryx.css
+// node_modules/@astryxdesign/core/dist/astryx.css
 var astryx_default = `/* Astryx Pre-compiled StyleX CSS \u2014 all components */
 /* Auto-generated. Do not edit manually. */
 
@@ -62202,14 +62202,14 @@ var astryx_default = `/* Astryx Pre-compiled StyleX CSS \u2014 all components */
 }
 `;
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/Theme.js
+// node_modules/@astryxdesign/core/dist/theme/Theme.js
 var import_react7 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/mergeComponents.js
+// node_modules/@astryxdesign/core/dist/theme/mergeComponents.js
 var COLOR_MODE_KEYS = ["@light", "@dark"];
 function readEntries(value, read) {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
@@ -62285,7 +62285,7 @@ function deepMergeComponents(inheritedMap, ownMap) {
   return result;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/expandTypeScale.js
+// node_modules/@astryxdesign/core/dist/theme/expandTypeScale.js
 var STEP_TO_SIZE_TOKEN = {
   [-5]: "--font-size-4xs",
   [-4]: "--font-size-3xs",
@@ -62431,7 +62431,7 @@ function generateTypeScaleComponents(_config) {
   return components;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/expandMotionScale.js
+// node_modules/@astryxdesign/core/dist/theme/expandMotionScale.js
 function roundMs(ms) {
   return Math.round(ms / 5) * 5;
 }
@@ -62463,7 +62463,7 @@ function expandMotionScale(config) {
   return tokens;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/motionKnobs.js
+// node_modules/@astryxdesign/core/dist/theme/motionKnobs.js
 var TEMPO_RANGE = {
   min: 0.75,
   max: 1.5
@@ -62481,7 +62481,7 @@ function resolveKnobs(config) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/themeMotion.js
+// node_modules/@astryxdesign/core/dist/theme/themeMotion.js
 init_tokens_stylex();
 var CHARACTER_EASE = {
   crisp: "cubic-bezier(0, 0, 0.2, 1)",
@@ -62540,7 +62540,7 @@ function expandThemeMotion(config) {
   return tokens;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/expandRadiusScale.js
+// node_modules/@astryxdesign/core/dist/theme/expandRadiusScale.js
 function expandRadiusScale(config) {
   const {
     base,
@@ -62556,10 +62556,10 @@ function expandRadiusScale(config) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
+// node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/contrast.js
+// node_modules/@astryxdesign/core/dist/theme/contrast.js
 init_color();
 function relativeLuminance(color) {
   const channel2 = (c) => {
@@ -62603,7 +62603,7 @@ function contrastRatio(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/hct.js
+// node_modules/@astryxdesign/core/dist/theme/hct.js
 init_color();
 function srgbToLinear(c) {
   const s = c / 255;
@@ -62744,7 +62744,7 @@ function hexWithAlpha(hex, alpha) {
   return hex + alphaHex;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/expandColorScale.js
+// node_modules/@astryxdesign/core/dist/theme/expandColorScale.js
 var NEUTRAL_CHROMA = {
   warm: 7,
   cool: 5,
@@ -62860,7 +62860,7 @@ function expandColorScale(config) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
+// node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
 function resolveTokenValue(value, {
   strict = false
 } = {}) {
@@ -63040,7 +63040,7 @@ function resolveThemeValues(input, seed, {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/localTokens.js
+// node_modules/@astryxdesign/core/dist/theme/localTokens.js
 var CSS_NAME_CHARACTER = String.raw`(?:[-_a-zA-Z0-9]|\P{ASCII}|\\(?:[0-9a-fA-F]{1,6}[ \t\r\n\f]?|[^\r\n\f]))`;
 var CSS_CUSTOM_PROPERTY_NAME_PATTERN = new RegExp(`^--${CSS_NAME_CHARACTER}*$`, "u");
 var CSS_VAR_PATTERN = new RegExp(`var\\(\\s*(--${CSS_NAME_CHARACTER}*)(?=\\s*(?:,|\\)))`, "giu");
@@ -63187,7 +63187,7 @@ function resolveAdaptationLocalTokens(themeName, ruleIndex, declarations, rootLo
   return Object.keys(resolved).length > 0 ? resolved : void 0;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/themeAdaptations.js
+// node_modules/@astryxdesign/core/dist/theme/themeAdaptations.js
 init_breakpoints();
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -63686,15 +63686,15 @@ function resolveThemeAdaptationRules(themeName, adaptations, axes, rootTokens, r
   return resolvedRules;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/defineTheme.js
+// node_modules/@astryxdesign/core/dist/theme/defineTheme.js
 function isDefinedTheme(theme) {
   return typeof theme === "object" && theme !== null && "name" in theme && "tokens" in theme && !("styles" in theme);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/Theme.js
+// node_modules/@astryxdesign/core/dist/theme/Theme.js
 init_themeColors();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/parseStyleKey.js
+// node_modules/@astryxdesign/core/dist/utils/parseStyleKey.js
 init_themeProps();
 function escapeAttributeValue(value) {
   let escaped = "";
@@ -63720,7 +63720,7 @@ function parseStyleKey(key) {
   }).join("");
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/derivedVarRegistry.js
+// node_modules/@astryxdesign/core/dist/theme/derivedVarRegistry.js
 var PHYSICAL_RADIUS_CORNERS = ["top-left", "top-right", "bottom-right", "bottom-left"];
 var LOGICAL_RADIUS_CORNERS = ["start-start", "start-end", "end-start", "end-end"];
 var CONTAINER_RADIUS_VAR = "--_container-radius";
@@ -63874,13 +63874,13 @@ function getDerivedVars(component, property) {
   return entries.filter((e) => e.property === property);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
+// node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
 init_statusRoleDerivation();
 init_naming();
 init_declarationBoundary();
 init_statusRoleDefaults();
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/uikitTypography.js
+// node_modules/@astryxdesign/core/dist/theme/uikitTypography.js
 var typography = {
   /**
    * Large Title, in points per content size category (xSmall … AX5).
@@ -63973,13 +63973,13 @@ var typography = {
   caption2: [11, 11, 11, 11, 13, 15, 17, 20, 24, 29, 34, 40]
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/textSizeProbe.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/textSizeProbe.stylex.js
 var TEXT_SIZE_PROBE = "data-astryx-text-size-probe";
 function markTextSizeProbe(element) {
   element.setAttribute(TEXT_SIZE_PROBE, "");
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/dynamicType.js
+// node_modules/@astryxdesign/core/dist/theme/dynamicType.js
 init_sharedResizeObserver();
 init_tokens_stylex();
 var LARGE = 3;
@@ -64157,15 +64157,15 @@ function startPreferredTextScale(doc, view2) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
+// node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
 init_tokenReferences();
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/press.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/press.js
 var PRESS_ON = '[data-astryx-press="on"]';
 var PRESSABLE = "[data-astryx-pressable]";
 var PRESS_BELIEVED_SELECTOR = `:is(${PRESS_ON}, ${PRESS_ON} :where(:not(${PRESSABLE}, ${PRESS_ON} ${PRESSABLE} *)), :where(:not(${PRESSABLE})):has(${PRESS_ON}))`;
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/scheme.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/scheme.js
 var ROOT_SCHEME = "data-astryx-scheme";
 function setRootScheme(root, scheme) {
   if (scheme === null) {
@@ -64179,13 +64179,13 @@ function rootSchemeIs(scheme) {
 }
 var ROOT_SCHEME_UNNAMED = `html:not([${ROOT_SCHEME}])`;
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/mediaDarkPage.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/mediaDarkPage.js
 var MEDIA_DARK_PAGE = "data-astryx-media-dark-page";
 function mediaDarkPageIs(side) {
   return `[${MEDIA_DARK_PAGE}="${side}"]`;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/mediaSide.js
+// node_modules/@astryxdesign/core/dist/hooks/mediaSide.js
 function pickInvertedSide(background, ambient, onDark, onLight) {
   if (onDark === null || onLight === null) {
     return null;
@@ -64201,7 +64201,7 @@ function pickInvertedSide(background, ambient, onDark, onLight) {
   return dark >= light ? "dark" : "light";
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/invertedSurfaceSide.js
+// node_modules/@astryxdesign/core/dist/theme/invertedSurfaceSide.js
 init_color();
 var INVERTED_SURFACE_TOKENS = ["--color-background-inverted", "--color-background-error-inverted"];
 function invertedSideIn(resolved, token) {
@@ -64224,7 +64224,7 @@ function darkPageSides(resolved) {
   return sides;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
+// node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
 function themeScopeStart(name2) {
   return `[data-${dataAttrNamespace}-theme="${name2}"]`;
 }
@@ -65815,7 +65815,7 @@ ${onMediaCss}` : onMediaCss;
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/Theme.js
+// node_modules/@astryxdesign/core/dist/theme/Theme.js
 init_themeRegistry();
 init_naming();
 init_useTheme();
@@ -66097,16 +66097,16 @@ function Theme({
 }
 Theme.displayName = "Theme";
 
-// ../../../node_modules/@astryxdesign/core/dist/theme/index.js
+// node_modules/@astryxdesign/core/dist/theme/index.js
 init_tokens_stylex();
 
-// ../../../node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+// node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 var import_react10 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+// node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
 var toKebabCase2 = (value) => (value.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? []).join("-").toLowerCase();
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
+// node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
 function toLucideIconData(iconName, iconNode, aliases = []) {
   if (iconNode == null) {
     throw new Error("[lucide]: iconNode is required when icon name is used");
@@ -66119,7 +66119,7 @@ function toLucideIconData(iconName, iconNode, aliases = []) {
   };
 }
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+// node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
 var toCamelCase = (string) => {
   let out = "";
   let upperNext = false;
@@ -66138,16 +66138,16 @@ var toCamelCase = (string) => {
   return out;
 };
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+// node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
 var toPascalCase = (string) => {
   const camelCase = toCamelCase(string);
   return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
 };
 
-// ../../../node_modules/lucide-react/dist/esm/Icon.mjs
+// node_modules/lucide-react/dist/esm/Icon.mjs
 var import_react9 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+// node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
 var mergeClasses = (...classes) => {
   const tokens = /* @__PURE__ */ new Set();
   for (const cls of classes) {
@@ -66159,7 +66159,7 @@ var mergeClasses = (...classes) => {
   return [...tokens].join(" ");
 };
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
+// node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
 var defaultAttributes = {
   xmlns: "http://www.w3.org/2000/svg",
   width: 24,
@@ -66172,7 +66172,7 @@ var defaultAttributes = {
   "stroke-linejoin": "round"
 };
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
+// node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
 function isDefined(value) {
   return value !== null && value !== void 0;
 }
@@ -66229,7 +66229,7 @@ function buildLucideIconNode(icon, params = {}) {
   ];
 }
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
+// node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
 function buildLucideIconForReact(icon, params = {}) {
   return buildLucideIconNode(icon, {
     ...params,
@@ -66244,7 +66244,7 @@ function buildLucideIconForReact(icon, params = {}) {
   });
 }
 
-// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+// node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
 var hasA11yProp = (props2) => {
   if (props2 == null || typeof props2 !== "object") {
     return false;
@@ -66257,12 +66257,12 @@ var hasA11yProp = (props2) => {
   return false;
 };
 
-// ../../../node_modules/lucide-react/dist/esm/context.mjs
+// node_modules/lucide-react/dist/esm/context.mjs
 var import_react8 = __toESM(require_react19(), 1);
 var LucideContext = (0, import_react8.createContext)({});
 var useLucideContext = () => (0, import_react8.useContext)(LucideContext);
 
-// ../../../node_modules/lucide-react/dist/esm/Icon.mjs
+// node_modules/lucide-react/dist/esm/Icon.mjs
 var Icon = (0, import_react9.forwardRef)(
   ({
     color,
@@ -66316,7 +66316,7 @@ var Icon = (0, import_react9.forwardRef)(
   }
 );
 
-// ../../../node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+// node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
   const Component2 = (0, import_react10.forwardRef)(
@@ -66333,7 +66333,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   return Component2;
 }
 
-// ../../../node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
+// node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
 var __iconData = {
   name: "arrow-down",
   size: 24,
@@ -66345,7 +66345,7 @@ var __iconData = {
 __iconData.node;
 var ArrowDown = createLucideIcon(__iconData);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/arrow-up-down.mjs
+// node_modules/lucide-react/dist/esm/icons/arrow-up-down.mjs
 var __iconData2 = {
   name: "arrow-up-down",
   size: 24,
@@ -66359,7 +66359,7 @@ var __iconData2 = {
 __iconData2.node;
 var ArrowUpDown = createLucideIcon(__iconData2);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
+// node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
 var __iconData3 = {
   name: "arrow-up",
   size: 24,
@@ -66371,7 +66371,7 @@ var __iconData3 = {
 __iconData3.node;
 var ArrowUp = createLucideIcon(__iconData3);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/calendar.mjs
+// node_modules/lucide-react/dist/esm/icons/calendar.mjs
 var __iconData4 = {
   name: "calendar",
   size: 24,
@@ -66385,7 +66385,7 @@ var __iconData4 = {
 __iconData4.node;
 var Calendar = createLucideIcon(__iconData4);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/check-check.mjs
+// node_modules/lucide-react/dist/esm/icons/check-check.mjs
 var __iconData5 = {
   name: "check-check",
   size: 24,
@@ -66397,7 +66397,7 @@ var __iconData5 = {
 __iconData5.node;
 var CheckCheck = createLucideIcon(__iconData5);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/check.mjs
+// node_modules/lucide-react/dist/esm/icons/check.mjs
 var __iconData6 = {
   name: "check",
   size: 24,
@@ -66406,7 +66406,7 @@ var __iconData6 = {
 __iconData6.node;
 var Check = createLucideIcon(__iconData6);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
+// node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
 var __iconData7 = {
   name: "chevron-down",
   size: 24,
@@ -66415,7 +66415,7 @@ var __iconData7 = {
 __iconData7.node;
 var ChevronDown = createLucideIcon(__iconData7);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
+// node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var __iconData8 = {
   name: "chevron-left",
   size: 24,
@@ -66424,7 +66424,7 @@ var __iconData8 = {
 __iconData8.node;
 var ChevronLeft = createLucideIcon(__iconData8);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
+// node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 var __iconData9 = {
   name: "chevron-right",
   size: 24,
@@ -66433,7 +66433,7 @@ var __iconData9 = {
 __iconData9.node;
 var ChevronRight = createLucideIcon(__iconData9);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/chevrons-left.mjs
+// node_modules/lucide-react/dist/esm/icons/chevrons-left.mjs
 var __iconData10 = {
   name: "chevrons-left",
   size: 24,
@@ -66445,7 +66445,7 @@ var __iconData10 = {
 __iconData10.node;
 var ChevronsLeft = createLucideIcon(__iconData10);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/chevrons-right.mjs
+// node_modules/lucide-react/dist/esm/icons/chevrons-right.mjs
 var __iconData11 = {
   name: "chevrons-right",
   size: 24,
@@ -66457,7 +66457,7 @@ var __iconData11 = {
 __iconData11.node;
 var ChevronsRight = createLucideIcon(__iconData11);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
+// node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
 var __iconData12 = {
   name: "circle-check-big",
   size: 24,
@@ -66470,7 +66470,7 @@ var __iconData12 = {
 __iconData12.node;
 var CircleCheckBig = createLucideIcon(__iconData12);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/circle-x.mjs
+// node_modules/lucide-react/dist/esm/icons/circle-x.mjs
 var __iconData13 = {
   name: "circle-x",
   size: 24,
@@ -66484,7 +66484,7 @@ var __iconData13 = {
 __iconData13.node;
 var CircleX = createLucideIcon(__iconData13);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/clock.mjs
+// node_modules/lucide-react/dist/esm/icons/clock.mjs
 var __iconData14 = {
   name: "clock",
   size: 24,
@@ -66496,7 +66496,7 @@ var __iconData14 = {
 __iconData14.node;
 var Clock = createLucideIcon(__iconData14);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/columns-2.mjs
+// node_modules/lucide-react/dist/esm/icons/columns-2.mjs
 var __iconData15 = {
   name: "columns-2",
   size: 24,
@@ -66509,7 +66509,7 @@ var __iconData15 = {
 __iconData15.node;
 var Columns2 = createLucideIcon(__iconData15);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/copy.mjs
+// node_modules/lucide-react/dist/esm/icons/copy.mjs
 var __iconData16 = {
   name: "copy",
   size: 24,
@@ -66521,7 +66521,7 @@ var __iconData16 = {
 __iconData16.node;
 var Copy = createLucideIcon(__iconData16);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+// node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
 var __iconData17 = {
   name: "ellipsis",
   size: 24,
@@ -66535,7 +66535,7 @@ var __iconData17 = {
 __iconData17.node;
 var Ellipsis = createLucideIcon(__iconData17);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/external-link.mjs
+// node_modules/lucide-react/dist/esm/icons/external-link.mjs
 var __iconData18 = {
   name: "external-link",
   size: 24,
@@ -66548,7 +66548,7 @@ var __iconData18 = {
 __iconData18.node;
 var ExternalLink = createLucideIcon(__iconData18);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/eye-off.mjs
+// node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var __iconData19 = {
   name: "eye-off",
   size: 24,
@@ -66574,7 +66574,7 @@ var __iconData19 = {
 __iconData19.node;
 var EyeOff = createLucideIcon(__iconData19);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/funnel.mjs
+// node_modules/lucide-react/dist/esm/icons/funnel.mjs
 var __iconData20 = {
   name: "funnel",
   size: 24,
@@ -66592,7 +66592,7 @@ var __iconData20 = {
 __iconData20.node;
 var Funnel = createLucideIcon(__iconData20);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
+// node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
 var __iconData21 = {
   name: "grip-vertical",
   size: 24,
@@ -66608,7 +66608,7 @@ var __iconData21 = {
 __iconData21.node;
 var GripVertical = createLucideIcon(__iconData21);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/info.mjs
+// node_modules/lucide-react/dist/esm/icons/info.mjs
 var __iconData22 = {
   name: "info",
   size: 24,
@@ -66621,7 +66621,7 @@ var __iconData22 = {
 __iconData22.node;
 var Info = createLucideIcon(__iconData22);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/menu.mjs
+// node_modules/lucide-react/dist/esm/icons/menu.mjs
 var __iconData23 = {
   name: "menu",
   size: 24,
@@ -66634,7 +66634,7 @@ var __iconData23 = {
 __iconData23.node;
 var Menu = createLucideIcon(__iconData23);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/mic.mjs
+// node_modules/lucide-react/dist/esm/icons/mic.mjs
 var __iconData24 = {
   name: "mic",
   size: 24,
@@ -66647,7 +66647,7 @@ var __iconData24 = {
 __iconData24.node;
 var Mic = createLucideIcon(__iconData24);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/search.mjs
+// node_modules/lucide-react/dist/esm/icons/search.mjs
 var __iconData25 = {
   name: "search",
   size: 24,
@@ -66659,7 +66659,7 @@ var __iconData25 = {
 __iconData25.node;
 var Search = createLucideIcon(__iconData25);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/square.mjs
+// node_modules/lucide-react/dist/esm/icons/square.mjs
 var __iconData26 = {
   name: "square",
   size: 24,
@@ -66668,7 +66668,7 @@ var __iconData26 = {
 __iconData26.node;
 var Square = createLucideIcon(__iconData26);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
+// node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
 var __iconData27 = {
   name: "triangle-exclamation-point",
   size: 24,
@@ -66688,7 +66688,7 @@ var __iconData27 = {
 __iconData27.node;
 var TriangleExclamationPoint = createLucideIcon(__iconData27);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/upload.mjs
+// node_modules/lucide-react/dist/esm/icons/upload.mjs
 var __iconData28 = {
   name: "upload",
   size: 24,
@@ -66701,7 +66701,7 @@ var __iconData28 = {
 __iconData28.node;
 var Upload = createLucideIcon(__iconData28);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/wrench.mjs
+// node_modules/lucide-react/dist/esm/icons/wrench.mjs
 var __iconData29 = {
   name: "wrench",
   size: 24,
@@ -66718,7 +66718,7 @@ var __iconData29 = {
 __iconData29.node;
 var Wrench = createLucideIcon(__iconData29);
 
-// ../../../node_modules/lucide-react/dist/esm/icons/x.mjs
+// node_modules/lucide-react/dist/esm/icons/x.mjs
 var __iconData30 = {
   name: "x",
   size: 24,
@@ -66730,7 +66730,7 @@ var __iconData30 = {
 __iconData30.node;
 var X = createLucideIcon(__iconData30);
 
-// ../../../node_modules/@astryxdesign/theme-neutral/dist/icons.mjs
+// node_modules/@astryxdesign/theme-neutral/dist/icons.mjs
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 var iconProps = {
   size: "1em",
@@ -66769,7 +66769,7 @@ var neutralIconRegistry = {
   drag: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(GripVertical, { ...iconProps })
 };
 
-// ../../../node_modules/@astryxdesign/theme-neutral/dist/neutral.js
+// node_modules/@astryxdesign/theme-neutral/dist/neutral.js
 var neutralTheme = {
   name: "neutral",
   __built: true,
@@ -68067,1634 +68067,1634 @@ var cuckoo_default = '/*\r\n * @generated by `astryx theme build` \u2014 do not 
 var cuckooFontCss = "@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAACyoABAAAAAAX3AAACxHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoEsG5wiHIVcBmA/U1RBVEQAhQQRCAr3eN5HC4QSAAE2AiQDiCAEIAWFBgeITgwHG5VPJezYK7gdxPcP6Y1pZlTYOEBCGNORCFs5OMUH//8xgYqMdQXS7T+qwiEUQdRRly4oKOrMinpITVBW2dOmmZP9Uj/lNbgWlhvGQptpHeor6rdyPXf+3Jwtos9mNHSdPpO1usEA9Re/TV/ChAeEUKCCz9X12PzPLNPgGMUNZtdMTck9Z4A7OSJRJ0/w4x76M3Pf2kgQE4Auxt28VWjE78L9ef7mn3Pfq6VJaW5OY6P0oT5EN35seNrUfxWlEjEiQILbBQgccHdw2HEHHgLxxqWpStpuq6yiqU2lYaKVWWU/E7H8NZ1Y+X/4A3fu+1sgLdGJZDAQSjH++7+2R2ukTPNSSI0SzhT1ncv+bvjfYU38O3gQI9aI5Bd8MPz/fsMSs81iuNl6xSBYBgPhsc8ujI3DHtp/Y+1k1mfF/omh+jqNUAkFBLct1/MomF5NPooYRBWuMzgBH3O4pom9rG5YQFYDVkUeCzMlEOkh7P1eXZVKai/UtxaIXg5Ah1KV2xpg904fk1M5PmCMgPO7MlXbX71OA0KyzVcEHQFH2JnWuKfk3HHcuQ5Flw53Dzz2Dy89lPGvgCEcAMIBwYHBCXACHClHmpVDDA/SgZQT6RRpOXYh5+ldtC6KMoXORVll+P/natrv2gy9KOsEOG4zLdtrs3agZQUbCkMN47CY4vmve8YH8sJwyVN4s0t3PmCA0Z/AaqKm+ciLnyNMgILn8waygYw0l917f1C7UdgNA4sCCwMPJKghamWQLKU0jDcE++6Lv9mXPDPbFkREgoikmS6/e26lp3YZm+/iMMk04b/N8RIarA+RUhg2uiznSVE/iILQAeB5hAnEgrgMIWPGkCkLyIoTJOUBefGCVEKhcJFQtHgoUR5UoBKqVQc1aIXatUMDDIVeeAF16ULp0Yvyz39UAAsYBjIAIQSWhhi6zGwztxFYloMk5PAj49JA56rz2xpABw2Y/QYQBHXlxS0NYPmAxIF/da2bAEYGzfbYg0JgMVadLiE4mPQgDpCRwBoOPh6a3vA8chzof1+HdvYaRGebToOxeYbZGnbSN3jqm6hEmMX8dbEYUvO8UYntMgnQEuQzutF0CIsQ/Iu/oUzn+/wve9aDbgGvEDvXCXyHeqwHxDmkTna4ffh2t60NuIqthtKTNohGiGrkxxOML067uu3aFlOeyXPKNjGhmY8ZxOOmMSlA8G8a33zwyhNoxTiUmMwINdNfjSYe25VQY0/TsNzC6OiUKtTIMMNmSpht0CHQE2s22AdWWe2KLSRMbYpVS8829Q2WFynrgb2GjqkdPDF3iptY2bL4QbFtWFQJ/W1R9VrbagIF9azct4zXtZKxvq3bDPhhq3Fn9WSCFOsZtx4xhnHXE9AkxaosoyneiampyR6tW+qB1PWwW/FIclaYs6yRZbJENyywWGGhjwEC7HBFigo/gkkkm1yKKXHV0qR6XscL7Bhbx6ax/nBNPG+wo/8siTL1O3aWLGOThd2qO0t3U7ZO74lV1qLMmb3mzlPmxT1aO581/kotfaJteIihaJDDXcDGBDC70ZamP+TF1GiPr22V38/Q5At//Fv4WRqxK97gtQKdT2044pDzok/Fhzk/EQRjXkkkOTnLzbrIV81Vw2sfbQbxRRiRn+4JT16IT5BjABT0xtp5S41EioY1LYvatKN0DBkMB6nhHhNtn2iHRDsr2nnRLuboiqu64+6G0O0HBiRIbkeKgkc2qDMlVMQbfKsraSkCzUwFDatJQ2X/CnZYcsrXYiYwTl1C8XR69Czefzicb8dvx5YxTlXHFR1sS2Vo4JzGv9vimwtOQa6QEWNiFmw4k5Knt5l3CxUmfBYtRqw48RKmgm+KlShVplyFSlWq1XVSjwyc/2CwMy67DtXNg9iQCCFCEaGJMIgwiWgRYRFhE5FQ0iM4BhhQwAAHAiiggQEWOOBBABEkkOFJe9ZefFNApdEZTBY7TpUXPyYwQCyRyrT92cP1ured5R45m2/+PvlLaXvSEXvCoqU8GAqDI1BoDBaHJxBJ5Pbk9Owlio4Kjc5gsthxqrz4MYEBYolU1nJDoVJrZq3Dl448HXswFAZHoNAYLA5PIJLIFCqNzmCy2LyWi0Kl1syW6rA5sjv2YCgMjkChMVgcnkAkkdsTPC8vj5m9oNEZTBZ7cR63ivwEBoglUlnL3QqVWpM2vx8NrSafy75lXjh8ASCWSGXa3rOFCjAUBkeg0BgsDk8gksgFMxMRERExMTMzs1JKqeOp7xyVXK5QqTXr4fL9PeOFwxcAYolUpt3rSOWtPxvDmkm+vQLGQpJqYCgMjkChMVgcnkAkkR+81YiIiMghF+fp83i8/aw7Qx9v5PZjbzif3r41Lt5jo7UuNLPxhlxeeZiMWfP7O1a7NvuGIz/HHgyFwREoNAaLwxOIJDKFSqMzmCw275cpRmZoYKkE5O2aMgWyOEFajNhw5ilXkeu48oFzgHOBy4ArgWuB64DrgRuAG4E7gEjcSu5v7h6UEYehMDgChcZgcXgCkUSmUGl0BpPF5vVABgEAAIpb8lheAOhMGJPiiAMBkVhTc+iLe2oMrhO7nAqe5zXXA7uvniJprVSwotS5wGdKYmIMTFXO0laNJlRoJiVaPb9+9tbDGAo6AiFk/W2hVtDjAXoAXTP5tBl/izCFyLdYEPwh9ryELmQdmSUz5QhBAckfOLh4smDjoQErZ1V3tSYkuhx88sAJuyxzQoYoctbQ+YRoDY74+pmzC4HGmwF0CGAJrqskOCjIAJJalRWQ9EyLgAWEYxooi62BlK8NFR+1ukcOZ8TIWEOMKMOMC+k2IfyiNisHs0FwJgswYCbMij4aSgWYAZZSxjQDAFa5rTjLBDNAJaGT1z6AWBRkoTIFLDEiDx4eLPoQDENpsiakJ1UUFDcsx8qkwumJdwXJKbq6qCnsGPrwosBx/IxzDmVc3KzyTnApcAX2nxkeEjhBe9OfOfsuE4yvPAOeAeSvTQMbo+B4bbA6kzZvdeulVW0IwG+JTMS8R0jQDT4SU2CkTsvyqFGgMMTqdsYVuk1PtX1ZovFpk1EZbot+LCpK7at7tCcHKZpiWb5YhSwGq4zFYxlYiOV9Vtale6xmWxuU5d7uxwosyflYYZsHSVGAGot9swpYxWMv/1Z9ATgBwMRpBf5/wH+n/47/epp+/bgNgGGf7v9056d3f1rzqf6TC5/UfVL78dSzm6gFCOwNnO4JDSBPu1kfub9tnqtv2+OOw1757b67zjjrkPd2OGG7I3ba5avPvtjnHsTBpU2XEWMmTAmJWbBkxYYzV1IycoqZ55p8XXDURT+dDoLfBASRtRMkSpIsy86TPwXZVWomfjqURm3YMX66BjvnmfN+2GqvF9546a3nHgbga0Pc8N3jMOGpbzbZnNnwywMHsgA2Guqm9dbZYD8mgsbCoIWNx5AefQYEzJjj02HNni07jiQ+cuBByY07Hy7qBfEXIESgYKEixM9wXWdKlSZdlEJlcxxWTPhUqVWTZi0Gqjafk0rXxKWJFy8Tw9l//wYDWRqArgyyC1jpSrDGrQCLBUD/C1AENW+YPAXyyYgqUvHiNkIaF4JeQQsO1AqwOLhQTqKHLxBWNJVkXAK4sVgCvtFsheDnohn4tjBlsNYpz7Xo7oTWp0ER76PQqN5EctpVI0/RnoHOpFWhbFoTN2oaxEZ0uEyrjYKpMHcDz4LiBIEgg9CWYOGYQuOMfydg184BBdW5mxDRWEuShL9f6Lk2iUlNX6hkX7eb0WUns/l3KwIT6fyRVbaul3Ov1+XSsL0twsCfKRH3Euiiv6Xi2+tW9mZMX2dm6sj777C+uSrmmBjCMFOpLEvZi9rttqJ35yfyLRCrCB073Dm6p8hFaa0PtxagU/jNP0F1/vI6rsooydEWElnngu9pb7ih7JYZkzPRmFv4RDxrhZ3qUUAJpmSy2B1k9Xn+maj/o6H+jyFuspQhof4VF0XY3sybEt51/N+5YxToGI3U6P7v7kiBoBtwS8B0kXvPZCZmwsB2mGYJW5t+kJFC6sAtzpriDiozjY3OHpGZpySRNxWkDQqlClA4/w9r2zKiw7oNYa3KkzF68/+5ufUOPXalVXrv3WFMEZ7MFm5tO6GJ1AZssL/WNGb6uuPqZtm3m7PYwT7HcNkNZma5vo1p2BL9hB4XVc0eb15m8XxPu6CFGBlsF1JyD8HY+njFo3iIX3nel5q/Z7JxwQxrWmqOg2ja3fKTVqVo+zfoj4Uu10kwfilME5DR3Oc6bxrYqfV9iuTdcXWSNfC3G+UH1uxgCcIWK9qml46oRz4pmJYa9iL3vBrNYBB2B5Z5rLmfx+g4Bhhbs3PuCI+NINUB2nbV57ry7t61BQ1LWmoG3sSsThd4hyAnetnuVcsNVbxjC0aMaEqcC6Qui1LEry160+83MxAEGUTMjbntSPoccuIheIp+bZniRkMl/BveG+TkJp/JGKCA/TJmJZ8xZcVUsKOd9l2DdENGC9HXZmWkZ9GscJi+4WmDkfhaaXoqPWrwXKbRbqufJo4JcUuGirCk9ZwtAhpw9eW9Verg6zEiR6TPENQUtMXEtQ1ud+OJE+Ihy+4L15vzLUGE62DH8xu3n2oUaYj0l0D6+X/780TfV898VKD3HIaRTEorReizBFPptkOUGrV8G4Ki3WcSrgRRRqJqddEeqq1TQxrMROikcCGBg5iTOjDaXNIN8hleCHsgeefgjpX0ToqD6dxk/EEkPdOfUEd7Llqd+XYeLDnp0zWWSd+8l+PCY7u7F455YQ/flmk/Id/fBx0jcD4I5MDVPPcjna6KK9dwYbpeHWzHsjNCao5/8rPJ9WWzJIhh6jLmSKmLN9J9eAoNjxy9pR+EmpK8mfEmySvcGmSlXLbrwpMquaZdMqsB762TVMOQANz+Ld1vvzB2WvyETlqbf+tAY5v06Trs3/Vz4m9xYSbTLFq1h58cvodJ79qDu1cnCW/PELjf6bqezLvdR5r9OQcOldTAwjBMwellGXWzxlTH7kItSW/KtA81ZUCtv7U8Ye3ZLnzgUUuKxl4f+swYGBxt+yUUDem4iNDwjRzh0knGBfvqbM9Tz/Lqqn6zIvsfyjcRpuUtgVt9QkLesOs+CpXm9hm65E0odnDp5HRNYkbSbeWS+km74+0XmJT2cK3TZTjF35CfQxn337tBasd9fcBYCdElmESgs1DTNtg6irLbYpSKCPxkKgMAkeJvKqSr6UQUH9KG4LZwScrZFV9HX4zEP5e6iMJwBsLB/SBVSyC+b9CcXrq7vHrNsdpV3hbmUyqZtKqfrpDUcipGiNH/LYhq+zJA6bHGTHtu8ebf6tWHC1d1pzmq7IPTCWGIQWx0rFRKE7o0hirEB+on0hpVgCX6nPQgALtZVC79E5M21ZJTs9Wbzg1d8fyfIaOyXc2LuTB7k3LMydkethfvS7u9Or50yalQ6BY9oQlH4+EwCftUsbYfx8iULg0TUPcUn8Rjk/wElLxxuNR7V0KYfOR3STPq8GvDnBx55je9Fr+p6k1S95lvMdyzxHz3pf5545numIR0BmRPgl16NDrH6MozwdvW7HRKZuhHYH8g0JX83GlyQ4UXwjDtfZEJBfM0MmL8SClN6HxlFcS4oRb4GImYcLLZwt2lGuy5O/6TpOMfa1R6f+H9Dt/zkkqqzpxgYt2hbMfJMTjj36fLcP2IVKlxYZoYZ5FPvL3qSvrDwnfDIu0sGZGMi4rPhq0WYgG8PUZoWZlcHS0dXd03q5zylJ3pW0EYo4mL8ZtzhSNs+457bfT3SroMugq/pJIv7EPeB4yNZr61PsgdZUL5RJejqr4PQ813n4q89i4ANSOu0qpF6q08gkxIJVuyGh8Uyy6AgbV1n+O2tGOScsXg1v9uFEWKq3l4IRYkBzviT7kv0JPpFRQLXN4YukNvv7a8qdhBbpC6jcidsd9QckZzloQ6ychfU1rpF6bqNkcRWogFy6N6U93X0PpflOokb6a8CbzbB0xzrqBOeoYmAmdd1wHPjT00kjBwsNI1g3PQx/ATTi8wBanF9NydsxN3NLejSsOEqjSxZhCc8HNQUqFJY5vLaDTCwkxiysFymTPBTOf3GfcTC/KWz8sHn99kw/M/0h1EWIIfXTX6ZUI1mSl6bCLAE7RproBdRUrFdabkbozJcR+33mCj077thPSir7qjGeUC8bZap8Pcnam3ecLZGUlDg0rLUAWzRaesII4rwlDoKZWmCaUGusOYviCsTYfSfu8t3B7Om7w2kXp7Yu0Gm2SE1zkzu3F/m4mCxYceJTLPn7+6DhVZV5OzZgPJJ3jqvY8P6WzWBV0ELXj8N/bVVZY91Z1//p/nX1Bt8WwBi+iTze/Vrgvak2nL+v8ACeYvmPNM71jfmjGw6MTkr3Hr1dJo6af2+LnJZZ0Xjmd9ROSCWPozZ6MYClkUEtcgpAsYKnThOgl2OLrfjBhUkM/k2BDcrftOrXVA1pVgHa3+UCJysqUlcvLuRL21X5agNkX4AquRKpVi7WjFsN9vHu1AHDKSA8PlEd6WysiAAsTS79YfjEaOrGiMHDkYq++vHFBHeDaMU6XTcapsWISnHgCIzmv1/qpLv9tAUaGhr7JfHeVZMe6Jehqp+qDqfhBLn47br7Kj7E/R+D6b/nXvWO/qsawX5+LYh8XxYgnYR2uZSCRONrd6Gh+FFkMLJwyf96nNtz2FfO8Aah8mCdvwEOoz16igOO08tcgJ4v7NO10glq7lD/Nrh2UcNv4U6cukoa99mrO0Lj/vdt4NfhFnUOraAur8TvE3aUL427mVccDH5z0oZt8Wuiperf1Oz6NsUKgIxNIpnUA7JjLo1wzfPjoMRIhakzKavgl/HW6SWYyfkj9WlVzuQcP2/IK6dN14cQnYTGs8Uhk91dISPXko0dgYjbxTByvrY84ANCXMIx2o09mJxvM04bcMd6FdHeceGBob2DAGeDWTde9nCdAaD1fG+EB4LA3Uj7eIlpYlE9GJ1lYot6MhuSvsP9nT4z+1M5KoRJsshuFIxDjcYkH2BjD9/ka5AoUnfSZuv1oWLQtrv/2ItUCmertV31BbDh/5K3RYa3cZK3x4xVYQB+mGvq1YK2Sst9lqUHPzNn12UGtzmUxe3LwJHOMHQ6O1JZD1rf2q9ZXVqzSeFcfbh4vG2v1kWMd5+0R1zb919esKwxq/ebgDxR2daBR+M1Q1/j+kM1XDqHfFN+cYnYdo85ct6FjSeCdnjYADeVHzZmCgQXG6TfLkeJLxbcD4vCtoUEpx6E1/zj8JcimuqV7ZOoDUiWD0vSRzCakzWZxGjWT8b392TX5Lh60cindowDe1H8Tp8Q9qQXIZOWKzDxHP1z6vkRA+sUZDiMWE5vm65wlkaKUN1v2BP3rX9q5eCwSMyeYf8B/x5vZogI9uHK6fYB9j1x1mnWXVTU02311yuAQs/qvuj8jAhYVPLRz4PfJn3dBT2ReywRzun/O6n1a6Lnv+3MsDksTZOacT7NsfD/AZLVbrd3ob/YlNKR2s5+8qDTAzg26G2lGllzUDL1gelQccfKFf+AhDmNGBjvDYGOi/f37YkevOkwl3swKMBfUGtKFhpL/2k6ejNX6nu4aIPoTuM48KuVG5GYu5vXO7ezcw8S6bpd/rhfs7bTjahBhWhdfNxaOUVWWTsUku768M5iVTHj+8k136z36A0HQBxb1z/PF0quBeSq6zN1ihPsIH9TdYYyGpXcLzaTRcn10iFcISNqHWsH3/AC7N3WuDRX1/9dhceJ/9zRCbgwllUlTM96nVfK9DIpU5ZPnhsmJrHw4W0JB6K9TvI6C+eiuiDcjvLUim47P99wYUzJDwB45n1uJZHM8PIoldwvVpNDyfXQJKaM4ui7nb5TJ2t8GOwL2nkwcc8tt1E9HsTMpKaxSPI5KfN25XdeWuc3nMvZ1WR0hqE3JdSiXXhYikErsIJfHyhIBBwzv9Qj12MWBF3bWg81405fKx75qyf9aDvtMxIqYn3H5vfjJd5sS/pZX+5SrdRmw7DTLeVpFZg++yPRdn/uPLHByBt0JzKKTQIfVmqMvlhbrrLYgupDgSSL0Yhvu6jAax6EO2R6Viu78XSWwirlul4nlsEmBPJ5dv9orUxpBcXg9IehIgTKyVZbaHfHOBcyY1A56rz12em3dN3s7LvX06dJab/59J3s/5ub+AMrJmd1cVZOUXZBbYlzU/a2GvVjzC8Tn/XGwh2Um+nwgA0RRmzrZ06tilqbanr7zu0HPgSwQ/tOqnNLDNxOYggw6B3BTQ8UMEpA+lOkAPIwmQYuzvacgU8s1NqeFFGI3TVXRu8YnVxrBcVk/Rv0ozsFZFhQUJNs3dnR3Vlv7uqa5u55vO8GtZEp5Xo+FRBXzgvw5Af/hm6pGb52kuBmvB3QoelvFOiCGwLV83YhfTsbmJVJC3l4hdRynuKdiRmb229eKGVN+zup7ZvRcLDgYV2jR21gWVh+aQsfQPmaJ/bGDkZeIE/iG1zaTiHyclmrjUXyjRZIAZmpZibrxGsv/r5otXlxQfG/4BzfK4FXgVkZC66MRxgv3MYb7gOjOzI5agTf9TKlXYgmxg+xuGKusUVrhWrotUaIXECp46VGHSUnUSRB2TmFFIoUUNJnH1At3fKzkqxKTVI1bd3zCb5iY9TnqICh1OHR6nxmlcjL14kMbGd/8COmmGkFzeQNJTwM5wjLLCZydnoqG9PeC9t37XHN10ZFPd1ZvgsfM3q0e6R7uTw+2j7anN53lydHDlIFj81Ox7p7s6Jzomus7///FZ3cOPjzwOVt3II9Jl3tiixXTxOYbrvemGE+uPrW/8USkV2l8Cjjg9Vkje6SisLCHBJ7vmHFiyf6Io98EH7XmqWy4I5rKfPjxf+6BE+oC2VombRJl35DEdrK8sBgd4YosM4/MxmYyPxZQUDUfQ6YjyJVjZMR7vwbKyB+9OzwGYRo4lsJMtLd6zMkFRwoGimRMZ01KodNjvl45Ej1ZLomzzK49EwI0Kr7esK+a//7mmSBpABLPYprNWbqrraqsuYM0sE/B2pEbqs+63EHUKi7NJU54wGcw196+sct9rDUXBcpouwnxyOsg7cj2fa3E59MKngiUV9ACdqtSrS35u4xW8mZgiOXNvJBfJLDVyKKDVGT26p5EYbDYnmpSg5YTda3yj8eWtka0ntL/fN4IymiRe6NW1UNzfYzlCK+G1WryEhWNl5EWz2f2jcW7Om8/Zs9mWGj1UC6MVK1oNQEhz1mgNCfowGmHvRBsadDbtCtYODXYLz2OlGo7PPaMYacQwZIWxvNFuNTa0lWMh4U1bWCjy4ZuLCbOnKRIajf0AQhU1bfH3iIo2oKT5uhXmsMFsS577WktqISi0Qo5iUDIgrYb87Vxumg01Wu3eF0TDNq0+bEelaEkTh90YbrIEN7pMCo0LNhpwWKPATWDZxehqrVFRD2ccqffatY3MnZ6v8PzSmhPzzsAuh93P0GizG+slRw3MJkRRmLMAJyoiuMI9kd2RWxVV3rLqGBy3ful60SEqf+OdAZ97z/8U+er4mtaGNHgtQ+3VSWpgq7jaq1OrPcpbbYXFNX/eKJ0itd8Ca0iRQE3CFo0frM4fGUYnTrOccCBSijkkoNvpW5QVja+BZdL52XQ5q1geJJdWrftZgBKOcv5B10/fbS7ym4yTXznAYxmQW3nWmbvrShFTVZQlXl1K1+UpiJJv+PwGuDjxpoYuvLcw9z9BdtZeR86Ozb1M/oeqMu7nngIxCG4/9vTyv7/jWF+SoHupoe2hCXAho/iRWxeceS9Zc1kDTGYTK+v2DmZ5wZc/Rn+2GCWY3z4xpnKWaR0OCA4Q4OkMCNEwYnpldlBohdkSFpy1dlgymSnXUrOif109yxf8TyYwUB6bnbGZydzCYA4xWQPAnH9/XXDuPU2jcZxvJJaCFzLclEUDkajHTaGQhrK4rKUnCktOlZbdWVK4pzRdQhQUwiUlcGEB8QbirlCq3BYEcVtUSk8FOJzB+nXmsGQyQ6EhQeyvq/sFgrflAgPpQSG7lhHVK7KCQusM42PmMIM5yHz125Js2Pbj4YyVQt0K9F9+od08EF4v2N6geq8y9SGMvg2bYzrCR/j0DdUJBEbe+lfwCSe1fKJzqvyC/vihvnu/4Lt/YWgoWp/diPr0ob9/P/8tzEnmMtjMZfLcrIfuuOqzm3Q4ahLBgvsjdEOr02dv1JYnzZAiHFWfbpO9UaQuLFQXFX71DShVsx7ec5VAjHo3YhD/fixcKGrbObRBZ0iFopoJsARPFKmo6fQDjKXPixnP07xe9H07SoBxMHnXZx1br8k+7NxybeE9kgL8FOxe9JD36mSYP2HOcwKifdJ18o4/u9Cqmvjas8jqbQ8vovQAlgUy7ZZUJtsC1gZq1p2lAHQ7IAkAEOAdJE/3WYHg7iD4oO5D97j4WDgiPhp7+2H1J+494sMBSnzEvVsKg+111TLYtVuaVCB1cu35pfpH17j4aCR8jLbbByBKzt97SxVe3tlpp+tIFrUsQqEMN1H86hO6D7U7l3eGVbfm8uXdMFwYuSxKsYCLcvmLv22KUksjtSxSi1xgmTRvQuZXfB68KImVuMhil5y/d54qvKyzE6GDaN2G+yLBqWAETNfdFwlMBSL3gQcDL375ioFtkzGDem/a8F4jDWDXZ+Vr8cs6BMkA61Ndey+7Lbv2X1ZfRiQPXAYXUtsD988CG1L/k2EfLPwl790RyI2q++xjK5FzjY3eHBtVmU2pI/beUbPurU85GEHKM2C95amoXA/XmvStKKZvjrcf1oYlZ12RHvpINmtWUaQ8pN5ZtWKN3hvepW9aAe0MhRrlj88uKMyL5nyycl9HMa4x+JzDs5v8mEFi5XERmZSH2fhg1lJTQqYNaMUse9P8BrTz+pJijpBf9rdVsWR8bN/vkr43/xjbv0rJKpRKMZ9AoQ3w5Q6FQIjglukoldfWypK+q1JGWDYTN6JLVIV37yfB9J9wTbm+wWrX19dAsO7FUm+GP0ORQWSsezxujoPiGBQqjYwThQ988JD2CodV/jS8fJXbYXTVUHGVk/XbCiz/LYQvEBdxmXcUwMudmURQba+OpH5Xudl/jujvIdXFiq1lLOjC9Lgbo+6FxsPMPe6jP3dWKnPxmCfzb+NDCnVbEwF3Lfas19XW6tZ5PLr1RhVFX4eG9dI6aV2Tk/qAUhY1Gn1/Ukq9IqyKX7bRX35VWKQ0IZC+AlUWlX63Fi14sj2il1cGVuPO9cEQvt48FLUGN0NBKI5AewaqFbpcwlqonLgLrxVB8cNxUW05ZOKuisM2S1KrrTbD2pRFLWblTcFmbfWjzndwWmV3ioo/OGTvthhWyJoOa3P2ZeecyVOBqrF1z3L9E5GVT4w8EZ4geDFu5Wrci6+uBE89xrslgXm89hneNcbu4HWqm6JF8eLicBG9kZ5aQPSDX/2/grqqp/xPEeX9vAdmpS1pes3i57u95F41qZARSoXMR8pUGr9M7lMo5YRf8WZJY7xy73XRHIkoSyTIEkmy8YPVVUM1qbesgeAmKhh/f28iNgRYefZ6foV1Ilx0Hdfop2M0Ir5V5XFkTmISvl0e7qppqYjxjj0WKfkfrtDov5AI6MN4ZiQn1WDSqMlaeddYb6AXrKWF1ifwky0t+Ml1iaC+Vuom0SD/G8O0jT6IKob9fsVICCnn3BR/G+I5POFa+dklpgump8d4XAF5vCD3RuEmN+XeDmsqkwqzqVKuidtTi9QfKJRmq277FerKsFhOxgHKCTJfXt1pftlf6//5KXgUHmm1jFp++mh5xyurQelnk77RFGSgl8hLSy6QoXswBKjVFHiljqKGqAClH7RrGAK9gNpGvTyR80ZOzuubZm9k63M+ys79cLNSbvYboKme3E3uumivKbCjKvZ379/dseTRKPjit9hfvX91x5PHIiBY4bvku6jBLmG0HUfJo2Ati2qlyJZnqGfAjuvMz2TXnX9nFb3jJ0rY+PcCsbWMfIudXTRl9Us5+AWwte8EVnUY23sQSxzBwEKaO9YJuv+dLfejcDC2QTCZTp3yF8y/yKg8kJwBqenJppuTW5fLHGK+W6HiuxwimQwTRVOl0I6YWIpxXhWJLnI479ytqSQC0D1gCSNy9CiKNGVNcdhfvQfT+n9bOsUWCC4G1wc/+upu5zIJCcZREfmpeqppGts7en2C6UQ/N3Jtk37uGdGUXy5r+0UvBi3TuycjvwDcntlQp37UmKzjH/TBKx+dqf9CJP/9pMPmr/b+sgvp/z9B9v0Kla/sLUG85Esu98uSuOA5bxm4i1f0/WRR8eT3RcXf31tcdO/3aQ6Xx+HwuMCnYKCV2mXLlyMO6fEPmCXaUXRZ5peljoQFzDMEoWAagf3F69F1227eUoM/IzMdIsQOvsWfBA454OSWQu8hQoFriw0lwA2QLSGwlD822i3W77Oqfpf19XuU1//r1LB/coCbWlJ/JmXoOsuDiK48nOjKvrJp+755l4b1zAWy0NcrxybDKlQZaathEyTfIDbyXWJTOpuG/TPBULTLW4hC3kkUsmxg7KeQO+FoG13vJdJ8fRH16oqdr4ddr7+V7n//Zcrd3ytza+n9PrivNpiuTZzB3SMV5zS4O1DN2a6fRgej75R5WE//f+OuVXbkZ/c/81IlU11lTIUou6KF/9mAhkVvlkGb3nfS4L6SoKdsDwQD7OSqTe8TTOjKZ+5h7x5xbjXmu7l71Dru0eu7x2zrHrtkpXHrA1kKFoP//yXCEviTLDWW6WS5sUI2VoKsIqsHrJlA4pdnK2tD72Da0syUi6vDlucJsozUSrejZR7BsiAvlZYF6vL2odvdonFITvsYxtwC83K8/LQYMO04pXbMz0s/rNxyFZc0Nnz5Lr1Hxg4usssjbkx9rCNmj4BYCvqLRfw3PPT9/eeCjR5sCtrDQv7nfrlWo/Dj/TTOF+fHyqPB6kEA/AOwDOirp5OTUbKedJGjlXo4T2l37pLsOzqmErkn+7r5AGQfk7imv+pWtKZm4lNRUu+cNs7gpzWVk9GkKbtF4vy5PlSQ9WqeKztvNJJMTW/tCMgFcoMcJV/guE9aQoAyYyE5AnKB3EgfFQh+LyEpA1mr7nfPgmwV0jPuH8DPJO6FK/xxPIYg/hMzQzOGP2EQBjA4V4vfeX4Ae5r93IJELgy8QfHDmi41DiJ2gzVI1FPBoJsBOVjUIAmlhpGgXvuSQbcFFUDoA4j7Lp59DeU+9sAnWcMQ5PDcS5KD3ScAuQntLU3mNDGpBIeCLVbblsazN4dfYuy9IwW2BYnzjX2JfYa6OiwZxgpBBp8k7bHH73bZ/DVSg5DQ4Fg23z7/DcjoHJ0E5HV2c6pzKunnlZ1NUyjqfNTwy5NEu0LW8uzdVdC9fepRWG8fewSnYWnrJZwqyu1zt2/GlJuOM6VuYUKgRn8wnbeocCXTP2sO9QHw7WMeVQD8ur6u702Ztou4cRRYEgEIGO9dJlhcOlP+Ly/Bt7u+eRtnaXJGWR/Erl3j22gtld3rnHG3opkSXqIoQRnOVKXvE5MDKSTrPkhAT6W51QYteJtld0nVIMn8daaBs6VPAteiMtqYoym/3LEMGPBm15NXgddTEov3GexxfrQOxGkV9oYxnEtpkJRERz3eeCFlcEAchIPtWCRZGUjQRLIVQv0QCERJsqp5NvJH28nsKfteiAWvRojXrhGbp8p1RkisUOaoGk/tFJHZJHRpyReS6+gTz/oa+lXwLCs1wB5inHxZuEKs+zEfOCYeP3X4Hc05K3jXnaA2PNvEvkG8quJcsVIquKXEbWENzIRgyAFHSIJISAZVX30yjzjm7FPLMCUkmUiQJo0VOWY2ZQzb/cXY7ufxpEYqOgI9TmDXrQ00gFw9m1qfyXxmFw5EZDk4VE0WqewI6OkvotykE4BD84WxfuX+bcfJTLr8R9Z9hTm6o1SVgMXxIO8yTBVPFnPJGColWnZX4Z6zSyqdFNc+fcfp+PTrT+HzTguFvyrZ/Nzpw3jGuWO51ZVppZKGUN/f9SSjECutXIKQnQJlpZPUS0yV5F1OvxFklWK3hRWQDoOgFdqgGabCWEhvOaoBqsrEPwdaDHPSnpUDD5j/+QZvBP4CA8BOeFkN+tJv5WWyDbVKmA6cNMlNQ0SX1tMTHAiyNKRjCrPZ0I0YsrWibUJ0wZ4jXo9iCeQQFpIq6VuC4udYXXoJBr41SzBJDF9Ch6co0CPSxfXxWEcRIJ1sUkodhHBwc+8JAAUIqSKcPNYOuHQ3zJjNyVBSaEws6oJWfbmUOWuMeGI1HUuPZQ6sIlApU8QaGBW4P1cwC7iSdpCyfXe9KV8Ox2uF6XHher7eMRtWrFmzIdQ+dEJ2gtoT3OEcbU5pQJV2WD7WLAi0b6Q2YyMTbXiZgFnUFU9bDPCm0BttTDE6AfrreMzcGG2ba8wvaFbojxauGotP+wz+ZEshOnNDY5U1JxDZEbFZr7mE0mOcpQFs7mIInFdiq1LbzGBHooy9jxyUu+CSyxw5cebiiquuuc41lPnvlldQuuGmSrfNtN0Obr5y52ELrHzHXVXuUfHhO2Kf+T9EdcCaec31VggXoVGkT6I0tWV8s2NKT/e16TAgc6FdfOZZyE742A6UYpAhhhpspWF2SvVNmnQZJsqUZTi1kUbIliNXni8OybfUMoamRtUS+HtWQBgtZCEbOchFHmqjDuqiXvoZZJhRxplkmlnm8RMkTJQ4iyyzyjqbbB2h0akr3CTZo+KQI326RMQ2o61mbZXTxtPGZCAwTjnTs8tuIbh4ChQJEOSMs/bYa5/9NtrkmOMYOGywTTDOZJNMMVqhD8Y4SisuxpoXKR3f/XCAJSsWZlujWHBkWJElT5Eyt9zzyDOvvFPlY5pQUz3w1EOPPKObiWmpWZpDReSuyTVWuZtCuchdsYI3XJ4LfafTlWp9kazTF7x7L6etohdE5l7JKyD6veQCU+8bMLdqurtlWcnc2kF6TPrisZTIjfrAvfSkr/2PyCDog1J9QEZlORIVORUXkITobAczIIESowgYG0pEjLZsym2qNCuT28UqJ8T565F6Q/dStNkfCOzywzFf6dm6n36l1rmhVGprV75Q0xRURTyAf54F000B8dYv+vrQ0/yHT7UeepGrkVVDF36s7NwNjDVp7ir9U9j//9g9FQA=) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}\n@font-face{font-family:'Cuckoo Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}";
 
 // src/client/cuckoo.css
-var cuckoo_default2 = `/*
- * cuckoo \u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002
- * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B
- * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002
- */
-
-.cuckoo-root {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: hidden;
-}
-
-/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */
-.cuckoo-root > .astryx-app-shell {
-  width: 100%;
-  height: 100% !important;
-  max-height: 100% !important;
-  max-width: none;
-  overflow: hidden;
-}
-
-.cuckoo-root .astryx-layout {
-  width: 100%;
-  max-width: none;
-}
-
-/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */
-.cuckoo-root .astryx-layout-content {
-  padding-bottom: var(--spacing-10);
-}
-
-.cuckoo-root .cuckoo-column {
-  width: 100%;
-  max-width: var(--cuckoo-content-max);
-  margin-inline: auto;
-  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C
-     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */
-  padding-inline: var(--spacing-3);
-  box-sizing: border-box;
-}
-
-/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B
-  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */
-.cuckoo-root .cuckoo-column .astryx-section {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-}
-
-/* \u54C1\u724C\u5757 */
-.cuckoo-root .cuckoo-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--cuckoo-mark-size);
-  height: var(--cuckoo-mark-size);
-  flex: none;
-  border-radius: var(--radius-element);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.cuckoo-root .cuckoo-brand svg {
-  width: 60%;
-  height: 60%;
-}
-
-/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */
-.cuckoo-root .cuckoo-aside {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-1);
-  padding: var(--spacing-3);
-  margin: 0 var(--spacing-2) var(--spacing-3);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-element);
-  background: var(--cuckoo-surface-raised);
-}
-
-/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */
-.cuckoo-root .cuckoo-page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--spacing-4);
-  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);
-}
-
-.cuckoo-root .cuckoo-page-head-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-1);
-  min-width: 0;
-  max-width: 62ch;
-}
-
-.cuckoo-root .cuckoo-page-head-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  flex-wrap: wrap;
-}
-
-/* \u300C\u4E0D\u4F1A\u7528\uFF1F\u95EE AI\u300D\u4E3B\u5165\u53E3\uFF1A\u5B9E\u5FC3\u5F3A\u8C03\u8272 + \u66F4\u5927\u5B57\u53F7/\u5185\u8FB9\u8DDD\uFF0C\u6BD4\u65C1\u8FB9\u7684\u72B6\u6001\u80F6\u56CA\u548C\u5237\u65B0\u6309\u94AE\u66F4\u663E\u773C\u3002
-   \u989C\u8272\u5168\u90E8\u8D70\u4E3B\u9898 token\uFF08\u6D45\u6DF1\u6210\u5BF9\uFF09\uFF0C\u4E0D\u5199\u5177\u4F53\u8272\u503C\uFF1B\u5F62\u72B6\u7528\u5706\u89D2\u80F6\u56CA\uFF0C\u4E0E\u72B6\u6001\u80F6\u56CA\u547C\u5E94\u4F46\u66F4\u91CD\u3002 */
-/* Astryx \u7684\u6309\u94AE\u5C3A\u5BF8\u7531 StyleX \u539F\u5B50\u7C7B\uFF08:not(#\\#) \u91CD\u590D\u9009\u62E9\u5668\uFF09\u9501\u5B9A\uFF0C\u666E\u901A\u7C7B\u9009\u62E9\u5668\u4F18\u5148\u7EA7\u4E0D\u591F\uFF0C
-   \u6240\u4EE5\u8FD9\u91CC\u53EA\u5BF9\u8FD9\u4E2A\u4E3B\u5165\u53E3\u6309\u94AE\u7528 !important \u8986\u76D6\u5C3A\u5BF8/\u5E95\u8272/\u6587\u5B57\u8272\uFF1B\u5176\u4F59\u6837\u5F0F\u4ECD\u6765\u81EA\u4E3B\u9898 token\u3002 */
-.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai {
-  height: auto !important;
-  min-height: calc(var(--size-element-lg) + var(--spacing-2)) !important;
-  padding: var(--spacing-2) var(--spacing-5) !important;
-  border-radius: var(--radius-full) !important;
-  background-color: var(--color-accent) !important;
-  color: var(--color-on-accent) !important;
-  font-size: var(--font-size-lg) !important;
-  font-weight: var(--font-weight-semibold) !important;
-  box-shadow: var(--shadow-low) !important;
-}
-
-.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai:hover:where(:not(:disabled, [aria-disabled="true"])) {
-  background-color: var(--color-accent) !important;
-  box-shadow: var(--shadow-med) !important;
-}
-
-.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai svg {
-  width: 1.25em !important;
-  height: 1.25em !important;
-}
-
-/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */
-.cuckoo-root .cuckoo-live {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  padding: var(--spacing-1) var(--spacing-3);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-full);
-  background: var(--cuckoo-surface-raised);
-  color: var(--color-text-secondary);
-  max-width: 100%;
-}
-
-.cuckoo-root .cuckoo-live .astryx-status-dot {
-  flex: none;
-}
-
-/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */
-.cuckoo-root .cuckoo-rows .astryx-item {
-  padding-inline: var(--spacing-2);
-}
-
-.cuckoo-root .cuckoo-rows .astryx-item:hover {
-  background: var(--color-background-muted);
-}
-
-/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */
-.cuckoo-root .cuckoo-section-head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-3);
-}
-
-.cuckoo-root .cuckoo-section-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: var(--cuckoo-mark-size-sm);
-  height: var(--cuckoo-mark-size-sm);
-  border-radius: var(--radius-element);
-  background: var(--color-accent-muted);
-  color: var(--cuckoo-on-plum-soft);
-}
-
-.cuckoo-root .cuckoo-section-head-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-1);
-  flex: 1 1 16rem;
-  min-width: 0;
-}
-
-/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */
-.cuckoo-root .astryx-clickable-card.cuckoo-provider {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--cuckoo-surface-raised);
-}
-
-/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */
-.cuckoo-root .astryx-clickable-card.cuckoo-sample {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--cuckoo-surface-raised);
-}
-
-/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */
-.cuckoo-root .cuckoo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--cuckoo-mark-size);
-  height: var(--cuckoo-mark-size);
-  flex: none;
-  border-radius: var(--radius-container);
-  background: var(--cuckoo-mark-plum-bg);
-  color: var(--cuckoo-mark-plum-fg);
-}
-
-.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {
-  background: var(--cuckoo-mark-bohrium-bg);
-  color: var(--cuckoo-mark-bohrium-fg);
-}
-
-.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {
-  background: var(--cuckoo-mark-sensenova-bg);
-  color: var(--cuckoo-mark-sensenova-fg);
-}
-
-.cuckoo-root .cuckoo-mark[data-size="sm"] {
-  width: var(--cuckoo-mark-size-sm);
-  height: var(--cuckoo-mark-size-sm);
-  border-radius: var(--radius-element);
-}
-
-.cuckoo-root .cuckoo-mark svg {
-  width: 50%;
-  height: 50%;
-}
-
-/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */
-.cuckoo-root .cuckoo-provider-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-3);
-  padding-top: var(--spacing-4);
-  border-top: var(--border-width) solid var(--cuckoo-line-subtle);
-}
-
-/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */
-.cuckoo-root .cuckoo-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--spacing-8);
-  height: var(--spacing-8);
-  flex: none;
-  border-radius: var(--radius-full);
-  background: var(--color-accent-muted);
-  color: var(--cuckoo-on-plum-soft);
-  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
-}
-
-.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {
-  transform: translateX(var(--spacing-1));
-}
-
-/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */
-.cuckoo-root .cuckoo-back {
-  display: flex;
-  align-items: center;
-  padding-top: var(--spacing-1);
-}
-
-/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */
-.cuckoo-root .cuckoo-hero {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-4);
-  flex-wrap: wrap;
-}
-
-.cuckoo-root .cuckoo-hero-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
-  flex: 1 1 20rem;
-  min-width: 0;
-  max-width: 68ch;
-}
-
-/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */
-.cuckoo-root .cuckoo-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  flex-wrap: wrap;
-}
-
-/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */
-.cuckoo-root .cuckoo-form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--spacing-4);
-  align-items: end;
-}
-
-.cuckoo-root .cuckoo-form-grid .astryx-text-input,
-.cuckoo-root .cuckoo-form-grid > * {
-  min-width: 0;
-}
-
-.cuckoo-root .cuckoo-field {
-  width: 100%;
-  max-width: var(--cuckoo-field-max);
-}
-
-.cuckoo-root .cuckoo-stat {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-1);
-  padding: var(--spacing-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-container);
-  background: var(--color-background-muted);
-}
-
-.cuckoo-root .cuckoo-stat-value {
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.cuckoo-root .cuckoo-preview {
-  width: 100%;
-  height: var(--cuckoo-preview-height);
-  display: block;
-  border-radius: var(--radius-element);
-  border: var(--border-width) solid var(--cuckoo-line-subtle);
-  background: var(--color-background-surface);
-  pointer-events: none;
-}
-
-.cuckoo-root .cuckoo-preview-lg {
-  width: 100%;
-  height: var(--cuckoo-preview-height-lg);
-  display: block;
-  border-radius: var(--radius-element);
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-background-surface);
-}
-
-/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */
-.cuckoo-root .cuckoo-prompt-area {
-  width: 100%;
-  max-width: 56rem;
-}
-
-/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */
-.cuckoo-root .cuckoo-row-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */
-.cuckoo-root .cuckoo-choice-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
-  align-items: stretch;
-}
-
-/* \u767B\u5F55\u6210\u529F\u540E\u300C\u6B63\u5728\u540C\u6B65\u5230\u9875\u9762\u300D\u7684\u63D0\u793A\u5757\uFF1A\u6D45\u8272\u5E95 + \u4E3B\u9898\u8FB9\u6846\uFF0C\u914D Spinner \u56FE\u6807\u66F4\u9192\u76EE */
-.cuckoo-root .cuckoo-sync-hint {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-3) var(--spacing-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-element);
-  background: var(--color-accent-muted);
-}
-
-/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */
-.cuckoo-root .cuckoo-provider-block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-3);
-  padding: var(--spacing-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-container);
-  background: var(--cuckoo-wash);
-}
-
-/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */
-.cuckoo-root .cuckoo-dialog-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  flex-wrap: wrap;
-  flex: none;
-}
-
-/* \u5F39\u7A97\u6B63\u6587\u5217\uFF1ADialog \u7684 inner \u5BB9\u5668\u662F flex \u5217 + overflow:hidden\uFF0C\u4F46\u76F4\u63A5\u5B50\u5143\u7D20
-   \u9ED8\u8BA4 flex: 0 1 auto + min-height: auto\uFF0C\u5185\u5BB9\u4E00\u591A\u5C31\u628A\u6574\u5217\u6491\u9AD8\u3001\u7ED5\u5F00\u5185\u5C42\u6EDA\u52A8\u3002
-   \u8FD9\u91CC\u8BA9\u6B63\u6587\u5217\u81EA\u5DF1\u5403\u6389\u5269\u4F59\u9AD8\u5EA6\u5E76\u5141\u8BB8\u6536\u7F29\uFF0C\u5185\u90E8 .cuckoo-dialog-scroll \u624D\u80FD\u6EDA\u52A8\uFF0C
-   DialogHeader \u4E0E\u5E95\u90E8 .cuckoo-dialog-actions \u4FDD\u6301\u56FA\u5B9A\u3002
-   \u89C1 docs/requirements/261229-x7k2pd-export-dialog-scroll.md */
-.cuckoo-root .cuckoo-dialog-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */
-.cuckoo-root button:focus-visible,
-.cuckoo-root a:focus-visible,
-.cuckoo-root input:focus-visible,
-.cuckoo-root textarea:focus-visible,
-.cuckoo-root [tabindex]:focus-visible {
-  outline: 2px solid var(--focus-outline-color);
-  outline-offset: 2px;
-}
-
-/* Magpie \u5DF2\u5B89\u88C5\u9875\uFF1A\u63D2\u4EF6\u5757\u5185\u6BCF\u4E2A provider \u4E00\u884C\uFF0C\u8D26\u53F7\u5217\u8868\u53EF\u6298\u53E0\u5C55\u5F00 */
-.cuckoo-root .cuckoo-plugin-title {
-  flex: 1 1 16rem;
-  min-width: 0;
-}
-
-.cuckoo-root .cuckoo-plugin-actions {
-  margin-inline-start: auto;
-}
-
-.cuckoo-root .cuckoo-magpie-provider {
-  padding-top: var(--spacing-3);
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-/* \u5BFC\u51FA / \u5BFC\u5165\u7B49\u5F39\u7A97\u5185\u5BB9\u8F83\u957F\uFF1A\u5728 dialog \u7684 max-height \u5185\u81EA\u5DF1\u6EDA\u52A8\uFF0C\u5934\u90E8\u4E0E\u5E95\u90E8\u64CD\u4F5C\u56FA\u5B9A */
-.cuckoo-root .cuckoo-dialog-scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-inline-end: var(--spacing-2);
-}
-
-/* \u8BA2\u9605\u5E02\u573A\u5361\u7247\uFF1A\u7B49\u9AD8\u3001\u7B80\u4ECB\u53EF\u4F38\u5C55\uFF0C\u64CD\u4F5C\u6309\u94AE\u8D34\u5E95\uFF1B\u6574\u5F20\u5361\u7247\u53EF\u70B9\u5F00\u8BE6\u60C5 */
-.cuckoo-root .cuckoo-market-card {
-  height: 100%;
-  cursor: pointer;
-}
-
-.cuckoo-root .cuckoo-market-card-body {
-  height: 100%;
-}
-
-.cuckoo-root .cuckoo-market-card-title {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.cuckoo-root .cuckoo-market-card-summary {
-  flex: 1 1 auto;
-}
-
-.cuckoo-root .cuckoo-market-card-footer {
-  margin-top: auto;
-}
-
-/* \u63D2\u4EF6\u8BE6\u60C5\u5F39\u7A97\u91CC\u7684 README \u539F\u6587\uFF08\u4FDD\u7559\u6362\u884C\uFF0C\u9650\u9AD8\u6EDA\u52A8\uFF09 */
-.cuckoo-root .cuckoo-readme {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 36vh;
-  overflow: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {
-    transform: none;
-  }
-  .cuckoo-root .astryx-clickable-card {
-    transition-duration: 1ms;
-  }
-}
-
-/* \u5173\u4E8E\u9875\uFF1AQQ \u7FA4\u4E8C\u7EF4\u7801 */
-.cuckoo-root .cuckoo-qq-qr {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  height: auto;
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-element);
-}
-
-/* \u8F93\u5165\u6846\u4E0B\u65B9\u72B6\u6001\u680F\u91CC\u7684 magpie \u8D26\u53F7\u80F6\u56CA\uFF1A\u6392\u5728\u5BBF\u4E3B\u81EA\u5E26\u7684\u4E0A\u4E0B\u6587\u5360\u6BD4\u5706\u73AF\u540E\u9762\uFF08order \u5927\u4E8E\u5706\u73AF\u9ED8\u8BA4\u7684 0\uFF09\u3002
-   \u5BBF\u4E3B composerSeat \u5E26 will-change: transform\uFF08\u4E3A position:fixed \u540E\u4EE3\u5EFA\u5305\u542B\u5757\uFF09\uFF0C\u6240\u4EE5\u80F6\u56CA\u81EA\u8EAB\u4E0D\u80FD\u518D\u5E26 transform/contain\uFF0C
-   \u5426\u5219\u6C14\u6CE1\u4E0E\u8BE6\u60C5\u5361\u7247\uFF08portal \u5230 body\uFF09\u7684 fixed \u5B9A\u4F4D\u4F1A\u9519\u4F4D\u3002hover / \u5C55\u5F00 / \u952E\u76D8\u805A\u7126\u7684\u6D45\u5E95\u4E0E\u7126\u70B9\u73AF\u5728\u8FD9\u91CC\u7ED9\u3002 */
-.cuckoo-account-pill {
-  order: 1;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
-}
-
-.cuckoo-account-pill:hover,
-.cuckoo-account-pill[aria-expanded="true"] {
-  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
-  color: var(--dsw-alias-label-secondary);
-}
-
-.cuckoo-account-pill:focus-visible {
-  outline: 2px solid var(--dsw-alias-border-selected, currentColor);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cuckoo-account-pill {
-    transition-duration: 1ms;
-  }
-}
-/* \u72B6\u6001\u680F Magpie\u300C\u989D\u5EA6\u8BE6\u60C5\u300D\u5361\u7247\uFF08\u89C1 docs/requirements/261231-3h8mfg-magpie-badge-detail-restyle.md\uFF09\u3002
-   \u5361\u7247 portal \u5230 document.body\uFF0C\u4E0D\u5728 .cuckoo-root \u5185\uFF0C\u53D6\u4E0D\u5230 Astryx \u7684 cuckoo \u4E3B\u9898 --color-* token\uFF1B
-   \u6240\u4EE5\u53EA\u7528\u5BBF\u4E3B --dsw-alias-* / --dsw-radius-* / --dsw-elevation-* \u53D8\u91CF + color-mix \u8868\u8FBE\u8D26\u53F7\u9875\u7528\u91CF\u533A\u7684\u89C6\u89C9\u8BED\u8A00
-   \uFF08\u5706\u89D2\u6E10\u53D8\u5361\u7247\u3001\u5927\u5706\u73AF\u3001\u8BFB\u6570\u5C42\u7EA7\u3001\u7EC6\u8FDB\u5EA6\u6761\u3001\u5E95\u90E8 chips\uFF09\uFF0C\u6240\u6709\u53D8\u91CF\u90FD\u5E26\u515C\u5E95\u503C\uFF0C\u6D45/\u6DF1\u8272\u7531\u5BBF\u4E3B token \u5207\u6362\u3002
-   \u89C4\u5219\u4E0D\u52A0 .cuckoo-root \u9650\u5B9A\uFF0C\u4E0E .cuckoo-account-pill \u4E00\u6837\u4F5C\u7528\u4E8E body \u4E0B\u7684 portal\u3002 */
-.cuckoo-badge-pop,
-.cuckoo-badge-pop * {
-  box-sizing: border-box;
-}
-
-/* \u7528\u91CF\u5206\u6863\uFF1Aok = \u5BBF\u4E3B business \u84DD\uFF08\u4E0E\u8D26\u53F7\u9875\u9ED8\u8BA4\u5F3A\u8C03\u8272\u540C\u6E90\uFF09\u3001warn = \u6A59\u3001full = \u7EA2\u3002
-   \u6587\u5B57/\u5706\u73AF/\u8FDB\u5EA6\u6761\u7528\u6DF7\u5165\u4E3B\u6587\u5B57\u8272\u7684\u6DF1\u8272\u7248\u4FDD\u8BC1\u5BF9\u6BD4\u5EA6\uFF08\u6D45/\u6DF1\u8272\u90FD \u2265 4.5:1\uFF09\uFF0C\u5E95\u8272\u53EA\u7528\u540C\u8272 12% \u8F7B\u67D3\u3002 */
-.cuckoo-badge-pop[data-tone="ok"],
-.cuckoo-badge-pop [data-tone="ok"] {
-  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));
-}
-.cuckoo-badge-pop[data-tone="warn"],
-.cuckoo-badge-pop [data-tone="warn"] {
-  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));
-}
-.cuckoo-badge-pop[data-tone="full"],
-.cuckoo-badge-pop [data-tone="full"] {
-  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 70%, var(--dsw-alias-label-primary, #0f1115));
-}
-
-.cuckoo-badge-card {
-  width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding: 14px 14px 12px;
-  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-  border-radius: var(--dsw-radius-xl, 20px);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 11%, var(--dsw-alias-bg-layer-2, #fff)) 0%,
-    var(--dsw-alias-bg-layer-2, #fff) 46%
-  );
-  box-shadow: var(--dsw-elevation-prominent, 0 3px 8px rgba(0, 0, 0, 0.08));
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-family: inherit;
-  font-size: 12px;
-  line-height: 18px;
-  -webkit-font-smoothing: antialiased;
-}
-
-.cuckoo-badge-icon {
-  display: block;
-  flex: none;
-  width: 12px;
-  height: 12px;
-}
-
-/* \u6807\u9898\u884C\uFF1A\u54C1\u724C\u8272\u5C0F\u56FE\u6807 + \u6807\u9898 + \u53F3\u4FA7\u4E3B\u7A97\u53E3\u6C47\u603B\u80F6\u56CA\u3002 */
-.cuckoo-badge-head {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-.cuckoo-badge-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 14%, transparent);
-  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));
-}
-.cuckoo-badge-mark .cuckoo-badge-icon {
-  width: 13px;
-  height: 13px;
-}
-.cuckoo-badge-title {
-  color: var(--dsw-alias-label-primary, #0f1115);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: 0.01em;
-}
-.cuckoo-badge-summary {
-  flex: none;
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--cuckoo-badge-signal) 12%, transparent);
-  color: var(--cuckoo-badge-signal);
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 16px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* \u8D26\u53F7\u884C\uFF1A\u72B6\u6001\u70B9 + \u8D26\u53F7\u540D + provider + \u53F3\u4FA7\u72B6\u6001\u80F6\u56CA\uFF08\u989C\u8272\u4E0D\u662F\u552F\u4E00\u4FE1\u53F7\uFF0C\u72B6\u6001\u6587\u5B57\u59CB\u7EC8\u53EF\u89C1\uFF09\u3002 */
-.cuckoo-badge-account {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  margin-top: 8px;
-  padding-bottom: 10px;
-  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-}
-.cuckoo-badge-dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-.cuckoo-badge-dot[data-state="ok"] {
-  background: var(--dsw-alias-state-success-primary, #22c55e);
-}
-.cuckoo-badge-dot[data-state="resting"] {
-  background: var(--dsw-alias-state-warn-primary, #f59e0b);
-}
-.cuckoo-badge-dot[data-state="error"] {
-  background: var(--dsw-alias-state-idle-primary, #9ca3af);
-}
-.cuckoo-badge-account-name {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--dsw-alias-label-primary, #0f1115);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cuckoo-badge-provider {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-size: 11.5px;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cuckoo-badge-status {
-  flex: none;
-  margin-left: auto;
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 16px;
-  white-space: nowrap;
-}
-.cuckoo-badge-status[data-state="ok"] {
-  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 12%, transparent);
-  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 52%, var(--dsw-alias-label-primary, #0f1115));
-}
-.cuckoo-badge-status[data-state="resting"] {
-  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 14%, transparent);
-  color: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));
-}
-.cuckoo-badge-status[data-state="error"] {
-  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 12%, transparent);
-  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 78%, var(--dsw-alias-label-primary, #0f1115));
-}
-
-/* \u4E3B\u7A97\u53E3 hero\uFF1A\u4EFF\u8D26\u53F7\u9875 .cuckoo-quota-strip \u7684\u5706\u89D2\u6E10\u53D8\u6761 + 56px \u5927\u5706\u73AF + \u5927\u53F7\u8BFB\u6570 + \u91CD\u7F6E\u65F6\u95F4\u3002 */
-.cuckoo-badge-hero {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  margin-top: 10px;
-  padding: 12px;
-  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 16%, var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1)));
-  border-radius: 14px;
-  background: linear-gradient(
-    105deg,
-    color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 16%, var(--dsw-alias-bg-layer-2, #fff)),
-    color-mix(in srgb, var(--dsw-alias-bg-base, #fff) 40%, var(--dsw-alias-bg-layer-2, #fff)) 56%
-  );
-}
-.cuckoo-badge-ring {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  color: var(--cuckoo-badge-signal);
-}
-.cuckoo-badge-ring svg {
-  display: block;
-  overflow: visible;
-}
-.cuckoo-badge-hero-info {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.cuckoo-badge-hero-name {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cuckoo-badge-hero-info .cuckoo-badge-reset {
-  margin-top: 2px;
-}
-
-/* \u8BFB\u6570\uFF1A\u5927\u53F7\u52A0\u7C97\u6570\u503C + \u6B21\u8981\u4E0A\u9650\uFF1B\u4E0E\u8D26\u53F7\u9875 Reading \u7684\u5C42\u7EA7\u4E00\u81F4\u3002 */
-.cuckoo-badge-reading {
-  display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px;
-  min-width: 0;
-  font-variant-numeric: tabular-nums;
-}
-.cuckoo-badge-amount {
-  color: var(--dsw-alias-label-primary, #0f1115);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: -0.01em;
-}
-.cuckoo-badge-limit {
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 18px;
-  white-space: nowrap;
-}
-.cuckoo-badge-reading-main .cuckoo-badge-amount {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 26px;
-  letter-spacing: -0.025em;
-}
-.cuckoo-badge-reading-main .cuckoo-badge-limit {
-  font-size: 12px;
-}
-.cuckoo-badge-reset {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-size: 11px;
-  line-height: 16px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.cuckoo-badge-reset .cuckoo-badge-icon {
-  opacity: 0.85;
-}
-
-/* \u5176\u4F59\u7A97\u53E3\uFF1A\u4EFF\u8D26\u53F7\u9875 .cuckoo-quota-part \u2014\u2014 \u4E0A\u884C\u540D\u79F0 + \u53F3\u4E0A\u767E\u5206\u6BD4\uFF0C\u4E2D\u884C\u8BFB\u6570 + \u91CD\u7F6E\u65F6\u95F4\uFF0C\u4E0B\u884C\u7EC6\u8FDB\u5EA6\u6761\u3002 */
-.cuckoo-badge-parts {
-  display: flex;
-  flex-direction: column;
-  margin-top: 8px;
-}
-.cuckoo-badge-part {
-  min-width: 0;
-  padding: 9px 2px 2px;
-}
-.cuckoo-badge-part + .cuckoo-badge-part {
-  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-}
-.cuckoo-badge-part-label {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-}
-.cuckoo-badge-part-name {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cuckoo-badge-part-pct {
-  flex: none;
-  color: var(--cuckoo-badge-signal);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.cuckoo-badge-part-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  min-width: 0;
-  margin-top: 1px;
-}
-.cuckoo-badge-part-line .cuckoo-badge-reset {
-  margin-left: auto;
-}
-.cuckoo-badge-bar {
-  height: 6px;
-  margin-top: 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 20%, transparent);
-}
-.cuckoo-badge-bar-fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--cuckoo-badge-signal);
-}
-.cuckoo-badge-bar[data-tone="ok"] .cuckoo-badge-bar-fill {
-  background: linear-gradient(
-    to right,
-    var(--cuckoo-badge-signal),
-    color-mix(in srgb, var(--dsw-alias-chart-messages, #4d93f8) 50%, var(--cuckoo-badge-signal))
-  );
-}
-
-.cuckoo-badge-error {
-  margin-top: 8px;
-  padding: 8px 10px;
-  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 22%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 9%, transparent);
-  color: var(--cuckoo-badge-signal);
-  font-size: 12px;
-  line-height: 18px;
-  overflow-wrap: anywhere;
-}
-.cuckoo-badge-empty {
-  padding: 12px 2px 4px;
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-size: 12px;
-  line-height: 18px;
-}
-
-/* \u5E95\u90E8\u5143\u4FE1\u606F\uFF1A\u5C0F chips\uFF0C\u5957\u9910\u7528\u54C1\u724C\u8272\u8F7B\u67D3\uFF0C\u5176\u4F59\u4E2D\u6027\u3002 */
-.cuckoo-badge-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-}
-.cuckoo-badge-chip {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 12%, transparent);
-  color: var(--dsw-alias-label-secondary, #61666b);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 16px;
-  overflow-wrap: anywhere;
-}
-.cuckoo-badge-chip-plan {
-  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 12%, transparent);
-  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));
-}
-
-/* \u7BAD\u5934\uFF1A\u5E95\u8272\u4E0E\u5361\u7247\u8FB9\u7F18\u4E00\u81F4\uFF08\u4E0A\u65B9\u6E10\u53D8\u7684\u8D77\u59CB\u8272 / \u4E0B\u65B9\u7EAF\u5E95\u8272\uFF09\uFF0C\u5E26\u540C\u8272\u63CF\u8FB9\u3002 */
-.cuckoo-badge-arrow {
-  width: 12px;
-  height: 12px;
-  transform: rotate(45deg);
-  background: var(--dsw-alias-bg-layer-2, #fff);
-}
-.cuckoo-badge-arrow[data-side="top"] {
-  border-right: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-}
-.cuckoo-badge-arrow[data-side="bottom"] {
-  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-  border-left: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
-  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 11%, var(--dsw-alias-bg-layer-2, #fff));
-}
-
-
-/*
- * \u53EF\u66F4\u65B0\u63D0\u9192\u7EA2\u70B9\uFF1A\u4E24\u5904\u5171\u7528\u540C\u4E00\u5F62\u72B6\u3002
- * 1) \u5BBF\u4E3B\u4FA7\u680F\u7684 cuckoo \u9762\u677F\u5165\u53E3\uFF08entry.tsx \u7684 CuckooTrailing\uFF0C\u6E32\u67D3\u5728\u5BBF\u4E3B React \u6811\u91CC\uFF0C\u4E0D\u5728 .cuckoo-root \u5185\uFF09\uFF1B
- * 2) \u9762\u677F\u5185\u5BFC\u822A\u300CMagpie \u63D2\u4EF6 \u2192 \u5DF2\u5B89\u88C5\u300D\uFF08ui.tsx \u7684 UpdateDot\uFF09\u3002
- * \u6240\u4EE5\u8FD9\u4E00\u6761\u4E0D\u80FD\u9650\u5B9A\u5728 .cuckoo-root \u4E0B\u3002\u989C\u8272\u53D6\u6CE8\u5165\u5230 :root \u7684 Astryx --color-error\uFF08light-dark \u8DDF\u968F\u5BBF\u4E3B color-scheme\uFF09\uFF0C
- * \u5C3A\u5BF8 --spacing-2\uFF080.5rem\uFF09\u4E0E\u5BBF\u4E3B\u81EA\u5DF1\u7684\u4FA7\u680F\u63D0\u793A\u70B9\u540C\u4E00\u91CF\u7EA7\uFF1B\u7EAF\u88C5\u9970\u4FE1\u53F7\uFF0C\u542B\u4E49\u7531\u65C1\u8FB9\u53EF\u89C1\u6587\u6848 + aria-label \u627F\u8F7D\u3002
- */
-.cuckoo-update-dot {
-  display: inline-block;
-  flex: none;
-  width: var(--spacing-2);
-  height: var(--spacing-2);
-  border-radius: var(--radius-full);
-  background: var(--color-error);
-  box-sizing: border-box;
-}
-
-
-/* \u670D\u52A1\u5546\u8BE6\u60C5\u5F39\u7A97\uFF08\u89C1 docs/requirements/261229-d3t4il-magpie-detail-integrate.md\uFF09\uFF1A
-   \u9875\u7B7E\u6761\u4E0E\u5E95\u90E8\u5173\u95ED\u56FA\u5B9A\uFF0C\u53EA\u6709\u5F53\u524D pane \u6EDA\u52A8\uFF1B\u8D26\u53F7\u7528\u91CF\u9ED8\u8BA4\u6298\u53E0\uFF0C\u73AF\u4E0A\u60AC\u505C/\u805A\u7126\u770B\u660E\u7EC6\u3002
-   \u6240\u6709\u989C\u8272/\u95F4\u8DDD/\u5706\u89D2\u5747\u53D6\u81EA\u4E3B\u9898 token\uFF0C\u4E0D\u5199\u6B7B hex/px\u3002 */
-.cuckoo-root .cuckoo-detail-tabbar {
-  flex: none;
-  border-bottom: var(--border-width) solid var(--color-border);
-  padding-bottom: var(--spacing-2);
-}
-
-.cuckoo-root .cuckoo-detail-panes {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.cuckoo-root .cuckoo-detail-pane {
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.cuckoo-root .cuckoo-detail-pane[hidden] {
-  display: none;
-}
-
-.cuckoo-root .cuckoo-detail-controls {
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-/* \u89C1 261229-n5g5q2\u3002\u5237\u65B0\u6309\u94AE\u540E\u7684\u300C\u4E0A\u6B21\u5237\u65B0\u300D\u65F6\u95F4\u4FDD\u6301\u4E00\u884C\uFF0C\u4E0D\u628A\u65F6\u95F4\u62C6\u5F00\u3002 */
-.cuckoo-root .cuckoo-detail-last-refresh {
-  white-space: nowrap;
-}
-
-/* \u89C1 261229-o6npsf\u3002\u989D\u5EA6\u4F18\u5148\u7684\u300C\u989D\u5EA6\u4F7F\u7528\u4E0A\u9650\u300D\u8F93\u5165\u4E0E\u4FDD\u5B58\u6309\u94AE\uFF1A\u7D27\u51D1\u4E00\u884C\uFF0C\u7A84\u5C4F\u968F\u63A7\u5236\u533A\u81EA\u52A8\u6298\u884C\uFF1B
-   \u8F93\u5165\u6846\u5BBD\u5EA6\u7528\u4E3B\u9898 token\uFF1B\u9519\u8BEF/\u6210\u529F\u63D0\u793A\u5355\u72EC\u4E00\u884C\u663E\u793A\u5728\u63A7\u5236\u533A\u4E0B\u65B9\uFF08\u907F\u514D detached FieldStatus \u79BB\u573A\u6B8B\u7559\uFF09\u3002 */
-.cuckoo-root .cuckoo-quota-limit {
-  row-gap: var(--spacing-1);
-}
-.cuckoo-root .cuckoo-quota-limit-note {
-  overflow-wrap: anywhere;
-}
-
-/* \u89C1 261229-co9vms\u3002\u53EA\u7531\u6298\u53E0\u903B\u8F91\u6062\u590D\u9996\u4E2A\u53EF\u89C1\u8D26\u53F7\uFF0C\u907F\u514D\u6D4F\u89C8\u5668\u518D\u6B21\u8865\u507F\u6EDA\u52A8\u4F4D\u7F6E\u3002 */
-.cuckoo-root #cuckoo-detail-panel-accounts {
-  overflow-anchor: none;
-}
-.cuckoo-root .cuckoo-detail-account-row {
-  width: 100%;
-  min-width: 0;
-  container: cuckoo-account / inline-size;
-  font-variant-numeric: tabular-nums;
-}
-.cuckoo-root .cuckoo-detail-account-line {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) fit-content(33%);
-}
-/* \u89C1 261229-41op4k\u3002\u6574\u884C\u53EF\u70B9\uFF0C\u53F3\u4FA7\u64CD\u4F5C\u548C\u5DE6\u4FA7\u8FDB\u5EA6\u73AF\u4FDD\u6301\u5404\u81EA\u7684\u547D\u4E2D\u533A\u57DF\u3002 */
-.cuckoo-root .cuckoo-detail-expandable {
-  cursor: pointer;
-  border-radius: var(--radius-inner);
-}
-.cuckoo-root .cuckoo-detail-identity button {
-  flex: none;
-  color: var(--color-text-secondary);
-}
-.cuckoo-root .cuckoo-detail-identity button[aria-expanded="true"] {
-  color: var(--color-text-accent);
-}
-@media (hover: hover) {
-  .cuckoo-root .cuckoo-detail-expandable:hover:not(:has(.cuckoo-detail-ring:hover, .cuckoo-detail-row-actions:hover, .cuckoo-detail-checkin button:hover)) {
-    background: var(--color-background-muted);
-  }
-}
-.cuckoo-root .cuckoo-detail-account-line:not(:has(.cuckoo-detail-checkin)) {
-  grid-template-columns: minmax(0, 1fr) fit-content(50%);
-}
-/* \u89C1 261229-c72akp\u3002\u6700\u591A\u4E09\u7EC4\u7B80\u77ED\u5012\u8BA1\u65F6\uFF0C\u7CBE\u786E\u7684\u91CD\u7F6E\u65F6\u95F4\u901A\u8FC7\u60AC\u505C\u4E0E\u952E\u76D8\u805A\u7126\u67E5\u770B\u3002 */
-.cuckoo-root .cuckoo-detail-next-reset {
-  min-width: 0;
-  color: var(--color-text-secondary);
-  white-space: nowrap;
-}
-.cuckoo-root .cuckoo-detail-next-reset:focus-visible {
-  outline: var(--border-width) solid var(--focus-outline-color);
-  outline-offset: var(--spacing-1);
-  border-radius: var(--radius-inner);
-}
-@container cuckoo-account (width > 38rem) {
-  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 11.5rem fit-content(24%);
-  }
-  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset):not(:has(.cuckoo-detail-checkin)) {
-    grid-template-columns: minmax(0, 1fr) 11.5rem fit-content(35%);
-  }
-}
-.cuckoo-root .cuckoo-detail-identity,
-.cuckoo-root .cuckoo-detail-checkin,
-.cuckoo-root .cuckoo-detail-meta,
-.cuckoo-root .cuckoo-detail-tip-name,
-.cuckoo-root .cuckoo-detail-row-actions {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.cuckoo-root .cuckoo-detail-tip-value {
-  text-align: end;
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-/* \u89C1 261229-22g7lg\u3002\u4F11\u606F\u63D0\u793A\u5728\u8D26\u53F7\u884C\u5185\u59CB\u7EC8\u53EF\u89C1\uFF0C\u7A84\u5BB9\u5668\u91CC\u5141\u8BB8\u6362\u884C\uFF1B\u6309\u94AE\u4E0E\u63D0\u793A\u540C\u4E00\u884C\u3001\u7A84\u65F6\u81EA\u52A8\u6298\u5230\u4E0B\u4E00\u884C\u3002 */
-.cuckoo-root .cuckoo-detail-rest {
-  row-gap: var(--spacing-1);
-}
-.cuckoo-root .cuckoo-detail-rest .cuckoo-detail-meta {
-  flex: 1 1 16rem;
-  min-width: 0;
-}
-.cuckoo-root .cuckoo-detail-rest button {
-  flex: none;
-}
-.cuckoo-root .cuckoo-detail-probe-note {
-  row-gap: var(--spacing-0-5);
-}
-/* \u89C1 261229-uo5425\u3002\u8D26\u53F7\u884C\u300C\u4F7F\u7528\u4E2D \xB7 N / \u7A7A\u95F2\u300D\u4E0D\u6362\u884C\uFF1B\u540D\u5B57\u8FC7\u957F\u65F6\u4F18\u5148\u622A\u65AD\u540D\u5B57\uFF0C\u4E0D\u628A\u72B6\u6001\u548C\u64CD\u4F5C\u6324\u51FA\u884C\u3002 */
-.cuckoo-root .cuckoo-detail-name {
-  min-width: 0;
-  flex: 0 1 auto;
-}
-.cuckoo-root .cuckoo-detail-active {
-  flex: none;
-  white-space: nowrap;
-}
-.cuckoo-root .cuckoo-detail-plan {
-  background: var(--color-background-muted);
-  border-radius: var(--radius-inner);
-  padding: var(--spacing-0-5) var(--spacing-1-5);
-  max-width: 45%;
-  flex: none;
-}
-.cuckoo-root .cuckoo-detail-checkin > svg {
-  color: var(--color-icon-success);
-}
-@container cuckoo-account (max-width: 38rem) {
-  .cuckoo-root .cuckoo-detail-account-line {
-    grid-template-columns: minmax(0, 1fr) fit-content(42%);
-    row-gap: var(--spacing-1);
-  }
-  .cuckoo-root .cuckoo-detail-checkin,
-  .cuckoo-root .cuckoo-detail-next-reset {
-    grid-column: 1 / -1;
-    padding-inline-start: var(--spacing-8);
-    flex-wrap: wrap;
-  }
-  .cuckoo-root .cuckoo-detail-row-actions {
-    grid-area: 1 / 2;
-  }
-}
-@container cuckoo-account (32rem <= width <= 38rem) {
-  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) fit-content(24%);
-  }
-  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) .cuckoo-detail-identity {
-    grid-area: 1 / 1 / 3 / 2;
-  }
-  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) .cuckoo-detail-row-actions {
-    grid-area: 1 / 3 / 3 / 4;
-  }
-  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) :is(.cuckoo-detail-checkin, .cuckoo-detail-next-reset) {
-    grid-column: 2;
-    padding-inline-start: 0;
-  }
-}
-
-.cuckoo-root .cuckoo-detail-ring-ok {
-  --signal: var(--color-text-teal);
-  --tint: var(--color-border-teal);
-}
-.cuckoo-root .cuckoo-detail-ring-resting {
-  --signal: var(--color-text-orange);
-  --tint: var(--color-border-orange);
-}
-.cuckoo-root .cuckoo-detail-ring-error {
-  --signal: var(--color-text-purple);
-  --tint: color-mix(in srgb, var(--color-border-purple) 55%, var(--color-border-blue));
-}
-.cuckoo-root .cuckoo-detail-ring-banned {
-  --signal: var(--color-text-red);
-  --tint: var(--color-border-red);
-}
-.cuckoo-root .cuckoo-detail-ring {
-  flex: none;
-  width: var(--spacing-6);
-  height: var(--spacing-6);
-  cursor: help;
-  border-radius: 50%;
-  color: color-mix(in srgb, var(--tint, var(--color-border-emphasized)) 73%, var(--signal, var(--color-text-secondary)));
-}
-.cuckoo-root .cuckoo-detail-ring:hover,
-.cuckoo-root .cuckoo-detail-ring:focus-visible {
-  color: var(--signal, var(--color-text-secondary));
-  outline: var(--border-width) solid var(--color-border-emphasized);
-}
-
-/* \u6C47\u603B\u8BFB\u6570\u4E0E\u5176\u4ED6\u7A97\u53E3\u5206\u5F00\u6392\uFF0C\u7A84\u5F39\u7A97\u8BA9\u6240\u6709\u7A97\u53E3\u8FDB\u5165\u540C\u4E00\u7F51\u683C\u3002 */
-.cuckoo-root .cuckoo-quota {
-  container-type: inline-size;
-  container-name: cuckoo-quota;
-}
-.cuckoo-root .cuckoo-quota-strip {
-  background: linear-gradient(
-    105deg,
-    color-mix(in srgb, var(--color-background-blue) 24%, var(--color-background-surface)),
-    color-mix(in srgb, var(--color-background-body) 52%, var(--color-background-surface)) 40%
-  );
-  border-radius: var(--radius-element);
-  padding: var(--spacing-3) var(--spacing-4);
-}
-.cuckoo-root .cuckoo-usage-cell {
-  color: var(--color-text-accent);
-  min-width: 0;
-  cursor: help;
-  border-radius: var(--radius-inner);
-  overflow-wrap: anywhere;
-}
-.cuckoo-root .cuckoo-usage-cell.cuckoo-quota-warn {
-  color: color-mix(in srgb, var(--color-text-orange) 80%, var(--color-text-primary));
-}
-.cuckoo-root .cuckoo-usage-cell:focus-visible {
-  outline: var(--border-width) solid var(--focus-outline-color);
-  outline-offset: var(--spacing-1);
-}
-.cuckoo-root .cuckoo-quota-main {
-  flex: 0 0 26%;
-  padding-inline-end: var(--spacing-2);
-  box-sizing: border-box;
-}
-.cuckoo-root .cuckoo-quota-strip:not(:has(.cuckoo-quota-parts)) .cuckoo-quota-main {
-  flex-basis: 100%;
-  grid-column: 1 / -1;
-}
-.cuckoo-root .cuckoo-quota-main > svg,
-.cuckoo-root .cuckoo-quota-reset {
-  flex: none;
-}
-.cuckoo-root .cuckoo-quota-primary,
-.cuckoo-root .cuckoo-quota-reading {
-  min-width: 0;
-}
-.cuckoo-root .cuckoo-quota-reading {
-  align-items: baseline;
-}
-.cuckoo-root .cuckoo-quota-reading > :first-child {
-  letter-spacing: -0.025em;
-  line-height: 1.18;
-}
-.cuckoo-root .cuckoo-quota-parts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
-  flex: 1;
-  min-width: 0;
-  column-gap: var(--spacing-5);
-  row-gap: var(--spacing-4);
-}
-.cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {
-  border-inline-start: var(--border-width) solid var(--color-border);
-  padding-inline-start: var(--spacing-5);
-}
-.cuckoo-root .cuckoo-quota-label > :nth-child(2) {
-  white-space: nowrap;
-}
-.cuckoo-root .cuckoo-quota-reset {
-  color: var(--color-text-secondary);
-}
-.cuckoo-root .cuckoo-quota-part .astryx-progress-bar-track {
-  height: var(--spacing-1-5);
-  background: color-mix(in srgb, var(--color-border-emphasized) 68%, transparent);
-  border-radius: var(--radius-none);
-  mask: linear-gradient(to right, currentColor 80%, transparent 80%) 0 0 / 5% 100%;
-}
-.cuckoo-root .cuckoo-quota-part .astryx-progress-bar-fill {
-  border-radius: var(--radius-none);
-  background: linear-gradient(
-    to right,
-    var(--color-text-accent),
-    color-mix(in srgb, var(--color-border-blue) 48%, var(--color-text-accent))
-  );
-}
-.cuckoo-root .cuckoo-quota-part.cuckoo-quota-warn .astryx-progress-bar-fill {
-  background: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));
-}
-.cuckoo-root .cuckoo-quota-main.cuckoo-quota-warn > svg circle {
-  color: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));
-}
-.cuckoo-root .cuckoo-quota-part .astryx-progress-bar {
-  margin-block-start: var(--spacing-0-5);
-}
-.cuckoo-root .cuckoo-quota-part {
-  justify-content: space-between;
-}
-@container cuckoo-quota (max-width: 44rem) {
-  .cuckoo-root .cuckoo-quota-strip {
-    padding: var(--spacing-3);
-  }
-  .cuckoo-root .cuckoo-quota-main {
-    flex-basis: 30%;
-  }
-  .cuckoo-root .cuckoo-quota-parts {
-    column-gap: var(--spacing-3);
-    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
-  }
-  .cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {
-    padding-inline-start: var(--spacing-3);
-  }
-}
-@container cuckoo-quota (max-width: 40rem) {
-  .cuckoo-root .cuckoo-quota-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--spacing-4);
-    row-gap: var(--spacing-4);
-    align-items: center;
-  }
-  .cuckoo-root .cuckoo-quota-parts,
-  .cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {
-    display: contents;
-    border: none;
-    padding: 0;
-  }
-  .cuckoo-root .cuckoo-quota-main {
-    gap: var(--spacing-1-5);
-    padding: 0;
-  }
-  .cuckoo-root .cuckoo-quota-main > svg {
-    width: var(--spacing-10);
-    height: var(--spacing-10);
-  }
-  .cuckoo-root .cuckoo-quota-main .cuckoo-quota-reading > :first-child {
-    font-size: var(--font-size-lg);
-  }
-}
-@container cuckoo-quota (max-width: 20rem) {
-  .cuckoo-root .cuckoo-quota-strip {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* \u6A21\u578B\u9875\u5DE5\u5177\u680F\u5438\u9876\uFF1A\u6A21\u578B\u5F88\u591A\u65F6\u5168\u9009/\u6D4B\u8BD5\u5165\u53E3\u4ECD\u53EF\u89C1\uFF1B\u7A84\u5C4F\u53D6\u6D88\u5438\u9876\u907F\u514D\u6324\u5360\u9AD8\u5EA6\u3002 */
-.cuckoo-root .cuckoo-detail-models-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--color-background-surface);
-  border-bottom: var(--border-width) solid var(--color-border);
-}
-
-.cuckoo-root .cuckoo-detail-model-cell {
-  min-width: 0;
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-element);
-  background: var(--color-background-surface);
-}
-
-.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]) {
-  border-color: var(--color-accent);
-  background: var(--color-accent-muted);
-}
-
-.cuckoo-root .cuckoo-detail-model-cell:hover,
-.cuckoo-root .cuckoo-detail-model-cell:focus-within {
-  background: var(--color-background-muted);
-}
-
-.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]):hover,
-.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]):focus-within {
-  background: var(--color-accent-muted);
-}
-
-.cuckoo-root .cuckoo-detail-model-toggle {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: auto;
-  padding: var(--spacing-2);
-  justify-content: start;
-  text-align: start;
-  background: transparent;
-}
-
-.cuckoo-root .cuckoo-detail-model-toggle[aria-pressed="false"] {
-  color: var(--color-text-primary);
-}
-
-.cuckoo-root .cuckoo-detail-model-toggle:hover {
-  background: transparent;
-}
-
-.cuckoo-root .cuckoo-detail-model-toggle > span > span {
-  align-items: stretch;
-  justify-content: start;
-  width: 100%;
-  min-width: 0;
-}
-
-.cuckoo-root .cuckoo-detail-model-text > * {
-  width: 100%;
-  min-width: 0;
-}
-
-.cuckoo-root .cuckoo-detail-model-text {
-  width: 100%;
-  min-width: 0;
-}
-
-/* \u89C1 261231-o3uhog\u3002\u63A5\u5165\u53EA\u5448\u73B0\u4E00\u4E2A\u51B3\u7B56\uFF0C\u957F\u5305\u540D\u5728\u56FA\u5B9A\u4FA7\u680F\u65C1\u4E5F\u5E94\u53EF\u8BFB\u3002 */
-.cuckoo-root .cuckoo-connect {
-  width: 100%;
-  min-width: 0;
-  max-width: calc(var(--cuckoo-content-max) * 0.58);
-  margin-inline: auto;
-  box-sizing: border-box;
-}
-.cuckoo-root .cuckoo-connect-copy {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.cuckoo-root .cuckoo-detail-free {
-  color: var(--color-on-success);
-  background: var(--color-success);
-  border-radius: var(--radius-inner);
-  padding-inline: var(--spacing-1-5);
-  white-space: nowrap;
-}
-.cuckoo-root .cuckoo-detail-model-actions {
-  color: var(--color-text-secondary);
-  flex: none;
-}
-/* \u89C1 261229-co9vms\u3002\u4FDD\u7559\u5360\u4F4D\u548C Tab \u987A\u5E8F\uFF0C\u9F20\u6807\u70B9\u51FB\u7559\u4E0B\u7684\u666E\u901A\u7126\u70B9\u4E0D\u5E94\u4F7F\u6309\u94AE\u5E38\u9A7B\u3002 */
-@media (hover: hover) and (pointer: fine) {
-  .cuckoo-root .cuckoo-detail-model-actions {
-    transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);
-  }
-  .cuckoo-root .cuckoo-detail-model-cell:not(:hover):not(:has(:focus-visible)) .cuckoo-detail-model-actions {
-    opacity: 0;
-    pointer-events: none;
-  }
-}
-
-.cuckoo-root .cuckoo-detail-footer {
-  flex: none;
-  padding-top: var(--spacing-3);
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-@media (max-width: 32rem) {
-  .cuckoo-root .cuckoo-detail-tabbar [role='tab'] svg,
-  .cuckoo-root .cuckoo-detail-tabbar > button svg {
-    display: none;
-  }
-  .cuckoo-root .cuckoo-detail-tabbar [role='tab'],
-  .cuckoo-root .cuckoo-detail-tabbar > button {
-    padding-inline: var(--spacing-1);
-  }
-  .cuckoo-root .cuckoo-detail-models-toolbar {
-    position: static;
-  }
-}
-
-/* \u89C1 270102-50n7a5\uFF1A\u670D\u52A1\u5546\u8BE6\u60C5\u300C\u8D26\u53F7\u300D\u9875\u7B7E\u9876\u90E8\u7684\u300C\u6240\u6709\u8D26\u53F7\u603B\u79EF\u5206\u300D\u6C47\u603B\u5361\u7247\u3002
-   \u7A84\u5BB9\u5668\u91CC\u6807\u9898\u3001\u6570\u5B57\u4E0E\u8BF4\u660E\u5141\u8BB8\u6298\u884C\uFF1B\u53EA\u7528\u4E3B\u9898 token\uFF0C\u4E0D\u5199\u6B7B hex/px\u3002 */
-.cuckoo-root .cuckoo-detail-credits-total {
-  margin-bottom: var(--spacing-3);
-  min-width: 0;
-}
-.cuckoo-root .cuckoo-detail-credits-total-head {
-  min-width: 0;
-  border-radius: var(--radius-inner);
-  cursor: default;
-}
-.cuckoo-root .cuckoo-detail-credits-total-value {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.cuckoo-root .cuckoo-detail-credits-total-detail {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* \u4F1A\u8BDD\u9762\u677F\u300C\u73AF\u5883\u300D\u533A\u5757\u91CC\u7684 Magpie \u8D26\u53F7\u5217\u8868\uFF08\u89C1 docs/requirements/270102-k3m9xw-session-panel-accounts.md\uFF09\u3002
-   \u6E32\u67D3\u5728\u5BBF\u4E3B React \u6811\u91CC\uFF08\u4E0D\u5728 .cuckoo-root \u5185\uFF09\uFF0C\u6240\u4EE5\u9009\u62E9\u5668\u4E0D\u52A0 .cuckoo-root \u524D\u7F00\uFF0C\u53EA\u4F5C\u7528\u4E8E .cuckoo-magpie-accounts\uFF1B
-   \u884C DOM \u590D\u7528\u5BBF\u4E3B data-session-panel-row / data-row-part \u7ED3\u6784\uFF0C\u989C\u8272/\u5B57\u53F7\u53EA\u7528\u5BBF\u4E3B --dsw-* \u53D8\u91CF + color-mix\u3002
-   \u5BBF\u4E3B\u7ED9\u884C\u7684\u57FA\u7840\u6837\u5F0F\uFF08flex\u3001min-height 28px\u3001font xs-13\u3001padding 0 6px\uFF09\u5DF2\u591F\u7528\uFF0C\u8FD9\u91CC\u53EA\u8986\u76D6\u9700\u8981\u591A\u5217/\u6362\u884C\u7684\u90E8\u5206\u3002 */
-.cuckoo-magpie-accounts {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-row {
-  flex: none;
-  min-width: 0;
-  min-height: 28px;
-  align-items: center;
-}
-
-/* \u72B6\u6001\u73AF\u5360\u5BBF\u4E3B 16px \u56FE\u6807\u4F4D\uFF0C\u4F46\u7528 20px \u5C0F\u73AF\u5BF9\u9F50\u8D26\u53F7\u8BE6\u60C5\u7684\u6298\u53E0\u73AF\uFF1B\u5BBF\u4E3B svg 16px \u89C4\u5219\u5728\u6B64\u8986\u76D6\u3002 */
-.cuckoo-magpie-accounts [data-row-part="icon"].cuckoo-magpie-accounts-icon {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  cursor: default;
-}
-
-.cuckoo-magpie-accounts [data-row-part="icon"].cuckoo-magpie-accounts-icon > svg {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  flex: none;
-  color: var(--dsw-alias-label-tertiary, #9ca3af);
-}
-
-/* \u5206\u6863\u4E0E\u72B6\u6001\u680F\u80F6\u56CA/\u8D26\u53F7\u9875\u4E00\u81F4\uFF1Aok = business \u84DD\u3001warn = \u6A59\uFF08\u226590%\uFF09\u3001full = \u7EA2\uFF08\u2265100%\uFF09\u3001neutral = \u65E0\u7528\u91CF\u7070\u3002 */
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="ok"] {
-  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="warn"] {
-  color: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="full"] {
-  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 70%, var(--dsw-alias-label-primary, #0f1115));
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="neutral"] {
-  color: var(--dsw-alias-label-tertiary, #9ca3af);
-}
-
-/* \u5BBF\u4E3B [data-row-part=content] \u662F\u5355\u884C\u7701\u7565\uFF1B\u8FD9\u91CC\u6539\u6210\u4E00\u884C\u591A\u6BB5\uFF1A\u540D\u5B57\uFF08\u53EF\u7701\u7565\uFF09+\u300C\u5F53\u524D\u300D+ \u72B6\u6001 + \u5957\u9910\u3002 */
-.cuckoo-magpie-accounts [data-row-part="content"].cuckoo-magpie-accounts-content {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: auto;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: clip;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-name {
-  min-width: 0;
-  flex: 0 1 auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-  color: var(--dsw-alias-label-primary, #0f1115);
-}
-
-/* \u5C0F\u53F7 pill\uFF1A\u5957\u9910\u7528\u5BBF\u4E3B\u7684 hover \u6D45\u5E95 + \u6B21\u8981\u6587\u5B57\uFF1B\u300C\u5F53\u524D\u300D\u7528 business \u84DD\u8F7B\u67D3 + \u6DF7\u5165\u4E3B\u6587\u5B57\u8272\u4FDD\u8BC1\u5BF9\u6BD4\u5EA6\u3002 */
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-tag {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  height: 16px;
-  padding: 0 5px;
-  border-radius: var(--dsw-radius-xs, 4px);
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-plan {
-  color: var(--dsw-alias-label-secondary, #61666b);
-  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-current {
-  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));
-  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 12%, transparent);
-}
-
-/* \u72B6\u6001\u70B9 + \u53EF\u89C1\u6587\u5B57\uFF1A\u4F7F\u7528\u4E2D = business \u84DD\u70B9 + \u4E3B\u8272 medium\uFF1B\u7A7A\u95F2 = idle \u7070\u70B9 + \u4E09\u7EA7\u6587\u5B57\u3002 */
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  line-height: 18px;
-  white-space: nowrap;
-  color: var(--dsw-alias-label-tertiary, #9ca3af);
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--dsw-alias-state-idle-primary, #9ca3af);
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status[data-active="true"] {
-  color: var(--dsw-alias-label-primary, #0f1115);
-  font-weight: 500;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status[data-active="true"] .cuckoo-magpie-accounts-dot {
-  background: var(--dsw-alias-state-business-primary, #4176e6);
-}
-
-/* \u6298\u53E0\u6309\u94AE\u884C\uFF1A\u4E0E\u5BBF\u4E3B PanelFold \u540C\u6784\uFF08div[data-session-panel-row=fold] > button[data-row-part=body]\uFF09\uFF0C
-   \u5BBF\u4E3B\u9762\u677F\u6837\u5F0F\u8868\u5DF2\u7ED9 button \u91CD\u7F6E\u3001\u6574\u884C hover/active \u6D45\u5E95\u4E0E\u952E\u76D8\u7126\u70B9\u73AF\uFF1B\u8FD9\u91CC\u8865 12px \u4E09\u7EA7\u6587\u5B57\u548C 14px \u7BAD\u5934\u3002 */
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row {
-  flex: none;
-  min-width: 0;
-  min-height: 28px;
-  align-items: center;
-  color: var(--dsw-alias-label-tertiary, #9ca3af);
-  font-size: 12px;
-  line-height: 18px;
-  font-variant-numeric: tabular-nums;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row > button[data-row-part="body"].cuckoo-magpie-accounts-fold {
-  flex: auto;
-  min-width: 0;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="icon"].cuckoo-magpie-accounts-fold-icon {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="icon"].cuckoo-magpie-accounts-fold-icon > svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="content"].cuckoo-magpie-accounts-fold-label {
-  flex: auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-@media (hover: hover) {
-  .cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row:hover {
-    color: var(--dsw-alias-label-secondary, #61666b);
-  }
-}
-
-.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row:has(> button:focus-visible) {
-  color: var(--dsw-alias-label-secondary, #61666b);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row > button {
-    transition: none;
-  }
-}
+var cuckoo_default2 = `/*\r
+ * cuckoo \u9875\u7684\u5E03\u5C40\u9AA8\u67B6\u3002\r
+ * \u989C\u8272\u3001\u5B57\u4F53\u3001\u5706\u89D2\u3001\u7EC4\u4EF6\u6001\u4E00\u5F8B\u6765\u81EA src/themes/cuckoo/cuckooTheme.ts \u7F16\u8BD1\u51FA\u7684\u4E3B\u9898\uFF1B\r
+ * \u8FD9\u91CC\u53EA\u8D1F\u8D23 Astryx \u6CA1\u6709\u76F4\u63A5\u63D0\u4F9B\u7684\u9875\u9762\u7EA7\u5E03\u5C40\uFF08\u6839\u9AD8\u5EA6\u3001\u5185\u5BB9\u5217\u5BBD\u3001\u54C1\u724C\u5757\uFF09\u3002\r
+ */\r
+\r
+.cuckoo-root {\r
+  width: 100%;\r
+  height: 100%;\r
+  display: block;\r
+  overflow: hidden;\r
+}\r
+\r
+/* \u5BBF\u4E3B\u7ED9\u7684\u662F\u56FA\u5B9A\u9AD8\u5EA6\u9762\u677F\uFF1A\u5916\u58F3\u9501\u6B7B\u5728 100%\uFF0C\u6EDA\u52A8\u53EA\u53D1\u751F\u5728 AppShell \u7684\u4E3B\u533A\u57DF\u5185\u3002 */\r
+.cuckoo-root > .astryx-app-shell {\r
+  width: 100%;\r
+  height: 100% !important;\r
+  max-height: 100% !important;\r
+  max-width: none;\r
+  overflow: hidden;\r
+}\r
+\r
+.cuckoo-root .astryx-layout {\r
+  width: 100%;\r
+  max-width: none;\r
+}\r
+\r
+/* \u5185\u5BB9\u5217\u4ECE\u539F\u6765\u7684 800px \u653E\u5BBD\u5230 74rem\uFF08\u7EA6 1184px\uFF09\uFF0C\u5DE6\u53F3\u5BF9\u79F0\uFF1B\u7A84\u5C4F\u81EA\u7136\u6536\u7F29\u3002 */\r
+.cuckoo-root .astryx-layout-content {\r
+  padding-bottom: var(--spacing-10);\r
+}\r
+\r
+.cuckoo-root .cuckoo-column {\r
+  width: 100%;\r
+  max-width: var(--cuckoo-content-max);\r
+  margin-inline: auto;\r
+  /* Section \u7528\u8D1F\u5916\u8FB9\u8DDD\u9003\u9038\u7236\u5BB9\u5668\u7684\u5185\u8FB9\u8DDD\u6765\u5B9E\u73B0\u901A\u680F\uFF1B\u5217\u4FDD\u7559 12px \u5185\u8FB9\u8DDD\uFF0C\r
+     \u8BA9 Section \u6B63\u597D\u8D34\u5230\u5217\u8FB9\u7F18\uFF0C\u800C\u9875\u5934\u7528\u540C\u6837\u7684\u5185\u8FB9\u8DDD\u4E0E\u5361\u7247\u6B63\u6587\u5BF9\u9F50\u3002 */\r
+  padding-inline: var(--spacing-3);\r
+  box-sizing: border-box;\r
+}\r
+\r
+/* Section \u9ED8\u8BA4 width:100% + \u5185\u5BB9\u76D2\u6A21\u578B\uFF0C\u653E\u8FDB\u5E26\u5185\u8FB9\u8DDD\u7684\u5217\u91CC\u4F1A\u5411\u4E24\u4FA7\u5404\u6EA2\u51FA\u534A\u4EFD\u5185\u8FB9\u8DDD\uFF1B\r
+  \u8FD9\u91CC\u7EDF\u4E00\u6210 border-box\uFF0C\u8BA9\u5361\u7247\u8FB9\u7F18\u4E0E\u9875\u5934\u5BF9\u9F50\u3002 */\r
+.cuckoo-root .cuckoo-column .astryx-section {\r
+  box-sizing: border-box;\r
+  width: 100%;\r
+  max-width: 100%;\r
+}\r
+\r
+/* \u54C1\u724C\u5757 */\r
+.cuckoo-root .cuckoo-brand {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: var(--cuckoo-mark-size);\r
+  height: var(--cuckoo-mark-size);\r
+  flex: none;\r
+  border-radius: var(--radius-element);\r
+  background: var(--color-accent);\r
+  color: var(--color-on-accent);\r
+}\r
+\r
+.cuckoo-root .cuckoo-brand svg {\r
+  width: 60%;\r
+  height: 60%;\r
+}\r
+\r
+/* \u54C1\u724C\u4E0B\u7684\u7248\u672C\u4E0E\u72B6\u6001\u5757 */\r
+.cuckoo-root .cuckoo-aside {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: var(--spacing-1);\r
+  padding: var(--spacing-3);\r
+  margin: 0 var(--spacing-2) var(--spacing-3);\r
+  border: var(--border-width) solid var(--color-border);\r
+  border-radius: var(--radius-element);\r
+  background: var(--cuckoo-surface-raised);\r
+}\r
+\r
+/* \u9875\u5934\uFF1A\u6807\u9898\u533A + \u64CD\u4F5C\u533A\uFF0C\u7A84\u5C4F\u81EA\u52A8\u6298\u884C */\r
+.cuckoo-root .cuckoo-page-head {\r
+  display: flex;\r
+  align-items: flex-end;\r
+  justify-content: space-between;\r
+  flex-wrap: wrap;\r
+  gap: var(--spacing-4);\r
+  padding: var(--spacing-2) var(--spacing-3) var(--spacing-1);\r
+}\r
+\r
+.cuckoo-root .cuckoo-page-head-text {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: var(--spacing-1);\r
+  min-width: 0;\r
+  max-width: 62ch;\r
+}\r
+\r
+.cuckoo-root .cuckoo-page-head-actions {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: var(--spacing-2);\r
+  flex-wrap: wrap;\r
+}\r
+\r
+/* \u300C\u4E0D\u4F1A\u7528\uFF1F\u95EE AI\u300D\u4E3B\u5165\u53E3\uFF1A\u5B9E\u5FC3\u5F3A\u8C03\u8272 + \u66F4\u5927\u5B57\u53F7/\u5185\u8FB9\u8DDD\uFF0C\u6BD4\u65C1\u8FB9\u7684\u72B6\u6001\u80F6\u56CA\u548C\u5237\u65B0\u6309\u94AE\u66F4\u663E\u773C\u3002\r
+   \u989C\u8272\u5168\u90E8\u8D70\u4E3B\u9898 token\uFF08\u6D45\u6DF1\u6210\u5BF9\uFF09\uFF0C\u4E0D\u5199\u5177\u4F53\u8272\u503C\uFF1B\u5F62\u72B6\u7528\u5706\u89D2\u80F6\u56CA\uFF0C\u4E0E\u72B6\u6001\u80F6\u56CA\u547C\u5E94\u4F46\u66F4\u91CD\u3002 */\r
+/* Astryx \u7684\u6309\u94AE\u5C3A\u5BF8\u7531 StyleX \u539F\u5B50\u7C7B\uFF08:not(#\\#) \u91CD\u590D\u9009\u62E9\u5668\uFF09\u9501\u5B9A\uFF0C\u666E\u901A\u7C7B\u9009\u62E9\u5668\u4F18\u5148\u7EA7\u4E0D\u591F\uFF0C\r
+   \u6240\u4EE5\u8FD9\u91CC\u53EA\u5BF9\u8FD9\u4E2A\u4E3B\u5165\u53E3\u6309\u94AE\u7528 !important \u8986\u76D6\u5C3A\u5BF8/\u5E95\u8272/\u6587\u5B57\u8272\uFF1B\u5176\u4F59\u6837\u5F0F\u4ECD\u6765\u81EA\u4E3B\u9898 token\u3002 */\r
+.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai {\r
+  height: auto !important;\r
+  min-height: calc(var(--size-element-lg) + var(--spacing-2)) !important;\r
+  padding: var(--spacing-2) var(--spacing-5) !important;\r
+  border-radius: var(--radius-full) !important;\r
+  background-color: var(--color-accent) !important;\r
+  color: var(--color-on-accent) !important;\r
+  font-size: var(--font-size-lg) !important;\r
+  font-weight: var(--font-weight-semibold) !important;\r
+  box-shadow: var(--shadow-low) !important;\r
+}\r
+\r
+.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai:hover:where(:not(:disabled, [aria-disabled="true"])) {\r
+  background-color: var(--color-accent) !important;\r
+  box-shadow: var(--shadow-med) !important;\r
+}\r
+\r
+.cuckoo-root .cuckoo-page-head-actions .cuckoo-ask-ai svg {\r
+  width: 1.25em !important;\r
+  height: 1.25em !important;\r
+}\r
+\r
+/* \u8FD0\u884C\u72B6\u6001\u80F6\u56CA\uFF1A\u5706\u70B9 + \u6587\u6848\uFF0C\u6D45\u5E95\uFF0C\u4E0D\u7528\u5B9E\u5FC3\u5FBD\u6807\u62A2\u6CE8\u610F\u529B */\r
+.cuckoo-root .cuckoo-live {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: var(--spacing-2);\r
+  padding: var(--spacing-1) var(--spacing-3);\r
+  border: var(--border-width) solid var(--color-border);\r
+  border-radius: var(--radius-full);\r
+  background: var(--cuckoo-surface-raised);\r
+  color: var(--color-text-secondary);\r
+  max-width: 100%;\r
+}\r
+\r
+.cuckoo-root .cuckoo-live .astryx-status-dot {\r
+  flex: none;\r
+}\r
+\r
+/* \u533A\u5757\u5185\u7684\u884C\u5F0F\u5217\u8868\u53BB\u6389\u591A\u4F59\u5916\u63CF\u8FB9\uFF0C\u8BA9\u5217\u8868\u878D\u8FDB\u5361\u7247 */\r
+.cuckoo-root .cuckoo-rows .astryx-item {\r
+  padding-inline: var(--spacing-2);\r
+}\r
+\r
+.cuckoo-root .cuckoo-rows .astryx-item:hover {\r
+  background: var(--color-background-muted);\r
+}\r
+\r
+/* \u533A\u5757\u5934\uFF1A\u4E3B\u9898\u8272\u56FE\u6807\u5757 + \u6807\u9898 + \u8BF4\u660E */\r
+.cuckoo-root .cuckoo-section-head {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  gap: var(--spacing-3);\r
+}\r
+\r
+.cuckoo-root .cuckoo-section-icon {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: var(--cuckoo-mark-size-sm);\r
+  height: var(--cuckoo-mark-size-sm);\r
+  border-radius: var(--radius-element);\r
+  background: var(--color-accent-muted);\r
+  color: var(--cuckoo-on-plum-soft);\r
+}\r
+\r
+.cuckoo-root .cuckoo-section-head-text {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: var(--spacing-1);\r
+  flex: 1 1 16rem;\r
+  min-width: 0;\r
+}\r
+\r
+/* \u670D\u52A1\u5546\u5165\u53E3\u5361\u7247 */\r
+.cuckoo-root .astryx-clickable-card.cuckoo-provider {\r
+  display: block;\r
+  width: 100%;\r
+  height: 100%;\r
+  background: var(--cuckoo-surface-raised);\r
+}\r
+\r
+/* \u753B\u5ECA\u5361\u7247\u4FDD\u6301\u7EDF\u4E00\u8282\u594F\uFF0C\u4E0D\u62C9\u9AD8\u5230\u670D\u52A1\u5165\u53E3\u5361\u7247\u7684\u5C3A\u5BF8\u3002 */\r
+.cuckoo-root .astryx-clickable-card.cuckoo-sample {\r
+  display: block;\r
+  width: 100%;\r
+  height: 100%;\r
+  background: var(--cuckoo-surface-raised);\r
+}\r
+\r
+/* \u670D\u52A1\u5546\u5FBD\u8BB0\uFF1AAstryx Avatar \u53EA\u7528\u4E8E\u4EBA\u7269\uFF0C\u8FD9\u91CC\u7528\u5E26\u56FE\u6807\u7684\u4E3B\u9898\u8272\u65B9\u5757 */\r
+.cuckoo-root .cuckoo-mark {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: var(--cuckoo-mark-size);\r
+  height: var(--cuckoo-mark-size);\r
+  flex: none;\r
+  border-radius: var(--radius-container);\r
+  background: var(--cuckoo-mark-plum-bg);\r
+  color: var(--cuckoo-mark-plum-fg);\r
+}\r
+\r
+.cuckoo-root .cuckoo-mark[data-tone="bohrium"] {\r
+  background: var(--cuckoo-mark-bohrium-bg);\r
+  color: var(--cuckoo-mark-bohrium-fg);\r
+}\r
+\r
+.cuckoo-root .cuckoo-mark[data-tone="sensenova"] {\r
+  background: var(--cuckoo-mark-sensenova-bg);\r
+  color: var(--cuckoo-mark-sensenova-fg);\r
+}\r
+\r
+.cuckoo-root .cuckoo-mark[data-size="sm"] {\r
+  width: var(--cuckoo-mark-size-sm);\r
+  height: var(--cuckoo-mark-size-sm);\r
+  border-radius: var(--radius-element);\r
+}\r
+\r
+.cuckoo-root .cuckoo-mark svg {\r
+  width: 50%;\r
+  height: 50%;\r
+}\r
+\r
+/* \u5361\u7247\u5185\u7684\u6B21\u7EA7\u4FE1\u606F\u884C\uFF08\u6A21\u578B\u6570 / \u7BAD\u5934\uFF09 */\r
+.cuckoo-root .cuckoo-provider-foot {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: space-between;\r
+  gap: var(--spacing-3);\r
+  padding-top: var(--spacing-4);\r
+  border-top: var(--border-width) solid var(--cuckoo-line-subtle);\r
+}\r
+\r
+/* \u7BAD\u5934\u968F\u5361\u7247\u60AC\u505C\u5411\u53F3\u8F7B\u79FB\uFF1B\u53EA\u52A8 transform\u3002 */\r
+.cuckoo-root .cuckoo-arrow {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: var(--spacing-8);\r
+  height: var(--spacing-8);\r
+  flex: none;\r
+  border-radius: var(--radius-full);\r
+  background: var(--color-accent-muted);\r
+  color: var(--cuckoo-on-plum-soft);\r
+  transition: transform var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r
+}\r
+\r
+.cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r
+  transform: translateX(var(--spacing-1));\r
+}\r
+\r
+/* \u8BE6\u60C5\u9875\u9876\u90E8\u8FD4\u56DE\u884C */\r
+.cuckoo-root .cuckoo-back {\r
+  display: flex;\r
+  align-items: center;\r
+  padding-top: var(--spacing-1);\r
+}\r
+\r
+/* \u8BE6\u60C5\u9875\u4E3B\u89C6\u89C9\u5934\uFF1A\u5FBD\u8BB0 + \u6807\u9898 + \u63CF\u8FF0 */\r
+.cuckoo-root .cuckoo-hero {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  gap: var(--spacing-4);\r
+  flex-wrap: wrap;\r
+}\r
+\r
+.cuckoo-root .cuckoo-hero-text {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: var(--spacing-2);\r
+  flex: 1 1 20rem;\r
+  min-width: 0;\r
+  max-width: 68ch;\r
+}\r
+\r
+/* \u8BE6\u60C5\u9875\u4E3B\u64CD\u4F5C\u884C */\r
+.cuckoo-root .cuckoo-actions {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: var(--spacing-2);\r
+  flex-wrap: wrap;\r
+}\r
+\r
+/* \u8868\u5355\u5B57\u6BB5\u7F51\u683C\uFF1A\u4E09\u4E2A\u7F51\u5173\u5B57\u6BB5\u5E76\u6392\uFF0C\u7A84\u5C4F\u81EA\u52A8\u5355\u5217 */\r
+.cuckoo-root .cuckoo-form-grid {\r
+  display: grid;\r
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));\r
+  gap: var(--spacing-4);\r
+  align-items: end;\r
+}\r
+\r
+.cuckoo-root .cuckoo-form-grid .astryx-text-input,\r
+.cuckoo-root .cuckoo-form-grid > * {\r
+  min-width: 0;\r
+}\r
+\r
+.cuckoo-root .cuckoo-field {\r
+  width: 100%;\r
+  max-width: var(--cuckoo-field-max);\r
+}\r
+\r
+.cuckoo-root .cuckoo-stat {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: var(--spacing-1);\r
+  padding: var(--spacing-4);\r
+  border: var(--border-width) solid var(--color-border);\r
+  border-radius: var(--radius-container);\r
+  background: var(--color-background-muted);\r
+}\r
+\r
+.cuckoo-root .cuckoo-stat-value {\r
+  font-variant-numeric: tabular-nums;\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+.cuckoo-root .cuckoo-preview {\r
+  width: 100%;\r
+  height: var(--cuckoo-preview-height);\r
+  display: block;\r
+  border-radius: var(--radius-element);\r
+  border: var(--border-width) solid var(--cuckoo-line-subtle);\r
+  background: var(--color-background-surface);\r
+  pointer-events: none;\r
+}\r
+\r
+.cuckoo-root .cuckoo-preview-lg {\r
+  width: 100%;\r
+  height: var(--cuckoo-preview-height-lg);\r
+  display: block;\r
+  border-radius: var(--radius-element);\r
+  border: var(--border-width) solid var(--color-border);\r
+  background: var(--color-background-surface);\r
+}\r
+\r
+/* \u63D0\u793A\u8BCD\u7F16\u8F91\u533A\uFF1A\u7B49\u5BBD\u8F93\u5165\u3001\u8DB3\u591F\u9AD8\u7684\u591A\u884C\u6846 */\r
+.cuckoo-root .cuckoo-prompt-area {\r
+  width: 100%;\r
+  max-width: 56rem;\r
+}\r
+\r
+/* \u63D0\u793A\u8BCD\u6BB5\u884C\u7684\u63A7\u4EF6\u533A */\r
+.cuckoo-root .cuckoo-row-controls {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: var(--spacing-2);\r
+  flex-wrap: wrap;\r
+  justify-content: flex-end;\r
+}\r
+\r
+/* Magpie \u767B\u5F55\u5411\u5BFC\u4E2D\u7684\u9009\u9879\u7EC4 */\r
+.cuckoo-root .cuckoo-choice-list {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: var(--spacing-2);\r
+  align-items: stretch;\r
+}\r
+\r
+/* \u767B\u5F55\u6210\u529F\u540E\u300C\u6B63\u5728\u540C\u6B65\u5230\u9875\u9762\u300D\u7684\u63D0\u793A\u5757\uFF1A\u6D45\u8272\u5E95 + \u4E3B\u9898\u8FB9\u6846\uFF0C\u914D Spinner \u56FE\u6807\u66F4\u9192\u76EE */\r
+.cuckoo-root .cuckoo-sync-hint {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: var(--spacing-3);\r
+  padding: var(--spacing-3) var(--spacing-4);\r
+  border: var(--border-width) solid var(--color-border);\r
+  border-radius: var(--radius-element);\r
+  background: var(--color-accent-muted);\r
+}\r
+\r
+/* \u8D26\u53F7\u5361\u7247\uFF08Provider \u4E0E\u8D26\u53F7\uFF09\uFF1A\u6BCF\u4E2A provider \u4E00\u5F20\u6D45\u5E95\u5185\u5D4C\u5757 */\r
+.cuckoo-root .cuckoo-provider-block {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: var(--spacing-3);\r
+  padding: var(--spacing-4);\r
+  border: var(--border-width) solid var(--color-border);\r
+  border-radius: var(--radius-container);\r
+  background: var(--cuckoo-wash);\r
+}\r
+\r
+/* \u5F39\u7A97\u5185\u8868\u5355\u5E95\u90E8\u64CD\u4F5C */\r
+.cuckoo-root .cuckoo-dialog-actions {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: var(--spacing-2);\r
+  flex-wrap: wrap;\r
+  flex: none;\r
+}\r
+\r
+/* \u5F39\u7A97\u6B63\u6587\u5217\uFF1ADialog \u7684 inner \u5BB9\u5668\u662F flex \u5217 + overflow:hidden\uFF0C\u4F46\u76F4\u63A5\u5B50\u5143\u7D20\r
+   \u9ED8\u8BA4 flex: 0 1 auto + min-height: auto\uFF0C\u5185\u5BB9\u4E00\u591A\u5C31\u628A\u6574\u5217\u6491\u9AD8\u3001\u7ED5\u5F00\u5185\u5C42\u6EDA\u52A8\u3002\r
+   \u8FD9\u91CC\u8BA9\u6B63\u6587\u5217\u81EA\u5DF1\u5403\u6389\u5269\u4F59\u9AD8\u5EA6\u5E76\u5141\u8BB8\u6536\u7F29\uFF0C\u5185\u90E8 .cuckoo-dialog-scroll \u624D\u80FD\u6EDA\u52A8\uFF0C\r
+   DialogHeader \u4E0E\u5E95\u90E8 .cuckoo-dialog-actions \u4FDD\u6301\u56FA\u5B9A\u3002\r
+   \u89C1 docs/requirements/261229-x7k2pd-export-dialog-scroll.md */\r
+.cuckoo-root .cuckoo-dialog-body {\r
+  display: flex;\r
+  flex-direction: column;\r
+  flex: 1 1 auto;\r
+  min-height: 0;\r
+  overflow: hidden;\r
+}\r
+\r
+/* \u4EC5\u952E\u76D8\u805A\u7126\u65F6\u7ED9\u539F\u751F\u6309\u94AE\u4E00\u4E2A\u4E3B\u9898\u8272\u7126\u70B9\u73AF\uFF08Astryx \u81EA\u5E26 focus \u7684\u7EC4\u4EF6\u4E0D\u91CD\u590D\u52A0\uFF09\u3002 */\r
+.cuckoo-root button:focus-visible,\r
+.cuckoo-root a:focus-visible,\r
+.cuckoo-root input:focus-visible,\r
+.cuckoo-root textarea:focus-visible,\r
+.cuckoo-root [tabindex]:focus-visible {\r
+  outline: 2px solid var(--focus-outline-color);\r
+  outline-offset: 2px;\r
+}\r
+\r
+/* Magpie \u5DF2\u5B89\u88C5\u9875\uFF1A\u63D2\u4EF6\u5757\u5185\u6BCF\u4E2A provider \u4E00\u884C\uFF0C\u8D26\u53F7\u5217\u8868\u53EF\u6298\u53E0\u5C55\u5F00 */\r
+.cuckoo-root .cuckoo-plugin-title {\r
+  flex: 1 1 16rem;\r
+  min-width: 0;\r
+}\r
+\r
+.cuckoo-root .cuckoo-plugin-actions {\r
+  margin-inline-start: auto;\r
+}\r
+\r
+.cuckoo-root .cuckoo-magpie-provider {\r
+  padding-top: var(--spacing-3);\r
+  border-top: var(--border-width) solid var(--color-border);\r
+}\r
+\r
+/* \u5BFC\u51FA / \u5BFC\u5165\u7B49\u5F39\u7A97\u5185\u5BB9\u8F83\u957F\uFF1A\u5728 dialog \u7684 max-height \u5185\u81EA\u5DF1\u6EDA\u52A8\uFF0C\u5934\u90E8\u4E0E\u5E95\u90E8\u64CD\u4F5C\u56FA\u5B9A */\r
+.cuckoo-root .cuckoo-dialog-scroll {\r
+  flex: 1 1 auto;\r
+  min-height: 0;\r
+  overflow-y: auto;\r
+  overscroll-behavior: contain;\r
+  padding-inline-end: var(--spacing-2);\r
+}\r
+\r
+/* \u8BA2\u9605\u5E02\u573A\u5361\u7247\uFF1A\u7B49\u9AD8\u3001\u7B80\u4ECB\u53EF\u4F38\u5C55\uFF0C\u64CD\u4F5C\u6309\u94AE\u8D34\u5E95\uFF1B\u6574\u5F20\u5361\u7247\u53EF\u70B9\u5F00\u8BE6\u60C5 */\r
+.cuckoo-root .cuckoo-market-card {\r
+  height: 100%;\r
+  cursor: pointer;\r
+}\r
+\r
+.cuckoo-root .cuckoo-market-card-body {\r
+  height: 100%;\r
+}\r
+\r
+.cuckoo-root .cuckoo-market-card-title {\r
+  flex: 1 1 auto;\r
+  min-width: 0;\r
+}\r
+\r
+.cuckoo-root .cuckoo-market-card-summary {\r
+  flex: 1 1 auto;\r
+}\r
+\r
+.cuckoo-root .cuckoo-market-card-footer {\r
+  margin-top: auto;\r
+}\r
+\r
+/* \u63D2\u4EF6\u8BE6\u60C5\u5F39\u7A97\u91CC\u7684 README \u539F\u6587\uFF08\u4FDD\u7559\u6362\u884C\uFF0C\u9650\u9AD8\u6EDA\u52A8\uFF09 */\r
+.cuckoo-root .cuckoo-readme {\r
+  white-space: pre-wrap;\r
+  overflow-wrap: anywhere;\r
+  max-height: 36vh;\r
+  overflow: auto;\r
+}\r
+\r
+@media (prefers-reduced-motion: reduce) {\r
+  .cuckoo-root .astryx-clickable-card:hover .cuckoo-arrow {\r
+    transform: none;\r
+  }\r
+  .cuckoo-root .astryx-clickable-card {\r
+    transition-duration: 1ms;\r
+  }\r
+}\r
+\r
+/* \u5173\u4E8E\u9875\uFF1AQQ \u7FA4\u4E8C\u7EF4\u7801 */\r
+.cuckoo-root .cuckoo-qq-qr {\r
+  display: block;\r
+  width: 220px;\r
+  max-width: 100%;\r
+  height: auto;\r
+  border: var(--border-width) solid var(--color-border);\r
+  border-radius: var(--radius-element);\r
+}\r
+\r
+/* \u8F93\u5165\u6846\u4E0B\u65B9\u72B6\u6001\u680F\u91CC\u7684 magpie \u8D26\u53F7\u80F6\u56CA\uFF1A\u6392\u5728\u5BBF\u4E3B\u81EA\u5E26\u7684\u4E0A\u4E0B\u6587\u5360\u6BD4\u5706\u73AF\u540E\u9762\uFF08order \u5927\u4E8E\u5706\u73AF\u9ED8\u8BA4\u7684 0\uFF09\u3002\r
+   \u5BBF\u4E3B composerSeat \u5E26 will-change: transform\uFF08\u4E3A position:fixed \u540E\u4EE3\u5EFA\u5305\u542B\u5757\uFF09\uFF0C\u6240\u4EE5\u80F6\u56CA\u81EA\u8EAB\u4E0D\u80FD\u518D\u5E26 transform/contain\uFF0C\r
+   \u5426\u5219\u6C14\u6CE1\u4E0E\u8BE6\u60C5\u5361\u7247\uFF08portal \u5230 body\uFF09\u7684 fixed \u5B9A\u4F4D\u4F1A\u9519\u4F4D\u3002hover / \u5C55\u5F00 / \u952E\u76D8\u805A\u7126\u7684\u6D45\u5E95\u4E0E\u7126\u70B9\u73AF\u5728\u8FD9\u91CC\u7ED9\u3002 */\r
+.cuckoo-account-pill {\r
+  order: 1;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+  background: transparent;\r
+  border: 0;\r
+  color: inherit;\r
+  font: inherit;\r
+  cursor: pointer;\r
+  transition: background-color 120ms ease, color 120ms ease;\r
+}\r
+\r
+.cuckoo-account-pill:hover,\r
+.cuckoo-account-pill[aria-expanded="true"] {\r
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));\r
+  color: var(--dsw-alias-label-secondary);\r
+}\r
+\r
+.cuckoo-account-pill:focus-visible {\r
+  outline: 2px solid var(--dsw-alias-border-selected, currentColor);\r
+  outline-offset: 2px;\r
+}\r
+\r
+@media (prefers-reduced-motion: reduce) {\r
+  .cuckoo-account-pill {\r
+    transition-duration: 1ms;\r
+  }\r
+}\r
+/* \u72B6\u6001\u680F Magpie\u300C\u989D\u5EA6\u8BE6\u60C5\u300D\u5361\u7247\uFF08\u89C1 docs/requirements/261231-3h8mfg-magpie-badge-detail-restyle.md\uFF09\u3002\r
+   \u5361\u7247 portal \u5230 document.body\uFF0C\u4E0D\u5728 .cuckoo-root \u5185\uFF0C\u53D6\u4E0D\u5230 Astryx \u7684 cuckoo \u4E3B\u9898 --color-* token\uFF1B\r
+   \u6240\u4EE5\u53EA\u7528\u5BBF\u4E3B --dsw-alias-* / --dsw-radius-* / --dsw-elevation-* \u53D8\u91CF + color-mix \u8868\u8FBE\u8D26\u53F7\u9875\u7528\u91CF\u533A\u7684\u89C6\u89C9\u8BED\u8A00\r
+   \uFF08\u5706\u89D2\u6E10\u53D8\u5361\u7247\u3001\u5927\u5706\u73AF\u3001\u8BFB\u6570\u5C42\u7EA7\u3001\u7EC6\u8FDB\u5EA6\u6761\u3001\u5E95\u90E8 chips\uFF09\uFF0C\u6240\u6709\u53D8\u91CF\u90FD\u5E26\u515C\u5E95\u503C\uFF0C\u6D45/\u6DF1\u8272\u7531\u5BBF\u4E3B token \u5207\u6362\u3002\r
+   \u89C4\u5219\u4E0D\u52A0 .cuckoo-root \u9650\u5B9A\uFF0C\u4E0E .cuckoo-account-pill \u4E00\u6837\u4F5C\u7528\u4E8E body \u4E0B\u7684 portal\u3002 */\r
+.cuckoo-badge-pop,\r
+.cuckoo-badge-pop * {\r
+  box-sizing: border-box;\r
+}\r
+\r
+/* \u7528\u91CF\u5206\u6863\uFF1Aok = \u5BBF\u4E3B business \u84DD\uFF08\u4E0E\u8D26\u53F7\u9875\u9ED8\u8BA4\u5F3A\u8C03\u8272\u540C\u6E90\uFF09\u3001warn = \u6A59\u3001full = \u7EA2\u3002\r
+   \u6587\u5B57/\u5706\u73AF/\u8FDB\u5EA6\u6761\u7528\u6DF7\u5165\u4E3B\u6587\u5B57\u8272\u7684\u6DF1\u8272\u7248\u4FDD\u8BC1\u5BF9\u6BD4\u5EA6\uFF08\u6D45/\u6DF1\u8272\u90FD \u2265 4.5:1\uFF09\uFF0C\u5E95\u8272\u53EA\u7528\u540C\u8272 12% \u8F7B\u67D3\u3002 */\r
+.cuckoo-badge-pop[data-tone="ok"],\r
+.cuckoo-badge-pop [data-tone="ok"] {\r
+  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-pop[data-tone="warn"],\r
+.cuckoo-badge-pop [data-tone="warn"] {\r
+  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-pop[data-tone="full"],\r
+.cuckoo-badge-pop [data-tone="full"] {\r
+  --cuckoo-badge-signal: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 70%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+.cuckoo-badge-card {\r
+  width: 100%;\r
+  overflow-x: hidden;\r
+  overflow-y: auto;\r
+  padding: 14px 14px 12px;\r
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  border-radius: var(--dsw-radius-xl, 20px);\r
+  background: linear-gradient(\r
+    180deg,\r
+    color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 11%, var(--dsw-alias-bg-layer-2, #fff)) 0%,\r
+    var(--dsw-alias-bg-layer-2, #fff) 46%\r
+  );\r
+  box-shadow: var(--dsw-elevation-prominent, 0 3px 8px rgba(0, 0, 0, 0.08));\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-family: inherit;\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  -webkit-font-smoothing: antialiased;\r
+}\r
+\r
+.cuckoo-badge-icon {\r
+  display: block;\r
+  flex: none;\r
+  width: 12px;\r
+  height: 12px;\r
+}\r
+\r
+/* \u6807\u9898\u884C\uFF1A\u54C1\u724C\u8272\u5C0F\u56FE\u6807 + \u6807\u9898 + \u53F3\u4FA7\u4E3B\u7A97\u53E3\u6C47\u603B\u80F6\u56CA\u3002 */\r
+.cuckoo-badge-head {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 7px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-badge-mark {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: 22px;\r
+  height: 22px;\r
+  border-radius: 7px;\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 14%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-mark .cuckoo-badge-icon {\r
+  width: 13px;\r
+  height: 13px;\r
+}\r
+.cuckoo-badge-title {\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+  font-size: 13px;\r
+  font-weight: 600;\r
+  line-height: 20px;\r
+  letter-spacing: 0.01em;\r
+}\r
+.cuckoo-badge-summary {\r
+  flex: none;\r
+  margin-left: auto;\r
+  padding: 2px 8px;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--cuckoo-badge-signal) 12%, transparent);\r
+  color: var(--cuckoo-badge-signal);\r
+  font-size: 11.5px;\r
+  font-weight: 600;\r
+  line-height: 16px;\r
+  font-variant-numeric: tabular-nums;\r
+  white-space: nowrap;\r
+}\r
+\r
+/* \u8D26\u53F7\u884C\uFF1A\u72B6\u6001\u70B9 + \u8D26\u53F7\u540D + provider + \u53F3\u4FA7\u72B6\u6001\u80F6\u56CA\uFF08\u989C\u8272\u4E0D\u662F\u552F\u4E00\u4FE1\u53F7\uFF0C\u72B6\u6001\u6587\u5B57\u59CB\u7EC8\u53EF\u89C1\uFF09\u3002 */\r
+.cuckoo-badge-account {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  min-width: 0;\r
+  margin-top: 8px;\r
+  padding-bottom: 10px;\r
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-dot {\r
+  flex: none;\r
+  width: 7px;\r
+  height: 7px;\r
+  border-radius: 50%;\r
+}\r
+.cuckoo-badge-dot[data-state="ok"] {\r
+  background: var(--dsw-alias-state-success-primary, #22c55e);\r
+}\r
+.cuckoo-badge-dot[data-state="resting"] {\r
+  background: var(--dsw-alias-state-warn-primary, #f59e0b);\r
+}\r
+.cuckoo-badge-dot[data-state="error"] {\r
+  background: var(--dsw-alias-state-idle-primary, #9ca3af);\r
+}\r
+.cuckoo-badge-account-name {\r
+  flex: 0 1 auto;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+  font-size: 12.5px;\r
+  font-weight: 600;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-provider {\r
+  flex: 0 1 auto;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11.5px;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-status {\r
+  flex: none;\r
+  margin-left: auto;\r
+  padding: 1px 7px;\r
+  border-radius: 999px;\r
+  font-size: 11px;\r
+  font-weight: 500;\r
+  line-height: 16px;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-status[data-state="ok"] {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 12%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #22c55e) 52%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-status[data-state="resting"] {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 14%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+.cuckoo-badge-status[data-state="error"] {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 12%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+/* \u4E3B\u7A97\u53E3 hero\uFF1A\u4EFF\u8D26\u53F7\u9875 .cuckoo-quota-strip \u7684\u5706\u89D2\u6E10\u53D8\u6761 + 56px \u5927\u5706\u73AF + \u5927\u53F7\u8BFB\u6570 + \u91CD\u7F6E\u65F6\u95F4\u3002 */\r
+.cuckoo-badge-hero {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 12px;\r
+  min-width: 0;\r
+  margin-top: 10px;\r
+  padding: 12px;\r
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 16%, var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1)));\r
+  border-radius: 14px;\r
+  background: linear-gradient(\r
+    105deg,\r
+    color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 16%, var(--dsw-alias-bg-layer-2, #fff)),\r
+    color-mix(in srgb, var(--dsw-alias-bg-base, #fff) 40%, var(--dsw-alias-bg-layer-2, #fff)) 56%\r
+  );\r
+}\r
+.cuckoo-badge-ring {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: 56px;\r
+  height: 56px;\r
+  color: var(--cuckoo-badge-signal);\r
+}\r
+.cuckoo-badge-ring svg {\r
+  display: block;\r
+  overflow: visible;\r
+}\r
+.cuckoo-badge-hero-info {\r
+  display: flex;\r
+  flex: 1 1 auto;\r
+  flex-direction: column;\r
+  gap: 2px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-badge-hero-name {\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 12px;\r
+  font-weight: 500;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-hero-info .cuckoo-badge-reset {\r
+  margin-top: 2px;\r
+}\r
+\r
+/* \u8BFB\u6570\uFF1A\u5927\u53F7\u52A0\u7C97\u6570\u503C + \u6B21\u8981\u4E0A\u9650\uFF1B\u4E0E\u8D26\u53F7\u9875 Reading \u7684\u5C42\u7EA7\u4E00\u81F4\u3002 */\r
+.cuckoo-badge-reading {\r
+  display: inline-flex;\r
+  align-items: baseline;\r
+  flex-wrap: wrap;\r
+  gap: 4px;\r
+  min-width: 0;\r
+  font-variant-numeric: tabular-nums;\r
+}\r
+.cuckoo-badge-amount {\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+  font-size: 14px;\r
+  font-weight: 600;\r
+  line-height: 20px;\r
+  letter-spacing: -0.01em;\r
+}\r
+.cuckoo-badge-limit {\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11.5px;\r
+  font-weight: 500;\r
+  line-height: 18px;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-reading-main .cuckoo-badge-amount {\r
+  font-size: 22px;\r
+  font-weight: 700;\r
+  line-height: 26px;\r
+  letter-spacing: -0.025em;\r
+}\r
+.cuckoo-badge-reading-main .cuckoo-badge-limit {\r
+  font-size: 12px;\r
+}\r
+.cuckoo-badge-reset {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  font-variant-numeric: tabular-nums;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-reset .cuckoo-badge-icon {\r
+  opacity: 0.85;\r
+}\r
+\r
+/* \u5176\u4F59\u7A97\u53E3\uFF1A\u4EFF\u8D26\u53F7\u9875 .cuckoo-quota-part \u2014\u2014 \u4E0A\u884C\u540D\u79F0 + \u53F3\u4E0A\u767E\u5206\u6BD4\uFF0C\u4E2D\u884C\u8BFB\u6570 + \u91CD\u7F6E\u65F6\u95F4\uFF0C\u4E0B\u884C\u7EC6\u8FDB\u5EA6\u6761\u3002 */\r
+.cuckoo-badge-parts {\r
+  display: flex;\r
+  flex-direction: column;\r
+  margin-top: 8px;\r
+}\r
+.cuckoo-badge-part {\r
+  min-width: 0;\r
+  padding: 9px 2px 2px;\r
+}\r
+.cuckoo-badge-part + .cuckoo-badge-part {\r
+  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-part-label {\r
+  display: flex;\r
+  align-items: baseline;\r
+  justify-content: space-between;\r
+  gap: 8px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-badge-part-name {\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 12px;\r
+  font-weight: 500;\r
+  line-height: 18px;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-part-pct {\r
+  flex: none;\r
+  color: var(--cuckoo-badge-signal);\r
+  font-size: 12px;\r
+  font-weight: 600;\r
+  line-height: 18px;\r
+  font-variant-numeric: tabular-nums;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-badge-part-line {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: space-between;\r
+  flex-wrap: wrap;\r
+  gap: 2px 8px;\r
+  min-width: 0;\r
+  margin-top: 1px;\r
+}\r
+.cuckoo-badge-part-line .cuckoo-badge-reset {\r
+  margin-left: auto;\r
+}\r
+.cuckoo-badge-bar {\r
+  height: 6px;\r
+  margin-top: 6px;\r
+  overflow: hidden;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 20%, transparent);\r
+}\r
+.cuckoo-badge-bar-fill {\r
+  display: block;\r
+  height: 100%;\r
+  border-radius: 999px;\r
+  background: var(--cuckoo-badge-signal);\r
+}\r
+.cuckoo-badge-bar[data-tone="ok"] .cuckoo-badge-bar-fill {\r
+  background: linear-gradient(\r
+    to right,\r
+    var(--cuckoo-badge-signal),\r
+    color-mix(in srgb, var(--dsw-alias-chart-messages, #4d93f8) 50%, var(--cuckoo-badge-signal))\r
+  );\r
+}\r
+\r
+.cuckoo-badge-error {\r
+  margin-top: 8px;\r
+  padding: 8px 10px;\r
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 22%, transparent);\r
+  border-radius: 10px;\r
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 9%, transparent);\r
+  color: var(--cuckoo-badge-signal);\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-badge-empty {\r
+  padding: 12px 2px 4px;\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+}\r
+\r
+/* \u5E95\u90E8\u5143\u4FE1\u606F\uFF1A\u5C0F chips\uFF0C\u5957\u9910\u7528\u54C1\u724C\u8272\u8F7B\u67D3\uFF0C\u5176\u4F59\u4E2D\u6027\u3002 */\r
+.cuckoo-badge-meta {\r
+  display: flex;\r
+  flex-wrap: wrap;\r
+  gap: 6px;\r
+  margin-top: 10px;\r
+  padding-top: 10px;\r
+  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-chip {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  max-width: 100%;\r
+  padding: 2px 8px;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 12%, transparent);\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  font-size: 11px;\r
+  font-weight: 500;\r
+  line-height: 16px;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-badge-chip-plan {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 12%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+/* \u7BAD\u5934\uFF1A\u5E95\u8272\u4E0E\u5361\u7247\u8FB9\u7F18\u4E00\u81F4\uFF08\u4E0A\u65B9\u6E10\u53D8\u7684\u8D77\u59CB\u8272 / \u4E0B\u65B9\u7EAF\u5E95\u8272\uFF09\uFF0C\u5E26\u540C\u8272\u63CF\u8FB9\u3002 */\r
+.cuckoo-badge-arrow {\r
+  width: 12px;\r
+  height: 12px;\r
+  transform: rotate(45deg);\r
+  background: var(--dsw-alias-bg-layer-2, #fff);\r
+}\r
+.cuckoo-badge-arrow[data-side="top"] {\r
+  border-right: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+}\r
+.cuckoo-badge-arrow[data-side="bottom"] {\r
+  border-top: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  border-left: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 11%, var(--dsw-alias-bg-layer-2, #fff));\r
+}\r
+\r
+\r
+/*\r
+ * \u53EF\u66F4\u65B0\u63D0\u9192\u7EA2\u70B9\uFF1A\u4E24\u5904\u5171\u7528\u540C\u4E00\u5F62\u72B6\u3002\r
+ * 1) \u5BBF\u4E3B\u4FA7\u680F\u7684 cuckoo \u9762\u677F\u5165\u53E3\uFF08entry.tsx \u7684 CuckooTrailing\uFF0C\u6E32\u67D3\u5728\u5BBF\u4E3B React \u6811\u91CC\uFF0C\u4E0D\u5728 .cuckoo-root \u5185\uFF09\uFF1B\r
+ * 2) \u9762\u677F\u5185\u5BFC\u822A\u300CMagpie \u63D2\u4EF6 \u2192 \u5DF2\u5B89\u88C5\u300D\uFF08ui.tsx \u7684 UpdateDot\uFF09\u3002\r
+ * \u6240\u4EE5\u8FD9\u4E00\u6761\u4E0D\u80FD\u9650\u5B9A\u5728 .cuckoo-root \u4E0B\u3002\u989C\u8272\u53D6\u6CE8\u5165\u5230 :root \u7684 Astryx --color-error\uFF08light-dark \u8DDF\u968F\u5BBF\u4E3B color-scheme\uFF09\uFF0C\r
+ * \u5C3A\u5BF8 --spacing-2\uFF080.5rem\uFF09\u4E0E\u5BBF\u4E3B\u81EA\u5DF1\u7684\u4FA7\u680F\u63D0\u793A\u70B9\u540C\u4E00\u91CF\u7EA7\uFF1B\u7EAF\u88C5\u9970\u4FE1\u53F7\uFF0C\u542B\u4E49\u7531\u65C1\u8FB9\u53EF\u89C1\u6587\u6848 + aria-label \u627F\u8F7D\u3002\r
+ */\r
+.cuckoo-update-dot {\r
+  display: inline-block;\r
+  flex: none;\r
+  width: var(--spacing-2);\r
+  height: var(--spacing-2);\r
+  border-radius: var(--radius-full);\r
+  background: var(--color-error);\r
+  box-sizing: border-box;\r
+}\r
+\r
+\r
+/* \u670D\u52A1\u5546\u8BE6\u60C5\u5F39\u7A97\uFF08\u89C1 docs/requirements/261229-d3t4il-magpie-detail-integrate.md\uFF09\uFF1A\r
+   \u9875\u7B7E\u6761\u4E0E\u5E95\u90E8\u5173\u95ED\u56FA\u5B9A\uFF0C\u53EA\u6709\u5F53\u524D pane \u6EDA\u52A8\uFF1B\u8D26\u53F7\u7528\u91CF\u9ED8\u8BA4\u6298\u53E0\uFF0C\u73AF\u4E0A\u60AC\u505C/\u805A\u7126\u770B\u660E\u7EC6\u3002\r
+   \u6240\u6709\u989C\u8272/\u95F4\u8DDD/\u5706\u89D2\u5747\u53D6\u81EA\u4E3B\u9898 token\uFF0C\u4E0D\u5199\u6B7B hex/px\u3002 */\r
+.cuckoo-root .cuckoo-detail-tabbar {\r
+  flex: none;\r
+  border-bottom: var(--border-width) solid var(--color-border);\r
+  padding-bottom: var(--spacing-2);\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-panes {\r
+  display: flex;\r
+  flex-direction: column;\r
+  flex: 1 1 auto;\r
+  min-height: 0;\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-pane {\r
+  flex: 1 1 auto;\r
+  min-height: 0;\r
+  min-width: 0;\r
+  overflow-y: auto;\r
+  overscroll-behavior: contain;\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-pane[hidden] {\r
+  display: none;\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-controls {\r
+  border-bottom: var(--border-width) solid var(--color-border);\r
+}\r
+\r
+/* \u89C1 261229-n5g5q2\u3002\u5237\u65B0\u6309\u94AE\u540E\u7684\u300C\u4E0A\u6B21\u5237\u65B0\u300D\u65F6\u95F4\u4FDD\u6301\u4E00\u884C\uFF0C\u4E0D\u628A\u65F6\u95F4\u62C6\u5F00\u3002 */\r
+.cuckoo-root .cuckoo-detail-last-refresh {\r
+  white-space: nowrap;\r
+}\r
+\r
+/* \u89C1 261229-o6npsf\u3002\u989D\u5EA6\u4F18\u5148\u7684\u300C\u989D\u5EA6\u4F7F\u7528\u4E0A\u9650\u300D\u8F93\u5165\u4E0E\u4FDD\u5B58\u6309\u94AE\uFF1A\u7D27\u51D1\u4E00\u884C\uFF0C\u7A84\u5C4F\u968F\u63A7\u5236\u533A\u81EA\u52A8\u6298\u884C\uFF1B\r
+   \u8F93\u5165\u6846\u5BBD\u5EA6\u7528\u4E3B\u9898 token\uFF1B\u9519\u8BEF/\u6210\u529F\u63D0\u793A\u5355\u72EC\u4E00\u884C\u663E\u793A\u5728\u63A7\u5236\u533A\u4E0B\u65B9\uFF08\u907F\u514D detached FieldStatus \u79BB\u573A\u6B8B\u7559\uFF09\u3002 */\r
+.cuckoo-root .cuckoo-quota-limit {\r
+  row-gap: var(--spacing-1);\r
+}\r
+.cuckoo-root .cuckoo-quota-limit-note {\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u89C1 261229-co9vms\u3002\u53EA\u7531\u6298\u53E0\u903B\u8F91\u6062\u590D\u9996\u4E2A\u53EF\u89C1\u8D26\u53F7\uFF0C\u907F\u514D\u6D4F\u89C8\u5668\u518D\u6B21\u8865\u507F\u6EDA\u52A8\u4F4D\u7F6E\u3002 */\r
+.cuckoo-root #cuckoo-detail-panel-accounts {\r
+  overflow-anchor: none;\r
+}\r
+.cuckoo-root .cuckoo-detail-account-row {\r
+  width: 100%;\r
+  min-width: 0;\r
+  container: cuckoo-account / inline-size;\r
+  font-variant-numeric: tabular-nums;\r
+}\r
+.cuckoo-root .cuckoo-detail-account-line {\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) fit-content(33%);\r
+}\r
+/* \u89C1 261229-41op4k\u3002\u6574\u884C\u53EF\u70B9\uFF0C\u53F3\u4FA7\u64CD\u4F5C\u548C\u5DE6\u4FA7\u8FDB\u5EA6\u73AF\u4FDD\u6301\u5404\u81EA\u7684\u547D\u4E2D\u533A\u57DF\u3002 */\r
+.cuckoo-root .cuckoo-detail-expandable {\r
+  cursor: pointer;\r
+  border-radius: var(--radius-inner);\r
+}\r
+.cuckoo-root .cuckoo-detail-identity button {\r
+  flex: none;\r
+  color: var(--color-text-secondary);\r
+}\r
+.cuckoo-root .cuckoo-detail-identity button[aria-expanded="true"] {\r
+  color: var(--color-text-accent);\r
+}\r
+@media (hover: hover) {\r
+  .cuckoo-root .cuckoo-detail-expandable:hover:not(:has(.cuckoo-detail-ring:hover, .cuckoo-detail-row-actions:hover, .cuckoo-detail-checkin button:hover)) {\r
+    background: var(--color-background-muted);\r
+  }\r
+}\r
+.cuckoo-root .cuckoo-detail-account-line:not(:has(.cuckoo-detail-checkin)) {\r
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);\r
+}\r
+/* \u89C1 261229-c72akp\u3002\u6700\u591A\u4E09\u7EC4\u7B80\u77ED\u5012\u8BA1\u65F6\uFF0C\u7CBE\u786E\u7684\u91CD\u7F6E\u65F6\u95F4\u901A\u8FC7\u60AC\u505C\u4E0E\u952E\u76D8\u805A\u7126\u67E5\u770B\u3002 */\r
+.cuckoo-root .cuckoo-detail-next-reset {\r
+  min-width: 0;\r
+  color: var(--color-text-secondary);\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-root .cuckoo-detail-next-reset:focus-visible {\r
+  outline: var(--border-width) solid var(--focus-outline-color);\r
+  outline-offset: var(--spacing-1);\r
+  border-radius: var(--radius-inner);\r
+}\r
+@container cuckoo-account (width > 38rem) {\r
+  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) {\r
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 11.5rem fit-content(24%);\r
+  }\r
+  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset):not(:has(.cuckoo-detail-checkin)) {\r
+    grid-template-columns: minmax(0, 1fr) 11.5rem fit-content(35%);\r
+  }\r
+}\r
+.cuckoo-root .cuckoo-detail-identity,\r
+.cuckoo-root .cuckoo-detail-checkin,\r
+.cuckoo-root .cuckoo-detail-meta,\r
+.cuckoo-root .cuckoo-detail-tip-name,\r
+.cuckoo-root .cuckoo-detail-row-actions {\r
+  min-width: 0;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-root .cuckoo-detail-tip-value {\r
+  text-align: end;\r
+  overflow-wrap: anywhere;\r
+  min-width: 0;\r
+}\r
+/* \u89C1 261229-22g7lg\u3002\u4F11\u606F\u63D0\u793A\u5728\u8D26\u53F7\u884C\u5185\u59CB\u7EC8\u53EF\u89C1\uFF0C\u7A84\u5BB9\u5668\u91CC\u5141\u8BB8\u6362\u884C\uFF1B\u6309\u94AE\u4E0E\u63D0\u793A\u540C\u4E00\u884C\u3001\u7A84\u65F6\u81EA\u52A8\u6298\u5230\u4E0B\u4E00\u884C\u3002 */\r
+.cuckoo-root .cuckoo-detail-rest {\r
+  row-gap: var(--spacing-1);\r
+}\r
+.cuckoo-root .cuckoo-detail-rest .cuckoo-detail-meta {\r
+  flex: 1 1 16rem;\r
+  min-width: 0;\r
+}\r
+.cuckoo-root .cuckoo-detail-rest button {\r
+  flex: none;\r
+}\r
+.cuckoo-root .cuckoo-detail-probe-note {\r
+  row-gap: var(--spacing-0-5);\r
+}\r
+/* \u89C1 261229-uo5425\u3002\u8D26\u53F7\u884C\u300C\u4F7F\u7528\u4E2D \xB7 N / \u7A7A\u95F2\u300D\u4E0D\u6362\u884C\uFF1B\u540D\u5B57\u8FC7\u957F\u65F6\u4F18\u5148\u622A\u65AD\u540D\u5B57\uFF0C\u4E0D\u628A\u72B6\u6001\u548C\u64CD\u4F5C\u6324\u51FA\u884C\u3002 */\r
+.cuckoo-root .cuckoo-detail-name {\r
+  min-width: 0;\r
+  flex: 0 1 auto;\r
+}\r
+.cuckoo-root .cuckoo-detail-active {\r
+  flex: none;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-root .cuckoo-detail-plan {\r
+  background: var(--color-background-muted);\r
+  border-radius: var(--radius-inner);\r
+  padding: var(--spacing-0-5) var(--spacing-1-5);\r
+  max-width: 45%;\r
+  flex: none;\r
+}\r
+.cuckoo-root .cuckoo-detail-checkin > svg {\r
+  color: var(--color-icon-success);\r
+}\r
+@container cuckoo-account (max-width: 38rem) {\r
+  .cuckoo-root .cuckoo-detail-account-line {\r
+    grid-template-columns: minmax(0, 1fr) fit-content(42%);\r
+    row-gap: var(--spacing-1);\r
+  }\r
+  .cuckoo-root .cuckoo-detail-checkin,\r
+  .cuckoo-root .cuckoo-detail-next-reset {\r
+    grid-column: 1 / -1;\r
+    padding-inline-start: var(--spacing-8);\r
+    flex-wrap: wrap;\r
+  }\r
+  .cuckoo-root .cuckoo-detail-row-actions {\r
+    grid-area: 1 / 2;\r
+  }\r
+}\r
+@container cuckoo-account (32rem <= width <= 38rem) {\r
+  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) {\r
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) fit-content(24%);\r
+  }\r
+  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) .cuckoo-detail-identity {\r
+    grid-area: 1 / 1 / 3 / 2;\r
+  }\r
+  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) .cuckoo-detail-row-actions {\r
+    grid-area: 1 / 3 / 3 / 4;\r
+  }\r
+  .cuckoo-root .cuckoo-detail-account-line:has(.cuckoo-detail-next-reset) :is(.cuckoo-detail-checkin, .cuckoo-detail-next-reset) {\r
+    grid-column: 2;\r
+    padding-inline-start: 0;\r
+  }\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-ring-ok {\r
+  --signal: var(--color-text-teal);\r
+  --tint: var(--color-border-teal);\r
+}\r
+.cuckoo-root .cuckoo-detail-ring-resting {\r
+  --signal: var(--color-text-orange);\r
+  --tint: var(--color-border-orange);\r
+}\r
+.cuckoo-root .cuckoo-detail-ring-error {\r
+  --signal: var(--color-text-purple);\r
+  --tint: color-mix(in srgb, var(--color-border-purple) 55%, var(--color-border-blue));\r
+}\r
+.cuckoo-root .cuckoo-detail-ring-banned {\r
+  --signal: var(--color-text-red);\r
+  --tint: var(--color-border-red);\r
+}\r
+.cuckoo-root .cuckoo-detail-ring {\r
+  flex: none;\r
+  width: var(--spacing-6);\r
+  height: var(--spacing-6);\r
+  cursor: help;\r
+  border-radius: 50%;\r
+  color: color-mix(in srgb, var(--tint, var(--color-border-emphasized)) 73%, var(--signal, var(--color-text-secondary)));\r
+}\r
+.cuckoo-root .cuckoo-detail-ring:hover,\r
+.cuckoo-root .cuckoo-detail-ring:focus-visible {\r
+  color: var(--signal, var(--color-text-secondary));\r
+  outline: var(--border-width) solid var(--color-border-emphasized);\r
+}\r
+\r
+/* \u6C47\u603B\u8BFB\u6570\u4E0E\u5176\u4ED6\u7A97\u53E3\u5206\u5F00\u6392\uFF0C\u7A84\u5F39\u7A97\u8BA9\u6240\u6709\u7A97\u53E3\u8FDB\u5165\u540C\u4E00\u7F51\u683C\u3002 */\r
+.cuckoo-root .cuckoo-quota {\r
+  container-type: inline-size;\r
+  container-name: cuckoo-quota;\r
+}\r
+.cuckoo-root .cuckoo-quota-strip {\r
+  background: linear-gradient(\r
+    105deg,\r
+    color-mix(in srgb, var(--color-background-blue) 24%, var(--color-background-surface)),\r
+    color-mix(in srgb, var(--color-background-body) 52%, var(--color-background-surface)) 40%\r
+  );\r
+  border-radius: var(--radius-element);\r
+  padding: var(--spacing-3) var(--spacing-4);\r
+}\r
+.cuckoo-root .cuckoo-usage-cell {\r
+  color: var(--color-text-accent);\r
+  min-width: 0;\r
+  cursor: help;\r
+  border-radius: var(--radius-inner);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-root .cuckoo-usage-cell.cuckoo-quota-warn {\r
+  color: color-mix(in srgb, var(--color-text-orange) 80%, var(--color-text-primary));\r
+}\r
+.cuckoo-root .cuckoo-usage-cell:focus-visible {\r
+  outline: var(--border-width) solid var(--focus-outline-color);\r
+  outline-offset: var(--spacing-1);\r
+}\r
+.cuckoo-root .cuckoo-quota-main {\r
+  flex: 0 0 26%;\r
+  padding-inline-end: var(--spacing-2);\r
+  box-sizing: border-box;\r
+}\r
+.cuckoo-root .cuckoo-quota-strip:not(:has(.cuckoo-quota-parts)) .cuckoo-quota-main {\r
+  flex-basis: 100%;\r
+  grid-column: 1 / -1;\r
+}\r
+.cuckoo-root .cuckoo-quota-main > svg,\r
+.cuckoo-root .cuckoo-quota-reset {\r
+  flex: none;\r
+}\r
+.cuckoo-root .cuckoo-quota-primary,\r
+.cuckoo-root .cuckoo-quota-reading {\r
+  min-width: 0;\r
+}\r
+.cuckoo-root .cuckoo-quota-reading {\r
+  align-items: baseline;\r
+}\r
+.cuckoo-root .cuckoo-quota-reading > :first-child {\r
+  letter-spacing: -0.025em;\r
+  line-height: 1.18;\r
+}\r
+.cuckoo-root .cuckoo-quota-parts {\r
+  display: grid;\r
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));\r
+  flex: 1;\r
+  min-width: 0;\r
+  column-gap: var(--spacing-5);\r
+  row-gap: var(--spacing-4);\r
+}\r
+.cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {\r
+  border-inline-start: var(--border-width) solid var(--color-border);\r
+  padding-inline-start: var(--spacing-5);\r
+}\r
+.cuckoo-root .cuckoo-quota-label > :nth-child(2) {\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-root .cuckoo-quota-reset {\r
+  color: var(--color-text-secondary);\r
+}\r
+.cuckoo-root .cuckoo-quota-part .astryx-progress-bar-track {\r
+  height: var(--spacing-1-5);\r
+  background: color-mix(in srgb, var(--color-border-emphasized) 68%, transparent);\r
+  border-radius: var(--radius-none);\r
+  mask: linear-gradient(to right, currentColor 80%, transparent 80%) 0 0 / 5% 100%;\r
+}\r
+.cuckoo-root .cuckoo-quota-part .astryx-progress-bar-fill {\r
+  border-radius: var(--radius-none);\r
+  background: linear-gradient(\r
+    to right,\r
+    var(--color-text-accent),\r
+    color-mix(in srgb, var(--color-border-blue) 48%, var(--color-text-accent))\r
+  );\r
+}\r
+.cuckoo-root .cuckoo-quota-part.cuckoo-quota-warn .astryx-progress-bar-fill {\r
+  background: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));\r
+}\r
+.cuckoo-root .cuckoo-quota-main.cuckoo-quota-warn > svg circle {\r
+  color: color-mix(in srgb, var(--color-border-orange) 72%, var(--color-text-orange));\r
+}\r
+.cuckoo-root .cuckoo-quota-part .astryx-progress-bar {\r
+  margin-block-start: var(--spacing-0-5);\r
+}\r
+.cuckoo-root .cuckoo-quota-part {\r
+  justify-content: space-between;\r
+}\r
+@container cuckoo-quota (max-width: 44rem) {\r
+  .cuckoo-root .cuckoo-quota-strip {\r
+    padding: var(--spacing-3);\r
+  }\r
+  .cuckoo-root .cuckoo-quota-main {\r
+    flex-basis: 30%;\r
+  }\r
+  .cuckoo-root .cuckoo-quota-parts {\r
+    column-gap: var(--spacing-3);\r
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));\r
+  }\r
+  .cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {\r
+    padding-inline-start: var(--spacing-3);\r
+  }\r
+}\r
+@container cuckoo-quota (max-width: 40rem) {\r
+  .cuckoo-root .cuckoo-quota-strip {\r
+    display: grid;\r
+    grid-template-columns: repeat(2, minmax(0, 1fr));\r
+    column-gap: var(--spacing-4);\r
+    row-gap: var(--spacing-4);\r
+    align-items: center;\r
+  }\r
+  .cuckoo-root .cuckoo-quota-parts,\r
+  .cuckoo-root .cuckoo-quota-strip .cuckoo-quota-parts {\r
+    display: contents;\r
+    border: none;\r
+    padding: 0;\r
+  }\r
+  .cuckoo-root .cuckoo-quota-main {\r
+    gap: var(--spacing-1-5);\r
+    padding: 0;\r
+  }\r
+  .cuckoo-root .cuckoo-quota-main > svg {\r
+    width: var(--spacing-10);\r
+    height: var(--spacing-10);\r
+  }\r
+  .cuckoo-root .cuckoo-quota-main .cuckoo-quota-reading > :first-child {\r
+    font-size: var(--font-size-lg);\r
+  }\r
+}\r
+@container cuckoo-quota (max-width: 20rem) {\r
+  .cuckoo-root .cuckoo-quota-strip {\r
+    grid-template-columns: minmax(0, 1fr);\r
+  }\r
+}\r
+\r
+/* \u6A21\u578B\u9875\u5DE5\u5177\u680F\u5438\u9876\uFF1A\u6A21\u578B\u5F88\u591A\u65F6\u5168\u9009/\u6D4B\u8BD5\u5165\u53E3\u4ECD\u53EF\u89C1\uFF1B\u7A84\u5C4F\u53D6\u6D88\u5438\u9876\u907F\u514D\u6324\u5360\u9AD8\u5EA6\u3002 */\r
+.cuckoo-root .cuckoo-detail-models-toolbar {\r
+  position: sticky;\r
+  top: 0;\r
+  z-index: 2;\r
+  background: var(--color-background-surface);\r
+  border-bottom: var(--border-width) solid var(--color-border);\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-cell {\r
+  min-width: 0;\r
+  border: var(--border-width) solid var(--color-border);\r
+  border-radius: var(--radius-element);\r
+  background: var(--color-background-surface);\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]) {\r
+  border-color: var(--color-accent);\r
+  background: var(--color-accent-muted);\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-cell:hover,\r
+.cuckoo-root .cuckoo-detail-model-cell:focus-within {\r
+  background: var(--color-background-muted);\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]):hover,\r
+.cuckoo-root .cuckoo-detail-model-cell:has([aria-pressed="true"]):focus-within {\r
+  background: var(--color-accent-muted);\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-toggle {\r
+  flex: 1 1 auto;\r
+  min-width: 0;\r
+  height: auto;\r
+  padding: var(--spacing-2);\r
+  justify-content: start;\r
+  text-align: start;\r
+  background: transparent;\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-toggle[aria-pressed="false"] {\r
+  color: var(--color-text-primary);\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-toggle:hover {\r
+  background: transparent;\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-toggle > span > span {\r
+  align-items: stretch;\r
+  justify-content: start;\r
+  width: 100%;\r
+  min-width: 0;\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-text > * {\r
+  width: 100%;\r
+  min-width: 0;\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-model-text {\r
+  width: 100%;\r
+  min-width: 0;\r
+}\r
+\r
+/* \u89C1 261231-o3uhog\u3002\u63A5\u5165\u53EA\u5448\u73B0\u4E00\u4E2A\u51B3\u7B56\uFF0C\u957F\u5305\u540D\u5728\u56FA\u5B9A\u4FA7\u680F\u65C1\u4E5F\u5E94\u53EF\u8BFB\u3002 */\r
+.cuckoo-root .cuckoo-connect {\r
+  width: 100%;\r
+  min-width: 0;\r
+  max-width: calc(var(--cuckoo-content-max) * 0.58);\r
+  margin-inline: auto;\r
+  box-sizing: border-box;\r
+}\r
+.cuckoo-root .cuckoo-connect-copy {\r
+  min-width: 0;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-root .cuckoo-detail-free {\r
+  color: var(--color-on-success);\r
+  background: var(--color-success);\r
+  border-radius: var(--radius-inner);\r
+  padding-inline: var(--spacing-1-5);\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-root .cuckoo-detail-model-actions {\r
+  color: var(--color-text-secondary);\r
+  flex: none;\r
+}\r
+/* \u89C1 261229-co9vms\u3002\u4FDD\u7559\u5360\u4F4D\u548C Tab \u987A\u5E8F\uFF0C\u9F20\u6807\u70B9\u51FB\u7559\u4E0B\u7684\u666E\u901A\u7126\u70B9\u4E0D\u5E94\u4F7F\u6309\u94AE\u5E38\u9A7B\u3002 */\r
+@media (hover: hover) and (pointer: fine) {\r
+  .cuckoo-root .cuckoo-detail-model-actions {\r
+    transition: opacity var(--cuckoo-motion-hover) var(--cuckoo-ease-out);\r
+  }\r
+  .cuckoo-root .cuckoo-detail-model-cell:not(:hover):not(:has(:focus-visible)) .cuckoo-detail-model-actions {\r
+    opacity: 0;\r
+    pointer-events: none;\r
+  }\r
+}\r
+\r
+.cuckoo-root .cuckoo-detail-footer {\r
+  flex: none;\r
+  padding-top: var(--spacing-3);\r
+  border-top: var(--border-width) solid var(--color-border);\r
+}\r
+\r
+@media (max-width: 32rem) {\r
+  .cuckoo-root .cuckoo-detail-tabbar [role='tab'] svg,\r
+  .cuckoo-root .cuckoo-detail-tabbar > button svg {\r
+    display: none;\r
+  }\r
+  .cuckoo-root .cuckoo-detail-tabbar [role='tab'],\r
+  .cuckoo-root .cuckoo-detail-tabbar > button {\r
+    padding-inline: var(--spacing-1);\r
+  }\r
+  .cuckoo-root .cuckoo-detail-models-toolbar {\r
+    position: static;\r
+  }\r
+}\r
+\r
+/* \u89C1 270102-50n7a5\uFF1A\u670D\u52A1\u5546\u8BE6\u60C5\u300C\u8D26\u53F7\u300D\u9875\u7B7E\u9876\u90E8\u7684\u300C\u6240\u6709\u8D26\u53F7\u603B\u79EF\u5206\u300D\u6C47\u603B\u5361\u7247\u3002\r
+   \u7A84\u5BB9\u5668\u91CC\u6807\u9898\u3001\u6570\u5B57\u4E0E\u8BF4\u660E\u5141\u8BB8\u6298\u884C\uFF1B\u53EA\u7528\u4E3B\u9898 token\uFF0C\u4E0D\u5199\u6B7B hex/px\u3002 */\r
+.cuckoo-root .cuckoo-detail-credits-total {\r
+  margin-bottom: var(--spacing-3);\r
+  min-width: 0;\r
+}\r
+.cuckoo-root .cuckoo-detail-credits-total-head {\r
+  min-width: 0;\r
+  border-radius: var(--radius-inner);\r
+  cursor: default;\r
+}\r
+.cuckoo-root .cuckoo-detail-credits-total-value {\r
+  min-width: 0;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-root .cuckoo-detail-credits-total-detail {\r
+  min-width: 0;\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u4F1A\u8BDD\u9762\u677F\u300C\u73AF\u5883\u300D\u533A\u5757\u91CC\u7684 Magpie \u8D26\u53F7\u5217\u8868\uFF08\u89C1 docs/requirements/270102-k3m9xw-session-panel-accounts.md\uFF09\u3002\r
+   \u6E32\u67D3\u5728\u5BBF\u4E3B React \u6811\u91CC\uFF08\u4E0D\u5728 .cuckoo-root \u5185\uFF09\uFF0C\u6240\u4EE5\u9009\u62E9\u5668\u4E0D\u52A0 .cuckoo-root \u524D\u7F00\uFF0C\u53EA\u4F5C\u7528\u4E8E .cuckoo-magpie-accounts\uFF1B\r
+   \u884C DOM \u590D\u7528\u5BBF\u4E3B data-session-panel-row / data-row-part \u7ED3\u6784\uFF0C\u989C\u8272/\u5B57\u53F7\u53EA\u7528\u5BBF\u4E3B --dsw-* \u53D8\u91CF + color-mix\u3002\r
+   \u5BBF\u4E3B\u7ED9\u884C\u7684\u57FA\u7840\u6837\u5F0F\uFF08flex\u3001min-height 28px\u3001font xs-13\u3001padding 0 6px\uFF09\u5DF2\u591F\u7528\uFF0C\u8FD9\u91CC\u53EA\u8986\u76D6\u9700\u8981\u591A\u5217/\u6362\u884C\u7684\u90E8\u5206\u3002 */\r
+.cuckoo-magpie-accounts {\r
+  display: flex;\r
+  flex-direction: column;\r
+  width: 100%;\r
+  min-width: 0;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-row {\r
+  flex: none;\r
+  min-width: 0;\r
+  min-height: 28px;\r
+  align-items: center;\r
+}\r
+\r
+/* \u72B6\u6001\u73AF\u5360\u5BBF\u4E3B 16px \u56FE\u6807\u4F4D\uFF0C\u4F46\u7528 20px \u5C0F\u73AF\u5BF9\u9F50\u8D26\u53F7\u8BE6\u60C5\u7684\u6298\u53E0\u73AF\uFF1B\u5BBF\u4E3B svg 16px \u89C4\u5219\u5728\u6B64\u8986\u76D6\u3002 */\r
+.cuckoo-magpie-accounts [data-row-part="icon"].cuckoo-magpie-accounts-icon {\r
+  width: 20px;\r
+  height: 20px;\r
+  flex: none;\r
+  cursor: default;\r
+}\r
+\r
+.cuckoo-magpie-accounts [data-row-part="icon"].cuckoo-magpie-accounts-icon > svg {\r
+  width: 20px;\r
+  height: 20px;\r
+  display: block;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: 20px;\r
+  height: 20px;\r
+  border-radius: 50%;\r
+  flex: none;\r
+  color: var(--dsw-alias-label-tertiary, #9ca3af);\r
+}\r
+\r
+/* \u5206\u6863\u4E0E\u72B6\u6001\u680F\u80F6\u56CA/\u8D26\u53F7\u9875\u4E00\u81F4\uFF1Aok = business \u84DD\u3001warn = \u6A59\uFF08\u226590%\uFF09\u3001full = \u7EA2\uFF08\u2265100%\uFF09\u3001neutral = \u65E0\u7528\u91CF\u7070\u3002 */\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="ok"] {\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="warn"] {\r
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="full"] {\r
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 70%, var(--dsw-alias-label-primary, #0f1115));\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="neutral"] {\r
+  color: var(--dsw-alias-label-tertiary, #9ca3af);\r
+}\r
+\r
+/* \u5BBF\u4E3B [data-row-part=content] \u662F\u5355\u884C\u7701\u7565\uFF1B\u8FD9\u91CC\u6539\u6210\u4E00\u884C\u591A\u6BB5\uFF1A\u540D\u5B57\uFF08\u53EF\u7701\u7565\uFF09+\u300C\u5F53\u524D\u300D+ \u72B6\u6001 + \u5957\u9910\u3002 */\r
+.cuckoo-magpie-accounts [data-row-part="content"].cuckoo-magpie-accounts-content {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  flex: auto;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  white-space: nowrap;\r
+  text-overflow: clip;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-name {\r
+  min-width: 0;\r
+  flex: 0 1 auto;\r
+  overflow: hidden;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+  font-weight: 600;\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+}\r
+\r
+/* \u5C0F\u53F7 pill\uFF1A\u5957\u9910\u7528\u5BBF\u4E3B\u7684 hover \u6D45\u5E95 + \u6B21\u8981\u6587\u5B57\uFF1B\u300C\u5F53\u524D\u300D\u7528 business \u84DD\u8F7B\u67D3 + \u6DF7\u5165\u4E3B\u6587\u5B57\u8272\u4FDD\u8BC1\u5BF9\u6BD4\u5EA6\u3002 */\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-tag {\r
+  flex: none;\r
+  display: inline-flex;\r
+  align-items: center;\r
+  height: 16px;\r
+  padding: 0 5px;\r
+  border-radius: var(--dsw-radius-xs, 4px);\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  font-weight: 500;\r
+  white-space: nowrap;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-plan {\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-current {\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 12%, transparent);\r
+}\r
+\r
+/* \u72B6\u6001\u70B9 + \u53EF\u89C1\u6587\u5B57\uFF1A\u4F7F\u7528\u4E2D = business \u84DD\u70B9 + \u4E3B\u8272 medium\uFF1B\u7A7A\u95F2 = idle \u7070\u70B9 + \u4E09\u7EA7\u6587\u5B57\u3002 */\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status {\r
+  flex: none;\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  white-space: nowrap;\r
+  color: var(--dsw-alias-label-tertiary, #9ca3af);\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-dot {\r
+  flex: none;\r
+  width: 6px;\r
+  height: 6px;\r
+  border-radius: 50%;\r
+  background: var(--dsw-alias-state-idle-primary, #9ca3af);\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status[data-active="true"] {\r
+  color: var(--dsw-alias-label-primary, #0f1115);\r
+  font-weight: 500;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status[data-active="true"] .cuckoo-magpie-accounts-dot {\r
+  background: var(--dsw-alias-state-business-primary, #4176e6);\r
+}\r
+\r
+/* \u6298\u53E0\u6309\u94AE\u884C\uFF1A\u4E0E\u5BBF\u4E3B PanelFold \u540C\u6784\uFF08div[data-session-panel-row=fold] > button[data-row-part=body]\uFF09\uFF0C\r
+   \u5BBF\u4E3B\u9762\u677F\u6837\u5F0F\u8868\u5DF2\u7ED9 button \u91CD\u7F6E\u3001\u6574\u884C hover/active \u6D45\u5E95\u4E0E\u952E\u76D8\u7126\u70B9\u73AF\uFF1B\u8FD9\u91CC\u8865 12px \u4E09\u7EA7\u6587\u5B57\u548C 14px \u7BAD\u5934\u3002 */\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row {\r
+  flex: none;\r
+  min-width: 0;\r
+  min-height: 28px;\r
+  align-items: center;\r
+  color: var(--dsw-alias-label-tertiary, #9ca3af);\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  font-variant-numeric: tabular-nums;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row > button[data-row-part="body"].cuckoo-magpie-accounts-fold {\r
+  flex: auto;\r
+  min-width: 0;\r
+  height: 28px;\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  color: inherit;\r
+  font: inherit;\r
+  cursor: pointer;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="icon"].cuckoo-magpie-accounts-fold-icon {\r
+  width: 16px;\r
+  height: 16px;\r
+  flex: none;\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="icon"].cuckoo-magpie-accounts-fold-icon > svg {\r
+  width: 14px;\r
+  height: 14px;\r
+  display: block;\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="content"].cuckoo-magpie-accounts-fold-label {\r
+  flex: auto;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+\r
+@media (hover: hover) {\r
+  .cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row:hover {\r
+    color: var(--dsw-alias-label-secondary, #61666b);\r
+  }\r
+}\r
+\r
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row:has(> button:focus-visible) {\r
+  color: var(--dsw-alias-label-secondary, #61666b);\r
+}\r
+\r
+@media (prefers-reduced-motion: reduce) {\r
+  .cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row > button {\r
+    transition: none;\r
+  }\r
+}\r
 `;
 
 // src/client/icons.tsx
@@ -69725,28 +69725,28 @@ function CuckooBirdIcon(props2) {
 // src/client/CuckooPage.tsx
 var import_react170 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 var import_react71 = __toESM(require_react19(), 1);
 var import_react72 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/DropdownMenu/menuItemRoles.js
+// node_modules/@astryxdesign/core/dist/DropdownMenu/menuItemRoles.js
 function isModifiedClick(event) {
   return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/Layout.js
+// node_modules/@astryxdesign/core/dist/Layout/Layout.js
 var import_react12 = __toESM(require_react19(), 1);
 init_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutAreaContext.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutAreaContext.js
 init_sharedContext();
 var LayoutAreaContext = createSharedContext("LayoutAreaContext", 1, null);
 LayoutAreaContext.displayName = "LayoutAreaContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutSlotsContext.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutSlotsContext.js
 init_layerScopedContext();
 var DEFAULT_LAYOUT_SLOTS = {
   hasHeader: false,
@@ -69757,12 +69757,12 @@ var DEFAULT_LAYOUT_SLOTS = {
 var LayoutSlotsContext = createLayerScopedContext("LayoutSlotsContext", 1, DEFAULT_LAYOUT_SLOTS);
 LayoutSlotsContext.displayName = "LayoutSlotsContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutDividerContext.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutDividerContext.js
 init_layerScopedContext();
 var LayoutDividerContext = createLayerScopedContext("LayoutDividerContext", 1, null);
 LayoutDividerContext.displayName = "LayoutDividerContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Stack/stack.stylex.js
+// node_modules/@astryxdesign/core/dist/Stack/stack.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var alignItemsStyles = {
@@ -69906,7 +69906,7 @@ function stack({
   return [baseStyles.stack, directionStyles[direction], gap != null && gapStyles[gap], crossAlign != null && alignItemsStyles[crossAlign], mainAlign != null && justifyContentStyles[mainAlign], wrap != null && wrapStyles[wrap]];
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Stack/stackItem.stylex.js
+// node_modules/@astryxdesign/core/dist/Stack/stackItem.stylex.js
 var minSizeResetStyles = {
   reset: {
     kAzted: "x2lwn1j",
@@ -69950,17 +69950,17 @@ function stackItem({
   return [minSizeResetStyles.reset, sizeStyles[size ?? "static"], crossAlignSelf != null && crossAlignSelfStyles[crossAlignSelf]];
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/Layout.js
+// node_modules/@astryxdesign/core/dist/Layout/Layout.js
 init_mergeProps();
 init_isRenderable();
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/layoutEdges.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/layoutEdges.stylex.js
 var layoutHeaderMarker = {
   xo0ftvq: "xo0ftvq",
   $$css: true
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/Layout.js
+// node_modules/@astryxdesign/core/dist/Layout/Layout.js
 init_themeProps();
 init_padding_stylex();
 var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
@@ -70169,7 +70169,7 @@ function Layout({
 }
 Layout.displayName = "Layout";
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutHeader.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutHeader.js
 var import_react13 = __toESM(require_react19(), 1);
 init_stylex();
 init_LayoutContainerContext();
@@ -70273,24 +70273,24 @@ function LayoutHeader({
 }
 LayoutHeader.displayName = "LayoutHeader";
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
 var import_react22 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 init_useMergedRefs();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
+// node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
 var import_react16 = __toESM(require_react19(), 1);
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useScrollRegionProps.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useScrollRegionProps.generated.js
 var english = {
   "@astryx.scrollRegion.label": "Content"
 };
 var useScrollRegionProps_generated_default = english;
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/observeMainOverflow.js
+// node_modules/@astryxdesign/core/dist/AppShell/observeMainOverflow.js
 init_scrollGeometry();
 init_sharedMutationObserver();
 init_sharedResizeObserver();
@@ -70392,7 +70392,7 @@ function observeMainOverflow(main, onChange) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
+// node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
 registerEnglishFallback(useScrollRegionProps_generated_default);
 function useScrollRegionProps({
   isScrollable,
@@ -70417,7 +70417,7 @@ function useScrollRegionProps({
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/characters.js
+// node_modules/@astryxdesign/core/dist/utils/characters.js
 var characterSegmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(void 0, {
   granularity: "grapheme"
 }) : null;
@@ -70446,12 +70446,12 @@ function firstCharacter(str) {
   return codePoint == null ? "" : String.fromCodePoint(codePoint);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/index.js
+// node_modules/@astryxdesign/core/dist/utils/index.js
 init_mergeProps();
 init_composeEventHandlers();
 init_isRenderable();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/inputAria.js
+// node_modules/@astryxdesign/core/dist/utils/inputAria.js
 function joinAriaIDs(...values) {
   const ids = values.flatMap((value) => typeof value === "string" ? value.trim().split(/\s+/) : []).filter(Boolean);
   if (ids.length === 0) {
@@ -70466,7 +70466,7 @@ function getInputARIA(labelID, describedByIDs = [], inputGroup) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/rtlStyles.js
+// node_modules/@astryxdesign/core/dist/utils/rtlStyles.js
 var _temp3 = {
   kbCHJM: "x1nrll8i",
   k3aq6I: "xsqj5wx",
@@ -70482,30 +70482,30 @@ var rtlStyles = {
   }]
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/index.js
+// node_modules/@astryxdesign/core/dist/utils/index.js
 init_focusOutline_stylex();
 init_ime();
 init_interactionOverlay_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
+// node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
 var import_react18 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 init_useIsomorphicLayoutEffect();
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_englishFallback();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/createResizable.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/createResizable.generated.js
 var english2 = {
   "@astryx.resizable.collapsed": "Collapsed",
   "@astryx.resizable.handle.label": "Resize handle"
 };
 var createResizable_generated_default = english2;
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_sharedResizeObserver();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/windowExtent.js
+// node_modules/@astryxdesign/core/dist/utils/windowExtent.js
 function readWindowExtent(direction) {
   if (typeof window === "undefined") {
     return null;
@@ -70516,12 +70516,12 @@ function standInMaximum(extent, value, min) {
   return extent == null ? void 0 : Math.max(extent, value, min);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_devWarning();
 init_projection();
 init_rubberBand();
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/resizableModel.js
+// node_modules/@astryxdesign/core/dist/Resizable/resizableModel.js
 var DEFAULT_MIN = 50;
 var DEFAULT_COLLAPSED_SIZE = 40;
 var STORAGE_PREFIX = "astryx-resizable:";
@@ -70777,7 +70777,7 @@ function registerEffectiveMaxPx(props2, maxPx) {
   effectiveMaxima.set(props2, maxPx);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/resizeGesture.js
+// node_modules/@astryxdesign/core/dist/Resizable/resizeGesture.js
 init_VelocityTracker();
 var KEYBOARD_STEP = 10;
 var KEYBOARD_LARGE_STEP = 50;
@@ -70973,12 +70973,12 @@ function createResizeGesture(getHandle, model, getConfig, onDraggingChange) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
+// node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
 init_frameBlock();
 init_linearEasing();
 init_sharedRealm();
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/inertClone.js
+// node_modules/@astryxdesign/core/dist/motion/inertClone.js
 var FORM_CONTROLS = "button, fieldset, input, object, output, select, textarea";
 function isFormAssociated(node, registry2) {
   if (!node.localName.includes("-")) {
@@ -71059,11 +71059,11 @@ function paintedBackground(element) {
   return "Canvas";
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/listLayoutKey.js
+// node_modules/@astryxdesign/core/dist/motion/listLayoutKey.js
 init_sharedRealm();
 var LIST_LAYOUT = sharedKey("animated-layout/list-layout", 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/transientCopy.js
+// node_modules/@astryxdesign/core/dist/motion/transientCopy.js
 init_carryAnimations();
 var MAX_COPIED_ELEMENTS = 1500;
 function isCopyable(element) {
@@ -71258,7 +71258,7 @@ function wrapText(copy) {
   return [...faded];
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
+// node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
 init_themeTiming();
 init_spring();
 init_reducedMotion_stylex();
@@ -73116,7 +73116,7 @@ function layoutMotionFor(area) {
   return layoutMotion(area);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/resizablePane.js
+// node_modules/@astryxdesign/core/dist/Resizable/resizablePane.js
 init_animator();
 init_resolveMotion();
 init_springs();
@@ -73450,7 +73450,7 @@ function createOvershootDrawing(pane) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/separatorAttributes.js
+// node_modules/@astryxdesign/core/dist/Resizable/separatorAttributes.js
 function separatorAttributes(state5) {
   const {
     value
@@ -73467,7 +73467,7 @@ function separatorAttributes(state5) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_resolveMotion();
 init_springs();
 init_sharedRealm();
@@ -74430,7 +74430,7 @@ function createResizableAs(source, handle, options = {}) {
   return controller;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
+// node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
 var EMPTY_SNAPS = [];
 function useSingleResizable(config) {
   const [regionSlot] = (0, import_react18.useState)(createRegionPaneSlot);
@@ -74692,7 +74692,7 @@ function useResizable(config) {
   return useSingleResizable(config);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/LayoutChangeSnapshot.js
+// node_modules/@astryxdesign/core/dist/motion/LayoutChangeSnapshot.js
 var import_react19 = __toESM(require_react19(), 1);
 var LayoutChangeSnapshot = class extends import_react19.Component {
   getSnapshotBeforeUpdate(previous) {
@@ -74709,11 +74709,11 @@ var LayoutChangeSnapshot = class extends import_react19.Component {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
 init_useIsomorphicLayoutEffect();
 init_focusReturn();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/useFocusLeavingChange.js
+// node_modules/@astryxdesign/core/dist/utils/useFocusLeavingChange.js
 var import_react21 = __toESM(require_react19(), 1);
 function useFocusLeavingChange(value, note, move2) {
   const noteRef = (0, import_react21.useRef)(note);
@@ -74735,7 +74735,7 @@ function useFocusLeavingChange(value, note, move2) {
   }, []);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
 init_themeProps();
 init_padding_stylex();
 init_containerBlockBleed_stylex();
@@ -74941,7 +74941,7 @@ function LayoutPanel({
 }
 LayoutPanel.displayName = "LayoutPanel";
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContent.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutContent.js
 var import_react23 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -75080,10 +75080,10 @@ function LayoutContent({
 }
 LayoutContent.displayName = "LayoutContent";
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_LayoutContainerContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/layoutReset.js
+// node_modules/@astryxdesign/core/dist/Layout/layoutReset.js
 init_overlayPaddingReset_stylex();
 var resetBeyondOverlays = {
   root: {
@@ -75097,16 +75097,16 @@ var resetBeyondOverlays = {
 };
 var layoutReset = [overlayPaddingReset.reset, resetBeyondOverlays.root];
 
-// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
+// node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
 var import_react66 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/Button/index.js
+// node_modules/@astryxdesign/core/dist/Button/index.js
 init_Button();
 
-// ../../../node_modules/@astryxdesign/core/dist/Icon/index.js
+// node_modules/@astryxdesign/core/dist/Icon/index.js
 init_Icon();
 
-// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
+// node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
 init_AppShellMobileContext();
 init_moduleLoader();
 init_sharedContext();
@@ -75114,13 +75114,13 @@ init_sharedRealm();
 init_devWarning();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNavToggle.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNavToggle.generated.js
 var english5 = {
   "@astryx.mobileNav.toggle.open": "Open navigation"
 };
 var MobileNavToggle_generated_default = english5;
 
-// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
+// node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
 var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(MobileNavToggle_generated_default);
 var drawerModule = createModuleLoader(async () => Promise.resolve().then(() => (init_MobileNav(), MobileNav_exports)));
@@ -75261,7 +75261,7 @@ function MobileNavToggle({
 }
 MobileNavToggle.displayName = "MobileNavToggle";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavRenderContext.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavRenderContext.js
 var import_react67 = __toESM(require_react19(), 1);
 init_sharedContext();
 var SideNavRenderContext = createSharedContext("SideNavRenderContext", 1, "default");
@@ -75270,7 +75270,7 @@ function useSideNavRenderMode() {
   return (0, import_react67.use)(SideNavRenderContext);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/railMotion.js
+// node_modules/@astryxdesign/core/dist/SideNav/railMotion.js
 init_sharedContext();
 var SideNavShellContext = createSharedContext("SideNavShellContext", 1, null);
 SideNavShellContext.displayName = "SideNavShellContext";
@@ -75347,7 +75347,7 @@ function playRail(snapshot, current2, handle, column = null) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/TopNav/TopNavRenderContext.js
+// node_modules/@astryxdesign/core/dist/TopNav/TopNavRenderContext.js
 var import_react68 = __toESM(require_react19(), 1);
 init_sharedContext();
 var TopNavRenderContext = createSharedContext("TopNavRenderContext", 1, "default");
@@ -75355,16 +75355,16 @@ TopNavRenderContext.displayName = "TopNavRenderContext";
 var TopNavUnreadRegionContext = createSharedContext("TopNavUnreadRegionContext", 1, null);
 TopNavUnreadRegionContext.displayName = "TopNavUnreadRegionContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/TopNav/TopNavMobileContentContext.js
+// node_modules/@astryxdesign/core/dist/TopNav/TopNavMobileContentContext.js
 var import_react69 = __toESM(require_react19(), 1);
 init_sharedContext();
 var TopNavMobileContentContext = createSharedContext("TopNavMobileContentContext", 1, null);
 TopNavMobileContentContext.displayName = "TopNavMobileContentContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_AppShellMobileContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/unreadWidthPoint.js
+// node_modules/@astryxdesign/core/dist/AppShell/unreadWidthPoint.js
 init_tokens_stylex();
 init_tokens_stylex();
 init_breakpoints();
@@ -75465,7 +75465,7 @@ var UNREAD_STYLES = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/useAppShellMainId.js
+// node_modules/@astryxdesign/core/dist/AppShell/useAppShellMainId.js
 var import_react70 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 init_sharedContext();
@@ -75507,7 +75507,7 @@ function useAppShellMainId() {
   return isFirst && !isNested ? MAIN_CONTENT_ID : `astryx-app-shell-main-${generatedId}`;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_focusOutline_stylex();
 init_useIsHydrating();
 init_useMediaQuery();
@@ -75519,14 +75519,14 @@ init_useMergedRefs();
 init_scrollKeyboardDelegation();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/AppShell/AppShell.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/AppShell/AppShell.generated.js
 var english7 = {
   "@astryx.appShell.mobileNavigation": "Mobile navigation",
   "@astryx.appShell.skipToContent": "Skip to content"
 };
 var AppShell_generated_default = english7;
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_reducedMotion_stylex();
 var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(AppShell_generated_default);
@@ -76214,13 +76214,13 @@ function AppShell({
 }
 AppShell.displayName = "AppShell";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
 var import_react76 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseContext.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseContext.js
 var import_react73 = __toESM(require_react19(), 1);
 init_sharedContext();
 init_sharedRealm();
@@ -76262,7 +76262,7 @@ function useSideNavCollapse() {
   return (0, import_react73.use)(SideNavCollapseContext);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
 var import_react74 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -76270,22 +76270,22 @@ init_tokens_stylex();
 init_AppShellMobileContext();
 init_useMergedRefs();
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavFocusTargetsContext.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavFocusTargetsContext.js
 init_sharedContext();
 var SideNavFocusTargetsContext = createSharedContext("SideNavFocusTargetsContext", 1, null);
 SideNavFocusTargetsContext.displayName = "SideNavFocusTargetsContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavCollapseButton.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavCollapseButton.generated.js
 var english8 = {
   "@astryx.sideNavCollapseButton.collapseSidebar": "Collapse sidebar",
   "@astryx.sideNavCollapseButton.expandSidebar": "Expand sidebar"
 };
 var SideNavCollapseButton_generated_default = english8;
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
@@ -76402,7 +76402,7 @@ function useSideNavCollapseState(collapsible, handleRef, handleSnapshot) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
+// node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
 var import_react75 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -76417,14 +76417,14 @@ init_useMergedRefs();
 init_interactionModality();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/ResizeHandle.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/ResizeHandle.generated.js
 var english9 = {
   "@astryx.resizable.collapsed": "Collapsed",
   "@astryx.resizable.handle.label": "Resize handle"
 };
 var ResizeHandle_generated_default = english9;
 
-// ../../../node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
+// node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
@@ -76866,7 +76866,7 @@ function ResizeHandle({
 }
 ResizeHandle.displayName = "ResizeHandle";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
 init_themeProps();
 init_SizeContext();
 init_useDevWarning();
@@ -76878,14 +76878,14 @@ init_focusReturn();
 init_interactionModality();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNav.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNav.generated.js
 var english10 = {
   "@astryx.sideNav.label": "Side navigation",
   "@astryx.sideNav.resizeSidebar": "Resize sidebar"
 };
 var SideNav_generated_default = english10;
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
 init_isRenderable();
 var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNav_generated_default);
@@ -77380,18 +77380,18 @@ function railRows(nav, rows) {
 }
 SideNav.displayName = "SideNav";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 var import_react87 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 var import_react77 = __toESM(require_react19(), 1);
 init_stylex();
 init_useLayer();
 
-// ../../../node_modules/@astryxdesign/core/dist/Layer/outsidePanClaim.js
+// node_modules/@astryxdesign/core/dist/Layer/outsidePanClaim.js
 init_gestureCounter();
 init_outsidePress();
 init_clickGuard();
@@ -77422,11 +77422,11 @@ function watchOutsidePresses(layer, triggerRef, closesRef, dismiss) {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 init_gestureCounter();
 init_useIsomorphicLayoutEffect();
 
-// ../../../node_modules/@astryxdesign/core/dist/Popover/popoverAnchor.js
+// node_modules/@astryxdesign/core/dist/Popover/popoverAnchor.js
 function resolvePopoverAnchor(anchorRef) {
   const element = anchorRef.current;
   if (element == null || !element.isConnected) {
@@ -77442,7 +77442,7 @@ function resolvePopoverAnchor(anchorRef) {
   return element;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 init_useAnnounce();
 init_flatTree();
 init_useFocusTrap();
@@ -77457,7 +77457,7 @@ init_focusableSelector();
 init_useDevWarning();
 init_focusOutline_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Popover/surfaceEdge.stylex.js
+// node_modules/@astryxdesign/core/dist/Popover/surfaceEdge.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var RING_WIDTH = focusVars["--focus-outline-width"];
@@ -77481,7 +77481,7 @@ var surfaceEdgeStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 init_mergeProps();
 init_isFocusDetached();
 init_sharedRealm();
@@ -77490,13 +77490,13 @@ init_paddingStyles_stylex();
 init_naming();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Popover/usePopover.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Popover/usePopover.generated.js
 var english11 = {
   "@astryx.popover.close": "Close popover"
 };
 var usePopover_generated_default = english11;
 
-// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(usePopover_generated_default);
 var FALLBACK_CLOSE_SELECTOR = "[data-astryx-popover-fallback-close]";
@@ -77899,32 +77899,32 @@ function usePopoverInternal(options = {}) {
   return usePopoverImplementation(options);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
+// node_modules/@astryxdesign/core/dist/Link/Link.js
 var import_react79 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Tooltip/index.js
+// node_modules/@astryxdesign/core/dist/Tooltip/index.js
 init_useTooltip();
 init_Tooltip();
 
-// ../../../node_modules/@astryxdesign/core/dist/Text/index.js
+// node_modules/@astryxdesign/core/dist/Text/index.js
 init_Text();
 
-// ../../../node_modules/@astryxdesign/core/dist/Heading/index.js
+// node_modules/@astryxdesign/core/dist/Heading/index.js
 init_Heading();
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
+// node_modules/@astryxdesign/core/dist/Link/Link.js
 init_textClampContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/VisuallyHidden/index.js
+// node_modules/@astryxdesign/core/dist/VisuallyHidden/index.js
 init_VisuallyHidden();
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
+// node_modules/@astryxdesign/core/dist/Link/Link.js
 init_useLinkComponent();
 init_useFocusAcrossSwap();
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/computeTargetAndRel.js
+// node_modules/@astryxdesign/core/dist/Link/computeTargetAndRel.js
 var BLANK_TARGET_REL_TOKENS = ["noopener", "noreferrer"];
 function computeTargetAndRel(target, rel) {
   if (target !== "_blank") {
@@ -77945,7 +77945,7 @@ function computeTargetAndRel(target, rel) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/InteractiveRoleContext/InteractiveRoleContext.js
+// node_modules/@astryxdesign/core/dist/InteractiveRoleContext/InteractiveRoleContext.js
 var import_react78 = __toESM(require_react19(), 1);
 init_sharedContext();
 var InteractiveRoleContext = createSharedContext("InteractiveRoleContext", 1, null);
@@ -77954,7 +77954,7 @@ function useInteractiveRoleContext() {
   return (0, import_react78.use)(InteractiveRoleContext);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useInteractiveRole.js
+// node_modules/@astryxdesign/core/dist/hooks/useInteractiveRole.js
 function useInteractiveRole({
   href,
   onClick,
@@ -77973,7 +77973,7 @@ function useInteractiveRole({
   return "inert";
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
+// node_modules/@astryxdesign/core/dist/Link/Link.js
 init_themeProps();
 init_focusOutline_stylex();
 init_interactionOverlay_stylex();
@@ -77981,13 +77981,13 @@ init_usePressFeedback();
 init_disabledInteraction();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Link/Link.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Link/Link.generated.js
 var english12 = {
   "@astryx.link.newTab": "(opens in new tab)"
 };
 var Link_generated_default = english12;
 
-// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
+// node_modules/@astryxdesign/core/dist/Link/Link.js
 var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Link_generated_default);
 var styles17 = {
@@ -78233,7 +78233,7 @@ function Link({
 }
 Link.displayName = "Link";
 
-// ../../../node_modules/@astryxdesign/core/dist/NavItem/navItemStyles.stylex.js
+// node_modules/@astryxdesign/core/dist/NavItem/navItemStyles.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var navItemStyles = {
@@ -78295,14 +78295,14 @@ var navItemStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_focusOutline_stylex();
 init_interactionOverlay_stylex();
 init_usePressFeedback();
 init_useLinkComponent();
 init_Text();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/chainEventHandlers.js
+// node_modules/@astryxdesign/core/dist/utils/chainEventHandlers.js
 function chainEventHandlers(...handlers) {
   return (event) => {
     for (const handler of handlers) {
@@ -78311,15 +78311,15 @@ function chainEventHandlers(...handlers) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_nodeType();
 init_useMergedRefs();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
+// node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
 var import_react81 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useListFocus.js
+// node_modules/@astryxdesign/core/dist/hooks/useListFocus.js
 var import_react80 = __toESM(require_react19(), 1);
 init_isRtlElement();
 init_useIsomorphicLayoutEffect();
@@ -78660,7 +78660,7 @@ function useInternalListFocus(options = {}) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
+// node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
 init_useMediaQuery();
 init_focusReturn();
 init_nodeType();
@@ -79013,19 +79013,19 @@ function useMenuHover(options) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_useClickableContainer();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 var import_react83 = __toESM(require_react19(), 1);
 init_gestureCounter();
 init_useCommittedRef();
 init_inputHold();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressValues.js
+// node_modules/@astryxdesign/core/dist/hooks/menuPressValues.js
 var MENU_PRESS_HANDOFF_PX = 10;
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressGesture.js
+// node_modules/@astryxdesign/core/dist/hooks/menuPressGesture.js
 var MENU_PRESS_SETTLE_MS = 300;
 var MENU_PRESS_HANDOFF_PX2 = MENU_PRESS_HANDOFF_PX;
 var IDLE_MENU_PRESS = {
@@ -79335,19 +79335,19 @@ function stepTracking(gesture, event) {
   }
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_menuPressMarker();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
+// node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
 var import_react82 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
+// node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
 init_longPress();
 init_inputAge();
 init_clickGuard();
 init_nodeType();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/pressClaim.js
+// node_modules/@astryxdesign/core/dist/utils/pressClaim.js
 init_sharedRealm();
 var claims = sharedState("utils/press-claim/state", 1, () => ({
   watchers: /* @__PURE__ */ new Set()
@@ -79364,7 +79364,7 @@ function watchPressClaims(watcher) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
+// node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
 var DEFAULT_DELAY_MS = LONG_PRESS_DURATION_MS;
 var DEFAULT_MOVE_CANCEL_PX = LONG_PRESS_ALLOWABLE_MOVEMENT_PX;
 function createLongPressDetector(initial) {
@@ -79526,7 +79526,7 @@ function createLongPressDetector(initial) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
+// node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
 init_useIsomorphicLayoutEffect();
 function useLongPressDetector(options) {
   const [detector] = (0, import_react82.useState)(() => createLongPressDetector(options));
@@ -79545,12 +79545,12 @@ function useLongPressDetector(options) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_longPress();
 init_scroll();
 init_scrollView();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/edgeAutoscroll.js
+// node_modules/@astryxdesign/core/dist/utils/edgeAutoscroll.js
 function edgeAutoscroll(options) {
   const {
     intervalMs,
@@ -79606,12 +79606,12 @@ function edgeAutoscroll(options) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_inputStream();
 init_focusReturn();
 init_interactionModality();
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/menuPressLit.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/menuPressLit.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var MENU_PRESS_LIT = "data-astryx-menu-press-lit";
@@ -79647,7 +79647,7 @@ var styles18 = {
 };
 var menuPressLitRowStyle = styles18.row;
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_clickGuard();
 var MENU_PRESS_ROOT_SELECTOR = `[${MENU_PRESS_MARKER}]`;
 var MENU_PRESS_SURFACE_ATTR = "data-astryx-menu-press-surface";
@@ -80379,7 +80379,7 @@ function useMenuPressInternal(input, {
   }), [press2, triggerClickPointerType, triggerContext]);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressOnItems.js
+// node_modules/@astryxdesign/core/dist/hooks/menuPressOnItems.js
 function pressOnItemsOnly(onPointerDown2, itemSelector) {
   return (event) => {
     const target = event.target;
@@ -80394,7 +80394,7 @@ function pressOnItemsOnly(onPointerDown2, itemSelector) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/DropdownMenu/menuTouchAction.stylex.js
+// node_modules/@astryxdesign/core/dist/DropdownMenu/menuTouchAction.stylex.js
 var menuTouchActionStyles = {
   fits: {
     kFalU9: "x1j4r261",
@@ -80407,7 +80407,7 @@ var menuTouchActionStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/DropdownMenu/useMenuOverflow.js
+// node_modules/@astryxdesign/core/dist/DropdownMenu/useMenuOverflow.js
 var import_react85 = __toESM(require_react19(), 1);
 init_useAttachment();
 init_useIsomorphicLayoutEffect();
@@ -80474,7 +80474,7 @@ function useMenuOverflow(menuRef, content, isOpen, expectedOverflow) {
   return measured != null && Object.is(measured.content, content) ? measured.hasOverflow : expectedOverflow;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/NavMenu/NavMenuContext.js
+// node_modules/@astryxdesign/core/dist/NavMenu/NavMenuContext.js
 var import_react86 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 init_sharedContext();
@@ -80487,18 +80487,18 @@ NavHeadingMenuHostContext.displayName = "NavHeadingMenuHostContext";
 var NavHeadingMenuContext = createLayerScopedContext("NavHeadingMenuContext", 1, null);
 NavHeadingMenuContext.displayName = "NavHeadingMenuContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_themeProps();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavHeading.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavHeading.generated.js
 var english13 = {
   "@astryx.sideNav.heading.dialogLabel": "Navigation menu",
   "@astryx.sideNav.heading.openMenu": "{heading}, Open menu"
 };
 var SideNavHeading_generated_default = english13;
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_isRenderable();
 var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNavHeading_generated_default);
@@ -81276,7 +81276,7 @@ function SideNavHeading({
 }
 SideNavHeading.displayName = "SideNavHeading";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
 var import_react88 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -81289,7 +81289,7 @@ init_interactionOverlay_stylex();
 init_usePressFeedback();
 init_useClickableContainer();
 
-// ../../../node_modules/@astryxdesign/core/dist/AppShell/useCloseMobileDrawerOnActivate.js
+// node_modules/@astryxdesign/core/dist/AppShell/useCloseMobileDrawerOnActivate.js
 init_AppShellMobileContext();
 function useCloseMobileDrawerOnActivate(isInMobileDrawer) {
   const {
@@ -81312,13 +81312,13 @@ function isModifiedLinkClick(event) {
   return click?.currentTarget?.hasAttribute?.("href") === true && isModifiedClick(click) && !click.defaultPrevented;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
 init_themeProps();
 init_disabledInteraction();
 init_useMergedRefs();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavItem.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavItem.generated.js
 var english14 = {
   "@astryx.sideNavItem.collapse": "Collapse {label}",
   "@astryx.sideNavItem.expand": "Expand {label}",
@@ -81326,7 +81326,7 @@ var english14 = {
 };
 var SideNavItem_generated_default = english14;
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
 init_isRenderable();
 init_sharedContext();
 init_reducedMotion_stylex2();
@@ -81887,7 +81887,7 @@ function SideNavItem({
 }
 SideNavItem.displayName = "SideNavItem";
 
-// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavSection.js
+// node_modules/@astryxdesign/core/dist/SideNav/SideNavSection.js
 var import_react89 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -81974,16 +81974,16 @@ function SideNavSection({
 }
 SideNavSection.displayName = "SideNavSection";
 
-// ../../../node_modules/@astryxdesign/core/dist/Section/index.js
+// node_modules/@astryxdesign/core/dist/Section/index.js
 init_Section();
 
-// ../../../node_modules/@astryxdesign/core/dist/List/List.js
+// node_modules/@astryxdesign/core/dist/List/List.js
 var import_react93 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/List/ListContext.js
+// node_modules/@astryxdesign/core/dist/List/ListContext.js
 var import_react90 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var import_jsx_runtime34 = __toESM(require_jsx_runtime(), 1);
@@ -81992,15 +81992,15 @@ ListContext.displayName = "ListContext";
 var ListStaticContext = createLayerScopedContext("ListStaticContext", 1, null);
 ListStaticContext.displayName = "ListStaticContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/List/List.js
+// node_modules/@astryxdesign/core/dist/List/List.js
 init_mergeProps();
 init_useMergedRefs();
 
-// ../../../node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
+// node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
 var import_react91 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/itemKey.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/itemKey.stylex.js
 var ITEM_KEY = "data-astryx-item-key";
 function itemKeyProps(itemKey) {
   return itemKey == null ? {} : {
@@ -82011,7 +82011,7 @@ function itemKeyOf(row) {
   return row.getAttribute(ITEM_KEY);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/leaving.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/leaving.stylex.js
 var LEAVING = "data-astryx-leaving";
 function markLeaving(row) {
   row.setAttribute(LEAVING, "");
@@ -82020,7 +82020,7 @@ function isLeaving(row) {
   return row.hasAttribute(LEAVING);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/travelling.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/travelling.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var TRAVELLING = "data-astryx-travelling";
@@ -82051,7 +82051,7 @@ var travellingStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
+// node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
 init_sharedRealm();
 var reportedRows = sharedWeakMap("list/list-layout-updates/reported-rows", 1);
 function isReportedRow(row) {
@@ -82430,11 +82430,11 @@ function useListLayoutUpdates(listRef, animatedLayout) {
   return measure2;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/List/List.js
+// node_modules/@astryxdesign/core/dist/List/List.js
 init_themeProps();
 init_useDevWarning();
 
-// ../../../node_modules/@astryxdesign/core/dist/List/listReorderContext.js
+// node_modules/@astryxdesign/core/dist/List/listReorderContext.js
 var import_react92 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 init_useIsomorphicLayoutEffect();
@@ -82456,7 +82456,7 @@ function useReorderCommit(session) {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/List/List.js
+// node_modules/@astryxdesign/core/dist/List/List.js
 var import_jsx_runtime35 = __toESM(require_jsx_runtime(), 1);
 var styles22 = {
   list: {
@@ -82640,19 +82640,19 @@ function List({
 }
 List.displayName = "List";
 
-// ../../../node_modules/@astryxdesign/core/dist/List/ListItem.js
+// node_modules/@astryxdesign/core/dist/List/ListItem.js
 var import_react109 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 var import_react103 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 var import_react97 = __toESM(require_react19(), 1);
 init_stylex();
 init_mergeProps();
@@ -82660,7 +82660,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_Icon();
 
-// ../../../node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
+// node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
 var import_react94 = __toESM(require_react19(), 1);
 init_stylex();
 init_useMergedRefs();
@@ -82670,13 +82670,13 @@ init_useTooltip();
 init_tooltipPresentInterest();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/InfoTip/InfoTip.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/InfoTip/InfoTip.generated.js
 var english15 = {
   "@astryx.infoTip.label": "More information"
 };
 var InfoTip_generated_default = english15;
 
-// ../../../node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
+// node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
 init_tokens_stylex();
 init_tokens_stylex();
 init_focusOutline_stylex();
@@ -82767,11 +82767,11 @@ function InfoTip({
 }
 InfoTip.displayName = "InfoTip";
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 init_themeProps();
 init_textDirection();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useInputContainer.js
+// node_modules/@astryxdesign/core/dist/hooks/useInputContainer.js
 var import_react95 = __toESM(require_react19(), 1);
 init_useClickableContainer();
 var FOCUS_INPUT_TYPES = /* @__PURE__ */ new Set(["text", "password", "email", "number", "search", "tel", "url", "date", "datetime-local", "month", "time", "week"]);
@@ -82813,17 +82813,17 @@ function useInputContainer({
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
+// node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
 var import_react96 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/FormLayout/FormLayoutContext.js
+// node_modules/@astryxdesign/core/dist/FormLayout/FormLayoutContext.js
 init_layerScopedContext();
 var FormLayoutContext = createLayerScopedContext("FormLayoutContext", 1, {
   direction: "vertical"
 });
 FormLayoutContext.displayName = "FormLayoutContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
+// node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
 function useResolvedOptionality({
   isRequired = false,
   isOptional = false
@@ -82864,10 +82864,10 @@ function resolveSearchTriggerRequired({
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/FieldLabel.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/FieldLabel.generated.js
 var english16 = {
   "@astryx.field.labelTooltip": "About {label}",
   "@astryx.field.optional": "Optional",
@@ -82875,7 +82875,7 @@ var english16 = {
 };
 var FieldLabel_generated_default = english16;
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 var import_jsx_runtime37 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(FieldLabel_generated_default);
 var styles24 = {
@@ -83053,14 +83053,14 @@ function FieldLabel({
 }
 FieldLabel.displayName = "FieldLabel";
 
-// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
+// node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
 var import_react100 = __toESM(require_react19(), 1);
 init_stylex();
 init_mergeProps();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useEntryAnimation.js
+// node_modules/@astryxdesign/core/dist/hooks/useEntryAnimation.js
 var import_react98 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
@@ -83107,12 +83107,12 @@ function useEntryAnimation(preset = "slideDown") {
   return animate ? styles25[preset] : null;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
+// node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
 init_themeProps();
 init_textDirection();
 init_Icon();
 
-// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/useFieldStatusAnnouncement.js
+// node_modules/@astryxdesign/core/dist/FieldStatus/useFieldStatusAnnouncement.js
 var import_react99 = __toESM(require_react19(), 1);
 init_useAnnounce();
 function useFieldStatusAnnouncement(message3, type) {
@@ -83124,7 +83124,7 @@ function useFieldStatusAnnouncement(message3, type) {
   }, [announce, message3, type]);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
+// node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
 var import_jsx_runtime38 = __toESM(require_jsx_runtime(), 1);
 var statusIconMap = {
   warning: "warning",
@@ -83226,7 +83226,7 @@ function FieldStatus({
 }
 FieldStatus.displayName = "FieldStatus";
 
-// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_Spinner();
 init_useTooltip();
 init_tooltipPresentInterest();
@@ -83235,7 +83235,7 @@ init_disabledInteraction();
 init_indicator_markers_stylex();
 init_interactionOverlay_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useIndicatorFocusRing.js
+// node_modules/@astryxdesign/core/dist/hooks/useIndicatorFocusRing.js
 var import_react101 = __toESM(require_react19(), 1);
 init_focusOutline_stylex();
 function useIndicatorFocusRing(containerRef, isDisabled2 = false) {
@@ -83264,7 +83264,7 @@ function useIndicatorFocusRing(containerRef, isDisabled2 = false) {
   }), [onFocus, onBlur2]);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useBusyAnnouncement.js
+// node_modules/@astryxdesign/core/dist/hooks/useBusyAnnouncement.js
 var import_react102 = __toESM(require_react19(), 1);
 init_useAnnounce();
 function useBusyAnnouncement(isBusy, message3, elementRef) {
@@ -83318,13 +83318,13 @@ function useBusyAnnouncement(isBusy, message3, elementRef) {
   }, []);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_usePressFeedback();
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
+// node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
 init_useTheme();
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/CheckboxIndicator.js
+// node_modules/@astryxdesign/core/dist/Indicator/CheckboxIndicator.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -83473,7 +83473,7 @@ function CheckboxIndicator({
 }
 CheckboxIndicator.displayName = "CheckboxIndicator";
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/CheckIndicator.js
+// node_modules/@astryxdesign/core/dist/Indicator/CheckIndicator.js
 init_stylex();
 init_Icon();
 init_tokens_stylex();
@@ -83548,7 +83548,7 @@ function CheckIndicator({
 }
 CheckIndicator.displayName = "CheckIndicator";
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/RadioIndicator.js
+// node_modules/@astryxdesign/core/dist/Indicator/RadioIndicator.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -83652,7 +83652,7 @@ function RadioIndicator({
 }
 RadioIndicator.displayName = "RadioIndicator";
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/indicatorRegistry.js
+// node_modules/@astryxdesign/core/dist/Indicator/indicatorRegistry.js
 init_themeIndicators();
 var defaultIndicators = {
   check: CheckIndicator,
@@ -83666,12 +83666,12 @@ function getIndicator(name2, source) {
   defaultIndicators[name2];
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
+// node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
 function useIndicator(name2) {
   return getIndicator(name2, useThemeName());
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_themeProps();
 init_useMergedRefs();
 init_useIsomorphicLayoutEffect();
@@ -83679,7 +83679,7 @@ init_touchHitArea();
 init_pressBox_stylex();
 init_press_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/boxHold.js
+// node_modules/@astryxdesign/core/dist/utils/boxHold.js
 init_longPress();
 init_pressBox_stylex();
 init_browserClickWait();
@@ -83790,22 +83790,22 @@ function registerBoxHold() {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_touchHitArea_stylex();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/CheckboxInput/CheckboxInput.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/CheckboxInput/CheckboxInput.generated.js
 var english17 = {
   "@astryx.spinner.loading": "Loading"
 };
 var CheckboxInput_generated_default = english17;
 
-// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxRowPressContext.js
+// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxRowPressContext.js
 init_layerScopedContext();
 var CheckboxRowPressContext = createLayerScopedContext("CheckboxRowPressContext", 1, false);
 CheckboxRowPressContext.displayName = "CheckboxRowPressContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 var import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(CheckboxInput_generated_default);
 registerBoxHold();
@@ -84131,11 +84131,11 @@ function DisabledMessageTooltip({
 }
 CheckboxInput.displayName = "CheckboxInput";
 
-// ../../../node_modules/@astryxdesign/core/dist/List/ListItem.js
+// node_modules/@astryxdesign/core/dist/List/ListItem.js
 init_mergeProps();
 init_press_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
+// node_modules/@astryxdesign/core/dist/Item/Item.js
 var import_react108 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -84144,34 +84144,34 @@ init_isRenderable();
 init_mergeProps();
 init_useFocusAcrossSwap();
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/ItemDescriptionContext.js
+// node_modules/@astryxdesign/core/dist/Item/ItemDescriptionContext.js
 init_sharedContext();
 var ItemDescriptionContext = createSharedContext("ItemDescriptionContext", 1, null);
 ItemDescriptionContext.displayName = "ItemDescriptionContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/ItemLabelContext.js
+// node_modules/@astryxdesign/core/dist/Item/ItemLabelContext.js
 init_sharedContext();
 var ItemLabelContext = createSharedContext("ItemLabelContext", 1, null);
 ItemLabelContext.displayName = "ItemLabelContext";
 var ItemLabelNeededContext = createSharedContext("ItemLabelNeededContext", 1, false);
 ItemLabelNeededContext.displayName = "ItemLabelNeededContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/ItemListRowContext.js
+// node_modules/@astryxdesign/core/dist/Item/ItemListRowContext.js
 init_sharedContext();
 var ItemListRowContext = createSharedContext("ItemListRowContext", 1, false);
 ItemListRowContext.displayName = "ItemListRowContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/ItemMarkerColumnsContext.js
+// node_modules/@astryxdesign/core/dist/Item/ItemMarkerColumnsContext.js
 init_sharedContext();
 var ItemMarkerColumnsContext = createSharedContext("ItemMarkerColumnsContext", 1, null);
 ItemMarkerColumnsContext.displayName = "ItemMarkerColumnsContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/ItemTrailingContext.js
+// node_modules/@astryxdesign/core/dist/Item/ItemTrailingContext.js
 init_sharedContext();
 var ItemTrailingContext = createSharedContext("ItemTrailingContext", 2, null);
 ItemTrailingContext.displayName = "ItemTrailingContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
+// node_modules/@astryxdesign/core/dist/Item/Item.js
 init_useMergedRefs();
 init_useIsomorphicLayoutEffect();
 init_useLinkComponent();
@@ -84180,7 +84180,7 @@ init_useDevWarning();
 init_themeProps();
 init_focusOutline_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/focusOwner.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/focusOwner.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var focusOwnerProps = {
@@ -84213,14 +84213,14 @@ var styles31 = {
 var focusWithinOwner = styles31.focusWithinOwner;
 var focusWithinOwnerOverlay = styles31.focusWithinOwnerOverlay;
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
+// node_modules/@astryxdesign/core/dist/Item/Item.js
 init_interactionOverlay_stylex();
 init_press_stylex();
 init_coarsePointer();
 init_disabledInteraction();
 init_usePressFeedback();
 
-// ../../../node_modules/@astryxdesign/core/dist/Swipe/swipeHost.js
+// node_modules/@astryxdesign/core/dist/Swipe/swipeHost.js
 var HOST = /* @__PURE__ */ Symbol.for("@astryxdesign/core/swipe/host");
 function makeSwipe(host) {
   const swipe = Object.freeze(Object.defineProperty({}, HOST, {
@@ -84245,7 +84245,7 @@ function swipeWithItemKey(swipe, itemKey) {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Swipe/swipeHost.stylex.js
+// node_modules/@astryxdesign/core/dist/Swipe/swipeHost.stylex.js
 var swipeHostStyles = {
   root: {
     kFalU9: "xge0x1e",
@@ -84254,7 +84254,7 @@ var swipeHostStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
+// node_modules/@astryxdesign/core/dist/Item/Item.js
 var import_jsx_runtime44 = __toESM(require_jsx_runtime(), 1);
 var DeprecatedSwipeLayer = /* @__PURE__ */ (0, import_react108.lazy)(async () => Promise.resolve().then(() => (init_SwipeActionsLayer(), SwipeActionsLayer_exports)));
 var ARIA_SELECTED_ROLES = /* @__PURE__ */ new Set(["option", "tab", "row", "gridcell", "columnheader", "rowheader", "treeitem"]);
@@ -84772,7 +84772,7 @@ function Item({
 }
 Item.displayName = "Item";
 
-// ../../../node_modules/@astryxdesign/core/dist/List/ListItem.js
+// node_modules/@astryxdesign/core/dist/List/ListItem.js
 init_themeProps();
 init_useMergedRefs();
 init_touchHitArea();
@@ -85082,13 +85082,13 @@ function ListItem({
 }
 ListItem.displayName = "ListItem";
 
-// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 var import_react114 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/Field.js
+// node_modules/@astryxdesign/core/dist/Field/Field.js
 var import_react110 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -85226,7 +85226,7 @@ function Field({
 }
 Field.displayName = "Field";
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
+// node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
 init_Button();
 init_buttonHitArea();
 init_hitArea();
@@ -85234,13 +85234,13 @@ init_Icon();
 init_themeProps();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/InputClearButton.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/InputClearButton.generated.js
 var english18 = {
   "@astryx.inputClearButton.tooltip": "Clear"
 };
 var InputClearButton_generated_default = english18;
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
+// node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
 var import_jsx_runtime47 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(InputClearButton_generated_default);
 var PART_REACH = 2;
@@ -85358,7 +85358,7 @@ function InternalInputClearButton(props2) {
 }
 InputClearButton.displayName = "InputClearButton";
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/inputStyles.stylex.js
+// node_modules/@astryxdesign/core/dist/Field/inputStyles.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var inputWrapperStyles = {
@@ -85483,7 +85483,7 @@ var selectorTriggerUncappedLineBoxStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_Icon();
 init_isRenderable();
 init_disabledInteraction();
@@ -85493,7 +85493,7 @@ init_VisuallyHidden();
 init_useDevWarning();
 init_ime();
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/textEntryTraits.js
+// node_modules/@astryxdesign/core/dist/Field/textEntryTraits.js
 function textEntryTraitAttributes({
   enterKeyHint,
   inputMode,
@@ -85516,12 +85516,12 @@ function textEntryTraitAttributes({
   return attributes;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_groupStyles();
 init_mergeProps();
 init_SizeContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
+// node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
 var import_react111 = __toESM(require_react19(), 1);
 init_stylex();
 init_Icon();
@@ -85532,7 +85532,7 @@ init_themeProps();
 init_focusOutline_stylex();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useInputStatusIcon.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useInputStatusIcon.generated.js
 var english19 = {
   "@astryx.input.statusButton.error": "Error details",
   "@astryx.input.statusButton.success": "Success details",
@@ -85540,7 +85540,7 @@ var english19 = {
 };
 var useInputStatusIcon_generated_default = english19;
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
+// node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
 init_textDirection();
 var import_jsx_runtime48 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(useInputStatusIcon_generated_default);
@@ -85647,11 +85647,11 @@ function useInputStatusIcon({
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_InputGroupContext();
 init_InputGroupInternalContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/fieldParts.js
+// node_modules/@astryxdesign/core/dist/Field/fieldParts.js
 var import_react112 = __toESM(require_react19(), 1);
 init_InputGroupContext();
 init_useDevWarning();
@@ -85694,7 +85694,7 @@ function useFieldInputStyling(component, restProps, containerProps) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/inputDisabledFocus.js
+// node_modules/@astryxdesign/core/dist/Field/inputDisabledFocus.js
 init_tokens_stylex();
 init_tokens_stylex();
 var inputDisabledFocusStyles = {
@@ -85725,11 +85725,11 @@ var inputDisabledFocusStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_themeProps();
 init_useMergedRefs();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/setInputValue.js
+// node_modules/@astryxdesign/core/dist/utils/setInputValue.js
 function setInputValue(input, value) {
   const setNativeValue = Object.getOwnPropertyDescriptor(input.ownerDocument.defaultView?.HTMLInputElement.prototype ?? HTMLInputElement.prototype, "value")?.set;
   setNativeValue?.call(input, value);
@@ -85738,11 +85738,11 @@ function setInputValue(input, value) {
   }));
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_useMobileKeyboard();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/TextInput/TextInput.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/TextInput/TextInput.generated.js
 var english20 = {
   "@astryx.field.errorFallback": "Invalid value",
   "@astryx.spinner.loading": "Loading",
@@ -85750,7 +85750,7 @@ var english20 = {
 };
 var TextInput_generated_default = english20;
 
-// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 var import_jsx_runtime49 = __toESM(require_jsx_runtime(), 1);
 var sizeStyles5 = inputRowSizeStyles;
 registerEnglishFallback(TextInput_generated_default);
@@ -86004,7 +86004,7 @@ function TextInput({
 }
 TextInput.displayName = "TextInput";
 
-// ../../../node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
+// node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
 var import_react115 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -86012,10 +86012,10 @@ init_tokens_stylex();
 init_isRenderable();
 init_disabledInteraction();
 
-// ../../../node_modules/@astryxdesign/core/dist/Spinner/index.js
+// node_modules/@astryxdesign/core/dist/Spinner/index.js
 init_Spinner();
 
-// ../../../node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
+// node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
 init_useAnnounce();
 init_SizeContext();
 init_themeProps();
@@ -86023,7 +86023,7 @@ init_useMergedRefs();
 init_useMobileKeyboard();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/TextArea/TextArea.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/TextArea/TextArea.generated.js
 var english21 = {
   "@astryx.field.errorFallback": "Invalid value",
   "@astryx.spinner.loading": "Loading",
@@ -86033,7 +86033,7 @@ var english21 = {
 };
 var TextArea_generated_default = english21;
 
-// ../../../node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
+// node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
 init_VisuallyHidden();
 init_useDevWarning();
 var import_jsx_runtime50 = __toESM(require_jsx_runtime(), 1);
@@ -86372,7 +86372,7 @@ function TextArea({
 }
 TextArea.displayName = "TextArea";
 
-// ../../../node_modules/@astryxdesign/core/dist/Stack/Stack.js
+// node_modules/@astryxdesign/core/dist/Stack/Stack.js
 var import_react116 = __toESM(require_react19(), 1);
 init_stylex();
 init_padding_stylex();
@@ -86456,7 +86456,7 @@ function Stack({
 }
 Stack.displayName = "Stack";
 
-// ../../../node_modules/@astryxdesign/core/dist/HStack/HStack.js
+// node_modules/@astryxdesign/core/dist/HStack/HStack.js
 var import_jsx_runtime51 = __toESM(require_jsx_runtime(), 1);
 function HStack({
   ref,
@@ -86476,7 +86476,7 @@ function HStack({
 }
 HStack.displayName = "HStack";
 
-// ../../../node_modules/@astryxdesign/core/dist/VStack/VStack.js
+// node_modules/@astryxdesign/core/dist/VStack/VStack.js
 var import_jsx_runtime52 = __toESM(require_jsx_runtime(), 1);
 function VStack({
   ref,
@@ -86496,7 +86496,7 @@ function VStack({
 }
 VStack.displayName = "VStack";
 
-// ../../../node_modules/@astryxdesign/core/dist/StatusDot/StatusDot.js
+// node_modules/@astryxdesign/core/dist/StatusDot/StatusDot.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -86596,7 +86596,7 @@ function StatusDot({
 }
 StatusDot.displayName = "StatusDot";
 
-// ../../../node_modules/@astryxdesign/core/dist/Badge/Badge.js
+// node_modules/@astryxdesign/core/dist/Badge/Badge.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -86753,7 +86753,7 @@ function Badge({
 }
 Badge.displayName = "Badge";
 
-// ../../../node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
+// node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
 var import_react120 = __toESM(require_react19(), 1);
 init_useIsHydrating();
 init_useSettledOpen();
@@ -86773,7 +86773,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_container_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/containerCorners.stylex.js
+// node_modules/@astryxdesign/core/dist/Layout/containerCorners.stylex.js
 var containerCornerStyles = {
   ownRadius: {
     "--_container-radius-top-left": "x1uknvjc",
@@ -86802,12 +86802,12 @@ var containerCornerStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
+// node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
 init_padding_stylex();
 init_mergeProps();
 init_devWarning();
 
-// ../../../node_modules/@astryxdesign/core/dist/Dialog/DialogContext.js
+// node_modules/@astryxdesign/core/dist/Dialog/DialogContext.js
 var import_react119 = __toESM(require_react19(), 1);
 init_sharedContext();
 var DialogContext = createSharedContext("DialogContext", 1, null);
@@ -86816,7 +86816,7 @@ function useDialogContext() {
   return (0, import_react119.use)(DialogContext);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
+// node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
 init_themeProps();
 init_LayoutContainerContext();
 init_focusOutline_stylex();
@@ -87322,7 +87322,7 @@ function Dialog({
 }
 Dialog.displayName = "Dialog";
 
-// ../../../node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
+// node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
 var import_react121 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
@@ -87336,13 +87336,13 @@ init_themeProps();
 init_useMergedRefs();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Dialog/DialogHeader.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Dialog/DialogHeader.generated.js
 var english22 = {
   "@astryx.dialog.close": "Close"
 };
 var DialogHeader_generated_default = english22;
 
-// ../../../node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
+// node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
 var import_jsx_runtime56 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(DialogHeader_generated_default);
 var TITLE_OFFSET = "--_dialog-header-title-offset";
@@ -87471,7 +87471,7 @@ function DialogHeader({
 }
 DialogHeader.displayName = "DialogHeader";
 
-// ../../../node_modules/@astryxdesign/core/dist/Grid/Grid.js
+// node_modules/@astryxdesign/core/dist/Grid/Grid.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -87755,13 +87755,13 @@ function Grid({
 }
 Grid.displayName = "Grid";
 
-// ../../../node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
+// node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
 var import_react122 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Card/Card.js
+// node_modules/@astryxdesign/core/dist/Card/Card.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -87769,7 +87769,7 @@ init_container_stylex();
 init_padding_stylex();
 init_themeProps();
 
-// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContainerScope.js
+// node_modules/@astryxdesign/core/dist/Layout/LayoutContainerScope.js
 init_LayoutContainerContext();
 var import_jsx_runtime58 = __toESM(require_jsx_runtime(), 1);
 function LayoutContainerScope({
@@ -87782,7 +87782,7 @@ function LayoutContainerScope({
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Card/Card.js
+// node_modules/@astryxdesign/core/dist/Card/Card.js
 var import_jsx_runtime59 = __toESM(require_jsx_runtime(), 1);
 var styles43 = {
   card: {
@@ -87958,7 +87958,7 @@ function Card({
 }
 Card.displayName = "Card";
 
-// ../../../node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
+// node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
 init_useClickableContainer();
 init_useLinkComponent();
 init_themeProps();
@@ -88156,7 +88156,7 @@ function ClickableCard({
 }
 ClickableCard.displayName = "ClickableCard";
 
-// ../../../node_modules/@astryxdesign/core/dist/Blockquote/Blockquote.js
+// node_modules/@astryxdesign/core/dist/Blockquote/Blockquote.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -88200,17 +88200,17 @@ function Blockquote({
 }
 Blockquote.displayName = "Blockquote";
 
-// ../../../node_modules/@astryxdesign/core/dist/Banner/Banner.js
+// node_modules/@astryxdesign/core/dist/Banner/Banner.js
 var import_react124 = __toESM(require_react19(), 1);
 init_stylex();
 init_Button();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
+// node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
 var import_react123 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/Collapsible/CollapsibleGroupContext.js
+// node_modules/@astryxdesign/core/dist/Collapsible/CollapsibleGroupContext.js
 init_layerScopedContext();
 init_sharedContext();
 var CollapsibleGroupContext = createSharedContext("CollapsibleGroupContext", 1, null);
@@ -88218,7 +88218,7 @@ CollapsibleGroupContext.displayName = "CollapsibleGroupContext";
 var CollapsibleGroupPresentationContext = createLayerScopedContext("CollapsibleGroupPresentationContext", 1, null);
 CollapsibleGroupPresentationContext.displayName = "CollapsibleGroupPresentationContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
+// node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
 function useCollapsible(options) {
   const {
     isCollapsible,
@@ -88277,12 +88277,12 @@ function useCollapsible(options) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Banner/Banner.js
+// node_modules/@astryxdesign/core/dist/Banner/Banner.js
 init_edgeCompensation_stylex();
 init_themeProps();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Banner/Banner.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Banner/Banner.generated.js
 var english23 = {
   "@astryx.banner.collapse": "Collapse",
   "@astryx.banner.dismiss": "Dismiss",
@@ -88291,7 +88291,7 @@ var english23 = {
 };
 var Banner_generated_default = english23;
 
-// ../../../node_modules/@astryxdesign/core/dist/Banner/Banner.js
+// node_modules/@astryxdesign/core/dist/Banner/Banner.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 var import_jsx_runtime62 = __toESM(require_jsx_runtime(), 1);
@@ -88656,13 +88656,13 @@ function Banner({
 }
 Banner.displayName = "Banner";
 
-// ../../../node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
+// node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
 var import_react126 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/AnnounceRenderedText.js
+// node_modules/@astryxdesign/core/dist/hooks/AnnounceRenderedText.js
 var import_react125 = __toESM(require_react19(), 1);
 init_useAnnounceRenderedText();
 var import_jsx_runtime63 = __toESM(require_jsx_runtime(), 1);
@@ -88677,7 +88677,7 @@ function AnnounceRenderedText(props2) {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
+// node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
 init_isRenderable();
 init_mergeProps();
 init_themeProps();
@@ -88765,7 +88765,7 @@ function EmptyState({
 }
 EmptyState.displayName = "EmptyState";
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/AdjustmentsHorizontalIcon.js
+// node_modules/@heroicons/react/24/outline/esm/AdjustmentsHorizontalIcon.js
 var React11 = __toESM(require_react19(), 1);
 function AdjustmentsHorizontalIcon({
   title,
@@ -88793,7 +88793,7 @@ function AdjustmentsHorizontalIcon({
 var ForwardRef = /* @__PURE__ */ React11.forwardRef(AdjustmentsHorizontalIcon);
 var AdjustmentsHorizontalIcon_default = ForwardRef;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowDownTrayIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ArrowDownTrayIcon.js
 var React12 = __toESM(require_react19(), 1);
 function ArrowDownTrayIcon({
   title,
@@ -88821,7 +88821,7 @@ function ArrowDownTrayIcon({
 var ForwardRef2 = /* @__PURE__ */ React12.forwardRef(ArrowDownTrayIcon);
 var ArrowDownTrayIcon_default = ForwardRef2;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowLeftIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ArrowLeftIcon.js
 var React13 = __toESM(require_react19(), 1);
 function ArrowLeftIcon({
   title,
@@ -88849,7 +88849,7 @@ function ArrowLeftIcon({
 var ForwardRef3 = /* @__PURE__ */ React13.forwardRef(ArrowLeftIcon);
 var ArrowLeftIcon_default = ForwardRef3;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowPathIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ArrowPathIcon.js
 var React14 = __toESM(require_react19(), 1);
 function ArrowPathIcon({
   title,
@@ -88877,7 +88877,7 @@ function ArrowPathIcon({
 var ForwardRef4 = /* @__PURE__ */ React14.forwardRef(ArrowPathIcon);
 var ArrowPathIcon_default = ForwardRef4;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowRightIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ArrowRightIcon.js
 var React15 = __toESM(require_react19(), 1);
 function ArrowRightIcon({
   title,
@@ -88905,7 +88905,7 @@ function ArrowRightIcon({
 var ForwardRef5 = /* @__PURE__ */ React15.forwardRef(ArrowRightIcon);
 var ArrowRightIcon_default = ForwardRef5;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowUpTrayIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ArrowUpTrayIcon.js
 var React16 = __toESM(require_react19(), 1);
 function ArrowUpTrayIcon({
   title,
@@ -88933,7 +88933,7 @@ function ArrowUpTrayIcon({
 var ForwardRef6 = /* @__PURE__ */ React16.forwardRef(ArrowUpTrayIcon);
 var ArrowUpTrayIcon_default = ForwardRef6;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowsPointingOutIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ArrowsPointingOutIcon.js
 var React17 = __toESM(require_react19(), 1);
 function ArrowsPointingOutIcon({
   title,
@@ -88961,7 +88961,7 @@ function ArrowsPointingOutIcon({
 var ForwardRef7 = /* @__PURE__ */ React17.forwardRef(ArrowsPointingOutIcon);
 var ArrowsPointingOutIcon_default = ForwardRef7;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowsRightLeftIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ArrowsRightLeftIcon.js
 var React18 = __toESM(require_react19(), 1);
 function ArrowsRightLeftIcon({
   title,
@@ -88989,7 +88989,7 @@ function ArrowsRightLeftIcon({
 var ForwardRef8 = /* @__PURE__ */ React18.forwardRef(ArrowsRightLeftIcon);
 var ArrowsRightLeftIcon_default = ForwardRef8;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/BeakerIcon.js
+// node_modules/@heroicons/react/24/outline/esm/BeakerIcon.js
 var React19 = __toESM(require_react19(), 1);
 function BeakerIcon({
   title,
@@ -89017,7 +89017,7 @@ function BeakerIcon({
 var ForwardRef9 = /* @__PURE__ */ React19.forwardRef(BeakerIcon);
 var BeakerIcon_default = ForwardRef9;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/BoltIcon.js
+// node_modules/@heroicons/react/24/outline/esm/BoltIcon.js
 var React20 = __toESM(require_react19(), 1);
 function BoltIcon({
   title,
@@ -89045,7 +89045,7 @@ function BoltIcon({
 var ForwardRef10 = /* @__PURE__ */ React20.forwardRef(BoltIcon);
 var BoltIcon_default = ForwardRef10;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ChatBubbleBottomCenterTextIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ChatBubbleBottomCenterTextIcon.js
 var React21 = __toESM(require_react19(), 1);
 function ChatBubbleBottomCenterTextIcon({
   title,
@@ -89073,7 +89073,7 @@ function ChatBubbleBottomCenterTextIcon({
 var ForwardRef11 = /* @__PURE__ */ React21.forwardRef(ChatBubbleBottomCenterTextIcon);
 var ChatBubbleBottomCenterTextIcon_default = ForwardRef11;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/CheckCircleIcon.js
+// node_modules/@heroicons/react/24/outline/esm/CheckCircleIcon.js
 var React22 = __toESM(require_react19(), 1);
 function CheckCircleIcon({
   title,
@@ -89101,7 +89101,7 @@ function CheckCircleIcon({
 var ForwardRef12 = /* @__PURE__ */ React22.forwardRef(CheckCircleIcon);
 var CheckCircleIcon_default = ForwardRef12;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/CheckIcon.js
+// node_modules/@heroicons/react/24/outline/esm/CheckIcon.js
 var React23 = __toESM(require_react19(), 1);
 function CheckIcon({
   title,
@@ -89129,7 +89129,7 @@ function CheckIcon({
 var ForwardRef13 = /* @__PURE__ */ React23.forwardRef(CheckIcon);
 var CheckIcon_default = ForwardRef13;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ChevronDownIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ChevronDownIcon.js
 var React24 = __toESM(require_react19(), 1);
 function ChevronDownIcon({
   title,
@@ -89157,7 +89157,7 @@ function ChevronDownIcon({
 var ForwardRef14 = /* @__PURE__ */ React24.forwardRef(ChevronDownIcon);
 var ChevronDownIcon_default = ForwardRef14;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ChevronRightIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ChevronRightIcon.js
 var React25 = __toESM(require_react19(), 1);
 function ChevronRightIcon({
   title,
@@ -89185,7 +89185,7 @@ function ChevronRightIcon({
 var ForwardRef15 = /* @__PURE__ */ React25.forwardRef(ChevronRightIcon);
 var ChevronRightIcon_default = ForwardRef15;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/CircleStackIcon.js
+// node_modules/@heroicons/react/24/outline/esm/CircleStackIcon.js
 var React26 = __toESM(require_react19(), 1);
 function CircleStackIcon({
   title,
@@ -89213,7 +89213,7 @@ function CircleStackIcon({
 var ForwardRef16 = /* @__PURE__ */ React26.forwardRef(CircleStackIcon);
 var CircleStackIcon_default = ForwardRef16;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ClipboardIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ClipboardIcon.js
 var React27 = __toESM(require_react19(), 1);
 function ClipboardIcon({
   title,
@@ -89241,7 +89241,7 @@ function ClipboardIcon({
 var ForwardRef17 = /* @__PURE__ */ React27.forwardRef(ClipboardIcon);
 var ClipboardIcon_default = ForwardRef17;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ClockIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ClockIcon.js
 var React28 = __toESM(require_react19(), 1);
 function ClockIcon({
   title,
@@ -89269,7 +89269,7 @@ function ClockIcon({
 var ForwardRef18 = /* @__PURE__ */ React28.forwardRef(ClockIcon);
 var ClockIcon_default = ForwardRef18;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/Cog6ToothIcon.js
+// node_modules/@heroicons/react/24/outline/esm/Cog6ToothIcon.js
 var React29 = __toESM(require_react19(), 1);
 function Cog6ToothIcon({
   title,
@@ -89301,7 +89301,7 @@ function Cog6ToothIcon({
 var ForwardRef19 = /* @__PURE__ */ React29.forwardRef(Cog6ToothIcon);
 var Cog6ToothIcon_default = ForwardRef19;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/CubeIcon.js
+// node_modules/@heroicons/react/24/outline/esm/CubeIcon.js
 var React30 = __toESM(require_react19(), 1);
 function CubeIcon({
   title,
@@ -89329,7 +89329,7 @@ function CubeIcon({
 var ForwardRef20 = /* @__PURE__ */ React30.forwardRef(CubeIcon);
 var CubeIcon_default = ForwardRef20;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/DocumentArrowDownIcon.js
+// node_modules/@heroicons/react/24/outline/esm/DocumentArrowDownIcon.js
 var React31 = __toESM(require_react19(), 1);
 function DocumentArrowDownIcon({
   title,
@@ -89357,7 +89357,7 @@ function DocumentArrowDownIcon({
 var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(DocumentArrowDownIcon);
 var DocumentArrowDownIcon_default = ForwardRef21;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/DocumentArrowUpIcon.js
+// node_modules/@heroicons/react/24/outline/esm/DocumentArrowUpIcon.js
 var React32 = __toESM(require_react19(), 1);
 function DocumentArrowUpIcon({
   title,
@@ -89385,7 +89385,7 @@ function DocumentArrowUpIcon({
 var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(DocumentArrowUpIcon);
 var DocumentArrowUpIcon_default = ForwardRef22;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
+// node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
 var React33 = __toESM(require_react19(), 1);
 function DocumentTextIcon({
   title,
@@ -89413,7 +89413,7 @@ function DocumentTextIcon({
 var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(DocumentTextIcon);
 var DocumentTextIcon_default = ForwardRef23;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/EyeSlashIcon.js
+// node_modules/@heroicons/react/24/outline/esm/EyeSlashIcon.js
 var React34 = __toESM(require_react19(), 1);
 function EyeSlashIcon({
   title,
@@ -89441,7 +89441,7 @@ function EyeSlashIcon({
 var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(EyeSlashIcon);
 var EyeSlashIcon_default = ForwardRef24;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/EyeIcon.js
+// node_modules/@heroicons/react/24/outline/esm/EyeIcon.js
 var React35 = __toESM(require_react19(), 1);
 function EyeIcon({
   title,
@@ -89473,7 +89473,7 @@ function EyeIcon({
 var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(EyeIcon);
 var EyeIcon_default = ForwardRef25;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
+// node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
 var React36 = __toESM(require_react19(), 1);
 function GiftIcon({
   title,
@@ -89501,7 +89501,7 @@ function GiftIcon({
 var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(GiftIcon);
 var GiftIcon_default = ForwardRef26;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
+// node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
 var React37 = __toESM(require_react19(), 1);
 function GlobeAltIcon({
   title,
@@ -89529,7 +89529,7 @@ function GlobeAltIcon({
 var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(GlobeAltIcon);
 var GlobeAltIcon_default = ForwardRef27;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
+// node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
 var React38 = __toESM(require_react19(), 1);
 function InformationCircleIcon({
   title,
@@ -89557,7 +89557,7 @@ function InformationCircleIcon({
 var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(InformationCircleIcon);
 var InformationCircleIcon_default = ForwardRef28;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
+// node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
 var React39 = __toESM(require_react19(), 1);
 function KeyIcon({
   title,
@@ -89585,7 +89585,7 @@ function KeyIcon({
 var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(KeyIcon);
 var KeyIcon_default = ForwardRef29;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
+// node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
 var React40 = __toESM(require_react19(), 1);
 function MagnifyingGlassIcon({
   title,
@@ -89613,7 +89613,7 @@ function MagnifyingGlassIcon({
 var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(MagnifyingGlassIcon);
 var MagnifyingGlassIcon_default = ForwardRef30;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/PauseIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PauseIcon.js
 var React41 = __toESM(require_react19(), 1);
 function PauseIcon({
   title,
@@ -89641,7 +89641,7 @@ function PauseIcon({
 var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(PauseIcon);
 var PauseIcon_default = ForwardRef31;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/PlayIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PlayIcon.js
 var React42 = __toESM(require_react19(), 1);
 function PlayIcon({
   title,
@@ -89669,7 +89669,7 @@ function PlayIcon({
 var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(PlayIcon);
 var PlayIcon_default = ForwardRef32;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
 var React43 = __toESM(require_react19(), 1);
 function PlusIcon({
   title,
@@ -89697,7 +89697,7 @@ function PlusIcon({
 var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(PlusIcon);
 var PlusIcon_default = ForwardRef33;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
 var React44 = __toESM(require_react19(), 1);
 function PuzzlePieceIcon({
   title,
@@ -89725,7 +89725,7 @@ function PuzzlePieceIcon({
 var ForwardRef34 = /* @__PURE__ */ React44.forwardRef(PuzzlePieceIcon);
 var PuzzlePieceIcon_default = ForwardRef34;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
+// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
 var React45 = __toESM(require_react19(), 1);
 function ShoppingBagIcon({
   title,
@@ -89753,7 +89753,7 @@ function ShoppingBagIcon({
 var ForwardRef35 = /* @__PURE__ */ React45.forwardRef(ShoppingBagIcon);
 var ShoppingBagIcon_default = ForwardRef35;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
+// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
 var React46 = __toESM(require_react19(), 1);
 function SignalIcon({
   title,
@@ -89781,7 +89781,7 @@ function SignalIcon({
 var ForwardRef36 = /* @__PURE__ */ React46.forwardRef(SignalIcon);
 var SignalIcon_default = ForwardRef36;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
+// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
 var React47 = __toESM(require_react19(), 1);
 function SparklesIcon({
   title,
@@ -89809,7 +89809,7 @@ function SparklesIcon({
 var ForwardRef37 = /* @__PURE__ */ React47.forwardRef(SparklesIcon);
 var SparklesIcon_default = ForwardRef37;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
+// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
 var React48 = __toESM(require_react19(), 1);
 function Squares2X2Icon({
   title,
@@ -89837,7 +89837,7 @@ function Squares2X2Icon({
 var ForwardRef38 = /* @__PURE__ */ React48.forwardRef(Squares2X2Icon);
 var Squares2X2Icon_default = ForwardRef38;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/TrashIcon.js
+// node_modules/@heroicons/react/24/outline/esm/TrashIcon.js
 var React49 = __toESM(require_react19(), 1);
 function TrashIcon({
   title,
@@ -89865,7 +89865,7 @@ function TrashIcon({
 var ForwardRef39 = /* @__PURE__ */ React49.forwardRef(TrashIcon);
 var TrashIcon_default = ForwardRef39;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
 var React50 = __toESM(require_react19(), 1);
 function UserGroupIcon({
   title,
@@ -89893,7 +89893,7 @@ function UserGroupIcon({
 var ForwardRef40 = /* @__PURE__ */ React50.forwardRef(UserGroupIcon);
 var UserGroupIcon_default = ForwardRef40;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
+// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
 var React51 = __toESM(require_react19(), 1);
 function UserPlusIcon({
   title,
@@ -89921,7 +89921,7 @@ function UserPlusIcon({
 var ForwardRef41 = /* @__PURE__ */ React51.forwardRef(UserPlusIcon);
 var UserPlusIcon_default = ForwardRef41;
 
-// ../../../node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
+// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
 var React52 = __toESM(require_react19(), 1);
 function XMarkIcon({
   title,
@@ -89949,7 +89949,7 @@ function XMarkIcon({
 var ForwardRef42 = /* @__PURE__ */ React52.forwardRef(XMarkIcon);
 var XMarkIcon_default = ForwardRef42;
 
-// ../../../node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
+// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
 var React53 = __toESM(require_react19(), 1);
 function BoltIcon2({
   title,
@@ -89975,7 +89975,7 @@ function BoltIcon2({
 var ForwardRef43 = /* @__PURE__ */ React53.forwardRef(BoltIcon2);
 var BoltIcon_default2 = ForwardRef43;
 
-// ../../../node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
 var React54 = __toESM(require_react19(), 1);
 function InformationCircleIcon2({
   title,
@@ -90001,7 +90001,7 @@ function InformationCircleIcon2({
 var ForwardRef44 = /* @__PURE__ */ React54.forwardRef(InformationCircleIcon2);
 var InformationCircleIcon_default2 = ForwardRef44;
 
-// ../../../node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
 var React55 = __toESM(require_react19(), 1);
 function PuzzlePieceIcon2({
   title,
@@ -93027,13 +93027,13 @@ var PELICAN_HTML = {
 // src/client/MagpieView.tsx
 var import_react169 = __toESM(require_react19(), 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// node_modules/@astryxdesign/core/dist/TabList/TabList.js
 var import_react131 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/TabListContext.js
+// node_modules/@astryxdesign/core/dist/TabList/TabListContext.js
 var import_react127 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var TabListContext = createLayerScopedContext("TabListContext", 1, null);
@@ -93046,14 +93046,14 @@ function useTabListContext() {
   return ctx;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// node_modules/@astryxdesign/core/dist/TabList/TabList.js
 init_SizeContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
 var import_react129 = __toESM(require_react19(), 1);
 init_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
+// node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
 var import_react128 = __toESM(require_react19(), 1);
 init_stylex();
 init_isApplePlatform();
@@ -93062,7 +93062,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Kbd/Kbd.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Kbd/Kbd.generated.js
 var english24 = {
   "@astryx.kbd.key.alt": "Alt",
   "@astryx.kbd.key.altShort": "Alt",
@@ -93086,7 +93086,7 @@ var english24 = {
 };
 var Kbd_generated_default = english24;
 
-// ../../../node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
+// node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
 var import_jsx_runtime65 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Kbd_generated_default);
 var styles48 = {
@@ -93202,18 +93202,18 @@ function Kbd({
 }
 Kbd.displayName = "Kbd";
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
 init_useLayer();
 init_useLayerDismissal();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useKeyboardHint.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useKeyboardHint.generated.js
 var english25 = {
   "@astryx.keyboardHint.toNavigate": "to navigate"
 };
 var useKeyboardHint_generated_default = english25;
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/anchoredHint.js
+// node_modules/@astryxdesign/core/dist/hooks/anchoredHint.js
 init_tokens_stylex();
 init_tokens_stylex();
 init_reducedMotion_stylex2();
@@ -93283,7 +93283,7 @@ function renderAnchoredHint(layer, content, {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
 init_useIsomorphicLayoutEffect();
 var import_jsx_runtime66 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(useKeyboardHint_generated_default);
@@ -93423,7 +93423,7 @@ function useKeyboardHint(options = {}) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollOverflow.js
+// node_modules/@astryxdesign/core/dist/hooks/useScrollOverflow.js
 var import_react130 = __toESM(require_react19(), 1);
 var import_react_dom5 = __toESM(require_react_dom19(), 1);
 init_sharedResizeObserver();
@@ -93617,7 +93617,7 @@ function useShownScrollOverflow() {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// node_modules/@astryxdesign/core/dist/TabList/TabList.js
 init_useCommittedRef();
 init_useIsomorphicLayoutEffect();
 init_isRtlElement();
@@ -93629,13 +93629,13 @@ init_focusOutline_stylex();
 init_useMergedRefs();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/TabList/TabList.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/TabList/TabList.generated.js
 var english26 = {
   "@astryx.tabList.label": "Tabs"
 };
 var TabList_generated_default = english26;
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// node_modules/@astryxdesign/core/dist/TabList/TabList.js
 var import_jsx_runtime67 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(TabList_generated_default);
 var TAB_STOP_SELECTOR = "[data-tab-value],[data-tab-menu]";
@@ -93993,19 +93993,19 @@ function TabList({
 }
 TabList.displayName = "TabList";
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/Tab.js
+// node_modules/@astryxdesign/core/dist/TabList/Tab.js
 var import_react132 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/tab.markers.stylex.js
+// node_modules/@astryxdesign/core/dist/TabList/tab.markers.stylex.js
 var tabScope = {
   x1u3b27q: "x1u3b27q",
   $$css: true
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/TabList/Tab.js
+// node_modules/@astryxdesign/core/dist/TabList/Tab.js
 init_interactionOverlay_stylex();
 init_usePressFeedback();
 init_useLinkComponent();
@@ -94279,13 +94279,13 @@ function Tab({
 }
 Tab.displayName = "Tab";
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
 var import_react137 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlContext.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlContext.js
 var import_react133 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var SegmentedControlContext = createLayerScopedContext("SegmentedControlContext", 1, null);
@@ -94298,7 +94298,7 @@ function useSegmentedControlContext() {
   return ctx;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/segmentDisabled.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/segmentDisabled.stylex.js
 var SEGMENT_DISABLED = "data-astryx-segment-disabled";
 function segmentDisabledProps(isDisabled2) {
   return isDisabled2 ? {
@@ -94309,18 +94309,18 @@ function isSegmentDisabledOnItsOwn(segment) {
   return segment.hasAttribute(SEGMENT_DISABLED);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
 init_disabledInteraction();
 init_SizeContext();
 init_themeProps();
 init_useMergedRefs();
 init_touchPresentation();
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 var import_react136 = __toESM(require_react19(), 1);
 init_animator();
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/segmented.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/segmented.js
 init_roles();
 var segmentedControl = {
   /**
@@ -94387,12 +94387,12 @@ function registerSegmentedTable() {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 init_springs();
 init_useIsomorphicLayoutEffect();
 init_sharedResizeObserver();
 
-// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/segmentTitle.stylex.js
+// node_modules/@astryxdesign/core/dist/privateAttributes/segmentTitle.stylex.js
 var SEGMENT_TITLE = "data-astryx-segment-title";
 var segmentTitleProps = {
   [SEGMENT_TITLE]: ""
@@ -94401,7 +94401,7 @@ function titleOfSegment(segment) {
   return segment.querySelector(`[${SEGMENT_TITLE}]`);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/progress.js
+// node_modules/@astryxdesign/core/dist/motion/progress.js
 var STEP2 = 1e-4;
 function mapProgress(driver, f) {
   return {
@@ -94427,22 +94427,22 @@ function mapRange(input, output, {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 init_themeTiming();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
 var import_react135 = __toESM(require_react19(), 1);
 init_PanGestureRecognizer();
 init_useGestureRecognizer();
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
+// node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
 var import_react134 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 init_gestures();
 init_GestureHost();
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/PressTracker.js
+// node_modules/@astryxdesign/core/dist/gestures/PressTracker.js
 init_gestures();
 init_timing();
 init_inputAge();
@@ -94657,7 +94657,7 @@ function createPressTracker(options) {
   return tracker;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
+// node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
 init_useAttachment();
 init_gestureSync();
 function usePressTracker(ref, options = {}) {
@@ -94766,7 +94766,7 @@ function usePressTracker(ref, options = {}) {
   return tracker;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/actionGroupTracker.js
+// node_modules/@astryxdesign/core/dist/hooks/actionGroupTracker.js
 init_browserClickWait();
 init_clickGuard();
 init_inputStream();
@@ -95070,10 +95070,10 @@ function createActionGroupTracker(getOptions) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/gestures/selectionLock.js
+// node_modules/@astryxdesign/core/dist/gestures/selectionLock.js
 init_selectionLock();
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
 init_useIsomorphicLayoutEffect();
 init_browserClickWait();
 init_hitArea();
@@ -95353,7 +95353,7 @@ function useSegmentedTouchTracking(trackRef, motion, isEnabled) {
   return clickWait;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 var SEGMENT_SELECTOR = '[role="radio"][data-value]';
 var FACE_HYSTERESIS_RATIO = 0.25;
 var FACE_HYSTERESIS_MIN_PX = 8;
@@ -96490,7 +96490,7 @@ function useSegmentedSelectionMotion(trackRef, value, isPresenting, isTracking) 
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
 var import_jsx_runtime69 = __toESM(require_jsx_runtime(), 1);
 var styles52 = {
   container: {
@@ -96734,7 +96734,7 @@ function orderTabStop(list2) {
   return stop == null ? [] : [stop, ...segments.filter((segment) => segment !== stop)];
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlItem.js
+// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlItem.js
 var import_react138 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -96930,16 +96930,16 @@ function SegmentedControlItem({
 }
 SegmentedControlItem.displayName = "SegmentedControlItem";
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// node_modules/@astryxdesign/core/dist/Selector/Selector.js
 var import_react155 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 init_stylex();
 init_textDirection();
 
-// ../../../node_modules/@astryxdesign/core/dist/Indicator/index.js
+// node_modules/@astryxdesign/core/dist/Indicator/index.js
 init_indicator_markers_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Divider/Divider.js
+// node_modules/@astryxdesign/core/dist/Divider/Divider.js
 var import_react139 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -97047,7 +97047,7 @@ function Divider({
 }
 Divider.displayName = "Divider";
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_layerAnimations_stylex();
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
@@ -97055,7 +97055,7 @@ init_useLayer();
 init_layerViewportInset_stylex();
 init_layerViewportInset_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Field/PanelSearchInput.js
+// node_modules/@astryxdesign/core/dist/Field/PanelSearchInput.js
 var import_react140 = __toESM(require_react19(), 1);
 init_stylex();
 init_Icon();
@@ -97174,7 +97174,7 @@ function PanelSearchInput({
 }
 PanelSearchInput.displayName = "PanelSearchInput";
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHighlight.js
+// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHighlight.js
 var import_react141 = __toESM(require_react19(), 1);
 function useKeyboardHighlight(readModality, onKeyDown2, onItemMouseEnter, hoverIndexOf) {
   const [isKeyboardHighlight, setIsKeyboardHighlight] = (0, import_react141.useState)(() => readModality() === "keyboard");
@@ -97202,13 +97202,13 @@ function useKeyboardHighlight(readModality, onKeyDown2, onItemMouseEnter, hoverI
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_useAnnounce();
 init_useAnnounceRenderedText();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/optionShape.js
+// node_modules/@astryxdesign/core/dist/Selector/optionShape.js
 function isOptionData(option) {
   if (typeof option === "string") {
     return true;
@@ -97234,7 +97234,7 @@ function normalizeOption(option) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/selectableOptionEntries.js
+// node_modules/@astryxdesign/core/dist/Selector/selectableOptionEntries.js
 function getSelectableOptionEntries(options) {
   const result = [];
   for (const option of options) {
@@ -97255,11 +97255,11 @@ function getSelectableOptionEntries(options) {
   return result;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/hooks.js
+// node_modules/@astryxdesign/core/dist/Selector/hooks.js
 var import_react143 = __toESM(require_react19(), 1);
 var import_react_dom6 = __toESM(require_react_dom19(), 1);
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/enabledEdgeIndex.js
+// node_modules/@astryxdesign/core/dist/utils/enabledEdgeIndex.js
 function enabledEdgeIndex(items, fromEnd) {
   if (fromEnd) {
     for (let index = items.length - 1; index >= 0; index--) {
@@ -97272,7 +97272,7 @@ function enabledEdgeIndex(items, fromEnd) {
   return items.findIndex((item) => item.disabled !== true);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useHighlightedOptionScroll.js
+// node_modules/@astryxdesign/core/dist/hooks/useHighlightedOptionScroll.js
 var import_react142 = __toESM(require_react19(), 1);
 function useHighlightedOptionHover({
   isOpen,
@@ -97380,7 +97380,7 @@ function useHighlightedOptionScroll(options) {
   return useHighlightedOptionHover(options).highlightFromHover;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/hooks.js
+// node_modules/@astryxdesign/core/dist/Selector/hooks.js
 init_useIsomorphicLayoutEffect();
 init_layerEntranceSide();
 init_useLayerKeyboardClearance();
@@ -97388,7 +97388,7 @@ init_ime();
 init_layoutViewport();
 init_sharedResizeObserver();
 
-// ../../../node_modules/@astryxdesign/core/dist/utils/typeaheadMatch.js
+// node_modules/@astryxdesign/core/dist/utils/typeaheadMatch.js
 var COMBINING_MARKS = /[\u0300-\u036f]/g;
 var STROKED = {
   \u0111: "d",
@@ -97453,7 +97453,7 @@ function isShortcutChord(e) {
   return e.ctrlKey && e.getModifierState?.("AltGraph") !== true;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/hooks.js
+// node_modules/@astryxdesign/core/dist/Selector/hooks.js
 var SELECTED_ITEM_OPTICAL_OFFSET = 1;
 function getLayoutTop(element) {
   let top = 0;
@@ -97852,7 +97852,7 @@ function useComboboxInternal({
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useTypeahead.js
+// node_modules/@astryxdesign/core/dist/hooks/useTypeahead.js
 var import_react144 = __toESM(require_react19(), 1);
 function isPrintableCharacter(e) {
   return e.key.length === 1 && // Alt alone is not excluded: Option+letter on macOS composes a printable
@@ -97936,7 +97936,7 @@ function useTypeahead(options) {
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorRowLayoutContext.js
+// node_modules/@astryxdesign/core/dist/Selector/SelectorRowLayoutContext.js
 var import_react145 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var SelectorRowLayoutContext = createLayerScopedContext("SelectorRowLayoutContext", 1, "stacked");
@@ -97945,7 +97945,7 @@ function useSelectorRowLayout() {
   return (0, import_react145.use)(SelectorRowLayoutContext);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorOption.js
+// node_modules/@astryxdesign/core/dist/Selector/SelectorOption.js
 init_themeProps();
 var import_jsx_runtime73 = __toESM(require_jsx_runtime(), 1);
 var embeddedStyles2 = {
@@ -98010,7 +98010,7 @@ function SelectorOption({
 }
 SelectorOption.displayName = "SelectorOption";
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_disabledInteraction();
 init_devWarning();
 init_SizeContext();
@@ -98025,7 +98025,7 @@ init_groupStyles();
 init_InputGroupContext();
 init_InputGroupInternalContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheet.js
+// node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheet.js
 var import_react151 = __toESM(require_react19(), 1);
 init_devWarning();
 init_moduleLoader();
@@ -98051,11 +98051,11 @@ function SelectorBottomSheet(props2) {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
+// node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
 var import_react154 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useAdaptivePresentation.js
+// node_modules/@astryxdesign/core/dist/hooks/useAdaptivePresentation.js
 var import_react152 = __toESM(require_react19(), 1);
 init_coarsePointer();
 init_touchPresentation();
@@ -98071,7 +98071,7 @@ function useAdaptivePresentation(presentation) {
   return isAdaptive ? isCompactTouch ? "bottom-sheet" : "popover" : presentation;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/hooks/useFocusReturnVisibility.js
+// node_modules/@astryxdesign/core/dist/hooks/useFocusReturnVisibility.js
 var import_react153 = __toESM(require_react19(), 1);
 function useFocusReturnVisibility({
   readModality
@@ -98096,7 +98096,7 @@ function useFocusReturnVisibility({
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
+// node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
 init_outsidePress();
 init_flatTree();
 init_nodeType();
@@ -98313,7 +98313,7 @@ function useSelectorPresentation({
   };
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/selectorPresentation.stylex.js
+// node_modules/@astryxdesign/core/dist/Selector/selectorPresentation.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var selectorPresentationStyles = {
@@ -98326,10 +98326,10 @@ var selectorPresentationStyles = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Selector/Selector.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Selector/Selector.generated.js
 var english27 = {
   "@astryx.field.required": "Required",
   "@astryx.input.readOnly": "Read only",
@@ -98348,7 +98348,7 @@ var english27 = {
 };
 var Selector_generated_default = english27;
 
-// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// node_modules/@astryxdesign/core/dist/Selector/Selector.js
 var import_jsx_runtime79 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Selector_generated_default);
 var MOST_ROWS_THAT_FIT = 12;
@@ -99503,13 +99503,13 @@ function Selector(props2) {
 }
 Selector.displayName = "Selector";
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
 var import_react157 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/switch.markers.stylex.js
+// node_modules/@astryxdesign/core/dist/Switch/switch.markers.stylex.js
 var switchScope = {
   x1iwu4tg: "x1iwu4tg",
   $$css: true
@@ -99519,27 +99519,27 @@ var switchFocusInput = {
   $$css: true
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
 init_themeProps();
 init_useAnnounce();
 init_useMergedRefs();
 init_usePressFeedback();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Switch/Switch.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Switch/Switch.generated.js
 var english28 = {
   "@astryx.switch.loading": "Loading"
 };
 var Switch_generated_default = english28;
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 init_interactionOverlay_stylex();
 init_interactionOverlay_stylex();
 init_pressHoldsDrag_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
 var import_react156 = __toESM(require_react19(), 1);
 init_GestureHost();
 init_isRtlElement();
@@ -99548,7 +99548,7 @@ init_animator();
 init_spring();
 init_gestures();
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/switch.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/switch.js
 init_roles();
 init_springs();
 var switchControl = {
@@ -99708,13 +99708,13 @@ function registerSwitchTable() {
   });
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
 init_resolveMotion();
 init_touchPresentation();
 init_browserClickWait();
 init_clickGuard();
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/switchTouch.js
+// node_modules/@astryxdesign/core/dist/Switch/switchTouch.js
 init_rubberBand();
 var [UIKIT_TRACK_WIDTH, UIKIT_TRACK_HEIGHT] = switchControl.trackSize;
 var [UIKIT_THUMB_WIDTH, UIKIT_THUMB_HEIGHT] = switchControl.thumbSize;
@@ -99785,7 +99785,7 @@ function settleTime2(releaseTime, liftTime, minimumLiftMs = switchControl.minimu
   return Math.max(releaseTime, liftTime + minimumLiftMs);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/switchFill.js
+// node_modules/@astryxdesign/core/dist/Switch/switchFill.js
 function sameTrackState(a, b) {
   if (a === b) {
     return true;
@@ -99857,7 +99857,7 @@ function readFillOf(track, state5) {
   return readInState(track, state5, (element) => getComputedStyle(element).backgroundColor);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
 var FADE_FILL = "--_switch-fade-fill";
 var BASE_FILL = "background-color";
 var TRAVEL = switchControl.travel;
@@ -100664,7 +100664,7 @@ function useSwitchTouch(parts, {
   }, [controller, isTouch, isDisabled2, parts]);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// node_modules/@astryxdesign/core/dist/Switch/Switch.js
 init_useIsomorphicLayoutEffect();
 init_hitArea();
 var import_jsx_runtime80 = __toESM(require_jsx_runtime(), 1);
@@ -101144,7 +101144,7 @@ function Switch({
 }
 Switch.displayName = "Switch";
 
-// ../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
+// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
 var import_react159 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -101154,7 +101154,7 @@ init_themeProps();
 init_roles();
 init_resolveMotion();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/useLocale.js
+// node_modules/@astryxdesign/core/dist/i18n/useLocale.js
 var import_react158 = __toESM(require_react19(), 1);
 init_InternationalizationContext();
 function useLocale() {
@@ -101162,7 +101162,7 @@ function useLocale() {
   return ctx.locale;
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/NumberInput/numberParser.js
+// node_modules/@astryxdesign/core/dist/NumberInput/numberParser.js
 var CURRENCY = new RegExp("\\p{Sc}", "u");
 var SEPARATOR_CHARS = ",.' \u2019\u066B\u066C";
 var NUMBER_BODY = new RegExp(`^[0-9${SEPARATOR_CHARS}]+$`);
@@ -101173,7 +101173,7 @@ function formatPercent(percent, locale) {
   }).format(percent / 100);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/progressBar.js
+// node_modules/@astryxdesign/core/dist/motion/uikit/progressBar.js
 var progressBar = {
   /**
    * setProgress(_:animated: true) runs this long for a change of the whole
@@ -101239,7 +101239,7 @@ var progressBar = {
   }
 };
 
-// ../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
+// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
 init_timing();
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
@@ -102597,7 +102597,7 @@ function detailAccountOrder(accounts, provider, routing, status, usage, now4 = D
   return [first.a, ...others.map((r) => r.a), ...tail, ...excluded];
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
+// node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
 var import_react162 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -102607,11 +102607,11 @@ init_useClickableContainer();
 init_themeProps();
 init_useMergedRefs();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
+// node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
 var import_react161 = __toESM(require_react19(), 1);
 init_InternationalizationContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/listFormat.js
+// node_modules/@astryxdesign/core/dist/i18n/listFormat.js
 function createListFormatter(locale) {
   const format2 = new Intl.ListFormat(locale, {
     type: "conjunction",
@@ -102620,16 +102620,16 @@ function createListFormatter(locale) {
   return (items) => format2.format(items);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
+// node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
 function useListFormatter() {
   const ctx = (0, import_react161.use)(InternationalizationContext);
   return (0, import_react161.useMemo)(() => createListFormatter(ctx.locale), [ctx.locale]);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
+// node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/FileInput/FileInput.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/FileInput/FileInput.generated.js
 var english29 = {
   "@astryx.fileInput.clearLabel": "Clear {label}",
   "@astryx.fileInput.dropHint": "Drop files here",
@@ -102649,7 +102649,7 @@ var english29 = {
 };
 var FileInput_generated_default = english29;
 
-// ../../../node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
+// node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
 var import_jsx_runtime85 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(FileInput_generated_default);
 function formatFileSize(bytes, t) {
@@ -103206,23 +103206,23 @@ function FileInput({
 }
 FileInput.displayName = "FileInput";
 
-// ../../../node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
 var import_react164 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// ../../../node_modules/@astryxdesign/core/dist/Avatar/AvatarSizeContext.js
+// node_modules/@astryxdesign/core/dist/Avatar/AvatarSizeContext.js
 init_layerScopedContext();
 var AvatarSizeContext = createLayerScopedContext("AvatarSizeContext", 1, 36);
 AvatarSizeContext.displayName = "AvatarSizeContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/Avatar/AvatarStatusLabelContext.js
+// node_modules/@astryxdesign/core/dist/Avatar/AvatarStatusLabelContext.js
 init_sharedContext();
 var AvatarStatusLabelContext = createSharedContext("AvatarStatusLabelContext", 1, null);
 AvatarStatusLabelContext.displayName = "AvatarStatusLabelContext";
 
-// ../../../node_modules/@astryxdesign/core/dist/AvatarGroup/AvatarGroupContext.js
+// node_modules/@astryxdesign/core/dist/AvatarGroup/AvatarGroupContext.js
 var import_react163 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var AvatarGroupContext = createLayerScopedContext("AvatarGroupContext", 1, null);
@@ -103231,7 +103231,7 @@ function useAvatarGroup() {
   return (0, import_react163.use)(AvatarGroupContext);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
 init_useMergedRefs();
 init_themeProps();
 init_focusOutline_stylex();
@@ -103240,13 +103240,13 @@ init_useDevWarning();
 init_useLinkComponent();
 init_useComponentTranslator();
 
-// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Avatar/Avatar.generated.js
+// node_modules/@astryxdesign/core/dist/i18n/generated-english/Avatar/Avatar.generated.js
 var english30 = {
   "@astryx.avatar.nameWithStatus": "{name}, {status}"
 };
 var Avatar_generated_default = english30;
 
-// ../../../node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
 var import_jsx_runtime86 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Avatar_generated_default);
 var CIRCLE_EDGE_OFFSET_RATIO = (1 - 1 / Math.SQRT2) / 2;
@@ -103653,13 +103653,13 @@ function Avatar({
 }
 Avatar.displayName = "Avatar";
 
-// ../../../node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
+// node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
 var import_react166 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
 init_pressGroupContext();
 
-// ../../../node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButtonGroupContext.js
+// node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButtonGroupContext.js
 var import_react165 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var ToggleButtonGroupContext = createLayerScopedContext("ToggleButtonGroupContext", 1, null);
@@ -103668,7 +103668,7 @@ function useToggleButtonGroup() {
   return (0, import_react165.use)(ToggleButtonGroupContext);
 }
 
-// ../../../node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
+// node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
 init_themeProps();
 init_mergeProps();
 var import_jsx_runtime87 = __toESM(require_jsx_runtime(), 1);
@@ -109376,6 +109376,34 @@ function MagpieSessionAccounts(props2) {
   }, children);
 }
 
+// src/client/slotCompat.ts
+function registerSlot(ctx, key, factory, onWarn) {
+  const slots = ctx && ctx.slots;
+  if (!slots || typeof slots.inject !== "function" || typeof slots.register !== "function") return false;
+  const warn = (error) => {
+    try {
+      if (onWarn) onWarn(key, error);
+    } catch (_) {
+    }
+  };
+  const safeFactory = () => {
+    try {
+      return factory();
+    } catch (error) {
+      warn(error);
+      return void 0;
+    }
+  };
+  try {
+    const result = slots.inject(key, safeFactory);
+    if (result && typeof result.catch === "function") result.catch((error) => warn(error));
+    return true;
+  } catch (error) {
+    warn(error);
+    return false;
+  }
+}
+
 // src/client/entry.tsx
 var PANEL_ID = "cuckoo";
 var STYLE_ID = "cuckoo-astryx";
@@ -109414,27 +109442,41 @@ function CuckooTrailing() {
 }
 var name = "dsh-cuckoo";
 var inject = ["slots", "layout"];
+var warnedSlots = /* @__PURE__ */ new Set();
+function registerSlot2(ctx, key, factory) {
+  registerSlot(ctx, key, factory, (slotKey, error) => {
+    if (warnedSlots.has(slotKey)) return;
+    warnedSlots.add(slotKey);
+    try {
+      console.warn("[dsh-cuckoo] \u8DF3\u8FC7\u4E0D\u53EF\u7528\u7684\u5BBF\u4E3B slot\uFF1A" + slotKey + "\uFF08" + (error && error.message ? error.message : String(error)) + "\uFF09");
+    } catch (_) {
+    }
+  });
+}
 function apply2(ctx) {
   ensureStyles();
-  setAskAiHost(ctx);
-  ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: PANEL_ID, locale: "cuckoo" }, CuckooHost));
-  ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
+  try {
+    setAskAiHost(ctx);
+  } catch (_) {
+  }
+  registerSlot2(ctx, "main", () => ctx.slots.register({ name: "main", key: PANEL_ID, locale: "cuckoo" }, CuckooHost));
+  registerSlot2(ctx, "sidebar.panellist", () => ctx.slots.register({
     name: "sidebar.panellist",
     id: PANEL_ID,
     order: 20,
     label: () => "cuckoo"
   }, CuckooIcon));
-  ctx.slots.inject("sidebar.panellist.trailing", () => ctx.slots.register({
+  registerSlot2(ctx, "sidebar.panellist.trailing", () => ctx.slots.register({
     name: "sidebar.panellist.trailing",
     id: PANEL_ID,
     order: 20
   }, CuckooTrailing));
-  ctx.slots.inject("conversation.composer.dock", () => ctx.slots.register({
+  registerSlot2(ctx, "conversation.composer.dock", () => ctx.slots.register({
     name: "conversation.composer.dock",
     id: "cuckoo-magpie-account",
     order: 50
   }, MagpieAccountBadge));
-  ctx.slots.inject("conversation.session.panel.environment.row", () => ctx.slots.register({
+  registerSlot2(ctx, "conversation.session.panel.environment.row", () => ctx.slots.register({
     name: "conversation.session.panel.environment.row",
     id: "cuckoo-magpie-accounts",
     order: 20

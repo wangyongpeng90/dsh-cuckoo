@@ -1,4 +1,4 @@
-﻿# 需求索引
+# 需求索引
 
 | id | 标题 | 状态 | 分支 |
 | --- | --- | --- | --- |
@@ -88,3 +88,4 @@
 | 270101-vn587t | Magpie AI 引导使用（工具、/cuckoo 命令、指南与管理页问 AI） | done | feat/270101-vn587t-magpie-ai-guide |
 | 270102-d7jqux | 修复 macOS 上安装 Magpie 插件报「pnpm 启动失败：spawn pnpm ENOENT」 | done | fix/270102-d7jqux-magpie-macos-pnpm-runtime |
 | 270102-k3m9xw | 会话面板「环境」区块展示当前会话的 Magpie 账号列表（按轮询排序、最多 3 条折叠） | active | feat/270102-session-accounts |
+| 270102-50n7a5 | 服务商详情「账号」页签顶部展示所有账号的总积分 | active | feat/270102-50n7a5-credits-total |

@@ -16,6 +16,7 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Switch } from '@astryxdesign/core/Switch';
 import { DetailUsageRing, DetailQuota, DetailResetSchedule } from './MagpieDetailUsage';
+import MagpieCreditsTotal from './MagpieCreditsTotal';
 import { detailAccountOrder, explicitlyBanned } from './magpieDetailOrder';
 import { parseQuotaLimit, quotaLimitOr } from '../../lib/magpie/quota-limit.js';
 import { Spinner } from '@astryxdesign/core/Spinner';
@@ -2074,6 +2075,9 @@ export default function MagpieView({ sub, onNavigate, onInstalledCount }: {
                 paddingInlineEnd={2}
                 ref={paneRef('accounts')}
               >
+                {prov.usage && pdAccounts.length > 0 ? (
+                  <MagpieCreditsTotal accounts={pdAccounts} usageByAccount={usageByAccount} loading={pd.loading} />
+                ) : null}
                 <VStack gap={2} className="cuckoo-detail-controls" paddingBlockEnd={3}>
                   <HStack gap={3} vAlign="center" wrap="wrap" hAlign="between">
                     <HStack gap={4} vAlign="center" wrap="wrap">

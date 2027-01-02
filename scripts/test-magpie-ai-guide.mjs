@@ -20,7 +20,10 @@ const {
   armAiSession, disarmAiSession, armedAiSessions,
 } = await import("../lib/magpie/assistant.js");
 const { mountMagpieRoutes } = await import("../lib/magpie/routes.js");
-const { buildAskAiPrompt, askAi, setAskAiHost, setAskAiServicesForTests, resetAskAiHostForTests, ASK_AI_QUICK_QUESTIONS } = await import("../src/client/magpieAskAi.ts");
+const {
+  buildAskAiPrompt, askAi, setAskAiHost, setAskAiServicesForTests, resetAskAiHostForTests, ASK_AI_QUICK_QUESTIONS,
+  ASK_AI_EVENT, openAskAi, closeAskAi, getAskAiDialogState, resetAskAiDialogForTests, setAskAiDialogState,
+} = await import("../src/client/magpieAskAi.ts");
 
 after(() => { try { fs.rmSync(dataDir, { recursive: true, force: true }); } catch (_) { /* ignore */ } });
 
@@ -1275,4 +1278,490 @@ test("「不会用？问 AI」入口文案与显眼样式：primary/lg 胶囊按
   assert.ok(css.includes("font-size: var(--font-size-lg) !important"), "字号比普通按钮大一档");
   assert.ok(css.includes("border-radius: var(--radius-full) !important"), "胶囊圆角");
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(css.slice(css.indexOf(".cuckoo-ask-ai") - 600, css.indexOf(".cuckoo-ask-ai") + 1200)), "新增样式不写具体色值");
+});
+
+/* ---------- fillDraft 健壮性（P1-1）：shell 未就绪、blocked/preserved、phase、setDraft 回退 ---------- */
+
+/** 跑一次 askAi 直到 fillDraft：mock fetch 成功，返回 { result, elapsed }。 */
+async function runAskAiWithConversation(conversation, extra = {}) {
+  resetAskAiHostForTests();
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ ok: true, armed: true, tools: 17 }) });
+  try {
+    const opened = [];
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({ sessionId: "" }) }, openSession: (id) => opened.push(id) },
+      sessions: { create: async () => "sess-fill" },
+      workspaces: { list: { getSnapshot: () => ({ items: [] }) } },
+      conversation,
+      ...extra,
+    });
+    const startedAt = Date.now();
+    const result = await askAi("模型为什么没出现？");
+    return { result, elapsed: Date.now() - startedAt, opened };
+  } finally {
+    globalThis.fetch = realFetch;
+    resetAskAiHostForTests();
+  }
+}
+
+test("fillDraft：shell 前 N 次抛 resolved no binding，之后可用 → 成功填入并聚焦（不提交）", async () => {
+  let shellCalls = 0;
+  let draft = "";
+  let focused = 0;
+  let inits = 0;
+  const { result, elapsed, opened } = await runAskAiWithConversation({
+    input: {
+      shell: (id) => {
+        shellCalls += 1;
+        if (shellCalls <= 5) throw new Error('conversation.input: session "' + id + '" resolved no binding');
+        return {
+          snapshot: { phase: "plain", get draft() { return draft; } },
+          requestDraftInitialization: (o) => { inits += 1; if (o.whenDraftExists === "replace") draft = o.prompt; return "applied"; },
+          focus: () => { focused += 1; },
+        };
+      },
+    },
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.mode, "draft");
+  assert.equal(result.sessionId, "sess-fill");
+  assert.equal(shellCalls, 6, "前 5 次 no binding 被重试，第 6 次成功");
+  assert.equal(inits, 1);
+  assert.match(draft, /模型为什么没出现/);
+  assert.equal(focused, 1, "填入后聚焦一次");
+  assert.deepEqual(opened, ["sess-fill"]);
+  assert.ok(elapsed < 1500, "等待 binding 约 5×100ms，明显小于 2 秒上限，实际 " + elapsed + "ms");
+});
+
+test("fillDraft：requestDraftInitialization 返回 blocked 一次后成功 → 成功；连续 blocked 快速失败（< 1s）", async () => {
+  // blocked 一次后 applied
+  let attempts = 0;
+  let draft = "";
+  let focused = 0;
+  const once = await runAskAiWithConversation({
+    input: {
+      shell: () => ({
+        snapshot: { phase: "plain" },
+        requestDraftInitialization: (o) => {
+          attempts += 1;
+          if (attempts === 1) return "blocked";
+          draft = o.prompt;
+          return "applied";
+        },
+        focus: () => { focused += 1; },
+      }),
+    },
+  });
+  assert.equal(once.result.ok, true);
+  assert.equal(once.result.mode, "draft");
+  assert.equal(attempts, 2, "blocked 后重试一次成功");
+  assert.match(draft, /模型为什么没出现/);
+  assert.equal(focused, 1);
+
+  // 连续 blocked：最多重试 3 次后快速失败，不傻等 2 秒
+  let blockedCalls = 0;
+  const alwaysBlocked = await runAskAiWithConversation({
+    input: {
+      shell: () => ({
+        snapshot: { phase: "plain" },
+        requestDraftInitialization: () => { blockedCalls += 1; return "blocked"; },
+        focus: () => { throw new Error("blocked 时不应聚焦"); },
+      }),
+    },
+  });
+  assert.equal(alwaysBlocked.result.ok, false);
+  assert.equal(alwaysBlocked.result.mode, "unavailable");
+  assert.equal(alwaysBlocked.result.sessionId, "sess-fill");
+  assert.match(alwaysBlocked.result.message, /输入框没有就绪/);
+  assert.equal(blockedCalls, 4, "首次 + 最多 3 次重试 = 4 次调用");
+  assert.ok(alwaysBlocked.elapsed < 1000, "连续 blocked 快速失败，实际 " + alwaysBlocked.elapsed + "ms");
+
+  // preserved（replace 下不应出现）：按失败重试并快速失败
+  let preservedCalls = 0;
+  const preserved = await runAskAiWithConversation({
+    input: {
+      shell: () => ({
+        snapshot: { phase: "plain" },
+        requestDraftInitialization: () => { preservedCalls += 1; return "preserved"; },
+        focus: () => { throw new Error("preserved 时不应聚焦"); },
+      }),
+    },
+  });
+  assert.equal(preserved.result.ok, false);
+  assert.equal(preserved.result.mode, "unavailable");
+  assert.equal(preservedCalls, 4, "preserved 同样首次 + 最多 3 次重试");
+  assert.ok(preserved.elapsed < 1000, "preserved 快速失败，实际 " + preserved.elapsed + "ms");
+
+  // 旧实现/无返回值：'replaced' / 'ok' / undefined 都视为成功
+  for (const legacy of ["replaced", "ok", undefined]) {
+    let legacyDraft = "";
+    let legacyFocused = 0;
+    const out = await runAskAiWithConversation({
+      input: {
+        shell: () => ({
+          snapshot: { phase: "plain" },
+          requestDraftInitialization: (o) => { legacyDraft = o.prompt; return legacy; },
+          focus: () => { legacyFocused += 1; },
+        }),
+      },
+    });
+    assert.equal(out.result.ok, true, "旧返回值 " + String(legacy) + " 视为成功");
+    assert.equal(out.result.mode, "draft");
+    assert.match(legacyDraft, /模型为什么没出现/);
+    assert.equal(legacyFocused, 1);
+  }
+});
+
+test("fillDraft：phase 为 submitting/sending/adjudicating 时等待，回落到 plain/claimed 后成功", async () => {
+  // submitting 3 次 → plain
+  let phase = "submitting";
+  let phaseReads = 0;
+  let initDuringFrozen = 0;
+  let draft = "";
+  let focused = 0;
+  const submitting = await runAskAiWithConversation({
+    input: {
+      shell: () => ({
+        get snapshot() {
+          phaseReads += 1;
+          if (phaseReads > 3) phase = "plain";
+          return { phase };
+        },
+        requestDraftInitialization: (o) => { initDuringFrozen += 1; draft = o.prompt; return "applied"; },
+        focus: () => { focused += 1; },
+      }),
+    },
+  });
+  assert.equal(submitting.result.ok, true);
+  assert.equal(submitting.result.mode, "draft");
+  assert.equal(initDuringFrozen, 1, "只在 phase 可写后调用一次 requestDraftInitialization");
+  assert.match(draft, /模型为什么没出现/);
+  assert.equal(focused, 1);
+  assert.ok(submitting.elapsed >= 250, "等待了约 3×100ms，实际 " + submitting.elapsed + "ms");
+
+  // sending → claimed 也可写；未知新 phase 不会无限等，回落后成功
+  const phases = ["sending", "adjudicating", "future-phase", "claimed"];
+  let reads = 0;
+  let draft2 = "";
+  const other = await runAskAiWithConversation({
+    input: {
+      shell: () => ({
+        get snapshot() { reads += 1; return { phase: phases[Math.min(reads - 1, phases.length - 1)] }; },
+        requestDraftInitialization: (o) => { draft2 = o.prompt; return "applied"; },
+        focus: () => {},
+      }),
+    },
+  });
+  assert.equal(other.result.ok, true);
+  assert.equal(other.result.mode, "draft");
+  assert.match(draft2, /模型为什么没出现/);
+  assert.ok(other.elapsed >= 250 && other.elapsed < 1500, "等待回落约 3×100ms，实际 " + other.elapsed + "ms");
+
+  // 一直停留在 submitting：不会误写草稿，等满 20 次（约 2 秒）后失败
+  let stuckReads = 0;
+  let stuckInit = 0;
+  const stuck = await runAskAiWithConversation({
+    input: {
+      shell: () => ({
+        snapshot: { phase: "submitting" },
+        requestDraftInitialization: () => { stuckInit += 1; return "applied"; },
+        focus: () => {},
+      }),
+    },
+  });
+  assert.equal(stuck.result.ok, false);
+  assert.equal(stuck.result.mode, "unavailable");
+  assert.equal(stuckInit, 0, "submitting 期间不写入草稿");
+  assert.ok(stuck.elapsed >= 1700 && stuck.elapsed < 2800, "总等待上限收紧到约 2 秒（20×100ms），实际 " + stuck.elapsed + "ms");
+});
+
+test("fillDraft：requestDraftInitialization 不存在时回退 shell.actions.setDraft(prompt) 并聚焦", async () => {
+  let draft = "";
+  let focused = 0;
+  const submitted = [];
+  const { result, elapsed } = await runAskAiWithConversation({
+    input: {
+      shell: () => ({
+        snapshot: { phase: "plain" },
+        actions: { setDraft: (t) => { draft = t; }, submit: (t) => submitted.push(t) },
+        focus: () => { focused += 1; },
+      }),
+    },
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.mode, "draft");
+  assert.match(draft, /模型为什么没出现/);
+  assert.match(draft, /magpie_guide/);
+  assert.equal(focused, 1);
+  assert.deepEqual(submitted, [], "回退 setDraft 也不自动提交");
+  assert.ok(elapsed < 500, "回退立即成功，实际 " + elapsed + "ms");
+});
+
+/* ---------- copyFallback 事件广播（P2-2） ---------- */
+
+/** 临时替换 globalThis.window / navigator，跑完恢复。 */
+async function withBrowserGlobals({ clipboard, dispatch }, fn) {
+  const realWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
+  const realNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "window", { configurable: true, value: dispatch ? { dispatchEvent: dispatch } : undefined });
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: clipboard ? { clipboard } : {} });
+  try {
+    return await fn();
+  } finally {
+    if (realWindow) Object.defineProperty(globalThis, "window", realWindow);
+    else delete globalThis.window;
+    if (realNavigator) Object.defineProperty(globalThis, "navigator", realNavigator);
+    else delete globalThis.navigator;
+  }
+}
+
+test("copyFallback：剪贴板成功时仍广播一次 cuckoo:ask-ai（events===1、mode==='clipboard'）", async () => {
+  resetAskAiHostForTests();
+  const events = [];
+  let copied = "";
+  const result = await withBrowserGlobals({
+    clipboard: { writeText: async (t) => { copied = t; } },
+    dispatch: (e) => { events.push(e); },
+  }, async () => {
+    setAskAiServicesForTests({});
+    return askAi("怎么接入新服务？");
+  });
+  resetAskAiHostForTests();
+  assert.equal(result.ok, true);
+  assert.equal(result.mode, "clipboard");
+  assert.match(result.message, /已把提问复制到剪贴板/);
+  assert.match(result.message, /当前环境没有可用的对话入口/);
+  assert.match(copied, /怎么接入新服务/);
+  assert.equal(events.length, 1, "剪贴板成功也广播一次事件");
+  assert.equal(events[0].type, ASK_AI_EVENT);
+  assert.equal(events[0].type, "cuckoo:ask-ai");
+  assert.equal(events[0].detail.question, "怎么接入新服务？");
+  assert.match(events[0].detail.prompt, /怎么接入新服务/);
+  assert.match(events[0].detail.prompt, /magpie_guide/);
+});
+
+test("copyFallback：剪贴板不可用时广播一次 cuckoo:ask-ai（events===1、mode==='unavailable'）；广播抛错不影响返回值", async () => {
+  resetAskAiHostForTests();
+  // 没有 navigator.clipboard
+  const events = [];
+  const noClipboard = await withBrowserGlobals({
+    clipboard: undefined,
+    dispatch: (e) => { events.push(e); },
+  }, async () => {
+    setAskAiServicesForTests({});
+    return askAi("账号为什么在休息？");
+  });
+  assert.equal(noClipboard.ok, false);
+  assert.equal(noClipboard.mode, "unavailable");
+  assert.match(noClipboard.message, /请打开 DSH 对话/);
+  assert.equal(events.length, 1, "剪贴板不可用也广播一次事件");
+  assert.equal(events[0].type, ASK_AI_EVENT);
+  assert.equal(events[0].detail.question, "账号为什么在休息？");
+  assert.match(events[0].detail.prompt, /账号为什么在休息/);
+
+  // clipboard.writeText 抛错 → 同样走 unavailable + 广播一次
+  const events2 = [];
+  const writeFails = await withBrowserGlobals({
+    clipboard: { writeText: async () => { throw new Error("剪贴板被拒绝"); } },
+    dispatch: (e) => { events2.push(e); },
+  }, async () => {
+    setAskAiServicesForTests({});
+    return askAi("额度上限怎么改？");
+  });
+  assert.equal(writeFails.ok, false);
+  assert.equal(writeFails.mode, "unavailable");
+  assert.equal(events2.length, 1);
+  assert.equal(events2[0].type, ASK_AI_EVENT);
+
+  // dispatchEvent 抛错不能影响返回值（剪贴板成功与失败两种情况）
+  const throwDispatch = () => { throw new Error("监听器异常"); };
+  const clipboardOk = await withBrowserGlobals({
+    clipboard: { writeText: async () => {} },
+    dispatch: throwDispatch,
+  }, async () => {
+    setAskAiServicesForTests({});
+    return askAi("怎么更新已安装的插件？");
+  });
+  assert.equal(clipboardOk.ok, true);
+  assert.equal(clipboardOk.mode, "clipboard");
+  const clipboardBad = await withBrowserGlobals({
+    clipboard: undefined,
+    dispatch: throwDispatch,
+  }, async () => {
+    setAskAiServicesForTests({});
+    return askAi("怎么更新已安装的插件？");
+  });
+  assert.equal(clipboardBad.ok, false);
+  assert.equal(clipboardBad.mode, "unavailable");
+  resetAskAiHostForTests();
+});
+
+/* ---------- AskAi 弹窗 store（P2-3） ---------- */
+
+test("AskAi 弹窗 store：closeAskAi 复位 open/busy/draft/feedback/feedbackTone，不残留到下次打开", () => {
+  resetAskAiDialogForTests();
+  try {
+    openAskAi("怎么接入新服务？");
+    let st = getAskAiDialogState();
+    assert.equal(st.open, true);
+    assert.equal(st.draft, "怎么接入新服务？");
+    assert.equal(st.busy, false);
+    assert.equal(st.feedback, "");
+    assert.equal(st.feedbackTone, "success");
+
+    // 模拟提交中 → 成功反馈
+    setAskAiDialogState({ busy: true, progress: "正在打开新对话并写入提问…", feedback: "" });
+    st = getAskAiDialogState();
+    assert.equal(st.busy, true);
+    assert.equal(st.progress, "正在打开新对话并写入提问…");
+    setAskAiDialogState({ busy: false, progress: "", feedback: "已在新对话中填好提问，点击发送即可。", feedbackTone: "warning" });
+    st = getAskAiDialogState();
+    assert.equal(st.feedback, "已在新对话中填好提问，点击发送即可。");
+    assert.equal(st.feedbackTone, "warning");
+
+    // 关闭：全部复位
+    closeAskAi();
+    st = getAskAiDialogState();
+    assert.equal(st.open, false, "关闭后 open=false");
+    assert.equal(st.busy, false, "关闭后 busy=false");
+    assert.equal(st.progress, "", "关闭后 progress 清空");
+    assert.equal(st.feedback, "", "关闭后 feedback 清空");
+    assert.equal(st.feedbackTone, "success", "关闭后 feedbackTone 复位 success");
+    assert.equal(st.draft, "", "关闭后 draft 清空");
+
+    // 再次打开：不带上一次的问题与反馈
+    openAskAi();
+    st = getAskAiDialogState();
+    assert.equal(st.open, true);
+    assert.equal(st.draft, "");
+    assert.equal(st.feedback, "");
+    assert.equal(st.feedbackTone, "success");
+
+    // 再次模拟带反馈的打开/关闭：draft 与 feedback 都不残留
+    openAskAi("问题 A");
+    setAskAiDialogState({ feedback: "失败提示", feedbackTone: "warning" });
+    closeAskAi();
+    assert.equal(getAskAiDialogState().open, false);
+    assert.equal(getAskAiDialogState().draft, "");
+    assert.equal(getAskAiDialogState().feedback, "");
+    assert.equal(getAskAiDialogState().feedbackTone, "success");
+  } finally {
+    resetAskAiDialogForTests();
+  }
+});
+
+/* ---------- currentSessionId 兜底（P2-4） ---------- */
+
+test("currentSessionId 兜底：sessions.list 无 current 时按 byId 最近更新的会话匹配工作区；无 byId 回退 current", async () => {
+  resetAskAiHostForTests();
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ ok: true, armed: true, tools: 17 }) });
+  try {
+    const created = [];
+    const shell = {
+      snapshot: { phase: "plain" },
+      requestDraftInitialization: (o) => { if (o.whenDraftExists === "replace") {} return "applied"; },
+      focus: () => {},
+    };
+    const workspaces = { list: { getSnapshot: () => ({ items: [
+      { workspaceId: "ws-a", sessionIds: ["sess-a"] },
+      { workspaceId: "ws-b", sessionIds: ["sess-b"] },
+    ] }) } };
+
+    // 1) 真实 DSH 形状：SessionListState 没有 current，只有 ids/byId/phase/projectionsBySession
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({}) }, openSession: () => {} },
+      sessions: {
+        list: { getSnapshot: () => ({ ids: ["sess-a", "sess-b"], byId: {
+          "sess-a": { id: "sess-a", updatedAt: 1000, running: false, blank: false },
+          "sess-b": { id: "sess-b", updatedAt: 3000, running: false, blank: false },
+        }, phase: "ready", projectionsBySession: {} }) },
+        create: async (opts) => { created.push(opts); return "sess-new"; },
+      },
+      workspaces,
+      conversation: { input: { shell: () => shell } },
+    });
+    const byIdResult = await askAi("模型为什么没出现？");
+    assert.equal(byIdResult.ok, true);
+    assert.deepEqual(created[0], { workspaceId: "ws-b" }, "取 byId 里 updatedAt 最新的会话所在工作区");
+
+    // 2) byId 是 Map 且行里用 sessionId（旧结构）也能取到
+    created.length = 0;
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({ sessionId: "" }) }, openSession: () => {} },
+      sessions: {
+        list: { getSnapshot: () => ({ ids: ["sess-a", "sess-b"], byId: new Map([
+          ["sess-a", { sessionId: "sess-a", lastActivityAt: 9000 }],
+          ["sess-b", { sessionId: "sess-b", lastActivityAt: 2000 }],
+        ]) }) },
+        create: async (opts) => { created.push(opts); return "sess-new"; },
+      },
+      workspaces,
+      conversation: { input: { shell: () => shell } },
+    });
+    await askAi("模型为什么没出现？");
+    assert.deepEqual(created[0], { workspaceId: "ws-a" }, "Map 形式 byId 也能按最近活跃时间匹配");
+
+    // 3) 没有 byId 时兼容旧宿主/测试替身的 current 字段
+    created.length = 0;
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({ sessionId: "" }) }, openSession: () => {} },
+      sessions: {
+        list: { getSnapshot: () => ({ current: "sess-a" }) },
+        create: async (opts) => { created.push(opts); return "sess-new"; },
+      },
+      workspaces,
+      conversation: { input: { shell: () => shell } },
+    });
+    await askAi("模型为什么没出现？");
+    assert.deepEqual(created[0], { workspaceId: "ws-a" }, "无 byId 时回退 current 字段");
+
+    // 4) uiWorkspace.selection 可用时优先用它，不受 byId 影响
+    created.length = 0;
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({ sessionId: "sess-b" }) }, openSession: () => {} },
+      sessions: {
+        list: { getSnapshot: () => ({ byId: { "sess-a": { id: "sess-a", updatedAt: 99999 } } }) },
+        create: async (opts) => { created.push(opts); return "sess-new"; },
+      },
+      workspaces,
+      conversation: { input: { shell: () => shell } },
+    });
+    await askAi("模型为什么没出现？");
+    assert.deepEqual(created[0], { workspaceId: "ws-b" }, "uiWorkspace.selection 优先");
+
+    // 5) 都读不到时回退第一个工作区，不报错
+    created.length = 0;
+    setAskAiServicesForTests({
+      uiWorkspace: { selection: { getSnapshot: () => ({}) }, openSession: () => {} },
+      sessions: {
+        list: { getSnapshot: () => ({ ids: [], byId: {}, phase: "pending", projectionsBySession: {} }) },
+        create: async (opts) => { created.push(opts); return "sess-new"; },
+      },
+      workspaces,
+      conversation: { input: { shell: () => shell } },
+    });
+    const fallbackResult = await askAi("模型为什么没出现？");
+    assert.equal(fallbackResult.ok, true);
+    assert.deepEqual(created[0], { workspaceId: "ws-a" }, "读不到当前会话时回退 items[0]");
+  } finally {
+    globalThis.fetch = realFetch;
+    resetAskAiHostForTests();
+  }
+});
+
+test("AskAi.tsx 源码：弹窗状态来自 magpieAskAi store，busy 期间显示「正在打开新对话并写入提问…」进度文案", () => {
+  const ask = fs.readFileSync(path.join(ROOT, "src", "client", "AskAi.tsx"), "utf8");
+  const bridge = fs.readFileSync(path.join(ROOT, "src", "client", "magpieAskAi.ts"), "utf8");
+  assert.ok(ask.includes("openAskAi, closeAskAi, getAskAiDialogState, subscribeAskAiDialog, setAskAiDialogState, resetAskAiDialogForTests"), "AskAi 复用 magpieAskAi 的弹窗 store");
+  assert.ok(!ask.includes("let state: AskAiDialogState"), "不再在 AskAi.tsx 里重复维护一份 state");
+  assert.ok(ask.includes("DEFAULT_PROGRESS = '正在打开新对话并写入提问…'"), "默认进度文案明确");
+  assert.ok(ask.includes("onProgress"), "askAi 进度回调接到弹窗 store");
+  assert.ok(ask.includes('status="info"'), "busy 期间用 info Banner 显示进度");
+  assert.ok(ask.includes("isDisabled={s.busy}"), "busy 期间输入框与快捷问题不可编辑");
+  assert.ok(bridge.includes("export function closeAskAi"), "closeAskAi 由 store 统一提供");
+  assert.ok(/closeAskAi\(\)[\s\S]{0,200}feedback: ''[\s\S]{0,120}draft: ''/.test(bridge), "closeAskAi 同时重置 feedback 与 draft");
+  assert.ok(bridge.includes("broadcastAskAi(question, prompt)"), "copyFallback 无论剪贴板成败都广播事件");
+  assert.ok(bridge.includes("'applied'") && bridge.includes("'preserved'") && bridge.includes("'blocked'"), "按真实 DraftInitializationResult 枚举处理");
 });

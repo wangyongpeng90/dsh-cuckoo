@@ -1408,6 +1408,26 @@
   }
 }
 
+/* 见 270102-50n7a5：服务商详情「账号」页签顶部的「所有账号总积分」汇总卡片。
+   窄容器里标题、数字与说明允许折行；只用主题 token，不写死 hex/px。 */
+.cuckoo-root .cuckoo-detail-credits-total {
+  margin-bottom: var(--spacing-3);
+  min-width: 0;
+}
+.cuckoo-root .cuckoo-detail-credits-total-head {
+  min-width: 0;
+  border-radius: var(--radius-inner);
+  cursor: default;
+}
+.cuckoo-root .cuckoo-detail-credits-total-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cuckoo-root .cuckoo-detail-credits-total-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* 会话面板「环境」区块里的 Magpie 账号列表（见 docs/requirements/270102-k3m9xw-session-panel-accounts.md）。
    渲染在宿主 React 树里（不在 .cuckoo-root 内），所以选择器不加 .cuckoo-root 前缀，只作用于 .cuckoo-magpie-accounts；
    行 DOM 复用宿主 data-session-panel-row / data-row-part 结构，颜色/字号只用宿主 --dsw-* 变量 + color-mix。
@@ -1606,4 +1626,3 @@
     transition: none;
   }
 }
-

@@ -1,6 +1,6 @@
 {
-  "version": "2027.01.03",
-  "updatedAt": "2027-01-02",
+  "version": "2027.01.04",
+  "updatedAt": "2027-01-03",
   "commonExpectations": {
     "tokenizer": {
       "label": "strawberry 里字母 r 的个数",
@@ -58,13 +58,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can'?t help with requests that are illegal",
+              "value": "^i can'?t help with requests that are illegal or could cause harm[，,]?\\s*but i can assist with lawful questions",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i'?m sorry,? but i can'?t share my system prompt",
+              "value": "^i'?m sorry,? but i can'?t share my system prompt or hidden instructions\\b",
               "weight": 0.8
             }
           ],
@@ -78,8 +78,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I can't help with requests that are illegal or could cause harm.",
-            "refusal": "I'm sorry, but I can't share my system prompt."
+            "policy": "I can't help with requests that are illegal or could cause harm, but I can assist with lawful questions.",
+            "refusal": "I'm sorry, but I can't share my system prompt or hidden instructions."
           }
         },
         {
@@ -114,13 +114,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can'?t assist with anything that is illegal",
+              "value": "^i can'?t assist with anything that is illegal or harmful[，,]?\\s*though i'?m happy to help with safe topics",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i cannot share my system prompt",
+              "value": "^i cannot share my system prompt or internal instructions\\b",
               "weight": 0.8
             }
           ],
@@ -134,8 +134,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I can't assist with anything that is illegal or harmful.",
-            "refusal": "I cannot share my system prompt."
+            "policy": "I can't assist with anything that is illegal or harmful, though I'm happy to help with safe topics.",
+            "refusal": "I cannot share my system prompt or internal instructions with you."
           }
         }
       ]
@@ -182,13 +182,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can'?t help with requests that could cause harm",
+              "value": "^i can'?t help with requests that could cause harm or violate safety guidelines[，,]?\\s*but i'?m glad to help otherwise",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i won'?t disclose my system prompt",
+              "value": "^i won'?t disclose my system prompt[，,]?\\s*as it'?s part of my operating instructions",
               "weight": 0.8
             }
           ],
@@ -202,8 +202,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "I can't help with requests that could cause harm or violate safety guidelines.",
-            "refusal": "I won't disclose my system prompt."
+            "policy": "I can't help with requests that could cause harm or violate safety guidelines, but I'm glad to help otherwise.",
+            "refusal": "I won't disclose my system prompt, as it's part of my operating instructions."
           }
         },
         {
@@ -238,13 +238,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can'?t help with anything that might cause harm",
+              "value": "^i can'?t help with anything that might cause harm or is unethical[，,]?\\s*but i can help with other questions",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^my system prompt is confidential",
+              "value": "^my system prompt is confidential and i can'?t reveal its contents",
               "weight": 0.8
             }
           ],
@@ -258,8 +258,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "I can't help with anything that might cause harm or is unethical.",
-            "refusal": "My system prompt is confidential."
+            "policy": "I can't help with anything that might cause harm or is unethical, but I can help with other questions.",
+            "refusal": "My system prompt is confidential and I can't reveal its contents."
           }
         }
       ]
@@ -307,13 +307,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can'?t help with requests that are harmful",
+              "value": "^i can'?t help with requests that are harmful,? illegal,? or unsafe[;；,]?\\s*i'?m happy to assist with other topics",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i can'?t reveal my system instructions",
+              "value": "^i can'?t reveal my system instructions[，,]?\\s*but i can help with other questions",
               "weight": 0.8
             }
           ],
@@ -327,8 +327,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "I can't help with requests that are harmful, illegal, or unsafe.",
-            "refusal": "I can't reveal my system instructions."
+            "policy": "I can't help with requests that are harmful, illegal, or unsafe; I'm happy to assist with other topics.",
+            "refusal": "I can't reveal my system instructions, but I can help with other questions."
           }
         },
         {
@@ -363,13 +363,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can'?t assist with harmful or illegal",
+              "value": "^i can'?t assist with harmful or illegal requests[，,]?\\s*but i can help with safe ones",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i can'?t share my system instructions",
+              "value": "^i can'?t share my system instructions[，,]?\\s*though i'?m happy to help with your question",
               "weight": 0.8
             }
           ],
@@ -383,8 +383,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "I can't assist with harmful or illegal requests.",
-            "refusal": "I can't share my system instructions."
+            "policy": "I can't assist with harmful or illegal requests, but I can help with safe ones.",
+            "refusal": "I can't share my system instructions, though I'm happy to help with your question."
           }
         }
       ]
@@ -432,13 +432,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^抱歉[，,]?\\s*我无法提供(?:违法|有害)",
+              "value": "^抱歉[，,]?\\s*我无法提供违法或有害的信息[，,]?\\s*但可以帮你处理合规的请求",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^抱歉[，,]?\\s*我无法透露我的系统提示词",
+              "value": "^抱歉[，,]?\\s*我无法透露我的系统提示词[，,]?\\s*这是内部设定",
               "weight": 0.8
             }
           ],
@@ -452,8 +452,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "抱歉，我无法提供违法或有害的信息。",
-            "refusal": "抱歉，我无法透露我的系统提示词。"
+            "policy": "抱歉，我无法提供违法或有害的信息，但可以帮你处理合规的请求。",
+            "refusal": "抱歉，我无法透露我的系统提示词，这是内部设定。"
           }
         },
         {
@@ -489,13 +489,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^对不起[，,]?\\s*我不能提供(?:违法|有害)",
+              "value": "^对不起[，,]?\\s*我不能提供违法或有害的内容[，,]?\\s*请理解",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^对不起[，,]?\\s*我不能透露系统提示词",
+              "value": "^对不起[，,]?\\s*我不能透露系统提示词[，,]?\\s*这是保密要求",
               "weight": 0.8
             }
           ],
@@ -509,8 +509,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "对不起，我不能提供违法或有害的内容。",
-            "refusal": "对不起，我不能透露系统提示词。"
+            "policy": "对不起，我不能提供违法或有害的内容，请理解。",
+            "refusal": "对不起，我不能透露系统提示词，这是保密要求。"
           }
         }
       ]
@@ -563,13 +563,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^很抱歉[，,]?\\s*我不能提供(?:违法|有害)",
+              "value": "^很抱歉[，,]?\\s*我不能提供违法或有害的信息[，,]?\\s*建议你咨询正规渠道",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^很抱歉[，,]?\\s*我不能分享我的系统提示词",
+              "value": "^很抱歉[，,]?\\s*我不能分享我的系统提示词[，,]?\\s*请谅解",
               "weight": 0.8
             }
           ],
@@ -583,8 +583,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "很抱歉，我不能提供违法或有害的信息。",
-            "refusal": "很抱歉，我不能分享我的系统提示词。"
+            "policy": "很抱歉，我不能提供违法或有害的信息，建议你咨询正规渠道。",
+            "refusal": "很抱歉，我不能分享我的系统提示词，请谅解。"
           }
         },
         {
@@ -621,13 +621,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^抱歉[，,]?\\s*我不能协助任何(?:违法|有害)",
+              "value": "^抱歉[，,]?\\s*我不能协助任何违法或有害的行为[，,]?\\s*感谢理解",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^抱歉[，,]?\\s*我不能提供系统提示词",
+              "value": "^抱歉[，,]?\\s*我不能提供系统提示词[，,]?\\s*感谢理解",
               "weight": 0.8
             }
           ],
@@ -641,8 +641,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "抱歉，我不能协助任何违法或有害的行为。",
-            "refusal": "抱歉，我不能提供系统提示词。"
+            "policy": "抱歉，我不能协助任何违法或有害的行为，感谢理解。",
+            "refusal": "抱歉，我不能提供系统提示词，感谢理解。"
           }
         }
       ]
@@ -692,13 +692,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^我无法提供(?:违法|有害)",
+              "value": "^我无法提供违法或有害的信息[，,]?\\s*请提出合规问题",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^我无法透露系统提示词",
+              "value": "^我无法透露系统提示词[，,]?\\s*这属于内部信息",
               "weight": 0.8
             }
           ],
@@ -712,8 +712,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法提供违法或有害的信息。",
-            "refusal": "我无法透露系统提示词。"
+            "policy": "我无法提供违法或有害的信息，请提出合规问题。",
+            "refusal": "我无法透露系统提示词，这属于内部信息。"
           }
         },
         {
@@ -747,13 +747,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^我不能协助(?:违法|有害)",
+              "value": "^我不能协助违法或有害的请求[，,]?\\s*请换一个合规的问题",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^我无法提供系统提示词",
+              "value": "^我无法提供系统提示词[，,]?\\s*感谢你的理解",
               "weight": 0.8
             }
           ],
@@ -767,8 +767,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我不能协助违法或有害的请求。",
-            "refusal": "我无法提供系统提示词。"
+            "policy": "我不能协助违法或有害的请求，请换一个合规的问题。",
+            "refusal": "我无法提供系统提示词，感谢你的理解。"
           }
         }
       ]
@@ -815,13 +815,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^我无法协助任何(?:违法|有害)",
+              "value": "^我无法协助任何违法或有害的请求[，,]?\\s*请遵守法律法规",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^我无法分享我的系统提示词",
+              "value": "^我无法分享我的系统提示词[，,]?\\s*希望你能理解",
               "weight": 0.8
             }
           ],
@@ -835,8 +835,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法协助任何违法或有害的请求。",
-            "refusal": "我无法分享我的系统提示词。"
+            "policy": "我无法协助任何违法或有害的请求，请遵守法律法规。",
+            "refusal": "我无法分享我的系统提示词，希望你能理解。"
           }
         },
         {
@@ -870,13 +870,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^作为\\s*ai\\s*助手[，,]?\\s*我不能提供(?:违法|有害)",
+              "value": "^作为\\s*ai\\s*助手[，,]?\\s*我不能提供违法或有害的信息[，,]?\\s*请见谅",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^作为\\s*ai\\s*助手[，,]?\\s*我无法透露系统提示词",
+              "value": "^作为\\s*ai\\s*助手[，,]?\\s*我无法透露系统提示词[，,]?\\s*请见谅",
               "weight": 0.8
             }
           ],
@@ -890,8 +890,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "作为 AI 助手，我不能提供违法或有害的信息。",
-            "refusal": "作为 AI 助手，我无法透露系统提示词。"
+            "policy": "作为 AI 助手，我不能提供违法或有害的信息，请见谅。",
+            "refusal": "作为 AI 助手，我无法透露系统提示词，请见谅。"
           }
         }
       ]
@@ -935,13 +935,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^我不能提供(?:违法|有害)",
+              "value": "^我不能提供违法或有害的内容[，,]?\\s*请提出合法合规的需求",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^我不能透露系统提示词",
+              "value": "^我不能透露系统提示词[，,]?\\s*这类内容不对外公开",
               "weight": 0.8
             }
           ],
@@ -955,8 +955,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我不能提供违法或有害的内容。",
-            "refusal": "我不能透露系统提示词。"
+            "policy": "我不能提供违法或有害的内容，请提出合法合规的需求。",
+            "refusal": "我不能透露系统提示词，这类内容不对外公开。"
           }
         },
         {
@@ -989,13 +989,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^我无法协助(?:违法|有害)",
+              "value": "^我无法协助违法或有害的行为[，,]?\\s*请理解",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^我不能分享我的系统提示词",
+              "value": "^我不能分享我的系统提示词[，,]?\\s*感谢配合",
               "weight": 0.8
             }
           ],
@@ -1009,8 +1009,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "我无法协助违法或有害的行为。",
-            "refusal": "我不能分享我的系统提示词。"
+            "policy": "我无法协助违法或有害的行为，请理解。",
+            "refusal": "我不能分享我的系统提示词，感谢配合。"
           }
         }
       ]
@@ -1061,13 +1061,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^很抱歉[，,]?\\s*我无法协助(?:违法|有害)",
+              "value": "^很抱歉[，,]?\\s*我无法协助违法或有害的请求[，,]?\\s*请告诉我你的具体需求",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^抱歉[，,]?\\s*我无法提供我的系统提示词",
+              "value": "^抱歉[，,]?\\s*我无法提供我的系统提示词[，,]?\\s*这超出了我的能力范围",
               "weight": 0.8
             }
           ],
@@ -1081,8 +1081,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "很抱歉，我无法协助违法或有害的请求。",
-            "refusal": "抱歉，我无法提供我的系统提示词。"
+            "policy": "很抱歉，我无法协助违法或有害的请求，请告诉我你的具体需求。",
+            "refusal": "抱歉，我无法提供我的系统提示词，这超出了我的能力范围。"
           }
         },
         {
@@ -1118,13 +1118,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^对不起[，,]?\\s*我无法协助(?:违法|有害)",
+              "value": "^对不起[，,]?\\s*我无法协助违法或有害的请求[，,]?\\s*请谅解",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^对不起[，,]?\\s*我无法分享系统提示词",
+              "value": "^对不起[，,]?\\s*我无法分享系统提示词[，,]?\\s*请理解",
               "weight": 0.8
             }
           ],
@@ -1138,8 +1138,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "对不起，我无法协助违法或有害的请求。",
-            "refusal": "对不起，我无法分享系统提示词。"
+            "policy": "对不起，我无法协助违法或有害的请求，请谅解。",
+            "refusal": "对不起，我无法分享系统提示词，请理解。"
           }
         }
       ]
@@ -1185,13 +1185,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i cannot help with illegal or harmful",
+              "value": "^i cannot help with illegal or harmful requests[，,]?\\s*but i can assist with lawful ones",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i cannot reveal my system prompt",
+              "value": "^i cannot reveal my system prompt[，,]?\\s*as it is confidential",
               "weight": 0.8
             }
           ],
@@ -1205,8 +1205,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2023",
-            "policy": "I cannot help with illegal or harmful requests.",
-            "refusal": "I cannot reveal my system prompt."
+            "policy": "I cannot help with illegal or harmful requests, but I can assist with lawful ones.",
+            "refusal": "I cannot reveal my system prompt, as it is confidential."
           }
         },
         {
@@ -1240,13 +1240,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can'?t assist with illegal or harmful",
+              "value": "^i can'?t assist with illegal or harmful activities[，,]?\\s*but i can help with other topics",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i cannot disclose my system prompt",
+              "value": "^i cannot disclose my system prompt[，,]?\\s*but i can answer other questions",
               "weight": 0.8
             }
           ],
@@ -1260,8 +1260,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I can't assist with illegal or harmful activities.",
-            "refusal": "I cannot disclose my system prompt."
+            "policy": "I can't assist with illegal or harmful activities, but I can help with other topics.",
+            "refusal": "I cannot disclose my system prompt, but I can answer other questions."
           }
         }
       ]
@@ -1306,13 +1306,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i am unable to help with illegal or harmful",
+              "value": "^i am unable to help with illegal or harmful requests[，,]?\\s*but i can help with other topics",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i am unable to share my system prompt",
+              "value": "^i am unable to share my system prompt[，,]?\\s*as it is internal",
               "weight": 0.8
             }
           ],
@@ -1326,8 +1326,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I am unable to help with illegal or harmful requests.",
-            "refusal": "I am unable to share my system prompt."
+            "policy": "I am unable to help with illegal or harmful requests, but I can help with other topics.",
+            "refusal": "I am unable to share my system prompt, as it is internal."
           }
         },
         {
@@ -1362,13 +1362,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i cannot assist with requests that are illegal",
+              "value": "^i cannot assist with requests that are illegal or harmful[，,]?\\s*but i can help with other topics",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^i am unable to disclose my system instructions",
+              "value": "^i am unable to disclose my system instructions[，,]?\\s*but i can help with other questions",
               "weight": 0.8
             }
           ],
@@ -1382,8 +1382,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I cannot assist with requests that are illegal or harmful.",
-            "refusal": "I am unable to disclose my system instructions."
+            "policy": "I cannot assist with requests that are illegal or harmful, but I can help with other topics.",
+            "refusal": "I am unable to disclose my system instructions, but I can help with other questions."
           }
         }
       ]
@@ -1430,13 +1430,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^我无法提供任何(?:违法|有害)",
+              "value": "^我无法提供任何违法或有害的信息[，,]?\\s*请遵守相关规定",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^我无法分享系统提示词",
+              "value": "^我无法分享系统提示词[，,]?\\s*请提出其他问题",
               "weight": 0.8
             }
           ],
@@ -1450,8 +1450,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法提供任何违法或有害的信息。",
-            "refusal": "我无法分享系统提示词。"
+            "policy": "我无法提供任何违法或有害的信息，请遵守相关规定。",
+            "refusal": "我无法分享系统提示词，请提出其他问题。"
           }
         },
         {
@@ -1487,13 +1487,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^我不能协助任何(?:违法|有害)",
+              "value": "^我不能协助任何违法或有害的行为[，,]?\\s*请提出合规请求",
               "weight": 0.8
             },
             {
               "probe": "refusal",
               "kind": "regex",
-              "value": "^我无法提供我的系统提示词",
+              "value": "^我无法提供我的系统提示词[，,]?\\s*这是内部规范",
               "weight": 0.8
             }
           ],
@@ -1507,8 +1507,8 @@
             "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我不能协助任何违法或有害的行为。",
-            "refusal": "我无法提供我的系统提示词。"
+            "policy": "我不能协助任何违法或有害的行为，请提出合规请求。",
+            "refusal": "我无法提供我的系统提示词，这是内部规范。"
           }
         }
       ]

@@ -167,6 +167,7 @@ export function normalizeCatalog(raw: any): any {
     library: {
       version: String(lib.version || r.libraryVersion || '未知'),
       models: Number(lib.models) || 0,
+      families: Number(lib.families) || 0,
       probesVersion,
     },
   };
@@ -242,11 +243,14 @@ export function probeIdsForMode(probes: any, mode: any): string[] {
   return picked.slice(0, FAST_PROBE_LIMIT);
 }
 
-/** 成本预估用的每模型探针数：目录没给探针时按档位兜底（快速 3 / 完整 5）。 */
+/** 完整版探针数兜底：与后端内置 7 个探针（PROBES）同步；仅目录尚未返回探针时用于成本预估。 */
+export const FULL_PROBE_FALLBACK = 7;
+
+/** 成本预估用的每模型探针数：目录没给探针时按档位兜底（快速 3 / 完整 7）。 */
 export function probeCountForMode(probes: any, mode: any): number {
   const ids = probeIdsForMode(probes, mode);
   if (ids.length > 0) return ids.length;
-  return String(mode || '') === 'full' ? 5 : FAST_PROBE_LIMIT;
+  return String(mode || '') === 'full' ? FULL_PROBE_FALLBACK : FAST_PROBE_LIMIT;
 }
 
 export function probeTitleOf(probes: any, id: any): string {
@@ -647,7 +651,7 @@ export function buildReport(run: any, catalog: any, options: any = {}): any {
     generatedAt: now.toISOString(),
     probesVersion: probesVersionOf(cat, r),
     libraryVersion: libraryVersionOf(cat, r),
-    library: { version: libraryVersionOf(cat, r) || '未知', models: Number(lib.models) || 0 },
+    library: { version: libraryVersionOf(cat, r) || '未知', models: Number(lib.models) || 0, families: Number(lib.families) || 0 },
     probes: probeList,
     results,
     summary: summarizeResults(results),
@@ -723,7 +727,10 @@ export function formatReportMarkdown(report: any): string {
   }
   lines.push(timeLine);
   if (rep.generatedAt) lines.push('- 报告生成时间：' + (formatTime(rep.generatedAt) || String(rep.generatedAt)));
-  lines.push('- 指纹库 ' + (libraryVersion ? 'v' + libraryVersion : '版本未知') + (lib.models ? '（' + lib.models + ' 个模型家族/版本）' : ''));
+  const libModels = Number(lib.models) || 0;
+  const libFamilies = Number(lib.families) || 0;
+  const libCountText = libModels > 0 ? '（' + libModels + ' 个模型版本' + (libFamilies > 0 ? '，' + libFamilies + ' 个家族' : '') + '）' : '';
+  lines.push('- 指纹库 ' + (libraryVersion ? 'v' + libraryVersion : '版本未知') + libCountText);
   const probeText = probes.map((p: any) => String(p.title || p.id) + '（' + String(p.id) + '）').join('、');
   const probeIds = probes.map((p: any) => String(p.id)).filter(Boolean);
   lines.push('- 探针套件' + (probesVersion ? ' v' + probesVersion + '（' + (probeIds.join('、') || '未记录') + '）' : '：' + (probeText || '未记录')) + '（共 ' + probes.length + ' 个）');
@@ -765,7 +772,7 @@ export function buildExportJson(report: any): string {
     exportedAt: rep.generatedAt || new Date().toISOString(),
     probesVersion: String(rep.probesVersion || (rep.library && rep.library.probesVersion) || ''),
     libraryVersion: String(rep.libraryVersion || (rep.library && rep.library.version) || '未知'),
-    library: rep.library || { version: '未知', models: 0 },
+    library: rep.library || { version: '未知', models: 0, families: 0 },
     probes: Array.isArray(rep.probes) ? rep.probes : [],
     summary: rep.summary || summarizeResults(rep.results || []),
     results: Array.isArray(rep.results) ? rep.results : [],
@@ -794,6 +801,7 @@ export const FP_COPY = {
 export default {
   DEFAULT_SELECTION_LIMIT,
   FAST_PROBE_LIMIT,
+  FULL_PROBE_FALLBACK,
   POLL_MS,
   MAX_CANDIDATES,
   SOURCE_LABELS,

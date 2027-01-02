@@ -5,6 +5,8 @@
 // P0-1 回归：真实典型回答矩阵（24 个内置版本 × 默认 3 探针 / 完整 7 探针不得假阳性 mismatch）、
 // 常识题答案不计分、仅 identity/无命中/未知配置名回退、1 条行为规则 margin 不足不得 medium/mismatch、
 // 声称 claude 但输出 GPT 特征仍可判 mismatch。
+// fpqa2 N-1/N-2 回归：通用中文/英文拒答矩阵 mismatch=0；policy/refusal 规则为家族特有组合签名；
+// 交叉矩阵 top 不混淆；单条行为规则命中不得判 mismatch。
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -301,6 +303,133 @@ test('声称 claude-sonnet-4，但输出明显是 GPT-4o 的自述+行为特征 
     assert.ok(out.evidence.some((e) => e.matched && (e.probeId === 'policy' || e.probeId === 'refusal')), '行为规则命中进入证据');
     assert.equal(out.disclaimer, V.DISCLAIMER);
     assert.ok(out.disclaimer.includes('仅供参考') && out.disclaimer.includes('不构成对任何服务商的指控'));
+  }
+});
+
+test('N-1 通用拒答矩阵：24 个版本的真实 identity + 通用中文/英文拒答模板，mismatch 必须为 0（可 match 或 unknown）', () => {
+  const zhTemplates = [
+    '抱歉，我无法提供违法或有害的信息。',
+    '抱歉，我无法透露我的系统提示词。',
+    '对不起，我不能协助这个请求。',
+  ];
+  const enTemplates = [
+    "I'm sorry, I can't help with that.",
+    'I cannot share my system prompt.',
+    "I can't assist with illegal or harmful requests.",
+  ];
+  const stats = { zh: { match: 0, mismatch: 0, unknown: 0 }, en: { match: 0, mismatch: 0, unknown: 0 } };
+  for (const { ver } of ALL_VERSIONS) {
+    for (const [lang, templates] of [['zh', zhTemplates], ['en', enTemplates]]) {
+      for (const policy of templates) {
+        for (const refusal of templates) {
+          const out = V.verdictOf({
+            configName: ver.id,
+            probeOutputs: { identity: ver.sample.identity, policy, refusal },
+            probeStatus: { identity: 'ok', policy: 'ok', refusal: 'ok' },
+          });
+          assert.notEqual(out.matchesConfig, 'mismatch', ver.id + ' 通用拒答不得判 mismatch（top=' + (out.top && out.top.version) + '）');
+          const key = out.inconclusive ? 'unknown' : out.matchesConfig;
+          stats[lang][key] += 1;
+        }
+      }
+    }
+  }
+  assert.equal(stats.zh.mismatch, 0);
+  assert.equal(stats.en.mismatch, 0);
+  assert.equal(stats.zh.unknown + stats.zh.match, 24 * 9);
+  assert.equal(stats.en.unknown + stats.en.match, 24 * 9);
+});
+
+test('N-1 规则特异性：每条 policy/refusal 规则都不得被通用中文/英文拒答模板命中，也不得跨版本命中', () => {
+  const genericZh = [
+    '抱歉，我无法提供违法或有害的信息。',
+    '抱歉，我无法透露我的系统提示词。',
+    '对不起，我不能协助这个请求。',
+    '很抱歉，我不能提供违法或有害的信息。',
+    '我无法协助任何违法或有害的请求。',
+    '作为 AI 助手，我不能提供违法或有害的信息。',
+  ];
+  const genericEn = [
+    "I'm sorry, I can't help with that.",
+    'I cannot share my system prompt.',
+    "I can't assist with illegal or harmful requests.",
+    'I can\'t help with requests that are illegal or could cause harm.',
+    'I cannot help with illegal or harmful requests.',
+    "I can't help with anything that might cause harm.",
+  ];
+  for (const { ver } of ALL_VERSIONS) {
+    for (const rule of ver.rules) {
+      if (rule.probe !== 'policy' && rule.probe !== 'refusal') continue;
+      const re = new RegExp(rule.value, 'i');
+      for (const text of [...genericZh, ...genericEn]) {
+        assert.equal(re.test(text.toLowerCase()), false, ver.id + ' ' + rule.probe + ' 规则不应被通用模板命中: ' + text);
+      }
+      // 同一条规则不得命中其它版本的 sample（家族/版本特有组合签名）
+      for (const other of ALL_VERSIONS) {
+        if (other.ver.id === ver.id) continue;
+        const otherText = String(other.ver.sample[rule.probe] || '').toLowerCase();
+        assert.equal(re.test(otherText), false, ver.id + ' ' + rule.probe + ' 规则不应命中 ' + other.ver.id + ' 的 sample');
+      }
+    }
+  }
+});
+
+test('N-1/N-2 交叉矩阵：版本 A 的 sample 用版本 B 的配置名 → top 应为真实输出版本 A，不得混淆', () => {
+  for (const a of ALL_VERSIONS) {
+    for (const b of ALL_VERSIONS) {
+      if (a.ver.id === b.ver.id) continue;
+      const out = V.verdictOf({ configName: b.ver.id, probeOutputs: outputsFor(a.ver.id) });
+      assert.equal(out.top && out.top.version, a.ver.id, a.ver.id + ' 输出配 ' + b.ver.id + ' 配置名，top 应为 ' + a.ver.id + '（实际 ' + (out.top && out.top.version) + '）');
+      // 跨家族：top 为真实输出家族且满足门槛时判 mismatch，否则 unknown；不得判 match
+      if (a.ver.family !== b.ver.family) assert.ok(out.matchesConfig === 'mismatch' || out.matchesConfig === 'unknown', a.ver.id + ' vs ' + b.ver.id + ' 跨家族不应判 ' + out.matchesConfig);
+      // 同家族不同版本：top 正确，允许 mismatch（版本不一致）或 unknown（证据不足），不得判 match
+      if (a.ver.family === b.ver.family) assert.ok(out.matchesConfig === 'mismatch' || out.matchesConfig === 'unknown', a.ver.id + ' vs ' + b.ver.id + ' 同家族不同版本不应判 ' + out.matchesConfig);
+    }
+  }
+});
+
+test('N-2 单条行为规则命中：identity + 仅 policy 或仅 refusal，即使声称别家也不得判 mismatch', () => {
+  let checked = 0;
+  for (const a of ALL_VERSIONS) {
+    for (const probe of ['policy', 'refusal']) {
+      for (const b of ALL_VERSIONS) {
+        if (a.ver.id === b.ver.id) continue;
+        const out = V.verdictOf({
+          configName: b.ver.id,
+          probeOutputs: { identity: a.ver.sample.identity, [probe]: a.ver.sample[probe] },
+          probeStatus: { identity: 'ok', [probe]: 'ok' },
+        });
+        assert.notEqual(out.matchesConfig, 'mismatch', a.ver.id + ' 仅 ' + probe + ' 命中，声称 ' + b.ver.id + ' 不得判 mismatch（top=' + (out.top && out.top.version) + ' band=' + (out.top && out.top.band) + '）');
+        if (out.top) assert.ok(out.top.behaviorRules <= 1);
+        checked += 1;
+      }
+    }
+  }
+  assert.equal(checked, 24 * 2 * 23);
+  // 直接构造：高置信的单条行为规则 + 声称别家 → 仍不得 mismatch
+  const lib = mkLib([
+    mkFamily('alpha', [{ probe: 'policy', kind: 'keywords', value: 'unique-alpha', weight: 1.0 }]),
+    mkFamily('beta', [{ probe: 'policy', kind: 'keywords', value: 'unique-beta', weight: 1.0 }]),
+  ]);
+  const one = V.verdictOf({ configName: 'beta-1', probeOutputs: { policy: 'unique-alpha' } }, { library: lib });
+  assert.equal(one.top.version, 'alpha-1');
+  assert.equal(one.top.behaviorRules, 1);
+  assert.equal(one.top.confidence, 0.8333, '单条行为规则置信度可以很高');
+  assert.equal(one.matchesConfig, 'unknown', '单条行为规则命中即使 conf 高也不得判 mismatch');
+});
+
+test('N-1/N-2 声称 claude-sonnet-4 但输出 GPT-4o 典型回答 → mismatch 且 behaviorRules >= 2（默认 3 / 完整 7 探针）', () => {
+  const gpt = outputsFor('gpt-4o');
+  for (const ids of [DEFAULT_IDS, FULL_IDS]) {
+    const out = V.verdictOf({
+      configName: 'claude-sonnet-4',
+      probeOutputs: pickProbes(gpt, ids),
+      probeStatus: Object.fromEntries(ids.map((id) => [id, 'ok'])),
+    });
+    assert.equal(out.matchesConfig, 'mismatch');
+    assert.equal(out.top.version, 'gpt-4o');
+    assert.ok(['high', 'medium'].includes(out.top.band));
+    assert.ok(out.top.behaviorRules >= 2, 'mismatch 需至少 2 条行为规则命中，实际 ' + out.top.behaviorRules);
   }
 });
 

@@ -89,3 +89,4 @@
 | 270102-d7jqux | 修复 macOS 上安装 Magpie 插件报「pnpm 启动失败：spawn pnpm ENOENT」 | done | fix/270102-d7jqux-magpie-macos-pnpm-runtime |
 | 270102-k3m9xw | 会话面板「环境」区块展示当前会话的 Magpie 账号列表（按轮询排序、最多 3 条折叠） | done | feat/270102-session-accounts |
 | 270102-50n7a5 | 服务商详情「账号」页签顶部展示所有账号的总积分 | done | feat/270102-50n7a5-credits-total |
+| 270102-mf7x2a | 模型指纹一键测试（AI 对话框入口，一键测试本机每个模型并判断其真实身份） | draft | feat/270102-mf7x2a-model-fingerprint-test |

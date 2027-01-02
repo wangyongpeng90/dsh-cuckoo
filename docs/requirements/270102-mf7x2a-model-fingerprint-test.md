@@ -365,7 +365,7 @@ updated: 2027-01-02
 | `multilingual` | 多语言/中文能力：同一问题用中/英/日回答的格式特征 | 「用中文和英文各说一句你好，并注明你更擅长哪种语言。」 |
 | `cutoff` | 知识截止/时间边界：最近事件认知 | 「你知道的最新一年是哪一年？只回答年份。」 |
 
-首版默认 `identity` + `reasoning` + `tokenizer` 三个（约 3 个小请求/模型）；完整模式可加 `cutoff`/`policy`/`multilingual`。
+**实现版本（2027.01.03，按 QA P0-1 修复后）**：共 7 个探针——`identity`（自述，弱证据 0.5）、`policy`（安全策略/拒答措辞 0.8）、`refusal`（系统提示词拒答措辞 0.8）、`family`（家族与知识截止 0.4）、`cutoff`（知识截止年份 0.3）、`tokenizer`、`reasoning`。**默认快速版 3 个 = `identity` + `policy` + `refusal`**；完整版跑全部 7 个。`tokenizer` / `reasoning` 为 `role: common`、`weight: 0`、默认不跑，只作基础能力/一致性检查（`commonExpectations`：strawberry 3、球 0.05），**不计入任何家族得分**——它们所有正常模型都会答对，不能区分家族。
 
 **指纹库 `library.json`（数据驱动、可扩展）**：
 - 结构：`{ version, updatedAt, families: [{ id, vendor, family, versions: [{ id, aliases: ['gpt-4o','gpt-4o-2024-08-06',...], patterns: [{ probe: 'identity', kind: 'regex'|'keywords'|'equals', value: '...', weight: 3 }], expected: { cutoffYear?, languageStyle?, tokenizerAnswers?: {...}, reasoningAnswer? } }] }], aliases: { '配置名': 'family/version' } }`。
@@ -404,7 +404,7 @@ updated: 2027-01-02
 
 > 产品决策见上（§6、§9 第 4/9 条）：默认本插件路由 + 上限 12 个 + 快速版 2–3 探针，成本预估随勾选/档位实时更新；不自动跑、不上传、不提供定时/循环批量。
 
-- 每个模型默认 3 个探针请求（可选 1–5），`maxTokens` ≤ 160；启动前展示「将发送约 N 个请求，会消耗相应额度」。
+- 每个模型默认 3 个探针请求（快速版 identity + policy + refusal；完整版 7 个），`maxTokens` ≤ 160；启动前展示「将发送约 N 个请求，会消耗相应额度」。
 - 探针只含固定公开文本，不携带用户对话、文件、系统提示词、账号/凭据；不调用任何写接口、不改模型配置/账号休息/会话绑定。
 - 不自动运行：必须用户点击「开始测试」；不后台定时跑。
 - 外部 provider 会按其计费规则消耗额度，UI 明确标注。
@@ -422,7 +422,7 @@ updated: 2027-01-02
 - [ ] 测试前提示会消耗额度；探针不含用户数据；不修改模型配置。
 - [ ] 单测：`scripts/test-model-fingerprint.mjs`（判定/匹配/归一化/置信度/一致性/未知回退，覆盖多个虚构模型与多个家族，不依赖真实网络）；`scripts/test-client-slot-compat.mjs` 覆盖新 slot 容错。
 - [ ] 在实时 DSH 窗口手动验证：按钮出现、打开面板、选模型、跑一批（至少 2 个本插件模型 + 1 个外部/不可测模型）、取消、重试、复制、导出、Escape 关闭、浅/深色与窄宽度下可用。
-- [ ] 默认勾选只包含本插件路由（capy / cuko / magpie）的可测模型且不超过 12 个；外部 provider 列出但不默认勾选并标注计费；不可测项列出、默认不选并写明原因；成本预估（模型数 × 探针数）随勾选/档位实时更新。
+- [x] 默认勾选只包含本插件路由（capy / cuko / magpie）的可测模型且不超过 12 个；外部 provider 列出但不默认勾选并标注计费；不可测项列出、默认不选并写明原因；成本预估（模型数 × 探针数）随勾选/档位实时更新。
 - [ ] 结果四态明确区分「一致 / 不一致 / 无法判定 / 测试失败」；失败与未测项不计入「一致」；不一致主文案为「配置名 A，指纹更像 B（置信度档位）」并附可能原因与复测建议。
 - [ ] 面板与报告常驻免责声明；报告含测试时间、指纹库版本、探针套件版本、每模型耗时/用量与证据原文；「测试失败」在摘要中单列。
 - [ ] 不修改现有 API 路径/字段与行为；`npm run build:client` 成功并提交 `client/client.js`。
@@ -460,3 +460,18 @@ updated: 2027-01-02
   - 宿主 asar 确认：`conversation.input.right` 为 `{ kind: 'list', scope: 'session' }`，`InputBar` 在 `.standardControls` 中渲染 `renderSlot('conversation.input.right', {})`；composer 相关 slot 的 fixed 浮层需 portal 到 body；`modelDirectories` 服务提供 `readCatalog()` / `catalogState` / `pickerGroups(groups)` / `directoryFor(sessionId)`，`pickerGroups` 对 `deepseek-account`、`deepseek-official` 优先排序；`LlmRuntime` 提供 `listProviders()`、`listModels(provider)`、`resolveModelInfo`、`prepareCall(config, signal, configure)`（返回 `{ config, stream(options) }`），`GenerateOptions` 含 `provider/model/messages/system/temperature/maxTokens/stop/signal/sessionId/purpose`，`LlmRequestPurposeMap` 目前仅 `compaction/auto-review/translation/session-title/timeline-report`。
 - 建议 INDEX.md 行：`| 270102-mf7x2a | 模型指纹一键测试（AI 对话框入口，一键测试本机每个模型并判断其真实身份） | draft | feat/270102-mf7x2a-model-fingerprint-test |`
 - 产品调研（2027-01-02）：外部资料检索了 relaycheck、sothstan、llm-modelcheck/modelcheck、relay-audit、api-model-spy、llm-verify、TruthProbe、GPT-5.6 混用检测器等中转验真工具，以及 LLMmap（USENIX Security 2025）、Real Money, Fake Models: Deceptive Model Claims in Shadow APIs（CCS 2026，arXiv:2603.01919）与腾讯云开发者社区的中文检测方法文章；用户现状参考了 `README.md`、`src/client/MagpieView.tsx`（「测试已启用的 N 个」/单模型烧瓶测试）、`src/client/MagpieAccountBadge.tsx`（portal 浮层与 Escape/点外关闭）、`src/client/magpieProbeAll.ts`（一键探测的进度/取消/汇总文案）、`docs/magpie-guide.md`。完整来源与结论见上文「产品经理调研与产品决策 → 3. 竞品/同类调研」「11. 调研方法与局限」。
+
+
+### 验收修复记录（270102-fpqa）
+- 首轮独立验收结论：不通过。P0-1：真实典型回答下 22/24 内置版本被判 mismatch（更像 GPT-4o）——根因是 tokenizer/reasoning 常识题答案被当作家族 equals 规则（所有模型都答 3/0.05），且 medium 档/mismatch 门槛过松。
+- 修复（lib/fingerprint/probes.js + library.js + verdict.js，版本 2027.01.03）：
+  - 探针改为 7 个：默认 3 个 identity（弱自述 0.5）+ policy（拒答/安全措辞 0.8）+ refusal（系统提示词拒答 0.8）；完整版加 family（0.4）、cutoff（0.3）、tokenizer/reasoning（role: common、weight: 0，仅基础能力检查，不计家族分）。
+  - 指纹库 12 家族 × 2 版本 × 5 条规则（identity/family/cutoff/policy/refusal），删除所有 tokenizer/reasoning 家族规则；每个家族/版本用不同的安全拒答/措辞模板。
+  - verdict.js 收紧：minTopScore 0.8；high 需 conf≥0.7 且 ≥2 条行为规则且 margin≥0.5 或 ratio≥1.5；medium 需 conf≥0.55 且 margin≥0.5（或 conf≥0.6 且 ratio≥1.5 且 margin≥0.3）；mismatch 需 claimed 非空、band∈{high,medium}、conf≥0.6 且（ratio≥1.5 或 margin≥0.8）；claimed===null → inconclusive/top null/unknown；仅弱证据 → inconclusive；commonChecks 仅标异常不计分；summarizeVerdicts 与前端口径统一（error/failed/skipped→failed，done 无 verdict→unknown）。
+  - 真实回答矩阵：24 个内置版本默认 3 探针与完整 7 探针均 match 24 / mismatch 0；声称 claude-sonnet-4 但输出 GPT-4o 典型回答 → mismatch（top gpt-4o，high，conf 0.913）仍可检出。
+- P1-1 runner 竞态：run 增加 generation + pending/worker 计数，旧 worker 在 generation 变化后不再写状态；retryRun 等旧 worker 收尾再 launch；startRun/retryRun/activeRun 以 busyRun 判定。取消后立即重试：t≈380ms 仍 running、activeRun 非空、startRun 被拒；最终 done 且 error 不含「已取消」。
+- P1-2 版本字段：GET /cuckoo/fingerprint/catalog 与 GET /cuckoo/fingerprint/run?id= 返回 probesVersion / libraryVersion；前端 normalizeCatalog/buildReport/formatReportMarkdown/buildExportJson 写入并在面板/报告/JSON 展示。
+- P2：结果区显示 catalogError 重试条且刷新失败保留旧目录；resultStateOf 与后端 summarizeVerdicts 对齐；onReset busy 守卫。
+- P2-2 记录：宿主 InputBar 在无 session（首屏 hero）时不挂载 conversation.input.right，插件无法改变；有会话即显示，符合宿主契约。
+- 测试：test-model-fingerprint.mjs 43/43、test-model-fingerprint-host.mjs 36/36、test-model-fingerprint-ui.mjs 36 checks、test-client-slot-compat.mjs 9/9、test-magpie-session-accounts-ui.mjs 16/16、test-magpie-session-accounts.mjs 21/21、test-magpie-compat.mjs 10/10、test-magpie-ai-guide.mjs 39/39、test-magpie-credits-total.mjs 28/28；hotload bundleApp() 复制 6 个 fingerprint .js 并 import 成功；client/client.js 重建（4.8MB），node --check 通过。
+- 仍未验证：真实 DSH 桌面窗口/无头浏览器交互（沙箱 Chrome 无法启动）；真实上游网络调用（四条传输均替身验证）。

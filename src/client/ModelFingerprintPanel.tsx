@@ -28,6 +28,8 @@ import {
   filterResults,
   probeIdsForMode,
   probeCountForMode,
+  FAST_PROBE_LIMIT,
+  FULL_PROBE_FALLBACK,
   probeTitleOf,
   describeProbeIds,
   estimatedRequests,
@@ -756,8 +758,8 @@ export default function ModelFingerprintPanel(props: any) {
         ]));
       }
       // 探针档位：快速版（默认，每模型 3 个默认探针）/ 完整版（全部探针）。
-      const fastCount = probeIdsForMode(probes, 'fast').length || 3;
-      const fullCount = probes.length || 5;
+      const fastCount = probeIdsForMode(probes, 'fast').length || FAST_PROBE_LIMIT;
+      const fullCount = probes.length || FULL_PROBE_FALLBACK;
       const probeListText = describeProbeIds(probes, probeIds);
       const tierOption = (value: string, name: string, desc: string) => {
         const checked = mode === value;
@@ -817,13 +819,15 @@ export default function ModelFingerprintPanel(props: any) {
     const running = run.state === 'running';
     const cancelled = run.state === 'cancelled';
     const retrying = snap.busy === 'retrying';
-    const library = cat && cat.library ? cat.library : { version: '未知', models: 0 };
+    const library = cat && cat.library ? cat.library : { version: '未知', models: 0, families: 0 };
     const libraryVersion = libraryVersionOf(cat, run);
     const probesVersion = probesVersionOf(cat, run);
     const elapsed = run.startedAt && run.finishedAt ? new Date(String(run.finishedAt)).getTime() - new Date(String(run.startedAt)).getTime() : NaN;
     const tokens = totalTokensOf(results);
     const metaParts: string[] = [];
-    metaParts.push('指纹库 ' + (libraryVersion ? 'v' + libraryVersion : '版本未知') + (library.models ? '（' + library.models + ' 个家族/版本）' : ''));
+    const libModels = Number(library.models) || 0;
+    const libFamilies = Number(library.families) || 0;
+    metaParts.push('指纹库 ' + (libraryVersion ? 'v' + libraryVersion : '版本未知') + (libModels ? '（' + libModels + ' 个模型版本' + (libFamilies ? '，' + libFamilies + ' 个家族' : '') + '）' : ''));
     metaParts.push((probesVersion ? '探针套件 v' + probesVersion + '（' : '探针 ') + (Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds.length : probeIds.length) + ' 个' + (probesVersion ? '）' : ''));
     if (Number.isFinite(elapsed) && elapsed >= 0) metaParts.push('用时 ' + formatDuration(elapsed));
     if (tokens > 0) metaParts.push('共约 ' + tokens + ' tokens');

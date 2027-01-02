@@ -42,9 +42,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// node_modules/react19/cjs/react.production.js
+// ../../../node_modules/react19/cjs/react.production.js
 var require_react_production = __commonJS({
-  "node_modules/react19/cjs/react.production.js"(exports) {
+  "../../../node_modules/react19/cjs/react.production.js"(exports) {
     "use strict";
     var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
     var REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal");
@@ -494,9 +494,9 @@ var require_react_production = __commonJS({
   }
 });
 
-// node_modules/react19/index.js
+// ../../../node_modules/react19/index.js
 var require_react19 = __commonJS({
-  "node_modules/react19/index.js"(exports, module2) {
+  "../../../node_modules/react19/index.js"(exports, module2) {
     "use strict";
     if (true) {
       module2.exports = require_react_production();
@@ -506,9 +506,9 @@ var require_react19 = __commonJS({
   }
 });
 
-// node_modules/scheduler/cjs/scheduler.production.js
+// ../../../node_modules/scheduler/cjs/scheduler.production.js
 var require_scheduler_production = __commonJS({
-  "node_modules/scheduler/cjs/scheduler.production.js"(exports) {
+  "../../../node_modules/scheduler/cjs/scheduler.production.js"(exports) {
     "use strict";
     function push(heap, node) {
       var index = heap.length;
@@ -779,9 +779,9 @@ var require_scheduler_production = __commonJS({
   }
 });
 
-// node_modules/scheduler/index.js
+// ../../../node_modules/scheduler/index.js
 var require_scheduler = __commonJS({
-  "node_modules/scheduler/index.js"(exports, module2) {
+  "../../../node_modules/scheduler/index.js"(exports, module2) {
     "use strict";
     if (true) {
       module2.exports = require_scheduler_production();
@@ -791,9 +791,9 @@ var require_scheduler = __commonJS({
   }
 });
 
-// node_modules/react-dom19/cjs/react-dom.production.js
+// ../../../node_modules/react-dom19/cjs/react-dom.production.js
 var require_react_dom_production = __commonJS({
-  "node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
+  "../../../node_modules/react-dom19/cjs/react-dom.production.js"(exports) {
     "use strict";
     var React64 = require_react19();
     function formatProdErrorMessage(code) {
@@ -948,9 +948,9 @@ var require_react_dom_production = __commonJS({
   }
 });
 
-// node_modules/react-dom19/index.js
+// ../../../node_modules/react-dom19/index.js
 var require_react_dom19 = __commonJS({
-  "node_modules/react-dom19/index.js"(exports, module2) {
+  "../../../node_modules/react-dom19/index.js"(exports, module2) {
     "use strict";
     function checkDCE() {
       if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") {
@@ -974,9 +974,9 @@ var require_react_dom19 = __commonJS({
   }
 });
 
-// node_modules/react-dom19/cjs/react-dom-client.production.js
+// ../../../node_modules/react-dom19/cjs/react-dom-client.production.js
 var require_react_dom_client_production = __commonJS({
-  "node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
+  "../../../node_modules/react-dom19/cjs/react-dom-client.production.js"(exports) {
     "use strict";
     var Scheduler = require_scheduler();
     var React64 = require_react19();
@@ -14518,9 +14518,9 @@ var require_react_dom_client_production = __commonJS({
   }
 });
 
-// node_modules/react-dom19/client.js
+// ../../../node_modules/react-dom19/client.js
 var require_client = __commonJS({
-  "node_modules/react-dom19/client.js"(exports, module2) {
+  "../../../node_modules/react-dom19/client.js"(exports, module2) {
     "use strict";
     function checkDCE() {
       if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") {
@@ -14544,17 +14544,17 @@ var require_client = __commonJS({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js
 var import_react, useIsomorphicLayoutEffect;
 var init_useIsomorphicLayoutEffect = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useIsomorphicLayoutEffect.js"() {
     "use client";
     import_react = __toESM(require_react19(), 1);
     useIsomorphicLayoutEffect = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
   }
 });
 
-// node_modules/@stylexjs/stylex/lib/es/stylex.mjs
+// ../../../node_modules/@stylexjs/stylex/lib/es/stylex.mjs
 function requireStyleq() {
   if (hasRequiredStyleq) return styleq;
   hasRequiredStyleq = 1;
@@ -14695,17 +14695,17 @@ function props(...styles64) {
 }
 var styleq, hasRequiredStyleq, styleqExports, env;
 var init_stylex = __esm({
-  "node_modules/@stylexjs/stylex/lib/es/stylex.mjs"() {
+  "../../../node_modules/@stylexjs/stylex/lib/es/stylex.mjs"() {
     styleq = {};
     styleqExports = /* @__PURE__ */ requireStyleq();
     env = Object.freeze({});
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js
 var colorDefaults, colorVars, spacingVars, sizeVars, borderVars, focusVars, shadowVars, durationDefaults, durationVars, easeDefaults, easeVars, textSizeDefaults, typeScaleDefaults, typeScaleVars;
 var init_tokens_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js"() {
     colorDefaults = {
       // Core semantic
       "--color-accent": "light-dark(#0064E0, #0171E3)",
@@ -15204,7 +15204,7 @@ var init_tokens_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/tokenReferences.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/tokenReferences.js
 function scanTopLevel(input, visit) {
   let depth = 0;
   let quote = null;
@@ -15330,11 +15330,11 @@ function resolveTokenReferences(raw, evaluate = (expr) => expr) {
   return cache;
 }
 var init_tokenReferences = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/tokenReferences.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/tokenReferences.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/color.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/color.js
 function expandShorthand(body) {
   return body.split("").map((c) => c + c).join("");
 }
@@ -15412,7 +15412,7 @@ function formatHex(r, g, b) {
 }
 var NAMED_COLORS, clamp;
 var init_color = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/color.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/color.js"() {
     NAMED_COLORS = {
       transparent: {
         r: 0,
@@ -15437,7 +15437,7 @@ var init_color = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/breakpoints.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/breakpoints.js
 function widthBelowFeature(px2) {
   return `(width < ${px2}px)`;
 }
@@ -15459,7 +15459,7 @@ function compactDefinition(points = DEFAULT_WIDTH_BREAKPOINTS) {
 }
 var WIDTH_BREAKPOINT_NAMES, DEFAULT_WIDTH_BREAKPOINTS, COMPACT_HEIGHT_BELOW, DEFAULT_COMPACT_DEFINITION;
 var init_breakpoints = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/breakpoints.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/breakpoints.js"() {
     WIDTH_BREAKPOINT_NAMES = ["sm", "md", "lg", "xl", "2xl"];
     DEFAULT_WIDTH_BREAKPOINTS = Object.freeze({
       sm: 640,
@@ -15473,7 +15473,7 @@ var init_breakpoints = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js
 function themeColorsMarkProps(setsColors) {
   return setsColors ? {
     [THEME_COLORS]: ""
@@ -15481,12 +15481,12 @@ function themeColorsMarkProps(setsColors) {
 }
 var THEME_COLORS;
 var init_themeColors = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/themeColors.js"() {
     THEME_COLORS = "data-astryx-theme-colors";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/sharedRealm.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/sharedRealm.js
 function sharedKey(name2, version) {
   return /* @__PURE__ */ Symbol.for(`@astryxdesign/core/${name2}/v${version}`);
 }
@@ -15535,11 +15535,11 @@ function createStore(initial) {
   };
 }
 var init_sharedRealm = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/sharedRealm.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/sharedRealm.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/sharedForReact.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/sharedForReact.js
 function sharedForReact(name2, version, create2) {
   const byReact = realmValue(sharedKey(`react/${name2}`, version), () => /* @__PURE__ */ new WeakMap(), (value2) => value2 instanceof WeakMap);
   if (byReact.has(import_react2.createElement)) {
@@ -15551,13 +15551,13 @@ function sharedForReact(name2, version, create2) {
 }
 var import_react2;
 var init_sharedForReact = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/sharedForReact.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/sharedForReact.js"() {
     import_react2 = __toESM(require_react19(), 1);
     init_sharedRealm();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/themeRegistry.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/themeRegistry.js
 function registerTheme(theme) {
   themeRegistry.set(theme.name, theme);
 }
@@ -15569,13 +15569,13 @@ function getRegisteredTheme(name2) {
 }
 var themeRegistry;
 var init_themeRegistry = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/themeRegistry.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/themeRegistry.js"() {
     init_sharedForReact();
     themeRegistry = sharedForReact("theme/theme-registry/themes", 1, () => /* @__PURE__ */ new Map());
   }
 });
 
-// node_modules/@astryxdesign/core/dist/naming.js
+// ../../../node_modules/@astryxdesign/core/dist/naming.js
 function stableClassName(component) {
   return `${classPrefix}-${component}`;
 }
@@ -15587,7 +15587,7 @@ function cssVar(name2) {
 }
 var NAMESPACE, classPrefix, dataAttrNamespace, cssVarNamespace;
 var init_naming = __esm({
-  "node_modules/@astryxdesign/core/dist/naming.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/naming.js"() {
     NAMESPACE = "astryx";
     classPrefix = NAMESPACE;
     dataAttrNamespace = NAMESPACE;
@@ -15595,7 +15595,7 @@ var init_naming = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/themeProps.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/themeProps.js
 function themeDataAttributeName(prop) {
   if (isLowercaseAscii(prop)) {
     return `data-${prop}`;
@@ -15645,12 +15645,12 @@ function themeProps(component, props2) {
   };
 }
 var init_themeProps = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/themeProps.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/themeProps.js"() {
     init_naming();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/statusColor.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/statusColor.js
 function composite(top, under) {
   const a = top.a;
   return {
@@ -15800,7 +15800,7 @@ function toHex(color) {
 }
 var toLinear, fromLinear, STATUS_CHROMA_FLOOR, STATUS_LIGHTNESS_RANGE;
 var init_statusColor = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/statusColor.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/statusColor.js"() {
     init_color();
     toLinear = (v) => {
       const c = v / 255;
@@ -15815,7 +15815,7 @@ var init_statusColor = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js
 function statusSourceToken(status) {
   return `--color-${status}`;
 }
@@ -15994,7 +15994,7 @@ function deriveStatusRoleTokens(tokens, localTokens = {}) {
 }
 var STATUS_NAMES, TEXT_RATIO, SOLVE_RATIO, MODES, CORE_TOKENS, coreCache, ROLE_TOKENS;
 var init_statusRoleDerivation = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDerivation.js"() {
     init_tokens_stylex();
     init_statusColor();
     STATUS_NAMES = ["info", "success", "warning", "error"];
@@ -16010,7 +16010,7 @@ var init_statusRoleDerivation = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js
 function isNewline(ch) {
   return ch === "\n" || ch === "\r" || ch === "\f";
 }
@@ -16587,7 +16587,7 @@ function checkDeclarationName(input) {
 }
 var NON_PRINTABLE, CLOSER, DECLARATION_ANALYSIS_CACHE, MAX_DECLARATION_ANALYSIS_CACHE;
 var init_declarationBoundary = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/declarationBoundary.js"() {
     NON_PRINTABLE = /[\x01-\x08\x0b\x0e-\x1f\x7f]/;
     CLOSER = {
       "(": ")",
@@ -16599,7 +16599,7 @@ var init_declarationBoundary = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js
 function stringifyTokenValue(value) {
   if (typeof value === "string") {
     return value;
@@ -16740,7 +16740,7 @@ function authoredStatusRoleEntries(tokens) {
 }
 var SCOPED_REFERENCE_DEFAULTS, STATUS_ROLE_ORDER, WIDTH_CELL_RANK, REACHABLE_MATCH_SET_CACHE;
 var init_statusRoleDefaults = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/statusRoleDefaults.js"() {
     init_statusRoleDerivation();
     init_declarationBoundary();
     SCOPED_REFERENCE_DEFAULTS = [
@@ -16776,7 +16776,7 @@ var init_statusRoleDefaults = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js
 function getObserver() {
   if (typeof ResizeObserver === "undefined") {
     return null;
@@ -16888,26 +16888,26 @@ function unobserveResize(element, callback) {
 }
 var observer, callbacks;
 var init_sharedResizeObserver = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/sharedResizeObserver.js"() {
     "use client";
     observer = null;
     callbacks = /* @__PURE__ */ new Map();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/touchQueries.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/touchQueries.js
 function isIosWebKit(view2 = globalThis) {
   return view2?.CSS?.supports?.(IOS_SUPPORTS_QUERY) === true;
 }
 var TOUCH_QUERY, IOS_SUPPORTS_QUERY;
 var init_touchQueries = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/touchQueries.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/touchQueries.js"() {
     TOUCH_QUERY = "(pointer: coarse)";
     IOS_SUPPORTS_QUERY = "(-webkit-touch-callout: none)";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/coarsePointer.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/coarsePointer.js
 function isCoarsePointer(view2) {
   return matchesMediaQuery(view2, TOUCH_QUERY);
 }
@@ -16932,12 +16932,12 @@ function watchCoarsePointer(view2, listener) {
   return watchMediaQuery(view2, TOUCH_QUERY, listener);
 }
 var init_coarsePointer = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/coarsePointer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/coarsePointer.js"() {
     init_touchQueries();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js
 function subscribeToQuery(query, reader) {
   if (typeof window.matchMedia !== "function") {
     return () => {
@@ -16975,7 +16975,7 @@ function useMediaQuery(query, serverDefault = false) {
 }
 var import_react3, watches;
 var init_useMediaQuery = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useMediaQuery.js"() {
     "use client";
     import_react3 = __toESM(require_react19(), 1);
     init_coarsePointer();
@@ -16983,7 +16983,7 @@ var init_useMediaQuery = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/sharedContext.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/sharedContext.js
 function createSharedContext(name2, version, defaultValue2) {
   const byReact = realmValue(sharedKey(`context/${name2}`, version), () => /* @__PURE__ */ new WeakMap(), (value) => value instanceof WeakMap);
   const existing = byReact.get(import_react4.createContext);
@@ -16997,14 +16997,14 @@ function createSharedContext(name2, version, defaultValue2) {
 }
 var import_react4;
 var init_sharedContext = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/sharedContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/sharedContext.js"() {
     "use client";
     import_react4 = __toESM(require_react19(), 1);
     init_sharedRealm();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/theme/useTheme.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/useTheme.js
 function createThemeSource(initial) {
   let current2 = initial;
   const listeners4 = /* @__PURE__ */ new Set();
@@ -17182,7 +17182,7 @@ function useThemeDefinition(enabled = true) {
 }
 var import_react5, ThemeContext, ThemeSourceContext, ThemeModeContext, SystemSchemeContext, rootNameAttrListeners, rootNameAttrObserver, rootScheme, STYLE_NODES, SCHEME_META;
 var init_useTheme = __esm({
-  "node_modules/@astryxdesign/core/dist/theme/useTheme.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/theme/useTheme.js"() {
     "use client";
     import_react5 = __toESM(require_react19(), 1);
     init_themeRegistry();
@@ -17209,7 +17209,7 @@ var init_useTheme = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/devWarning.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/devWarning.js
 function formatDevMessage(component, message3) {
   return `${component}: ${message3}`;
 }
@@ -17238,13 +17238,13 @@ function warnOnce(key, component, message3, ...args) {
 }
 var isDev, warnedKeys;
 var init_devWarning = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/devWarning.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/devWarning.js"() {
     isDev = false;
     warnedKeys = /* @__PURE__ */ new Set();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js
 function reducedMotionMarkProps(isMarked) {
   return isMarked ? {
     [REDUCED_MOTION]: ""
@@ -17273,7 +17273,7 @@ function useReducesMotion() {
 }
 var import_react6, REDUCED_MOTION, REDUCE_MOTION_QUERY, ThemeReducesMotionContext;
 var init_reducedMotion_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/reducedMotion.stylex.js"() {
     "use client";
     import_react6 = __toESM(require_react19(), 1);
     init_useMediaQuery();
@@ -17286,9 +17286,9 @@ var init_reducedMotion_stylex = __esm({
   }
 });
 
-// node_modules/react19/cjs/react-jsx-runtime.production.js
+// ../../../node_modules/react19/cjs/react-jsx-runtime.production.js
 var require_react_jsx_runtime_production = __commonJS({
-  "node_modules/react19/cjs/react-jsx-runtime.production.js"(exports) {
+  "../../../node_modules/react19/cjs/react-jsx-runtime.production.js"(exports) {
     "use strict";
     var REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element");
     var REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment");
@@ -17316,9 +17316,9 @@ var require_react_jsx_runtime_production = __commonJS({
   }
 });
 
-// node_modules/react19/jsx-runtime.js
+// ../../../node_modules/react19/jsx-runtime.js
 var require_jsx_runtime = __commonJS({
-  "node_modules/react19/jsx-runtime.js"(exports, module2) {
+  "../../../node_modules/react19/jsx-runtime.js"(exports, module2) {
     "use strict";
     if (true) {
       module2.exports = require_react_jsx_runtime_production();
@@ -17328,7 +17328,7 @@ var require_jsx_runtime = __commonJS({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js
 function createLayerScopedContext(name2, version, defaultValue2) {
   const Context = createSharedContext(name2, version, defaultValue2);
   if (!reactResets.has(Context)) {
@@ -17347,7 +17347,7 @@ function LayerContentBoundary({
 }
 var import_react11, import_jsx_runtime4, resetsByReact, resets, reactResets;
 var init_layerScopedContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerScopedContext.js"() {
     "use client";
     import_react11 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -17363,7 +17363,7 @@ var init_layerScopedContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/mergeProps.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/mergeProps.js
 function mergeProps(xdsClassOrStylexResult, stylexResultOrClassName, classNameOrStyle, style) {
   if (typeof xdsClassOrStylexResult === "string") {
     const xdsClass = xdsClassOrStylexResult;
@@ -17444,23 +17444,23 @@ function mergeProps(xdsClassOrStylexResult, stylexResultOrClassName, classNameOr
   return merged;
 }
 var init_mergeProps = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/mergeProps.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/mergeProps.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/isRenderable.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/isRenderable.js
 function isRenderable(node) {
   return node != null && typeof node !== "boolean" && node !== "";
 }
 var init_isRenderable = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/isRenderable.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/isRenderable.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js
 var paddingStyles;
 var init_paddingStyles_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layout/paddingStyles.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     paddingStyles = {
@@ -17545,10 +17545,10 @@ var init_paddingStyles_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js
 var overlayPaddingReset;
 var init_overlayPaddingReset_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layout/overlayPaddingReset.stylex.js"() {
     overlayPaddingReset = {
       reset: {
         "--container-padding-inline-start": "xrhngw9",
@@ -17574,10 +17574,10 @@ var init_overlayPaddingReset_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js
 var spacingStepToToken, containerPaddingInlineVarStyles, containerPaddingBlockStartVarStyles, containerPaddingBlockEndVarStyles, layoutPaddingOuterXVarStyles, layoutPaddingOuterYVarStyles, paddingInlineStyles, paddingBlockStyles, paddingInlineStartStyles, paddingInlineEndStyles, containerPaddingInlineStartVarStyles, containerPaddingInlineEndVarStyles, paddingBlockStartStyles, paddingBlockEndStyles, sectionPaddingPropagationStyles;
 var init_padding_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layout/padding.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_paddingStyles_stylex();
@@ -18275,10 +18275,10 @@ var init_padding_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js
 var LayoutContainerContext;
 var init_LayoutContainerContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContainerContext.js"() {
     "use client";
     init_layerScopedContext();
     LayoutContainerContext = createLayerScopedContext("LayoutContainerContext", 1, null);
@@ -18286,10 +18286,10 @@ var init_LayoutContainerContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js
 var containerBlockBleedStyles;
 var init_containerBlockBleed_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layout/containerBlockBleed.stylex.js"() {
     containerBlockBleedStyles = {
       publish: {
         "--_container-bleed-block-start": "x19rxvyz xlimi1b x1o1bq0k",
@@ -18300,7 +18300,7 @@ var init_containerBlockBleed_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/mergeRefs.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/mergeRefs.js
 function mergeRefs(...refs) {
   return (value) => {
     const cleanups = [];
@@ -18326,37 +18326,37 @@ function mergeRefs(...refs) {
   };
 }
 var init_mergeRefs = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/mergeRefs.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/mergeRefs.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js
 function useMergedRefs(refA, refB, refC, refD, refE, refF) {
   return (0, import_react14.useMemo)(() => mergeRefs(refA, refB, refC, refD, refE, refF), [refA, refB, refC, refD, refE, refF]);
 }
 var import_react14;
 var init_useMergedRefs = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useMergedRefs.js"() {
     "use client";
     import_react14 = __toESM(require_react19(), 1);
     init_mergeRefs();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js
 var defaultTranslator;
 var init_defaultTranslator = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/defaultTranslator.js"() {
     "use client";
     init_sharedRealm();
     defaultTranslator = sharedState("i18n/default-translator/default-translator", 1, () => ({}));
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js
 var InternationalizationContext;
 var init_InternationalizationContext = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/InternationalizationContext.js"() {
     "use client";
     init_sharedContext();
     init_defaultTranslator();
@@ -18370,7 +18370,7 @@ var init_InternationalizationContext = __esm({
   }
 });
 
-// node_modules/@formatjs/fast-memoize/index.js
+// ../../../node_modules/@formatjs/fast-memoize/index.js
 function memoize(fn, options) {
   const cache = options && options.cache ? options.cache : cacheDefault;
   const serializer = options && options.serializer ? options.serializer : serializerDefault;
@@ -18416,7 +18416,7 @@ function strategyMonadic(fn, options) {
 }
 var serializerDefault, ObjectWithoutPrototypeCache, cacheDefault, strategies;
 var init_fast_memoize = __esm({
-  "node_modules/@formatjs/fast-memoize/index.js"() {
+  "../../../node_modules/@formatjs/fast-memoize/index.js"() {
     serializerDefault = function() {
       return JSON.stringify(arguments);
     };
@@ -18441,7 +18441,7 @@ var init_fast_memoize = __esm({
   }
 });
 
-// node_modules/@formatjs/icu-skeleton-parser/index.js
+// ../../../node_modules/@formatjs/icu-skeleton-parser/index.js
 function parseDateTimeSkeleton(skeleton) {
   const result = {};
   skeleton.replace(DATE_TIME_REGEX, (match) => {
@@ -18810,7 +18810,7 @@ function parseNumberSkeleton(tokens) {
 }
 var DATE_TIME_REGEX, WHITE_SPACE_REGEX, FRACTION_PRECISION_REGEX, SIGNIFICANT_PRECISION_REGEX, INTEGER_WIDTH_REGEX, CONCISE_INTEGER_WIDTH_REGEX;
 var init_icu_skeleton_parser = __esm({
-  "node_modules/@formatjs/icu-skeleton-parser/index.js"() {
+  "../../../node_modules/@formatjs/icu-skeleton-parser/index.js"() {
     DATE_TIME_REGEX = /(?:[Eec]{1,6}|G{1,5}|[Qq]{1,5}|(?:[yYur]+|U{1,5})|[ML]{1,5}|d{1,2}|D{1,3}|F{1}|[abB]{1,5}|[hkHK]{1,2}|w{1,2}|W{1}|m{1,2}|s{1,2}|[zZOvVxX]{1,4})(?=([^']*'[^']*')*[^']*$)/g;
     WHITE_SPACE_REGEX = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i;
     FRACTION_PRECISION_REGEX = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g;
@@ -18820,7 +18820,7 @@ var init_icu_skeleton_parser = __esm({
   }
 });
 
-// node_modules/@formatjs/icu-messageformat-parser/index.js
+// ../../../node_modules/@formatjs/icu-messageformat-parser/index.js
 function isLiteralElement(el) {
   return el.type === 0;
 }
@@ -18983,7 +18983,7 @@ function parse(message3, opts = {}) {
 }
 var ErrorKind, SPACE_SEPARATOR_REGEX, timeData, SPACE_SEPARATOR_START_REGEX, SPACE_SEPARATOR_END_REGEX, hasNativeFromEntries, hasTrimStart, hasTrimEnd, fromEntries, trimStart, trimEnd, IDENTIFIER_PREFIX_RE, Parser;
 var init_icu_messageformat_parser = __esm({
-  "node_modules/@formatjs/icu-messageformat-parser/index.js"() {
+  "../../../node_modules/@formatjs/icu-messageformat-parser/index.js"() {
     init_icu_skeleton_parser();
     ErrorKind = /* @__PURE__ */ (function(ErrorKind2) {
       ErrorKind2[ErrorKind2["EXPECT_ARGUMENT_CLOSING_BRACE"] = 1] = "EXPECT_ARGUMENT_CLOSING_BRACE";
@@ -20826,7 +20826,7 @@ var init_icu_messageformat_parser = __esm({
   }
 });
 
-// node_modules/intl-messageformat/index.js
+// ../../../node_modules/intl-messageformat/index.js
 function mergeLiteral(parts) {
   if (parts.length < 2) return parts;
   return parts.reduce((all, part) => {
@@ -20996,7 +20996,7 @@ function createDefaultFormatters(cache = {
 }
 var FormatError, InvalidValueError, InvalidValueTypeError, MissingValueError, IntlMessageFormat, intl_messageformat_default;
 var init_intl_messageformat = __esm({
-  "node_modules/intl-messageformat/index.js"() {
+  "../../../node_modules/intl-messageformat/index.js"() {
     init_fast_memoize();
     init_icu_messageformat_parser();
     FormatError = class extends Error {
@@ -21138,20 +21138,20 @@ var init_intl_messageformat = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/englishFallback.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/englishFallback.js
 function registerEnglishFallback(messages) {
   Object.assign(registered, messages);
 }
 var registered, englishFallback;
 var init_englishFallback = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/englishFallback.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/englishFallback.js"() {
     init_sharedRealm();
     registered = realmValue(sharedKey("i18n/english-fallback", 1), () => ({}));
     englishFallback = registered;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/resolve.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/resolve.js
 function getFormatter(message3, locale) {
   const cacheKey = `${locale}::${message3}`;
   let f = formatterCache.get(cacheKey);
@@ -21218,7 +21218,7 @@ function getResolve(locale, messages, overrides, english31 = englishFallback) {
 }
 var formatterCache;
 var init_resolve = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/resolve.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/resolve.js"() {
     init_intl_messageformat();
     init_englishFallback();
     init_devWarning();
@@ -21226,10 +21226,10 @@ var init_resolve = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/translatingContext.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/translatingContext.js
 var InternationalizationContext2;
 var init_translatingContext = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/translatingContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/translatingContext.js"() {
     "use client";
     init_InternationalizationContext();
     init_defaultTranslator();
@@ -21239,14 +21239,14 @@ var init_translatingContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js
 function useComponentTranslator() {
   const ctx = (0, import_react15.use)(InternationalizationContext2);
   return ctx.translate;
 }
 var import_react15;
 var init_useComponentTranslator = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/useComponentTranslator.js"() {
     "use client";
     import_react15 = __toESM(require_react19(), 1);
     init_translatingContext();
@@ -21254,7 +21254,7 @@ var init_useComponentTranslator = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js
 function getLogicalAxisMapping(writingMode, direction) {
   const mode = writingMode.toLowerCase();
   const isVertical = mode.startsWith("vertical") || mode.startsWith("sideways");
@@ -21348,7 +21348,7 @@ function measureLogicalScrollPosition(element, logicalAxis, mapping) {
 }
 var SCROLL_OVERFLOW_TOLERANCE, INACTIVE_AXIS_STATE;
 var init_scrollGeometry = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometry.js"() {
     SCROLL_OVERFLOW_TOLERANCE = 1;
     INACTIVE_AXIS_STATE = {
       isScrollable: false,
@@ -21358,7 +21358,7 @@ var init_scrollGeometry = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js
 function optionsKey(options) {
   return JSON.stringify([options.attributes === true, options.attributeFilter == null ? null : [...options.attributeFilter].sort(), options.attributeOldValue === true, options.characterData === true, options.childList === true, options.subtree === true]);
 }
@@ -21444,7 +21444,7 @@ function flushMutations(options) {
 }
 var CONTENT_OPTIONS, observers;
 var init_sharedMutationObserver = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/sharedMutationObserver.js"() {
     "use client";
     CONTENT_OPTIONS = {
       characterData: true,
@@ -21455,17 +21455,17 @@ var init_sharedMutationObserver = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js
 function isFocusDetached(doc = document) {
   const active = doc.activeElement;
   return active == null || active === doc.body || active === doc.documentElement;
 }
 var init_isFocusDetached = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/isFocusDetached.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js
 function composeEventHandlers(...handlers) {
   return (event) => {
     for (const handler of handlers) {
@@ -21477,11 +21477,11 @@ function composeEventHandlers(...handlers) {
   };
 }
 var init_composeEventHandlers = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/composeEventHandlers.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js
 function makeFocusOutlineProps(style) {
   return (...styles64) => (
     // Caller styles LAST, so a component can deliberately re-color its ring —
@@ -21499,7 +21499,7 @@ function makeFocusOutlineProps(style) {
 }
 var FOCUS_OUTLINE_WIDTH, FOCUS_OUTLINE_STYLE, FOCUS_OUTLINE_COLOR, FOCUS_OUTLINE_OFFSET, FOCUS_OUTLINE, FOCUS_OUTLINE_PARTS, FOCUS_OUTLINE_PARTS_NONE, focusOutlineStyles, focusOutlineProps;
 var init_focusOutline_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/focusOutline.stylex.js"() {
     init_stylex();
     init_tokens_stylex();
     init_tokens_stylex();
@@ -21577,21 +21577,21 @@ var init_focusOutline_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/ime.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/ime.js
 function isImeKeyEvent(event) {
   return event.isComposing === true || event.keyCode === IME_PROCESSING_KEY_CODE;
 }
 var IME_PROCESSING_KEY_CODE;
 var init_ime = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/ime.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/ime.js"() {
     IME_PROCESSING_KEY_CODE = 229;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js
 var reducedMotionFadeConsts;
 var init_reducedMotion_stylex2 = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.stylex.js"() {
     reducedMotionFadeConsts = {
       duration: "200ms",
       easing: "cubic-bezier(0.42, 0, 0.58, 1)"
@@ -21599,10 +21599,10 @@ var init_reducedMotion_stylex2 = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js
 var pressVars, PRESS_RELEASE_DURATION, PRESS_RELEASE_DURATION_REDUCED, PRESS_ALPHA, hoverImage, mousePressed, pressedImage, neutralImage, pressedOverlayColor, RELEASE_EASE, interactionOverlayStyles;
 var init_interactionOverlay_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js"() {
     init_reducedMotion_stylex2();
     init_reducedMotion_stylex2();
     init_tokens_stylex();
@@ -21689,7 +21689,7 @@ var init_interactionOverlay_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js
 function useCommittedRef(value) {
   const ref = (0, import_react17.useRef)(value);
   useCommittedRefInto(ref, value);
@@ -21702,13 +21702,13 @@ function useCommittedRefInto(ref, value) {
 }
 var import_react17;
 var init_useCommittedRef = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useCommittedRef.js"() {
     "use client";
     import_react17 = __toESM(require_react19(), 1);
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/spring.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/spring.js
 function assertPositiveFinite(name2, value) {
   if (!(Number.isFinite(value) && value > 0)) {
     throw new RangeError(`spring: ${name2} must be a positive number, got ${value}`);
@@ -21888,14 +21888,14 @@ function settlingDuration(spring, {
 }
 var TAU, CRITICAL_TOLERANCE, SETTLING_EPSILON;
 var init_spring = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/spring.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/spring.js"() {
     TAU = 2 * Math.PI;
     CRITICAL_TOLERANCE = 1e-6;
     SETTLING_EPSILON = 1e-3;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/roleValue.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/roleValue.js
 function isMotionRoleId(id) {
   return ROLE_ID.test(id);
 }
@@ -21947,13 +21947,13 @@ function formatMotionRoleValue(kind, value) {
 }
 var ROLE_ID;
 var init_roleValue = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/roleValue.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/roleValue.js"() {
     init_spring();
     ROLE_ID = /^[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+$/;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/roles.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/roles.js
 function registerMotionTable(id, table, {
   roles = [],
   exclude = [],
@@ -22086,7 +22086,7 @@ function parseCssEasing(text2) {
 }
 var rolesById, tablesById, roleOfLeaf, pathOfGroup, roleIdOfPath, NUMBER, SPRING_VALUE, DURATION_VALUE, CURVE_VALUE, EASING_KEYWORDS;
 var init_roles = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/roles.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/roles.js"() {
     init_roleValue();
     rolesById = /* @__PURE__ */ new Map();
     tablesById = /* @__PURE__ */ new Map();
@@ -22107,10 +22107,10 @@ var init_roles = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js
 var DELAYS_CONTENT_TOUCHES_MS, scroll;
 var init_scroll = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/scroll.js"() {
     DELAYS_CONTENT_TOUCHES_MS = 150;
     scroll = {
       decelerationRate: {
@@ -22204,7 +22204,7 @@ var init_scroll = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/projection.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/projection.js
 function projectDistance(velocity, rate = scroll.decelerationRate.normal) {
   if (!(rate > 0 && rate < 1)) {
     throw new RangeError(`projection: rate must be in (0, 1), got ${rate}`);
@@ -22250,12 +22250,12 @@ function selectSnapPoint(points, {
   };
 }
 var init_projection = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/projection.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/projection.js"() {
     init_scroll();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/rubberBand.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/rubberBand.js
 function rubberBand(overflow, dimension, coefficient = scroll.rubberBand.coefficient) {
   if (!(dimension > 0)) {
     return 0;
@@ -22301,24 +22301,24 @@ function rubberBandUnclamp(displayed, min, max, dimension, coefficient = scroll.
   return displayed;
 }
 var init_rubberBand = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/rubberBand.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/rubberBand.js"() {
     init_scroll();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js
 var LONG_PRESS_DURATION_MS, LONG_PRESS_ALLOWABLE_MOVEMENT_PX;
 var init_longPress = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/longPress.js"() {
     LONG_PRESS_DURATION_MS = 500;
     LONG_PRESS_ALLOWABLE_MOVEMENT_PX = 10;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js
 var UIKIT_TAP, UIKIT_LONG_PRESS, UIKIT_PAN, UIKIT_SWIPE, UIKIT_PINCH, UIKIT_ROTATION, UIKIT_SCREEN_EDGE_PAN, UIKIT_CONTROL, UIKIT_PRESS, UIKIT_MENU_PRESS, UIKIT_VELOCITY, UIKIT_GESTURES;
 var init_gestures = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/gestures.js"() {
     init_scroll();
     init_longPress();
     UIKIT_TAP = {
@@ -22662,7 +22662,7 @@ var init_gestures = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js
 function blend(weight, current2, previous) {
   return {
     x: weight * current2.x + (1 - weight) * previous.x,
@@ -22692,7 +22692,7 @@ function pairVelocity(start, end) {
 }
 var ZERO, PAN_CURRENT_WEIGHT, SCROLL_CURRENT_WEIGHT, VelocityTracker;
 var init_VelocityTracker = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/VelocityTracker.js"() {
     init_gestures();
     ZERO = {
       x: 0,
@@ -22845,15 +22845,15 @@ var init_VelocityTracker = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/frameBlock.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/frameBlock.js
 var LATE_START_MS;
 var init_frameBlock = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/frameBlock.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/frameBlock.js"() {
     LATE_START_MS = 34;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/linearEasing.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/linearEasing.js
 function sampleCount(durationMs) {
   return Math.max(2, Math.ceil(durationMs / 1e3 * SAMPLES_PER_SECOND) + 1);
 }
@@ -22868,12 +22868,12 @@ function linearEasing(durationMs, done) {
 }
 var SAMPLES_PER_SECOND;
 var init_linearEasing = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/linearEasing.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/linearEasing.js"() {
     SAMPLES_PER_SECOND = 60;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/carryAnimations.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/carryAnimations.js
 function writableAccessors(object) {
   const names = /* @__PURE__ */ new Set();
   for (let proto = Object.getPrototypeOf(object); proto != null && proto !== Object.prototype; proto = Object.getPrototypeOf(proto)) {
@@ -23098,13 +23098,13 @@ function carryAnimations(saved, copy, copyOf) {
 }
 var ORDERED, IDENTITY_MEMBERS;
 var init_carryAnimations = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/carryAnimations.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/carryAnimations.js"() {
     ORDERED = /* @__PURE__ */ new Set(["effect", "timeline", "rangeStart", "rangeEnd", "playbackRate", "startTime", "currentTime"]);
     IDENTITY_MEMBERS = /* @__PURE__ */ new Set(["id", "onfinish", "oncancel", "onremove"]);
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/bezier.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/bezier.js
 function cubicBezier([x1, y1, x2, y2]) {
   const cx = 3 * x1;
   const bx = 3 * (x2 - x1) - cx;
@@ -23148,11 +23148,11 @@ function cubicBezier([x1, y1, x2, y2]) {
   return (x) => x <= 0 ? 0 : x >= 1 ? 1 : sampleY(solveT(x));
 }
 var init_bezier = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/bezier.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/bezier.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/themeTiming.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/themeTiming.js
 function easedProgress(seconds, ease, {
   jumps = false
 } = {}) {
@@ -23314,7 +23314,7 @@ function readThemeTiming(element, tokens) {
 }
 var declaredTimingTokens;
 var init_themeTiming = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/themeTiming.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/themeTiming.js"() {
     init_bezier();
     init_roles();
     init_tokenReferences();
@@ -23337,7 +23337,7 @@ var init_themeTiming = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/timing.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/timing.js
 function registerReducedMotionCrossFade() {
   registerMotionTable("timing", reducedMotionCrossFadeRoles, {
     roles: ["curves.move"]
@@ -23345,7 +23345,7 @@ function registerReducedMotionCrossFade() {
 }
 var press, reducedMotionCrossFade, reducedMotionCrossFadeMs, move, timing, reducedMotionCrossFadeRoles;
 var init_timing = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/uikit/timing.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/timing.js"() {
     init_roles();
     press = {
       /**
@@ -23496,7 +23496,7 @@ var init_timing = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/nodeType.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/nodeType.js
 function isNode(value) {
   return typeof value === "object" && value !== null && typeof value.nodeType === "number";
 }
@@ -23533,11 +23533,11 @@ function isDisplayedWhileClosed(dialog) {
   return !isDialogShown(dialog) && dialog.getClientRects().length > 0;
 }
 var init_nodeType = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/nodeType.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/nodeType.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/flatTree.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/flatTree.js
 function parentAcrossShadow(node) {
   const slot = node.assignedSlot;
   if (slot != null) {
@@ -23577,12 +23577,12 @@ function shadowRootsOutward(node) {
   return roots;
 }
 var init_flatTree = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/flatTree.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/flatTree.js"() {
     init_nodeType();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/presentation.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/presentation.js
 function notifyWatchers() {
   if (presented.batchDepth > 0) {
     presented.isChanged = true;
@@ -23662,7 +23662,7 @@ function resolvePresented(elements) {
 }
 var ZERO2, presented, sources, watchers, RESOLVE_PROPERTY;
 var init_presentation = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/presentation.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/presentation.js"() {
     init_flatTree();
     init_nodeType();
     init_sharedRealm();
@@ -23685,7 +23685,7 @@ var init_presentation = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/themeTempo.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/themeTempo.js
 function themeTempo(element) {
   const view2 = element?.ownerDocument?.defaultView;
   if (element == null || view2 == null) {
@@ -23697,12 +23697,12 @@ function themeTempo(element) {
 }
 var TEMPO_PROPERTY;
 var init_themeTempo = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/themeTempo.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/themeTempo.js"() {
     TEMPO_PROPERTY = "--_astryx-motion-tempo";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/resolveMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/resolveMotion.js
 function springAtTempo(spring, tempo) {
   let byTempo = springsAtTempo.get(spring);
   if (byTempo == null) {
@@ -23774,7 +23774,7 @@ function resolveMoveTiming(element, spring, move2, doneAt = move2.to) {
 }
 var FIXED_ROLES, springsAtTempo;
 var init_resolveMotion = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/resolveMotion.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/resolveMotion.js"() {
     init_roles();
     init_roleValue();
     init_spring();
@@ -23785,7 +23785,7 @@ var init_resolveMotion = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js
 function planReducedMotion(view2, time, targets2, properties, fade, role) {
   const holds2 = {};
   if (!fade) {
@@ -23917,14 +23917,14 @@ function planReducedMotion(view2, time, targets2, properties, fade, role) {
 }
 var TRAVEL_PROPERTIES, IDENTITY_OPACITY;
 var init_reducedMotionPlan = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/reducedMotionPlan.js"() {
     init_timing();
     TRAVEL_PROPERTIES = ["x", "y", "rotate", "scaleX", "scaleY"];
     IDENTITY_OPACITY = 1;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/animator.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/animator.js
 function markTask(time, clock) {
   if (openTask == null) {
     const task = {
@@ -26723,7 +26723,7 @@ function expandList(properties) {
 }
 var curveEnds, PROPERTIES, DECAY_PROPERTIES, IDENTITY, SETTLE_THRESHOLD, SAMPLE_TOLERANCE, SAMPLE_GRID_MS, REST_DISTANCE_TOLERANCES, REST_FRAMES_PER_SECOND, MAX_DURATION_MS, SAME_VALUE, openTask, frameDepth, frameRead, openCall, sheetReads, waitingCalls, waitingRead, taskBakes, MAX_KEYFRAMES, END_HOLD_MS, RETIRE_RECHECK_MS, END_RECHECK_MS, PROMOTION_LINGER_MS, CHANNELS, CHANNEL_OF, shared, IDENTITY_TEXT, REDUCED_TRANSITION;
 var init_animator = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/animator.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/animator.js"() {
     init_bezier();
     init_frameBlock();
     init_spring();
@@ -26809,7 +26809,7 @@ var init_animator = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/springs.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/springs.js
 function springRole(name2, spring) {
   return registerSpringRole(`springs.${name2}`, spring);
 }
@@ -26820,7 +26820,7 @@ function registerSpringsTable() {
 }
 var SETTLE_SPRING, QUICK_CHANGE_SPRING, EMPHASIS_SPRING, FINGER_TRACKING_SPRING, STATE_CHANGE_SPRING, DIRECT_CHANGE_SPRING, TIMED_CHANGE_SPRING, VIEW_CHANGE_SPRING, NAVIGATION_PUSH_SPRING, NAVIGATION_POP_SPRING, NAVIGATION_INTERACTIVE_POP_FINISH_SPRING, NAVIGATION_BAR_ELEMENTS_SPRING, SHEET_PRESENT_SPRING, SHEET_DISMISS_SPRING, SHEET_DETENT_SPRING, SHEET_RELEASE_FAST_SPRING, SHEET_DISMISS_SWIPE_SPRING, ALERT_PRESENT_SPRING, ALERT_DISMISS_SPRING, ACTION_SHEET_PRESENT_SPRING, ACTION_SHEET_DISMISS_SPRING, MENU_OPEN_SPRING, MENU_CLOSE_SPRING, SUB_MENU_OPEN_SPRING, SUB_MENU_BACK_SPRING, CONTEXT_MENU_LIFT_SPRING, CONTEXT_MENU_DISMISS_SPRING, CONTEXT_MENU_MORPH_SPRING, MENU_REDUCED_MOTION_SPRING, SWITCH_THUMB_MOVE_SPRING, KEYBOARD_SPRING, BANNER_SPRING, SLIDER_RELEASE_SPRING, SLIDER_LIFT_SPRING, SLIDER_DROP_SPRING, springs, SPRING_ROLES;
 var init_springs = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/uikit/springs.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/springs.js"() {
     init_roles();
     SETTLE_SPRING = /* @__PURE__ */ springRole("settle", {
       duration: 0.5,
@@ -27032,7 +27032,7 @@ var init_springs = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js
 function isDisabledWithin(element, container2) {
   const disabled = element.closest('[aria-disabled="true"]');
   return disabled != null && container2.contains(disabled);
@@ -27125,7 +27125,7 @@ function inTabOrder(elements) {
 }
 var FOCUSABLE_SELECTOR, popoverSources;
 var init_focusableSelector = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/focusableSelector.js"() {
     init_nodeType();
     init_sharedRealm();
     FOCUSABLE_SELECTOR = 'button:not([disabled]), a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled]), [contenteditable]:not([contenteditable="false"]), audio[controls], video[controls], iframe, details > summary:first-child';
@@ -27133,18 +27133,18 @@ var init_focusableSelector = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js
 function isHapticSwitch(target) {
   return target instanceof Element && target.hasAttribute(HAPTIC_SWITCH);
 }
 var HAPTIC_SWITCH;
 var init_hapticSwitch_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/hapticSwitch.stylex.js"() {
     HAPTIC_SWITCH = "data-astryx-haptic-switch";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/inputStream.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/inputStream.js
 function getLastPointerType(view2) {
   return lastPointerTypes.get(view2) ?? null;
 }
@@ -27365,7 +27365,7 @@ function report(error) {
 }
 var inputState, streams, lastPointerTypes, lastMousePoints, downPresses, NO_PRESSES, NO_TOUCHES, touchRecords, mouseMoves;
 var init_inputStream = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/inputStream.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/inputStream.js"() {
     init_sharedRealm();
     inputState = realmValue(sharedKey("input-stream", 1), () => ({
       streams: /* @__PURE__ */ new WeakMap(),
@@ -27392,7 +27392,7 @@ var init_inputStream = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/touchEndMark.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/touchEndMark.js
 function markTouchEndCancelled() {
   mark.isSet = true;
 }
@@ -27404,7 +27404,7 @@ function clearTouchEndMark() {
 }
 var mark;
 var init_touchEndMark = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/touchEndMark.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/touchEndMark.js"() {
     init_sharedRealm();
     mark = sharedState("utils/touch-end-mark/state", 1, () => ({
       isSet: false
@@ -27412,7 +27412,7 @@ var init_touchEndMark = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/clickGuard.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/clickGuard.js
 function isUserAgentEvent(event) {
   return trust.read(event);
 }
@@ -27565,7 +27565,7 @@ function isExempt(event) {
 }
 var readIsTrusted, trust, CLICK_GUARD_WINDOW_MS, guardState, guards, stayingClickListeners;
 var init_clickGuard = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/clickGuard.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/clickGuard.js"() {
     init_hapticSwitch_stylex();
     init_inputStream();
     init_sharedRealm();
@@ -27588,7 +27588,7 @@ var init_clickGuard = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/layoutViewport.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/layoutViewport.js
 function layoutViewportHeight(win) {
   const viewport = win.visualViewport;
   const width = viewport?.width ?? 0;
@@ -27637,12 +27637,12 @@ function measureScrollbarThickness(doc) {
 }
 var thicknesses;
 var init_layoutViewport = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/layoutViewport.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/layoutViewport.js"() {
     thicknesses = /* @__PURE__ */ new WeakMap();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/pressGesture.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/pressGesture.js
 function travelled(gesture, x, y) {
   return Math.hypot(x - gesture.originX, y - gesture.originY) > PRESS_SLOP_PX;
 }
@@ -27792,7 +27792,7 @@ function idlePressGesture() {
 }
 var PRESS_ONSET_MS, PRESS_SLOP_PX, PRESS_FLASH_MS, PRESS_FADE_MS, PRESS_SCROLL_BRAKE_MS, IDLE;
 var init_pressGesture = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/pressGesture.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/pressGesture.js"() {
     init_tokenReferences();
     init_tokens_stylex();
     PRESS_ONSET_MS = 150;
@@ -27808,7 +27808,7 @@ var init_pressGesture = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/caretAt.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/caretAt.js
 function caretAt(doc, x, y, shadowRoots) {
   const queries = doc;
   if (typeof queries.caretPositionFromPoint === "function") {
@@ -27830,11 +27830,11 @@ function caretAt(doc, x, y, shadowRoots) {
   return null;
 }
 var init_caretAt = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/caretAt.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/caretAt.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js
+// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js
 function isKeyboardMeasurable(win) {
   return win.visualViewport != null && win.self === win.top;
 }
@@ -28287,7 +28287,7 @@ function focusAtPoint(editable, x, y) {
 }
 var KEYBOARD_EPSILON, REDUCED_MOTION_QUERY, HIDE_STEP_WAIT_MS, HIDE_STEP_LIMIT_MS, NON_TEXT_INPUT_TYPES, stores, focusTakeovers, touchStartWatches, CENTRING_SLACK_PX;
 var init_keyboardHeight = __esm({
-  "node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardHeight.js"() {
     "use client";
     init_clickGuard();
     init_coarsePointer();
@@ -28309,7 +28309,7 @@ var init_keyboardHeight = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/interactionModality.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/interactionModality.js
 function getStore(targetDocument) {
   const singletonDocument = targetDocument;
   const existingStore = singletonDocument[interactionModalityStoreKey];
@@ -28464,7 +28464,7 @@ function isTextEntrySincePointer(target) {
 }
 var import_react20, interactionModalityStoreKey, TEXT_ENTRY_NAMED_KEYS;
 var init_interactionModality = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/interactionModality.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/interactionModality.js"() {
     "use client";
     import_react20 = __toESM(require_react19(), 1);
     init_keyboardHeight();
@@ -28473,7 +28473,7 @@ var init_interactionModality = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/scrollView.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/scrollView.js
 function parseTouchAction(value) {
   const tokens = value.trim().split(/\s+/);
   if (tokens.includes("auto") || tokens.includes("manipulation")) {
@@ -28560,7 +28560,7 @@ function isInsideScrollView(element, {
 }
 var SCROLLABLE_OVERFLOW, OVERFLOW_TOLERANCE_PX;
 var init_scrollView = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/scrollView.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/scrollView.js"() {
     init_flatTree();
     init_nodeType();
     SCROLLABLE_OVERFLOW = /* @__PURE__ */ new Set(["auto", "scroll", "overlay"]);
@@ -28568,7 +28568,7 @@ var init_scrollView = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/focusReturn.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/focusReturn.js
 function focusRoot(node) {
   const root = node.getRootNode();
   if (!("activeElement" in root)) {
@@ -29099,7 +29099,7 @@ function cancelLayerFocus(record) {
 }
 var temporaryFocus, focusDetachedAtRemovalStart, openLayerRecords, RECORDED_PLACES;
 var init_focusReturn = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/focusReturn.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/focusReturn.js"() {
     init_focusableSelector();
     init_sharedRealm();
     init_interactionModality();
@@ -29114,7 +29114,7 @@ var init_focusReturn = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/getNodeText.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/getNodeText.js
 function edgesOf(pieces) {
   const edge = (ordered, isStart) => {
     for (const piece of ordered) {
@@ -29189,20 +29189,20 @@ function getNodeText(node) {
 }
 var import_react24, BLOCK_ELEMENTS;
 var init_getNodeText = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/getNodeText.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/getNodeText.js"() {
     import_react24 = __toESM(require_react19(), 1);
     init_isRenderable();
     BLOCK_ELEMENTS = /* @__PURE__ */ new Set(["address", "article", "aside", "blockquote", "br", "caption", "dd", "details", "dialog", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "ol", "p", "pre", "section", "summary", "table", "tbody", "td", "tfoot", "th", "thead", "tr", "ul"]);
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js
+// ../../../node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js
 function tooltipIdOf(describedBy) {
   return describedBy.endsWith(DESCRIPTION_SUFFIX) ? describedBy.slice(0, -DESCRIPTION_SUFFIX.length) : describedBy;
 }
 var TooltipPresentInterestContext, TooltipDescribesContext, TooltipDescriptionIdContext, DESCRIPTION_SUFFIX;
 var init_tooltipPresentInterest = __esm({
-  "node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Tooltip/tooltipPresentInterest.js"() {
     "use client";
     init_sharedContext();
     TooltipPresentInterestContext = createSharedContext("TooltipPresentInterestContext", 1, null);
@@ -29215,7 +29215,7 @@ var init_tooltipPresentInterest = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/triggerFocus.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/triggerFocus.js
 function isFocusableTrigger(element) {
   if (element.hasAttribute("tabindex")) {
     return element.tabIndex >= 0;
@@ -29255,11 +29255,11 @@ function createTriggerFocusGate() {
   };
 }
 var init_triggerFocus = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/triggerFocus.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/triggerFocus.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js
 function isLayerRoot(element) {
   return element.hasAttribute(LAYER_ROOT);
 }
@@ -29268,7 +29268,7 @@ function hasLayerRootWithin(element) {
 }
 var LAYER_ROOT, layerRootProps;
 var init_layerRoot_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerRoot.stylex.js"() {
     LAYER_ROOT = "data-astryx-layer-root";
     layerRootProps = {
       [LAYER_ROOT]: ""
@@ -29276,7 +29276,7 @@ var init_layerRoot_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js
 function stopInReactTree(event) {
   event.isPropagationStopped = returnTrue;
 }
@@ -29298,7 +29298,7 @@ function layerClickBoundary(own = {}) {
 }
 var BOUNDARY_EVENTS, returnTrue;
 var init_layerClickBoundary = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerClickBoundary.js"() {
     "use client";
     init_layerRoot_stylex();
     BOUNDARY_EVENTS = ["onClick", "onAuxClick", "onDoubleClick", "onContextMenu", "onMouseDown", "onMouseUp", "onMouseMove", "onMouseOver", "onMouseOut", "onPointerDown", "onPointerUp", "onPointerMove", "onPointerOver", "onPointerOut", "onPointerCancel", "onGotPointerCapture", "onLostPointerCapture", "onTouchStart", "onTouchMove", "onTouchEnd", "onTouchCancel"];
@@ -29306,7 +29306,7 @@ var init_layerClickBoundary = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/anchorName.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/anchorName.js
 function readAnchorNames(el) {
   const value = el.style.anchorName ?? "";
   return value.split(",").map((name2) => name2.trim()).filter(Boolean);
@@ -29328,11 +29328,11 @@ function removeAnchorName(el, name2) {
   }
 }
 var init_anchorName = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/anchorName.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/anchorName.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js
 function ensureFields() {
   if (state.releasingGesture === void 0) {
     state.releasingGesture = null;
@@ -29703,7 +29703,7 @@ function createTapRecognizer() {
 }
 var import_react25, TAP_ALLOWABLE_MOVEMENT_PX, state, TOUCH_POINTER_TYPES;
 var init_gestureCounter = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/gestureCounter.js"() {
     "use client";
     import_react25 = __toESM(require_react19(), 1);
     init_inputStream();
@@ -29741,13 +29741,13 @@ var init_gestureCounter = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js
 function isRendererManagedRoot(element) {
   return element.getAttribute(LAYER_PORTAL_BOUNDARY) === RENDERER_MANAGED;
 }
 var LAYER_PORTAL_BOUNDARY, RENDERER_MANAGED, rendererManagedRootProps;
 var init_layerPortalBoundary_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/layerPortalBoundary.stylex.js"() {
     LAYER_PORTAL_BOUNDARY = "data-astryx-layer-portal-boundary";
     RENDERER_MANAGED = "external";
     rendererManagedRootProps = {
@@ -29756,7 +29756,7 @@ var init_layerPortalBoundary_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerHost.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerHost.js
 function resolveLayerPortalTarget(inlineParent) {
   if (!inlineParent) {
     return null;
@@ -29784,7 +29784,7 @@ function resolveLayerPortalTarget(inlineParent) {
 }
 var UNSAFE_HOSTS;
 var init_layerHost = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerHost.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerHost.js"() {
     init_layerPortalBoundary_stylex();
     init_layerRoot_stylex();
     UNSAFE_HOSTS = /* @__PURE__ */ new Set([
@@ -29859,10 +29859,10 @@ var init_layerHost = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js
 var layerTextReset;
 var init_layerTextReset_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerTextReset.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     layerTextReset = {
@@ -29889,10 +29889,10 @@ var init_layerTextReset_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js
 var layerStructureReset;
 var init_layerStructureReset_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerStructureReset.stylex.js"() {
     layerStructureReset = {
       reset: {
         "--step-connector-gap": "x1qkaldv",
@@ -29903,10 +29903,10 @@ var init_layerStructureReset_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js
 var SPACING, INSET_BLOCK_START, INSET_BLOCK_END, INSET_INLINE_START, INSET_INLINE_END, GUTTER_BLOCK_START, GUTTER_BLOCK_END, GUTTER_INLINE_LEFT, GUTTER_INLINE_RIGHT, GUTTER_INLINE, GUTTER_BLOCK, layerViewportInset;
 var init_layerViewportInset_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerViewportInset.stylex.js"() {
     SPACING = "var(--spacing-4)";
     INSET_BLOCK_START = "var(--astryx-layer-inset-block-start, 0px)";
     INSET_BLOCK_END = "var(--astryx-layer-inset-block-end, 0px)";
@@ -29935,10 +29935,10 @@ var init_layerViewportInset_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/android/keyboard.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/android/keyboard.js
 var keyboard;
 var init_keyboard = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/android/keyboard.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/android/keyboard.js"() {
     keyboard = {
       /**
        * How long Gboard takes to slide up, in ms: from its first moved frame to
@@ -30013,7 +30013,7 @@ var init_keyboard = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js
+// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js
 function createKeyboardModel(initialInset = 0) {
   let transition = {
     kind: "change",
@@ -30162,14 +30162,14 @@ function createKeyboardModel(initialInset = 0) {
 }
 var EPSILON;
 var init_keyboardModel = __esm({
-  "node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardModel.js"() {
     init_keyboard();
     init_bezier();
     EPSILON = 0.5;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js
+// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js
 function keyboardProfileOf(win) {
   return hasVirtualKeyboard(win) ? "chromium" : null;
 }
@@ -30311,7 +30311,7 @@ function createGuide(win) {
 }
 var VERIFY_SLACK_MS, FOCUS_HANDOFF_MS, PICKER_INPUT_TYPES, guides;
 var init_keyboardLayoutGuide = __esm({
-  "node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardLayoutGuide.js"() {
     init_keyboardHeight();
     init_keyboardModel();
     init_sharedRealm();
@@ -30322,7 +30322,7 @@ var init_keyboardLayoutGuide = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js
 function keyboardClearanceCap(box, viewportHeight2, inset) {
   if (inset <= 0) {
     return null;
@@ -30335,13 +30335,13 @@ function keyboardClearanceCap(box, viewportHeight2, inset) {
 }
 var LAYER_KEYBOARD_CLEARANCE_PX, LAYER_ANCHORED_ATTRIBUTE;
 var init_layerKeyboardClearance = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerKeyboardClearance.js"() {
     LAYER_KEYBOARD_CLEARANCE_PX = 10;
     LAYER_ANCHORED_ATTRIBUTE = "data-layer-anchored";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js
 function slideRuleName(placement, side) {
   return `--astryx-layer-slide-${placement}-${side}`;
 }
@@ -30413,7 +30413,7 @@ function ensureSlideRules(doc) {
 }
 var LAYER_CLEARANCE_PROPERTY, LAYER_LIFT_PROPERTY, CLEARANCE, LIFT, OPPOSITE, PLACEMENTS, SLIDE_RULES_ID;
 var init_layerSlideRules = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerSlideRules.js"() {
     init_layerViewportInset_stylex();
     LAYER_CLEARANCE_PROPERTY = "--_astryx-layer-clearance";
     LAYER_LIFT_PROPERTY = "--_astryx-layer-lift";
@@ -30430,7 +30430,7 @@ var init_layerSlideRules = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/settledBox.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/settledBox.js
 function hasTransform(style) {
   return TRANSFORM_PROPERTIES2.some((name2) => {
     const value = style.getPropertyValue(name2);
@@ -30578,7 +30578,7 @@ function settledBox(layer) {
 }
 var TRANSFORM_PROPERTIES2, IDENTITY2, LAYOUT_UNITS_PER_PX, GRID_TOLERANCE_PX, SCALE_TOLERANCE_PX;
 var init_settledBox = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/settledBox.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/settledBox.js"() {
     TRANSFORM_PROPERTIES2 = ["transform", "translate", "scale", "rotate"];
     IDENTITY2 = [1, 0, 0, 1, 0, 0];
     LAYOUT_UNITS_PER_PX = 64;
@@ -30587,7 +30587,7 @@ var init_settledBox = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/browserClickWait.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/browserClickWait.js
 function awaitBrowserClick(target, {
   onClicked,
   onNoClick
@@ -30664,14 +30664,14 @@ function clickForLift(element) {
 }
 var BROWSER_CLICK_WAIT_MS;
 var init_browserClickWait = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/browserClickWait.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/browserClickWait.js"() {
     init_clickGuard();
     init_inputStream();
     BROWSER_CLICK_WAIT_MS = 300;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js
 function keepInView(layer, target) {
   const view2 = layer.ownerDocument.defaultView;
   for (let box = target.parentElement; box != null; box = box === layer ? null : box.parentElement) {
@@ -30949,7 +30949,7 @@ function useLayerKeyboardClearance(isOpen, layerRef) {
 }
 var import_react26, import_react_dom, LAYER_KEYBOARD_INSET_PROPERTY;
 var init_useLayerKeyboardClearance = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/useLayerKeyboardClearance.js"() {
     "use client";
     import_react26 = __toESM(require_react19(), 1);
     import_react_dom = __toESM(require_react_dom19(), 1);
@@ -30967,15 +30967,15 @@ var init_useLayerKeyboardClearance = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js
 var init_LayerTouch = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/LayerTouch.js"() {
     "use client";
     init_useLayerKeyboardClearance();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js
 function layerEntranceSide(layer, anchor) {
   if (layer.width <= 0 || layer.height <= 0) {
     return null;
@@ -31029,7 +31029,7 @@ function writeLayerEntranceSide(layer, side) {
 }
 var LAYER_ENTER_X_PROPERTY, LAYER_ENTER_Y_PROPERTY, LAYER_ENTER_ORIGIN_PROPERTY, LAYER_ENTER_GAP_PROPERTY, clamp2, px;
 var init_layerEntranceSide = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerEntranceSide.js"() {
     init_settledBox();
     LAYER_ENTER_X_PROPERTY = "--_astryx-layer-enter-x";
     LAYER_ENTER_Y_PROPERTY = "--_astryx-layer-enter-y";
@@ -31040,7 +31040,7 @@ var init_layerEntranceSide = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerInset.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerInset.js
 function toCssLength(value) {
   return typeof value === "number" ? `${value}px` : value;
 }
@@ -31058,12 +31058,12 @@ function layerInsetProperties(inset) {
 }
 var INSET_PROPERTIES;
 var init_layerInset = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerInset.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerInset.js"() {
     INSET_PROPERTIES = [["blockStart", "--astryx-layer-inset-block-start"], ["blockEnd", "--astryx-layer-inset-block-end"], ["inlineStart", "--astryx-layer-inset-inline-start"], ["inlineEnd", "--astryx-layer-inset-inline-end"]];
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js
 function count(map, doc, delta) {
   map.set(doc, Math.max(0, (map.get(doc) ?? 0) + delta));
 }
@@ -31144,7 +31144,7 @@ function afterPopoverOperations(doc, callback) {
 }
 var ownOperationsByDocument, browserHidesByDocument, settledCallbacksByDocument, browserHidesInFlight;
 var init_popoverOperations = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/popoverOperations.js"() {
     init_sharedRealm();
     ownOperationsByDocument = sharedWeakMap("layer/popover-operations/own-operations-by-document", 1);
     browserHidesByDocument = sharedWeakMap("layer/popover-operations/browser-hides-by-document", 1);
@@ -31153,7 +31153,7 @@ var init_popoverOperations = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js
 function preserveAnimations(root, reset) {
   if (typeof root.getAnimations !== "function") {
     reset();
@@ -31167,18 +31167,18 @@ function preserveAnimations(root, reset) {
   restoreAnimations(root, saved, new Set(before));
 }
 var init_preserveAnimations = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/preserveAnimations.js"() {
     init_carryAnimations();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/LayerContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/LayerContext.js
 function useLayerContext() {
   return (0, import_react27.use)(LayerContext);
 }
 var import_react27, LayerContext;
 var init_LayerContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/LayerContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/LayerContext.js"() {
     "use client";
     import_react27 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -31187,7 +31187,7 @@ var init_LayerContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/useLayer.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/useLayer.js
 function toCssLength2(value) {
   return typeof value === "number" ? `${value}px` : value;
 }
@@ -32418,7 +32418,7 @@ function useLayerInternal(options) {
 }
 var import_react28, import_react_dom2, import_jsx_runtime9, _temp4, _temp22, _temp32, _temp42, styles5, noInvoker, SCROLL_STILL_MS, readNoMount;
 var init_useLayer = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/useLayer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/useLayer.js"() {
     "use client";
     import_react28 = __toESM(require_react19(), 1);
     init_focusableSelector();
@@ -32624,7 +32624,7 @@ var init_useLayer = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/outsidePress.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/outsidePress.js
 function hasPanBegun(start, point) {
   return Math.max(Math.abs(point.clientX - start.x), Math.abs(point.clientY - start.y)) >= UIKIT_PAN.hysteresis.value;
 }
@@ -32794,7 +32794,7 @@ function useOutsidePress() {
 }
 var import_react29, outsideDismissals;
 var init_outsidePress = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/outsidePress.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/outsidePress.js"() {
     "use client";
     import_react29 = __toESM(require_react19(), 1);
     init_gestures();
@@ -32807,7 +32807,7 @@ var init_outsidePress = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js
 function registerLayerSurface(element) {
   if (element == null) {
     return;
@@ -32823,13 +32823,13 @@ function isLayerSurface(element) {
 }
 var surfaces;
 var init_layerSurfacePress = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerSurfacePress.js"() {
     init_sharedRealm();
     surfaces = sharedWeakSet("layer/layer-surface-press/surfaces", 1);
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/safeUrl.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/safeUrl.js
 function normalizeUrl(url) {
   return url.replace(/[\x00-\x1f\x7f]/g, "").trim();
 }
@@ -32890,19 +32890,19 @@ function isSafeDestination(destination) {
   return true;
 }
 var init_safeUrl = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/safeUrl.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/safeUrl.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js
 var MENU_PRESS_MARKER;
 var init_menuPressMarker = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/menuPressMarker.js"() {
     MENU_PRESS_MARKER = "data-astryx-menu-press";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js
 function setPressHeld(surface, isHeld) {
   surface.toggleAttribute(PRESS_HELD, isHeld);
 }
@@ -32911,12 +32911,12 @@ function isPressHeld(surface) {
 }
 var PRESS_HELD;
 var init_pressHeld_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHeld.stylex.js"() {
     PRESS_HELD = "data-astryx-press-held";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/inputAge.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/inputAge.js
 function clockOf2(source) {
   const view2 = isNode(source) ? (isDocument(source) ? source : source.ownerDocument)?.defaultView : source?.view;
   return view2?.performance ?? (typeof performance === "undefined" ? null : performance);
@@ -32936,12 +32936,12 @@ function msSinceInput(time, source) {
   return clock == null || at == null ? 0 : Math.max(0, clock.now() - at);
 }
 var init_inputAge = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/inputAge.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/inputAge.js"() {
     init_nodeType();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/touchPresentation.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/touchPresentation.js
 function useCompactDefinition() {
   const points = useThemeDefinition()?.__adaptations?.widthBreakpoints;
   return (0, import_react30.useMemo)(() => points == null ? DEFAULT_COMPACT_DEFINITION : compactDefinition(points), [points]);
@@ -32957,7 +32957,7 @@ function useTouchPresentation(serverDefault = {}) {
 }
 var import_react30, COMPACT_QUERY, COMPACT_TOUCH_QUERY, IOS_TOUCH_STYLE_KEYS, IOS_PLATFORM_STYLE_KEY;
 var init_touchPresentation = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/touchPresentation.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/touchPresentation.js"() {
     "use client";
     import_react30 = __toESM(require_react19(), 1);
     init_useMediaQuery();
@@ -32971,7 +32971,7 @@ var init_touchPresentation = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js
 function pressBoxAt(target, surface) {
   if (!(target instanceof Element)) {
     return null;
@@ -32984,7 +32984,7 @@ function pressBoxesIn(surface) {
 }
 var PRESS_BOX, PRESSABLE2, pressBoxProps;
 var init_pressBox_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressBox.stylex.js"() {
     PRESS_BOX = "data-astryx-press-box";
     PRESSABLE2 = "[data-astryx-pressable]";
     pressBoxProps = {
@@ -32993,7 +32993,7 @@ var init_pressBox_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js
 function setPressDelegate(control, isDelegate) {
   control.toggleAttribute(PRESS_DELEGATE, isDelegate);
 }
@@ -33005,13 +33005,13 @@ function pressDelegateRow(surface) {
 }
 var PRESS_DELEGATE, PRESSABLE3;
 var init_pressDelegate_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressDelegate.stylex.js"() {
     PRESS_DELEGATE = "data-astryx-press-delegate";
     PRESSABLE3 = "[data-astryx-pressable]";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js
 function isApplePlatform() {
   if (typeof navigator === "undefined") {
     return false;
@@ -33027,21 +33027,21 @@ function isApplePlatform() {
   return /Mac|iPhone|iPad|iPod/.test(navigator.platform ?? "");
 }
 var init_isApplePlatform = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/isApplePlatform.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/primaryClick.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/primaryClick.js
 function isPrimaryClick(event) {
   return event.button === 0 && !(event.ctrlKey && isApplePlatform());
 }
 var init_primaryClick = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/primaryClick.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/primaryClick.js"() {
     init_isApplePlatform();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js
 function pressHoldsDragProps(holdsDrag) {
   return holdsDrag ? {
     [PRESS_HOLDS_DRAG]: ""
@@ -33052,12 +33052,12 @@ function holdsPressThroughDrag(element) {
 }
 var PRESS_HOLDS_DRAG;
 var init_pressHoldsDrag_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressHoldsDrag.stylex.js"() {
     PRESS_HOLDS_DRAG = "data-astryx-press-holds-drag";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js
 function pressGroupItemProps(pointerTypes) {
   return {
     [PRESS_GROUP_ITEM]: pointerTypes.join(" ")
@@ -33072,12 +33072,12 @@ function isTrackedByGroup(element, pointerType = null) {
 }
 var PRESS_GROUP_ITEM;
 var init_pressGroupItem_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/pressGroupItem.stylex.js"() {
     PRESS_GROUP_ITEM = "data-astryx-press-group-item";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/pressFeedback.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/pressFeedback.js
 function endContact(isStillLift) {
   const ended2 = contact;
   contact = null;
@@ -33552,7 +33552,7 @@ function installPressFeedback() {
 }
 var PRESSABLE_ATTRIBUTE, PRESSED_ATTRIBUTE, pressableProps, PRESS_GESTURE_MEMORY_MS, DISABLED, SPACE_ACTIVATED_INPUT_TYPES, MENU_PRESS_ROOT, finger, contact, boxHold, button, holders, lastScrollAt, lastScroller, lastTouchAt, lastTouchTarget, TIMER_MS, TIMER_EVENT, unsubscribers, stopTouchCancel, stopWatchingPointer, PASSIVE_CAPTURE, PASSIVE, keyHeld;
 var init_pressFeedback = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/pressFeedback.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/pressFeedback.js"() {
     init_menuPressMarker();
     init_pressGesture();
     init_coarsePointer();
@@ -33616,7 +33616,7 @@ var init_pressFeedback = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js
 function matchesInteractiveSelectors(element) {
   return element.matches(INTERACTIVE_SELECTORS) && !element.matches(NON_INTERACTIVE_SELECTORS);
 }
@@ -33846,7 +33846,7 @@ function useClickableContainerProxy({
 }
 var import_react31, PRESSABLE_CONTAINER_ATTRIBUTE, INTERACTIVE_SELECTORS, NON_INTERACTIVE_SELECTORS, NESTED_PRESS_PAINT;
 var init_useClickableContainer = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useClickableContainer.js"() {
     "use client";
     import_react31 = __toESM(require_react19(), 1);
     init_layerSurfacePress();
@@ -33862,7 +33862,7 @@ var init_useClickableContainer = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/pressDisabled.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/pressDisabled.js
 function isDisabledControl(element) {
   if (element.getAttribute("aria-disabled") === "true") {
     return true;
@@ -33874,11 +33874,11 @@ function isDisabledControl(element) {
   }
 }
 var init_pressDisabled = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/pressDisabled.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/pressDisabled.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js
 function isActionTrigger(element) {
   if (isDisabledControl(element)) {
     return false;
@@ -34052,7 +34052,7 @@ function useTouchTriggerInternal(options, onReleaseInLayer, isTextEntryTapIgnore
 }
 var import_react32, ACTION_ROLES;
 var init_useTouchTrigger = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/useTouchTrigger.js"() {
     "use client";
     import_react32 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -34067,7 +34067,7 @@ var init_useTouchTrigger = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js
 function handleOf(receipt) {
   return () => {
     const withdraw2 = receipt.withdraw;
@@ -34362,7 +34362,7 @@ function withdrawPendingAnnouncement(joined, politeness) {
 }
 var import_react33, CONTAINER_ATTR, VISUALLY_HIDDEN_CSS, CLEAR_DELAY_MS, channel, MODAL_REGION_ATTR, ModalAnnounceContext, pendingByRegion;
 var init_useAnnounce = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounce.js"() {
     "use client";
     import_react33 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -34403,13 +34403,13 @@ var init_useAnnounce = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js
 function useIsHydrating() {
   return (0, import_react34.useSyncExternalStore)(subscribe, getSnapshot, getServerSnapshot);
 }
 var import_react34, subscribe, getSnapshot, getServerSnapshot;
 var init_useIsHydrating = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useIsHydrating.js"() {
     "use client";
     import_react34 = __toESM(require_react19(), 1);
     subscribe = () => () => {
@@ -34419,7 +34419,7 @@ var init_useIsHydrating = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js
 function blockText(element, exclude) {
   return Array.from(element.childNodes).map((child) => {
     if (child.nodeType === Node.TEXT_NODE) {
@@ -34523,7 +34523,7 @@ function useAnnounceRenderedText(ref, isShown, occasion, {
 }
 var import_react35, LIVE_CONTAINER, HIDDEN, BLOCKS;
 var init_useAnnounceRenderedText = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useAnnounceRenderedText.js"() {
     "use client";
     import_react35 = __toESM(require_react19(), 1);
     init_useAnnounce();
@@ -34534,10 +34534,10 @@ var init_useAnnounceRenderedText = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js
 var ENTER_ORIGIN, ENTER_GAP, STEP, animationBase, layerAnimations;
 var init_layerAnimations_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerAnimations.stylex.js"() {
     init_reducedMotion_stylex2();
     init_reducedMotion_stylex2();
     init_tokens_stylex();
@@ -34593,7 +34593,7 @@ var init_layerAnimations_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js
 function useLayerDepth() {
   return (0, import_react36.use)(LayerDepthContext);
 }
@@ -34608,7 +34608,7 @@ function LayerDepthProvider({
 }
 var import_react36, import_jsx_runtime10, LayerDepthContext;
 var init_LayerDepthContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/LayerDepthContext.js"() {
     "use client";
     import_react36 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -34619,7 +34619,7 @@ var init_LayerDepthContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/layerStack.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/layerStack.js
 function seqFor(token) {
   const existing = stack2.seqByToken.get(token);
   if (existing !== void 0) {
@@ -34764,7 +34764,7 @@ function registerLayer(entry) {
 }
 var stack2;
 var init_layerStack = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/layerStack.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/layerStack.js"() {
     "use client";
     init_ime();
     init_sharedRealm();
@@ -34791,7 +34791,7 @@ var init_layerStack = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js
 function useLayerDismissal(options) {
   return useKeyedLayerDismissal(options, null);
 }
@@ -34841,7 +34841,7 @@ function useKeyedLayerDismissal(options, registrationKey) {
 }
 var import_react37;
 var init_useLayerDismissal = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/useLayerDismissal.js"() {
     "use client";
     import_react37 = __toESM(require_react19(), 1);
     init_LayerDepthContext();
@@ -34849,13 +34849,13 @@ var init_useLayerDismissal = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js
 function isTooltipDescription(element) {
   return element.hasAttribute("data-astryx-tooltip-description");
 }
 var tooltipDescriptionProps, MEMBER, IS_LAST_MEMBER, IS_LAST_RENDERED_MEMBER, GROUP_CHILD_FOLLOWED, groupEndStyles;
 var init_tooltipDescription_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/tooltipDescription.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     tooltipDescriptionProps = {
@@ -34916,7 +34916,7 @@ var init_tooltipDescription_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js
+// ../../../node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js
 function isTextField(element) {
   if (element.localName === "input") {
     return !NON_TEXT_INPUT_TYPES.has((element.getAttribute("type") ?? "text").toLowerCase());
@@ -35535,7 +35535,7 @@ function useTooltip(options = {}) {
 }
 var import_react38, import_react_dom3, import_jsx_runtime11, HOVER_BRIDGE_DELAY, styles6, readNoHost, createHostStore;
 var init_useTooltip = __esm({
-  "node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Tooltip/useTooltip.js"() {
     "use client";
     import_react38 = __toESM(require_react19(), 1);
     import_react_dom3 = __toESM(require_react_dom19(), 1);
@@ -35578,7 +35578,7 @@ var init_useTooltip = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/moduleLoader.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/moduleLoader.js
 function createModuleLoader(importModule, {
   onLoadFailure
 } = {}) {
@@ -35619,11 +35619,11 @@ function createModuleLoader(importModule, {
   };
 }
 var init_moduleLoader = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/moduleLoader.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/moduleLoader.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/accessibleName.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/accessibleName.js
 function visibleText(element) {
   const copy = element.cloneNode(true);
   for (const hidden of copy.querySelectorAll('[aria-hidden="true"], [hidden]')) {
@@ -35677,11 +35677,11 @@ function readAccessibleName(element) {
   return element.getAttribute("title")?.trim() || void 0;
 }
 var init_accessibleName = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/accessibleName.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/accessibleName.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js
+// ../../../node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js
 var Tooltip_exports = {};
 __export(Tooltip_exports, {
   Tooltip: () => Tooltip,
@@ -35879,7 +35879,7 @@ function UndescribedTooltipLayer({
 }
 var import_react39, import_jsx_runtime12, styles7;
 var init_Tooltip = __esm({
-  "node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Tooltip/Tooltip.js"() {
     "use client";
     import_react39 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
@@ -35907,7 +35907,7 @@ var init_Tooltip = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Text/cutText.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/cutText.js
 var cutText_exports = {};
 __export(cutText_exports, {
   UndescribedTooltip: () => UndescribedTooltip,
@@ -35957,7 +35957,7 @@ function cutTextFor(anchorRef, measureRef, target, yieldsToCallerTooltip) {
 }
 var FIELD_SELECTOR;
 var init_cutText = __esm({
-  "node_modules/@astryxdesign/core/dist/Text/cutText.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Text/cutText.js"() {
     "use client";
     init_Tooltip();
     init_tooltipDescription_stylex();
@@ -35965,7 +35965,7 @@ var init_cutText = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js
 function useCutTextOnKeyboardFocus({
   anchorRef,
   measureRef,
@@ -36032,7 +36032,7 @@ function useCutTextOnKeyboardFocus({
 }
 var import_react40, import_jsx_runtime13, cutTextModule;
 var init_cutTextOnKeyboardFocus = __esm({
-  "node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Text/cutTextOnKeyboardFocus.js"() {
     "use client";
     import_react40 = __toESM(require_react19(), 1);
     init_interactionModality();
@@ -36050,10 +36050,10 @@ var init_cutTextOnKeyboardFocus = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js
 var SpinnerOwnerContext;
 var init_SpinnerOwnerContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Spinner/SpinnerOwnerContext.js"() {
     "use client";
     init_sharedContext();
     SpinnerOwnerContext = createSharedContext("SpinnerOwnerContext", 1, false);
@@ -36061,10 +36061,10 @@ var init_SpinnerOwnerContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Text/text.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/text.stylex.js
 var colorStyles, weightStyles, defaultWeightByTypeStyles, sizeByTypeStyles, sizeStyles2, sizeByLevelStyles, displayStyles, truncationStyles, wordBreakStyles, textWrapStyles, capsizeStyles, decorationStyles, tabularNumbersStyle, justifyStyles, truncationTooltipStyles;
 var init_text_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Text/text.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Text/text.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     colorStyles = {
@@ -36381,7 +36381,7 @@ var init_text_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Text/useTruncation.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/useTruncation.js
 function hasAxisAlignedFrame(element) {
   let node = element;
   for (; node?.nodeType === 1; node = parentAcrossShadow(node)) {
@@ -36548,7 +36548,7 @@ function useTruncationMeasure(options) {
 }
 var import_react41;
 var init_useTruncation = __esm({
-  "node_modules/@astryxdesign/core/dist/Text/useTruncation.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Text/useTruncation.js"() {
     "use client";
     import_react41 = __toESM(require_react19(), 1);
     init_sharedResizeObserver();
@@ -36557,7 +36557,7 @@ var init_useTruncation = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js
 function useTruncationTooltipInterest(isEnabled, measure2, elementRef) {
   const [isWanted, setIsWanted] = (0, import_react42.useState)(false);
   const [tooltip, setTooltip] = (0, import_react42.useState)(() => tooltipModule.loaded()?.UndescribedTooltip ?? null);
@@ -36680,7 +36680,7 @@ function TruncationTooltip({
 }
 var import_react42, import_jsx_runtime14, tooltipModule, afterPaintModule, loadAfterNextPaint;
 var init_TruncationTooltip = __esm({
-  "node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Text/TruncationTooltip.js"() {
     "use client";
     import_react42 = __toESM(require_react19(), 1);
     init_moduleLoader();
@@ -36702,10 +36702,10 @@ var init_TruncationTooltip = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Text/textClampContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/textClampContext.js
 var TextClampContext, TextMeasureOnInterestContext;
 var init_textClampContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Text/textClampContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Text/textClampContext.js"() {
     "use client";
     init_layerScopedContext();
     TextClampContext = createLayerScopedContext("TextClampContext", 1, false);
@@ -36713,7 +36713,7 @@ var init_textClampContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Text/Text.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/Text.js
 function resolveStyleType(type) {
   if (type in sizeByTypeStyles) {
     return type;
@@ -36823,7 +36823,7 @@ function Text({
 }
 var import_react43, import_jsx_runtime15, defaultColorByType;
 var init_Text = __esm({
-  "node_modules/@astryxdesign/core/dist/Text/Text.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Text/Text.js"() {
     "use client";
     import_react43 = __toESM(require_react19(), 1);
     init_stylex();
@@ -36851,10 +36851,10 @@ var init_Text = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js
 var english3, Spinner_generated_default;
 var init_Spinner_generated = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Spinner/Spinner.generated.js"() {
     english3 = {
       "@astryx.spinner.loading": "Loading"
     };
@@ -36862,7 +36862,7 @@ var init_Spinner_generated = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js
+// ../../../node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js
 function pinRotorsToTimelineOrigin() {
   rotors.flushScheduled = false;
   const animations = [];
@@ -36892,7 +36892,7 @@ function syncRotationPhase(rotor) {
 }
 var spinnerRotorStyles, rotors;
 var init_spinnerRotor = __esm({
-  "node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Spinner/spinnerRotor.js"() {
     "use client";
     init_tokens_stylex();
     init_tokens_stylex();
@@ -36914,7 +36914,7 @@ var init_spinnerRotor = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js
 function getThemeIndicators(source) {
   if (source == null) {
     return null;
@@ -36923,24 +36923,24 @@ function getThemeIndicators(source) {
   return theme?.indicators ?? null;
 }
 var init_themeIndicators = __esm({
-  "node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Indicator/themeIndicators.js"() {
     init_themeRegistry();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js
 function useThemeIndicator(name2) {
   return getThemeIndicators(useThemeName())?.[name2];
 }
 var init_useThemeIndicator = __esm({
-  "node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Indicator/useThemeIndicator.js"() {
     "use client";
     init_useTheme();
     init_themeIndicators();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Spinner/Spinner.js
+// ../../../node_modules/@astryxdesign/core/dist/Spinner/Spinner.js
 function registerSpinnerVars() {
   if (typeof CSS === "undefined" || typeof CSS.registerProperty !== "function") {
     return;
@@ -37095,7 +37095,7 @@ function Spinner({
 }
 var import_react44, import_jsx_runtime16, ARC_FRACTION, SIZES, TRACK_OPACITY, RESOLVED_DIAMETER, RESOLVED_STROKE, RESOLVED_GEOMETRY_VARS, BOX_SIZE, styles8, sizeStyles3, shadeStyles, trackOpacityStyles;
 var init_Spinner = __esm({
-  "node_modules/@astryxdesign/core/dist/Spinner/Spinner.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Spinner/Spinner.js"() {
     "use client";
     import_react44 = __toESM(require_react19(), 1);
     init_SpinnerOwnerContext();
@@ -37259,10 +37259,10 @@ var init_Spinner = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js
+// ../../../node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js
 var import_jsx_runtime17, svgProps, solidSvgProps, defaultIcons;
 var init_defaultIcons = __esm({
-  "node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Icon/defaultIcons.js"() {
     import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
     svgProps = {
       xmlns: "http://www.w3.org/2000/svg",
@@ -37576,7 +37576,7 @@ var init_defaultIcons = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js
+// ../../../node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js
 function getTheme(source) {
   return typeof source === "string" ? getRegisteredTheme(source) : source ?? null;
 }
@@ -37632,7 +37632,7 @@ function resolveIcon(name2, source, request) {
 }
 var registry;
 var init_globalIconRegistry = __esm({
-  "node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Icon/globalIconRegistry.js"() {
     init_defaultIcons();
     init_themeRegistry();
     init_sharedForReact();
@@ -37642,14 +37642,14 @@ var init_globalIconRegistry = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js
 function useIconSize(size) {
   const contextualSize = (0, import_react45.use)(IconDefaultSizeContext);
   return size ?? contextualSize ?? "md";
 }
 var import_react45, IconDefaultSizeContext, IconDefaultSizeProvider;
 var init_IconDefaultSizeContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Icon/IconDefaultSizeContext.js"() {
     "use client";
     import_react45 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -37659,7 +37659,7 @@ var init_IconDefaultSizeContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js
 function useDevWarning(component, message3, condition = true) {
   useWarning(component, message3, condition, false);
 }
@@ -37673,17 +37673,17 @@ function useWarning(component, message3, condition, isPerMessage) {
 }
 var import_react46;
 var init_useDevWarning = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useDevWarning.js"() {
     "use client";
     import_react46 = __toESM(require_react19(), 1);
     init_devWarning();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js
 var iconSizeStyles, iconBoxSizeStyles;
 var init_IconSize_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Icon/IconSize.stylex.js"() {
     iconSizeStyles = {
       xsm: {
         kzqmXN: "x13u0t82",
@@ -37735,7 +37735,7 @@ var init_IconSize_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Icon/Icon.js
+// ../../../node_modules/@astryxdesign/core/dist/Icon/Icon.js
 function getIconA11yProps(label) {
   return label != null && label !== "" ? {
     role: "img",
@@ -37862,7 +37862,7 @@ function renderIconSlot(icon, props2) {
 }
 var import_react47, import_jsx_runtime18, styles9, registrySizeStyles, colorStyles2, objectComponentTypes;
 var init_Icon = __esm({
-  "node_modules/@astryxdesign/core/dist/Icon/Icon.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Icon/Icon.js"() {
     "use client";
     import_react47 = __toESM(require_react19(), 1);
     init_stylex();
@@ -38003,7 +38003,7 @@ var init_Icon = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js
+// ../../../node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js
 function VisuallyHidden({
   children,
   as: element = "span",
@@ -38031,16 +38031,16 @@ function VisuallyHidden({
 }
 var import_react48;
 var init_VisuallyHidden = __esm({
-  "node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/VisuallyHidden/VisuallyHidden.js"() {
     import_react48 = __toESM(require_react19(), 1);
     VisuallyHidden.displayName = "VisuallyHidden";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js
 var EDGE_COMP_ATTR, _temp5, edgeCompSlot;
 var init_edgeCompensation_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layout/edgeCompensation.stylex.js"() {
     EDGE_COMP_ATTR = "data-astryx-edge-comp";
     _temp5 = {
       keTefX: "x1kftj4p",
@@ -38056,14 +38056,14 @@ var init_edgeCompensation_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js
+// ../../../node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js
 function useSize(sizeProp, defaultSize = "md") {
   const inherited = (0, import_react49.use)(SizeContext);
   return sizeProp ?? inherited ?? defaultSize;
 }
 var import_react49, SizeContext, SizeProvider;
 var init_SizeContext = __esm({
-  "node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/SizeContext/SizeContext.js"() {
     "use client";
     import_react49 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -38073,13 +38073,13 @@ var init_SizeContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js
+// ../../../node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js
 function useButtonGroup() {
   return (0, import_react50.use)(ButtonGroupContext);
 }
 var import_react50, ButtonGroupContext;
 var init_ButtonGroupContext = __esm({
-  "node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/ButtonGroup/ButtonGroupContext.js"() {
     "use client";
     import_react50 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -38088,10 +38088,10 @@ var init_ButtonGroupContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js
 var GROUP_PRESS_POINTERS, PressGroupContext, PressGroupBandContext;
 var init_pressGroupContext = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/pressGroupContext.js"() {
     "use client";
     init_layerScopedContext();
     init_pressGroupItem_stylex();
@@ -38103,13 +38103,13 @@ var init_pressGroupContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js
+// ../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js
 function useInputGroup() {
   return (0, import_react51.use)(InputGroupContext);
 }
 var import_react51, InputGroupContext;
 var init_InputGroupContext = __esm({
-  "node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupContext.js"() {
     "use client";
     import_react51 = __toESM(require_react19(), 1);
     init_layerScopedContext();
@@ -38118,10 +38118,10 @@ var init_InputGroupContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js
+// ../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js
 var InputGroupInternalContext;
 var init_InputGroupInternalContext = __esm({
-  "node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/InputGroup/InputGroupInternalContext.js"() {
     "use client";
     init_layerScopedContext();
     InputGroupInternalContext = createLayerScopedContext("InputGroupInternalContext", 1, {
@@ -38131,10 +38131,10 @@ var init_InputGroupInternalContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js
+// ../../../node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js
 var inputGroupItemProps, MEMBER2, DIRECT_INPUT_GROUP_ADDON, DIRECT_INPUT_GROUP_ADDON_FOCUS_VISIBLE, DIRECT_INPUT_GROUP_ADDON_NOT_FIRST, baseGroupStyles, groupStyles;
 var init_groupStyles = __esm({
-  "node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/InputGroup/groupStyles.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_tooltipDescription_stylex();
@@ -38172,7 +38172,7 @@ var init_groupStyles = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/hitArea.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/hitArea.js
 function gaps(a, b) {
   return {
     x: Math.max(b.left - a.right, a.left - b.right),
@@ -39002,7 +39002,7 @@ function watchHitArea(element, onInsets, {
 }
 var MIN_TOUCH_TARGET, NO_HIT_INSETS, HIT_INSET_PROPERTIES, INTERACTIVE_SELECTOR, FIELD_FRAME_SELECTOR, TOUCH_QUERY2, FRAME_BUDGET_MS, CONTENT_SETTLE_MS, SCROLL_STILL_MS2, PASSIVE_CAPTURE2, CANDIDATE_MUTATIONS, watched, pending, observedSizes, scopeTimers, frame, view, pressDocument, pointer, visibility, resize, isCoarse, interactive, interactiveDocument, stopInteractiveWatch, scrollGate, UNSCALED, HIT_AREA_TOLERANCE, BOX_MOTION;
 var init_hitArea = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/hitArea.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/hitArea.js"() {
     "use client";
     init_naming();
     init_inputStream();
@@ -39070,7 +39070,7 @@ var init_hitArea = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/touchHitArea.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/touchHitArea.js
 function watchAtRest(element, minSize, {
   growth,
   checkAtPress,
@@ -39164,7 +39164,7 @@ function useTouchHitArea(enabled, options = NO_OPTIONS) {
 }
 var import_react52, NO_OPTIONS, heldWatches;
 var init_touchHitArea = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/touchHitArea.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/touchHitArea.js"() {
     "use client";
     import_react52 = __toESM(require_react19(), 1);
     init_hitArea();
@@ -39173,10 +39173,10 @@ var init_touchHitArea = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js
+// ../../../node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js
 var BUTTON_HIT_AREA, ButtonHitAreaContext;
 var init_buttonHitArea = __esm({
-  "node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Button/buttonHitArea.js"() {
     "use client";
     init_sharedContext();
     BUTTON_HIT_AREA = {
@@ -39187,10 +39187,10 @@ var init_buttonHitArea = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js
 var TOP, RIGHT, BOTTOM, LEFT, BORDER_TOP, BORDER_RIGHT, BORDER_BOTTOM, BORDER_LEFT, BAND, touchHitAreaStyles;
 var init_touchHitArea_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/internal/touchHitArea.stylex.js"() {
     TOP = "var(--astryx-hit-inset-top, 0px)";
     RIGHT = "var(--astryx-hit-inset-right, 0px)";
     BOTTOM = "var(--astryx-hit-inset-bottom, 0px)";
@@ -39237,10 +39237,10 @@ var init_touchHitArea_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Link/LinkContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/LinkContext.js
 var LinkContext;
 var init_LinkContext = __esm({
-  "node_modules/@astryxdesign/core/dist/Link/LinkContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Link/LinkContext.js"() {
     "use client";
     init_sharedContext();
     LinkContext = createSharedContext("LinkContext", 1, null);
@@ -39248,7 +39248,7 @@ var init_LinkContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js
 function createSafeLink(Component2) {
   function SafeLink({
     href,
@@ -39286,7 +39286,7 @@ function useLinkComponent(as) {
 }
 var import_react53;
 var init_useLinkComponent = __esm({
-  "node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Link/useLinkComponent.js"() {
     "use client";
     import_react53 = __toESM(require_react19(), 1);
     init_LinkContext();
@@ -39294,7 +39294,7 @@ var init_useLinkComponent = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js
 function disabledInteractionProps(onKeyDown2) {
   return {
     onClick: (event) => {
@@ -39317,20 +39317,20 @@ function withholdCallerHandlers(props2, isDisabled2) {
   return Object.fromEntries(Object.entries(props2).filter(([key]) => !/^on[A-Z]/.test(key) || /^on(Focus|Blur)/.test(key)));
 }
 var init_disabledInteraction = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/disabledInteraction.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js
 function isInMeasureCopy(element) {
   return element.closest("[data-astryx-measure-copy]") != null;
 }
 var init_measureCopy_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/measureCopy.stylex.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js
 function isNativeTarget(value) {
   return isHTMLElement(value) && typeof value.getRootNode === "function" && typeof value.focus === "function";
 }
@@ -39406,7 +39406,7 @@ function useFocusAcrossSwap(ref, {
 }
 var import_react54, FOCUSABLE_CONTROL;
 var init_useFocusAcrossSwap = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/useFocusAcrossSwap.js"() {
     "use client";
     import_react54 = __toESM(require_react19(), 1);
     init_focusReturn();
@@ -39417,10 +39417,10 @@ var init_useFocusAcrossSwap = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js
 var indicatorScope;
 var init_indicator_markers_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Indicator/indicator.markers.stylex.js"() {
     indicatorScope = {
       x1odsvnm: "x1odsvnm",
       $$css: true
@@ -39428,10 +39428,10 @@ var init_indicator_markers_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js
 var PRESSED_ON, PRESSED_FADING, ACTIVE_UNPAINTED, PRESS_ALPHA2, hoverImage2, mousePressed2, pressedImage2, CELL_RELEASE, CELL_RELEASE_REDUCED, RELEASE_EASE2, DIVIDER_WIDTH, PAST_DIVIDER, TRAVELLING_SURFACE_LAYER, TINT_ABOVE_PRESSED, TINT_ABOVE_HOVER, TINT_ABOVE_PRESS_PAINT, rowPressLayerStyles, controlPressLayerStyles, indicatorPressPaintStyles;
 var init_press_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/privateAttributes/press.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_reducedMotion_stylex2();
@@ -39527,24 +39527,24 @@ var init_press_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js
 function usePressFeedback() {
   (0, import_react55.useEffect)(() => installPressFeedback(), []);
   return pressableProps;
 }
 var import_react55;
 var init_usePressFeedback = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/usePressFeedback.js"() {
     "use client";
     import_react55 = __toESM(require_react19(), 1);
     init_pressFeedback();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js
 var english4, Button_generated_default;
 var init_Button_generated = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Button/Button.generated.js"() {
     english4 = {
       "@astryx.button.loading": "Loading"
     };
@@ -39552,7 +39552,7 @@ var init_Button_generated = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js
 function hasStrongRightToLeft(text2) {
   for (const character of text2) {
     if (STRONG_RTL.test(character)) {
@@ -39563,14 +39563,14 @@ function hasStrongRightToLeft(text2) {
 }
 var STRONG_RTL, STRONG_LTR, COMBINING_MARK;
 var init_firstStrongDirection = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/firstStrongDirection.js"() {
     STRONG_RTL = new RegExp(String.raw`[\p{Script=Adlam}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Mandaic}\p{Script=Nko}\p{Script=Samaritan}\p{Script=Syriac}\p{Script=Thaana}\u061B\u061C\u061F\u0640\u200F\u{10800}-\u{10FFF}\u{1E800}-\u{1EFFF}]`, "u");
     STRONG_LTR = new RegExp(String.raw`[\p{Letter}\p{Nl}\p{Nd}\u200E]`, "u");
     COMBINING_MARK = new RegExp(String.raw`\p{Mark}`, "u");
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/textDirection.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/textDirection.js
 function textDirectionProps(content) {
   if (typeof content !== "string" && typeof content !== "number") {
     return {};
@@ -39614,7 +39614,7 @@ function withTextDirection(content) {
 }
 var import_react56, LETTER, truncatedTextStyles;
 var init_textDirection = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/textDirection.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/textDirection.js"() {
     import_react56 = __toESM(require_react19(), 1);
     init_firstStrongDirection();
     LETTER = new RegExp(String.raw`\p{Letter}`, "u");
@@ -39627,7 +39627,7 @@ var init_textDirection = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Button/Button.js
+// ../../../node_modules/@astryxdesign/core/dist/Button/Button.js
 function addsNoName(node) {
   if (!isRenderable(node)) {
     return true;
@@ -39925,7 +39925,7 @@ function Button({
 }
 var import_react57, import_jsx_runtime19, MENU_POPUPS, styles10, dynamicStyles4, sizeStyles4, iconOnlySizeStyles, elevationStyles, variants, ButtonTooltipInNameContext, iconSizeByButtonSize, SPINNER_DELAY, loadingStyles, groupStyles2, forcedColorsEdge, forcedColorsEdgeColor, getButtonFocusTarget;
 var init_Button = __esm({
-  "node_modules/@astryxdesign/core/dist/Button/Button.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Button/Button.js"() {
     "use client";
     import_react57 = __toESM(require_react19(), 1);
     init_stylex();
@@ -40248,13 +40248,13 @@ var init_Button = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js
 function useAppShellMobile() {
   return (0, import_react58.use)(AppShellMobileContext);
 }
 var import_react58, MAX_CLOSE_DELAY_MS, defaultValue, AppShellMobileContext;
 var init_AppShellMobileContext = __esm({
-  "node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/AppShell/AppShellMobileContext.js"() {
     "use client";
     import_react58 = __toESM(require_react19(), 1);
     init_sharedContext();
@@ -40276,7 +40276,7 @@ var init_AppShellMobileContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/presentationHold.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/presentationHold.js
 function createPresentationHold() {
   let held3 = null;
   return {
@@ -40313,13 +40313,13 @@ function usePresentationHold({
 }
 var import_react59;
 var init_presentationHold = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/presentationHold.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/presentationHold.js"() {
     "use client";
     import_react59 = __toESM(require_react19(), 1);
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Heading/Heading.js
+// ../../../node_modules/@astryxdesign/core/dist/Heading/Heading.js
 function isBuiltinHeadingType(type) {
   return type === "display-1" || type === "display-2" || type === "display-3";
 }
@@ -40420,7 +40420,7 @@ function Heading({
 }
 var import_react60, import_jsx_runtime20, levelToTag, FALLBACK_LEVEL;
 var init_Heading = __esm({
-  "node_modules/@astryxdesign/core/dist/Heading/Heading.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Heading/Heading.js"() {
     "use client";
     import_react60 = __toESM(require_react19(), 1);
     init_stylex();
@@ -40447,7 +40447,7 @@ var init_Heading = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js
 function notify(change) {
   for (const listener of modalState.listeners) {
     listener(change);
@@ -40552,7 +40552,7 @@ function useOutletSupply(ref, isActive2, isLatest, group, hostKey) {
 }
 var import_react61, modalState;
 var init_modalOutlet = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/modalOutlet.js"() {
     "use client";
     import_react61 = __toESM(require_react19(), 1);
     init_sharedRealm();
@@ -40568,7 +40568,7 @@ var init_modalOutlet = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/inputHold.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/inputHold.js
 function isMouseLast(doc) {
   const view2 = doc?.defaultView;
   return view2 != null && getLastPointerType(view2) === "mouse";
@@ -41631,7 +41631,7 @@ function restoreInert(content) {
 }
 var curveEnds2, held, heldDocuments, pressHolds, liveShields, outsideScopes, SWALLOWED, swallow, MOUSE_OPENING_HALF_SIDE_PX, presentationEntrances, KEPT_INSIDE_KEYS, HELD_POINTERS, CLICK_WINDOW_MS, STRAY_PRESS_MS, LATE_PRESS_MS, LATE_RELEASE_FRAMES, DEFAULT_FRAME_MS, POINTER_EVENTS, TOUCH_EVENTS, PRESS_EVENTS;
 var init_inputHold = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/inputHold.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/inputHold.js"() {
     "use client";
     init_flatTree();
     init_inputStream();
@@ -41677,7 +41677,7 @@ var init_inputHold = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js
 function holdEntranceInput(layer, {
   isModal = true,
   entrance: animated = layer,
@@ -41714,14 +41714,14 @@ function isEntrance(animation, timeline) {
   return typeof end === "number" && Number.isFinite(end);
 }
 var init_holdEntranceInput = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/holdEntranceInput.js"() {
     "use client";
     init_coarsePointer();
     init_inputHold();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js
 function isExposed(dialog) {
   return isOpenModal(dialog) && !dialog.inert && dialog.getAttribute("aria-hidden") !== "true";
 }
@@ -41990,7 +41990,7 @@ function announceFromScope(scope, message3, politeness) {
 }
 var presented2, held2, deferredByScope;
 var init_modalAnnounce = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/modalAnnounce.js"() {
     "use client";
     init_useAnnounce();
     init_sharedRealm();
@@ -42004,7 +42004,7 @@ var init_modalAnnounce = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js
 function ModalAnnounceProvider({
   dialogRef,
   isOpen,
@@ -42078,7 +42078,7 @@ function ModalAnnounceProvider({
 }
 var import_react62, import_jsx_runtime21;
 var init_ModalAnnounceProvider = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/ModalAnnounceProvider.js"() {
     "use client";
     import_react62 = __toESM(require_react19(), 1);
     init_modalAnnounce();
@@ -42089,7 +42089,7 @@ var init_ModalAnnounceProvider = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js
 function isRtlElement(el) {
   if (!el || typeof window === "undefined") {
     return false;
@@ -42097,12 +42097,12 @@ function isRtlElement(el) {
   return window.getComputedStyle(el).direction === "rtl";
 }
 var init_isRtlElement = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/isRtlElement.js"() {
     "use client";
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js
 function overflowTarget(doc) {
   const root = doc.documentElement;
   const {
@@ -42219,7 +42219,7 @@ function reportScrollLock(delta) {
 }
 var PROPERTIES2, SAVED, state2;
 var init_rootScrollStyles = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/rootScrollStyles.js"() {
     "use client";
     init_sharedRealm();
     PROPERTIES2 = ["overflow", "overscrollBehaviorY", "scrollbarGutter"];
@@ -42245,16 +42245,16 @@ var init_rootScrollStyles = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js
 var gestureHosts;
 var init_hostRegistry = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/hostRegistry.js"() {
     init_sharedRealm();
     gestureHosts = realmValue(sharedKey("gestures/host", 1), () => /* @__PURE__ */ new WeakMap());
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/pageHold.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/pageHold.js
 function fingersOf(event) {
   return event.touches == null ? [] : Array.from(event.touches);
 }
@@ -42388,7 +42388,7 @@ function holdPageScroll(doc, decide) {
 }
 var PAGE_HOLD_SLOP, holdsByDocument;
 var init_pageHold = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/pageHold.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/pageHold.js"() {
     init_inputStream();
     init_coarsePointer();
     init_hostRegistry();
@@ -42398,7 +42398,7 @@ var init_pageHold = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js
 function buildChain(target, readsTouchAction) {
   const doc = target.ownerDocument;
   const view2 = doc.defaultView;
@@ -42548,7 +42548,7 @@ function createNativeScrollProbe(target, {
 }
 var EDGE_TOLERANCE;
 var init_nativeScroll = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/nativeScroll.js"() {
     init_isRtlElement();
     init_flatTree();
     init_scrollView();
@@ -42557,7 +42557,7 @@ var init_nativeScroll = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js
 function takesPan(element, style, isVertical, dx, dy) {
   const x = isVertical ? 0 : dx;
   const y = isVertical ? dy : 0;
@@ -42614,14 +42614,14 @@ function isPanAbsorbedBeforePage(target, dx, dy) {
   return false;
 }
 var init_scrollLockTouchGuard = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollLockTouchGuard.js"() {
     "use client";
     init_nativeScroll();
     init_flatTree();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js
 function supportsScrollbarGutter() {
   return typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("scrollbar-gutter", "stable");
 }
@@ -42676,7 +42676,7 @@ function holdScrollbarGutter(element) {
 }
 var NOOP;
 var init_scrollbarGutter = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollbarGutter.js"() {
     init_rootScrollStyles();
     NOOP = {
       settle() {
@@ -42687,7 +42687,7 @@ var init_scrollbarGutter = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js
 function useScrollLock(isLocked) {
   (0, import_react63.useEffect)(() => {
     if (!isLocked) {
@@ -42730,7 +42730,7 @@ function useScrollLock(isLocked) {
 }
 var import_react63, lock;
 var init_useScrollLock = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useScrollLock.js"() {
     "use client";
     import_react63 = __toESM(require_react19(), 1);
     init_rootScrollStyles();
@@ -42745,7 +42745,7 @@ var init_useScrollLock = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js
 function useFocusTrapEscapeCompatibilitySignal(isActive2) {
   (0, import_react64.useEffect)(() => {
     if (!isActive2) {
@@ -43047,7 +43047,7 @@ function useFocusTrapInternal(options) {
 }
 var import_react64, escapeTraps, activeRegionContainers;
 var init_useFocusTrap = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useFocusTrap.js"() {
     "use client";
     import_react64 = __toESM(require_react19(), 1);
     init_focusReturn();
@@ -43063,10 +43063,10 @@ var init_useFocusTrap = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js
 var english6, MobileNav_generated_default;
 var init_MobileNav_generated = __esm({
-  "node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNav.generated.js"() {
     english6 = {
       "@astryx.mobileNav.closeNavigation": "Close navigation",
       "@astryx.mobileNav.navigation": "Navigation"
@@ -43075,7 +43075,7 @@ var init_MobileNav_generated = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js
+// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js
 var MobileNav_exports = {};
 __export(MobileNav_exports, {
   MAX_CLOSE_DELAY_MS: () => MAX_CLOSE_DELAY_MS,
@@ -43315,7 +43315,7 @@ function MobileNav({
 }
 var import_react65, import_jsx_runtime22, styles11, _temp6, dynamicStyles5, MAX_EXIT_MS, CLOSE_WITHIN_HOLD;
 var init_MobileNav = __esm({
-  "node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNav.js"() {
     "use client";
     init_presentationHold();
     import_react65 = __toESM(require_react19(), 1);
@@ -43452,7 +43452,7 @@ var init_MobileNav = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js
 function registerScrollOwner(element, state4) {
   owners.set(element, state4);
 }
@@ -43464,13 +43464,13 @@ function getRegisteredScrollOwnerState(element) {
 }
 var owners;
 var init_scrollOwnerRegistry = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js"() {
     init_sharedRealm();
     owners = sharedWeakMap("hooks/scroll-owner-registry/owners", 1);
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js
 function isSequential(element) {
   if (element.tabIndex < 0 || element.matches(":disabled") || element.closest("[inert], [hidden]") != null || element.getClientRects().length === 0) {
     return false;
@@ -43592,14 +43592,14 @@ function attachScrollKeyboardDelegation(viewport, content) {
 }
 var PASSIVE_ROLES;
 var init_scrollKeyboardDelegation = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollKeyboardDelegation.js"() {
     init_focusableSelector();
     init_scrollOwnerRegistry();
     PASSIVE_ROLES = /* @__PURE__ */ new Set(["article", "banner", "complementary", "contentinfo", "definition", "directory", "document", "figure", "form", "generic", "group", "heading", "list", "listitem", "main", "navigation", "none", "note", "paragraph", "presentation", "region", "section", "status", "table", "term"]);
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useAttachment.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useAttachment.js
 function useAttachment(target, attach2, key) {
   useAttachedNodes([target], ([node]) => attach2(node), key);
 }
@@ -43625,14 +43625,14 @@ function useAttachedNodes(targets2, attach2, key) {
 }
 var import_react84;
 var init_useAttachment = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useAttachment.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useAttachment.js"() {
     "use client";
     import_react84 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layout/container.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/container.stylex.js
 function container({
   padding = "spacing4",
   paddingOuterX,
@@ -43655,7 +43655,7 @@ function container({
 }
 var baseStyles2, SP4, SP6, cardShorthand, cardInline, cardInlineStart, cardInlineEnd, cardBlockStart, cardBlockEnd, sectionThemeShorthand, sectionShorthand, sectionInline, sectionInlineStart, sectionInlineEnd, sectionBlockStart, sectionBlockEnd, dialogShorthand, dialogInline, dialogInlineStart, dialogInlineEnd, dialogBlockStart, dialogBlockEnd, bottomSheetShorthand, bottomSheetInline, bottomSheetInlineStart, bottomSheetInlineEnd, bottomSheetBlockStart, bottomSheetBlockEnd, bottomSheetBlockStartClear, drawerShorthand, drawerInline, drawerInlineStart, drawerInlineEnd, drawerBlockStart, drawerBlockEnd, cardDefaultPaddingStyles, sectionDefaultPaddingStyles, dialogDefaultPaddingStyles, bottomSheetDefaultPaddingStyles, drawerDefaultPaddingStyles, themeDefaultStyles, containerPaddingInlineStartStyles, containerPaddingInlineEndStyles, containerPaddingBlockStartStyles, containerPaddingBlockEndStyles, paddingOuterXStyles, paddingOuterYStyles, paddingInnerXStyles, paddingInnerYStyles, maxHeightStyles;
 var init_container_stylex = __esm({
-  "node_modules/@astryxdesign/core/dist/Layout/container.stylex.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layout/container.stylex.js"() {
     init_tokens_stylex();
     init_tokens_stylex();
     init_containerBlockBleed_stylex();
@@ -44389,7 +44389,7 @@ var init_container_stylex = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Section/Section.js
+// ../../../node_modules/@astryxdesign/core/dist/Section/Section.js
 function Section({
   variant = "section",
   width,
@@ -44472,7 +44472,7 @@ function Section({
 }
 var import_jsx_runtime33, variantStyles, nestedStyles, minHeightFillStyles, dividerStyles, dynamicStyles7;
 var init_Section = __esm({
-  "node_modules/@astryxdesign/core/dist/Section/Section.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Section/Section.js"() {
     init_stylex();
     init_tokens_stylex();
     init_tokens_stylex();
@@ -44568,7 +44568,7 @@ var init_Section = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/selectionLock.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/selectionLock.js
 function locksSelectionFor(pointerType) {
   return pointerType !== "mouse";
 }
@@ -44948,7 +44948,7 @@ function styleOf(element) {
 }
 var SELECTION_LOCK, TEXT_ENTRY_TYPES, locks;
 var init_selectionLock = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/selectionLock.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/selectionLock.js"() {
     init_flatTree();
     init_inputStream();
     init_caretAt();
@@ -44961,10 +44961,10 @@ var init_selectionLock = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/types.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/types.js
 var DEFAULT_ENVIRONMENT;
 var init_types = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/types.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/types.js"() {
     init_nodeType();
     DEFAULT_ENVIRONMENT = {
       viewportSize() {
@@ -45006,7 +45006,7 @@ var init_types = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js
 function isTransitionAllowed(from, to) {
   return ALLOWED[from].includes(to);
 }
@@ -45018,7 +45018,7 @@ function isActive(state4) {
 }
 var ACTION_STATES, ALLOWED, ALL_NATIVE_TOUCH, MANIPULATION, nextRecognizerId, GestureRecognizer;
 var init_GestureRecognizer = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/GestureRecognizer.js"() {
     init_types();
     ACTION_STATES = /* @__PURE__ */ new Set(["began", "changed", "ended", "cancelled"]);
     ALLOWED = {
@@ -45460,16 +45460,16 @@ var init_GestureRecognizer = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js
 function internals2(recognizer) {
   return recognizer;
 }
 var init_recognizerInternals = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/recognizerInternals.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/GestureArena.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/GestureArena.js
 function isFingerOrPen(pointerType) {
   return pointerType === "touch" || pointerType === "pen";
 }
@@ -45510,7 +45510,7 @@ function sharesTouches(a, b) {
 }
 var LATE_TIMER_MS, LATE_INPUT_MS, LATE_INPUT_WAIT_MS, browserClock, GestureArena;
 var init_GestureArena = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/GestureArena.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/GestureArena.js"() {
     init_GestureRecognizer();
     init_types();
     init_recognizerInternals();
@@ -46442,13 +46442,13 @@ var init_GestureArena = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js
 function isBunched(intervalMs) {
   return intervalMs <= BUNCHED_MS;
 }
 var MOMENTUM_GAP_MS, BUNCHED_MS, LIFT_RUN, LIFT_DECAY, FIT_PX, FIT_SHARE, MAX_STEPS, LATE_FIT_SHARE, RISE_PX, FRAME_MS, SLOWEST_FRAME_MS, FIRST_PACES, WheelSegmenter;
 var init_wheelSegmenter = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/wheelSegmenter.js"() {
     MOMENTUM_GAP_MS = 50;
     BUNCHED_MS = 1.5;
     LIFT_RUN = 4;
@@ -46678,7 +46678,7 @@ var init_wheelSegmenter = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/touchAction.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/touchAction.js
 function combinedNativeBehavior(recognizers) {
   let panX = true;
   let panY = true;
@@ -46774,13 +46774,13 @@ function intersectTouchAction(derived, caller) {
 }
 var ALL_PANS;
 var init_touchAction = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/touchAction.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/touchAction.js"() {
     init_recognizerInternals();
     ALL_PANS = ["pan-left", "pan-right", "pan-up", "pan-down", "pinch-zoom"];
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js
 function sheetOf(root) {
   let entry = sheets.get(root);
   if (entry == null) {
@@ -46864,7 +46864,7 @@ function unmarkTouchAction(element) {
 }
 var TOUCH_ACTION_ATTRIBUTE, RULE_LAYER, sheets, markedRoots;
 var init_touchActionRule = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/touchActionRule.js"() {
     TOUCH_ACTION_ATTRIBUTE = "data-astryx-touch-action";
     RULE_LAYER = "reset";
     sheets = /* @__PURE__ */ new WeakMap();
@@ -46872,7 +46872,7 @@ var init_touchActionRule = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/GestureHost.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/GestureHost.js
 function isCssWideKeyword(value) {
   return CSS_WIDE_KEYWORDS.has(value.trim().toLowerCase());
 }
@@ -47033,7 +47033,7 @@ function getGestureHost(doc) {
 }
 var STYLE_PROPERTIES, CSS_WIDE_KEYWORDS, PASSIVE_CAPTURE3, CLAIMED_LIFT_MS, CLAIMED_LIFT_LIMIT, WHEEL_END_MS, WHEEL_FOLLOW_END_V_MS, WHEEL_FOLLOW_END_MS, WHEEL_LINE_PX, WHEEL_PINCH_SPAN, GestureHost;
 var init_GestureHost = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/GestureHost.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/GestureHost.js"() {
     init_isRtlElement();
     init_presentation();
     init_gestures();
@@ -50029,7 +50029,7 @@ var init_GestureHost = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/geometry.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/geometry.js
 function centroid(touches, excluding) {
   let x = 0;
   let y = 0;
@@ -50057,22 +50057,22 @@ function travel(touch) {
   return Math.hypot(touch.x - touch.startX, touch.y - touch.startY);
 }
 var init_geometry = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/geometry.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/geometry.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/tapWobble.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/tapWobble.js
 var TAP_WOBBLE;
 var init_tapWobble = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/tapWobble.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/tapWobble.js"() {
     TAP_WOBBLE = 5;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js
 var ZERO3, DIRECTION_VECTORS, PanGestureRecognizer;
 var init_PanGestureRecognizer = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/PanGestureRecognizer.js"() {
     init_gestures();
     init_geometry();
     init_GestureRecognizer();
@@ -50426,7 +50426,7 @@ var init_PanGestureRecognizer = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js
 function createPan(element, options) {
   const {
     axis,
@@ -50478,7 +50478,7 @@ function createPan(element, options) {
 }
 var ZERO4;
 var init_createPanGesture = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/createPanGesture.js"() {
     init_GestureHost();
     init_PanGestureRecognizer();
     ZERO4 = {
@@ -50488,7 +50488,7 @@ var init_createPanGesture = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js
 function rateForProjection(seconds) {
   const ms = seconds * 1e3;
   return ms / (1 + ms);
@@ -50572,12 +50572,12 @@ function resolveSnapPoint({
   };
 }
 var init_resolveSnapPoint = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/resolveSnapPoint.js"() {
     init_projection();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js
+// ../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js
 function playCompositorSettle({
   curve,
   parts,
@@ -50684,14 +50684,14 @@ function playCompositorSettle({
 }
 var SAMPLE_HZ, MAX_MS;
 var init_compositorSettle = __esm({
-  "node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/compositorSettle.js"() {
     init_animator();
     SAMPLE_HZ = 120;
     MAX_MS = 3e3;
   }
 });
 
-// node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js
+// ../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js
 function requestFrame2(callback) {
   if (typeof requestAnimationFrame === "function") {
     requestAnimationFrame(() => callback());
@@ -51095,7 +51095,7 @@ function createSnapDrag(element, options) {
 }
 var now2, DEFAULT_FLICK_THRESHOLD;
 var init_createDragToSnapPoints = __esm({
-  "node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/dragToSnapPoints/createDragToSnapPoints.js"() {
     "use client";
     init_createPanGesture();
     init_animator();
@@ -51110,7 +51110,7 @@ var init_createDragToSnapPoints = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js
 function centerOf(points) {
   let x = 0;
   let y = 0;
@@ -51130,7 +51130,7 @@ function centerOf(points) {
 }
 var TAP, TapGestureRecognizer;
 var init_TapGestureRecognizer = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/TapGestureRecognizer.js"() {
     init_gestures();
     init_geometry();
     init_GestureRecognizer();
@@ -51248,7 +51248,7 @@ var init_TapGestureRecognizer = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/gestureSync.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/gestureSync.js
 function syncingGestures(body) {
   sync.syncingDepth += 1;
   try {
@@ -51272,7 +51272,7 @@ function useIsUnmountedRef() {
 }
 var import_react104, sync;
 var init_gestureSync = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/gestureSync.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/gestureSync.js"() {
     "use client";
     import_react104 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
@@ -51283,7 +51283,7 @@ var init_gestureSync = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js
 function deferringResolution(recognizer, body) {
   const {
     arena
@@ -51337,7 +51337,7 @@ function useGestureRecognizer(ref, create2, onGesture, options = {}) {
 }
 var import_react105;
 var init_useGestureRecognizer = __esm({
-  "node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/gestures/useGestureRecognizer.js"() {
     "use client";
     import_react105 = __toESM(require_react19(), 1);
     init_useIsomorphicLayoutEffect();
@@ -51348,7 +51348,7 @@ var init_useGestureRecognizer = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/reducedMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.js
 function reducedMotionFade(element, options = {}) {
   if (!reducesMotion(element)) {
     return null;
@@ -51370,7 +51370,7 @@ function reducedMotionFade(element, options = {}) {
   };
 }
 var init_reducedMotion = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/reducedMotion.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/reducedMotion.js"() {
     init_animator();
     init_resolveMotion();
     init_reducedMotion_stylex();
@@ -51378,10 +51378,10 @@ var init_reducedMotion = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js
 var swipeActions;
 var init_swipeActions = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/swipeActions.js"() {
     swipeActions = {
       /**
        * Sideways travel at which the row claims the touch from the browser, NOT a
@@ -51505,7 +51505,7 @@ var init_swipeActions = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js
+// ../../../node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js
 function resolveRelease({
   travel: travel2,
   velocity,
@@ -52237,7 +52237,7 @@ function useSwipeAction({
 }
 var import_react106, SWIPE_TRAVEL_PROPERTY, SWIPE_CONFIRM_PROPERTY, SWIPE_PIN_PROPERTY, SWIPE_SIGN_PROPERTY, SWIPE_OPEN_PROPERTY, SWIPE_SLIDE_PROPERTY, FINGER_SWIPE_START, LEAD_REST, IDLE_STATE, AT_REST_PX;
 var init_useSwipeAction = __esm({
-  "node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Swipe/useSwipeAction.js"() {
     "use client";
     import_react106 = __toESM(require_react19(), 1);
     init_createDragToSnapPoints();
@@ -52273,7 +52273,7 @@ var init_useSwipeAction = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js
+// ../../../node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js
 var SwipeActionsLayer_exports = {};
 __export(SwipeActionsLayer_exports, {
   default: () => SwipeActionsLayer
@@ -52409,7 +52409,7 @@ function SwipeActionsLayer({
 }
 var import_react107, import_jsx_runtime43, SWIPE_TRAVEL, SWIPE_PIN, SWIPE_SIGN, SWIPE_OPEN, SWIPE_ENTRIES_X, styles32, swipeVariantStyles, swipeTrackFillStyles;
 var init_SwipeActionsLayer = __esm({
-  "node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Swipe/SwipeActionsLayer.js"() {
     "use client";
     import_react107 = __toESM(require_react19(), 1);
     init_stylex();
@@ -52555,7 +52555,7 @@ var init_SwipeActionsLayer = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js
 function scrollingAncestor(element, bound) {
   const view2 = element.ownerDocument.defaultView;
   if (view2 == null) {
@@ -52577,12 +52577,12 @@ function nearestScroller(element) {
   return scroller == null || scroller === doc.body || scroller === doc.documentElement ? doc.scrollingElement ?? doc.documentElement : scroller;
 }
 var init_scrollingAncestor = __esm({
-  "node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/utils/scrollingAncestor.js"() {
     init_scrollView();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/keyboard/revealBand.js
+// ../../../node_modules/@astryxdesign/core/dist/keyboard/revealBand.js
 function distanceIntoBand(top, bottom, safeTop, safeBottom) {
   if (safeBottom <= safeTop) {
     return 0;
@@ -52596,11 +52596,11 @@ function distanceIntoBand(top, bottom, safeTop, safeBottom) {
   return 0;
 }
 var init_revealBand = __esm({
-  "node_modules/@astryxdesign/core/dist/keyboard/revealBand.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/keyboard/revealBand.js"() {
   }
 });
 
-// node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js
+// ../../../node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js
 function rideKeyboard(animator, to, transition, {
   entrance = false
 } = {}) {
@@ -52636,12 +52636,12 @@ function rideKeyboard(animator, to, transition, {
   return animator.play(curves, options);
 }
 var init_rideKeyboard = __esm({
-  "node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/keyboard/rideKeyboard.js"() {
     init_bezier();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js
+// ../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js
 function registerKeyboardTarget(element) {
   targets.add(element);
   return () => {
@@ -53437,7 +53437,7 @@ function awaitFoldedReveal(win, scroller, from, at) {
 }
 var FIELD_OFFSET, FIELD_CLEARANCE_AT_REPORT, targets, riddenAnimators, POSITION_PROPERTIES, KEYFRAME_FIELDS, currentRides, addedScrolls, stopsOf2, foldWaitsOf, claimants, FOLD_WAIT_MS;
 var init_keyboardTarget = __esm({
-  "node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/keyboard/keyboardTarget.js"() {
     init_animator();
     init_reducedMotion();
     init_coarsePointer();
@@ -53465,7 +53465,7 @@ var init_keyboardTarget = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js
+// ../../../node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js
 function getObstructionTop() {
   return layoutViewportHeight(window) - getKeyboardHeight(window);
 }
@@ -54037,7 +54037,7 @@ function useMobileKeyboard(targetRef, {
 }
 var import_react113, import_react_dom4, reveals;
 var init_useMobileKeyboard = __esm({
-  "node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/keyboard/useMobileKeyboard.js"() {
     "use client";
     import_react113 = __toESM(require_react19(), 1);
     import_react_dom4 = __toESM(require_react_dom19(), 1);
@@ -54065,7 +54065,7 @@ var init_useMobileKeyboard = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js
 function useSettledOpen(requested, current2, none) {
   const isHydrating = useIsHydrating();
   const [settled, setSettled] = (0, import_react117.useState)(() => isHydrating ? requested : none);
@@ -54077,14 +54077,14 @@ function useSettledOpen(requested, current2, none) {
 }
 var import_react117;
 var init_useSettledOpen = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useSettledOpen.js"() {
     "use client";
     import_react117 = __toESM(require_react19(), 1);
     init_useIsHydrating();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js
 function isPopoverShowing(element) {
   try {
     return element.matches(":popover-open");
@@ -54135,14 +54135,14 @@ function useBackdropPress(onBackdropPress, isEnabled) {
 }
 var import_react118;
 var init_useBackdropPress = __esm({
-  "node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Layer/useBackdropPress.js"() {
     "use client";
     import_react118 = __toESM(require_react19(), 1);
     init_outsidePress();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js
 function publishScrollGeometry(viewport, hasContentInvalidation = false, hasLayoutInvalidation = false) {
   for (const listener of listeners.get(viewport) ?? []) {
     listener(hasContentInvalidation || hasLayoutInvalidation, hasLayoutInvalidation);
@@ -54150,12 +54150,12 @@ function publishScrollGeometry(viewport, hasContentInvalidation = false, hasLayo
 }
 var listeners;
 var init_scrollGeometrySubscriptions = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/scrollGeometrySubscriptions.js"() {
     listeners = /* @__PURE__ */ new WeakMap();
   }
 });
 
-// node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js
 function inlineDeclaration(cssText, property) {
   if (cssText == null || !cssText.includes(property)) {
     return null;
@@ -54546,7 +54546,7 @@ function useScrollableArea({
 }
 var import_react146, INACTIVE_AXIS_STATE2, INITIAL_STATE, INITIAL_OVERFLOW, INITIAL_MAPPING, LOGICAL_AXES, styles55, ANCESTOR_STYLE_PROPERTIES;
 var init_useScrollableArea = __esm({
-  "node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/hooks/useScrollableArea.js"() {
     "use client";
     import_react146 = __toESM(require_react19(), 1);
     init_stylex();
@@ -54592,7 +54592,7 @@ var init_useScrollableArea = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js
 function parseSnapPoint(point, viewportPx) {
   if (typeof point === "number") {
     return Number.isFinite(point) && point > 0 && point <= 1 ? point * viewportPx : null;
@@ -54673,7 +54673,7 @@ function resolveSettleOffset(value, offsets, dir, baseOffset) {
 }
 var DETENT_DEDUP_PX, PEEK_MAX_HEIGHT_RATIO, SNAP_POINT_PATTERN, MIN_PEEK_SCRIM_OPACITY;
 var init_snapOffsets = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/snapOffsets.js"() {
     DETENT_DEDUP_PX = 48;
     PEEK_MAX_HEIGHT_RATIO = 0.25;
     SNAP_POINT_PATTERN = /^(\d+(?:\.\d+)?|\.\d+)(px|%)$/i;
@@ -54681,10 +54681,10 @@ var init_snapOffsets = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js
 var sheet;
 var init_sheet = __esm({
-  "node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/motion/uikit/sheet.js"() {
     sheet = {
       release: {
         /**
@@ -54745,7 +54745,7 @@ var init_sheet = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js
 function isSyntheticTouch(event) {
   return event.syntheticTouch === true;
 }
@@ -55745,7 +55745,7 @@ function useSheetGestures({
 }
 var import_react147, DECELERATION_RATE, PROJECTION_FACTOR, PROJECTION_MIN_TRAVEL, DISMISS_OVERSHOOT_RATIO, MAGNET_RANGE, OVERSCROLL_RESISTANCE, OVERSCROLL_MAX, CONTENT_END_HANDOFF_SLOP, DRAG_PROMOTION_SLOP;
 var init_useSheetGestures = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/useSheetGestures.js"() {
     "use client";
     import_react147 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -55770,7 +55770,7 @@ var init_useSheetGestures = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js
 function sheetReserve(viewportHeight2) {
   return Math.max(MIN_RESERVE, Math.ceil(viewportHeight2 * RESERVE_VIEWPORT_SHARE));
 }
@@ -56355,7 +56355,7 @@ function BottomSheetPanel({
 }
 var import_react148, import_jsx_runtime74, HEIGHT_BUDGETS, MIN_RESERVE, RESERVE_VIEWPORT_SHARE, MOBILE_KEYBOARD_BOTTOM_CLEARANCE, MAX_SCRIM_FADE_ADOPT_FRAMES, TRANSITION_BACKSTOP_BUFFER_MS, HANDLE_BAR_HEIGHT, BLOCK_SIZE_PROPERTIES, viewportHeight, viewportHeightListeners, stopViewportResize, pastGrabBarStyles, _temp12, styles56;
 var init_BottomSheetPanel = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetPanel.js"() {
     "use client";
     import_react148 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -56562,7 +56562,7 @@ var init_BottomSheetPanel = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js
 function BottomSheetEdgeTint() {
   return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", {
     ...{
@@ -56574,7 +56574,7 @@ function BottomSheetEdgeTint() {
 }
 var import_jsx_runtime75;
 var init_BottomSheetEdgeTint = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetEdgeTint.js"() {
     "use client";
     init_tokens_stylex();
     init_tokens_stylex();
@@ -56582,10 +56582,10 @@ var init_BottomSheetEdgeTint = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js
 var BottomSheetHostContext, OPEN_BOTTOM_SHEET_HOST, CLOSED_BOTTOM_SHEET_HOST;
 var init_BottomSheetHostContext = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetHostContext.js"() {
     "use client";
     init_sharedContext();
     BottomSheetHostContext = createSharedContext("BottomSheetHostContext", 1, null);
@@ -56599,7 +56599,7 @@ var init_BottomSheetHostContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js
 function createStackState() {
   return {
     shape: STACK_STATE_SHAPE,
@@ -57606,7 +57606,7 @@ function focusSheetPanel(panel, reason, isModal) {
 }
 var BOTTOM_SHEET_STACK_DEFAULT_VIEW, ALIGNMENT_THRESHOLD_PX, STACK_PROTOCOL_VERSION, STACK_STATE_KEY, STACK_STATE_SHAPE, state3, PRESS_ACTOR_WINDOW_MS, showFocusesContainer;
 var init_bottomSheetStack = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetStack.js"() {
     "use client";
     init_modalOutlet();
     init_focusReturn();
@@ -57635,10 +57635,10 @@ var init_bottomSheetStack = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js
 var BottomSheetSwitcherContext;
 var init_BottomSheetSwitcherContext = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheetSwitcherContext.js"() {
     "use client";
     init_sharedContext();
     BottomSheetSwitcherContext = createSharedContext("BottomSheetSwitcherContext", 1, null);
@@ -57646,10 +57646,10 @@ var init_BottomSheetSwitcherContext = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js
 var BottomSheetEscapeContext;
 var init_bottomSheetEscape = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/bottomSheetEscape.js"() {
     "use client";
     init_sharedContext();
     BottomSheetEscapeContext = createSharedContext("BottomSheetEscapeContext", 1, true);
@@ -57657,7 +57657,7 @@ var init_bottomSheetEscape = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js
+// ../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js
 function stackPositionerStyles(view2) {
   return [view2.isStacked && styles57.positionerStackMotion, view2.depth === 1 && styles57.positionerReceded1, view2.depth >= 2 && styles57.positionerReceded2];
 }
@@ -58376,7 +58376,7 @@ function BottomSheet(props2) {
 }
 var import_react149, import_jsx_runtime76, styles57;
 var init_BottomSheet = __esm({
-  "node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/BottomSheet/BottomSheet.js"() {
     "use client";
     import_react149 = __toESM(require_react19(), 1);
     init_useCommittedRef();
@@ -58511,7 +58511,7 @@ var init_BottomSheet = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js
 var SelectorBottomSheetFrame_exports = {};
 __export(SelectorBottomSheetFrame_exports, {
   SelectorBottomSheetFrame: () => SelectorBottomSheetFrame
@@ -58570,7 +58570,7 @@ function SelectorBottomSheetFrame({
 }
 var import_react150, import_jsx_runtime77, styles58;
 var init_SelectorBottomSheetFrame = __esm({
-  "node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheetFrame.js"() {
     "use client";
     import_react150 = __toESM(require_react19(), 1);
     init_BottomSheet();
@@ -58590,7 +58590,7 @@ var init_SelectorBottomSheetFrame = __esm({
   }
 });
 
-// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js
+// ../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js
 var ProgressBarMarkTooltip_exports = {};
 __export(ProgressBarMarkTooltip_exports, {
   default: () => ProgressBarMarkTooltip
@@ -58608,7 +58608,7 @@ function ProgressBarMarkTooltip({
 }
 var import_jsx_runtime81;
 var init_ProgressBarMarkTooltip = __esm({
-  "node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js"() {
+  "../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBarMarkTooltip.js"() {
     "use client";
     init_Tooltip();
     import_jsx_runtime81 = __toESM(require_jsx_runtime(), 1);
@@ -58623,11 +58623,11 @@ __export(entry_exports, {
   name: () => name
 });
 module.exports = __toCommonJS(entry_exports);
-var HostReact5 = __toESM(require("react"), 1);
+var HostReact5 = __toESM(require("host-react"), 1);
 var React192 = __toESM(require_react19(), 1);
 var import_client = __toESM(require_client(), 1);
 
-// node_modules/@astryxdesign/core/src/reset.css
+// ../../../node_modules/@astryxdesign/core/src/reset.css
 var reset_default = `/* Copyright (c) Meta Platforms, Inc. and affiliates. */
 
 /**
@@ -59040,7 +59040,7 @@ var reset_default = `/* Copyright (c) Meta Platforms, Inc. and affiliates. */
 }
 `;
 
-// node_modules/@astryxdesign/core/dist/astryx.css
+// ../../../node_modules/@astryxdesign/core/dist/astryx.css
 var astryx_default = `/* Astryx Pre-compiled StyleX CSS \u2014 all components */
 /* Auto-generated. Do not edit manually. */
 
@@ -62202,14 +62202,14 @@ var astryx_default = `/* Astryx Pre-compiled StyleX CSS \u2014 all components */
 }
 `;
 
-// node_modules/@astryxdesign/core/dist/theme/Theme.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/Theme.js
 var import_react7 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/theme/mergeComponents.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/mergeComponents.js
 var COLOR_MODE_KEYS = ["@light", "@dark"];
 function readEntries(value, read) {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
@@ -62285,7 +62285,7 @@ function deepMergeComponents(inheritedMap, ownMap) {
   return result;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/expandTypeScale.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/expandTypeScale.js
 var STEP_TO_SIZE_TOKEN = {
   [-5]: "--font-size-4xs",
   [-4]: "--font-size-3xs",
@@ -62431,7 +62431,7 @@ function generateTypeScaleComponents(_config) {
   return components;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/expandMotionScale.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/expandMotionScale.js
 function roundMs(ms) {
   return Math.round(ms / 5) * 5;
 }
@@ -62463,7 +62463,7 @@ function expandMotionScale(config) {
   return tokens;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/motionKnobs.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/motionKnobs.js
 var TEMPO_RANGE = {
   min: 0.75,
   max: 1.5
@@ -62481,7 +62481,7 @@ function resolveKnobs(config) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/theme/themeMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/themeMotion.js
 init_tokens_stylex();
 var CHARACTER_EASE = {
   crisp: "cubic-bezier(0, 0, 0.2, 1)",
@@ -62540,7 +62540,7 @@ function expandThemeMotion(config) {
   return tokens;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/expandRadiusScale.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/expandRadiusScale.js
 function expandRadiusScale(config) {
   const {
     base,
@@ -62556,10 +62556,10 @@ function expandRadiusScale(config) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/theme/contrast.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/contrast.js
 init_color();
 function relativeLuminance(color) {
   const channel2 = (c) => {
@@ -62603,7 +62603,7 @@ function contrastRatio(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-// node_modules/@astryxdesign/core/dist/theme/hct.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/hct.js
 init_color();
 function srgbToLinear(c) {
   const s = c / 255;
@@ -62744,7 +62744,7 @@ function hexWithAlpha(hex, alpha) {
   return hex + alphaHex;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/expandColorScale.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/expandColorScale.js
 var NEUTRAL_CHROMA = {
   warm: 7,
   cool: 5,
@@ -62860,7 +62860,7 @@ function expandColorScale(config) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/resolveThemeValues.js
 function resolveTokenValue(value, {
   strict = false
 } = {}) {
@@ -63040,7 +63040,7 @@ function resolveThemeValues(input, seed, {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/theme/localTokens.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/localTokens.js
 var CSS_NAME_CHARACTER = String.raw`(?:[-_a-zA-Z0-9]|\P{ASCII}|\\(?:[0-9a-fA-F]{1,6}[ \t\r\n\f]?|[^\r\n\f]))`;
 var CSS_CUSTOM_PROPERTY_NAME_PATTERN = new RegExp(`^--${CSS_NAME_CHARACTER}*$`, "u");
 var CSS_VAR_PATTERN = new RegExp(`var\\(\\s*(--${CSS_NAME_CHARACTER}*)(?=\\s*(?:,|\\)))`, "giu");
@@ -63187,7 +63187,7 @@ function resolveAdaptationLocalTokens(themeName, ruleIndex, declarations, rootLo
   return Object.keys(resolved).length > 0 ? resolved : void 0;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/themeAdaptations.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/themeAdaptations.js
 init_breakpoints();
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -63686,15 +63686,15 @@ function resolveThemeAdaptationRules(themeName, adaptations, axes, rootTokens, r
   return resolvedRules;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/defineTheme.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/defineTheme.js
 function isDefinedTheme(theme) {
   return typeof theme === "object" && theme !== null && "name" in theme && "tokens" in theme && !("styles" in theme);
 }
 
-// node_modules/@astryxdesign/core/dist/theme/Theme.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/Theme.js
 init_themeColors();
 
-// node_modules/@astryxdesign/core/dist/utils/parseStyleKey.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/parseStyleKey.js
 init_themeProps();
 function escapeAttributeValue(value) {
   let escaped = "";
@@ -63720,7 +63720,7 @@ function parseStyleKey(key) {
   }).join("");
 }
 
-// node_modules/@astryxdesign/core/dist/theme/derivedVarRegistry.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/derivedVarRegistry.js
 var PHYSICAL_RADIUS_CORNERS = ["top-left", "top-right", "bottom-right", "bottom-left"];
 var LOGICAL_RADIUS_CORNERS = ["start-start", "start-end", "end-start", "end-end"];
 var CONTAINER_RADIUS_VAR = "--_container-radius";
@@ -63874,13 +63874,13 @@ function getDerivedVars(component, property) {
   return entries.filter((e) => e.property === property);
 }
 
-// node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
 init_statusRoleDerivation();
 init_naming();
 init_declarationBoundary();
 init_statusRoleDefaults();
 
-// node_modules/@astryxdesign/core/dist/theme/uikitTypography.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/uikitTypography.js
 var typography = {
   /**
    * Large Title, in points per content size category (xSmall … AX5).
@@ -63973,13 +63973,13 @@ var typography = {
   caption2: [11, 11, 11, 11, 13, 15, 17, 20, 24, 29, 34, 40]
 };
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/textSizeProbe.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/textSizeProbe.stylex.js
 var TEXT_SIZE_PROBE = "data-astryx-text-size-probe";
 function markTextSizeProbe(element) {
   element.setAttribute(TEXT_SIZE_PROBE, "");
 }
 
-// node_modules/@astryxdesign/core/dist/theme/dynamicType.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/dynamicType.js
 init_sharedResizeObserver();
 init_tokens_stylex();
 var LARGE = 3;
@@ -64157,15 +64157,15 @@ function startPreferredTextScale(doc, view2) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
 init_tokenReferences();
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/press.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/press.js
 var PRESS_ON = '[data-astryx-press="on"]';
 var PRESSABLE = "[data-astryx-pressable]";
 var PRESS_BELIEVED_SELECTOR = `:is(${PRESS_ON}, ${PRESS_ON} :where(:not(${PRESSABLE}, ${PRESS_ON} ${PRESSABLE} *)), :where(:not(${PRESSABLE})):has(${PRESS_ON}))`;
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/scheme.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/scheme.js
 var ROOT_SCHEME = "data-astryx-scheme";
 function setRootScheme(root, scheme) {
   if (scheme === null) {
@@ -64179,13 +64179,13 @@ function rootSchemeIs(scheme) {
 }
 var ROOT_SCHEME_UNNAMED = `html:not([${ROOT_SCHEME}])`;
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/mediaDarkPage.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/mediaDarkPage.js
 var MEDIA_DARK_PAGE = "data-astryx-media-dark-page";
 function mediaDarkPageIs(side) {
   return `[${MEDIA_DARK_PAGE}="${side}"]`;
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/mediaSide.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/mediaSide.js
 function pickInvertedSide(background, ambient, onDark, onLight) {
   if (onDark === null || onLight === null) {
     return null;
@@ -64201,7 +64201,7 @@ function pickInvertedSide(background, ambient, onDark, onLight) {
   return dark >= light ? "dark" : "light";
 }
 
-// node_modules/@astryxdesign/core/dist/theme/invertedSurfaceSide.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/invertedSurfaceSide.js
 init_color();
 var INVERTED_SURFACE_TOKENS = ["--color-background-inverted", "--color-background-error-inverted"];
 function invertedSideIn(resolved, token) {
@@ -64224,7 +64224,7 @@ function darkPageSides(resolved) {
   return sides;
 }
 
-// node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/generateThemeRules.js
 function themeScopeStart(name2) {
   return `[data-${dataAttrNamespace}-theme="${name2}"]`;
 }
@@ -65815,7 +65815,7 @@ ${onMediaCss}` : onMediaCss;
   };
 }
 
-// node_modules/@astryxdesign/core/dist/theme/Theme.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/Theme.js
 init_themeRegistry();
 init_naming();
 init_useTheme();
@@ -66097,16 +66097,16 @@ function Theme({
 }
 Theme.displayName = "Theme";
 
-// node_modules/@astryxdesign/core/dist/theme/index.js
+// ../../../node_modules/@astryxdesign/core/dist/theme/index.js
 init_tokens_stylex();
 
-// node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+// ../../../node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 var import_react10 = __toESM(require_react19(), 1);
 
-// node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
 var toKebabCase2 = (value) => (value.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? []).join("-").toLowerCase();
 
-// node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
 function toLucideIconData(iconName, iconNode, aliases = []) {
   if (iconNode == null) {
     throw new Error("[lucide]: iconNode is required when icon name is used");
@@ -66119,7 +66119,7 @@ function toLucideIconData(iconName, iconNode, aliases = []) {
   };
 }
 
-// node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
 var toCamelCase = (string) => {
   let out = "";
   let upperNext = false;
@@ -66138,16 +66138,16 @@ var toCamelCase = (string) => {
   return out;
 };
 
-// node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
 var toPascalCase = (string) => {
   const camelCase = toCamelCase(string);
   return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
 };
 
-// node_modules/lucide-react/dist/esm/Icon.mjs
+// ../../../node_modules/lucide-react/dist/esm/Icon.mjs
 var import_react9 = __toESM(require_react19(), 1);
 
-// node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
 var mergeClasses = (...classes) => {
   const tokens = /* @__PURE__ */ new Set();
   for (const cls of classes) {
@@ -66159,7 +66159,7 @@ var mergeClasses = (...classes) => {
   return [...tokens].join(" ");
 };
 
-// node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
 var defaultAttributes = {
   xmlns: "http://www.w3.org/2000/svg",
   width: 24,
@@ -66172,7 +66172,7 @@ var defaultAttributes = {
   "stroke-linejoin": "round"
 };
 
-// node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
 function isDefined(value) {
   return value !== null && value !== void 0;
 }
@@ -66229,7 +66229,7 @@ function buildLucideIconNode(icon, params = {}) {
   ];
 }
 
-// node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
 function buildLucideIconForReact(icon, params = {}) {
   return buildLucideIconNode(icon, {
     ...params,
@@ -66244,7 +66244,7 @@ function buildLucideIconForReact(icon, params = {}) {
   });
 }
 
-// node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+// ../../../node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
 var hasA11yProp = (props2) => {
   if (props2 == null || typeof props2 !== "object") {
     return false;
@@ -66257,12 +66257,12 @@ var hasA11yProp = (props2) => {
   return false;
 };
 
-// node_modules/lucide-react/dist/esm/context.mjs
+// ../../../node_modules/lucide-react/dist/esm/context.mjs
 var import_react8 = __toESM(require_react19(), 1);
 var LucideContext = (0, import_react8.createContext)({});
 var useLucideContext = () => (0, import_react8.useContext)(LucideContext);
 
-// node_modules/lucide-react/dist/esm/Icon.mjs
+// ../../../node_modules/lucide-react/dist/esm/Icon.mjs
 var Icon = (0, import_react9.forwardRef)(
   ({
     color,
@@ -66316,7 +66316,7 @@ var Icon = (0, import_react9.forwardRef)(
   }
 );
 
-// node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+// ../../../node_modules/lucide-react/dist/esm/createLucideIcon.mjs
 function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
   const Component2 = (0, import_react10.forwardRef)(
@@ -66333,7 +66333,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   return Component2;
 }
 
-// node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
 var __iconData = {
   name: "arrow-down",
   size: 24,
@@ -66345,7 +66345,7 @@ var __iconData = {
 __iconData.node;
 var ArrowDown = createLucideIcon(__iconData);
 
-// node_modules/lucide-react/dist/esm/icons/arrow-up-down.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/arrow-up-down.mjs
 var __iconData2 = {
   name: "arrow-up-down",
   size: 24,
@@ -66359,7 +66359,7 @@ var __iconData2 = {
 __iconData2.node;
 var ArrowUpDown = createLucideIcon(__iconData2);
 
-// node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/arrow-up.mjs
 var __iconData3 = {
   name: "arrow-up",
   size: 24,
@@ -66371,7 +66371,7 @@ var __iconData3 = {
 __iconData3.node;
 var ArrowUp = createLucideIcon(__iconData3);
 
-// node_modules/lucide-react/dist/esm/icons/calendar.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/calendar.mjs
 var __iconData4 = {
   name: "calendar",
   size: 24,
@@ -66385,7 +66385,7 @@ var __iconData4 = {
 __iconData4.node;
 var Calendar = createLucideIcon(__iconData4);
 
-// node_modules/lucide-react/dist/esm/icons/check-check.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/check-check.mjs
 var __iconData5 = {
   name: "check-check",
   size: 24,
@@ -66397,7 +66397,7 @@ var __iconData5 = {
 __iconData5.node;
 var CheckCheck = createLucideIcon(__iconData5);
 
-// node_modules/lucide-react/dist/esm/icons/check.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/check.mjs
 var __iconData6 = {
   name: "check",
   size: 24,
@@ -66406,7 +66406,7 @@ var __iconData6 = {
 __iconData6.node;
 var Check = createLucideIcon(__iconData6);
 
-// node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
 var __iconData7 = {
   name: "chevron-down",
   size: 24,
@@ -66415,7 +66415,7 @@ var __iconData7 = {
 __iconData7.node;
 var ChevronDown = createLucideIcon(__iconData7);
 
-// node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var __iconData8 = {
   name: "chevron-left",
   size: 24,
@@ -66424,7 +66424,7 @@ var __iconData8 = {
 __iconData8.node;
 var ChevronLeft = createLucideIcon(__iconData8);
 
-// node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 var __iconData9 = {
   name: "chevron-right",
   size: 24,
@@ -66433,7 +66433,7 @@ var __iconData9 = {
 __iconData9.node;
 var ChevronRight = createLucideIcon(__iconData9);
 
-// node_modules/lucide-react/dist/esm/icons/chevrons-left.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/chevrons-left.mjs
 var __iconData10 = {
   name: "chevrons-left",
   size: 24,
@@ -66445,7 +66445,7 @@ var __iconData10 = {
 __iconData10.node;
 var ChevronsLeft = createLucideIcon(__iconData10);
 
-// node_modules/lucide-react/dist/esm/icons/chevrons-right.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/chevrons-right.mjs
 var __iconData11 = {
   name: "chevrons-right",
   size: 24,
@@ -66457,7 +66457,7 @@ var __iconData11 = {
 __iconData11.node;
 var ChevronsRight = createLucideIcon(__iconData11);
 
-// node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
 var __iconData12 = {
   name: "circle-check-big",
   size: 24,
@@ -66470,7 +66470,7 @@ var __iconData12 = {
 __iconData12.node;
 var CircleCheckBig = createLucideIcon(__iconData12);
 
-// node_modules/lucide-react/dist/esm/icons/circle-x.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/circle-x.mjs
 var __iconData13 = {
   name: "circle-x",
   size: 24,
@@ -66484,7 +66484,7 @@ var __iconData13 = {
 __iconData13.node;
 var CircleX = createLucideIcon(__iconData13);
 
-// node_modules/lucide-react/dist/esm/icons/clock.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/clock.mjs
 var __iconData14 = {
   name: "clock",
   size: 24,
@@ -66496,7 +66496,7 @@ var __iconData14 = {
 __iconData14.node;
 var Clock = createLucideIcon(__iconData14);
 
-// node_modules/lucide-react/dist/esm/icons/columns-2.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/columns-2.mjs
 var __iconData15 = {
   name: "columns-2",
   size: 24,
@@ -66509,7 +66509,7 @@ var __iconData15 = {
 __iconData15.node;
 var Columns2 = createLucideIcon(__iconData15);
 
-// node_modules/lucide-react/dist/esm/icons/copy.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/copy.mjs
 var __iconData16 = {
   name: "copy",
   size: 24,
@@ -66521,7 +66521,7 @@ var __iconData16 = {
 __iconData16.node;
 var Copy = createLucideIcon(__iconData16);
 
-// node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
 var __iconData17 = {
   name: "ellipsis",
   size: 24,
@@ -66535,7 +66535,7 @@ var __iconData17 = {
 __iconData17.node;
 var Ellipsis = createLucideIcon(__iconData17);
 
-// node_modules/lucide-react/dist/esm/icons/external-link.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/external-link.mjs
 var __iconData18 = {
   name: "external-link",
   size: 24,
@@ -66548,7 +66548,7 @@ var __iconData18 = {
 __iconData18.node;
 var ExternalLink = createLucideIcon(__iconData18);
 
-// node_modules/lucide-react/dist/esm/icons/eye-off.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var __iconData19 = {
   name: "eye-off",
   size: 24,
@@ -66574,7 +66574,7 @@ var __iconData19 = {
 __iconData19.node;
 var EyeOff = createLucideIcon(__iconData19);
 
-// node_modules/lucide-react/dist/esm/icons/funnel.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/funnel.mjs
 var __iconData20 = {
   name: "funnel",
   size: 24,
@@ -66592,7 +66592,7 @@ var __iconData20 = {
 __iconData20.node;
 var Funnel = createLucideIcon(__iconData20);
 
-// node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
 var __iconData21 = {
   name: "grip-vertical",
   size: 24,
@@ -66608,7 +66608,7 @@ var __iconData21 = {
 __iconData21.node;
 var GripVertical = createLucideIcon(__iconData21);
 
-// node_modules/lucide-react/dist/esm/icons/info.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/info.mjs
 var __iconData22 = {
   name: "info",
   size: 24,
@@ -66621,7 +66621,7 @@ var __iconData22 = {
 __iconData22.node;
 var Info = createLucideIcon(__iconData22);
 
-// node_modules/lucide-react/dist/esm/icons/menu.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/menu.mjs
 var __iconData23 = {
   name: "menu",
   size: 24,
@@ -66634,7 +66634,7 @@ var __iconData23 = {
 __iconData23.node;
 var Menu = createLucideIcon(__iconData23);
 
-// node_modules/lucide-react/dist/esm/icons/mic.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/mic.mjs
 var __iconData24 = {
   name: "mic",
   size: 24,
@@ -66647,7 +66647,7 @@ var __iconData24 = {
 __iconData24.node;
 var Mic = createLucideIcon(__iconData24);
 
-// node_modules/lucide-react/dist/esm/icons/search.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/search.mjs
 var __iconData25 = {
   name: "search",
   size: 24,
@@ -66659,7 +66659,7 @@ var __iconData25 = {
 __iconData25.node;
 var Search = createLucideIcon(__iconData25);
 
-// node_modules/lucide-react/dist/esm/icons/square.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/square.mjs
 var __iconData26 = {
   name: "square",
   size: 24,
@@ -66668,7 +66668,7 @@ var __iconData26 = {
 __iconData26.node;
 var Square = createLucideIcon(__iconData26);
 
-// node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
 var __iconData27 = {
   name: "triangle-exclamation-point",
   size: 24,
@@ -66688,7 +66688,7 @@ var __iconData27 = {
 __iconData27.node;
 var TriangleExclamationPoint = createLucideIcon(__iconData27);
 
-// node_modules/lucide-react/dist/esm/icons/upload.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/upload.mjs
 var __iconData28 = {
   name: "upload",
   size: 24,
@@ -66701,7 +66701,7 @@ var __iconData28 = {
 __iconData28.node;
 var Upload = createLucideIcon(__iconData28);
 
-// node_modules/lucide-react/dist/esm/icons/wrench.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/wrench.mjs
 var __iconData29 = {
   name: "wrench",
   size: 24,
@@ -66718,7 +66718,7 @@ var __iconData29 = {
 __iconData29.node;
 var Wrench = createLucideIcon(__iconData29);
 
-// node_modules/lucide-react/dist/esm/icons/x.mjs
+// ../../../node_modules/lucide-react/dist/esm/icons/x.mjs
 var __iconData30 = {
   name: "x",
   size: 24,
@@ -66730,7 +66730,7 @@ var __iconData30 = {
 __iconData30.node;
 var X = createLucideIcon(__iconData30);
 
-// node_modules/@astryxdesign/theme-neutral/dist/icons.mjs
+// ../../../node_modules/@astryxdesign/theme-neutral/dist/icons.mjs
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 var iconProps = {
   size: "1em",
@@ -66769,7 +66769,7 @@ var neutralIconRegistry = {
   drag: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(GripVertical, { ...iconProps })
 };
 
-// node_modules/@astryxdesign/theme-neutral/dist/neutral.js
+// ../../../node_modules/@astryxdesign/theme-neutral/dist/neutral.js
 var neutralTheme = {
   name: "neutral",
   __built: true,
@@ -70772,28 +70772,28 @@ function CuckooBirdIcon(props2) {
 // src/client/CuckooPage.tsx
 var import_react170 = __toESM(require_react19(), 1);
 
-// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 var import_react71 = __toESM(require_react19(), 1);
 var import_react72 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/DropdownMenu/menuItemRoles.js
+// ../../../node_modules/@astryxdesign/core/dist/DropdownMenu/menuItemRoles.js
 function isModifiedClick(event) {
   return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 }
 
-// node_modules/@astryxdesign/core/dist/Layout/Layout.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/Layout.js
 var import_react12 = __toESM(require_react19(), 1);
 init_stylex();
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutAreaContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutAreaContext.js
 init_sharedContext();
 var LayoutAreaContext = createSharedContext("LayoutAreaContext", 1, null);
 LayoutAreaContext.displayName = "LayoutAreaContext";
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutSlotsContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutSlotsContext.js
 init_layerScopedContext();
 var DEFAULT_LAYOUT_SLOTS = {
   hasHeader: false,
@@ -70804,12 +70804,12 @@ var DEFAULT_LAYOUT_SLOTS = {
 var LayoutSlotsContext = createLayerScopedContext("LayoutSlotsContext", 1, DEFAULT_LAYOUT_SLOTS);
 LayoutSlotsContext.displayName = "LayoutSlotsContext";
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutDividerContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutDividerContext.js
 init_layerScopedContext();
 var LayoutDividerContext = createLayerScopedContext("LayoutDividerContext", 1, null);
 LayoutDividerContext.displayName = "LayoutDividerContext";
 
-// node_modules/@astryxdesign/core/dist/Stack/stack.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Stack/stack.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var alignItemsStyles = {
@@ -70953,7 +70953,7 @@ function stack({
   return [baseStyles.stack, directionStyles[direction], gap != null && gapStyles[gap], crossAlign != null && alignItemsStyles[crossAlign], mainAlign != null && justifyContentStyles[mainAlign], wrap != null && wrapStyles[wrap]];
 }
 
-// node_modules/@astryxdesign/core/dist/Stack/stackItem.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Stack/stackItem.stylex.js
 var minSizeResetStyles = {
   reset: {
     kAzted: "x2lwn1j",
@@ -70997,17 +70997,17 @@ function stackItem({
   return [minSizeResetStyles.reset, sizeStyles[size ?? "static"], crossAlignSelf != null && crossAlignSelfStyles[crossAlignSelf]];
 }
 
-// node_modules/@astryxdesign/core/dist/Layout/Layout.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/Layout.js
 init_mergeProps();
 init_isRenderable();
 
-// node_modules/@astryxdesign/core/dist/Layout/layoutEdges.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/layoutEdges.stylex.js
 var layoutHeaderMarker = {
   xo0ftvq: "xo0ftvq",
   $$css: true
 };
 
-// node_modules/@astryxdesign/core/dist/Layout/Layout.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/Layout.js
 init_themeProps();
 init_padding_stylex();
 var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
@@ -71216,7 +71216,7 @@ function Layout({
 }
 Layout.displayName = "Layout";
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutHeader.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutHeader.js
 var import_react13 = __toESM(require_react19(), 1);
 init_stylex();
 init_LayoutContainerContext();
@@ -71320,24 +71320,24 @@ function LayoutHeader({
 }
 LayoutHeader.displayName = "LayoutHeader";
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
 var import_react22 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 init_useMergedRefs();
 
-// node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
 var import_react16 = __toESM(require_react19(), 1);
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useScrollRegionProps.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useScrollRegionProps.generated.js
 var english = {
   "@astryx.scrollRegion.label": "Content"
 };
 var useScrollRegionProps_generated_default = english;
 
-// node_modules/@astryxdesign/core/dist/AppShell/observeMainOverflow.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/observeMainOverflow.js
 init_scrollGeometry();
 init_sharedMutationObserver();
 init_sharedResizeObserver();
@@ -71439,7 +71439,7 @@ function observeMainOverflow(main, onChange) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollRegionProps.js
 registerEnglishFallback(useScrollRegionProps_generated_default);
 function useScrollRegionProps({
   isScrollable,
@@ -71464,7 +71464,7 @@ function useScrollRegionProps({
   };
 }
 
-// node_modules/@astryxdesign/core/dist/utils/characters.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/characters.js
 var characterSegmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(void 0, {
   granularity: "grapheme"
 }) : null;
@@ -71493,12 +71493,12 @@ function firstCharacter(str) {
   return codePoint == null ? "" : String.fromCodePoint(codePoint);
 }
 
-// node_modules/@astryxdesign/core/dist/utils/index.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/index.js
 init_mergeProps();
 init_composeEventHandlers();
 init_isRenderable();
 
-// node_modules/@astryxdesign/core/dist/utils/inputAria.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/inputAria.js
 function joinAriaIDs(...values) {
   const ids = values.flatMap((value) => typeof value === "string" ? value.trim().split(/\s+/) : []).filter(Boolean);
   if (ids.length === 0) {
@@ -71513,7 +71513,7 @@ function getInputARIA(labelID, describedByIDs = [], inputGroup) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/utils/rtlStyles.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/rtlStyles.js
 var _temp3 = {
   kbCHJM: "x1nrll8i",
   k3aq6I: "xsqj5wx",
@@ -71529,30 +71529,30 @@ var rtlStyles = {
   }]
 };
 
-// node_modules/@astryxdesign/core/dist/utils/index.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/index.js
 init_focusOutline_stylex();
 init_ime();
 init_interactionOverlay_stylex();
 
-// node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
 var import_react18 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 init_useIsomorphicLayoutEffect();
 
-// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_englishFallback();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/createResizable.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/createResizable.generated.js
 var english2 = {
   "@astryx.resizable.collapsed": "Collapsed",
   "@astryx.resizable.handle.label": "Resize handle"
 };
 var createResizable_generated_default = english2;
 
-// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_sharedResizeObserver();
 
-// node_modules/@astryxdesign/core/dist/utils/windowExtent.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/windowExtent.js
 function readWindowExtent(direction) {
   if (typeof window === "undefined") {
     return null;
@@ -71563,12 +71563,12 @@ function standInMaximum(extent, value, min) {
   return extent == null ? void 0 : Math.max(extent, value, min);
 }
 
-// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_devWarning();
 init_projection();
 init_rubberBand();
 
-// node_modules/@astryxdesign/core/dist/Resizable/resizableModel.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/resizableModel.js
 var DEFAULT_MIN = 50;
 var DEFAULT_COLLAPSED_SIZE = 40;
 var STORAGE_PREFIX = "astryx-resizable:";
@@ -71824,7 +71824,7 @@ function registerEffectiveMaxPx(props2, maxPx) {
   effectiveMaxima.set(props2, maxPx);
 }
 
-// node_modules/@astryxdesign/core/dist/Resizable/resizeGesture.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/resizeGesture.js
 init_VelocityTracker();
 var KEYBOARD_STEP = 10;
 var KEYBOARD_LARGE_STEP = 50;
@@ -72020,12 +72020,12 @@ function createResizeGesture(getHandle, model, getConfig, onDraggingChange) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
 init_frameBlock();
 init_linearEasing();
 init_sharedRealm();
 
-// node_modules/@astryxdesign/core/dist/motion/inertClone.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/inertClone.js
 var FORM_CONTROLS = "button, fieldset, input, object, output, select, textarea";
 function isFormAssociated(node, registry2) {
   if (!node.localName.includes("-")) {
@@ -72106,11 +72106,11 @@ function paintedBackground(element) {
   return "Canvas";
 }
 
-// node_modules/@astryxdesign/core/dist/motion/listLayoutKey.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/listLayoutKey.js
 init_sharedRealm();
 var LIST_LAYOUT = sharedKey("animated-layout/list-layout", 1);
 
-// node_modules/@astryxdesign/core/dist/motion/transientCopy.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/transientCopy.js
 init_carryAnimations();
 var MAX_COPIED_ELEMENTS = 1500;
 function isCopyable(element) {
@@ -72305,7 +72305,7 @@ function wrapText(copy) {
   return [...faded];
 }
 
-// node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/animatedLayout.js
 init_themeTiming();
 init_spring();
 init_reducedMotion_stylex();
@@ -74163,7 +74163,7 @@ function layoutMotionFor(area) {
   return layoutMotion(area);
 }
 
-// node_modules/@astryxdesign/core/dist/Resizable/resizablePane.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/resizablePane.js
 init_animator();
 init_resolveMotion();
 init_springs();
@@ -74497,7 +74497,7 @@ function createOvershootDrawing(pane) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Resizable/separatorAttributes.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/separatorAttributes.js
 function separatorAttributes(state4) {
   const {
     value
@@ -74514,7 +74514,7 @@ function separatorAttributes(state4) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/createResizable.js
 init_resolveMotion();
 init_springs();
 init_sharedRealm();
@@ -75477,7 +75477,7 @@ function createResizableAs(source, handle, options = {}) {
   return controller;
 }
 
-// node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/useResizable.js
 var EMPTY_SNAPS = [];
 function useSingleResizable(config) {
   const [regionSlot] = (0, import_react18.useState)(createRegionPaneSlot);
@@ -75739,7 +75739,7 @@ function useResizable(config) {
   return useSingleResizable(config);
 }
 
-// node_modules/@astryxdesign/core/dist/motion/LayoutChangeSnapshot.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/LayoutChangeSnapshot.js
 var import_react19 = __toESM(require_react19(), 1);
 var LayoutChangeSnapshot = class extends import_react19.Component {
   getSnapshotBeforeUpdate(previous) {
@@ -75756,11 +75756,11 @@ var LayoutChangeSnapshot = class extends import_react19.Component {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
 init_useIsomorphicLayoutEffect();
 init_focusReturn();
 
-// node_modules/@astryxdesign/core/dist/utils/useFocusLeavingChange.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/useFocusLeavingChange.js
 var import_react21 = __toESM(require_react19(), 1);
 function useFocusLeavingChange(value, note, move2) {
   const noteRef = (0, import_react21.useRef)(note);
@@ -75782,7 +75782,7 @@ function useFocusLeavingChange(value, note, move2) {
   }, []);
 }
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutPanel.js
 init_themeProps();
 init_padding_stylex();
 init_containerBlockBleed_stylex();
@@ -75988,7 +75988,7 @@ function LayoutPanel({
 }
 LayoutPanel.displayName = "LayoutPanel";
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutContent.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContent.js
 var import_react23 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -76127,10 +76127,10 @@ function LayoutContent({
 }
 LayoutContent.displayName = "LayoutContent";
 
-// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_LayoutContainerContext();
 
-// node_modules/@astryxdesign/core/dist/Layout/layoutReset.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/layoutReset.js
 init_overlayPaddingReset_stylex();
 var resetBeyondOverlays = {
   root: {
@@ -76144,16 +76144,16 @@ var resetBeyondOverlays = {
 };
 var layoutReset = [overlayPaddingReset.reset, resetBeyondOverlays.root];
 
-// node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
+// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
 var import_react66 = __toESM(require_react19(), 1);
 
-// node_modules/@astryxdesign/core/dist/Button/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Button/index.js
 init_Button();
 
-// node_modules/@astryxdesign/core/dist/Icon/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Icon/index.js
 init_Icon();
 
-// node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
+// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
 init_AppShellMobileContext();
 init_moduleLoader();
 init_sharedContext();
@@ -76161,13 +76161,13 @@ init_sharedRealm();
 init_devWarning();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNavToggle.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/MobileNav/MobileNavToggle.generated.js
 var english5 = {
   "@astryx.mobileNav.toggle.open": "Open navigation"
 };
 var MobileNavToggle_generated_default = english5;
 
-// node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
+// ../../../node_modules/@astryxdesign/core/dist/MobileNav/MobileNavToggle.js
 var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(MobileNavToggle_generated_default);
 var drawerModule = createModuleLoader(async () => Promise.resolve().then(() => (init_MobileNav(), MobileNav_exports)));
@@ -76308,7 +76308,7 @@ function MobileNavToggle({
 }
 MobileNavToggle.displayName = "MobileNavToggle";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavRenderContext.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavRenderContext.js
 var import_react67 = __toESM(require_react19(), 1);
 init_sharedContext();
 var SideNavRenderContext = createSharedContext("SideNavRenderContext", 1, "default");
@@ -76317,7 +76317,7 @@ function useSideNavRenderMode() {
   return (0, import_react67.use)(SideNavRenderContext);
 }
 
-// node_modules/@astryxdesign/core/dist/SideNav/railMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/railMotion.js
 init_sharedContext();
 var SideNavShellContext = createSharedContext("SideNavShellContext", 1, null);
 SideNavShellContext.displayName = "SideNavShellContext";
@@ -76394,7 +76394,7 @@ function playRail(snapshot2, current2, handle, column = null) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/TopNav/TopNavRenderContext.js
+// ../../../node_modules/@astryxdesign/core/dist/TopNav/TopNavRenderContext.js
 var import_react68 = __toESM(require_react19(), 1);
 init_sharedContext();
 var TopNavRenderContext = createSharedContext("TopNavRenderContext", 1, "default");
@@ -76402,16 +76402,16 @@ TopNavRenderContext.displayName = "TopNavRenderContext";
 var TopNavUnreadRegionContext = createSharedContext("TopNavUnreadRegionContext", 1, null);
 TopNavUnreadRegionContext.displayName = "TopNavUnreadRegionContext";
 
-// node_modules/@astryxdesign/core/dist/TopNav/TopNavMobileContentContext.js
+// ../../../node_modules/@astryxdesign/core/dist/TopNav/TopNavMobileContentContext.js
 var import_react69 = __toESM(require_react19(), 1);
 init_sharedContext();
 var TopNavMobileContentContext = createSharedContext("TopNavMobileContentContext", 1, null);
 TopNavMobileContentContext.displayName = "TopNavMobileContentContext";
 
-// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_AppShellMobileContext();
 
-// node_modules/@astryxdesign/core/dist/AppShell/unreadWidthPoint.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/unreadWidthPoint.js
 init_tokens_stylex();
 init_tokens_stylex();
 init_breakpoints();
@@ -76512,7 +76512,7 @@ var UNREAD_STYLES = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/AppShell/useAppShellMainId.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/useAppShellMainId.js
 var import_react70 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 init_sharedContext();
@@ -76554,7 +76554,7 @@ function useAppShellMainId() {
   return isFirst && !isNested ? MAIN_CONTENT_ID : `astryx-app-shell-main-${generatedId}`;
 }
 
-// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_focusOutline_stylex();
 init_useIsHydrating();
 init_useMediaQuery();
@@ -76566,14 +76566,14 @@ init_useMergedRefs();
 init_scrollKeyboardDelegation();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/AppShell/AppShell.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/AppShell/AppShell.generated.js
 var english7 = {
   "@astryx.appShell.mobileNavigation": "Mobile navigation",
   "@astryx.appShell.skipToContent": "Skip to content"
 };
 var AppShell_generated_default = english7;
 
-// node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/AppShell.js
 init_reducedMotion_stylex();
 var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(AppShell_generated_default);
@@ -77261,13 +77261,13 @@ function AppShell({
 }
 AppShell.displayName = "AppShell";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
 var import_react76 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseContext.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseContext.js
 var import_react73 = __toESM(require_react19(), 1);
 init_sharedContext();
 init_sharedRealm();
@@ -77309,7 +77309,7 @@ function useSideNavCollapse() {
   return (0, import_react73.use)(SideNavCollapseContext);
 }
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
 var import_react74 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -77317,22 +77317,22 @@ init_tokens_stylex();
 init_AppShellMobileContext();
 init_useMergedRefs();
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavFocusTargetsContext.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavFocusTargetsContext.js
 init_sharedContext();
 var SideNavFocusTargetsContext = createSharedContext("SideNavFocusTargetsContext", 1, null);
 SideNavFocusTargetsContext.displayName = "SideNavFocusTargetsContext";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavCollapseButton.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavCollapseButton.generated.js
 var english8 = {
   "@astryx.sideNavCollapseButton.collapseSidebar": "Collapse sidebar",
   "@astryx.sideNavCollapseButton.expandSidebar": "Expand sidebar"
 };
 var SideNavCollapseButton_generated_default = english8;
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavCollapseButton.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
@@ -77449,7 +77449,7 @@ function useSideNavCollapseState(collapsible, handleRef, handleSnapshot) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
 var import_react75 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -77464,14 +77464,14 @@ init_useMergedRefs();
 init_interactionModality();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/ResizeHandle.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Resizable/ResizeHandle.generated.js
 var english9 = {
   "@astryx.resizable.collapsed": "Collapsed",
   "@astryx.resizable.handle.label": "Resize handle"
 };
 var ResizeHandle_generated_default = english9;
 
-// node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
+// ../../../node_modules/@astryxdesign/core/dist/Resizable/ResizeHandle.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
@@ -77913,7 +77913,7 @@ function ResizeHandle({
 }
 ResizeHandle.displayName = "ResizeHandle";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
 init_themeProps();
 init_SizeContext();
 init_useDevWarning();
@@ -77925,14 +77925,14 @@ init_focusReturn();
 init_interactionModality();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNav.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNav.generated.js
 var english10 = {
   "@astryx.sideNav.label": "Side navigation",
   "@astryx.sideNav.resizeSidebar": "Resize sidebar"
 };
 var SideNav_generated_default = english10;
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNav.js
 init_isRenderable();
 var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNav_generated_default);
@@ -78427,18 +78427,18 @@ function railRows(nav, rows) {
 }
 SideNav.displayName = "SideNav";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 var import_react87 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 var import_react77 = __toESM(require_react19(), 1);
 init_stylex();
 init_useLayer();
 
-// node_modules/@astryxdesign/core/dist/Layer/outsidePanClaim.js
+// ../../../node_modules/@astryxdesign/core/dist/Layer/outsidePanClaim.js
 init_gestureCounter();
 init_outsidePress();
 init_clickGuard();
@@ -78469,11 +78469,11 @@ function watchOutsidePresses(layer, triggerRef, closesRef, dismiss) {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 init_gestureCounter();
 init_useIsomorphicLayoutEffect();
 
-// node_modules/@astryxdesign/core/dist/Popover/popoverAnchor.js
+// ../../../node_modules/@astryxdesign/core/dist/Popover/popoverAnchor.js
 function resolvePopoverAnchor(anchorRef) {
   const element = anchorRef.current;
   if (element == null || !element.isConnected) {
@@ -78489,7 +78489,7 @@ function resolvePopoverAnchor(anchorRef) {
   return element;
 }
 
-// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 init_useAnnounce();
 init_flatTree();
 init_useFocusTrap();
@@ -78504,7 +78504,7 @@ init_focusableSelector();
 init_useDevWarning();
 init_focusOutline_stylex();
 
-// node_modules/@astryxdesign/core/dist/Popover/surfaceEdge.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Popover/surfaceEdge.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var RING_WIDTH = focusVars["--focus-outline-width"];
@@ -78528,7 +78528,7 @@ var surfaceEdgeStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 init_mergeProps();
 init_isFocusDetached();
 init_sharedRealm();
@@ -78537,13 +78537,13 @@ init_paddingStyles_stylex();
 init_naming();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Popover/usePopover.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Popover/usePopover.generated.js
 var english11 = {
   "@astryx.popover.close": "Close popover"
 };
 var usePopover_generated_default = english11;
 
-// node_modules/@astryxdesign/core/dist/Popover/usePopover.js
+// ../../../node_modules/@astryxdesign/core/dist/Popover/usePopover.js
 var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(usePopover_generated_default);
 var FALLBACK_CLOSE_SELECTOR = "[data-astryx-popover-fallback-close]";
@@ -78946,32 +78946,32 @@ function usePopoverInternal(options = {}) {
   return usePopoverImplementation(options);
 }
 
-// node_modules/@astryxdesign/core/dist/Link/Link.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
 var import_react79 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Tooltip/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Tooltip/index.js
 init_useTooltip();
 init_Tooltip();
 
-// node_modules/@astryxdesign/core/dist/Text/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Text/index.js
 init_Text();
 
-// node_modules/@astryxdesign/core/dist/Heading/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Heading/index.js
 init_Heading();
 
-// node_modules/@astryxdesign/core/dist/Link/Link.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
 init_textClampContext();
 
-// node_modules/@astryxdesign/core/dist/VisuallyHidden/index.js
+// ../../../node_modules/@astryxdesign/core/dist/VisuallyHidden/index.js
 init_VisuallyHidden();
 
-// node_modules/@astryxdesign/core/dist/Link/Link.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
 init_useLinkComponent();
 init_useFocusAcrossSwap();
 
-// node_modules/@astryxdesign/core/dist/Link/computeTargetAndRel.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/computeTargetAndRel.js
 var BLANK_TARGET_REL_TOKENS = ["noopener", "noreferrer"];
 function computeTargetAndRel(target, rel) {
   if (target !== "_blank") {
@@ -78992,7 +78992,7 @@ function computeTargetAndRel(target, rel) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/InteractiveRoleContext/InteractiveRoleContext.js
+// ../../../node_modules/@astryxdesign/core/dist/InteractiveRoleContext/InteractiveRoleContext.js
 var import_react78 = __toESM(require_react19(), 1);
 init_sharedContext();
 var InteractiveRoleContext = createSharedContext("InteractiveRoleContext", 1, null);
@@ -79001,7 +79001,7 @@ function useInteractiveRoleContext() {
   return (0, import_react78.use)(InteractiveRoleContext);
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useInteractiveRole.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useInteractiveRole.js
 function useInteractiveRole({
   href,
   onClick,
@@ -79020,7 +79020,7 @@ function useInteractiveRole({
   return "inert";
 }
 
-// node_modules/@astryxdesign/core/dist/Link/Link.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
 init_themeProps();
 init_focusOutline_stylex();
 init_interactionOverlay_stylex();
@@ -79028,13 +79028,13 @@ init_usePressFeedback();
 init_disabledInteraction();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Link/Link.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Link/Link.generated.js
 var english12 = {
   "@astryx.link.newTab": "(opens in new tab)"
 };
 var Link_generated_default = english12;
 
-// node_modules/@astryxdesign/core/dist/Link/Link.js
+// ../../../node_modules/@astryxdesign/core/dist/Link/Link.js
 var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Link_generated_default);
 var styles17 = {
@@ -79280,7 +79280,7 @@ function Link({
 }
 Link.displayName = "Link";
 
-// node_modules/@astryxdesign/core/dist/NavItem/navItemStyles.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/NavItem/navItemStyles.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var navItemStyles = {
@@ -79342,14 +79342,14 @@ var navItemStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_focusOutline_stylex();
 init_interactionOverlay_stylex();
 init_usePressFeedback();
 init_useLinkComponent();
 init_Text();
 
-// node_modules/@astryxdesign/core/dist/utils/chainEventHandlers.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/chainEventHandlers.js
 function chainEventHandlers(...handlers) {
   return (event) => {
     for (const handler of handlers) {
@@ -79358,15 +79358,15 @@ function chainEventHandlers(...handlers) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_nodeType();
 init_useMergedRefs();
 
-// node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
 var import_react81 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 
-// node_modules/@astryxdesign/core/dist/hooks/useListFocus.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useListFocus.js
 var import_react80 = __toESM(require_react19(), 1);
 init_isRtlElement();
 init_useIsomorphicLayoutEffect();
@@ -79707,7 +79707,7 @@ function useInternalListFocus(options = {}) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuHover.js
 init_useMediaQuery();
 init_focusReturn();
 init_nodeType();
@@ -80060,19 +80060,19 @@ function useMenuHover(options) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_useClickableContainer();
 
-// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 var import_react83 = __toESM(require_react19(), 1);
 init_gestureCounter();
 init_useCommittedRef();
 init_inputHold();
 
-// node_modules/@astryxdesign/core/dist/hooks/menuPressValues.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressValues.js
 var MENU_PRESS_HANDOFF_PX = 10;
 
-// node_modules/@astryxdesign/core/dist/hooks/menuPressGesture.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressGesture.js
 var MENU_PRESS_SETTLE_MS = 300;
 var MENU_PRESS_HANDOFF_PX2 = MENU_PRESS_HANDOFF_PX;
 var IDLE_MENU_PRESS = {
@@ -80382,19 +80382,19 @@ function stepTracking(gesture, event) {
   }
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_menuPressMarker();
 
-// node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
 var import_react82 = __toESM(require_react19(), 1);
 
-// node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
 init_longPress();
 init_inputAge();
 init_clickGuard();
 init_nodeType();
 
-// node_modules/@astryxdesign/core/dist/utils/pressClaim.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/pressClaim.js
 init_sharedRealm();
 var claims = sharedState("utils/press-claim/state", 1, () => ({
   watchers: /* @__PURE__ */ new Set()
@@ -80411,7 +80411,7 @@ function watchPressClaims(watcher) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/longPressDetector.js
 var DEFAULT_DELAY_MS = LONG_PRESS_DURATION_MS;
 var DEFAULT_MOVE_CANCEL_PX = LONG_PRESS_ALLOWABLE_MOVEMENT_PX;
 function createLongPressDetector(initial) {
@@ -80573,7 +80573,7 @@ function createLongPressDetector(initial) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useLongPress.js
 init_useIsomorphicLayoutEffect();
 function useLongPressDetector(options) {
   const [detector] = (0, import_react82.useState)(() => createLongPressDetector(options));
@@ -80592,12 +80592,12 @@ function useLongPressDetector(options) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_longPress();
 init_scroll();
 init_scrollView();
 
-// node_modules/@astryxdesign/core/dist/utils/edgeAutoscroll.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/edgeAutoscroll.js
 function edgeAutoscroll(options) {
   const {
     intervalMs,
@@ -80653,12 +80653,12 @@ function edgeAutoscroll(options) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_inputStream();
 init_focusReturn();
 init_interactionModality();
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/menuPressLit.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/menuPressLit.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var MENU_PRESS_LIT = "data-astryx-menu-press-lit";
@@ -80694,7 +80694,7 @@ var styles18 = {
 };
 var menuPressLitRowStyle = styles18.row;
 
-// node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useMenuPress.js
 init_clickGuard();
 var MENU_PRESS_ROOT_SELECTOR = `[${MENU_PRESS_MARKER}]`;
 var MENU_PRESS_SURFACE_ATTR = "data-astryx-menu-press-surface";
@@ -81426,7 +81426,7 @@ function useMenuPressInternal(input, {
   }), [press2, triggerClickPointerType, triggerContext]);
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/menuPressOnItems.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/menuPressOnItems.js
 function pressOnItemsOnly(onPointerDown2, itemSelector) {
   return (event) => {
     const target = event.target;
@@ -81441,7 +81441,7 @@ function pressOnItemsOnly(onPointerDown2, itemSelector) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/DropdownMenu/menuTouchAction.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/DropdownMenu/menuTouchAction.stylex.js
 var menuTouchActionStyles = {
   fits: {
     kFalU9: "x1j4r261",
@@ -81454,7 +81454,7 @@ var menuTouchActionStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/DropdownMenu/useMenuOverflow.js
+// ../../../node_modules/@astryxdesign/core/dist/DropdownMenu/useMenuOverflow.js
 var import_react85 = __toESM(require_react19(), 1);
 init_useAttachment();
 init_useIsomorphicLayoutEffect();
@@ -81521,7 +81521,7 @@ function useMenuOverflow(menuRef, content, isOpen, expectedOverflow) {
   return measured != null && Object.is(measured.content, content) ? measured.hasOverflow : expectedOverflow;
 }
 
-// node_modules/@astryxdesign/core/dist/NavMenu/NavMenuContext.js
+// ../../../node_modules/@astryxdesign/core/dist/NavMenu/NavMenuContext.js
 var import_react86 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 init_sharedContext();
@@ -81534,18 +81534,18 @@ NavHeadingMenuHostContext.displayName = "NavHeadingMenuHostContext";
 var NavHeadingMenuContext = createLayerScopedContext("NavHeadingMenuContext", 1, null);
 NavHeadingMenuContext.displayName = "NavHeadingMenuContext";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_themeProps();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavHeading.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavHeading.generated.js
 var english13 = {
   "@astryx.sideNav.heading.dialogLabel": "Navigation menu",
   "@astryx.sideNav.heading.openMenu": "{heading}, Open menu"
 };
 var SideNavHeading_generated_default = english13;
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavHeading.js
 init_isRenderable();
 var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(SideNavHeading_generated_default);
@@ -82323,7 +82323,7 @@ function SideNavHeading({
 }
 SideNavHeading.displayName = "SideNavHeading";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
 var import_react88 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -82336,7 +82336,7 @@ init_interactionOverlay_stylex();
 init_usePressFeedback();
 init_useClickableContainer();
 
-// node_modules/@astryxdesign/core/dist/AppShell/useCloseMobileDrawerOnActivate.js
+// ../../../node_modules/@astryxdesign/core/dist/AppShell/useCloseMobileDrawerOnActivate.js
 init_AppShellMobileContext();
 function useCloseMobileDrawerOnActivate(isInMobileDrawer) {
   const {
@@ -82359,13 +82359,13 @@ function isModifiedLinkClick(event) {
   return click?.currentTarget?.hasAttribute?.("href") === true && isModifiedClick(click) && !click.defaultPrevented;
 }
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
 init_themeProps();
 init_disabledInteraction();
 init_useMergedRefs();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavItem.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/SideNav/SideNavItem.generated.js
 var english14 = {
   "@astryx.sideNavItem.collapse": "Collapse {label}",
   "@astryx.sideNavItem.expand": "Expand {label}",
@@ -82373,7 +82373,7 @@ var english14 = {
 };
 var SideNavItem_generated_default = english14;
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavItem.js
 init_isRenderable();
 init_sharedContext();
 init_reducedMotion_stylex2();
@@ -82934,7 +82934,7 @@ function SideNavItem({
 }
 SideNavItem.displayName = "SideNavItem";
 
-// node_modules/@astryxdesign/core/dist/SideNav/SideNavSection.js
+// ../../../node_modules/@astryxdesign/core/dist/SideNav/SideNavSection.js
 var import_react89 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -83021,16 +83021,16 @@ function SideNavSection({
 }
 SideNavSection.displayName = "SideNavSection";
 
-// node_modules/@astryxdesign/core/dist/Section/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Section/index.js
 init_Section();
 
-// node_modules/@astryxdesign/core/dist/List/List.js
+// ../../../node_modules/@astryxdesign/core/dist/List/List.js
 var import_react93 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/List/ListContext.js
+// ../../../node_modules/@astryxdesign/core/dist/List/ListContext.js
 var import_react90 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var import_jsx_runtime34 = __toESM(require_jsx_runtime(), 1);
@@ -83039,15 +83039,15 @@ ListContext.displayName = "ListContext";
 var ListStaticContext = createLayerScopedContext("ListStaticContext", 1, null);
 ListStaticContext.displayName = "ListStaticContext";
 
-// node_modules/@astryxdesign/core/dist/List/List.js
+// ../../../node_modules/@astryxdesign/core/dist/List/List.js
 init_mergeProps();
 init_useMergedRefs();
 
-// node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
+// ../../../node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
 var import_react91 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/itemKey.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/itemKey.stylex.js
 var ITEM_KEY = "data-astryx-item-key";
 function itemKeyProps(itemKey) {
   return itemKey == null ? {} : {
@@ -83058,7 +83058,7 @@ function itemKeyOf(row) {
   return row.getAttribute(ITEM_KEY);
 }
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/leaving.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/leaving.stylex.js
 var LEAVING = "data-astryx-leaving";
 function markLeaving(row) {
   row.setAttribute(LEAVING, "");
@@ -83067,7 +83067,7 @@ function isLeaving(row) {
   return row.hasAttribute(LEAVING);
 }
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/travelling.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/travelling.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var TRAVELLING = "data-astryx-travelling";
@@ -83098,7 +83098,7 @@ var travellingStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
+// ../../../node_modules/@astryxdesign/core/dist/List/listLayoutUpdates.js
 init_sharedRealm();
 var reportedRows = sharedWeakMap("list/list-layout-updates/reported-rows", 1);
 function isReportedRow(row) {
@@ -83477,11 +83477,11 @@ function useListLayoutUpdates(listRef, animatedLayout) {
   return measure2;
 }
 
-// node_modules/@astryxdesign/core/dist/List/List.js
+// ../../../node_modules/@astryxdesign/core/dist/List/List.js
 init_themeProps();
 init_useDevWarning();
 
-// node_modules/@astryxdesign/core/dist/List/listReorderContext.js
+// ../../../node_modules/@astryxdesign/core/dist/List/listReorderContext.js
 var import_react92 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 init_useIsomorphicLayoutEffect();
@@ -83503,7 +83503,7 @@ function useReorderCommit(session) {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/List/List.js
+// ../../../node_modules/@astryxdesign/core/dist/List/List.js
 var import_jsx_runtime35 = __toESM(require_jsx_runtime(), 1);
 var styles22 = {
   list: {
@@ -83687,19 +83687,19 @@ function List({
 }
 List.displayName = "List";
 
-// node_modules/@astryxdesign/core/dist/List/ListItem.js
+// ../../../node_modules/@astryxdesign/core/dist/List/ListItem.js
 var import_react109 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 var import_react103 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 var import_react97 = __toESM(require_react19(), 1);
 init_stylex();
 init_mergeProps();
@@ -83707,7 +83707,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_Icon();
 
-// node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
+// ../../../node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
 var import_react94 = __toESM(require_react19(), 1);
 init_stylex();
 init_useMergedRefs();
@@ -83717,13 +83717,13 @@ init_useTooltip();
 init_tooltipPresentInterest();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/InfoTip/InfoTip.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/InfoTip/InfoTip.generated.js
 var english15 = {
   "@astryx.infoTip.label": "More information"
 };
 var InfoTip_generated_default = english15;
 
-// node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
+// ../../../node_modules/@astryxdesign/core/dist/InfoTip/InfoTip.js
 init_tokens_stylex();
 init_tokens_stylex();
 init_focusOutline_stylex();
@@ -83814,11 +83814,11 @@ function InfoTip({
 }
 InfoTip.displayName = "InfoTip";
 
-// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 init_themeProps();
 init_textDirection();
 
-// node_modules/@astryxdesign/core/dist/hooks/useInputContainer.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useInputContainer.js
 var import_react95 = __toESM(require_react19(), 1);
 init_useClickableContainer();
 var FOCUS_INPUT_TYPES = /* @__PURE__ */ new Set(["text", "password", "email", "number", "search", "tel", "url", "date", "datetime-local", "month", "time", "week"]);
@@ -83860,17 +83860,17 @@ function useInputContainer({
   });
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
 var import_react96 = __toESM(require_react19(), 1);
 
-// node_modules/@astryxdesign/core/dist/FormLayout/FormLayoutContext.js
+// ../../../node_modules/@astryxdesign/core/dist/FormLayout/FormLayoutContext.js
 init_layerScopedContext();
 var FormLayoutContext = createLayerScopedContext("FormLayoutContext", 1, {
   direction: "vertical"
 });
 FormLayoutContext.displayName = "FormLayoutContext";
 
-// node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useResolvedRequired.js
 function useResolvedOptionality({
   isRequired = false,
   isOptional = false
@@ -83911,10 +83911,10 @@ function resolveSearchTriggerRequired({
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/FieldLabel.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/FieldLabel.generated.js
 var english16 = {
   "@astryx.field.labelTooltip": "About {label}",
   "@astryx.field.optional": "Optional",
@@ -83922,7 +83922,7 @@ var english16 = {
 };
 var FieldLabel_generated_default = english16;
 
-// node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/FieldLabel.js
 var import_jsx_runtime37 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(FieldLabel_generated_default);
 var styles24 = {
@@ -84100,14 +84100,14 @@ function FieldLabel({
 }
 FieldLabel.displayName = "FieldLabel";
 
-// node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
+// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
 var import_react100 = __toESM(require_react19(), 1);
 init_stylex();
 init_mergeProps();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/hooks/useEntryAnimation.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useEntryAnimation.js
 var import_react98 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
@@ -84154,12 +84154,12 @@ function useEntryAnimation(preset = "slideDown") {
   return animate ? styles25[preset] : null;
 }
 
-// node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
+// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
 init_themeProps();
 init_textDirection();
 init_Icon();
 
-// node_modules/@astryxdesign/core/dist/FieldStatus/useFieldStatusAnnouncement.js
+// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/useFieldStatusAnnouncement.js
 var import_react99 = __toESM(require_react19(), 1);
 init_useAnnounce();
 function useFieldStatusAnnouncement(message3, type) {
@@ -84171,7 +84171,7 @@ function useFieldStatusAnnouncement(message3, type) {
   }, [announce, message3, type]);
 }
 
-// node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
+// ../../../node_modules/@astryxdesign/core/dist/FieldStatus/FieldStatus.js
 var import_jsx_runtime38 = __toESM(require_jsx_runtime(), 1);
 var statusIconMap = {
   warning: "warning",
@@ -84273,7 +84273,7 @@ function FieldStatus({
 }
 FieldStatus.displayName = "FieldStatus";
 
-// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_Spinner();
 init_useTooltip();
 init_tooltipPresentInterest();
@@ -84282,7 +84282,7 @@ init_disabledInteraction();
 init_indicator_markers_stylex();
 init_interactionOverlay_stylex();
 
-// node_modules/@astryxdesign/core/dist/hooks/useIndicatorFocusRing.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useIndicatorFocusRing.js
 var import_react101 = __toESM(require_react19(), 1);
 init_focusOutline_stylex();
 function useIndicatorFocusRing(containerRef, isDisabled2 = false) {
@@ -84311,7 +84311,7 @@ function useIndicatorFocusRing(containerRef, isDisabled2 = false) {
   }), [onFocus, onBlur2]);
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useBusyAnnouncement.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useBusyAnnouncement.js
 var import_react102 = __toESM(require_react19(), 1);
 init_useAnnounce();
 function useBusyAnnouncement(isBusy, message3, elementRef) {
@@ -84365,13 +84365,13 @@ function useBusyAnnouncement(isBusy, message3, elementRef) {
   }, []);
 }
 
-// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_usePressFeedback();
 
-// node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
 init_useTheme();
 
-// node_modules/@astryxdesign/core/dist/Indicator/CheckboxIndicator.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/CheckboxIndicator.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -84520,7 +84520,7 @@ function CheckboxIndicator({
 }
 CheckboxIndicator.displayName = "CheckboxIndicator";
 
-// node_modules/@astryxdesign/core/dist/Indicator/CheckIndicator.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/CheckIndicator.js
 init_stylex();
 init_Icon();
 init_tokens_stylex();
@@ -84595,7 +84595,7 @@ function CheckIndicator({
 }
 CheckIndicator.displayName = "CheckIndicator";
 
-// node_modules/@astryxdesign/core/dist/Indicator/RadioIndicator.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/RadioIndicator.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -84699,7 +84699,7 @@ function RadioIndicator({
 }
 RadioIndicator.displayName = "RadioIndicator";
 
-// node_modules/@astryxdesign/core/dist/Indicator/indicatorRegistry.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/indicatorRegistry.js
 init_themeIndicators();
 var defaultIndicators = {
   check: CheckIndicator,
@@ -84713,12 +84713,12 @@ function getIndicator(name2, source) {
   defaultIndicators[name2];
 }
 
-// node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/useIndicator.js
 function useIndicator(name2) {
   return getIndicator(name2, useThemeName());
 }
 
-// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_themeProps();
 init_useMergedRefs();
 init_useIsomorphicLayoutEffect();
@@ -84726,7 +84726,7 @@ init_touchHitArea();
 init_pressBox_stylex();
 init_press_stylex();
 
-// node_modules/@astryxdesign/core/dist/utils/boxHold.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/boxHold.js
 init_longPress();
 init_pressBox_stylex();
 init_browserClickWait();
@@ -84837,22 +84837,22 @@ function registerBoxHold() {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 init_touchHitArea_stylex();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/CheckboxInput/CheckboxInput.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/CheckboxInput/CheckboxInput.generated.js
 var english17 = {
   "@astryx.spinner.loading": "Loading"
 };
 var CheckboxInput_generated_default = english17;
 
-// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxRowPressContext.js
+// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxRowPressContext.js
 init_layerScopedContext();
 var CheckboxRowPressContext = createLayerScopedContext("CheckboxRowPressContext", 1, false);
 CheckboxRowPressContext.displayName = "CheckboxRowPressContext";
 
-// node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
+// ../../../node_modules/@astryxdesign/core/dist/CheckboxInput/CheckboxInput.js
 var import_jsx_runtime42 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(CheckboxInput_generated_default);
 registerBoxHold();
@@ -85178,11 +85178,11 @@ function DisabledMessageTooltip({
 }
 CheckboxInput.displayName = "CheckboxInput";
 
-// node_modules/@astryxdesign/core/dist/List/ListItem.js
+// ../../../node_modules/@astryxdesign/core/dist/List/ListItem.js
 init_mergeProps();
 init_press_stylex();
 
-// node_modules/@astryxdesign/core/dist/Item/Item.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
 var import_react108 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -85191,34 +85191,34 @@ init_isRenderable();
 init_mergeProps();
 init_useFocusAcrossSwap();
 
-// node_modules/@astryxdesign/core/dist/Item/ItemDescriptionContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/ItemDescriptionContext.js
 init_sharedContext();
 var ItemDescriptionContext = createSharedContext("ItemDescriptionContext", 1, null);
 ItemDescriptionContext.displayName = "ItemDescriptionContext";
 
-// node_modules/@astryxdesign/core/dist/Item/ItemLabelContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/ItemLabelContext.js
 init_sharedContext();
 var ItemLabelContext = createSharedContext("ItemLabelContext", 1, null);
 ItemLabelContext.displayName = "ItemLabelContext";
 var ItemLabelNeededContext = createSharedContext("ItemLabelNeededContext", 1, false);
 ItemLabelNeededContext.displayName = "ItemLabelNeededContext";
 
-// node_modules/@astryxdesign/core/dist/Item/ItemListRowContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/ItemListRowContext.js
 init_sharedContext();
 var ItemListRowContext = createSharedContext("ItemListRowContext", 1, false);
 ItemListRowContext.displayName = "ItemListRowContext";
 
-// node_modules/@astryxdesign/core/dist/Item/ItemMarkerColumnsContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/ItemMarkerColumnsContext.js
 init_sharedContext();
 var ItemMarkerColumnsContext = createSharedContext("ItemMarkerColumnsContext", 1, null);
 ItemMarkerColumnsContext.displayName = "ItemMarkerColumnsContext";
 
-// node_modules/@astryxdesign/core/dist/Item/ItemTrailingContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/ItemTrailingContext.js
 init_sharedContext();
 var ItemTrailingContext = createSharedContext("ItemTrailingContext", 2, null);
 ItemTrailingContext.displayName = "ItemTrailingContext";
 
-// node_modules/@astryxdesign/core/dist/Item/Item.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
 init_useMergedRefs();
 init_useIsomorphicLayoutEffect();
 init_useLinkComponent();
@@ -85227,7 +85227,7 @@ init_useDevWarning();
 init_themeProps();
 init_focusOutline_stylex();
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/focusOwner.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/focusOwner.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var focusOwnerProps = {
@@ -85260,14 +85260,14 @@ var styles31 = {
 var focusWithinOwner = styles31.focusWithinOwner;
 var focusWithinOwnerOverlay = styles31.focusWithinOwnerOverlay;
 
-// node_modules/@astryxdesign/core/dist/Item/Item.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
 init_interactionOverlay_stylex();
 init_press_stylex();
 init_coarsePointer();
 init_disabledInteraction();
 init_usePressFeedback();
 
-// node_modules/@astryxdesign/core/dist/Swipe/swipeHost.js
+// ../../../node_modules/@astryxdesign/core/dist/Swipe/swipeHost.js
 var HOST = /* @__PURE__ */ Symbol.for("@astryxdesign/core/swipe/host");
 function makeSwipe(host) {
   const swipe = Object.freeze(Object.defineProperty({}, HOST, {
@@ -85292,7 +85292,7 @@ function swipeWithItemKey(swipe, itemKey) {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/Swipe/swipeHost.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Swipe/swipeHost.stylex.js
 var swipeHostStyles = {
   root: {
     kFalU9: "xge0x1e",
@@ -85301,7 +85301,7 @@ var swipeHostStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/Item/Item.js
+// ../../../node_modules/@astryxdesign/core/dist/Item/Item.js
 var import_jsx_runtime44 = __toESM(require_jsx_runtime(), 1);
 var DeprecatedSwipeLayer = /* @__PURE__ */ (0, import_react108.lazy)(async () => Promise.resolve().then(() => (init_SwipeActionsLayer(), SwipeActionsLayer_exports)));
 var ARIA_SELECTED_ROLES = /* @__PURE__ */ new Set(["option", "tab", "row", "gridcell", "columnheader", "rowheader", "treeitem"]);
@@ -85819,7 +85819,7 @@ function Item({
 }
 Item.displayName = "Item";
 
-// node_modules/@astryxdesign/core/dist/List/ListItem.js
+// ../../../node_modules/@astryxdesign/core/dist/List/ListItem.js
 init_themeProps();
 init_useMergedRefs();
 init_touchHitArea();
@@ -86129,13 +86129,13 @@ function ListItem({
 }
 ListItem.displayName = "ListItem";
 
-// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 var import_react114 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Field/Field.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/Field.js
 var import_react110 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -86273,7 +86273,7 @@ function Field({
 }
 Field.displayName = "Field";
 
-// node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
 init_Button();
 init_buttonHitArea();
 init_hitArea();
@@ -86281,13 +86281,13 @@ init_Icon();
 init_themeProps();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/InputClearButton.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Field/InputClearButton.generated.js
 var english18 = {
   "@astryx.inputClearButton.tooltip": "Clear"
 };
 var InputClearButton_generated_default = english18;
 
-// node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/InputClearButton.js
 var import_jsx_runtime47 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(InputClearButton_generated_default);
 var PART_REACH = 2;
@@ -86405,7 +86405,7 @@ function InternalInputClearButton(props2) {
 }
 InputClearButton.displayName = "InputClearButton";
 
-// node_modules/@astryxdesign/core/dist/Field/inputStyles.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/inputStyles.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var inputWrapperStyles = {
@@ -86530,7 +86530,7 @@ var selectorTriggerUncappedLineBoxStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_Icon();
 init_isRenderable();
 init_disabledInteraction();
@@ -86540,7 +86540,7 @@ init_VisuallyHidden();
 init_useDevWarning();
 init_ime();
 
-// node_modules/@astryxdesign/core/dist/Field/textEntryTraits.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/textEntryTraits.js
 function textEntryTraitAttributes({
   enterKeyHint,
   inputMode,
@@ -86563,12 +86563,12 @@ function textEntryTraitAttributes({
   return attributes;
 }
 
-// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_groupStyles();
 init_mergeProps();
 init_SizeContext();
 
-// node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
 var import_react111 = __toESM(require_react19(), 1);
 init_stylex();
 init_Icon();
@@ -86579,7 +86579,7 @@ init_themeProps();
 init_focusOutline_stylex();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useInputStatusIcon.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useInputStatusIcon.generated.js
 var english19 = {
   "@astryx.input.statusButton.error": "Error details",
   "@astryx.input.statusButton.success": "Success details",
@@ -86587,7 +86587,7 @@ var english19 = {
 };
 var useInputStatusIcon_generated_default = english19;
 
-// node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useInputStatusIcon.js
 init_textDirection();
 var import_jsx_runtime48 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(useInputStatusIcon_generated_default);
@@ -86694,11 +86694,11 @@ function useInputStatusIcon({
   };
 }
 
-// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_InputGroupContext();
 init_InputGroupInternalContext();
 
-// node_modules/@astryxdesign/core/dist/Field/fieldParts.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/fieldParts.js
 var import_react112 = __toESM(require_react19(), 1);
 init_InputGroupContext();
 init_useDevWarning();
@@ -86741,7 +86741,7 @@ function useFieldInputStyling(component, restProps, containerProps) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Field/inputDisabledFocus.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/inputDisabledFocus.js
 init_tokens_stylex();
 init_tokens_stylex();
 var inputDisabledFocusStyles = {
@@ -86772,11 +86772,11 @@ var inputDisabledFocusStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_themeProps();
 init_useMergedRefs();
 
-// node_modules/@astryxdesign/core/dist/utils/setInputValue.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/setInputValue.js
 function setInputValue(input, value) {
   const setNativeValue = Object.getOwnPropertyDescriptor(input.ownerDocument.defaultView?.HTMLInputElement.prototype ?? HTMLInputElement.prototype, "value")?.set;
   setNativeValue?.call(input, value);
@@ -86785,11 +86785,11 @@ function setInputValue(input, value) {
   }));
 }
 
-// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 init_useMobileKeyboard();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/TextInput/TextInput.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/TextInput/TextInput.generated.js
 var english20 = {
   "@astryx.field.errorFallback": "Invalid value",
   "@astryx.spinner.loading": "Loading",
@@ -86797,7 +86797,7 @@ var english20 = {
 };
 var TextInput_generated_default = english20;
 
-// node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
+// ../../../node_modules/@astryxdesign/core/dist/TextInput/TextInput.js
 var import_jsx_runtime49 = __toESM(require_jsx_runtime(), 1);
 var sizeStyles5 = inputRowSizeStyles;
 registerEnglishFallback(TextInput_generated_default);
@@ -87051,7 +87051,7 @@ function TextInput({
 }
 TextInput.displayName = "TextInput";
 
-// node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
+// ../../../node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
 var import_react115 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -87059,10 +87059,10 @@ init_tokens_stylex();
 init_isRenderable();
 init_disabledInteraction();
 
-// node_modules/@astryxdesign/core/dist/Spinner/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Spinner/index.js
 init_Spinner();
 
-// node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
+// ../../../node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
 init_useAnnounce();
 init_SizeContext();
 init_themeProps();
@@ -87070,7 +87070,7 @@ init_useMergedRefs();
 init_useMobileKeyboard();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/TextArea/TextArea.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/TextArea/TextArea.generated.js
 var english21 = {
   "@astryx.field.errorFallback": "Invalid value",
   "@astryx.spinner.loading": "Loading",
@@ -87080,7 +87080,7 @@ var english21 = {
 };
 var TextArea_generated_default = english21;
 
-// node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
+// ../../../node_modules/@astryxdesign/core/dist/TextArea/TextArea.js
 init_VisuallyHidden();
 init_useDevWarning();
 var import_jsx_runtime50 = __toESM(require_jsx_runtime(), 1);
@@ -87419,7 +87419,7 @@ function TextArea({
 }
 TextArea.displayName = "TextArea";
 
-// node_modules/@astryxdesign/core/dist/Stack/Stack.js
+// ../../../node_modules/@astryxdesign/core/dist/Stack/Stack.js
 var import_react116 = __toESM(require_react19(), 1);
 init_stylex();
 init_padding_stylex();
@@ -87503,7 +87503,7 @@ function Stack({
 }
 Stack.displayName = "Stack";
 
-// node_modules/@astryxdesign/core/dist/HStack/HStack.js
+// ../../../node_modules/@astryxdesign/core/dist/HStack/HStack.js
 var import_jsx_runtime51 = __toESM(require_jsx_runtime(), 1);
 function HStack({
   ref,
@@ -87523,7 +87523,7 @@ function HStack({
 }
 HStack.displayName = "HStack";
 
-// node_modules/@astryxdesign/core/dist/VStack/VStack.js
+// ../../../node_modules/@astryxdesign/core/dist/VStack/VStack.js
 var import_jsx_runtime52 = __toESM(require_jsx_runtime(), 1);
 function VStack({
   ref,
@@ -87543,7 +87543,7 @@ function VStack({
 }
 VStack.displayName = "VStack";
 
-// node_modules/@astryxdesign/core/dist/StatusDot/StatusDot.js
+// ../../../node_modules/@astryxdesign/core/dist/StatusDot/StatusDot.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -87643,7 +87643,7 @@ function StatusDot({
 }
 StatusDot.displayName = "StatusDot";
 
-// node_modules/@astryxdesign/core/dist/Badge/Badge.js
+// ../../../node_modules/@astryxdesign/core/dist/Badge/Badge.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -87800,7 +87800,7 @@ function Badge({
 }
 Badge.displayName = "Badge";
 
-// node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
+// ../../../node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
 var import_react120 = __toESM(require_react19(), 1);
 init_useIsHydrating();
 init_useSettledOpen();
@@ -87820,7 +87820,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_container_stylex();
 
-// node_modules/@astryxdesign/core/dist/Layout/containerCorners.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/containerCorners.stylex.js
 var containerCornerStyles = {
   ownRadius: {
     "--_container-radius-top-left": "x1uknvjc",
@@ -87849,12 +87849,12 @@ var containerCornerStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
+// ../../../node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
 init_padding_stylex();
 init_mergeProps();
 init_devWarning();
 
-// node_modules/@astryxdesign/core/dist/Dialog/DialogContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Dialog/DialogContext.js
 var import_react119 = __toESM(require_react19(), 1);
 init_sharedContext();
 var DialogContext = createSharedContext("DialogContext", 1, null);
@@ -87863,7 +87863,7 @@ function useDialogContext() {
   return (0, import_react119.use)(DialogContext);
 }
 
-// node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
+// ../../../node_modules/@astryxdesign/core/dist/Dialog/Dialog.js
 init_themeProps();
 init_LayoutContainerContext();
 init_focusOutline_stylex();
@@ -88369,7 +88369,7 @@ function Dialog({
 }
 Dialog.displayName = "Dialog";
 
-// node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
+// ../../../node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
 var import_react121 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
@@ -88383,13 +88383,13 @@ init_themeProps();
 init_useMergedRefs();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Dialog/DialogHeader.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Dialog/DialogHeader.generated.js
 var english22 = {
   "@astryx.dialog.close": "Close"
 };
 var DialogHeader_generated_default = english22;
 
-// node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
+// ../../../node_modules/@astryxdesign/core/dist/Dialog/DialogHeader.js
 var import_jsx_runtime56 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(DialogHeader_generated_default);
 var TITLE_OFFSET = "--_dialog-header-title-offset";
@@ -88518,7 +88518,7 @@ function DialogHeader({
 }
 DialogHeader.displayName = "DialogHeader";
 
-// node_modules/@astryxdesign/core/dist/Grid/Grid.js
+// ../../../node_modules/@astryxdesign/core/dist/Grid/Grid.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -88802,13 +88802,13 @@ function Grid({
 }
 Grid.displayName = "Grid";
 
-// node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
+// ../../../node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
 var import_react122 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Card/Card.js
+// ../../../node_modules/@astryxdesign/core/dist/Card/Card.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -88816,7 +88816,7 @@ init_container_stylex();
 init_padding_stylex();
 init_themeProps();
 
-// node_modules/@astryxdesign/core/dist/Layout/LayoutContainerScope.js
+// ../../../node_modules/@astryxdesign/core/dist/Layout/LayoutContainerScope.js
 init_LayoutContainerContext();
 var import_jsx_runtime58 = __toESM(require_jsx_runtime(), 1);
 function LayoutContainerScope({
@@ -88829,7 +88829,7 @@ function LayoutContainerScope({
   });
 }
 
-// node_modules/@astryxdesign/core/dist/Card/Card.js
+// ../../../node_modules/@astryxdesign/core/dist/Card/Card.js
 var import_jsx_runtime59 = __toESM(require_jsx_runtime(), 1);
 var styles43 = {
   card: {
@@ -89005,7 +89005,7 @@ function Card({
 }
 Card.displayName = "Card";
 
-// node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
+// ../../../node_modules/@astryxdesign/core/dist/ClickableCard/ClickableCard.js
 init_useClickableContainer();
 init_useLinkComponent();
 init_themeProps();
@@ -89203,7 +89203,7 @@ function ClickableCard({
 }
 ClickableCard.displayName = "ClickableCard";
 
-// node_modules/@astryxdesign/core/dist/Blockquote/Blockquote.js
+// ../../../node_modules/@astryxdesign/core/dist/Blockquote/Blockquote.js
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
@@ -89247,17 +89247,17 @@ function Blockquote({
 }
 Blockquote.displayName = "Blockquote";
 
-// node_modules/@astryxdesign/core/dist/Banner/Banner.js
+// ../../../node_modules/@astryxdesign/core/dist/Banner/Banner.js
 var import_react124 = __toESM(require_react19(), 1);
 init_stylex();
 init_Button();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
+// ../../../node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
 var import_react123 = __toESM(require_react19(), 1);
 
-// node_modules/@astryxdesign/core/dist/Collapsible/CollapsibleGroupContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Collapsible/CollapsibleGroupContext.js
 init_layerScopedContext();
 init_sharedContext();
 var CollapsibleGroupContext = createSharedContext("CollapsibleGroupContext", 1, null);
@@ -89265,7 +89265,7 @@ CollapsibleGroupContext.displayName = "CollapsibleGroupContext";
 var CollapsibleGroupPresentationContext = createLayerScopedContext("CollapsibleGroupPresentationContext", 1, null);
 CollapsibleGroupPresentationContext.displayName = "CollapsibleGroupPresentationContext";
 
-// node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
+// ../../../node_modules/@astryxdesign/core/dist/Collapsible/useCollapsible.js
 function useCollapsible(options) {
   const {
     isCollapsible,
@@ -89324,12 +89324,12 @@ function useCollapsible(options) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Banner/Banner.js
+// ../../../node_modules/@astryxdesign/core/dist/Banner/Banner.js
 init_edgeCompensation_stylex();
 init_themeProps();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Banner/Banner.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Banner/Banner.generated.js
 var english23 = {
   "@astryx.banner.collapse": "Collapse",
   "@astryx.banner.dismiss": "Dismiss",
@@ -89338,7 +89338,7 @@ var english23 = {
 };
 var Banner_generated_default = english23;
 
-// node_modules/@astryxdesign/core/dist/Banner/Banner.js
+// ../../../node_modules/@astryxdesign/core/dist/Banner/Banner.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 var import_jsx_runtime62 = __toESM(require_jsx_runtime(), 1);
@@ -89703,13 +89703,13 @@ function Banner({
 }
 Banner.displayName = "Banner";
 
-// node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
+// ../../../node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
 var import_react126 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/hooks/AnnounceRenderedText.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/AnnounceRenderedText.js
 var import_react125 = __toESM(require_react19(), 1);
 init_useAnnounceRenderedText();
 var import_jsx_runtime63 = __toESM(require_jsx_runtime(), 1);
@@ -89724,7 +89724,7 @@ function AnnounceRenderedText(props2) {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
+// ../../../node_modules/@astryxdesign/core/dist/EmptyState/EmptyState.js
 init_isRenderable();
 init_mergeProps();
 init_themeProps();
@@ -89812,7 +89812,7 @@ function EmptyState({
 }
 EmptyState.displayName = "EmptyState";
 
-// node_modules/@heroicons/react/24/outline/esm/AdjustmentsHorizontalIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/AdjustmentsHorizontalIcon.js
 var React11 = __toESM(require_react19(), 1);
 function AdjustmentsHorizontalIcon({
   title,
@@ -89840,7 +89840,7 @@ function AdjustmentsHorizontalIcon({
 var ForwardRef = /* @__PURE__ */ React11.forwardRef(AdjustmentsHorizontalIcon);
 var AdjustmentsHorizontalIcon_default = ForwardRef;
 
-// node_modules/@heroicons/react/24/outline/esm/ArrowDownTrayIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowDownTrayIcon.js
 var React12 = __toESM(require_react19(), 1);
 function ArrowDownTrayIcon({
   title,
@@ -89868,7 +89868,7 @@ function ArrowDownTrayIcon({
 var ForwardRef2 = /* @__PURE__ */ React12.forwardRef(ArrowDownTrayIcon);
 var ArrowDownTrayIcon_default = ForwardRef2;
 
-// node_modules/@heroicons/react/24/outline/esm/ArrowLeftIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowLeftIcon.js
 var React13 = __toESM(require_react19(), 1);
 function ArrowLeftIcon({
   title,
@@ -89896,7 +89896,7 @@ function ArrowLeftIcon({
 var ForwardRef3 = /* @__PURE__ */ React13.forwardRef(ArrowLeftIcon);
 var ArrowLeftIcon_default = ForwardRef3;
 
-// node_modules/@heroicons/react/24/outline/esm/ArrowPathIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowPathIcon.js
 var React14 = __toESM(require_react19(), 1);
 function ArrowPathIcon({
   title,
@@ -89924,7 +89924,7 @@ function ArrowPathIcon({
 var ForwardRef4 = /* @__PURE__ */ React14.forwardRef(ArrowPathIcon);
 var ArrowPathIcon_default = ForwardRef4;
 
-// node_modules/@heroicons/react/24/outline/esm/ArrowRightIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowRightIcon.js
 var React15 = __toESM(require_react19(), 1);
 function ArrowRightIcon({
   title,
@@ -89952,7 +89952,7 @@ function ArrowRightIcon({
 var ForwardRef5 = /* @__PURE__ */ React15.forwardRef(ArrowRightIcon);
 var ArrowRightIcon_default = ForwardRef5;
 
-// node_modules/@heroicons/react/24/outline/esm/ArrowUpTrayIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowUpTrayIcon.js
 var React16 = __toESM(require_react19(), 1);
 function ArrowUpTrayIcon({
   title,
@@ -89980,7 +89980,7 @@ function ArrowUpTrayIcon({
 var ForwardRef6 = /* @__PURE__ */ React16.forwardRef(ArrowUpTrayIcon);
 var ArrowUpTrayIcon_default = ForwardRef6;
 
-// node_modules/@heroicons/react/24/outline/esm/ArrowsPointingOutIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowsPointingOutIcon.js
 var React17 = __toESM(require_react19(), 1);
 function ArrowsPointingOutIcon({
   title,
@@ -90008,7 +90008,7 @@ function ArrowsPointingOutIcon({
 var ForwardRef7 = /* @__PURE__ */ React17.forwardRef(ArrowsPointingOutIcon);
 var ArrowsPointingOutIcon_default = ForwardRef7;
 
-// node_modules/@heroicons/react/24/outline/esm/ArrowsRightLeftIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ArrowsRightLeftIcon.js
 var React18 = __toESM(require_react19(), 1);
 function ArrowsRightLeftIcon({
   title,
@@ -90036,7 +90036,7 @@ function ArrowsRightLeftIcon({
 var ForwardRef8 = /* @__PURE__ */ React18.forwardRef(ArrowsRightLeftIcon);
 var ArrowsRightLeftIcon_default = ForwardRef8;
 
-// node_modules/@heroicons/react/24/outline/esm/BeakerIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/BeakerIcon.js
 var React19 = __toESM(require_react19(), 1);
 function BeakerIcon({
   title,
@@ -90064,7 +90064,7 @@ function BeakerIcon({
 var ForwardRef9 = /* @__PURE__ */ React19.forwardRef(BeakerIcon);
 var BeakerIcon_default = ForwardRef9;
 
-// node_modules/@heroicons/react/24/outline/esm/BoltIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/BoltIcon.js
 var React20 = __toESM(require_react19(), 1);
 function BoltIcon({
   title,
@@ -90092,7 +90092,7 @@ function BoltIcon({
 var ForwardRef10 = /* @__PURE__ */ React20.forwardRef(BoltIcon);
 var BoltIcon_default = ForwardRef10;
 
-// node_modules/@heroicons/react/24/outline/esm/ChatBubbleBottomCenterTextIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ChatBubbleBottomCenterTextIcon.js
 var React21 = __toESM(require_react19(), 1);
 function ChatBubbleBottomCenterTextIcon({
   title,
@@ -90120,7 +90120,7 @@ function ChatBubbleBottomCenterTextIcon({
 var ForwardRef11 = /* @__PURE__ */ React21.forwardRef(ChatBubbleBottomCenterTextIcon);
 var ChatBubbleBottomCenterTextIcon_default = ForwardRef11;
 
-// node_modules/@heroicons/react/24/outline/esm/CheckCircleIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/CheckCircleIcon.js
 var React22 = __toESM(require_react19(), 1);
 function CheckCircleIcon({
   title,
@@ -90148,7 +90148,7 @@ function CheckCircleIcon({
 var ForwardRef12 = /* @__PURE__ */ React22.forwardRef(CheckCircleIcon);
 var CheckCircleIcon_default = ForwardRef12;
 
-// node_modules/@heroicons/react/24/outline/esm/CheckIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/CheckIcon.js
 var React23 = __toESM(require_react19(), 1);
 function CheckIcon({
   title,
@@ -90176,7 +90176,7 @@ function CheckIcon({
 var ForwardRef13 = /* @__PURE__ */ React23.forwardRef(CheckIcon);
 var CheckIcon_default = ForwardRef13;
 
-// node_modules/@heroicons/react/24/outline/esm/ChevronDownIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ChevronDownIcon.js
 var React24 = __toESM(require_react19(), 1);
 function ChevronDownIcon({
   title,
@@ -90204,7 +90204,7 @@ function ChevronDownIcon({
 var ForwardRef14 = /* @__PURE__ */ React24.forwardRef(ChevronDownIcon);
 var ChevronDownIcon_default = ForwardRef14;
 
-// node_modules/@heroicons/react/24/outline/esm/ChevronRightIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ChevronRightIcon.js
 var React25 = __toESM(require_react19(), 1);
 function ChevronRightIcon({
   title,
@@ -90232,7 +90232,7 @@ function ChevronRightIcon({
 var ForwardRef15 = /* @__PURE__ */ React25.forwardRef(ChevronRightIcon);
 var ChevronRightIcon_default = ForwardRef15;
 
-// node_modules/@heroicons/react/24/outline/esm/CircleStackIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/CircleStackIcon.js
 var React26 = __toESM(require_react19(), 1);
 function CircleStackIcon({
   title,
@@ -90260,7 +90260,7 @@ function CircleStackIcon({
 var ForwardRef16 = /* @__PURE__ */ React26.forwardRef(CircleStackIcon);
 var CircleStackIcon_default = ForwardRef16;
 
-// node_modules/@heroicons/react/24/outline/esm/ClipboardIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ClipboardIcon.js
 var React27 = __toESM(require_react19(), 1);
 function ClipboardIcon({
   title,
@@ -90288,7 +90288,7 @@ function ClipboardIcon({
 var ForwardRef17 = /* @__PURE__ */ React27.forwardRef(ClipboardIcon);
 var ClipboardIcon_default = ForwardRef17;
 
-// node_modules/@heroicons/react/24/outline/esm/ClockIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ClockIcon.js
 var React28 = __toESM(require_react19(), 1);
 function ClockIcon({
   title,
@@ -90316,7 +90316,7 @@ function ClockIcon({
 var ForwardRef18 = /* @__PURE__ */ React28.forwardRef(ClockIcon);
 var ClockIcon_default = ForwardRef18;
 
-// node_modules/@heroicons/react/24/outline/esm/Cog6ToothIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/Cog6ToothIcon.js
 var React29 = __toESM(require_react19(), 1);
 function Cog6ToothIcon({
   title,
@@ -90348,7 +90348,7 @@ function Cog6ToothIcon({
 var ForwardRef19 = /* @__PURE__ */ React29.forwardRef(Cog6ToothIcon);
 var Cog6ToothIcon_default = ForwardRef19;
 
-// node_modules/@heroicons/react/24/outline/esm/CubeIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/CubeIcon.js
 var React30 = __toESM(require_react19(), 1);
 function CubeIcon({
   title,
@@ -90376,7 +90376,7 @@ function CubeIcon({
 var ForwardRef20 = /* @__PURE__ */ React30.forwardRef(CubeIcon);
 var CubeIcon_default = ForwardRef20;
 
-// node_modules/@heroicons/react/24/outline/esm/DocumentArrowDownIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/DocumentArrowDownIcon.js
 var React31 = __toESM(require_react19(), 1);
 function DocumentArrowDownIcon({
   title,
@@ -90404,7 +90404,7 @@ function DocumentArrowDownIcon({
 var ForwardRef21 = /* @__PURE__ */ React31.forwardRef(DocumentArrowDownIcon);
 var DocumentArrowDownIcon_default = ForwardRef21;
 
-// node_modules/@heroicons/react/24/outline/esm/DocumentArrowUpIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/DocumentArrowUpIcon.js
 var React32 = __toESM(require_react19(), 1);
 function DocumentArrowUpIcon({
   title,
@@ -90432,7 +90432,7 @@ function DocumentArrowUpIcon({
 var ForwardRef22 = /* @__PURE__ */ React32.forwardRef(DocumentArrowUpIcon);
 var DocumentArrowUpIcon_default = ForwardRef22;
 
-// node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/DocumentTextIcon.js
 var React33 = __toESM(require_react19(), 1);
 function DocumentTextIcon({
   title,
@@ -90460,7 +90460,7 @@ function DocumentTextIcon({
 var ForwardRef23 = /* @__PURE__ */ React33.forwardRef(DocumentTextIcon);
 var DocumentTextIcon_default = ForwardRef23;
 
-// node_modules/@heroicons/react/24/outline/esm/EyeSlashIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/EyeSlashIcon.js
 var React34 = __toESM(require_react19(), 1);
 function EyeSlashIcon({
   title,
@@ -90488,7 +90488,7 @@ function EyeSlashIcon({
 var ForwardRef24 = /* @__PURE__ */ React34.forwardRef(EyeSlashIcon);
 var EyeSlashIcon_default = ForwardRef24;
 
-// node_modules/@heroicons/react/24/outline/esm/EyeIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/EyeIcon.js
 var React35 = __toESM(require_react19(), 1);
 function EyeIcon({
   title,
@@ -90520,7 +90520,7 @@ function EyeIcon({
 var ForwardRef25 = /* @__PURE__ */ React35.forwardRef(EyeIcon);
 var EyeIcon_default = ForwardRef25;
 
-// node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/GiftIcon.js
 var React36 = __toESM(require_react19(), 1);
 function GiftIcon({
   title,
@@ -90548,7 +90548,7 @@ function GiftIcon({
 var ForwardRef26 = /* @__PURE__ */ React36.forwardRef(GiftIcon);
 var GiftIcon_default = ForwardRef26;
 
-// node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/GlobeAltIcon.js
 var React37 = __toESM(require_react19(), 1);
 function GlobeAltIcon({
   title,
@@ -90576,7 +90576,7 @@ function GlobeAltIcon({
 var ForwardRef27 = /* @__PURE__ */ React37.forwardRef(GlobeAltIcon);
 var GlobeAltIcon_default = ForwardRef27;
 
-// node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/InformationCircleIcon.js
 var React38 = __toESM(require_react19(), 1);
 function InformationCircleIcon({
   title,
@@ -90604,7 +90604,7 @@ function InformationCircleIcon({
 var ForwardRef28 = /* @__PURE__ */ React38.forwardRef(InformationCircleIcon);
 var InformationCircleIcon_default = ForwardRef28;
 
-// node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/KeyIcon.js
 var React39 = __toESM(require_react19(), 1);
 function KeyIcon({
   title,
@@ -90632,7 +90632,7 @@ function KeyIcon({
 var ForwardRef29 = /* @__PURE__ */ React39.forwardRef(KeyIcon);
 var KeyIcon_default = ForwardRef29;
 
-// node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/MagnifyingGlassIcon.js
 var React40 = __toESM(require_react19(), 1);
 function MagnifyingGlassIcon({
   title,
@@ -90660,7 +90660,7 @@ function MagnifyingGlassIcon({
 var ForwardRef30 = /* @__PURE__ */ React40.forwardRef(MagnifyingGlassIcon);
 var MagnifyingGlassIcon_default = ForwardRef30;
 
-// node_modules/@heroicons/react/24/outline/esm/PauseIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/PauseIcon.js
 var React41 = __toESM(require_react19(), 1);
 function PauseIcon({
   title,
@@ -90688,7 +90688,7 @@ function PauseIcon({
 var ForwardRef31 = /* @__PURE__ */ React41.forwardRef(PauseIcon);
 var PauseIcon_default = ForwardRef31;
 
-// node_modules/@heroicons/react/24/outline/esm/PlayIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/PlayIcon.js
 var React42 = __toESM(require_react19(), 1);
 function PlayIcon({
   title,
@@ -90716,7 +90716,7 @@ function PlayIcon({
 var ForwardRef32 = /* @__PURE__ */ React42.forwardRef(PlayIcon);
 var PlayIcon_default = ForwardRef32;
 
-// node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/PlusIcon.js
 var React43 = __toESM(require_react19(), 1);
 function PlusIcon({
   title,
@@ -90744,7 +90744,7 @@ function PlusIcon({
 var ForwardRef33 = /* @__PURE__ */ React43.forwardRef(PlusIcon);
 var PlusIcon_default = ForwardRef33;
 
-// node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/PuzzlePieceIcon.js
 var React44 = __toESM(require_react19(), 1);
 function PuzzlePieceIcon({
   title,
@@ -90772,7 +90772,7 @@ function PuzzlePieceIcon({
 var ForwardRef34 = /* @__PURE__ */ React44.forwardRef(PuzzlePieceIcon);
 var PuzzlePieceIcon_default = ForwardRef34;
 
-// node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/ShoppingBagIcon.js
 var React45 = __toESM(require_react19(), 1);
 function ShoppingBagIcon({
   title,
@@ -90800,7 +90800,7 @@ function ShoppingBagIcon({
 var ForwardRef35 = /* @__PURE__ */ React45.forwardRef(ShoppingBagIcon);
 var ShoppingBagIcon_default = ForwardRef35;
 
-// node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/SignalIcon.js
 var React46 = __toESM(require_react19(), 1);
 function SignalIcon({
   title,
@@ -90828,7 +90828,7 @@ function SignalIcon({
 var ForwardRef36 = /* @__PURE__ */ React46.forwardRef(SignalIcon);
 var SignalIcon_default = ForwardRef36;
 
-// node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/SparklesIcon.js
 var React47 = __toESM(require_react19(), 1);
 function SparklesIcon({
   title,
@@ -90856,7 +90856,7 @@ function SparklesIcon({
 var ForwardRef37 = /* @__PURE__ */ React47.forwardRef(SparklesIcon);
 var SparklesIcon_default = ForwardRef37;
 
-// node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/Squares2X2Icon.js
 var React48 = __toESM(require_react19(), 1);
 function Squares2X2Icon({
   title,
@@ -90884,7 +90884,7 @@ function Squares2X2Icon({
 var ForwardRef38 = /* @__PURE__ */ React48.forwardRef(Squares2X2Icon);
 var Squares2X2Icon_default = ForwardRef38;
 
-// node_modules/@heroicons/react/24/outline/esm/TrashIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/TrashIcon.js
 var React49 = __toESM(require_react19(), 1);
 function TrashIcon({
   title,
@@ -90912,7 +90912,7 @@ function TrashIcon({
 var ForwardRef39 = /* @__PURE__ */ React49.forwardRef(TrashIcon);
 var TrashIcon_default = ForwardRef39;
 
-// node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/UserGroupIcon.js
 var React50 = __toESM(require_react19(), 1);
 function UserGroupIcon({
   title,
@@ -90940,7 +90940,7 @@ function UserGroupIcon({
 var ForwardRef40 = /* @__PURE__ */ React50.forwardRef(UserGroupIcon);
 var UserGroupIcon_default = ForwardRef40;
 
-// node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/UserPlusIcon.js
 var React51 = __toESM(require_react19(), 1);
 function UserPlusIcon({
   title,
@@ -90968,7 +90968,7 @@ function UserPlusIcon({
 var ForwardRef41 = /* @__PURE__ */ React51.forwardRef(UserPlusIcon);
 var UserPlusIcon_default = ForwardRef41;
 
-// node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
+// ../../../node_modules/@heroicons/react/24/outline/esm/XMarkIcon.js
 var React52 = __toESM(require_react19(), 1);
 function XMarkIcon({
   title,
@@ -90996,7 +90996,7 @@ function XMarkIcon({
 var ForwardRef42 = /* @__PURE__ */ React52.forwardRef(XMarkIcon);
 var XMarkIcon_default = ForwardRef42;
 
-// node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
+// ../../../node_modules/@heroicons/react/24/solid/esm/BoltIcon.js
 var React53 = __toESM(require_react19(), 1);
 function BoltIcon2({
   title,
@@ -91022,7 +91022,7 @@ function BoltIcon2({
 var ForwardRef43 = /* @__PURE__ */ React53.forwardRef(BoltIcon2);
 var BoltIcon_default2 = ForwardRef43;
 
-// node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
+// ../../../node_modules/@heroicons/react/24/solid/esm/InformationCircleIcon.js
 var React54 = __toESM(require_react19(), 1);
 function InformationCircleIcon2({
   title,
@@ -91048,7 +91048,7 @@ function InformationCircleIcon2({
 var ForwardRef44 = /* @__PURE__ */ React54.forwardRef(InformationCircleIcon2);
 var InformationCircleIcon_default2 = ForwardRef44;
 
-// node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
+// ../../../node_modules/@heroicons/react/24/solid/esm/PuzzlePieceIcon.js
 var React55 = __toESM(require_react19(), 1);
 function PuzzlePieceIcon2({
   title,
@@ -94074,13 +94074,13 @@ var PELICAN_HTML = {
 // src/client/MagpieView.tsx
 var import_react169 = __toESM(require_react19(), 1);
 
-// node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
 var import_react131 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/TabList/TabListContext.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/TabListContext.js
 var import_react127 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var TabListContext = createLayerScopedContext("TabListContext", 1, null);
@@ -94093,14 +94093,14 @@ function useTabListContext() {
   return ctx;
 }
 
-// node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
 init_SizeContext();
 
-// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
 var import_react129 = __toESM(require_react19(), 1);
 init_stylex();
 
-// node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
+// ../../../node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
 var import_react128 = __toESM(require_react19(), 1);
 init_stylex();
 init_isApplePlatform();
@@ -94109,7 +94109,7 @@ init_tokens_stylex();
 init_tokens_stylex();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Kbd/Kbd.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Kbd/Kbd.generated.js
 var english24 = {
   "@astryx.kbd.key.alt": "Alt",
   "@astryx.kbd.key.altShort": "Alt",
@@ -94133,7 +94133,7 @@ var english24 = {
 };
 var Kbd_generated_default = english24;
 
-// node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
+// ../../../node_modules/@astryxdesign/core/dist/Kbd/Kbd.js
 var import_jsx_runtime65 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Kbd_generated_default);
 var styles48 = {
@@ -94249,18 +94249,18 @@ function Kbd({
 }
 Kbd.displayName = "Kbd";
 
-// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
 init_useLayer();
 init_useLayerDismissal();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useKeyboardHint.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/hooks/useKeyboardHint.generated.js
 var english25 = {
   "@astryx.keyboardHint.toNavigate": "to navigate"
 };
 var useKeyboardHint_generated_default = english25;
 
-// node_modules/@astryxdesign/core/dist/hooks/anchoredHint.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/anchoredHint.js
 init_tokens_stylex();
 init_tokens_stylex();
 init_reducedMotion_stylex2();
@@ -94330,7 +94330,7 @@ function renderAnchoredHint(layer, content, {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHint.js
 init_useIsomorphicLayoutEffect();
 var import_jsx_runtime66 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(useKeyboardHint_generated_default);
@@ -94470,7 +94470,7 @@ function useKeyboardHint(options = {}) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useScrollOverflow.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useScrollOverflow.js
 var import_react130 = __toESM(require_react19(), 1);
 var import_react_dom5 = __toESM(require_react_dom19(), 1);
 init_sharedResizeObserver();
@@ -94664,7 +94664,7 @@ function useShownScrollOverflow() {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
 init_useCommittedRef();
 init_useIsomorphicLayoutEffect();
 init_isRtlElement();
@@ -94676,13 +94676,13 @@ init_focusOutline_stylex();
 init_useMergedRefs();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/TabList/TabList.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/TabList/TabList.generated.js
 var english26 = {
   "@astryx.tabList.label": "Tabs"
 };
 var TabList_generated_default = english26;
 
-// node_modules/@astryxdesign/core/dist/TabList/TabList.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/TabList.js
 var import_jsx_runtime67 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(TabList_generated_default);
 var TAB_STOP_SELECTOR = "[data-tab-value],[data-tab-menu]";
@@ -95040,19 +95040,19 @@ function TabList({
 }
 TabList.displayName = "TabList";
 
-// node_modules/@astryxdesign/core/dist/TabList/Tab.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/Tab.js
 var import_react132 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/TabList/tab.markers.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/tab.markers.stylex.js
 var tabScope = {
   x1u3b27q: "x1u3b27q",
   $$css: true
 };
 
-// node_modules/@astryxdesign/core/dist/TabList/Tab.js
+// ../../../node_modules/@astryxdesign/core/dist/TabList/Tab.js
 init_interactionOverlay_stylex();
 init_usePressFeedback();
 init_useLinkComponent();
@@ -95326,13 +95326,13 @@ function Tab({
 }
 Tab.displayName = "Tab";
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
 var import_react137 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlContext.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlContext.js
 var import_react133 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var SegmentedControlContext = createLayerScopedContext("SegmentedControlContext", 1, null);
@@ -95345,7 +95345,7 @@ function useSegmentedControlContext() {
   return ctx;
 }
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/segmentDisabled.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/segmentDisabled.stylex.js
 var SEGMENT_DISABLED = "data-astryx-segment-disabled";
 function segmentDisabledProps(isDisabled2) {
   return isDisabled2 ? {
@@ -95356,18 +95356,18 @@ function isSegmentDisabledOnItsOwn(segment) {
   return segment.hasAttribute(SEGMENT_DISABLED);
 }
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
 init_disabledInteraction();
 init_SizeContext();
 init_themeProps();
 init_useMergedRefs();
 init_touchPresentation();
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 var import_react136 = __toESM(require_react19(), 1);
 init_animator();
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/segmented.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/segmented.js
 init_roles();
 var segmentedControl = {
   /**
@@ -95434,12 +95434,12 @@ function registerSegmentedTable() {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 init_springs();
 init_useIsomorphicLayoutEffect();
 init_sharedResizeObserver();
 
-// node_modules/@astryxdesign/core/dist/privateAttributes/segmentTitle.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/privateAttributes/segmentTitle.stylex.js
 var SEGMENT_TITLE = "data-astryx-segment-title";
 var segmentTitleProps = {
   [SEGMENT_TITLE]: ""
@@ -95448,7 +95448,7 @@ function titleOfSegment(segment) {
   return segment.querySelector(`[${SEGMENT_TITLE}]`);
 }
 
-// node_modules/@astryxdesign/core/dist/motion/progress.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/progress.js
 var STEP2 = 1e-4;
 function mapProgress(driver, f) {
   return {
@@ -95474,22 +95474,22 @@ function mapRange(input, output, {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 init_themeTiming();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
 var import_react135 = __toESM(require_react19(), 1);
 init_PanGestureRecognizer();
 init_useGestureRecognizer();
 
-// node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
 var import_react134 = __toESM(require_react19(), 1);
 init_useIsomorphicLayoutEffect();
 init_gestures();
 init_GestureHost();
 
-// node_modules/@astryxdesign/core/dist/gestures/PressTracker.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/PressTracker.js
 init_gestures();
 init_timing();
 init_inputAge();
@@ -95704,7 +95704,7 @@ function createPressTracker(options) {
   return tracker;
 }
 
-// node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/usePressTracker.js
 init_useAttachment();
 init_gestureSync();
 function usePressTracker(ref, options = {}) {
@@ -95813,7 +95813,7 @@ function usePressTracker(ref, options = {}) {
   return tracker;
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/actionGroupTracker.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/actionGroupTracker.js
 init_browserClickWait();
 init_clickGuard();
 init_inputStream();
@@ -96117,10 +96117,10 @@ function createActionGroupTracker(getOptions) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/gestures/selectionLock.js
+// ../../../node_modules/@astryxdesign/core/dist/gestures/selectionLock.js
 init_selectionLock();
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedTouchTracking.js
 init_useIsomorphicLayoutEffect();
 init_browserClickWait();
 init_hitArea();
@@ -96400,7 +96400,7 @@ function useSegmentedTouchTracking(trackRef, motion, isEnabled) {
   return clickWait;
 }
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/useSegmentedSelectionMotion.js
 var SEGMENT_SELECTOR = '[role="radio"][data-value]';
 var FACE_HYSTERESIS_RATIO = 0.25;
 var FACE_HYSTERESIS_MIN_PX = 8;
@@ -97537,7 +97537,7 @@ function useSegmentedSelectionMotion(trackRef, value, isPresenting, isTracking) 
   };
 }
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControl.js
 var import_jsx_runtime69 = __toESM(require_jsx_runtime(), 1);
 var styles52 = {
   container: {
@@ -97781,7 +97781,7 @@ function orderTabStop(list2) {
   return stop == null ? [] : [stop, ...segments.filter((segment) => segment !== stop)];
 }
 
-// node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlItem.js
+// ../../../node_modules/@astryxdesign/core/dist/SegmentedControl/SegmentedControlItem.js
 var import_react138 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -97977,16 +97977,16 @@ function SegmentedControlItem({
 }
 SegmentedControlItem.displayName = "SegmentedControlItem";
 
-// node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
 var import_react155 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 init_stylex();
 init_textDirection();
 
-// node_modules/@astryxdesign/core/dist/Indicator/index.js
+// ../../../node_modules/@astryxdesign/core/dist/Indicator/index.js
 init_indicator_markers_stylex();
 
-// node_modules/@astryxdesign/core/dist/Divider/Divider.js
+// ../../../node_modules/@astryxdesign/core/dist/Divider/Divider.js
 var import_react139 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -98094,7 +98094,7 @@ function Divider({
 }
 Divider.displayName = "Divider";
 
-// node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_layerAnimations_stylex();
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
@@ -98102,7 +98102,7 @@ init_useLayer();
 init_layerViewportInset_stylex();
 init_layerViewportInset_stylex();
 
-// node_modules/@astryxdesign/core/dist/Field/PanelSearchInput.js
+// ../../../node_modules/@astryxdesign/core/dist/Field/PanelSearchInput.js
 var import_react140 = __toESM(require_react19(), 1);
 init_stylex();
 init_Icon();
@@ -98221,7 +98221,7 @@ function PanelSearchInput({
 }
 PanelSearchInput.displayName = "PanelSearchInput";
 
-// node_modules/@astryxdesign/core/dist/hooks/useKeyboardHighlight.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useKeyboardHighlight.js
 var import_react141 = __toESM(require_react19(), 1);
 function useKeyboardHighlight(readModality, onKeyDown2, onItemMouseEnter, hoverIndexOf) {
   const [isKeyboardHighlight, setIsKeyboardHighlight] = (0, import_react141.useState)(() => readModality() === "keyboard");
@@ -98249,13 +98249,13 @@ function useKeyboardHighlight(readModality, onKeyDown2, onItemMouseEnter, hoverI
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_useAnnounce();
 init_useAnnounceRenderedText();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Selector/optionShape.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/optionShape.js
 function isOptionData(option) {
   if (typeof option === "string") {
     return true;
@@ -98281,7 +98281,7 @@ function normalizeOption(option) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/selectableOptionEntries.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/selectableOptionEntries.js
 function getSelectableOptionEntries(options) {
   const result = [];
   for (const option of options) {
@@ -98302,11 +98302,11 @@ function getSelectableOptionEntries(options) {
   return result;
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/hooks.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/hooks.js
 var import_react143 = __toESM(require_react19(), 1);
 var import_react_dom6 = __toESM(require_react_dom19(), 1);
 
-// node_modules/@astryxdesign/core/dist/utils/enabledEdgeIndex.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/enabledEdgeIndex.js
 function enabledEdgeIndex(items, fromEnd) {
   if (fromEnd) {
     for (let index = items.length - 1; index >= 0; index--) {
@@ -98319,7 +98319,7 @@ function enabledEdgeIndex(items, fromEnd) {
   return items.findIndex((item) => item.disabled !== true);
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useHighlightedOptionScroll.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useHighlightedOptionScroll.js
 var import_react142 = __toESM(require_react19(), 1);
 function useHighlightedOptionHover({
   isOpen,
@@ -98427,7 +98427,7 @@ function useHighlightedOptionScroll(options) {
   return useHighlightedOptionHover(options).highlightFromHover;
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/hooks.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/hooks.js
 init_useIsomorphicLayoutEffect();
 init_layerEntranceSide();
 init_useLayerKeyboardClearance();
@@ -98435,7 +98435,7 @@ init_ime();
 init_layoutViewport();
 init_sharedResizeObserver();
 
-// node_modules/@astryxdesign/core/dist/utils/typeaheadMatch.js
+// ../../../node_modules/@astryxdesign/core/dist/utils/typeaheadMatch.js
 var COMBINING_MARKS = /[\u0300-\u036f]/g;
 var STROKED = {
   \u0111: "d",
@@ -98500,7 +98500,7 @@ function isShortcutChord(e) {
   return e.ctrlKey && e.getModifierState?.("AltGraph") !== true;
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/hooks.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/hooks.js
 var SELECTED_ITEM_OPTICAL_OFFSET = 1;
 function getLayoutTop(element) {
   let top = 0;
@@ -98899,7 +98899,7 @@ function useComboboxInternal({
   };
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useTypeahead.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useTypeahead.js
 var import_react144 = __toESM(require_react19(), 1);
 function isPrintableCharacter(e) {
   return e.key.length === 1 && // Alt alone is not excluded: Option+letter on macOS composes a printable
@@ -98983,7 +98983,7 @@ function useTypeahead(options) {
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/SelectorRowLayoutContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorRowLayoutContext.js
 var import_react145 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var SelectorRowLayoutContext = createLayerScopedContext("SelectorRowLayoutContext", 1, "stacked");
@@ -98992,7 +98992,7 @@ function useSelectorRowLayout() {
   return (0, import_react145.use)(SelectorRowLayoutContext);
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/SelectorOption.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorOption.js
 init_themeProps();
 var import_jsx_runtime73 = __toESM(require_jsx_runtime(), 1);
 var embeddedStyles2 = {
@@ -99057,7 +99057,7 @@ function SelectorOption({
 }
 SelectorOption.displayName = "SelectorOption";
 
-// node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_disabledInteraction();
 init_devWarning();
 init_SizeContext();
@@ -99072,7 +99072,7 @@ init_groupStyles();
 init_InputGroupContext();
 init_InputGroupInternalContext();
 
-// node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheet.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/SelectorBottomSheet.js
 var import_react151 = __toESM(require_react19(), 1);
 init_devWarning();
 init_moduleLoader();
@@ -99098,11 +99098,11 @@ function SelectorBottomSheet(props2) {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
 var import_react154 = __toESM(require_react19(), 1);
 init_useCommittedRef();
 
-// node_modules/@astryxdesign/core/dist/hooks/useAdaptivePresentation.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useAdaptivePresentation.js
 var import_react152 = __toESM(require_react19(), 1);
 init_coarsePointer();
 init_touchPresentation();
@@ -99118,7 +99118,7 @@ function useAdaptivePresentation(presentation) {
   return isAdaptive ? isCompactTouch ? "bottom-sheet" : "popover" : presentation;
 }
 
-// node_modules/@astryxdesign/core/dist/hooks/useFocusReturnVisibility.js
+// ../../../node_modules/@astryxdesign/core/dist/hooks/useFocusReturnVisibility.js
 var import_react153 = __toESM(require_react19(), 1);
 function useFocusReturnVisibility({
   readModality
@@ -99143,7 +99143,7 @@ function useFocusReturnVisibility({
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/useSelectorPresentation.js
 init_outsidePress();
 init_flatTree();
 init_nodeType();
@@ -99360,7 +99360,7 @@ function useSelectorPresentation({
   };
 }
 
-// node_modules/@astryxdesign/core/dist/Selector/selectorPresentation.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/selectorPresentation.stylex.js
 init_tokens_stylex();
 init_tokens_stylex();
 var selectorPresentationStyles = {
@@ -99373,10 +99373,10 @@ var selectorPresentationStyles = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Selector/Selector.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Selector/Selector.generated.js
 var english27 = {
   "@astryx.field.required": "Required",
   "@astryx.input.readOnly": "Read only",
@@ -99395,7 +99395,7 @@ var english27 = {
 };
 var Selector_generated_default = english27;
 
-// node_modules/@astryxdesign/core/dist/Selector/Selector.js
+// ../../../node_modules/@astryxdesign/core/dist/Selector/Selector.js
 var import_jsx_runtime79 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Selector_generated_default);
 var MOST_ROWS_THAT_FIT = 12;
@@ -100550,13 +100550,13 @@ function Selector(props2) {
 }
 Selector.displayName = "Selector";
 
-// node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
 var import_react157 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Switch/switch.markers.stylex.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/switch.markers.stylex.js
 var switchScope = {
   x1iwu4tg: "x1iwu4tg",
   $$css: true
@@ -100566,27 +100566,27 @@ var switchFocusInput = {
   $$css: true
 };
 
-// node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
 init_themeProps();
 init_useAnnounce();
 init_useMergedRefs();
 init_usePressFeedback();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Switch/Switch.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Switch/Switch.generated.js
 var english28 = {
   "@astryx.switch.loading": "Loading"
 };
 var Switch_generated_default = english28;
 
-// node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
 init_interactionOverlay_stylex();
 init_interactionOverlay_stylex();
 init_pressHoldsDrag_stylex();
 
-// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
 var import_react156 = __toESM(require_react19(), 1);
 init_GestureHost();
 init_isRtlElement();
@@ -100595,7 +100595,7 @@ init_animator();
 init_spring();
 init_gestures();
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/switch.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/switch.js
 init_roles();
 init_springs();
 var switchControl = {
@@ -100755,13 +100755,13 @@ function registerSwitchTable() {
   });
 }
 
-// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
 init_resolveMotion();
 init_touchPresentation();
 init_browserClickWait();
 init_clickGuard();
 
-// node_modules/@astryxdesign/core/dist/Switch/switchTouch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/switchTouch.js
 init_rubberBand();
 var [UIKIT_TRACK_WIDTH, UIKIT_TRACK_HEIGHT] = switchControl.trackSize;
 var [UIKIT_THUMB_WIDTH, UIKIT_THUMB_HEIGHT] = switchControl.thumbSize;
@@ -100832,7 +100832,7 @@ function settleTime2(releaseTime, liftTime, minimumLiftMs = switchControl.minimu
   return Math.max(releaseTime, liftTime + minimumLiftMs);
 }
 
-// node_modules/@astryxdesign/core/dist/Switch/switchFill.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/switchFill.js
 function sameTrackState(a, b) {
   if (a === b) {
     return true;
@@ -100904,7 +100904,7 @@ function readFillOf(track, state4) {
   return readInState(track, state4, (element) => getComputedStyle(element).backgroundColor);
 }
 
-// node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
 var FADE_FILL = "--_switch-fade-fill";
 var BASE_FILL = "background-color";
 var TRAVEL = switchControl.travel;
@@ -101711,7 +101711,7 @@ function useSwitchTouch(parts, {
   }, [controller, isTouch, isDisabled2, parts]);
 }
 
-// node_modules/@astryxdesign/core/dist/Switch/Switch.js
+// ../../../node_modules/@astryxdesign/core/dist/Switch/Switch.js
 init_useIsomorphicLayoutEffect();
 init_hitArea();
 var import_jsx_runtime80 = __toESM(require_jsx_runtime(), 1);
@@ -102191,7 +102191,7 @@ function Switch({
 }
 Switch.displayName = "Switch";
 
-// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
+// ../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
 var import_react159 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -102201,7 +102201,7 @@ init_themeProps();
 init_roles();
 init_resolveMotion();
 
-// node_modules/@astryxdesign/core/dist/i18n/useLocale.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/useLocale.js
 var import_react158 = __toESM(require_react19(), 1);
 init_InternationalizationContext();
 function useLocale() {
@@ -102209,7 +102209,7 @@ function useLocale() {
   return ctx.locale;
 }
 
-// node_modules/@astryxdesign/core/dist/NumberInput/numberParser.js
+// ../../../node_modules/@astryxdesign/core/dist/NumberInput/numberParser.js
 var CURRENCY = new RegExp("\\p{Sc}", "u");
 var SEPARATOR_CHARS = ",.' \u2019\u066B\u066C";
 var NUMBER_BODY = new RegExp(`^[0-9${SEPARATOR_CHARS}]+$`);
@@ -102220,7 +102220,7 @@ function formatPercent(percent, locale) {
   }).format(percent / 100);
 }
 
-// node_modules/@astryxdesign/core/dist/motion/uikit/progressBar.js
+// ../../../node_modules/@astryxdesign/core/dist/motion/uikit/progressBar.js
 var progressBar = {
   /**
    * setProgress(_:animated: true) runs this long for a change of the whole
@@ -102286,7 +102286,7 @@ var progressBar = {
   }
 };
 
-// node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
+// ../../../node_modules/@astryxdesign/core/dist/ProgressBar/ProgressBar.js
 init_timing();
 init_reducedMotion_stylex2();
 init_reducedMotion_stylex2();
@@ -103644,7 +103644,7 @@ function detailAccountOrder(accounts, provider, routing, status, usage, now4 = D
   return [first.a, ...others.map((r) => r.a), ...tail, ...excluded];
 }
 
-// node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
+// ../../../node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
 var import_react162 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
@@ -103654,11 +103654,11 @@ init_useClickableContainer();
 init_themeProps();
 init_useMergedRefs();
 
-// node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
 var import_react161 = __toESM(require_react19(), 1);
 init_InternationalizationContext();
 
-// node_modules/@astryxdesign/core/dist/i18n/listFormat.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/listFormat.js
 function createListFormatter(locale) {
   const format2 = new Intl.ListFormat(locale, {
     type: "conjunction",
@@ -103667,16 +103667,16 @@ function createListFormatter(locale) {
   return (items) => format2.format(items);
 }
 
-// node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/useListFormatter.js
 function useListFormatter() {
   const ctx = (0, import_react161.use)(InternationalizationContext);
   return (0, import_react161.useMemo)(() => createListFormatter(ctx.locale), [ctx.locale]);
 }
 
-// node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
+// ../../../node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/FileInput/FileInput.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/FileInput/FileInput.generated.js
 var english29 = {
   "@astryx.fileInput.clearLabel": "Clear {label}",
   "@astryx.fileInput.dropHint": "Drop files here",
@@ -103696,7 +103696,7 @@ var english29 = {
 };
 var FileInput_generated_default = english29;
 
-// node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
+// ../../../node_modules/@astryxdesign/core/dist/FileInput/FileInput.js
 var import_jsx_runtime85 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(FileInput_generated_default);
 function formatFileSize(bytes, t) {
@@ -104253,23 +104253,23 @@ function FileInput({
 }
 FileInput.displayName = "FileInput";
 
-// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+// ../../../node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
 var import_react164 = __toESM(require_react19(), 1);
 init_stylex();
 init_tokens_stylex();
 init_tokens_stylex();
 
-// node_modules/@astryxdesign/core/dist/Avatar/AvatarSizeContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Avatar/AvatarSizeContext.js
 init_layerScopedContext();
 var AvatarSizeContext = createLayerScopedContext("AvatarSizeContext", 1, 36);
 AvatarSizeContext.displayName = "AvatarSizeContext";
 
-// node_modules/@astryxdesign/core/dist/Avatar/AvatarStatusLabelContext.js
+// ../../../node_modules/@astryxdesign/core/dist/Avatar/AvatarStatusLabelContext.js
 init_sharedContext();
 var AvatarStatusLabelContext = createSharedContext("AvatarStatusLabelContext", 1, null);
 AvatarStatusLabelContext.displayName = "AvatarStatusLabelContext";
 
-// node_modules/@astryxdesign/core/dist/AvatarGroup/AvatarGroupContext.js
+// ../../../node_modules/@astryxdesign/core/dist/AvatarGroup/AvatarGroupContext.js
 var import_react163 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var AvatarGroupContext = createLayerScopedContext("AvatarGroupContext", 1, null);
@@ -104278,7 +104278,7 @@ function useAvatarGroup() {
   return (0, import_react163.use)(AvatarGroupContext);
 }
 
-// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+// ../../../node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
 init_useMergedRefs();
 init_themeProps();
 init_focusOutline_stylex();
@@ -104287,13 +104287,13 @@ init_useDevWarning();
 init_useLinkComponent();
 init_useComponentTranslator();
 
-// node_modules/@astryxdesign/core/dist/i18n/generated-english/Avatar/Avatar.generated.js
+// ../../../node_modules/@astryxdesign/core/dist/i18n/generated-english/Avatar/Avatar.generated.js
 var english30 = {
   "@astryx.avatar.nameWithStatus": "{name}, {status}"
 };
 var Avatar_generated_default = english30;
 
-// node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
+// ../../../node_modules/@astryxdesign/core/dist/Avatar/Avatar.js
 var import_jsx_runtime86 = __toESM(require_jsx_runtime(), 1);
 registerEnglishFallback(Avatar_generated_default);
 var CIRCLE_EDGE_OFFSET_RATIO = (1 - 1 / Math.SQRT2) / 2;
@@ -104700,13 +104700,13 @@ function Avatar({
 }
 Avatar.displayName = "Avatar";
 
-// node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
+// ../../../node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
 var import_react166 = __toESM(require_react19(), 1);
 init_tokens_stylex();
 init_tokens_stylex();
 init_pressGroupContext();
 
-// node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButtonGroupContext.js
+// ../../../node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButtonGroupContext.js
 var import_react165 = __toESM(require_react19(), 1);
 init_layerScopedContext();
 var ToggleButtonGroupContext = createLayerScopedContext("ToggleButtonGroupContext", 1, null);
@@ -104715,7 +104715,7 @@ function useToggleButtonGroup() {
   return (0, import_react165.use)(ToggleButtonGroupContext);
 }
 
-// node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
+// ../../../node_modules/@astryxdesign/core/dist/ToggleButton/ToggleButton.js
 init_themeProps();
 init_mergeProps();
 var import_jsx_runtime87 = __toESM(require_jsx_runtime(), 1);
@@ -109802,7 +109802,7 @@ function CuckooPage() {
 }
 
 // src/client/MagpieAccountBadge.tsx
-var HostReact = __toESM(require("react"), 1);
+var HostReact = __toESM(require("host-react"), 1);
 var import_react_dom19 = __toESM(require_react_dom19(), 1);
 var h = HostReact.createElement;
 var ROTATE_MS = 4e3;
@@ -110332,7 +110332,7 @@ function MagpieAccountBadge(props2) {
 }
 
 // src/client/MagpieSessionAccounts.tsx
-var HostReact2 = __toESM(require("react"), 1);
+var HostReact2 = __toESM(require("host-react"), 1);
 
 // lib/magpie/session-accounts.js
 var SESSION_ACCOUNT_LIMIT = 3;
@@ -110500,10 +110500,10 @@ function MagpieSessionAccounts(props2) {
 }
 
 // src/client/ModelFingerprintButton.tsx
-var HostReact4 = __toESM(require("react"), 1);
+var HostReact4 = __toESM(require("host-react"), 1);
 
 // src/client/ModelFingerprintPanel.tsx
-var HostReact3 = __toESM(require("react"), 1);
+var HostReact3 = __toESM(require("host-react"), 1);
 var import_react_dom192 = __toESM(require_react_dom19(), 1);
 
 // src/client/modelFingerprint.ts
@@ -110644,6 +110644,7 @@ function normalizeCatalog(raw) {
     library: {
       version: String(lib.version || r.libraryVersion || "\u672A\u77E5"),
       models: Number(lib.models) || 0,
+      families: Number(lib.families) || 0,
       probesVersion
     }
   };
@@ -110701,10 +110702,11 @@ function probeIdsForMode(probes, mode) {
   const picked = defaults.length > 0 ? defaults : ids;
   return picked.slice(0, FAST_PROBE_LIMIT);
 }
+var FULL_PROBE_FALLBACK = 7;
 function probeCountForMode(probes, mode) {
   const ids = probeIdsForMode(probes, mode);
   if (ids.length > 0) return ids.length;
-  return String(mode || "") === "full" ? 5 : FAST_PROBE_LIMIT;
+  return String(mode || "") === "full" ? FULL_PROBE_FALLBACK : FAST_PROBE_LIMIT;
 }
 function probeTitleOf(probes, id) {
   const list2 = Array.isArray(probes) ? probes : [];
@@ -111031,7 +111033,7 @@ function buildReport(run, catalog, options = {}) {
     generatedAt: now4.toISOString(),
     probesVersion: probesVersionOf(cat, r),
     libraryVersion: libraryVersionOf(cat, r),
-    library: { version: libraryVersionOf(cat, r) || "\u672A\u77E5", models: Number(lib.models) || 0 },
+    library: { version: libraryVersionOf(cat, r) || "\u672A\u77E5", models: Number(lib.models) || 0, families: Number(lib.families) || 0 },
     probes: probeList,
     results,
     summary: summarizeResults(results),
@@ -111099,7 +111101,10 @@ function formatReportMarkdown(report2) {
   }
   lines.push(timeLine);
   if (rep.generatedAt) lines.push("- \u62A5\u544A\u751F\u6210\u65F6\u95F4\uFF1A" + (formatTime(rep.generatedAt) || String(rep.generatedAt)));
-  lines.push("- \u6307\u7EB9\u5E93 " + (libraryVersion ? "v" + libraryVersion : "\u7248\u672C\u672A\u77E5") + (lib.models ? "\uFF08" + lib.models + " \u4E2A\u6A21\u578B\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
+  const libModels = Number(lib.models) || 0;
+  const libFamilies = Number(lib.families) || 0;
+  const libCountText = libModels > 0 ? "\uFF08" + libModels + " \u4E2A\u6A21\u578B\u7248\u672C" + (libFamilies > 0 ? "\uFF0C" + libFamilies + " \u4E2A\u5BB6\u65CF" : "") + "\uFF09" : "";
+  lines.push("- \u6307\u7EB9\u5E93 " + (libraryVersion ? "v" + libraryVersion : "\u7248\u672C\u672A\u77E5") + libCountText);
   const probeText = probes.map((p) => String(p.title || p.id) + "\uFF08" + String(p.id) + "\uFF09").join("\u3001");
   const probeIds = probes.map((p) => String(p.id)).filter(Boolean);
   lines.push("- \u63A2\u9488\u5957\u4EF6" + (probesVersion ? " v" + probesVersion + "\uFF08" + (probeIds.join("\u3001") || "\u672A\u8BB0\u5F55") + "\uFF09" : "\uFF1A" + (probeText || "\u672A\u8BB0\u5F55")) + "\uFF08\u5171 " + probes.length + " \u4E2A\uFF09");
@@ -111139,7 +111144,7 @@ function buildExportJson(report2) {
     exportedAt: rep.generatedAt || (/* @__PURE__ */ new Date()).toISOString(),
     probesVersion: String(rep.probesVersion || rep.library && rep.library.probesVersion || ""),
     libraryVersion: String(rep.libraryVersion || rep.library && rep.library.version || "\u672A\u77E5"),
-    library: rep.library || { version: "\u672A\u77E5", models: 0 },
+    library: rep.library || { version: "\u672A\u77E5", models: 0, families: 0 },
     probes: Array.isArray(rep.probes) ? rep.probes : [],
     summary: rep.summary || summarizeResults(rep.results || []),
     results: Array.isArray(rep.results) ? rep.results : [],
@@ -111818,8 +111823,8 @@ function ModelFingerprintPanel(props2) {
           h3("div", { key: "models", className: "cuckoo-fp-models", role: "group", "aria-label": g.name + " \u7684\u6A21\u578B" }, rows)
         ]));
       }
-      const fastCount = probeIdsForMode(probes, "fast").length || 3;
-      const fullCount = probes.length || 5;
+      const fastCount = probeIdsForMode(probes, "fast").length || FAST_PROBE_LIMIT;
+      const fullCount = probes.length || FULL_PROBE_FALLBACK;
       const probeListText = describeProbeIds(probes, probeIds);
       const tierOption = (value, name2, desc) => {
         const checked = mode === value;
@@ -111876,13 +111881,15 @@ function ModelFingerprintPanel(props2) {
     const running = run.state === "running";
     const cancelled = run.state === "cancelled";
     const retrying = snap.busy === "retrying";
-    const library = cat && cat.library ? cat.library : { version: "\u672A\u77E5", models: 0 };
+    const library = cat && cat.library ? cat.library : { version: "\u672A\u77E5", models: 0, families: 0 };
     const libraryVersion = libraryVersionOf(cat, run);
     const probesVersion = probesVersionOf(cat, run);
     const elapsed = run.startedAt && run.finishedAt ? new Date(String(run.finishedAt)).getTime() - new Date(String(run.startedAt)).getTime() : NaN;
     const tokens = totalTokensOf(results);
     const metaParts = [];
-    metaParts.push("\u6307\u7EB9\u5E93 " + (libraryVersion ? "v" + libraryVersion : "\u7248\u672C\u672A\u77E5") + (library.models ? "\uFF08" + library.models + " \u4E2A\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
+    const libModels = Number(library.models) || 0;
+    const libFamilies = Number(library.families) || 0;
+    metaParts.push("\u6307\u7EB9\u5E93 " + (libraryVersion ? "v" + libraryVersion : "\u7248\u672C\u672A\u77E5") + (libModels ? "\uFF08" + libModels + " \u4E2A\u6A21\u578B\u7248\u672C" + (libFamilies ? "\uFF0C" + libFamilies + " \u4E2A\u5BB6\u65CF" : "") + "\uFF09" : ""));
     metaParts.push((probesVersion ? "\u63A2\u9488\u5957\u4EF6 v" + probesVersion + "\uFF08" : "\u63A2\u9488 ") + (Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds.length : probeIds.length) + " \u4E2A" + (probesVersion ? "\uFF09" : ""));
     if (Number.isFinite(elapsed) && elapsed >= 0) metaParts.push("\u7528\u65F6 " + formatDuration(elapsed));
     if (tokens > 0) metaParts.push("\u5171\u7EA6 " + tokens + " tokens");

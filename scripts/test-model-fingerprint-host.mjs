@@ -165,6 +165,8 @@ test("catalog：分组、source 判定、testable 与 reason", async () => {
   assert.equal(typeof catalog.library.version, "string");
   assert.equal(typeof catalog.library.models, "number");
   assert.ok(catalog.library.models > 0, "指纹库应至少覆盖若干模型");
+  assert.equal(typeof catalog.library.families, "number", "catalog.library 应带 families（家族数）");
+  assert.ok(catalog.library.families > 0);
   assert.equal(typeof catalog.probesVersion, "string");
   assert.equal(typeof catalog.libraryVersion, "string");
   assert.equal(magpie.calls.length, 0, "目录枚举不得调用任何写/选号方法");
@@ -236,6 +238,7 @@ test("probesSummary / selectProbes：显式 probeIds 校验、默认探针回退
   assert.ok(summary.every((p) => typeof p.id === "string" && typeof p.chars === "number"));
   const defaults = selectProbes();
   assert.ok(Array.isArray(defaults.probes) && defaults.probes.length > 0 && defaults.probes.length <= 3, "默认探针应为 2–3 个");
+  assert.deepEqual(defaults.probes.map((p) => p.id), ["identity", "policy", "refusal"], "默认探针应为 identity/policy/refusal");
   const picked = selectProbes(["identity"]);
   assert.deepEqual(picked.probes.map((p) => p.id), ["identity"]);
   const unknown = selectProbes(["identity", "nope"]);
@@ -243,6 +246,10 @@ test("probesSummary / selectProbes：显式 probeIds 校验、默认探针回退
   const lib = librarySummary();
   assert.equal(typeof lib.version, "string");
   assert.ok(lib.models > 0);
+  // N-4：指纹库摘要同时给出 models（模型版本数）与 families（家族数），文案可明确「N 个模型版本（M 个家族）」
+  assert.equal(typeof lib.families, "number");
+  assert.ok(lib.families > 0);
+  assert.ok(lib.models >= lib.families, "模型版本数应 >= 家族数");
 });
 
 // ---- 批次执行：run / 轮询 / 取消 / 重试 / 并发 ---------------------------------

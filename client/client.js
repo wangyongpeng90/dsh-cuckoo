@@ -1139,17 +1139,17 @@ var require_react_dom_client_production = __commonJS({
       );
       return result;
     }
-    function findFragmentInstanceOrTextInstanceSiblings(result, self, child, state5) {
+    function findFragmentInstanceOrTextInstanceSiblings(result, self, child, state4) {
       for (; null !== child; ) {
-        if (child === self) state5.foundSelf = true;
+        if (child === self) state4.foundSelf = true;
         else if (5 === child.tag || 27 === child.tag || 6 === child.tag) {
-          if (state5.foundSelf) return result[1] = child, true;
+          if (state4.foundSelf) return result[1] = child, true;
           result[0] = child;
         } else if ((22 !== child.tag || null === child.memoizedState) && findFragmentInstanceOrTextInstanceSiblings(
           result,
           self,
           child.child,
-          state5
+          state4
         ))
           return true;
         child = child.sibling;
@@ -3460,15 +3460,15 @@ var require_react_dom_client_production = __commonJS({
       return value;
     }
     var AbortControllerLocal = "undefined" !== typeof AbortController ? AbortController : function() {
-      var listeners4 = [], signal = this.signal = {
+      var listeners3 = [], signal = this.signal = {
         aborted: false,
         addEventListener: function(type, listener) {
-          listeners4.push(listener);
+          listeners3.push(listener);
         }
       };
       this.abort = function() {
         signal.aborted = true;
-        listeners4.forEach(function(listener) {
+        listeners3.forEach(function(listener) {
           return listener();
         });
       };
@@ -3536,33 +3536,33 @@ var require_react_dom_client_production = __commonJS({
     function pingEngtangledActionScope() {
       if (0 === --currentEntangledPendingCount && (entangledTransitionTypes = null, null !== currentEntangledListeners)) {
         null !== currentEntangledActionThenable && (currentEntangledActionThenable.status = "fulfilled");
-        var listeners4 = currentEntangledListeners;
+        var listeners3 = currentEntangledListeners;
         currentEntangledListeners = null;
         currentEntangledLane = 0;
         currentEntangledActionThenable = null;
-        for (var i = 0; i < listeners4.length; i++) (0, listeners4[i])();
+        for (var i = 0; i < listeners3.length; i++) (0, listeners3[i])();
       }
     }
     function chainThenableValue(thenable, result) {
-      var listeners4 = [], thenableWithOverride = {
+      var listeners3 = [], thenableWithOverride = {
         status: "pending",
         value: null,
         reason: null,
         then: function(resolve3) {
-          listeners4.push(resolve3);
+          listeners3.push(resolve3);
         }
       };
       thenable.then(
         function() {
           thenableWithOverride.status = "fulfilled";
           thenableWithOverride.value = result;
-          for (var i = 0; i < listeners4.length; i++) (0, listeners4[i])(result);
+          for (var i = 0; i < listeners3.length; i++) (0, listeners3[i])(result);
         },
         function(error) {
           thenableWithOverride.status = "rejected";
           thenableWithOverride.reason = error;
-          for (error = 0; error < listeners4.length; error++)
-            (0, listeners4[error])(void 0);
+          for (error = 0; error < listeners3.length; error++)
+            (0, listeners3[error])(void 0);
         }
       );
       return thenableWithOverride;
@@ -4377,8 +4377,8 @@ var require_react_dom_client_production = __commonJS({
     function findFirstSuspended(row) {
       for (var node = row; null !== node; ) {
         if (13 === node.tag) {
-          var state5 = node.memoizedState;
-          if (null !== state5 && (state5 = state5.dehydrated, null === state5 || isSuspenseInstancePending(state5) || isSuspenseInstanceFallback(state5)))
+          var state4 = node.memoizedState;
+          if (null !== state4 && (state4 = state4.dehydrated, null === state4 || isSuspenseInstancePending(state4) || isSuspenseInstanceFallback(state4)))
             return node;
         } else if (19 === node.tag && "independent" !== node.memoizedProps.revealOrder) {
           if (0 !== (node.flags & 128)) return node;
@@ -4580,8 +4580,8 @@ var require_react_dom_client_production = __commonJS({
       memoCache.index++;
       return updateQueue;
     }
-    function basicStateReducer(state5, action) {
-      return "function" === typeof action ? action(state5) : action;
+    function basicStateReducer(state4, action) {
+      return "function" === typeof action ? action(state4) : action;
     }
     function updateReducer(reducer) {
       var hook = updateWorkInProgressHook();
@@ -4769,7 +4769,7 @@ var require_react_dom_client_production = __commonJS({
         "function" === typeof reducer ? reducer : basicStateReducer
       );
     }
-    function dispatchActionState(fiber, actionQueue, setPendingState, setState2, payload) {
+    function dispatchActionState(fiber, actionQueue, setPendingState, setState, payload) {
       if (isRenderPhaseUpdate(fiber)) throw Error(formatProdErrorMessage(485));
       fiber = actionQueue.action;
       if (null !== fiber) {
@@ -4787,7 +4787,7 @@ var require_react_dom_client_production = __commonJS({
           }
         };
         null !== ReactSharedInternals.T ? setPendingState(true) : actionNode.isTransition = false;
-        setState2(actionNode);
+        setState(actionNode);
         setPendingState = actionQueue.pending;
         null === setPendingState ? (actionNode.next = actionQueue.pending = actionNode, runActionStateAction(actionQueue, actionNode)) : (actionNode.next = setPendingState.next, actionQueue.pending = setPendingState.next = actionNode);
       }
@@ -4946,12 +4946,12 @@ var require_react_dom_client_production = __commonJS({
       stateHook = updateReducer(basicStateReducer)[0];
       if ("object" === typeof currentStateHook && null !== currentStateHook && "function" === typeof currentStateHook.then)
         try {
-          var state5 = useThenable(currentStateHook);
+          var state4 = useThenable(currentStateHook);
         } catch (x) {
           if (x === SuspenseException) throw SuspenseActionException;
           throw x;
         }
-      else state5 = currentStateHook;
+      else state4 = currentStateHook;
       currentStateHook = updateWorkInProgressHook();
       var actionQueue = currentStateHook.queue, dispatch2 = actionQueue.dispatch;
       action !== currentStateHook.memoizedState && (currentlyRenderingFiber.flags |= 2048, pushSimpleEffect(
@@ -4960,7 +4960,7 @@ var require_react_dom_client_production = __commonJS({
         actionStateActionEffect.bind(null, actionQueue, action),
         null
       ));
-      return [state5, dispatch2, stateHook];
+      return [state4, dispatch2, stateHook];
     }
     function actionStateActionEffect(actionQueue, action) {
       actionQueue.action = action;
@@ -7863,11 +7863,11 @@ var require_react_dom_client_production = __commonJS({
     }
     function commitEnterViewTransitions(placement, gesture) {
       if (30 === placement.tag) {
-        var state5 = placement.stateNode, props2 = placement.memoizedProps, name2 = getViewTransitionName(props2, state5), className = getViewTransitionClassName(
+        var state4 = placement.stateNode, props2 = placement.memoizedProps, name2 = getViewTransitionName(props2, state4), className = getViewTransitionClassName(
           props2.default,
-          state5.paired ? props2.share : props2.enter
+          state4.paired ? props2.share : props2.enter
         );
-        "none" !== className ? applyViewTransitionToHostInstances(placement, name2, className, null, false) ? (commitAppearingPairViewTransitions(placement), state5.paired || gesture || scheduleViewTransitionEvent(placement, props2.onEnter)) : restoreViewTransitionOnHostInstances(placement.child, false) : commitAppearingPairViewTransitions(placement);
+        "none" !== className ? applyViewTransitionToHostInstances(placement, name2, className, null, false) ? (commitAppearingPairViewTransitions(placement), state4.paired || gesture || scheduleViewTransitionEvent(placement, props2.onEnter)) : restoreViewTransitionOnHostInstances(placement.child, false) : commitAppearingPairViewTransitions(placement);
       } else if (0 !== (placement.subtreeFlags & 33554432))
         for (placement = placement.child; null !== placement; )
           commitEnterViewTransitions(placement, gesture), placement = placement.sibling;
@@ -8010,17 +8010,17 @@ var require_react_dom_client_production = __commonJS({
     function measureNestedViewTransitions(changedParent, gesture) {
       for (changedParent = changedParent.child; null !== changedParent; ) {
         if (30 === changedParent.tag) {
-          var props2 = changedParent.memoizedProps, state5 = changedParent.stateNode, name2 = getViewTransitionName(props2, state5), className = getViewTransitionClassName(props2.default, props2.update);
+          var props2 = changedParent.memoizedProps, state4 = changedParent.stateNode, name2 = getViewTransitionName(props2, state4), className = getViewTransitionClassName(props2.default, props2.update);
           if (gesture) {
-            state5 = state5.clones;
-            var previousMeasurements = null === state5 ? null : state5.map(measureClonedInstance);
+            state4 = state4.clones;
+            var previousMeasurements = null === state4 ? null : state4.map(measureClonedInstance);
           } else
             previousMeasurements = changedParent.memoizedState, changedParent.memoizedState = null;
-          state5 = changedParent;
+          state4 = changedParent;
           var child = changedParent.child;
           viewTransitionHostInstanceIdx = 0;
           name2 = measureViewTransitionHostInstancesRecursive(
-            state5,
+            state4,
             child,
             name2,
             name2,
@@ -9022,15 +9022,15 @@ var require_react_dom_client_production = __commonJS({
             viewTransitionContextChanged = false;
             recursivelyTraverseAfterMutationEffects(root2, finishedWork);
             viewTransitionContextChanged && (finishedWork.flags |= 4);
-            var props2 = finishedWork.memoizedProps, state5 = finishedWork.stateNode;
-            root2 = getViewTransitionName(props2, state5);
-            state5 = getViewTransitionName(current2.memoizedProps, state5);
+            var props2 = finishedWork.memoizedProps, state4 = finishedWork.stateNode;
+            root2 = getViewTransitionName(props2, state4);
+            state4 = getViewTransitionName(current2.memoizedProps, state4);
             var className = getViewTransitionClassName(props2.default, props2.update);
             "none" === className ? root2 = false : (props2 = current2.memoizedState, current2.memoizedState = null, current2 = finishedWork.child, viewTransitionHostInstanceIdx = 0, root2 = measureViewTransitionHostInstancesRecursive(
               finishedWork,
               current2,
               root2,
-              state5,
+              state4,
               className,
               props2,
               true
@@ -9553,10 +9553,10 @@ var require_react_dom_client_production = __commonJS({
           break;
         case 30:
           if (0 !== (fiber.flags & suspenseyCommitFlag) && (previousHoistableRoot = fiber.memoizedProps.name, null != previousHoistableRoot && "auto" !== previousHoistableRoot)) {
-            var state5 = fiber.stateNode;
-            state5.paired = null;
+            var state4 = fiber.stateNode;
+            state4.paired = null;
             null === appearingViewTransitions && (appearingViewTransitions = /* @__PURE__ */ new Map());
-            appearingViewTransitions.set(previousHoistableRoot, state5);
+            appearingViewTransitions.set(previousHoistableRoot, state4);
           }
           recursivelyAccumulateSuspenseyCommit(
             fiber,
@@ -9757,9 +9757,9 @@ var require_react_dom_client_production = __commonJS({
     }
     function scheduleViewTransitionEvent(fiber, callback) {
       if (null != callback) {
-        var state5 = fiber.stateNode, instance = state5.ref;
-        null === instance && (instance = state5.ref = createViewTransitionInstance(
-          getViewTransitionName(fiber.memoizedProps, state5)
+        var state4 = fiber.stateNode, instance = state4.ref;
+        null === instance && (instance = state4.ref = createViewTransitionInstance(
+          getViewTransitionName(fiber.memoizedProps, state4)
         ));
         null === pendingViewTransitionEvents && (pendingViewTransitionEvents = []);
         pendingViewTransitionEvents.push(callback.bind(null, instance));
@@ -11397,15 +11397,15 @@ var require_react_dom_client_production = __commonJS({
       };
     }
     function accumulateTwoPhaseListeners(targetFiber, reactName) {
-      for (var captureName = reactName + "Capture", listeners4 = []; null !== targetFiber; ) {
+      for (var captureName = reactName + "Capture", listeners3 = []; null !== targetFiber; ) {
         var _instance2 = targetFiber, stateNode = _instance2.stateNode;
         _instance2 = _instance2.tag;
-        5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === stateNode || (_instance2 = getListener(targetFiber, captureName), null != _instance2 && listeners4.unshift(
+        5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === stateNode || (_instance2 = getListener(targetFiber, captureName), null != _instance2 && listeners3.unshift(
           createDispatchListener(targetFiber, _instance2, stateNode)
-        ), _instance2 = getListener(targetFiber, reactName), null != _instance2 && listeners4.push(
+        ), _instance2 = getListener(targetFiber, reactName), null != _instance2 && listeners3.push(
           createDispatchListener(targetFiber, _instance2, stateNode)
         ));
-        if (3 === targetFiber.tag) return listeners4;
+        if (3 === targetFiber.tag) return listeners3;
         targetFiber = targetFiber.return;
       }
       return [];
@@ -11418,18 +11418,18 @@ var require_react_dom_client_production = __commonJS({
       return inst ? inst : null;
     }
     function accumulateEnterLeaveListenersForEvent(dispatchQueue, event, target, common, inCapturePhase) {
-      for (var registrationName = event._reactName, listeners4 = []; null !== target && target !== common; ) {
+      for (var registrationName = event._reactName, listeners3 = []; null !== target && target !== common; ) {
         var _instance3 = target, alternate = _instance3.alternate, stateNode = _instance3.stateNode;
         _instance3 = _instance3.tag;
         if (null !== alternate && alternate === common) break;
-        5 !== _instance3 && 26 !== _instance3 && 27 !== _instance3 || null === stateNode || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target, registrationName), null != stateNode && listeners4.unshift(
+        5 !== _instance3 && 26 !== _instance3 && 27 !== _instance3 || null === stateNode || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target, registrationName), null != stateNode && listeners3.unshift(
           createDispatchListener(target, stateNode, alternate)
-        )) : inCapturePhase || (stateNode = getListener(target, registrationName), null != stateNode && listeners4.push(
+        )) : inCapturePhase || (stateNode = getListener(target, registrationName), null != stateNode && listeners3.push(
           createDispatchListener(target, stateNode, alternate)
         )));
         target = target.return;
       }
-      0 !== listeners4.length && dispatchQueue.push({ event, listeners: listeners4 });
+      0 !== listeners3.length && dispatchQueue.push({ event, listeners: listeners3 });
     }
     var NORMALIZE_NEWLINES_REGEX = /\r\n?/g;
     var NORMALIZE_NULL_AND_REPLACEMENT_REGEX = /\u0000|\uFFFD/g;
@@ -12578,8 +12578,8 @@ var require_react_dom_client_production = __commonJS({
       if (null != optionsOrUseCapture && "boolean" !== typeof optionsOrUseCapture && (signal = optionsOrUseCapture.signal || null, null !== signal && signal.aborted))
         return;
       null === this._eventListeners && (this._eventListeners = []);
-      var listeners4 = this._eventListeners;
-      if (-1 === indexOfEventListener(listeners4, type, listener, optionsOrUseCapture)) {
+      var listeners3 = this._eventListeners;
+      if (-1 === indexOfEventListener(listeners3, type, listener, optionsOrUseCapture)) {
         var fragmentInstance = this, attachedListener = listener;
         null != optionsOrUseCapture && "boolean" !== typeof optionsOrUseCapture && true === optionsOrUseCapture.once && (attachedListener = function(event) {
           fragmentInstance.removeEventListener(
@@ -12596,7 +12596,7 @@ var require_react_dom_client_production = __commonJS({
           optionsOrUseCapture
         ), signal.addEventListener("abort", cleanup, { once: true }), cleanup = signal.removeEventListener.bind(signal, "abort", cleanup));
         signal = getAttachOptions(optionsOrUseCapture);
-        listeners4.push({
+        listeners3.push({
           type,
           listener,
           optionsOrUseCapture,
@@ -12612,7 +12612,7 @@ var require_react_dom_client_production = __commonJS({
           signal
         );
       }
-      this._eventListeners = listeners4;
+      this._eventListeners = listeners3;
     };
     function addEventListenerToChild(child, type, listener, optionsOrUseCapture) {
       getInstanceFromHostFiber(child).addEventListener(
@@ -12623,14 +12623,14 @@ var require_react_dom_client_production = __commonJS({
       return false;
     }
     FragmentInstance.prototype.removeEventListener = function(type, listener, optionsOrUseCapture) {
-      var listeners4 = this._eventListeners;
-      if (null !== listeners4 && (listener = indexOfEventListener(
-        listeners4,
+      var listeners3 = this._eventListeners;
+      if (null !== listeners3 && (listener = indexOfEventListener(
+        listeners3,
         type,
         listener,
         optionsOrUseCapture
       ), -1 !== listener)) {
-        var _listeners$index = listeners4[listener];
+        var _listeners$index = listeners3[listener];
         optionsOrUseCapture = _listeners$index.attachedListener;
         var cleanup = _listeners$index.cleanup;
         _listeners$index = getAttachOptions(_listeners$index.optionsOrUseCapture);
@@ -12642,7 +12642,7 @@ var require_react_dom_client_production = __commonJS({
           optionsOrUseCapture,
           _listeners$index
         );
-        listeners4.splice(listener, 1);
+        listeners3.splice(listener, 1);
         null !== cleanup && cleanup();
       }
     };
@@ -13369,11 +13369,11 @@ var require_react_dom_client_production = __commonJS({
         precedence = precedence || "default";
         var resource = styles64.get(key);
         if (!resource) {
-          var state5 = { loading: 0, preload: null };
+          var state4 = { loading: 0, preload: null };
           if (resource = ownerDocument.querySelector(
             getStylesheetSelectorFromKey(key)
           ))
-            state5.loading = 5;
+            state4.loading = 5;
           else {
             href = assign(
               { rel: "stylesheet", href, "data-precedence": precedence },
@@ -13388,19 +13388,19 @@ var require_react_dom_client_production = __commonJS({
               link.onerror = reject;
             });
             link.addEventListener("load", function() {
-              state5.loading |= 1;
+              state4.loading |= 1;
             });
             link.addEventListener("error", function() {
-              state5.loading |= 2;
+              state4.loading |= 2;
             });
-            state5.loading |= 4;
+            state4.loading |= 4;
             insertStylesheet(resource, precedence, ownerDocument);
           }
           resource = {
             type: "stylesheet",
             instance: resource,
             count: 1,
-            state: state5
+            state: state4
           };
           styles64.set(key, resource);
         }
@@ -13508,22 +13508,22 @@ var require_react_dom_client_production = __commonJS({
         precedence: null
       });
     }
-    function preloadStylesheet(ownerDocument, key, preloadProps, state5) {
+    function preloadStylesheet(ownerDocument, key, preloadProps, state4) {
       if (key = ownerDocument.querySelector(
         'link[rel="preload"][as="style"][' + key + "]"
       )) {
         if (true !== key[internalLoadPendingKey]) {
-          state5.loading = 1;
+          state4.loading = 1;
           return;
         }
       } else
         key = ownerDocument.createElement("link"), key[internalLoadPendingKey] = true, key.onload = key.onerror = clearPendingLoadOnNode.bind(null, key), setInitialProperties(key, "link", preloadProps), markNodeAsHoistable(key), ownerDocument.head.appendChild(key);
-      state5.preload = key;
+      state4.preload = key;
       key.addEventListener("load", function() {
-        return state5.loading |= 1;
+        return state4.loading |= 1;
       });
       key.addEventListener("error", function() {
-        return state5.loading |= 2;
+        return state4.loading |= 2;
       });
     }
     function getScriptKey(src) {
@@ -13682,10 +13682,10 @@ var require_react_dom_client_production = __commonJS({
     function estimateImageBytes(instance) {
       return (instance.width || 100) * (instance.height || 100) * ("number" === typeof devicePixelRatio ? devicePixelRatio : 1) * 0.25;
     }
-    function suspendInstance(state5, instance) {
-      "function" === typeof instance.decode && (state5.imgCount++, instance.complete || (state5.imgBytes += estimateImageBytes(instance), state5.suspenseyImages.push(instance)), state5 = onUnsuspendImg.bind(state5), instance.decode().then(state5, state5));
+    function suspendInstance(state4, instance) {
+      "function" === typeof instance.decode && (state4.imgCount++, instance.complete || (state4.imgBytes += estimateImageBytes(instance), state4.suspenseyImages.push(instance)), state4 = onUnsuspendImg.bind(state4), instance.decode().then(state4, state4));
     }
-    function suspendResource(state5, hoistableRoot, resource, props2) {
+    function suspendResource(state4, hoistableRoot, resource, props2) {
       if ("stylesheet" === resource.type && ("string" !== typeof props2.media || false !== matchMedia(props2.media).matches) && 0 === (resource.state.loading & 4)) {
         if (null === resource.instance) {
           var key = getStyleKey(props2.href), instance = hoistableRoot.querySelector(
@@ -13693,7 +13693,7 @@ var require_react_dom_client_production = __commonJS({
           );
           if (instance) {
             hoistableRoot = instance._p;
-            null !== hoistableRoot && "object" === typeof hoistableRoot && "function" === typeof hoistableRoot.then && (state5.count++, state5 = onUnsuspend.bind(state5), hoistableRoot.then(state5, state5));
+            null !== hoistableRoot && "object" === typeof hoistableRoot && "function" === typeof hoistableRoot.then && (state4.count++, state4 = onUnsuspend.bind(state4), hoistableRoot.then(state4, state4));
             resource.state.loading |= 4;
             resource.instance = instance;
             markNodeAsHoistable(instance);
@@ -13712,49 +13712,49 @@ var require_react_dom_client_production = __commonJS({
           setInitialProperties(instance, "link", props2);
           resource.instance = instance;
         }
-        null === state5.stylesheets && (state5.stylesheets = /* @__PURE__ */ new Map());
-        state5.stylesheets.set(resource, hoistableRoot);
-        (hoistableRoot = resource.state.preload) && 0 === (resource.state.loading & 3) && (state5.count++, resource = onUnsuspend.bind(state5), hoistableRoot.addEventListener("load", resource), hoistableRoot.addEventListener("error", resource));
+        null === state4.stylesheets && (state4.stylesheets = /* @__PURE__ */ new Map());
+        state4.stylesheets.set(resource, hoistableRoot);
+        (hoistableRoot = resource.state.preload) && 0 === (resource.state.loading & 3) && (state4.count++, resource = onUnsuspend.bind(state4), hoistableRoot.addEventListener("load", resource), hoistableRoot.addEventListener("error", resource));
       }
     }
     var estimatedBytesWithinLimit = 0;
-    function waitForCommitToBeReady(state5, timeoutOffset) {
-      state5.stylesheets && 0 === state5.count && insertSuspendedStylesheets(state5, state5.stylesheets);
-      return 0 < state5.count || 0 < state5.imgCount ? function(commit) {
+    function waitForCommitToBeReady(state4, timeoutOffset) {
+      state4.stylesheets && 0 === state4.count && insertSuspendedStylesheets(state4, state4.stylesheets);
+      return 0 < state4.count || 0 < state4.imgCount ? function(commit) {
         var stylesheetTimer = setTimeout(function() {
-          state5.stylesheets && insertSuspendedStylesheets(state5, state5.stylesheets);
-          if (state5.unsuspend) {
-            var unsuspend = state5.unsuspend;
-            state5.unsuspend = null;
+          state4.stylesheets && insertSuspendedStylesheets(state4, state4.stylesheets);
+          if (state4.unsuspend) {
+            var unsuspend = state4.unsuspend;
+            state4.unsuspend = null;
             unsuspend();
           }
         }, 6e4 + timeoutOffset);
-        0 < state5.imgBytes && 0 === estimatedBytesWithinLimit && (estimatedBytesWithinLimit = 62500 * estimateBandwidth());
+        0 < state4.imgBytes && 0 === estimatedBytesWithinLimit && (estimatedBytesWithinLimit = 62500 * estimateBandwidth());
         var imgTimer = setTimeout(
           function() {
-            state5.waitingForImages = false;
-            if (0 === state5.count && (state5.stylesheets && insertSuspendedStylesheets(state5, state5.stylesheets), state5.unsuspend)) {
-              var unsuspend = state5.unsuspend;
-              state5.unsuspend = null;
+            state4.waitingForImages = false;
+            if (0 === state4.count && (state4.stylesheets && insertSuspendedStylesheets(state4, state4.stylesheets), state4.unsuspend)) {
+              var unsuspend = state4.unsuspend;
+              state4.unsuspend = null;
               unsuspend();
             }
           },
-          (state5.imgBytes > estimatedBytesWithinLimit ? 50 : 800) + timeoutOffset
+          (state4.imgBytes > estimatedBytesWithinLimit ? 50 : 800) + timeoutOffset
         );
-        state5.unsuspend = commit;
+        state4.unsuspend = commit;
         return function() {
-          state5.unsuspend = null;
+          state4.unsuspend = null;
           clearTimeout(stylesheetTimer);
           clearTimeout(imgTimer);
         };
       } : null;
     }
-    function checkIfFullyUnsuspended(state5) {
-      if (0 === state5.count && (0 === state5.imgCount || !state5.waitingForImages)) {
-        if (state5.stylesheets) insertSuspendedStylesheets(state5, state5.stylesheets);
-        else if (state5.unsuspend) {
-          var unsuspend = state5.unsuspend;
-          state5.unsuspend = null;
+    function checkIfFullyUnsuspended(state4) {
+      if (0 === state4.count && (0 === state4.imgCount || !state4.waitingForImages)) {
+        if (state4.stylesheets) insertSuspendedStylesheets(state4, state4.stylesheets);
+        else if (state4.unsuspend) {
+          var unsuspend = state4.unsuspend;
+          state4.unsuspend = null;
           unsuspend();
         }
       }
@@ -13768,9 +13768,9 @@ var require_react_dom_client_production = __commonJS({
       checkIfFullyUnsuspended(this);
     }
     var precedencesByRoot = null;
-    function insertSuspendedStylesheets(state5, resources) {
-      state5.stylesheets = null;
-      null !== state5.unsuspend && (state5.count++, precedencesByRoot = /* @__PURE__ */ new Map(), resources.forEach(insertStylesheetIntoRoot, state5), precedencesByRoot = null, onUnsuspend.call(state5));
+    function insertSuspendedStylesheets(state4, resources) {
+      state4.stylesheets = null;
+      null !== state4.unsuspend && (state4.count++, precedencesByRoot = /* @__PURE__ */ new Map(), resources.forEach(insertStylesheetIntoRoot, state4), precedencesByRoot = null, onUnsuspend.call(state4));
     }
     function insertStylesheetIntoRoot(root2, resource) {
       if (!(resource.state.loading & 4)) {
@@ -15514,7 +15514,7 @@ function sharedWeakSet(name2, version) {
 }
 function createStore(initial) {
   let value = initial;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
     get: () => value,
     set: (next) => {
@@ -15522,14 +15522,14 @@ function createStore(initial) {
         return;
       }
       value = next;
-      for (const listener of [...listeners4]) {
+      for (const listener of [...listeners3]) {
         listener();
       }
     },
     subscribe: (listener) => {
-      listeners4.add(listener);
+      listeners3.add(listener);
       return () => {
-        listeners4.delete(listener);
+        listeners3.delete(listener);
       };
     }
   };
@@ -16606,7 +16606,7 @@ function stringifyTokenValue(value) {
   }
   return String(value);
 }
-function assignTokenCascade(state5, ...tokenSets) {
+function assignTokenCascade(state4, ...tokenSets) {
   for (const tokens of tokenSets) {
     for (const [rawToken, rawValue] of Object.entries(tokens ?? {})) {
       if (rawValue === void 0) {
@@ -16618,25 +16618,25 @@ function assignTokenCascade(state5, ...tokenSets) {
       if (token === null || analysis.reason !== null) {
         continue;
       }
-      if (state5.important.has(token) && !analysis.important) {
+      if (state4.important.has(token) && !analysis.important) {
         continue;
       }
-      state5.values[token] = value;
+      state4.values[token] = value;
       if (analysis.important) {
-        state5.important.add(token);
+        state4.important.add(token);
       } else {
-        state5.important.delete(token);
+        state4.important.delete(token);
       }
     }
   }
 }
 function createTokenCascade(...tokenSets) {
-  const state5 = {
+  const state4 = {
     values: {},
     important: /* @__PURE__ */ new Set()
   };
-  assignTokenCascade(state5, ...tokenSets);
-  return state5;
+  assignTokenCascade(state4, ...tokenSets);
+  return state4;
 }
 function tokenValuesWouldHaveCycleWithValue(tokens, relevantToken, candidateValue) {
   const stack3 = [...analyzeDeclarationValue(candidateValue).references];
@@ -17007,19 +17007,19 @@ var init_sharedContext = __esm({
 // node_modules/@astryxdesign/core/dist/theme/useTheme.js
 function createThemeSource(initial) {
   let current2 = initial;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
     get: () => current2,
     subscribe: (onChange) => {
-      listeners4.add(onChange);
-      return () => listeners4.delete(onChange);
+      listeners3.add(onChange);
+      return () => listeners3.delete(onChange);
     },
     set: (next) => {
       if (next === current2) {
         return;
       }
       current2 = next;
-      for (const onChange of listeners4) {
+      for (const onChange of listeners3) {
         onChange();
       }
     }
@@ -23050,14 +23050,14 @@ function restoreAnimations(root, saved, survivors) {
   });
   const current2 = new Set(after2);
   const cancelled = [];
-  for (const state5 of saved) {
-    if (current2.has(state5.animation)) {
+  for (const state4 of saved) {
+    if (current2.has(state4.animation)) {
       continue;
     }
-    if (isTransition(state5.animation)) {
-      resumeTransition(state5);
+    if (isTransition(state4.animation)) {
+      resumeTransition(state4);
     } else {
-      cancelled.push(state5);
+      cancelled.push(state4);
     }
   }
   const recreated = after2.filter((animation) => (isCssAnimation(animation) || isTransition(animation)) && !survivors.has(animation));
@@ -23065,7 +23065,7 @@ function restoreAnimations(root, saved, survivors) {
   for (const animation of recreated) {
     const effect = animation.effect;
     const name2 = animation.animationName ?? "";
-    const index = cancelled.findIndex((state5) => state5.name === name2 && state5.target === (effect?.target ?? null) && state5.pseudoElement === (effect?.pseudoElement ?? null));
+    const index = cancelled.findIndex((state4) => state4.name === name2 && state4.target === (effect?.target ?? null) && state4.pseudoElement === (effect?.pseudoElement ?? null));
     if (index === -1) {
       unmatched.push(animation);
     } else {
@@ -23074,7 +23074,7 @@ function restoreAnimations(root, saved, survivors) {
   }
   for (const animation of unmatched) {
     const name2 = animation.animationName ?? "";
-    const index = cancelled.findIndex((state5) => state5.name === name2);
+    const index = cancelled.findIndex((state4) => state4.name === name2);
     if (index === -1) {
       finishIfItEnds(animation);
     } else {
@@ -23094,7 +23094,7 @@ function carryAnimations(saved, copy, copyOf) {
   if (typeof copy.getAnimations !== "function") {
     return;
   }
-  restoreAnimations(copy, saved.flatMap((state5) => retarget(state5, copyOf) ?? []), /* @__PURE__ */ new Set());
+  restoreAnimations(copy, saved.flatMap((state4) => retarget(state4, copyOf) ?? []), /* @__PURE__ */ new Set());
 }
 var ORDERED, IDENTITY_MEMBERS;
 var init_carryAnimations = __esm({
@@ -27485,9 +27485,9 @@ function armClickGuard(doc, {
   }
   if (cancelsTouchEnd) {
     markTouchEndCancelled();
-    const listeners4 = [];
+    const listeners3 = [];
     const stopTouchEnd = () => {
-      for (const stop of listeners4.splice(0)) {
+      for (const stop of listeners3.splice(0)) {
         stop();
       }
     };
@@ -27509,14 +27509,14 @@ function armClickGuard(doc, {
         restartWindow();
       }
     };
-    listeners4.push(subscribeInput(view2, "touchend", onTouchEnd, {
+    listeners3.push(subscribeInput(view2, "touchend", onTouchEnd, {
       cancels: true
     }));
     if (touchTarget != null) {
       touchTarget.addEventListener("touchend", onTouchEnd, {
         passive: false
       });
-      listeners4.push(() => touchTarget.removeEventListener("touchend", onTouchEnd));
+      listeners3.push(() => touchTarget.removeEventListener("touchend", onTouchEnd));
     }
     guard.unsubscribers.push(stopTouchEnd);
   }
@@ -30196,7 +30196,7 @@ function getKeyboardLayoutGuide(win) {
   return guide;
 }
 function createGuide(win) {
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   let profile = keyboardProfileOf(win);
   let model = createKeyboardModel(getKeyboardHeight(win));
   let verifyTimer = null;
@@ -30213,7 +30213,7 @@ function createGuide(win) {
     if (transition.predicted) {
       scheduleVerify(transition);
     }
-    for (const listener of [...listeners4]) {
+    for (const listener of [...listeners3]) {
       listener(transition);
     }
   };
@@ -30295,13 +30295,13 @@ function createGuide(win) {
       return model.presentation(time);
     },
     subscribe(listener) {
-      listeners4.add(listener);
+      listeners3.add(listener);
       if (detach == null) {
         detach = attach2();
       }
       return () => {
-        listeners4.delete(listener);
-        if (listeners4.size === 0 && detach != null) {
+        listeners3.delete(listener);
+        if (listeners3.size === 0 && detach != null) {
           detach();
           detach = null;
         }
@@ -31439,7 +31439,7 @@ function waitForAncestorAnimations(anchor, onReady) {
 }
 function createContextLayerMountStore() {
   let mount = null;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
     get: () => mount,
     set: (next) => {
@@ -31447,14 +31447,14 @@ function createContextLayerMountStore() {
         return;
       }
       mount = next;
-      for (const listener of listeners4) {
+      for (const listener of listeners3) {
         listener();
       }
     },
     subscribe: (onChange) => {
-      listeners4.add(onChange);
+      listeners3.add(onChange);
       return () => {
-        listeners4.delete(onChange);
+        listeners3.delete(onChange);
       };
     }
   };
@@ -35350,11 +35350,11 @@ function useTooltip(options = {}) {
     if (wasSuppressed && latest().isEnabled && latest().isOpen === void 0 && latest().focusTrigger !== "never" && focused instanceof HTMLElement && el.contains(focused) && latest().opensOnFocus(focused, el)) {
       latest().showNow();
     }
-    const state5 = latest().presentInterest?.current;
-    const interest = state5 == null || state5.isRead ? null : state5.interest;
-    const tapEvent = state5?.tapEvent ?? null;
-    if (state5 != null) {
-      state5.isRead = true;
+    const state4 = latest().presentInterest?.current;
+    const interest = state4 == null || state4.isRead ? null : state4.interest;
+    const tapEvent = state4?.tapEvent ?? null;
+    if (state4 != null) {
+      state4.isRead = true;
     }
     if (latest().isEnabled && latest().isOpen === void 0) {
       if (interest === "hover") {
@@ -35584,7 +35584,7 @@ function createModuleLoader(importModule, {
 } = {}) {
   let module2 = null;
   let pending2 = null;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   const load = async () => {
     pending2 ??= importModule().then((loadedModule) => {
       module2 = loadedModule;
@@ -35599,9 +35599,9 @@ function createModuleLoader(importModule, {
     load,
     loaded: () => module2,
     subscribe(listener) {
-      listeners4.add(listener);
+      listeners3.add(listener);
       return () => {
-        listeners4.delete(listener);
+        listeners3.delete(listener);
       };
     },
     async tryLoad() {
@@ -35611,7 +35611,7 @@ function createModuleLoader(importModule, {
         onLoadFailure?.();
         return false;
       }
-      for (const listener of listeners4) {
+      for (const listener of listeners3) {
         listener();
       }
       return true;
@@ -36594,18 +36594,18 @@ function useTruncationTooltipInterest(isEnabled, measure2, elementRef) {
     return isTruncated;
   }, [isEnabled, measure2]);
   const want = (0, import_react42.useCallback)((interest, tapEvent = null) => {
-    const state5 = interestRef.current;
-    if (!measureInterest() || state5.isRead) {
+    const state4 = interestRef.current;
+    if (!measureInterest() || state4.isRead) {
       return;
     }
-    state5.interest = interest;
-    state5.tapEvent = tapEvent;
+    state4.interest = interest;
+    state4.tapEvent = tapEvent;
     setIsWanted(true);
   }, [measureInterest]);
   const forget = (0, import_react42.useCallback)((interest) => {
-    const state5 = interestRef.current;
-    if (!state5.isRead && state5.interest === interest) {
-      state5.interest = null;
+    const state4 = interestRef.current;
+    if (!state4.isRead && state4.interest === interest) {
+      state4.interest = null;
     }
   }, []);
   const isHoverEndedRef = (0, import_react42.useRef)(false);
@@ -40594,13 +40594,13 @@ function holdsTouch(target) {
   }
   let isHeld = false;
   for (let node = target; node != null; node = parentAcrossShadow(node)) {
-    const state5 = isElement(node) ? held.get(node) : void 0;
-    if (state5 != null) {
-      const isNested = state5.layer > 0 && isInNestedLayer(target, node);
-      if (state5.layer > 0 && !isNested) {
+    const state4 = isElement(node) ? held.get(node) : void 0;
+    if (state4 != null) {
+      const isNested = state4.layer > 0 && isInNestedLayer(target, node);
+      if (state4.layer > 0 && !isNested) {
         return true;
       }
-      if (!isNested || state5.viewport > 0 || state5.surface > 0) {
+      if (!isNested || state4.viewport > 0 || state4.surface > 0) {
         isHeld = true;
       }
     }
@@ -40609,14 +40609,14 @@ function holdsTouch(target) {
 }
 function startHolding(layer) {
   const doc = layer.ownerDocument;
-  let state5 = heldDocuments.get(doc);
-  if (state5 == null) {
-    state5 = {
+  let state4 = heldDocuments.get(doc);
+  if (state4 == null) {
+    state4 = {
       layers: /* @__PURE__ */ new Set()
     };
-    heldDocuments.set(doc, state5);
+    heldDocuments.set(doc, state4);
   }
-  state5.layers.add(layer);
+  state4.layers.add(layer);
   pressHoldFor(doc)?.hold();
 }
 function stopHolding(layer) {
@@ -40624,17 +40624,17 @@ function stopHolding(layer) {
   liveLayers(layer.ownerDocument);
 }
 function liveLayers(doc) {
-  const state5 = heldDocuments.get(doc);
-  if (state5 == null) {
+  const state4 = heldDocuments.get(doc);
+  if (state4 == null) {
     return [];
   }
-  for (const layer of state5.layers) {
+  for (const layer of state4.layers) {
     if (!layer.isConnected) {
-      state5.layers.delete(layer);
+      state4.layers.delete(layer);
     }
   }
-  if (state5.layers.size > 0) {
-    return [...state5.layers];
+  if (state4.layers.size > 0) {
+    return [...state4.layers];
   }
   heldDocuments.delete(doc);
   pressHolds.get(doc)?.release();
@@ -40713,10 +40713,10 @@ function openings(points) {
   }
   return boxes;
 }
-function openToMouse(state5, doc) {
+function openToMouse(state4, doc) {
   const {
     shield
-  } = state5;
+  } = state4;
   if (shield == null) {
     return;
   }
@@ -40724,19 +40724,19 @@ function openToMouse(state5, doc) {
   const mouse = view2 == null ? null : getLastMousePoint(view2);
   const downPresses2 = view2 == null ? null : getDownPresses(view2);
   const presses = [];
-  if (state5.isShieldFull && downPresses2 != null) {
-    for (const pointerId of state5.pressOpenings) {
+  if (state4.isShieldFull && downPresses2 != null) {
+    for (const pointerId of state4.pressOpenings) {
       const point = downPresses2.get(pointerId);
       if (point != null) {
         presses.push(point);
       }
     }
   }
-  if (mouse == null && presses.length === 0 || state5.layer > 0 || shield.style.pointerEvents === "none") {
+  if (mouse == null && presses.length === 0 || state4.layer > 0 || shield.style.pointerEvents === "none") {
     shield.style.removeProperty("clip-path");
     return;
   }
-  if (!state5.isShieldFull) {
+  if (!state4.isShieldFull) {
     shield.style.pointerEvents = "none";
     return;
   }
@@ -40751,7 +40751,7 @@ function openToMouse(state5, doc) {
   }
   shield.style.clipPath = `polygon(${outline.join(", ")})`;
 }
-function openToEarlierPresses(state5, doc) {
+function openToEarlierPresses(state4, doc) {
   const view2 = doc.defaultView;
   if (view2 == null) {
     return;
@@ -40759,7 +40759,7 @@ function openToEarlierPresses(state5, doc) {
   const pressHold = pressHolds.get(doc);
   for (const pointerId of getDownPresses(view2).keys()) {
     if (pressHold?.holds(pointerId) !== true) {
-      state5.pressOpenings.add(pointerId);
+      state4.pressOpenings.add(pointerId);
     }
   }
 }
@@ -40776,9 +40776,9 @@ function holdInput(layer, options) {
   if (scope === "layer" && focus === "kept-inside") {
     return holdKeptInside(layer, until);
   }
-  let state5 = held.get(layer);
-  if (state5 == null) {
-    state5 = {
+  let state4 = held.get(layer);
+  if (state4 == null) {
+    state4 = {
       viewport: 0,
       layer: 0,
       surface: 0,
@@ -40787,39 +40787,39 @@ function holdInput(layer, options) {
       inertContent: null,
       pressOpenings: /* @__PURE__ */ new Set()
     };
-    held.set(layer, state5);
+    held.set(layer, state4);
   }
   startHolding(layer);
   const isFull = scope !== "surface";
-  const raisesFullShield = isFull && (state5.shield == null || !state5.isShieldFull);
-  if (state5.shield != null && isFull && !state5.isShieldFull) {
-    liveShields.delete(state5.shield);
-    state5.shield.remove();
-    state5.shield = null;
+  const raisesFullShield = isFull && (state4.shield == null || !state4.isShieldFull);
+  if (state4.shield != null && isFull && !state4.isShieldFull) {
+    liveShields.delete(state4.shield);
+    state4.shield.remove();
+    state4.shield = null;
   }
-  if (state5.shield == null) {
-    state5.isShieldFull = isFull || state5.viewport + state5.layer > 0;
-    state5.shield = addShield(layer, state5.isShieldFull);
+  if (state4.shield == null) {
+    state4.isShieldFull = isFull || state4.viewport + state4.layer > 0;
+    state4.shield = addShield(layer, state4.isShieldFull);
     if (scope !== "layer" && isMouseLast(layer.ownerDocument)) {
-      state5.shield.style.pointerEvents = "none";
+      state4.shield.style.pointerEvents = "none";
     }
   }
   if (scope === "viewport") {
-    state5.viewport += 1;
+    state4.viewport += 1;
   } else if (scope === "surface") {
-    state5.surface += 1;
+    state4.surface += 1;
   } else {
-    state5.layer += 1;
-    state5.shield.style.pointerEvents = "auto";
-    if (state5.layer === 1) {
-      state5.inertContent = makeContentInert(layer, state5.shield);
+    state4.layer += 1;
+    state4.shield.style.pointerEvents = "auto";
+    if (state4.layer === 1) {
+      state4.inertContent = makeContentInert(layer, state4.shield);
       notifyTopLayerEntry();
     }
   }
   if (raisesFullShield) {
-    openToEarlierPresses(state5, layer.ownerDocument);
+    openToEarlierPresses(state4, layer.ownerDocument);
   }
-  openToMouse(state5, layer.ownerDocument);
+  openToMouse(state4, layer.ownerDocument);
   pressHolds.get(layer.ownerDocument)?.sync();
   const clock = layer.ownerDocument.defaultView?.performance;
   const from = clock?.now() ?? 0;
@@ -40866,7 +40866,7 @@ function holdInput(layer, options) {
   if (scope !== "layer") {
     const entering = entrance ?? layer;
     presentationEntrances.set(endHold, entering);
-    (state5.presentations ??= /* @__PURE__ */ new Map()).set(endHold, until);
+    (state4.presentations ??= /* @__PURE__ */ new Map()).set(endHold, until);
     armEntranceEnd(layer, endHold, until, entering);
   }
   const release2 = () => {
@@ -41131,8 +41131,8 @@ function createPressHold(doc) {
   const isPressDown = () => pointers.size > 0 || touches.size > 0;
   const holdsPresentation = () => {
     for (const layer of heldDocuments.get(doc)?.layers ?? []) {
-      const state5 = held.get(layer);
-      if (state5 != null && state5.viewport + state5.layer + state5.surface > 0) {
+      const state4 = held.get(layer);
+      if (state4 != null && state4.viewport + state4.layer + state4.surface > 0) {
         return true;
       }
     }
@@ -41251,11 +41251,11 @@ function createPressHold(doc) {
       return false;
     }
     for (const layer of liveLayers(doc)) {
-      const state5 = held.get(layer);
-      if (state5 == null) {
+      const state4 = held.get(layer);
+      if (state4 == null) {
         continue;
       }
-      if (state5.viewport > 0 && isPressHeldBy("viewport", layer, target) || state5.layer > 0 && isPressHeldBy("layer", layer, target) || state5.surface > 0 && isPressHeldBy("surface", layer, target)) {
+      if (state4.viewport > 0 && isPressHeldBy("viewport", layer, target) || state4.layer > 0 && isPressHeldBy("layer", layer, target) || state4.surface > 0 && isPressHeldBy("surface", layer, target)) {
         return true;
       }
     }
@@ -41291,15 +41291,15 @@ function createPressHold(doc) {
   };
   const followPointer2 = (pointerType) => {
     for (const layer of liveLayers(doc)) {
-      const state5 = held.get(layer);
-      if (state5?.shield == null) {
+      const state4 = held.get(layer);
+      if (state4?.shield == null) {
         continue;
       }
-      const value = pointerType === "mouse" && state5.layer === 0 ? "none" : "auto";
-      if (state5.shield.style.pointerEvents !== value) {
-        state5.shield.style.pointerEvents = value;
+      const value = pointerType === "mouse" && state4.layer === 0 ? "none" : "auto";
+      if (state4.shield.style.pointerEvents !== value) {
+        state4.shield.style.pointerEvents = value;
       }
-      openToMouse(state5, doc);
+      openToMouse(state4, doc);
     }
   };
   const captureToShield = (event) => {
@@ -41319,14 +41319,14 @@ function createPressHold(doc) {
       type
     } = event;
     for (const layer of liveLayers(doc)) {
-      const state5 = held.get(layer);
-      if (state5 == null || !state5.pressOpenings.has(pointerId)) {
+      const state4 = held.get(layer);
+      if (state4 == null || !state4.pressOpenings.has(pointerId)) {
         continue;
       }
       if (type === "pointerup" || type === "pointercancel") {
-        state5.pressOpenings.delete(pointerId);
+        state4.pressOpenings.delete(pointerId);
       }
-      openToMouse(state5, doc);
+      openToMouse(state4, doc);
     }
   };
   const onPointer = (event) => {
@@ -43453,8 +43453,8 @@ var init_MobileNav = __esm({
 });
 
 // node_modules/@astryxdesign/core/dist/hooks/scrollOwnerRegistry.js
-function registerScrollOwner(element, state5) {
-  owners.set(element, state5);
+function registerScrollOwner(element, state4) {
+  owners.set(element, state4);
 }
 function unregisterScrollOwner(element) {
   owners.delete(element);
@@ -45010,11 +45010,11 @@ var init_types = __esm({
 function isTransitionAllowed(from, to) {
   return ALLOWED[from].includes(to);
 }
-function isTerminal(state5) {
-  return state5 === "ended" || state5 === "cancelled" || state5 === "failed";
+function isTerminal(state4) {
+  return state4 === "ended" || state4 === "cancelled" || state4 === "failed";
 }
-function isActive(state5) {
-  return state5 === "began" || state5 === "changed";
+function isActive(state4) {
+  return state4 === "began" || state4 === "changed";
 }
 var ACTION_STATES, ALLOWED, ALL_NATIVE_TOUCH, MANIPULATION, nextRecognizerId, GestureRecognizer;
 var init_GestureRecognizer = __esm({
@@ -48677,9 +48677,9 @@ var init_GestureHost = __esm({
       wheelHasTaker(gesture) {
         return gesture.takers.some((recognizer) => {
           const {
-            state: state5
+            state: state4
           } = recognizer;
-          return recognizer.isEnabled && (state5 === "began" || state5 === "changed" || state5 === "possible" && recognizer.isInvolved());
+          return recognizer.isEnabled && (state4 === "began" || state4 === "changed" || state4 === "possible" && recognizer.isInvolved());
         });
       }
       /**
@@ -49352,8 +49352,8 @@ var init_GestureHost = __esm({
           return;
         }
         this.touchTargets.set(identifier, target);
-        const state5 = this.watched.get(target);
-        if (state5 == null) {
+        const state4 = this.watched.get(target);
+        if (state4 == null) {
           this.watched.set(target, {
             count: 1,
             blocking: isBlocking ? 1 : 0,
@@ -49376,19 +49376,19 @@ var init_GestureHost = __esm({
           });
           return;
         }
-        const wasBlocking = state5.blocking > 0;
-        const wasClaiming = state5.claiming > 0;
-        state5.count += 1;
+        const wasBlocking = state4.blocking > 0;
+        const wasClaiming = state4.claiming > 0;
+        state4.count += 1;
         if (isBlocking) {
-          state5.blocking += 1;
+          state4.blocking += 1;
           this.blockingFingers.add(identifier);
         }
         if (isClaiming) {
-          state5.claiming += 1;
+          state4.claiming += 1;
           this.claimingFingers.add(identifier);
         }
-        this.swapTargetTouchMove(target, wasBlocking, state5.blocking > 0);
-        this.swapTargetTouchEnd(target, wasClaiming, state5.claiming > 0);
+        this.swapTargetTouchMove(target, wasBlocking, state4.blocking > 0);
+        this.swapTargetTouchEnd(target, wasClaiming, state4.claiming > 0);
       }
       unwatchTarget(identifier) {
         const target = this.touchTargets.get(identifier);
@@ -49396,22 +49396,22 @@ var init_GestureHost = __esm({
           return;
         }
         this.touchTargets.delete(identifier);
-        const state5 = this.watched.get(target);
-        if (state5 == null) {
+        const state4 = this.watched.get(target);
+        if (state4 == null) {
           return;
         }
-        const wasBlocking = state5.blocking > 0;
-        const wasClaiming = state5.claiming > 0;
-        state5.count -= 1;
+        const wasBlocking = state4.blocking > 0;
+        const wasClaiming = state4.claiming > 0;
+        state4.count -= 1;
         if (this.blockingFingers.delete(identifier)) {
-          state5.blocking -= 1;
+          state4.blocking -= 1;
         }
         if (this.claimingFingers.delete(identifier)) {
-          state5.claiming -= 1;
+          state4.claiming -= 1;
         }
-        if (state5.count > 0) {
-          this.swapTargetTouchMove(target, wasBlocking, state5.blocking > 0);
-          this.swapTargetTouchEnd(target, wasClaiming, state5.claiming > 0);
+        if (state4.count > 0) {
+          this.swapTargetTouchMove(target, wasBlocking, state4.blocking > 0);
+          this.swapTargetTouchEnd(target, wasClaiming, state4.claiming > 0);
           return;
         }
         this.watched.delete(target);
@@ -50449,19 +50449,19 @@ function createPan(element, options) {
   };
   let input = "touch";
   recognizer.addListener(() => {
-    const state5 = recognizer.state;
-    if (state5 !== "began" && state5 !== "changed" && state5 !== "ended" && state5 !== "cancelled") {
+    const state4 = recognizer.state;
+    if (state4 !== "began" && state4 !== "changed" && state4 !== "ended" && state4 !== "cancelled") {
       return;
     }
-    if (state5 === "began") {
+    if (state4 === "began") {
       const touch = recognizer.trackedTouches[0];
       input = touch == null ? "touch" : touch.scrollType != null ? "scroll" : touch.pointerType;
     }
     onPan({
-      state: state5,
+      state: state4,
       translation: along(recognizer.translation()),
       totalTranslation: along(recognizer.totalTranslation()),
-      velocity: state5 === "cancelled" ? {
+      velocity: state4 === "cancelled" ? {
         ...ZERO4
       } : along(recognizer.velocity()),
       input
@@ -50904,7 +50904,7 @@ function createSnapDrag(element, options) {
     axis,
     recognizer: options.pan,
     onPan: ({
-      state: state5,
+      state: state4,
       translation,
       totalTranslation,
       velocity,
@@ -50918,7 +50918,7 @@ function createSnapDrag(element, options) {
         total: totalTranslation[axis],
         input
       };
-      if (state5 === "began") {
+      if (state4 === "began") {
         drag = {
           start: position(),
           startIndex: targetIndex,
@@ -50941,7 +50941,7 @@ function createSnapDrag(element, options) {
         ...moved,
         input: drag.input
       };
-      if (state5 === "began" || state5 === "changed") {
+      if (state4 === "began" || state4 === "changed") {
         const target2 = model?.move != null ? model.move(reading) : {
           offset: drag.start + moved.translation
         };
@@ -50975,7 +50975,7 @@ function createSnapDrag(element, options) {
       } = drag;
       drag = null;
       const touchRelease = reading.input === "touch";
-      if (state5 === "cancelled") {
+      if (state4 === "cancelled") {
         if (model?.cancel != null) {
           land(model.cancel(reading), touchRelease);
         } else {
@@ -51535,8 +51535,8 @@ function confirmPoint(openWidth, rowWidth) {
 function confirmedOffset(rowWidth) {
   return rowWidth - swipeActions.confirmInset;
 }
-function isSwipeOpen(state5) {
-  return state5.phase === "resting" || state5.phase === "settling" && state5.landing === "resting";
+function isSwipeOpen(state4) {
+  return state4.phase === "resting" || state4.phase === "settling" && state4.landing === "resting";
 }
 function sideFor(dx, inlineSign) {
   return dx * inlineSign > 0 ? "leading" : "trailing";
@@ -51659,8 +51659,8 @@ function useSwipeAction({
     fireOutermost,
     sides
   });
-  const [state5, setState2] = (0, import_react106.useState)(IDLE_STATE);
-  const stateRef = (0, import_react106.useRef)(state5);
+  const [state4, setState] = (0, import_react106.useState)(IDLE_STATE);
+  const stateRef = (0, import_react106.useRef)(state4);
   const layoutRef = (0, import_react106.useRef)(null);
   const closeRef = (0, import_react106.useRef)(null);
   const stopClosesRef = (0, import_react106.useRef)(null);
@@ -51668,7 +51668,7 @@ function useSwipeAction({
     const wasOpen = isSwipeOpen(stateRef.current);
     const isOpen2 = isSwipeOpen(next);
     stateRef.current = next;
-    setState2(next);
+    setState(next);
     if (wasOpen !== isOpen2) {
       const root = rootRef.current;
       stopClosesRef.current?.();
@@ -51713,8 +51713,8 @@ function useSwipeAction({
   const travelNow = (0, import_react106.useCallback)((layout) => Math.max(0, presentedX() * physicalSign(layout.side, layout.inlineSign)), [presentedX]);
   const confirmOf = (x) => {
     const layout = layoutRef.current;
-    const state6 = stateRef.current;
-    if (layout == null || state6.side !== layout.side || state6.cover !== latestRef.current.sides[layout.side] - 1 || !latestRef.current.canConfirm(layout.side)) {
+    const state5 = stateRef.current;
+    if (layout == null || state5.side !== layout.side || state5.cover !== latestRef.current.sides[layout.side] - 1 || !latestRef.current.canConfirm(layout.side)) {
       return 0;
     }
     const travel2 = x * physicalSign(layout.side, layout.inlineSign);
@@ -52232,7 +52232,7 @@ function useSwipeAction({
     onKeyDown: onKeyDown2,
     panelRefs,
     rootRef,
-    state: state5
+    state: state4
   };
 }
 var import_react106, SWIPE_TRAVEL_PROPERTY, SWIPE_CONFIRM_PROPERTY, SWIPE_PIN_PROPERTY, SWIPE_SIGN_PROPERTY, SWIPE_OPEN_PROPERTY, SWIPE_SLIDE_PROPERTY, FINGER_SWIPE_START, LEAD_REST, IDLE_STATE, AT_REST_PX;
@@ -53057,14 +53057,14 @@ function rideWithKeyboard(target, offset, win, isHostOwned) {
   const animator = animatorFor(target);
   riddenAnimators.set(target, animator);
   const guide = keyboardProfileOf(win) === "chromium" ? getKeyboardLayoutGuide(win) : null;
-  let state5 = "riding";
+  let state4 = "riding";
   let stopReports = null;
   let stopGuide = null;
   const pans = watchPans(win, (focused) => target.contains(focused), guide != null);
   let frame3 = 0;
   let pendingSlide = null;
   const end = () => {
-    state5 = "ended";
+    state4 = "ended";
     stopReports?.();
     stopGuide?.();
     stopReports = null;
@@ -53081,7 +53081,7 @@ function rideWithKeyboard(target, offset, win, isHostOwned) {
   };
   currentRides.set(target, end);
   const place = (height, transition) => {
-    if (state5 === "ended") {
+    if (state4 === "ended") {
       return;
     }
     const isTooTall = !isHostOwned && exceedsRoom(target, height, win);
@@ -53109,7 +53109,7 @@ function rideWithKeyboard(target, offset, win, isHostOwned) {
         }, transition);
       }
     }
-    if (state5 === "waiting" && height <= KEYBOARD_EPSILON) {
+    if (state4 === "waiting" && height <= KEYBOARD_EPSILON) {
       end();
     }
   };
@@ -53141,7 +53141,7 @@ function rideWithKeyboard(target, offset, win, isHostOwned) {
   const stopFocusIns = subscribeInput(win, "focusin", () => placeOnNextFrame(null));
   placeOnNextFrame(null);
   return (isFinal = false) => {
-    if (state5 === "ended") {
+    if (state4 === "ended") {
       return;
     }
     if (isFinal || getKeyboardHeight(win) <= KEYBOARD_EPSILON) {
@@ -53152,7 +53152,7 @@ function rideWithKeyboard(target, offset, win, isHostOwned) {
         });
       }
     } else {
-      state5 = "waiting";
+      state4 = "waiting";
     }
   };
 }
@@ -54462,11 +54462,11 @@ function useScrollableArea({
       measureRef.current?.();
     }
   }, [overflow, mapping, stickyContainment]);
-  const state5 = (0, import_react146.useMemo)(() => ({
+  const state4 = (0, import_react146.useMemo)(() => ({
     inline: axisIsRequested(axis, "inline") ? measured.inline : INACTIVE_AXIS_STATE2,
     block: axisIsRequested(axis, "block") ? measured.block : INACTIVE_AXIS_STATE2
   }), [axis, measured]);
-  const hasEffectiveAxis = state5.inline.isScrollable || state5.block.isScrollable;
+  const hasEffectiveAxis = state4.inline.isScrollable || state4.block.isScrollable;
   useIsomorphicLayoutEffect(() => {
     if (keyboardAccess.owner !== "contentOrViewport" || !hasEffectiveAxis || viewport == null || content == null) {
       return;
@@ -54474,7 +54474,7 @@ function useScrollableArea({
     return attachScrollKeyboardDelegation(viewport, content);
   }, [content, hasEffectiveAxis, keyboardAccess.owner, viewport]);
   const getViewportProps = (0, import_react146.useCallback)((props2 = {}) => {
-    const hasEffectiveAxis2 = state5.inline.isScrollable || state5.block.isScrollable;
+    const hasEffectiveAxis2 = state4.inline.isScrollable || state4.block.isScrollable;
     const requestedX = axisIsRequested(axis, "inline") && mapping.inline === "x" || axisIsRequested(axis, "block") && mapping.block === "x";
     const requestedY = axisIsRequested(axis, "inline") && mapping.inline === "y" || axisIsRequested(axis, "block") && mapping.block === "y";
     const overflowingX = overflow.inline && mapping.inline === "x" || overflow.block && mapping.block === "x";
@@ -54495,8 +54495,8 @@ function useScrollableArea({
     const behaviorStyle = {
       ...styledProps.style
     };
-    const containInline = overscroll === "contain" && state5.inline.isScrollable;
-    const containBlock = overscroll === "contain" && state5.block.isScrollable;
+    const containInline = overscroll === "contain" && state4.inline.isScrollable;
+    const containBlock = overscroll === "contain" && state4.block.isScrollable;
     const inlinePhysical = mapping.inline;
     const blockPhysical = mapping.block;
     if (axisIsRequested(axis, "inline")) {
@@ -54516,15 +54516,15 @@ function useScrollableArea({
       ref: getComposedViewportRef(styledProps.ref),
       style: behaviorStyle,
       "data-scroll-axis": axis,
-      "data-scrollable-inline": state5.inline.isScrollable ? "true" : void 0,
-      "data-scrollable-block": state5.block.isScrollable ? "true" : void 0,
-      "data-scroll-inline-start": state5.inline.atStart ? "true" : void 0,
-      "data-scroll-inline-end": state5.inline.atEnd ? "true" : void 0,
-      "data-scroll-block-start": state5.block.atStart ? "true" : void 0,
-      "data-scroll-block-end": state5.block.atEnd ? "true" : void 0
+      "data-scrollable-inline": state4.inline.isScrollable ? "true" : void 0,
+      "data-scrollable-block": state4.block.isScrollable ? "true" : void 0,
+      "data-scroll-inline-start": state4.inline.atStart ? "true" : void 0,
+      "data-scroll-inline-end": state4.inline.atEnd ? "true" : void 0,
+      "data-scroll-block-start": state4.block.atStart ? "true" : void 0,
+      "data-scroll-block-end": state4.block.atEnd ? "true" : void 0
     };
     return result;
-  }, [axis, getComposedViewportRef, isViewportFocused, keyboardAccess, mapping, measured, overflow, overscroll, state5, stickyContainment]);
+  }, [axis, getComposedViewportRef, isViewportFocused, keyboardAccess, mapping, measured, overflow, overscroll, state4, stickyContainment]);
   const getContentProps = (0, import_react146.useCallback)((props2 = {}) => {
     const {
       xstyle,
@@ -54541,7 +54541,7 @@ function useScrollableArea({
   return {
     getViewportProps,
     getContentProps,
-    state: state5
+    state: state4
   };
 }
 var import_react146, INACTIVE_AXIS_STATE2, INITIAL_STATE, INITIAL_OVERFLOW, INITIAL_MAPPING, LOGICAL_AXES, styles55, ANCESTOR_STYLE_PROPERTIES;
@@ -55155,26 +55155,26 @@ function useSheetGestures({
     }
   }, []);
   const cancelDrag = (0, import_react147.useCallback)((target) => {
-    const state5 = dragStateRef.current;
-    if (state5 == null) {
+    const state4 = dragStateRef.current;
+    if (state4 == null) {
       return;
     }
     dragStateRef.current = null;
-    if (target?.hasPointerCapture?.(state5.pointerId)) {
-      target.releasePointerCapture(state5.pointerId);
+    if (target?.hasPointerCapture?.(state4.pointerId)) {
+      target.releasePointerCapture(state4.pointerId);
     }
-    setDragOffset(state5.baseOffset);
+    setDragOffset(state4.baseOffset);
     setIsDragging(false);
     setIsTraveling(false);
-    prepareScrollAreaSettle(state5.baseLayoutOffset, state5.baseOffset, state5.baseLayoutOffset, state5.renderedOffset, state5.layoutOffset, state5.naturalEndGap, true);
+    prepareScrollAreaSettle(state4.baseLayoutOffset, state4.baseOffset, state4.baseLayoutOffset, state4.renderedOffset, state4.layoutOffset, state4.naturalEndGap, true);
     const {
       offsets,
       peekOffset
-    } = resolveDetents(state5.height);
+    } = resolveDetents(state4.height);
     const maxOffset = offsets[offsets.length - 1];
-    const shortestDetentHeight = visibleHeightForOffset(state5.height, maxOffset, offscreenBlockEndInsetRef.current);
+    const shortestDetentHeight = visibleHeightForOffset(state4.height, maxOffset, offscreenBlockEndInsetRef.current);
     const dismissOffset = maxOffset + shortestDetentHeight * DISMISS_OVERSHOOT_RATIO;
-    onScrimOpacityRef.current?.(scrimOpacityForOffset(state5.baseOffset, offsets, dismissOffset, peekOffset));
+    onScrimOpacityRef.current?.(scrimOpacityForOffset(state4.baseOffset, offsets, dismissOffset, peekOffset));
   }, [prepareScrollAreaSettle, resolveDetents]);
   (0, import_react147.useEffect)(() => {
     if (!isOpen) {
@@ -55319,73 +55319,73 @@ function useSheetGestures({
     }
   }, [cancelDrag]);
   const handlePointerMove = (0, import_react147.useCallback)((event) => {
-    const state5 = dragStateRef.current;
-    if (!state5 || state5.pointerId !== event.pointerId) {
+    const state4 = dragStateRef.current;
+    if (!state4 || state4.pointerId !== event.pointerId) {
       return;
     }
-    if (state5.syntheticTouch && !isSyntheticTouch(event)) {
+    if (state4.syntheticTouch && !isSyntheticTouch(event)) {
       return;
     }
-    const delta = event.clientY - state5.startCoord;
-    state5.tracker.add(0, event.clientY, event.timeStamp);
+    const delta = event.clientY - state4.startCoord;
+    state4.tracker.add(0, event.clientY, event.timeStamp);
     const {
       offsets,
       peekOffset
-    } = resolveDetents(state5.height);
-    const raw = state5.baseOffset + delta;
+    } = resolveDetents(state4.height);
+    const raw = state4.baseOffset + delta;
     const maxDetentOffset = offsets[offsets.length - 1];
     let next;
     if (raw < 0) {
-      next = state5.pointerType === "touch" ? Math.max(-state5.reserve, rubberBand(raw, state5.height - state5.reserve, scroll.rubberBand.coefficient)) : Math.max(-OVERSCROLL_MAX, raw * OVERSCROLL_RESISTANCE);
+      next = state4.pointerType === "touch" ? Math.max(-state4.reserve, rubberBand(raw, state4.height - state4.reserve, scroll.rubberBand.coefficient)) : Math.max(-OVERSCROLL_MAX, raw * OVERSCROLL_RESISTANCE);
     } else if (raw > maxDetentOffset) {
       next = raw;
     } else {
       next = magnetize(raw, offsets);
     }
-    const layoutOffset = next < state5.baseOffset ? 0 : state5.baseLayoutOffset;
-    const hasLayoutChanged = layoutOffset !== state5.layoutOffset;
-    state5.renderedOffset = next;
-    state5.layoutOffset = layoutOffset;
+    const layoutOffset = next < state4.baseOffset ? 0 : state4.baseLayoutOffset;
+    const hasLayoutChanged = layoutOffset !== state4.layoutOffset;
+    state4.renderedOffset = next;
+    state4.layoutOffset = layoutOffset;
     activeOffsetRef.current = next;
-    updateScrollPreservationInset(preservationInsetForOffset(state5.baseLayoutOffset, layoutOffset, state5.naturalEndGap));
+    updateScrollPreservationInset(preservationInsetForOffset(state4.baseLayoutOffset, layoutOffset, state4.naturalEndGap));
     writeLiveTransform(next, layoutOffset);
     if (hasLayoutChanged) {
-      writeLiveLayout(state5.height, layoutOffset);
+      writeLiveLayout(state4.height, layoutOffset);
       setDragOffset(next);
     }
-    if (!state5.hasTraveled && next !== state5.baseOffset) {
-      state5.hasTraveled = true;
+    if (!state4.hasTraveled && next !== state4.baseOffset) {
+      state4.hasTraveled = true;
       setIsTraveling(true);
       onTravelStartRef.current?.();
     }
     const floorOffset = offsets[offsets.length - 1];
-    const shortestDetentHeight = visibleHeightForOffset(state5.height, floorOffset, offscreenBlockEndInsetRef.current);
+    const shortestDetentHeight = visibleHeightForOffset(state4.height, floorOffset, offscreenBlockEndInsetRef.current);
     const dismissOffset = floorOffset + shortestDetentHeight * DISMISS_OVERSHOOT_RATIO;
     onScrimOpacityRef.current?.(scrimOpacityForOffset(next, offsets, dismissOffset, peekOffset));
   }, [resolveDetents, updateScrollPreservationInset, writeLiveLayout, writeLiveTransform]);
   const endDrag = (0, import_react147.useCallback)((event) => {
-    const state5 = dragStateRef.current;
-    if (!state5 || state5.pointerId !== event.pointerId) {
+    const state4 = dragStateRef.current;
+    if (!state4 || state4.pointerId !== event.pointerId) {
       return;
     }
-    if (state5.syntheticTouch && !isSyntheticTouch(event)) {
+    if (state4.syntheticTouch && !isSyntheticTouch(event)) {
       return;
     }
     const target = event.currentTarget;
-    const delta = event.clientY - state5.startCoord;
-    const offset = Math.max(0, state5.baseOffset + delta);
+    const delta = event.clientY - state4.startCoord;
+    const offset = Math.max(0, state4.baseOffset + delta);
     const dir = delta === 0 ? 0 : delta > 0 ? 1 : -1;
-    if (state5.tracker.lastSample?.y !== event.clientY) {
-      state5.tracker.add(0, event.clientY, event.timeStamp);
+    if (state4.tracker.lastSample?.y !== event.clientY) {
+      state4.tracker.add(0, event.clientY, event.timeStamp);
     }
-    const velocity = state5.tracker.velocity(event.timeStamp).y / 1e3;
+    const velocity = state4.tracker.velocity(event.timeStamp).y / 1e3;
     dragStateRef.current = null;
-    if (!state5.syntheticTouch) {
+    if (!state4.syntheticTouch) {
       target.releasePointerCapture?.(event.pointerId);
     }
     setIsDragging(false);
     setIsTraveling(false);
-    settleFromDrag(offset, velocity, state5.height || 1, dir, Math.abs(delta), state5.baseOffset, state5.baseLayoutOffset, state5.renderedOffset, state5.layoutOffset, state5.naturalEndGap, state5.pointerType === "touch");
+    settleFromDrag(offset, velocity, state4.height || 1, dir, Math.abs(delta), state4.baseOffset, state4.baseLayoutOffset, state4.renderedOffset, state4.layoutOffset, state4.naturalEndGap, state4.pointerType === "touch");
   }, [settleFromDrag]);
   const armedBodyRef = (0, import_react147.useRef)(null);
   const handleBodyPointerDown = (0, import_react147.useCallback)((event) => {
@@ -55675,8 +55675,8 @@ function useSheetGestures({
     }
   }, [yieldToPinch]);
   const handleHandlePointerCancel = (0, import_react147.useCallback)((event) => {
-    const state5 = dragStateRef.current;
-    if (state5?.pointerId !== event.pointerId || state5.syntheticTouch) {
+    const state4 = dragStateRef.current;
+    if (state4?.pointerId !== event.pointerId || state4.syntheticTouch) {
       return;
     }
     cancelDrag(event.currentTarget);
@@ -55856,14 +55856,14 @@ function whilePresented(isPresented, props2) {
     ref: void 0
   };
 }
-function motionForState(state5) {
-  if (state5.kind === "open") {
-    return state5.entering ? "entering" : null;
+function motionForState(state4) {
+  if (state4.kind === "open") {
+    return state4.entering ? "entering" : null;
   }
-  if (state5.kind === "retained") {
-    return state5.motion === "covered" ? null : state5.motion;
+  if (state4.kind === "retained") {
+    return state4.motion === "covered" ? null : state4.motion;
   }
-  return state5.kind === "exiting" ? "exiting" : null;
+  return state4.kind === "exiting" ? "exiting" : null;
 }
 function waitForTransition(element, propertyName, complete) {
   if (element == null) {
@@ -55957,7 +55957,7 @@ function parseTransitionTime(value) {
 }
 function BottomSheetPanel({
   ref,
-  state: state5,
+  state: state4,
   isOpenRequested,
   height,
   label,
@@ -55989,28 +55989,28 @@ function BottomSheetPanel({
   const onScrimFadeRef = useCommittedRef(onScrimFade);
   const startedMotionRef = (0, import_react148.useRef)(null);
   const pendingMotionCompleteRef = (0, import_react148.useRef)(null);
-  const isEntering = state5.kind === "open" && state5.entering;
+  const isEntering = state4.kind === "open" && state4.entering;
   const [entrance, setEntrance] = (0, import_react148.useState)({
-    kind: state5.kind,
+    kind: state4.kind,
     isEntering,
     isReactivated: false
   });
-  if (entrance.kind !== state5.kind || entrance.isEntering !== isEntering) {
+  if (entrance.kind !== state4.kind || entrance.isEntering !== isEntering) {
     setEntrance({
-      kind: state5.kind,
+      kind: state4.kind,
       isEntering,
       isReactivated: isEntering && entrance.kind === "retained"
     });
   }
   const isReactivatedEntrance = entrance.isReactivated;
-  const isInteractive = state5.kind === "open";
-  const isPresented = state5.kind !== "hidden";
-  const isRetained = state5.kind === "retained";
-  const isInactive = isRetained || state5.kind === "exiting";
-  const isClosing = state5.kind === "exiting";
-  const isFading = isRetained && state5.motion === "fading";
+  const isInteractive = state4.kind === "open";
+  const isPresented = state4.kind !== "hidden";
+  const isRetained = state4.kind === "retained";
+  const isInactive = isRetained || state4.kind === "exiting";
+  const isClosing = state4.kind === "exiting";
+  const isFading = isRetained && state4.motion === "fading";
   const isReducedMotion = useReducesMotion();
-  const alignmentOffset = isRetained && !isReducedMotion ? state5.alignmentOffset : 0;
+  const alignmentOffset = isRetained && !isReducedMotion ? state4.alignmentOffset : 0;
   const snapPointsKey = snapPointsKeyFor(snapPoints);
   const [keyedSnapPoints, setKeyedSnapPoints] = (0, import_react148.useState)({
     key: snapPointsKey,
@@ -56127,7 +56127,7 @@ function BottomSheetPanel({
   const keyboardInset = keyboard2.inset;
   dismissKeyboardRef.current = keyboard2.dismiss;
   (0, import_react148.useImperativeHandle)(ref, () => elementRef.current, []);
-  const motion = motionForState(state5);
+  const motion = motionForState(state4);
   const isCoarsePointer2 = useMediaQuery("(pointer: coarse)");
   const isCoarseCrossFade = isReducedMotion && isCoarsePointer2;
   const isCrossFade = isCoarseCrossFade || isReducedMotion && isDismissedByTouchDrag;
@@ -70580,12 +70580,12 @@ function loadPersistedState(key) {
   }
   return null;
 }
-function persistState(key, state5) {
+function persistState(key, state4) {
   if (typeof window === "undefined") {
     return;
   }
   try {
-    localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(state5));
+    localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(state4));
   } catch {
   }
 }
@@ -70789,11 +70789,11 @@ function clearBodyDragStyles() {
   document.body.style.cursor = "";
   document.body.style.userSelect = "";
 }
-function adjacentSnapPoint(state5, direction, count2) {
-  const points = [...new Set(state5.snaps.map((p) => Math.min(state5.maxPx, Math.max(state5.minPx, p))))].sort((a, b) => a - b);
+function adjacentSnapPoint(state4, direction, count2) {
+  const points = [...new Set(state4.snaps.map((p) => Math.min(state4.maxPx, Math.max(state4.minPx, p))))].sort((a, b) => a - b);
   const {
     size
-  } = state5;
+  } = state4;
   const ahead2 = direction > 0 ? points.filter((p) => p > size) : points.filter((p) => p < size).reverse();
   if (ahead2.length === 0) {
     return size;
@@ -70806,16 +70806,16 @@ function step(model, delta) {
   model.end();
 }
 function toggleCollapse(model) {
-  const state5 = model.state();
+  const state4 = model.state();
   if (model.collapse != null && model.expand != null) {
-    if (state5.isCollapsed) {
+    if (state4.isCollapsed) {
       model.expand();
     } else {
       model.collapse();
     }
     return;
   }
-  step(model, state5.isCollapsed ? state5.minPx : -state5.size);
+  step(model, state4.isCollapsed ? state4.minPx : -state4.size);
 }
 function createResizeGesture(getHandle, model, getConfig, onDraggingChange) {
   let drag = null;
@@ -70917,7 +70917,7 @@ function createResizeGesture(getHandle, model, getConfig, onDraggingChange) {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey && !event.key.startsWith("Arrow")) {
         return;
       }
-      const state5 = model.state();
+      const state4 = model.state();
       const isHorizontal = config.direction === "horizontal";
       const sign2 = config.isReversed ? -1 : 1;
       const keyStep = event.shiftKey ? KEYBOARD_LARGE_STEP : KEYBOARD_STEP;
@@ -70929,14 +70929,14 @@ function createResizeGesture(getHandle, model, getConfig, onDraggingChange) {
         case "ArrowLeft":
         case "ArrowUp": {
           event.preventDefault();
-          if (state5.isCollapsed) {
+          if (state4.isCollapsed) {
             if (grows(event.key)) {
-              step(model, Math.max(state5.minPx + keyStep, state5.collapsedSize));
+              step(model, Math.max(state4.minPx + keyStep, state4.collapsedSize));
             }
             break;
           }
-          if (state5.snaps.length > 0) {
-            step(model, adjacentSnapPoint(state5, grows(event.key) ? 1 : -1, event.shiftKey ? 2 : 1) - state5.size);
+          if (state4.snaps.length > 0) {
+            step(model, adjacentSnapPoint(state4, grows(event.key) ? 1 : -1, event.shiftKey ? 2 : 1) - state4.size);
             break;
           }
           const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
@@ -70945,19 +70945,19 @@ function createResizeGesture(getHandle, model, getConfig, onDraggingChange) {
         }
         case "Home": {
           event.preventDefault();
-          step(model, state5.minPx - state5.size);
+          step(model, state4.minPx - state4.size);
           break;
         }
         case "End": {
           event.preventDefault();
-          if (state5.maxPx !== Infinity) {
-            step(model, state5.maxPx - state5.size);
+          if (state4.maxPx !== Infinity) {
+            step(model, state4.maxPx - state4.size);
           }
           break;
         }
         case "Enter": {
           event.preventDefault();
-          if (state5.collapsible) {
+          if (state4.collapsible) {
             toggleCollapse(model);
           }
           break;
@@ -73170,7 +73170,7 @@ function resizeHandleBeside(panel, area) {
 function createRegionPaneSlot() {
   let current2 = null;
   let isDragging = false;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   return {
     setPointerDragging(next) {
       isDragging = next;
@@ -73181,15 +73181,15 @@ function createRegionPaneSlot() {
         return;
       }
       current2 = pane;
-      for (const listener of [...listeners4]) {
+      for (const listener of [...listeners3]) {
         listener(pane);
       }
     },
     follow(listener) {
-      listeners4.add(listener);
+      listeners3.add(listener);
       listener(current2);
       return () => {
-        listeners4.delete(listener);
+        listeners3.delete(listener);
       };
     }
   };
@@ -73209,21 +73209,21 @@ function createResizablePaneLink() {
   let attached = null;
   let isAttachedBeside = false;
   let listener = null;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   const setCollapsed = (next) => {
     if (next === isCollapsed) {
       return;
     }
     isCollapsed = next;
-    for (const notify3 of [...listeners4]) {
+    for (const notify3 of [...listeners3]) {
       notify3();
     }
   };
   return {
     subscribe(notify3) {
-      listeners4.add(notify3);
+      listeners3.add(notify3);
       return () => {
-        listeners4.delete(notify3);
+        listeners3.delete(notify3);
       };
     },
     isCollapsed: () => isCollapsed,
@@ -73451,18 +73451,18 @@ function createOvershootDrawing(pane) {
 }
 
 // node_modules/@astryxdesign/core/dist/Resizable/separatorAttributes.js
-function separatorAttributes(state5) {
+function separatorAttributes(state4) {
   const {
     value
-  } = state5;
+  } = state4;
   return {
-    "aria-orientation": state5.direction === "horizontal" ? "vertical" : "horizontal",
+    "aria-orientation": state4.direction === "horizontal" ? "vertical" : "horizontal",
     // The value stays within aria-valuemin and aria-valuemax.
     "aria-valuenow": value == null ? void 0 : Math.min(Math.max(value.size, value.minPx), value.maxPx ?? Infinity),
     "aria-valuemin": value?.minPx,
     "aria-valuemax": value?.maxPx != null && Number.isFinite(value.maxPx) ? value.maxPx : void 0,
     "aria-valuetext": value?.isCollapsed ? value.collapsedText : void 0,
-    "aria-disabled": state5.isDisabled || void 0,
+    "aria-disabled": state4.isDisabled || void 0,
     tabIndex: 0
   };
 }
@@ -73529,7 +73529,7 @@ function createResizableAs(source, handle, options = {}) {
   let opts = options;
   let isDestroyed = false;
   let isSuspended = false;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   const isReversed = () => opts.isReversed ?? false;
   const isDisabled2 = () => opts.isDisabled ?? false;
   const warn = createDevWarnings();
@@ -73735,7 +73735,7 @@ function createResizableAs(source, handle, options = {}) {
       const isFirst = notified == null;
       notified = reported;
       if (!isFirst) {
-        for (const listener of [...listeners4]) {
+        for (const listener of [...listeners3]) {
           listener();
         }
       }
@@ -74344,9 +74344,9 @@ function createResizableAs(source, handle, options = {}) {
       commit();
     },
     subscribe(listener) {
-      listeners4.add(listener);
+      listeners3.add(listener);
       return () => {
-        listeners4.delete(listener);
+        listeners3.delete(listener);
       };
     },
     destroy() {
@@ -74367,7 +74367,7 @@ function createResizableAs(source, handle, options = {}) {
       if (!isSuspended) {
         letGoOfPage();
       }
-      listeners4.clear();
+      listeners3.clear();
       snapshotListeners.clear();
     }
   };
@@ -74530,17 +74530,17 @@ function sameSnapshot(a, b) {
 function createSlot(initial) {
   let current2 = null;
   let last = initial;
-  const listeners4 = /* @__PURE__ */ new Set();
+  const listeners3 = /* @__PURE__ */ new Set();
   let stopFactory = null;
   const notify3 = () => {
-    for (const listener of [...listeners4]) {
+    for (const listener of [...listeners3]) {
       listener();
     }
   };
   const follow = () => {
     stopFactory?.();
     stopFactory = null;
-    if (current2 != null && listeners4.size > 0) {
+    if (current2 != null && listeners3.size > 0) {
       const {
         resizable
       } = current2;
@@ -74556,13 +74556,13 @@ function createSlot(initial) {
       notify3();
     },
     subscribe(listener) {
-      listeners4.add(listener);
-      if (listeners4.size === 1) {
+      listeners3.add(listener);
+      if (listeners3.size === 1) {
         follow();
       }
       return () => {
-        listeners4.delete(listener);
-        if (listeners4.size === 0) {
+        listeners3.delete(listener);
+        if (listeners3.size === 0) {
           stopFactory?.();
           stopFactory = null;
         }
@@ -83427,7 +83427,7 @@ var indeterminateSizeStyles = {
   }
 };
 function CheckboxIndicator({
-  state: state5,
+  state: state4,
   size = "md",
   isDisabled: isDisabled2 = false,
   children,
@@ -83437,8 +83437,8 @@ function CheckboxIndicator({
   xstyle,
   ...rest
 }) {
-  const isChecked = state5 === "checked";
-  const isIndeterminate = state5 === "indeterminate";
+  const isChecked = state4 === "checked";
+  const isIndeterminate = state4 === "indeterminate";
   const isCheckedOrIndeterminate = isChecked || isIndeterminate;
   return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("span", {
     ...rest,
@@ -83505,7 +83505,7 @@ var styles28 = {
   }
 };
 function CheckIndicator({
-  state: state5,
+  state: state4,
   size = "md",
   isDisabled: isDisabled2 = false,
   children,
@@ -83515,7 +83515,7 @@ function CheckIndicator({
   xstyle,
   ...rest
 }) {
-  const isChecked = state5 === "checked";
+  const isChecked = state4 === "checked";
   if (isRenderable(children)) {
     return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", {
       ...rest,
@@ -83623,7 +83623,7 @@ var dotSizeStyles = {
   }
 };
 function RadioIndicator({
-  state: state5,
+  state: state4,
   size = "md",
   isDisabled: isDisabled2 = false,
   children,
@@ -83633,7 +83633,7 @@ function RadioIndicator({
   xstyle,
   ...rest
 }) {
-  const isChecked = state5 !== "unchecked";
+  const isChecked = state4 !== "unchecked";
   return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)("span", {
     ...rest,
     ref,
@@ -93515,13 +93515,13 @@ function useShownScrollOverflow() {
   const unobserveRef = (0, import_react130.useRef)(null);
   const shownRef = (0, import_react130.useRef)(null);
   const releaseFrameRef = (0, import_react130.useRef)(0);
-  const [state5, setState2] = (0, import_react130.useState)({
+  const [state4, setState] = (0, import_react130.useState)({
     overflowStart: false,
     overflowEnd: false,
     hasOverflow: false,
     isFirstMeasurement: false
   });
-  const edgesRef = (0, import_react130.useRef)(state5);
+  const edgesRef = (0, import_react130.useRef)(state4);
   const measureNow = (0, import_react130.useCallback)((el, isLive = false, isFirst = false) => {
     const tolerance = 1;
     const shown = shownRef.current;
@@ -93542,9 +93542,9 @@ function useShownScrollOverflow() {
     };
     edgesRef.current = next;
     if (isLive) {
-      (0, import_react_dom5.flushSync)(() => setState2(next));
+      (0, import_react_dom5.flushSync)(() => setState(next));
     } else {
-      setState2(next);
+      setState(next);
     }
   }, []);
   const measure2 = (0, import_react130.useCallback)(() => {
@@ -93613,7 +93613,7 @@ function useShownScrollOverflow() {
   return {
     scrollRef,
     followShown,
-    ...state5
+    ...state4
   };
 }
 
@@ -94484,7 +94484,7 @@ function createPressTracker(options) {
   let highlightTimer = null;
   let flashTimer = null;
   let isPendingDead = false;
-  const state5 = {
+  const state4 = {
     isHighlighted: false,
     isTracking: false,
     isTouchInside: false
@@ -94503,10 +94503,10 @@ function createPressTracker(options) {
     if (value && touchId != null) {
       isKept = true;
     }
-    if (state5.isHighlighted === value) {
+    if (state4.isHighlighted === value) {
       return;
     }
-    state5.isHighlighted = value;
+    state4.isHighlighted = value;
     options.onHighlightChange?.(value);
   };
   const clearHighlightTimer = () => {
@@ -94524,8 +94524,8 @@ function createPressTracker(options) {
   const finish2 = () => {
     isKept = false;
     touchId = null;
-    state5.isTracking = false;
-    state5.isTouchInside = false;
+    state4.isTracking = false;
+    state4.isTouchInside = false;
     bounds = null;
   };
   const touchCancelled = (touch) => {
@@ -94540,13 +94540,13 @@ function createPressTracker(options) {
   };
   const tracker = {
     get isHighlighted() {
-      return state5.isHighlighted;
+      return state4.isHighlighted;
     },
     get isTracking() {
-      return state5.isTracking;
+      return state4.isTracking;
     },
     get isTouchInside() {
-      return state5.isTouchInside;
+      return state4.isTouchInside;
     },
     trackingExpansion: options.trackingExpansion ?? UIKIT_CONTROL.trackingExpansion.value,
     isEnabled() {
@@ -94563,8 +94563,8 @@ function createPressTracker(options) {
       clearFlash();
       touchId = touch.id;
       bounds = options.getBounds();
-      state5.isTracking = true;
-      state5.isTouchInside = true;
+      state4.isTracking = true;
+      state4.isTouchInside = true;
       isPendingDead = false;
       emit2("touchDown", touch);
       const delay2 = options.highlightDelay ?? "inScrollers";
@@ -94573,7 +94573,7 @@ function createPressTracker(options) {
         const wait = Math.max(0, PRESS.contentTouchDelay.value - msSinceInput(touch.time, touch.target));
         highlightTimer = setTimeout(() => {
           highlightTimer = null;
-          if (state5.isTouchInside) {
+          if (state4.isTouchInside) {
             setHighlighted(true);
           }
         }, wait);
@@ -94596,8 +94596,8 @@ function createPressTracker(options) {
         isPendingDead = true;
       }
       const inside = contains(touch);
-      if (inside !== state5.isTouchInside) {
-        state5.isTouchInside = inside;
+      if (inside !== state4.isTouchInside) {
+        state4.isTouchInside = inside;
         emit2(inside ? "touchDragEnter" : "touchDragExit", touch);
         if (highlightTimer == null && !isPendingDead) {
           setHighlighted(inside);
@@ -99823,8 +99823,8 @@ function stateOf(element) {
     attributes
   };
 }
-function readInState(element, state5, read) {
-  const names = new Set(Object.keys(state5.attributes));
+function readInState(element, state4, read) {
+  const names = new Set(Object.keys(state4.attributes));
   for (const attribute of Array.from(element.attributes)) {
     if (attribute.name.startsWith("data-")) {
       names.add(attribute.name);
@@ -99846,15 +99846,15 @@ function readInState(element, state5, read) {
       }
     }
   };
-  apply3(state5.className, (name2) => state5.attributes[name2] ?? null);
+  apply3(state4.className, (name2) => state4.attributes[name2] ?? null);
   try {
     return read(element);
   } finally {
     apply3(savedClass, (name2) => saved.get(name2) ?? null);
   }
 }
-function readFillOf(track, state5) {
-  return readInState(track, state5, (element) => getComputedStyle(element).backgroundColor);
+function readFillOf(track, state4) {
+  return readInState(track, state4, (element) => getComputedStyle(element).backgroundColor);
 }
 
 // node_modules/@astryxdesign/core/dist/Switch/useSwitchTouch.js
@@ -101948,8 +101948,8 @@ function accountActiveView(input) {
   const title = active ? "\u5F53\u524D\u6709 " + count2 + " \u4E2A\u8BF7\u6C42\u6B63\u5728\u4F7F\u7528\u8FD9\u4E2A\u8D26\u53F7\uFF08\u542B\u6B63\u5728\u8FDB\u884C\u7684\u5BF9\u8BDD/\u8F85\u52A9\u8BF7\u6C42\uFF09" + recentNote + "\u3002\u7A7A\u95F2\u8868\u793A\u5F53\u524D\u6CA1\u6709\u5728\u9014\u8BF7\u6C42\u3002" : "\u5F53\u524D\u6CA1\u6709\u5728\u9014\u8BF7\u6C42\uFF08\u7A7A\u95F2\uFF09" + recentNote + "\u3002";
   return { count: count2, recent, active, label, title };
 }
-function ringAriaLabel(name2, state5, summary) {
-  const parts = [String(name2 || ""), state5.label];
+function ringAriaLabel(name2, state4, summary) {
+  const parts = [String(name2 || ""), state4.label];
   if (summary.percent == null) parts.push(summary.mainName ? summary.mainName + " " + summary.text : summary.text);
   else parts.push((summary.mainName ? summary.mainName + " " : "") + summary.text + (summary.mainAmount ? "\uFF08" + summary.mainAmount + "\uFF09" : ""));
   return parts.join("\uFF0C");
@@ -102036,12 +102036,12 @@ function Ring({ pct, large = false }) {
     }
   );
 }
-function DetailUsageRing({ label, state: state5, rows, summary, meta, note }) {
+function DetailUsageRing({ label, state: state4, rows, summary, meta, note }) {
   const main = rows.find((row) => row.source === summary.main);
   const tip = /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(VStack, { gap: 1.5, padding: 1, children: [
     /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(HStack, { hAlign: "between", gap: 4, children: [
       /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { color: "inherit", weight: "semibold", className: "cuckoo-detail-tip-name", children: label }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { color: "inherit", type: "supporting", children: state5.label })
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { color: "inherit", type: "supporting", children: state4.label })
     ] }),
     note && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { color: "inherit", type: "supporting", className: "cuckoo-detail-tip-name", children: note }),
     main && main.percent != null && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Text, { color: "inherit", weight: "semibold", children: [main.name, summary.text, main.remaining].filter(Boolean).join(" \xB7 ") }),
@@ -102057,10 +102057,10 @@ function DetailUsageRing({ label, state: state5, rows, summary, meta, note }) {
     {
       tabIndex: 0,
       role: "img",
-      "aria-label": ringAriaLabel(label, state5, summary),
+      "aria-label": ringAriaLabel(label, state4, summary),
       vAlign: "center",
       hAlign: "center",
-      className: "cuckoo-detail-ring cuckoo-detail-ring-" + state5.state,
+      className: "cuckoo-detail-ring cuckoo-detail-ring-" + state4.state,
       children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Ring, { pct: summary.percent })
     }
   ) });
@@ -103914,6 +103914,33 @@ var ASK_AI_QUICK_QUESTIONS = [
   "\u600E\u4E48\u628A\u989D\u5EA6\u4F7F\u7528\u4E0A\u9650\u6539\u6210 50%\uFF1F",
   "\u600E\u4E48\u66F4\u65B0\u5DF2\u5B89\u88C5\u7684 Magpie \u63D2\u4EF6\uFF1F"
 ];
+var INITIAL_ASK_AI_DIALOG_STATE = { open: false, draft: "", busy: false, progress: "", feedback: "", feedbackTone: "success" };
+var askAiDialogState = { ...INITIAL_ASK_AI_DIALOG_STATE };
+var askAiDialogListeners = /* @__PURE__ */ new Set();
+function setAskAiDialogState(patch) {
+  askAiDialogState = { ...askAiDialogState, ...patch };
+  askAiDialogListeners.forEach((fn) => {
+    try {
+      fn(askAiDialogState);
+    } catch (_) {
+    }
+  });
+}
+function subscribeAskAiDialog(listener) {
+  askAiDialogListeners.add(listener);
+  return () => {
+    askAiDialogListeners.delete(listener);
+  };
+}
+function openAskAi(question = "") {
+  setAskAiDialogState({ open: true, draft: String(question || ""), busy: false, progress: "", feedback: "", feedbackTone: "success" });
+}
+function closeAskAi() {
+  setAskAiDialogState({ open: false, busy: false, progress: "", feedback: "", feedbackTone: "success", draft: "" });
+}
+function getAskAiDialogState() {
+  return askAiDialogState;
+}
 function buildAskAiPrompt(question) {
   const q = String(question || "").trim();
   return [
@@ -103966,6 +103993,37 @@ function readService(name2) {
     return null;
   }
 }
+function latestSessionIdFromList(snap) {
+  if (!snap || typeof snap !== "object") return "";
+  const byId = snap.byId;
+  if (!byId || typeof byId !== "object") return "";
+  let entries;
+  try {
+    entries = typeof byId.entries === "function" ? Array.from(byId.entries()) : Object.entries(byId);
+  } catch (_) {
+    return "";
+  }
+  let bestId = "";
+  let bestAt = -Infinity;
+  for (const [key, row] of entries) {
+    const rowId = row && typeof row.id === "string" && row.id ? row.id : row && typeof row.sessionId === "string" && row.sessionId ? row.sessionId : typeof key === "string" ? key : "";
+    if (!rowId) continue;
+    const candidates = row && typeof row === "object" ? [row.updatedAt, row.lastActivityAt, row.lastUsedAt, row.createdAt] : [];
+    let at = -Infinity;
+    for (const value of candidates) {
+      if (typeof value === "number" && Number.isFinite(value)) at = Math.max(at, value);
+      else if (typeof value === "string" && value) {
+        const parsed = Date.parse(value);
+        if (Number.isFinite(parsed)) at = Math.max(at, parsed);
+      }
+    }
+    if (!bestId || at > bestAt) {
+      bestId = rowId;
+      bestAt = at;
+    }
+  }
+  return bestId;
+}
 function currentSessionId() {
   const ws = readService("uiWorkspace");
   try {
@@ -103976,6 +104034,8 @@ function currentSessionId() {
   const sessions = readService("sessions");
   try {
     const snap = sessions && sessions.list && typeof sessions.list.getSnapshot === "function" ? sessions.list.getSnapshot() : null;
+    const latest = latestSessionIdFromList(snap);
+    if (latest) return latest;
     const cur = snap && snap.current;
     if (typeof cur === "string" && cur) return cur;
     if (cur && typeof cur.id === "string") return cur.id;
@@ -104016,49 +104076,77 @@ async function armSessionTools(sessionId) {
     return false;
   }
 }
+var FILL_MAX_ATTEMPTS = 20;
+var FILL_RETRY_DELAY_MS = 100;
+var FILL_REJECT_MAX_RETRIES = 3;
+function isWritablePhase(phase) {
+  return !phase || phase === "plain" || phase === "claimed";
+}
+function applyDraftOnce(shell, prompt) {
+  const snap = shell.snapshot;
+  const phase = snap && snap.phase;
+  if (!isWritablePhase(phase)) return "retry";
+  if (typeof shell.requestDraftInitialization === "function") {
+    const outcome = shell.requestDraftInitialization({ prompt, whenDraftExists: "replace" });
+    if (outcome === "blocked") return "blocked";
+    if (outcome === "preserved") return "preserved";
+    return "ok";
+  }
+  if (shell.actions && typeof shell.actions.setDraft === "function") {
+    shell.actions.setDraft(prompt);
+    return "ok";
+  }
+  return "retry";
+}
 async function fillDraft(sessionId, prompt) {
   const conversation = readService("conversation");
-  for (let i = 0; i < 30; i += 1) {
+  let blockedCount = 0;
+  let preservedCount = 0;
+  for (let attempt = 0; attempt < FILL_MAX_ATTEMPTS; attempt += 1) {
+    let outcome = "retry";
     try {
       const shell = conversation && conversation.input && typeof conversation.input.shell === "function" ? conversation.input.shell(sessionId) : null;
-      if (shell) {
-        const phase = shell.snapshot && shell.snapshot.phase;
-        if (!phase || phase === "plain" || phase === "claimed") {
-          if (typeof shell.requestDraftInitialization === "function") {
-            const outcome = shell.requestDraftInitialization({ prompt, whenDraftExists: "replace" });
-            if (outcome === "blocked") {
-              await delay(100);
-              continue;
-            }
-          } else if (shell.actions && typeof shell.actions.setDraft === "function") {
-            shell.actions.setDraft(prompt);
-          } else {
-            await delay(100);
-            continue;
-          }
-          try {
-            if (typeof shell.focus === "function") shell.focus();
-          } catch (_) {
-          }
-          return true;
+      if (shell) outcome = applyDraftOnce(shell, prompt);
+      if (outcome === "ok" && shell) {
+        try {
+          if (typeof shell.focus === "function") shell.focus();
+        } catch (_) {
         }
+        return true;
       }
     } catch (_) {
+      outcome = "retry";
     }
-    await delay(100);
+    if (outcome === "blocked") {
+      blockedCount += 1;
+      if (blockedCount > FILL_REJECT_MAX_RETRIES) return false;
+    } else if (outcome === "preserved") {
+      preservedCount += 1;
+      if (preservedCount > FILL_REJECT_MAX_RETRIES) return false;
+    }
+    if (attempt < FILL_MAX_ATTEMPTS - 1) await delay(FILL_RETRY_DELAY_MS);
   }
   return false;
 }
-async function askAi(question) {
+async function askAi(question, options = {}) {
   const prompt = buildAskAiPrompt(question);
+  const report2 = (text2) => {
+    try {
+      if (options && typeof options.onProgress === "function") options.onProgress(text2);
+    } catch (_) {
+    }
+  };
   const sessions = readService("sessions");
   const ws = readService("uiWorkspace");
   if (sessions && typeof sessions.create === "function" && ws && typeof ws.openSession === "function") {
     try {
       const where = resolveWorkspace();
+      report2("\u6B63\u5728\u65B0\u5EFA\u5BF9\u8BDD\u2026");
       const sessionId = await sessions.create(where.workspaceId ? { workspaceId: where.workspaceId } : where.cwd ? { cwd: where.cwd } : {});
       if (typeof sessionId !== "string" || !sessionId) throw new Error("\u65B0\u5EFA\u5BF9\u8BDD\u6CA1\u6709\u8FD4\u56DE\u4F1A\u8BDD id");
+      report2("\u6B63\u5728\u4E3A\u65B0\u5BF9\u8BDD\u542F\u7528 Magpie \u5DE5\u5177\u2026");
       const toolsArmed = await armSessionTools(sessionId);
+      report2("\u6B63\u5728\u6253\u5F00\u65B0\u5BF9\u8BDD\u5E76\u5199\u5165\u63D0\u95EE\u2026");
       ws.openSession(sessionId);
       const filled = await fillDraft(sessionId, prompt);
       if (filled) {
@@ -104078,42 +104166,31 @@ async function askAi(question) {
   }
   return copyFallback(prompt, question, "\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u53EF\u7528\u7684\u5BF9\u8BDD\u5165\u53E3");
 }
-async function copyFallback(prompt, question, reason) {
-  try {
-    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      await navigator.clipboard.writeText(prompt);
-      return { ok: true, mode: "clipboard", message: reason + "\uFF1B\u5DF2\u628A\u63D0\u95EE\u590D\u5236\u5230\u526A\u8D34\u677F\uFF0C\u8BF7\u5230\u65B0\u5BF9\u8BDD\u7C98\u8D34\u53D1\u9001\u3002" };
-    }
-  } catch (_) {
-  }
+function broadcastAskAi(question, prompt) {
   try {
     if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
       window.dispatchEvent(new CustomEvent(ASK_AI_EVENT, { detail: { question: String(question || ""), prompt } }));
     }
   } catch (_) {
   }
+}
+async function copyFallback(prompt, question, reason) {
+  let copied = false;
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(prompt);
+      copied = true;
+    }
+  } catch (_) {
+  }
+  broadcastAskAi(question, prompt);
+  if (copied) return { ok: true, mode: "clipboard", message: reason + "\uFF1B\u5DF2\u628A\u63D0\u95EE\u590D\u5236\u5230\u526A\u8D34\u677F\uFF0C\u8BF7\u5230\u65B0\u5BF9\u8BDD\u7C98\u8D34\u53D1\u9001\u3002" };
   return { ok: false, mode: "unavailable", message: reason + "\u3002\u8BF7\u6253\u5F00 DSH \u5BF9\u8BDD\uFF0C\u8F93\u5165\u95EE\u9898\u5E76\u63D0\u53CA Magpie\u3002" };
 }
 
 // src/client/AskAi.tsx
 var import_jsx_runtime89 = __toESM(require_jsx_runtime(), 1);
-var state4 = { open: false, draft: "", busy: false, feedback: "", feedbackTone: "success" };
-var listeners2 = /* @__PURE__ */ new Set();
-function setState(patch) {
-  state4 = { ...state4, ...patch };
-  listeners2.forEach((fn) => {
-    try {
-      fn(state4);
-    } catch (_) {
-    }
-  });
-}
-function openAskAi(question = "") {
-  setState({ open: true, draft: String(question || ""), busy: false, feedback: "" });
-}
-function closeAskAi() {
-  setState({ open: false, busy: false });
-}
+var DEFAULT_PROGRESS = "\u6B63\u5728\u6253\u5F00\u65B0\u5BF9\u8BDD\u5E76\u5199\u5165\u63D0\u95EE\u2026";
 function AskAiButton({ label = "\u4E0D\u4F1A\u7528\uFF1F\u95EE AI", onOpen }) {
   return /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
     Button,
@@ -104131,29 +104208,27 @@ function AskAiButton({ label = "\u4E0D\u4F1A\u7528\uFF1F\u95EE AI", onOpen }) {
   );
 }
 function AskAiDialog() {
-  const [s, setS] = (0, import_react167.useState)(state4);
+  const [s, setS] = (0, import_react167.useState)(getAskAiDialogState());
   (0, import_react167.useEffect)(() => {
-    const listener = (next) => setS(next);
-    listeners2.add(listener);
-    setS(state4);
-    return () => {
-      listeners2.delete(listener);
-    };
+    const unsubscribe = subscribeAskAiDialog((next) => setS(next));
+    setS(getAskAiDialogState());
+    return unsubscribe;
   }, []);
   const submit = async () => {
     const question = s.draft.trim();
     if (!question || s.busy) return;
-    setState({ busy: true, feedback: "" });
+    setAskAiDialogState({ busy: true, feedback: "", progress: "\u6B63\u5728\u65B0\u5EFA\u5BF9\u8BDD\u2026" });
     try {
-      const result = await askAi(question);
-      setState({
+      const result = await askAi(question, { onProgress: (text2) => setAskAiDialogState({ progress: text2 }) });
+      setAskAiDialogState({
         busy: false,
+        progress: "",
         feedback: result.message,
         feedbackTone: result.ok ? "success" : "warning"
       });
       if (result.ok && result.mode === "draft") revealConversation();
     } catch (error) {
-      setState({ busy: false, feedback: "\u6253\u5F00\u65B0\u5BF9\u8BDD\u5931\u8D25\uFF1A" + (error && error.message ? error.message : String(error)), feedbackTone: "warning" });
+      setAskAiDialogState({ busy: false, progress: "", feedback: "\u6253\u5F00\u65B0\u5BF9\u8BDD\u5931\u8D25\uFF1A" + (error && error.message ? error.message : String(error)), feedbackTone: "warning" });
     }
   };
   if (!s.open) return null;
@@ -104164,7 +104239,7 @@ function AskAiDialog() {
     /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(VStack, { gap: 4, children: [
       /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(VStack, { gap: 2, children: [
         /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Text, { type: "supporting", color: "secondary", children: "\u5E38\u89C1\u95EE\u9898\uFF08\u70B9\u51FB\u586B\u5165\uFF0C\u53EF\u518D\u4FEE\u6539\uFF09" }),
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(HStack, { gap: 2, wrap: "wrap", children: ASK_AI_QUICK_QUESTIONS.map((q) => /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Button, { label: q, variant: "secondary", size: "sm", isDisabled: s.busy, onClick: () => setState({ draft: q, feedback: "" }) }, q)) })
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(HStack, { gap: 2, wrap: "wrap", children: ASK_AI_QUICK_QUESTIONS.map((q) => /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Button, { label: q, variant: "secondary", size: "sm", isDisabled: s.busy, onClick: () => setAskAiDialogState({ draft: q, feedback: "" }) }, q)) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
         TextArea,
@@ -104172,17 +104247,18 @@ function AskAiDialog() {
           label: "\u4F60\u7684\u95EE\u9898",
           value: s.draft,
           rows: 3,
+          isDisabled: s.busy,
           placeholder: "\u4F8B\u5982\uFF1A\u600E\u4E48\u63A5\u5165\u4E00\u4E2A\u65B0\u670D\u52A1\uFF1F\u6A21\u578B\u4E3A\u4EC0\u4E48\u6CA1\u51FA\u73B0\u5728\u6A21\u578B\u9009\u62E9\u5668\u91CC\uFF1F",
-          onChange: (value) => setState({ draft: value, feedback: "" })
+          onChange: (value) => setAskAiDialogState({ draft: value, feedback: "" })
         }
       ),
-      s.feedback ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Banner, { status: s.feedbackTone, title: s.feedbackTone === "success" ? "\u5DF2\u6253\u5F00\u65B0\u5BF9\u8BDD" : "\u6CA1\u6709\u6253\u5F00\u65B0\u5BF9\u8BDD", description: s.feedback }) : /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u51FB\u540E\u4F1A\u65B0\u5EFA\u4E00\u4E2A\u5BF9\u8BDD\u5E76\u628A\u63D0\u95EE\u5199\u8FDB\u8F93\u5165\u6846\uFF1BMagpie \u52A9\u624B\u53EA\u5728\u8FD9\u6B21\u65B0\u5BF9\u8BDD\u91CC\u542F\u7528\uFF0C\u5176\u5B83\u5BF9\u8BDD\u4E0D\u53D7\u5F71\u54CD\u3002\u6D89\u53CA\u5B89\u88C5\u3001\u5378\u8F7D\u3001\u66F4\u65B0\u3001\u9009\u6A21\u578B\u3001\u6539\u8DEF\u7531\u7B56\u7565\u6216\u989D\u5EA6\u4E0A\u9650\u65F6\uFF0CAI \u4F1A\u76F4\u63A5\u8C03\u7528\u5DE5\u5177\u6267\u884C\uFF1B\u9700\u8981\u767B\u5F55\u65F6\u4F1A\u628A\u767B\u5F55\u94FE\u63A5\u53D1\u7ED9\u4F60\uFF0C\u70B9\u51FB\u540E\u5728 DSH \u4FA7\u680F\u6D4F\u89C8\u5668\u6253\u5F00\u3002" }),
+      s.busy ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Banner, { status: "info", title: "\u6B63\u5728\u6253\u5F00\u65B0\u5BF9\u8BDD", description: s.progress || DEFAULT_PROGRESS }) : s.feedback ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Banner, { status: s.feedbackTone, title: s.feedbackTone === "success" ? "\u5DF2\u6253\u5F00\u65B0\u5BF9\u8BDD" : "\u6CA1\u6709\u6253\u5F00\u65B0\u5BF9\u8BDD", description: s.feedback }) : /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Text, { type: "supporting", color: "secondary", children: "\u70B9\u51FB\u540E\u4F1A\u65B0\u5EFA\u4E00\u4E2A\u5BF9\u8BDD\u5E76\u628A\u63D0\u95EE\u5199\u8FDB\u8F93\u5165\u6846\uFF1BMagpie \u52A9\u624B\u53EA\u5728\u8FD9\u6B21\u65B0\u5BF9\u8BDD\u91CC\u542F\u7528\uFF0C\u5176\u5B83\u5BF9\u8BDD\u4E0D\u53D7\u5F71\u54CD\u3002\u6D89\u53CA\u5B89\u88C5\u3001\u5378\u8F7D\u3001\u66F4\u65B0\u3001\u9009\u6A21\u578B\u3001\u6539\u8DEF\u7531\u7B56\u7565\u6216\u989D\u5EA6\u4E0A\u9650\u65F6\uFF0CAI \u4F1A\u76F4\u63A5\u8C03\u7528\u5DE5\u5177\u6267\u884C\uFF1B\u9700\u8981\u767B\u5F55\u65F6\u4F1A\u628A\u767B\u5F55\u94FE\u63A5\u53D1\u7ED9\u4F60\uFF0C\u70B9\u51FB\u540E\u5728 DSH \u4FA7\u680F\u6D4F\u89C8\u5668\u6253\u5F00\u3002" }),
       /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(HStack, { gap: 2, hAlign: "end", wrap: "wrap", className: "cuckoo-dialog-actions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Button, { label: s.feedback ? "\u5173\u95ED" : "\u53D6\u6D88", variant: "ghost", isDisabled: s.busy, onClick: () => closeAskAi() }),
         /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
           Button,
           {
-            label: "\u5728\u65B0\u5BF9\u8BDD\u4E2D\u6253\u5F00",
+            label: s.busy ? s.progress || DEFAULT_PROGRESS : "\u5728\u65B0\u5BF9\u8BDD\u4E2D\u6253\u5F00",
             variant: "primary",
             icon: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Icon2, { icon: SparklesIcon_default, size: "sm" }),
             isLoading: s.busy,
@@ -104560,7 +104636,7 @@ var POLL_MS = 3e4;
 var current = null;
 var timer = null;
 var inflight = null;
-var listeners3 = /* @__PURE__ */ new Set();
+var listeners2 = /* @__PURE__ */ new Set();
 function normalize(raw) {
   if (!raw || typeof raw !== "object" || raw.ok === false) return null;
   return {
@@ -104573,7 +104649,7 @@ function normalize(raw) {
 function emit(next) {
   if (next === current) return;
   current = next;
-  listeners3.forEach((fn) => {
+  listeners2.forEach((fn) => {
     try {
       fn(current);
     } catch (_) {
@@ -104609,16 +104685,16 @@ function reportPluginUpdateState(raw) {
   emit(next);
 }
 function subscribePluginUpdateState(fn) {
-  listeners3.add(fn);
-  if (listeners3.size === 1) {
+  listeners2.add(fn);
+  if (listeners2.size === 1) {
     void refreshPluginUpdateState();
     timer = setInterval(() => {
       void refreshPluginUpdateState();
     }, POLL_MS);
   }
   return () => {
-    listeners3.delete(fn);
-    if (listeners3.size === 0 && timer) {
+    listeners2.delete(fn);
+    if (listeners2.size === 0 && timer) {
       clearInterval(timer);
       timer = null;
     }
@@ -105914,42 +105990,42 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       setQuotaLimitBusy("");
     }
   };
-  const finishLogin = async (state5, account) => {
-    if (state5.run !== loginRun.current) return;
+  const finishLogin = async (state4, account) => {
+    if (state4.run !== loginRun.current) return;
     stopPolling();
-    setLogin({ ...state5, stage: "refreshing", account, retry: "" });
+    setLogin({ ...state4, stage: "refreshing", account, retry: "" });
     const st = await refreshStatus();
-    if (state5.run !== loginRun.current) return;
-    const p = st?.providers?.find((item) => item.id === state5.provider && item.spec === state5.spec);
+    if (state4.run !== loginRun.current) return;
+    const p = st?.providers?.find((item) => item.id === state4.provider && item.spec === state4.spec);
     setLogin(null);
-    if (state5.first && (!p?.accounts?.length || detailModelMissing(p) || sub === "connect")) {
-      selectModels(p || { id: state5.provider, spec: state5.spec, name: state5.providerName });
+    if (state4.first && (!p?.accounts?.length || detailModelMissing(p) || sub === "connect")) {
+      selectModels(p || { id: state4.provider, spec: state4.spec, name: state4.providerName });
     } else {
-      void openProviderDetail(state5.provider);
+      void openProviderDetail(state4.provider);
     }
   };
-  const loginFailure = (state5, error2, retry) => {
-    if (state5.run === loginRun.current) setLogin({ ...state5, stage: "error", error: message(error2), retry });
+  const loginFailure = (state4, error2, retry) => {
+    if (state4.run === loginRun.current) setLogin({ ...state4, stage: "error", error: message(error2), retry });
   };
-  const pollLogin = (state5) => {
+  const pollLogin = (state4) => {
     stopPolling();
     const deadline = Date.now() + 6e5;
     const check = async () => {
-      if (state5.run !== loginRun.current) return;
+      if (state4.run !== loginRun.current) return;
       if (Date.now() > deadline) {
-        loginFailure(state5, "\u7B49\u5F85\u767B\u5F55\u8D85\u65F6", "authorize");
+        loginFailure(state4, "\u7B49\u5F85\u767B\u5F55\u8D85\u65F6", "authorize");
         return;
       }
       try {
-        const r = await api("/cuckoo/magpie/login/result?session=" + encodeURIComponent(state5.session));
-        if (state5.run !== loginRun.current) return;
-        if (r.status === "ok") return finishLogin(state5, r.account || "");
+        const r = await api("/cuckoo/magpie/login/result?session=" + encodeURIComponent(state4.session));
+        if (state4.run !== loginRun.current) return;
+        if (r.status === "ok") return finishLogin(state4, r.account || "");
         if (r.status === "unknown") {
-          loginFailure(state5, "\u767B\u5F55\u4F1A\u8BDD\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743\u3002", "authorize");
+          loginFailure(state4, "\u767B\u5F55\u4F1A\u8BDD\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743\u3002", "authorize");
           return;
         }
         if (r.status === "error") {
-          loginFailure(state5, r.error || "\u767B\u5F55\u5931\u8D25", "authorize");
+          loginFailure(state4, r.error || "\u767B\u5F55\u5931\u8D25", "authorize");
           return;
         }
         if (r.status === "pending" && r.stage === "refreshing") {
@@ -105957,76 +106033,76 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
         }
       } catch {
       }
-      if (state5.run === loginRun.current) pollRef.current = window.setTimeout(check, 1e3);
+      if (state4.run === loginRun.current) pollRef.current = window.setTimeout(check, 1e3);
     };
     pollRef.current = window.setTimeout(check, 1e3);
   };
-  const beginCallback = async (state5, session, code) => {
-    const pending2 = { ...state5, session, stage: "waiting", retry: "" };
+  const beginCallback = async (state4, session, code) => {
+    const pending2 = { ...state4, session, stage: "waiting", retry: "" };
     setLogin(pending2);
     try {
       const result = await post("/cuckoo/magpie/login/callback", { session, code });
       if (result?.ok === false) throw new Error(result.error || "\u65E0\u6CD5\u63D0\u4EA4\u6388\u6743");
-      if (state5.run === loginRun.current) pollLogin(pending2);
+      if (state4.run === loginRun.current) pollLogin(pending2);
     } catch (e) {
       loginFailure(pending2, e, "authorize");
     }
   };
-  const submitApiKey = async (state5, key) => {
-    setLogin({ ...state5, stage: "authorizing", keyValue: key, retry: "" });
+  const submitApiKey = async (state4, key) => {
+    setLogin({ ...state4, stage: "authorizing", keyValue: key, retry: "" });
     try {
-      const out = await post("/cuckoo/magpie/login/apikey", { provider: state5.provider, method: state5.method, inputs: state5.inputs, key });
+      const out = await post("/cuckoo/magpie/login/apikey", { provider: state4.provider, method: state4.method, inputs: state4.inputs, key });
       if (!out?.ok) throw new Error(out?.error || "\u767B\u5F55\u5931\u8D25");
-      await finishLogin(state5, out.account || "");
+      await finishLogin(state4, out.account || "");
     } catch (e) {
-      loginFailure({ ...state5, keyValue: key }, e, "key");
+      loginFailure({ ...state4, keyValue: key }, e, "key");
     }
   };
-  const authorizeNow = async (state5) => {
-    setLogin({ ...state5, stage: "authorizing", retry: "" });
+  const authorizeNow = async (state4) => {
+    setLogin({ ...state4, stage: "authorizing", retry: "" });
     try {
-      const out = await post("/cuckoo/magpie/login/authorize", { provider: state5.provider, method: state5.method, inputs: state5.inputs });
+      const out = await post("/cuckoo/magpie/login/authorize", { provider: state4.provider, method: state4.method, inputs: state4.inputs });
       if (!out?.ok) throw new Error(out?.error || "\u65E0\u6CD5\u5F00\u59CB\u767B\u5F55");
-      if (state5.run !== loginRun.current) {
+      if (state4.run !== loginRun.current) {
         if (out.session) void post("/cuckoo/magpie/login/cancel", { session: out.session }).catch(() => {
         });
         return;
       }
-      const next = { ...state5, session: out.session, url: out.url || "", instructions: out.instructions || "", flow: out.method || "auto" };
+      const next = { ...state4, session: out.session, url: out.url || "", instructions: out.instructions || "", flow: out.method || "auto" };
       if (out.method === "code") setLogin({ ...next, stage: "url", value: "" });
       else await beginCallback(next, out.session, "");
     } catch (e) {
-      loginFailure(state5, e, "authorize");
+      loginFailure(state4, e, "authorize");
     }
   };
-  const advancePrompt = async (state5) => {
-    setLogin({ ...state5, stage: "authorizing", retry: "" });
+  const advancePrompt = async (state4) => {
+    setLogin({ ...state4, stage: "authorizing", retry: "" });
     try {
-      const out = await post("/cuckoo/magpie/login/next", { provider: state5.provider, method: state5.method, inputs: state5.inputs });
-      if (state5.run !== loginRun.current) return;
+      const out = await post("/cuckoo/magpie/login/next", { provider: state4.provider, method: state4.method, inputs: state4.inputs });
+      if (state4.run !== loginRun.current) return;
       if (out?.ok === false) throw new Error(out.error || "\u8BFB\u53D6\u767B\u5F55\u6B65\u9AA4\u5931\u8D25");
       if (out?.prompt) {
-        setLogin({ ...state5, prompt: out.prompt, stage: "prompt", value: "", retry: "" });
+        setLogin({ ...state4, prompt: out.prompt, stage: "prompt", value: "", retry: "" });
         return;
       }
-      if (state5.type === "api") {
-        if (state5.keyValue !== "" || state5.secretPrompt) {
-          await submitApiKey(state5, state5.keyValue);
+      if (state4.type === "api") {
+        if (state4.keyValue !== "" || state4.secretPrompt) {
+          await submitApiKey(state4, state4.keyValue);
           return;
         }
-        setLogin({ ...state5, prompt: null, stage: "key", retry: "" });
+        setLogin({ ...state4, prompt: null, stage: "key", retry: "" });
         return;
       }
-      await authorizeNow(state5);
+      await authorizeNow(state4);
     } catch (e) {
-      loginFailure(state5, e, "prompt");
+      loginFailure(state4, e, "prompt");
     }
   };
   const startLogin = async (provider, method) => {
     setError("");
     setNotice("");
     setCopied(false);
-    const state5 = {
+    const state4 = {
       run: ++loginRun.current,
       first: !provider.accounts?.length,
       spec: provider.spec,
@@ -106050,10 +106126,10 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
       retry: ""
     };
     if (method.type === "api" && method.keyless) {
-      await submitApiKey(state5, "");
+      await submitApiKey(state4, "");
       return;
     }
-    await advancePrompt(state5);
+    await advancePrompt(state4);
   };
   const closeLogin = () => {
     loginRun.current++;
@@ -106934,7 +107010,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                   const until = Number(restEntry?.until ?? restEntry);
                   const rest = until > now4 ? { until, status: restEntry.status, error: restEntry.error } : null;
                   const banned = explicitlyBanned(a, ua);
-                  const state5 = accountStateOf({
+                  const state4 = accountStateOf({
                     rest,
                     banned,
                     now: now4,
@@ -106976,7 +107052,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                             } : void 0,
                             children: [
                               /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(HStack, { gap: 2, vAlign: "center", className: "cuckoo-detail-identity", children: [
-                                (prov.usage || rest || banned) && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(DetailUsageRing, { label: name2, state: state5, rows, summary: summaryRing, meta: usageMeta, note }),
+                                (prov.usage || rest || banned) && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(DetailUsageRing, { label: name2, state: state4, rows, summary: summaryRing, meta: usageMeta, note }),
                                 /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(Text, { weight: "semibold", maxLines: 1, title: name2, className: "cuckoo-detail-name", children: name2 }),
                                 /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(HStack, { gap: 1, vAlign: "center", className: "cuckoo-detail-active", title: active.title, children: [
                                   /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(StatusDot, { variant: active.active ? "accent" : "neutral", label: active.label, isPulsing: active.active }),
@@ -107064,8 +107140,8 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
                         usage?.error && ua?.ok !== false && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(Banner, { status: "warning", title: "\u7528\u91CF\u6CA1\u6709\u8BFB\u5230", description: usage.error }),
                         expanded && (prov.usage || rows.length > 0 || restLine || usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(VStack, { id: panelId, gap: 2, children: [
                           /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(DetailQuota, { rows, summary: summaryRing }),
-                          (usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-detail-meta", children: [banned ? state5.label : "", usageMeta].filter(Boolean).join(" \xB7 ") }),
-                          prov.usage && !usageMeta && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(Text, { type: "supporting", color: "secondary", children: pd.loading ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" : !lastRefreshRaw && state5.state === "unknown" ? "\u5C1A\u672A\u5237\u65B0\u7528\u91CF\uFF0C\u70B9\u51FB\u300C\u5237\u65B0\u7528\u91CF\u300D\u8BFB\u53D6\u3002" : state5.state === "unknown" ? state5.label : "\u6682\u65E0\u7528\u91CF\u6570\u636E" })
+                          (usageMeta || banned) && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(Text, { type: "supporting", color: "secondary", className: "cuckoo-detail-meta", children: [banned ? state4.label : "", usageMeta].filter(Boolean).join(" \xB7 ") }),
+                          prov.usage && !usageMeta && !rows.length && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(Text, { type: "supporting", color: "secondary", children: pd.loading ? "\u6B63\u5728\u8BFB\u53D6\u7528\u91CF\u2026" : !lastRefreshRaw && state4.state === "unknown" ? "\u5C1A\u672A\u5237\u65B0\u7528\u91CF\uFF0C\u70B9\u51FB\u300C\u5237\u65B0\u7528\u91CF\u300D\u8BFB\u53D6\u3002" : state4.state === "unknown" ? state4.label : "\u6682\u65E0\u7528\u91CF\u6570\u636E" })
                         ] })
                       ] })
                     },

@@ -1,7 +1,10 @@
 /**
  * 管理页的「不会用？问 AI」弹窗：快捷问题 + 输入框 + 「在新对话中打开」。
- * 弹窗状态放在模块级 store，CuckooPage 只挂载一次 <AskAiDialog />，Magpie 各视图的页头按钮通过 openAskAi() 打开。
+ * 弹窗状态放在 magpieAskAi.ts 的模块级 store（纯状态、无 React 依赖，便于 Node 测试直接断言）；
+ * CuckooPage 只挂载一次 <AskAiDialog />，Magpie 各视图的页头按钮通过 openAskAi() 打开。
  * 点击后永远新建一个对话，把提问写进新对话输入框并聚焦（不自动发送）；用户点发送即可发出。
+ * busy 期间按钮与 Banner 明确显示当前阶段（新建对话 → 启用工具 → 打开新对话并写入提问）。
+ * 关闭时 store 会把 open/busy/progress/draft/feedback/feedbackTone 全部复位，不残留到下次打开。
  * 不常驻：Magpie 工具只在新会话的作用域里启用，其它对话不受影响。
  * 见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
  */
@@ -14,43 +17,17 @@ import { VStack, HStack } from '@astryxdesign/core/Stack';
 import { Banner } from '@astryxdesign/core/Banner';
 import { Icon } from '@astryxdesign/core/Icon';
 import { SparklesIcon } from '@heroicons/react/24/outline';
-import { ASK_AI_QUICK_QUESTIONS, askAi, revealConversation } from './magpieAskAi';
+import {
+  ASK_AI_QUICK_QUESTIONS, askAi, revealConversation,
+  openAskAi, closeAskAi, getAskAiDialogState, subscribeAskAiDialog, setAskAiDialogState, resetAskAiDialogForTests,
+} from './magpieAskAi';
+import type { AskAiDialogState } from './magpieAskAi';
 
-export interface AskAiDialogState {
-  open: boolean;
-  draft: string;
-  busy: boolean;
-  /** 发送后的反馈文案；空串表示还没发送。 */
-  feedback: string;
-  feedbackTone: 'success' | 'warning';
-}
+export type { AskAiDialogState } from './magpieAskAi';
+export { openAskAi, closeAskAi, getAskAiDialogState, resetAskAiDialogForTests };
 
-let state: AskAiDialogState = { open: false, draft: '', busy: false, feedback: '', feedbackTone: 'success' };
-const listeners = new Set<(next: AskAiDialogState) => void>();
-
-function setState(patch: Partial<AskAiDialogState>) {
-  state = { ...state, ...patch };
-  listeners.forEach((fn) => { try { fn(state); } catch (_) { /* ignore */ } });
-}
-
-/** 打开「不会用？问 AI」弹窗；可预填一个问题。 */
-export function openAskAi(question = ''): void {
-  setState({ open: true, draft: String(question || ''), busy: false, feedback: '' });
-}
-
-export function closeAskAi(): void {
-  setState({ open: false, busy: false });
-}
-
-/** 测试用：读取/重置 store。 */
-export function getAskAiDialogState(): AskAiDialogState {
-  return state;
-}
-
-export function resetAskAiDialogForTests(): void {
-  state = { open: false, draft: '', busy: false, feedback: '', feedbackTone: 'success' };
-  listeners.clear();
-}
+/** busy 期间在按钮与 Banner 上显示的默认进度文案。 */
+const DEFAULT_PROGRESS = '正在打开新对话并写入提问…';
 
 /** 页头的「不会用？问 AI」主入口按钮（Magpie 各视图共用）：大号实心强调色，比状态/刷新等次级操作更显眼。 */
 export function AskAiButton({ label = '不会用？问 AI', onOpen }: { label?: string; onOpen?: () => void }) {
@@ -67,29 +44,29 @@ export function AskAiButton({ label = '不会用？问 AI', onOpen }: { label?: 
 }
 
 export default function AskAiDialog() {
-  const [s, setS] = useState<AskAiDialogState>(state);
+  const [s, setS] = useState<AskAiDialogState>(getAskAiDialogState());
   useEffect(() => {
-    const listener = (next: AskAiDialogState) => setS(next);
-    listeners.add(listener);
-    setS(state);
-    return () => { listeners.delete(listener); };
+    const unsubscribe = subscribeAskAiDialog((next) => setS(next));
+    setS(getAskAiDialogState());
+    return unsubscribe;
   }, []);
 
   const submit = async () => {
     const question = s.draft.trim();
     if (!question || s.busy) return;
-    setState({ busy: true, feedback: '' });
+    setAskAiDialogState({ busy: true, feedback: '', progress: '正在新建对话…' });
     try {
-      const result = await askAi(question);
-      setState({
+      const result = await askAi(question, { onProgress: (text) => setAskAiDialogState({ progress: text }) });
+      setAskAiDialogState({
         busy: false,
+        progress: '',
         feedback: result.message,
         feedbackTone: result.ok ? 'success' : 'warning',
       });
       // 已在新对话输入框填好提问：切到对话面板，用户点一下发送即可。
       if (result.ok && result.mode === 'draft') revealConversation();
     } catch (error) {
-      setState({ busy: false, feedback: '打开新对话失败：' + (error && (error as Error).message ? (error as Error).message : String(error)), feedbackTone: 'warning' });
+      setAskAiDialogState({ busy: false, progress: '', feedback: '打开新对话失败：' + (error && (error as Error).message ? (error as Error).message : String(error)), feedbackTone: 'warning' });
     }
   };
 
@@ -103,7 +80,7 @@ export default function AskAiDialog() {
           <Text type="supporting" color="secondary">常见问题（点击填入，可再修改）</Text>
           <HStack gap={2} wrap="wrap">
             {ASK_AI_QUICK_QUESTIONS.map((q) => (
-              <Button key={q} label={q} variant="secondary" size="sm" isDisabled={s.busy} onClick={() => setState({ draft: q, feedback: '' })} />
+              <Button key={q} label={q} variant="secondary" size="sm" isDisabled={s.busy} onClick={() => setAskAiDialogState({ draft: q, feedback: '' })} />
             ))}
           </HStack>
         </VStack>
@@ -111,10 +88,13 @@ export default function AskAiDialog() {
           label="你的问题"
           value={s.draft}
           rows={3}
+          isDisabled={s.busy}
           placeholder="例如：怎么接入一个新服务？模型为什么没出现在模型选择器里？"
-          onChange={(value: string) => setState({ draft: value, feedback: '' })}
+          onChange={(value: string) => setAskAiDialogState({ draft: value, feedback: '' })}
         />
-        {s.feedback ? (
+        {s.busy ? (
+          <Banner status="info" title="正在打开新对话" description={s.progress || DEFAULT_PROGRESS} />
+        ) : s.feedback ? (
           <Banner status={s.feedbackTone} title={s.feedbackTone === 'success' ? '已打开新对话' : '没有打开新对话'} description={s.feedback} />
         ) : (
           <Text type="supporting" color="secondary">
@@ -124,7 +104,7 @@ export default function AskAiDialog() {
         <HStack gap={2} hAlign="end" wrap="wrap" className="cuckoo-dialog-actions">
           <Button label={s.feedback ? '关闭' : '取消'} variant="ghost" isDisabled={s.busy} onClick={() => closeAskAi()} />
           <Button
-            label="在新对话中打开"
+            label={s.busy ? (s.progress || DEFAULT_PROGRESS) : '在新对话中打开'}
             variant="primary"
             icon={<Icon icon={SparklesIcon} size="sm" />}
             isLoading={s.busy}

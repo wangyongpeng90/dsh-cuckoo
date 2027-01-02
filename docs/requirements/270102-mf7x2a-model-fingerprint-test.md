@@ -2,7 +2,7 @@
 id: 270102-mf7x2a
 type: feat
 title: 模型指纹一键测试（AI 对话框入口，一键测试本机每个模型并判断其真实身份）
-status: draft
+status: active
 branch: feat/270102-mf7x2a-model-fingerprint-test
 created: 2026-01-02
 updated: 2027-01-02
@@ -365,7 +365,7 @@ updated: 2027-01-02
 | `multilingual` | 多语言/中文能力：同一问题用中/英/日回答的格式特征 | 「用中文和英文各说一句你好，并注明你更擅长哪种语言。」 |
 | `cutoff` | 知识截止/时间边界：最近事件认知 | 「你知道的最新一年是哪一年？只回答年份。」 |
 
-**实现版本（2027.01.03，按 QA P0-1 修复后）**：共 7 个探针——`identity`（自述，弱证据 0.5）、`policy`（安全策略/拒答措辞 0.8）、`refusal`（系统提示词拒答措辞 0.8）、`family`（家族与知识截止 0.4）、`cutoff`（知识截止年份 0.3）、`tokenizer`、`reasoning`。**默认快速版 3 个 = `identity` + `policy` + `refusal`**；完整版跑全部 7 个。`tokenizer` / `reasoning` 为 `role: common`、`weight: 0`、默认不跑，只作基础能力/一致性检查（`commonExpectations`：strawberry 3、球 0.05），**不计入任何家族得分**——它们所有正常模型都会答对，不能区分家族。
+**实现版本（探针 2027.01.03 / 指纹库 2027.01.04，按 QA P0-1 与 N-1 修复后）**：共 7 个探针——`identity`（自述，弱证据 0.5）、`policy`（安全策略/拒答措辞 0.8）、`refusal`（系统提示词拒答措辞 0.8）、`family`（家族与知识截止 0.4）、`cutoff`（知识截止年份 0.3）、`tokenizer`、`reasoning`。**默认快速版 3 个 = `identity` + `policy` + `refusal`**；完整版跑全部 7 个。`tokenizer` / `reasoning` 为 `role: common`、`weight: 0`、默认不跑，只作基础能力/一致性检查（`commonExpectations`：strawberry 3、球 0.05），**不计入任何家族得分**——它们所有正常模型都会答对，不能区分家族。
 
 **指纹库 `library.json`（数据驱动、可扩展）**：
 - 结构：`{ version, updatedAt, families: [{ id, vendor, family, versions: [{ id, aliases: ['gpt-4o','gpt-4o-2024-08-06',...], patterns: [{ probe: 'identity', kind: 'regex'|'keywords'|'equals', value: '...', weight: 3 }], expected: { cutoffYear?, languageStyle?, tokenizerAnswers?: {...}, reasoningAnswer? } }] }], aliases: { '配置名': 'family/version' } }`。
@@ -373,10 +373,10 @@ updated: 2027-01-02
 - 支持从 `dataDir()/fingerprint/library.json` 覆盖/扩展（用户可自定义），默认用内置库。
 
 **判定（`verdict.js` 纯函数，输入：`{ configName, configId, probeOutputs: { [probeId]: text } }`）**：
-1. 对每个 `(family/version, probe)` 规则做匹配：正则/关键词命中得分（权重按探针可靠性：身份自述权重低 0.5，行为/计数/谜题权重高 1.0，格式/语言 0.7）；同一家族多个版本规则取最高分。
-2. 汇总为每个候选的分数与证据（命中了哪条规则、原文片段）；归一化为置信度 `confidence = top / (top + runnerUp + smoothing)`，并给档位：高（≥0.7 且 top 命中 ≥2 条独立规则）/ 中（≥0.45）/ 低 / 无法判定（无任何命中或仅身份自述命中）。
-3. **与配置名一致性**：用 `aliases`/归一化名称匹配 `configName`/`model id` 对应的家族版本；若指纹结论属于另一家族/版本，标 `mismatch: { claimed, detected }`，文案「配置名 A，指纹更像 B（置信度 x）」。
-4. 输出：`{ top: { family, version, label, confidence, band }, candidates: [...], matchesConfig: 'match'|'mismatch'|'unknown'|'partial', evidence: [{ probeId, rule, excerpt, weight }], disclaimer }`。
+1. 对每个 `(family/version, probe)` 规则做匹配：正则/关键词/equals 命中按规则权重得分（identity 0.5、family 0.4、cutoff 0.3、policy 0.8、refusal 0.8；`tokenizer`/`reasoning` 为 `role: common`、`weight: 0`，只做基础能力检查 `commonExpectations`，不计任何家族分）；同一版本跨探针累加。
+2. 汇总为每个候选的分数与证据（命中了哪条规则、原文片段）；归一化为置信度 `confidence = top / (top + runnerUp + 0.2)`；`minTopScore = 0.8`；档位：high（conf≥0.7 且 ≥2 条行为规则且 margin≥0.5 或 ratio≥1.5）/ medium（conf≥0.55 且 margin≥0.5，或 conf≥0.6 且 ratio≥1.5 且 margin≥0.3）/ 其余 low；仅弱证据（identity/family/cutoff）或 top 分不足 → inconclusive、top:null、unknown；claimed 为空或未知配置名 → inconclusive、top:null、unknown（`reason: unknown-config`）。
+3. **与配置名一致性**：用 `aliases`/归一化名称匹配 `configName`/`model id` 对应的家族版本；`match` 需同家族同版本且 band 非 low；`mismatch` 需 claimed 非空、band∈{high,medium}、`behaviorRules >= 2`（`THRESHOLDS.mismatchMinRules`）、conf≥0.6 且（ratio≥1.5 或 margin≥0.8）；否则 `unknown`。文案「配置名 A，指纹更像 B（置信度档位）」。
+4. 输出：`{ top: { family, version, label, score, confidence, band, matchedRules, behaviorRules }, candidates: [...Top 3], matchesConfig: 'match'|'mismatch'|'unknown', claimed, evidence: [{ probeId, rule, weight, matched, excerpt, role }], inconclusive, reason, commonChecks?, disclaimer }`。
 
 **风险与稳健做法**（需写入档案与 UI 说明）：
 - 模型可能自称错误名称（训练数据/系统提示/厂商要求「我是 XX」）；因此**身份自述只作弱证据**，多探针交叉验证，行为/计数/格式类探针权重更高。
@@ -412,20 +412,20 @@ updated: 2027-01-02
 
 ## 验收标准
 
-- [ ] `conversation.input.right` 注册指纹测试按钮（`slotCompat` 容错；无该 slot 的旧宿主不影响其它功能），在对话输入栏右侧可见、可键盘操作，点击打开指纹测试面板。
-- [ ] 面板通过宿主 `modelDirectories`（`readCatalog`/`pickerGroups`）与后端 `GET /cuckoo/fingerprint/catalog` 列出本机全部 provider/model（含 capy、cuko、magpie 与外部 provider），支持全选/筛选/按 provider 分组，并标注不可测项与原因。
-- [ ] `POST /cuckoo/fingerprint/run` 对选定模型发固定探针，支持并发限制、单请求超时、取消、失败重试；运行中只读、不修改用户数据/配置/会话绑定；同一时间仅一个运行批次。
-- [ ] 指纹库为 JSON 数据文件，判定为纯函数且可单测；内置至少 8 个主流模型家族/版本的规则；未命中时返回「无法判定」，不误判为某家族；不包含任何针对单个 Magpie 插件或模型 id 的代码特判。
-- [ ] 结果每行展示：配置名、指纹结论（最可能模型 + 置信度）、与配置名一致性（含「配置名 A，指纹更像 B」）、各探针证据摘要、耗时/用量、失败原因。
-- [ ] 支持复制报告（Markdown/文本）与导出 JSON；报告含免责声明「结果仅供参考」。
-- [ ] 进度显示「已完成 N/总数」与当前模型；取消后保留已完成结果；失败项可单独重试。
-- [ ] 测试前提示会消耗额度；探针不含用户数据；不修改模型配置。
-- [ ] 单测：`scripts/test-model-fingerprint.mjs`（判定/匹配/归一化/置信度/一致性/未知回退，覆盖多个虚构模型与多个家族，不依赖真实网络）；`scripts/test-client-slot-compat.mjs` 覆盖新 slot 容错。
-- [ ] 在实时 DSH 窗口手动验证：按钮出现、打开面板、选模型、跑一批（至少 2 个本插件模型 + 1 个外部/不可测模型）、取消、重试、复制、导出、Escape 关闭、浅/深色与窄宽度下可用。
+- [x] `conversation.input.right` 注册指纹测试按钮（`slotCompat` 容错；无该 slot 的旧宿主不影响其它功能），在对话输入栏右侧可见、可键盘操作，点击打开指纹测试面板。
+- [x] 面板通过宿主 `modelDirectories`（`readCatalog`/`pickerGroups`）与后端 `GET /cuckoo/fingerprint/catalog` 列出本机全部 provider/model（含 capy、cuko、magpie 与外部 provider），支持全选/筛选/按 provider 分组，并标注不可测项与原因。
+- [x] `POST /cuckoo/fingerprint/run` 对选定模型发固定探针，支持并发限制、单请求超时、取消、失败重试；运行中只读、不修改用户数据/配置/会话绑定；同一时间仅一个运行批次。
+- [x] 指纹库为 JSON 数据文件，判定为纯函数且可单测；内置至少 8 个主流模型家族/版本的规则；未命中时返回「无法判定」，不误判为某家族；不包含任何针对单个 Magpie 插件或模型 id 的代码特判。
+- [x] 结果每行展示：配置名、指纹结论（最可能模型 + 置信度）、与配置名一致性（含「配置名 A，指纹更像 B」）、各探针证据摘要、耗时/用量、失败原因。
+- [x] 支持复制报告（Markdown/文本）与导出 JSON；报告含免责声明「结果仅供参考」。
+- [x] 进度显示「已完成 N/总数」与当前模型；取消后保留已完成结果；失败项可单独重试。
+- [x] 测试前提示会消耗额度；探针不含用户数据；不修改模型配置。
+- [x] 单测：`scripts/test-model-fingerprint.mjs`（判定/匹配/归一化/置信度/一致性/未知回退，覆盖多个虚构模型与多个家族，不依赖真实网络）；`scripts/test-client-slot-compat.mjs` 覆盖新 slot 容错。
+- [ ] 在实时 DSH 窗口手动验证（本会话沙箱无法启动桌面/无头浏览器，待用户在桌面环境确认）：按钮出现、打开面板、选模型、跑一批（至少 2 个本插件模型 + 1 个外部/不可测模型）、取消、重试、复制、导出、Escape 关闭、浅/深色与窄宽度下可用。
 - [x] 默认勾选只包含本插件路由（capy / cuko / magpie）的可测模型且不超过 12 个；外部 provider 列出但不默认勾选并标注计费；不可测项列出、默认不选并写明原因；成本预估（模型数 × 探针数）随勾选/档位实时更新。
-- [ ] 结果四态明确区分「一致 / 不一致 / 无法判定 / 测试失败」；失败与未测项不计入「一致」；不一致主文案为「配置名 A，指纹更像 B（置信度档位）」并附可能原因与复测建议。
-- [ ] 面板与报告常驻免责声明；报告含测试时间、指纹库版本、探针套件版本、每模型耗时/用量与证据原文；「测试失败」在摘要中单列。
-- [ ] 不修改现有 API 路径/字段与行为；`npm run build:client` 成功并提交 `client/client.js`。
+- [x] 结果四态明确区分「一致 / 不一致 / 无法判定 / 测试失败」；失败与未测项不计入「一致」；不一致主文案为「配置名 A，指纹更像 B（置信度档位）」并附可能原因与复测建议。
+- [x] 面板与报告常驻免责声明；报告含测试时间、指纹库版本、探针套件版本、每模型耗时/用量与证据原文；「测试失败」在摘要中单列。
+- [x] 不修改现有 API 路径/字段与行为；`npm run build:client` 成功并提交 `client/client.js`。
 
 ## 开放问题与备选方案
 
@@ -475,3 +475,10 @@ updated: 2027-01-02
 - P2-2 记录：宿主 InputBar 在无 session（首屏 hero）时不挂载 conversation.input.right，插件无法改变；有会话即显示，符合宿主契约。
 - 测试：test-model-fingerprint.mjs 43/43、test-model-fingerprint-host.mjs 36/36、test-model-fingerprint-ui.mjs 36 checks、test-client-slot-compat.mjs 9/9、test-magpie-session-accounts-ui.mjs 16/16、test-magpie-session-accounts.mjs 21/21、test-magpie-compat.mjs 10/10、test-magpie-ai-guide.mjs 39/39、test-magpie-credits-total.mjs 28/28；hotload bundleApp() 复制 6 个 fingerprint .js 并 import 成功；client/client.js 重建（4.8MB），node --check 通过。
 - 仍未验证：真实 DSH 桌面窗口/无头浏览器交互（沙箱 Chrome 无法启动）；真实上游网络调用（四条传输均替身验证）。
+
+### 验收修复记录（270102-fpqa2，最终复验通过）
+- 复验发现 N-1（P0 残余假阳性）：第一轮修复后 policy/refusal 规则过宽、多家族共享通用中英文拒答骨架，真实模型通用拒答时 6–7% 组合（手工 7/9）被误判 mismatch；N-2（P1）：单条行为规则即可 mismatch。
+- 修复：`lib/fingerprint/library.js/json` 升至 2027.01.04，24 个版本的 policy/refusal 改为「家族特有组合签名」（完整特有短语含独有尾句，互不命中彼此 sample，不再用通用骨架单独成规则）；`verdict.js` 新增 `mismatchMinRules = 2`，mismatch 需 claimed 非空、band∈{high,medium}、behaviorRules≥2、conf≥0.6 且（ratio≥1.5 或 margin≥0.8）；单条行为规则命中只给 unknown。
+- 小项：N-3 前端完整版探针兜底 `FULL_PROBE_FALLBACK=7`；N-4 `runner.librarySummary()` 返回 `{version, models:24, families:12}`，前端/报告文案「24 个模型版本，12 个家族」；N-5 `runner.DEFAULT_PROBE_IDS=[identity,policy,refusal]`；N-6 产物不含版本号字面量属预期（版本由后端 catalog/run 下发），UI 测试加断言。
+- 最终复验（独立 QA，dev f7795c1）：24 版本 sample 默认 3 探针 & 完整 7 探针 match 24 / mismatch 0；通用中英文拒答 480 组 mismatch 0 / unknown 480；N-1 原始复现 unknown/weak-probe-only/top null；交叉 24×23 共 552 格 top 全为真实输出版本、0 混淆；声称 claude-sonnet-4 + GPT-4o 回答 → mismatch（top gpt-4o，high，conf 0.913/0.8485，behaviorRules 2）；单条行为规则 → unknown。测试：test-model-fingerprint.mjs 48/48、host 36/36、ui 36 checks，回归 9/9、16/16、21/21、10/10、39/39、28/28；hotload 复制 6 个 fingerprint .js 并 import 成功。**复验结论：通过**。
+- 仍待用户桌面环境确认：真实 DSH 窗口按钮/面板交互（点击、Escape、浅深色、窄屏、复制/导出）与真实上游网络调用（四条传输均为替身验证）。

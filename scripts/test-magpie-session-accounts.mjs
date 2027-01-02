@@ -189,7 +189,7 @@ test('quota：随机构造数据下首选账号与服务端 pickQuotaAccount 一
   }
 });
 
-test('drain：当前账号在第一位，其余按列表顺序绕回，休息账号按 until 升序排最后', () => {
+test('drain：本会话 serving 账号在第一位，其余按列表顺序绕回，休息账号按 until 升序排最后', () => {
   const keys = ['a', 'b', 'c', 'd'];
   const list = accounts(...keys);
   const status = {
@@ -197,16 +197,21 @@ test('drain：当前账号在第一位，其余按列表顺序绕回，休息账
     drains: { demo: { account: 'c', at: NOW } },
   };
   const ordered = orderSessionAccounts(list, 'demo', 'drain', status, {}, NOW, 80, { sessionId: 's1', servingAccount: 'a' });
-  assert.deepEqual(keysOf(ordered), ['c', 'a', 'd', 'b'], 'c 当前 → 绕回 a（b 休息跳过）→ 休息按恢复时间 d、b');
-  // drains 为空时回退 servingAccount。
-  const orderedFallback = orderSessionAccounts(list, 'demo', 'drain', { rests: {}, drains: {} }, {}, NOW, 80, { sessionId: 's1', servingAccount: 'b' });
-  assert.deepEqual(keysOf(orderedFallback), ['b', 'c', 'd', 'a']);
-  // 当前账号不在列表里 → 保持原列表顺序。
+  assert.deepEqual(keysOf(ordered), ['a', 'c', 'd', 'b'], '本会话 serving a 在首（不被全局 drains 的 c 带偏）→ 绕回 c（b 休息跳过）→ 休息按恢复时间 d、b');
+  // serving 为空（本会话还没回答过）→ 回退 drains 指针 c。
+  const orderedFallback = orderSessionAccounts(list, 'demo', 'drain', status, {}, NOW, 80, { sessionId: 's1', servingAccount: '' });
+  assert.deepEqual(keysOf(orderedFallback), ['c', 'a', 'd', 'b'], '无 serving → drains c 在首，绕回 a，休息 d、b');
+  // drains 为空且 serving 为空 → 保持可用池原顺序。
+  const orderedNone = orderSessionAccounts(list, 'demo', 'drain', { rests: {}, drains: {} }, {}, NOW, 80, { sessionId: 's1', servingAccount: '' });
+  assert.deepEqual(keysOf(orderedNone), ['a', 'b', 'c', 'd']);
+  // serving 已不在账号列表（被移除）→ 回退 drains 指针；指针也不在列表 → 保持原列表顺序。
+  const orderedGoneServing = orderSessionAccounts(list, 'demo', 'drain', { rests: {}, drains: { demo: { account: 'c', at: NOW } } }, {}, NOW, 80, { sessionId: 's1', servingAccount: 'gone' });
+  assert.deepEqual(keysOf(orderedGoneServing), ['c', 'd', 'a', 'b']);
   const orderedUnknown = orderSessionAccounts(list, 'demo', 'drain', { rests: {}, drains: { demo: { account: 'gone', at: NOW } } }, {}, NOW, 80, { sessionId: 's1', servingAccount: '' });
   assert.deepEqual(keysOf(orderedUnknown), ['a', 'b', 'c', 'd']);
 });
 
-test('rotate：本会话 stick 在第一位，其次列表顺序绕回；无 stick 用 servingAccount；其他会话 stick 不影响', () => {
+test('rotate：本会话 serving 在第一位，serving 为空回退本会话 stick；其他会话 stick/serving 不影响', () => {
   const keys = ['a', 'b', 'c', 'd'];
   const list = accounts(...keys);
   const status = {
@@ -218,15 +223,18 @@ test('rotate：本会话 stick 在第一位，其次列表顺序绕回；无 sti
       },
     },
   };
-  const ordered = orderSessionAccounts(list, 'demo', 'rotate', status, {}, NOW, 80, { sessionId: 's1', servingAccount: 'a' });
-  assert.deepEqual(keysOf(ordered), ['c', 'b', 'd', 'a'], 's1 的 stick c 在首；b 绕回；休息按恢复时间 d、a');
-  // 其他会话 s2 的 stick 不影响 s1。
+  // s1 的 serving 是 b（本会话实际回答的账号）→ b 在首，不被本会话旧 stick c 或其它会话的 stick 影响。
+  const ordered = orderSessionAccounts(list, 'demo', 'rotate', status, {}, NOW, 80, { sessionId: 's1', servingAccount: 'b' });
+  assert.deepEqual(keysOf(ordered), ['b', 'c', 'd', 'a'], 's1 serving b 在首；c 绕回；休息按恢复时间 d、a');
+  // s1 没有 serving（还没回答过）→ 回退本会话 stick c；其他会话 s2 的 stick 不影响 s1。
   const orderedS1 = orderSessionAccounts(list, 'demo', 'rotate', status, {}, NOW, 80, { sessionId: 's1', servingAccount: '' });
-  assert.equal(keysOf(orderedS1)[0], 'c');
-  // s3 没有 stick → 回退 servingAccount。
+  assert.deepEqual(keysOf(orderedS1), ['c', 'b', 'd', 'a']);
+  // s3 没有 stick → 回退 servingAccount b。
   const orderedS3 = orderSessionAccounts(list, 'demo', 'rotate', status, {}, NOW, 80, { sessionId: 's3', servingAccount: 'b' });
   assert.deepEqual(keysOf(orderedS3), ['b', 'c', 'd', 'a']);
-  // stick 指向已不存在的账号 → 保持可用池原顺序。
+  // serving 已不在列表 → 回退 stick；stick 也指向已不存在的账号 → 保持可用池原顺序。
+  const orderedGoneServing = orderSessionAccounts(list, 'demo', 'rotate', status, {}, NOW, 80, { sessionId: 's1', servingAccount: 'gone' });
+  assert.deepEqual(keysOf(orderedGoneServing), ['c', 'b', 'd', 'a']);
   const orderedGone = orderSessionAccounts(list, 'demo', 'rotate', { rests: {}, sticks: { demo: { s1: { account: 'gone', at: NOW } } } }, {}, NOW, 80, { sessionId: 's1', servingAccount: '' });
   assert.deepEqual(keysOf(orderedGone), ['a', 'b', 'c', 'd']);
 });
@@ -277,36 +285,48 @@ test('foldSessionAccounts：最多 3 条，rest 为其余，total/hiddenCount �
   assert.equal(atLeastOne.hiddenCount, 4);
 });
 
-test('currentSessionAccountKey：各路由分支与回退', () => {
+test('currentSessionAccountKey：本会话 serving 优先（所有路由），serving 为空/不在列表才回退路由指针', () => {
   const status = {
     drains: { demo: { account: 'd', at: NOW } },
     quotaPicks: { demo: { account: 'q', at: NOW } },
     sticks: { demo: { s1: { account: 'r', at: NOW }, s2: { account: 'r2', at: NOW } } },
   };
-  // drain：drains → serving 兜底。
-  assert.equal(currentSessionAccountKey(status, 'demo', 'drain', 'serving', { sessionId: 's1' }), 'd');
-  assert.equal(currentSessionAccountKey({ drains: {} }, 'demo', 'drain', 'serving', { sessionId: 's1' }), 'serving');
-  assert.equal(currentSessionAccountKey({ drains: { demo: { account: '' } } }, 'demo', 'drain', 'serving', { sessionId: 's1' }), 'serving');
-  // quota：quotaPicks → serving 兜底。
-  assert.equal(currentSessionAccountKey(status, 'demo', 'quota', 'serving', { sessionId: 's1' }), 'q');
-  assert.equal(currentSessionAccountKey({ quotaPicks: {} }, 'demo', 'quota', 'serving', { sessionId: 's1' }), 'serving');
-  assert.equal(currentSessionAccountKey({}, 'demo', 'quota', 'serving', {}), 'serving');
-  // rotate：本会话 sticks → serving 兜底；其他会话 stick 不串用。
-  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', 'serving', { sessionId: 's1' }), 'r');
-  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', 'serving', { sessionId: 's2' }), 'r2');
-  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', 'serving', { sessionId: 's3' }), 'serving');
-  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', 'serving', {}), 'serving');
-  // order / 单账号：恒为空串，即使有指针或 serving。
-  assert.equal(currentSessionAccountKey(status, 'demo', 'order', 'serving', { sessionId: 's1' }), '');
-  assert.equal(currentSessionAccountKey(status, 'demo', 'quota', 'serving', { sessionId: 's1', single: true }), '');
-  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', 'serving', { sessionId: 's1', single: true }), '');
-  // 未知路由 / 缺失 status / provider 不存在。
-  assert.equal(currentSessionAccountKey(status, 'demo', 'unknown', 'serving', { sessionId: 's1' }), '');
+  const list = accounts('serving', 'd', 'q', 'r', 'r2');
+  // serving 非空且属于账号列表：所有路由（含 order / 单账号）都返回 serving，与状态栏胶囊同口径。
+  for (const routing of ['drain', 'quota', 'rotate', 'order']) {
+    assert.equal(currentSessionAccountKey(status, 'demo', routing, 'serving', { sessionId: 's1', accounts: list }), 'serving');
+    assert.equal(currentSessionAccountKey(status, 'demo', routing, 'serving', { sessionId: 's1', single: true }), 'serving');
+  }
+  // serving 为空（本会话还没回答过）才回退路由指针。
+  assert.equal(currentSessionAccountKey(status, 'demo', 'drain', '', { sessionId: 's1' }), 'd');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'quota', '', { sessionId: 's1' }), 'q');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', '', { sessionId: 's1' }), 'r');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', '', { sessionId: 's2' }), 'r2');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', '', { sessionId: 's3' }), '', '其他会话 stick 不串用');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', '', {}), '');
+  // order / 单账号没有路由指针：serving 为空时返回空串。
+  assert.equal(currentSessionAccountKey(status, 'demo', 'order', '', { sessionId: 's1' }), '');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'quota', '', { sessionId: 's1', single: true }), '');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', '', { sessionId: 's1', single: true }), '');
+  // serving 已不在账号列表里（被移除）：回退路由指针。
+  assert.equal(currentSessionAccountKey(status, 'demo', 'quota', 'gone', { sessionId: 's1', accounts: list }), 'q');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'drain', 'gone', { sessionId: 's1', accounts: list }), 'd');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'rotate', 'gone', { sessionId: 's1', accounts: list }), 'r');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'order', 'gone', { sessionId: 's1', accounts: list }), '');
+  // 指针缺失 / 为空 → 空串。
+  assert.equal(currentSessionAccountKey({ drains: {} }, 'demo', 'drain', '', { sessionId: 's1' }), '');
+  assert.equal(currentSessionAccountKey({ drains: { demo: { account: '' } } }, 'demo', 'drain', '', { sessionId: 's1' }), '');
+  assert.equal(currentSessionAccountKey({ quotaPicks: {} }, 'demo', 'quota', '', { sessionId: 's1' }), '');
+  // 未知路由：serving 仍是当前账号；没有 serving 且无指针 → 空串。
+  assert.equal(currentSessionAccountKey(status, 'demo', 'unknown', 'serving', { sessionId: 's1' }), 'serving');
+  assert.equal(currentSessionAccountKey(status, 'demo', 'unknown', '', { sessionId: 's1' }), '');
+  // 缺失 status / provider 不存在。
   assert.equal(currentSessionAccountKey(null, 'demo', 'drain', '', { sessionId: 's1' }), '');
+  assert.equal(currentSessionAccountKey(status, 'other', 'drain', '', { sessionId: 's1' }), '');
   assert.equal(currentSessionAccountKey(status, 'other', 'drain', 'serving', { sessionId: 's1' }), 'serving');
   // 兼容直接存字符串的指针。
-  assert.equal(currentSessionAccountKey({ drains: { demo: 'dstr' } }, 'demo', 'drain', 'serving', {}), 'dstr');
-  assert.equal(currentSessionAccountKey({ sticks: { demo: { s1: 'rstr' } } }, 'demo', 'rotate', 'serving', { sessionId: 's1' }), 'rstr');
+  assert.equal(currentSessionAccountKey({ drains: { demo: 'dstr' } }, 'demo', 'drain', '', {}), 'dstr');
+  assert.equal(currentSessionAccountKey({ sticks: { demo: { s1: 'rstr' } } }, 'demo', 'rotate', '', { sessionId: 's1' }), 'rstr');
 });
 
 // ---------- MagpieService.sessionAccount 集成 ----------
@@ -405,30 +425,32 @@ test('sessionAccount：返回字段齐全、currentAccountKey 正确、orderedAc
   assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme#b', 'acme', 'acme#c'], '其余账号保持排序相对顺序');
 });
 
-test('sessionAccount：quotaPicks 的当前账号不在首位时被移到第一位，其余保持相对顺序', async () => {
+test('sessionAccount：本会话 serving 不在首位时被移到第一位，其余保持 quota 排序相对顺序', async () => {
   const now = Date.now();
   const usageA = { windows: [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 3600e3) }] };
   const usageB = { windows: [{ name: '5h', used: 70, limit: 100, resetsAt: iso(now + 7200e3) }] };
   const usageC = { windows: [{ name: '5h', used: 30, limit: 100, resetsAt: iso(now + 10 * 3600e3) }] };
-  // 紧迫度：A = 1h × 90% = 0.9h，B = 2h × 30% = 0.6h，C = 10h × 70% = 7h → quota 排序为 B、A、C；quotaPicks 指向 C 验证移动到首位。
+  // 紧迫度：A = 1h × 90% = 0.9h，B = 2h × 30% = 0.6h，C = 10h × 70% = 7h → quota 排序为 B、A、C；
+  // 本会话 serving 是 C（quotaPicks 指向 B）验证：current 取 serving，且 C 被移到第一，其余保持 quota 顺序 B、A。
   const svc = makeService({ routing: 'quota', quotaLimit: 80 }, {
     serving: { s1: { provider: 'acme', account: 'acme#c', at: now } },
-    quotaPicks: { acme: { account: 'acme#c', at: now } },
+    quotaPicks: { acme: { account: 'acme#b', at: now } },
     usage: { acme: usageA, 'acme#b': usageB, 'acme#c': usageC },
   });
   svc.host.request = async () => ({ ok: true, usage: null });
   const out = await svc.sessionAccount('s1');
   assert.equal(out.currentAccountKey, 'acme#c');
+  assert.equal(out.account.key, out.currentAccountKey, '胶囊显示的 account 与 current 同源');
   assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme#c', 'acme#b', 'acme'], '当前账号 C 提到第一，其余保持 quota 顺序 B、A');
   assert.equal(out.orderedAccounts[0].current, true);
   assert.equal(out.orderedAccounts.filter((x) => x.current).length, 1);
 });
 
-test('sessionAccount：drain 当前账号来自 drains，空则回退 serving；rotate 用本会话 stick，其他会话不影响', async () => {
+test('sessionAccount：drain/rotate 当前账号以本会话 serving 为准，serving 缺失才回退 drains/stick；其他会话不影响', async () => {
   const now = Date.now();
   const usage = { windows: [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 3600e3) }] };
   const cached = { acme: usage, 'acme#b': usage, 'acme#c': usage };
-  // drain：drains 指向 acme#c。
+  // drain：全局 drains 指向 acme#c，但本会话 s1 的 serving 是 acme → 当前必须是 acme（与胶囊一致）。
   {
     const svc = makeService({ routing: 'drain' }, {
       serving: { s1: { provider: 'acme', account: 'acme', at: now } },
@@ -438,51 +460,88 @@ test('sessionAccount：drain 当前账号来自 drains，空则回退 serving；
     svc.host.request = async () => ({ ok: false, error: 'unexpected' });
     const out = await svc.sessionAccount('s1');
     assert.equal(out.routing, 'drain');
+    assert.equal(out.currentAccountKey, 'acme');
+    assert.equal(out.account.key, out.currentAccountKey);
+    assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme', 'acme#b', 'acme#c'], 'serving acme 在首，之后按列表顺序绕回');
+    assert.equal(out.orderedAccounts[0].current, true);
+  }
+  // drain：本会话还没有 serving 账号（rec.account 为空）→ 回退 drains 指针 acme#c。
+  {
+    const svc = makeService({ routing: 'drain' }, {
+      serving: { s1: { provider: 'acme', at: now } },
+      drains: { acme: { account: 'acme#c', at: now } },
+      usage: cached,
+    });
+    svc.host.request = async () => ({ ok: false, error: 'unexpected' });
+    const out = await svc.sessionAccount('s1');
     assert.equal(out.currentAccountKey, 'acme#c');
     assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b']);
     assert.equal(out.orderedAccounts[0].current, true);
   }
-  // drain：drains 为空 → 回退 serving。
+  // drain：serving 已不在账号列表（被移除）→ 回退 drains 指针。
   {
     const svc = makeService({ routing: 'drain' }, {
-      serving: { s1: { provider: 'acme', account: 'acme#b', at: now } },
+      serving: { s1: { provider: 'acme', account: 'acme#gone', at: now } },
+      drains: { acme: { account: 'acme#c', at: now } },
+      usage: cached,
+    });
+    svc.host.request = async () => ({ ok: false, error: 'unexpected' });
+    const out = await svc.sessionAccount('s1');
+    assert.equal(out.currentAccountKey, 'acme#c');
+    assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b']);
+  }
+  // drain：drains 为空且 serving 为空 → 无 current，保持原顺序。
+  {
+    const svc = makeService({ routing: 'drain' }, {
+      serving: { s1: { provider: 'acme', at: now } },
       drains: {},
       usage: cached,
     });
     svc.host.request = async () => ({ ok: false, error: 'unexpected' });
     const out = await svc.sessionAccount('s1');
-    assert.equal(out.currentAccountKey, 'acme#b');
-    assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme#b', 'acme#c', 'acme']);
+    assert.equal(out.currentAccountKey, '');
+    assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme', 'acme#b', 'acme#c']);
+    assert.equal(out.orderedAccounts.every((x) => x.current === false), true);
   }
-  // rotate：本会话 stick 指向 acme#b，另一会话指向 acme#c。
+  // rotate：本会话 serving 与旧 stick 不同（s1 serving acme#b、stick acme；s2 serving acme#c、stick acme#b）→ 以 serving 为准。
   {
     const svc = makeService({ routing: 'rotate' }, {
-      serving: { s1: { provider: 'acme', account: 'acme', at: now }, s2: { provider: 'acme', account: 'acme', at: now } },
-      sticks: { acme: { s1: { account: 'acme#b', at: now }, s2: { account: 'acme#c', at: now } } },
+      serving: { s1: { provider: 'acme', account: 'acme#b', at: now }, s2: { provider: 'acme', account: 'acme#c', at: now } },
+      sticks: { acme: { s1: { account: 'acme', at: now }, s2: { account: 'acme#b', at: now } } },
       usage: cached,
     });
     svc.host.request = async () => ({ ok: false, error: 'unexpected' });
     const out1 = await svc.sessionAccount('s1');
     assert.equal(out1.currentAccountKey, 'acme#b');
+    assert.equal(out1.account.key, out1.currentAccountKey);
     assert.deepEqual(out1.orderedAccounts.map((x) => x.key), ['acme#b', 'acme#c', 'acme']);
     assert.equal(out1.orderedAccounts[0].current, true);
     const out2 = await svc.sessionAccount('s2');
     assert.equal(out2.currentAccountKey, 'acme#c');
     assert.deepEqual(out2.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b']);
-    // 没有 stick 的会话：回退 serving。
+    // 没有 serving 的会话 s3：回退本会话 stick；另一会话 s1 的 stick 不串用。
     const svc2 = makeService({ routing: 'rotate' }, {
-      serving: { s3: { provider: 'acme', account: 'acme#c', at: now } },
+      serving: { s3: { provider: 'acme', at: now } },
       sticks: { acme: { s1: { account: 'acme#b', at: now } } },
       usage: cached,
     });
     svc2.host.request = async () => ({ ok: false, error: 'unexpected' });
     const out3 = await svc2.sessionAccount('s3');
-    assert.equal(out3.currentAccountKey, 'acme#c');
-    assert.deepEqual(out3.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b']);
+    assert.equal(out3.currentAccountKey, '');
+    assert.deepEqual(out3.orderedAccounts.map((x) => x.key), ['acme', 'acme#b', 'acme#c']);
+    const svc3 = makeService({ routing: 'rotate' }, {
+      serving: { s3: { provider: 'acme', at: now } },
+      sticks: { acme: { s1: { account: 'acme#b', at: now }, s3: { account: 'acme#c', at: now } } },
+      usage: cached,
+    });
+    svc3.host.request = async () => ({ ok: false, error: 'unexpected' });
+    const out4 = await svc3.sessionAccount('s3');
+    assert.equal(out4.currentAccountKey, 'acme#c');
+    assert.deepEqual(out4.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b']);
   }
 });
 
-test('sessionAccount：order / 单账号 currentAccountKey 为空串，orderedAccounts 保持原顺序且无 current', async () => {
+test('sessionAccount：order / 单账号也以本会话 serving 为当前账号并排第一；serving 缺失则保持原顺序无 current', async () => {
   const now = Date.now();
   const usage = { windows: [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 3600e3) }] };
   const cached = { acme: usage, 'acme#b': usage, 'acme#c': usage };
@@ -494,19 +553,32 @@ test('sessionAccount：order / 单账号 currentAccountKey 为空串，orderedAc
   svc.host.request = async () => ({ ok: false, error: 'unexpected' });
   const out = await svc.sessionAccount('s1');
   assert.equal(out.routing, 'order');
-  assert.equal(out.currentAccountKey, '');
-  assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme', 'acme#b', 'acme#c']);
-  assert.equal(out.orderedAccounts.every((x) => x.current === false), true);
-  // 单账号 provider：routing 为 order，currentAccountKey 空，旧字段照常。
+  assert.equal(out.currentAccountKey, 'acme#b');
+  assert.equal(out.account.key, out.currentAccountKey, '胶囊与面板当前账号一致');
+  assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme#b', 'acme', 'acme#c'], 'order 保持原相对顺序，仅把当前账号提到第一');
+  assert.equal(out.orderedAccounts[0].current, true);
+  assert.equal(out.orderedAccounts.filter((x) => x.current).length, 1);
+  // order 且本会话还没有 serving 账号 → 保持原顺序、无 current。
+  const noServing = makeService({ routing: 'order' }, {
+    serving: { s1: { provider: 'acme', at: now } },
+    sticks: { acme: { s1: { account: 'acme#c', at: now } } },
+    usage: cached,
+  });
+  noServing.host.request = async () => ({ ok: false, error: 'unexpected' });
+  const outNone = await noServing.sessionAccount('s1');
+  assert.equal(outNone.currentAccountKey, '');
+  assert.deepEqual(outNone.orderedAccounts.map((x) => x.key), ['acme', 'acme#b', 'acme#c']);
+  assert.equal(outNone.orderedAccounts.every((x) => x.current === false), true);
+  // 单账号 provider：routing 为 order，serving 即唯一账号 → current 指向它，旧字段照常。
   const single = makeService({ routing: 'order', accounts: [{ key: 'acme', label: 'acme@example.test', type: 'api' }] }, {
     serving: { s1: { provider: 'acme', account: 'acme', at: now } },
     usage: { acme: usage },
   });
   single.host.request = async () => ({ ok: false, error: 'unexpected' });
   const outSingle = await single.sessionAccount('s1');
-  assert.equal(outSingle.currentAccountKey, '');
+  assert.equal(outSingle.currentAccountKey, 'acme');
   assert.deepEqual(outSingle.orderedAccounts.map((x) => x.key), ['acme']);
-  assert.equal(outSingle.orderedAccounts[0].current, false);
+  assert.equal(outSingle.orderedAccounts[0].current, true);
   assert.deepEqual(outSingle.account, { key: 'acme', label: 'acme@example.test' });
 });
 
@@ -693,4 +765,115 @@ test('sessionAccount：resting/rest 旧字段仍描述当前账号的休息状�
   // 休息中的当前账号仍在第一位（current）。
   assert.equal(out.orderedAccounts[0].key, 'acme#b');
   assert.equal(out.orderedAccounts[0].current, true);
+});
+test('回归：多会话共用同一 quota provider，面板「当前」必须跟本会话 serving（胶囊）一致，不被全局 quotaPicks 带偏', async () => {
+  const now = Date.now();
+  // 紧迫度：acme#b = 1h×40% = 0.4h（最紧）、acme#c = 1h×70% = 0.7h、acme = 10h×90% = 9h；
+  // 会话 A（s1）上次由 acme 回答，会话 B（s2）上次由 acme#b 回答；全局 quotaPicks 只记最后一次（B 的 acme#b）。
+  const usageA = { windows: [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 10 * 3600e3) }] };
+  const usageB = { windows: [{ name: '5h', used: 60, limit: 100, resetsAt: iso(now + 3600e3) }] };
+  const usageC = { windows: [{ name: '5h', used: 30, limit: 100, resetsAt: iso(now + 3600e3) }] };
+  const svc = makeService({ routing: 'quota', quotaLimit: 80 }, {
+    serving: {
+      s1: { provider: 'acme', account: 'acme', at: now },
+      s2: { provider: 'acme', account: 'acme#b', at: now },
+    },
+    quotaPicks: { acme: { account: 'acme#b', at: now } },
+    usage: { acme: usageA, 'acme#b': usageB, 'acme#c': usageC },
+  });
+  svc.host.request = async () => ({ ok: false, error: 'unexpected' });
+  const a = await svc.sessionAccount('s1');
+  // 会话 A：胶囊显示 data.account = acme；面板 currentAccountKey 与第一条 current 也必须是 acme，不能被 quotaPicks 的 acme#b 带偏。
+  assert.deepEqual(a.account, { key: 'acme', label: 'acme@example.test' }, '胶囊 account 仍是本会话实际回答的账号');
+  assert.equal(a.currentAccountKey, 'acme');
+  assert.equal(a.currentAccountKey, a.account.key, '面板当前账号 === 胶囊账号');
+  assert.equal(a.orderedAccounts[0].key, 'acme', '当前账号在第一位');
+  assert.equal(a.orderedAccounts[0].current, true);
+  assert.equal(a.orderedAccounts.filter((x) => x.current).length, 1);
+  // 其余账号仍按 quota 紧迫度排序：B(0.4h) → C(0.7h)。
+  assert.deepEqual(a.orderedAccounts.map((x) => x.key), ['acme', 'acme#b', 'acme#c'], '其余保持 quota 紧迫度顺序');
+  // 同一时刻会话 B：current 是 B 的 serving acme#b。
+  const b = await svc.sessionAccount('s2');
+  assert.equal(b.account.key, 'acme#b');
+  assert.equal(b.currentAccountKey, 'acme#b');
+  assert.equal(b.orderedAccounts[0].key, 'acme#b');
+  assert.equal(b.orderedAccounts[0].current, true);
+  assert.equal(b.orderedAccounts.filter((x) => x.current).length, 1);
+});
+
+test('回归：drain 路由下多会话共用全局 drains 指针，面板「当前」仍跟本会话 serving 一致', async () => {
+  const now = Date.now();
+  const usage = { windows: [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 3600e3) }] };
+  const cached = { acme: usage, 'acme#b': usage, 'acme#c': usage };
+  const svc = makeService({ routing: 'drain' }, {
+    serving: {
+      s1: { provider: 'acme', account: 'acme', at: now },
+      s2: { provider: 'acme', account: 'acme#c', at: now },
+    },
+    drains: { acme: { account: 'acme#c', at: now } },
+    usage: cached,
+  });
+  svc.host.request = async () => ({ ok: false, error: 'unexpected' });
+  const a = await svc.sessionAccount('s1');
+  assert.equal(a.account.key, 'acme');
+  assert.equal(a.currentAccountKey, 'acme', 'drain 指针是全局的（acme#c），但会话 A 的当前必须是 serving acme');
+  assert.equal(a.orderedAccounts[0].key, 'acme');
+  assert.equal(a.orderedAccounts[0].current, true);
+  // 排序仍按 drain 机制从当前账号绕回：acme → acme#b → acme#c。
+  assert.deepEqual(a.orderedAccounts.map((x) => x.key), ['acme', 'acme#b', 'acme#c']);
+  const b = await svc.sessionAccount('s2');
+  assert.equal(b.currentAccountKey, 'acme#c');
+  assert.equal(b.orderedAccounts[0].key, 'acme#c');
+  assert.equal(b.orderedAccounts[0].current, true);
+});
+
+test('回归：rotate 路由用本会话 stick/serving，不受其它会话影响；serving 为空回退本会话 stick', async () => {
+  const now = Date.now();
+  const usage = { windows: [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 3600e3) }] };
+  const cached = { acme: usage, 'acme#b': usage, 'acme#c': usage };
+  const svc = makeService({ routing: 'rotate' }, {
+    serving: {
+      s1: { provider: 'acme', account: 'acme#b', at: now },
+      s2: { provider: 'acme', account: 'acme#c', at: now },
+      s3: { provider: 'acme', at: now },
+    },
+    sticks: {
+      acme: {
+        s1: { account: 'acme', at: now },
+        s2: { account: 'acme#b', at: now },
+        s3: { account: 'acme#c', at: now },
+      },
+    },
+    usage: cached,
+  });
+  svc.host.request = async () => ({ ok: false, error: 'unexpected' });
+  const a = await svc.sessionAccount('s1');
+  assert.equal(a.currentAccountKey, 'acme#b');
+  assert.deepEqual(a.orderedAccounts.map((x) => x.key), ['acme#b', 'acme#c', 'acme'], '从本会话 serving 绕回，不串用其它会话的 stick');
+  assert.equal(a.orderedAccounts[0].current, true);
+  const b = await svc.sessionAccount('s2');
+  assert.equal(b.currentAccountKey, 'acme#c');
+  assert.deepEqual(b.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b']);
+  // s3 还没有 serving 记录 → 回退本会话 stick acme#c。
+  const c = await svc.sessionAccount('s3');
+  assert.equal(c.currentAccountKey, 'acme#c');
+  assert.deepEqual(c.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b']);
+  assert.equal(c.orderedAccounts[0].current, true);
+});
+
+test('回归：order 路由下胶囊显示 serving，面板也把同一账号标为当前并排第一', async () => {
+  const now = Date.now();
+  const usage = { windows: [{ name: '5h', used: 10, limit: 100, resetsAt: iso(now + 3600e3) }] };
+  const cached = { acme: usage, 'acme#b': usage, 'acme#c': usage };
+  const svc = makeService({ routing: 'order' }, {
+    serving: { s1: { provider: 'acme', account: 'acme#c', at: now } },
+    usage: cached,
+  });
+  svc.host.request = async () => ({ ok: false, error: 'unexpected' });
+  const out = await svc.sessionAccount('s1');
+  assert.equal(out.account.key, 'acme#c');
+  assert.equal(out.currentAccountKey, 'acme#c');
+  assert.equal(out.orderedAccounts[0].key, 'acme#c');
+  assert.equal(out.orderedAccounts[0].current, true);
+  assert.deepEqual(out.orderedAccounts.map((x) => x.key), ['acme#c', 'acme', 'acme#b'], '其余保持原顺序');
 });

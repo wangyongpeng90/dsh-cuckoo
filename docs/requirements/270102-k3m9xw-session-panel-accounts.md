@@ -34,12 +34,12 @@ updated: 2026-01-02
   - `SESSION_ACCOUNT_LIMIT = 3`；
   - `orderSessionAccounts(accounts, provider, routing, status, usageByAccount, now, quotaLimit, { sessionId, servingAccount })`：
     - `quota`：与服务端 `pickQuotaAccount` / 账号详情 `detailAccountOrder` 同一套排序键（紧迫度 → 已用百分比 → 重置时间 → 在途数 → 原顺序）；达到额度上限（默认 80）/已用尽/余额 0 且有重置时间的账号排后；全部被挡时回退到已用比例最低的账号；休息中的账号按恢复时间排最后；
-    - `drain`：当前账号（`status.drains[provider].account`）在最前，之后按账号列表顺序绕回，休息中的排最后；
-    - `rotate`：本会话上次使用的账号（`status.sticks[provider][sessionId].account`）在最前，之后按列表顺序绕回，休息中的排最后；没有 stick 时用 `servingAccount` 兜底；
-    - `order` / 单账号：保持账号列表原顺序；
-  - `currentSessionAccountKey(status, provider, routing, servingAccount, { sessionId })`：按路由返回当前账号 key（drain → drains；quota → quotaPicks；rotate → sticks；空则回退 servingAccount；order/单账号返回空串）；
+    - `drain`：本会话当前账号（本会话 `serving`，缺失时回退 `status.drains[provider].account`）在最前，之后按账号列表顺序绕回，休息中的排最后；
+    - `rotate`：本会话上次使用的账号（本会话 `serving`，缺失时回退 `status.sticks[provider][sessionId].account`）在最前，之后按列表顺序绕回，休息中的排最后；
+    - `order` / 单账号：保持账号列表相对顺序，但本会话 `serving` 账号排第一并标 `current`；`serving` 为空时保持原顺序、无 `current`；
+- `currentSessionAccountKey(status, provider, routing, servingAccount, { sessionId, accounts })`：**本会话 `servingAccount` 优先**（与状态栏胶囊 `MagpieAccountBadge` 显示的 `data.account` 同源）：`servingAccount` 非空且属于该 provider 账号列表（`accounts` 校验）时，对所有路由（含 `order` / 单账号）都返回它；仅当 `servingAccount` 为空或已不在账号列表里才回退路由指针（quota → `quotaPicks`；drain → `drains`；rotate → 本会话 `sticks`；order / 单账号 / 未知路由无指针返回空串）。**修复记录（270102-cur7nt）**：原实现在 quota 下取全局 `quotaPicks[provider]`、drain 下取全局 `drains[provider]`，多会话并行时会指向别的会话的账号，导致面板「当前」与胶囊不一致；现已统一以本会话 `serving` 为准。
   - `foldSessionAccounts(ordered, limit = 3)`：返回 `{ shown, rest, total, hiddenCount }`。
-- `MagpieService.sessionAccount(sessionId)` 扩展返回字段（保留旧字段兼容状态栏胶囊）：
+- `MagpieService.sessionAccount(sessionId)` 扩展返回字段（保留旧字段兼容状态栏胶囊）；`orderedAccounts[].current` 与顶层 `account`（本会话 `serving`）同源，所有路由（含 `order` / 单账号）都把 `current` 账号排第一：
   - `quotaLimit`（当前生效的额度上限，与 status() 同口径）；
   - `currentAccountKey`；
   - `orderedAccounts`：每项 `{ key, label, resting, until, inFlight, current, usage, usageError? }`，已按轮询机制排序并把 current 账号移到第一位；
@@ -57,12 +57,12 @@ updated: 2026-01-02
 
 ## 验收标准
 
-- [x] `orderSessionAccounts`：quota/drain/rotate/order/单账号 排序正确，quota 首选账号与 `MagpieService.pickQuotaAccount` 在构造数据下一致；阻塞账号排后、全被挡回退已用最低；休息账号排最后。（`scripts/test-magpie-session-accounts.mjs` 17/17）
+- [x] `orderSessionAccounts`：quota/drain/rotate/order/单账号 排序正确，quota 首选账号与 `MagpieService.pickQuotaAccount` 在构造数据下一致；阻塞账号排后、全被挡回退已用最低；休息账号排最后。（`scripts/test-magpie-session-accounts.mjs` 21/21，含 4 个多会话「当前账号」回归）
 - [x] `foldSessionAccounts`：默认最多 3 条，rest/total/hiddenCount 正确；<=3 时 hiddenCount=0。（同上）
 - [x] `MagpieService.sessionAccount` 返回 `currentAccountKey`、`quotaLimit`、`orderedAccounts`（current 在第一位且 current:true、含 usage/inFlight/resting/until），旧字段（account/accounts/resting/rest/usage/at）保持兼容；found:false 行为不变。（同上；回归 `test-magpie-quota-limit` 13/13、`test-magpie-detail-order` 3/3、`test-magpie-account-active` 5/5、`test-magpie-compat` 10/10、`test-magpie-manual-usage-refresh` 6/6 通过）
 - [x] 会话面板「环境」区块出现 Magpie 账号行：默认 3 条 + 「展开全部 N 个」；展开/收起正常；第一条带「当前」；每行有状态环、账号名、空闲/使用中、免费版标签。（源码/产物静态断言 `scripts/test-magpie-session-accounts-ui.mjs` 16/16；宿主真实渲染的肉眼验收待用户在桌面窗口确认）
 - [x] 15s 轮询刷新不重置展开状态；切换会话重置为折叠；无 Magpie 会话不渲染。（组件 state 按 `expandedSession` 比较；`_sessionId` 防止串会话；静态断言覆盖）
-- [x] `scripts/test-magpie-session-accounts.mjs` 通过；`client/client.js` 重建并包含新组件与注册。（17/17 + 16/16；`node --check client/client.js` 通过，产物含 `cuckoo-magpie-accounts` / `conversation.session.panel.environment.row` / 折叠文案）
+- [x] `scripts/test-magpie-session-accounts.mjs` 通过；`client/client.js` 重建并包含新组件与注册。（21/21 + 16/16；`node --check client/client.js` 通过，产物含 `cuckoo-magpie-accounts` / `conversation.session.panel.environment.row` / 折叠文案）
 - [x] 通用性：不按插件名/provider id/窗口名写死；未改动状态栏胶囊 `MagpieAccountBadge`。
 
 ### 说明
@@ -71,3 +71,8 @@ updated: 2026-01-02
 - 客户端 slot 注册现在走 `src/client/slotCompat.ts` 的 `registerSlot` 容错：缺少右侧会话面板等 slot 的旧版 DSH 只 `console.warn` 一次，不影响插件安装与管理页。
 
 发布：0.0.24
+
+### 修复记录（270102-cur7nt）
+- 现象：聊天窗口下方状态栏胶囊显示本会话 `serving` 账号，而会话面板「环境」账号列表的「当前」在 quota 路由下取全局 `quotaPicks[provider]`、drain 下取全局 `drains[provider]`；多会话并行时全局指针可能指向别的会话的账号，导致两处「当前」不一致。
+- 修复：`currentSessionAccountKey` 改为本会话 `servingAccount` 优先（所有路由，含 order / 单账号），仅 serving 为空或不在账号列表时回退路由指针；`sessionAccount` 把 `current` 账号排第一并标 `current`。`lib/magpie/session-accounts.js`、`lib/magpie/service.js`、`scripts/test-magpie-session-accounts.mjs`；客户端源码未改，`client/client.js` 重建后与 HEAD 字节一致。
+- 验证：`test-magpie-session-accounts.mjs` 21/21；回归 `test-magpie-session-accounts-ui.mjs` 16/16、`test-magpie-compat.mjs` 10/10、`test-magpie-detail-order.mjs` 3/3、`test-magpie-quota-limit.mjs` 13/13、`test-magpie-account-active.mjs` 5/5、`test-client-slot-compat.mjs` 9/9、`test-magpie-quota-rotation.mjs` 通过。

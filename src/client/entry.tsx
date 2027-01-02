@@ -12,6 +12,7 @@ import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
 import MagpieAccountBadge from './MagpieAccountBadge';
 import MagpieSessionAccounts from './MagpieSessionAccounts';
+import ModelFingerprintButton from './ModelFingerprintButton';
 import { registerSlot as registerHostSlot } from './slotCompat';
 import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
 import { setAskAiHost } from './magpieAskAi';
@@ -111,4 +112,11 @@ export function apply(ctx: any) {
     id: 'cuckoo-magpie-accounts',
     order: 20,
   }, MagpieSessionAccounts));
+  // 对话输入栏右侧（模型选择器左侧）的「模型指纹测试」入口按钮：始终显示，不依赖当前会话路由；
+  // 旧宿主没有该 slot 时由 slotCompat 安静跳过。见 docs/requirements/270102-mf7x2a-model-fingerprint-test.md。
+  registerSlot(ctx, 'conversation.input.right', () => ctx.slots.register({
+    name: 'conversation.input.right',
+    id: 'cuckoo-model-fingerprint',
+    order: 40,
+  }, ModelFingerprintButton));
 }

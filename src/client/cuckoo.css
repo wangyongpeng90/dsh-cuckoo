@@ -1408,6 +1408,1053 @@
   }
 }
 
+/* 对话输入栏「模型指纹测试」入口按钮与结果面板（见 docs/requirements/270102-mf7x2a-model-fingerprint-test.md）。
+   入口按钮渲染在宿主输入栏 slot，面板通过 createPortal 挂到 document.body，都不在 .cuckoo-root 内，
+   所以这里的选择器统一用 .cuckoo-fp-* 前缀、不加 .cuckoo-root 限定；颜色只用宿主 --dsw-* 变量 + color-mix，
+   不写死 hex，浅/深色由宿主 token 切换。尺寸以 em 为主（对话框基准字号 13px），只有面板宽度/边框等结构性值用 px。 */
+
+/* 入口按钮：与宿主输入栏右侧标准控件同高（28px）的小号图标按钮；hover/展开态用宿主 hover 浅底。 */
+.cuckoo-fp-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+.cuckoo-fp-trigger > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.cuckoo-fp-trigger:hover,
+.cuckoo-fp-trigger[aria-expanded="true"] {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+.cuckoo-fp-trigger:active {
+  transform: scale(0.97);
+}
+.cuckoo-fp-trigger:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+/* 浮层遮罩：fixed 全屏 + 居中；窄屏时面板占满可用宽度并内部滚动。 */
+.cuckoo-fp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: var(--dsw-alias-bg-mask-1);
+  box-sizing: border-box;
+}
+.cuckoo-fp-overlay *,
+.cuckoo-fp-overlay *::before,
+.cuckoo-fp-overlay *::after {
+  box-sizing: border-box;
+}
+
+.cuckoo-fp-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, calc(100vw - 24px));
+  max-height: min(86vh, 860px);
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-xl, 20px);
+  box-shadow: var(--dsw-elevation-prominent);
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 头部：烧瓶图标 + 标题 + 副标题 + 关闭按钮。 */
+.cuckoo-fp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: none;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+.cuckoo-fp-head-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cuckoo-fp-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent);
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-mark > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.cuckoo-fp-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.cuckoo-fp-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 0.01em;
+  color: var(--dsw-alias-label-primary);
+}
+.cuckoo-fp-subtitle {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.cuckoo-fp-close > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.cuckoo-fp-close:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+.cuckoo-fp-close:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+/* 主体：唯一滚动区；底部免责声明常驻。 */
+.cuckoo-fp-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cuckoo-fp-loading {
+  padding: 18px 4px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 提示条：info 用 business 蓝、warn 用橙、error 用红；文字混入主文字色保证对比度。 */
+.cuckoo-fp-banner {
+  --cuckoo-fp-tone: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--cuckoo-fp-tone) 24%, transparent);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: color-mix(in srgb, var(--cuckoo-fp-tone) 9%, transparent);
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.cuckoo-fp-banner[data-tone="warn"] {
+  --cuckoo-fp-tone: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-banner[data-tone="error"] {
+  --cuckoo-fp-tone: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-banner-text {
+  flex: 1 1 12em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 文字按钮：无底色、下划线感，用于「全选 / 清空搜索 / 重试 / 展开全文」。 */
+.cuckoo-fp-linkbtn {
+  flex: none;
+  padding: 2px 4px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-xs, 4px);
+  background: transparent;
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.cuckoo-fp-linkbtn:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  text-decoration: underline;
+}
+.cuckoo-fp-linkbtn:disabled {
+  color: var(--dsw-alias-label-tertiary);
+  cursor: default;
+  text-decoration: none;
+  background: transparent;
+}
+.cuckoo-fp-linkbtn:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+/* 普通/主操作按钮。 */
+.cuckoo-fp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-height: 32px;
+  padding: 5px 12px;
+  margin: 0;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+.cuckoo-fp-btn:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+.cuckoo-fp-btn:active {
+  transform: scale(0.97);
+}
+.cuckoo-fp-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+.cuckoo-fp-btn[data-variant="primary"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));
+  color: var(--dsw-alias-label-on-color);
+  font-weight: 600;
+}
+.cuckoo-fp-btn[data-variant="primary"]:hover {
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 90%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-btn[data-variant="ghost"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+}
+.cuckoo-fp-btn[data-variant="ghost"]:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+.cuckoo-fp-btn:focus-visible,
+.cuckoo-fp-filter:focus-visible,
+.cuckoo-fp-evidence-toggle:focus-visible,
+.cuckoo-fp-search:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+/* 空态。 */
+.cuckoo-fp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 16px;
+  border: 1px dashed var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: color-mix(in srgb, var(--dsw-alias-bg-base) 40%, transparent);
+}
+.cuckoo-fp-empty-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+.cuckoo-fp-empty-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 19px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 搜索框行。 */
+.cuckoo-fp-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.cuckoo-fp-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  margin: 0;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 20px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.cuckoo-fp-search::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+.cuckoo-fp-meta-line {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* 配置区：按 provider 分组。 */
+.cuckoo-fp-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: var(--dsw-alias-bg-base);
+  overflow: hidden;
+}
+.cuckoo-fp-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 8%, transparent);
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+.cuckoo-fp-group-id {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.cuckoo-fp-group-name {
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-source {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 1px 6px;
+  border-radius: var(--dsw-radius-xs, 4px);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);
+}
+.cuckoo-fp-source[data-source="external"] {
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 14%, transparent);
+}
+.cuckoo-fp-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 1px 6px;
+  border-radius: var(--dsw-radius-xs, 4px);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-secondary);
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 14%, transparent);
+}
+.cuckoo-fp-group-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin-left: auto;
+}
+.cuckoo-fp-group-count {
+  font-size: 11.5px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cuckoo-fp-models {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cuckoo-fp-model {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.cuckoo-fp-model + .cuckoo-fp-model {
+  border-top: 1px solid color-mix(in srgb, var(--dsw-alias-border-l2) 70%, transparent);
+}
+.cuckoo-fp-model:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+.cuckoo-fp-model[data-disabled="true"] {
+  cursor: default;
+  opacity: 0.62;
+}
+.cuckoo-fp-model[data-disabled="true"]:hover {
+  background: transparent;
+}
+.cuckoo-fp-model[data-checked="true"] {
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 7%, transparent);
+}
+.cuckoo-fp-check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  accent-color: var(--dsw-alias-state-business-primary);
+  cursor: inherit;
+}
+.cuckoo-fp-model-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cuckoo-fp-model-name {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-model-id {
+  min-width: 0;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-model-reason {
+  flex: 1 1 100%;
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 探针档位：两枚单选卡片。 */
+.cuckoo-fp-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: var(--dsw-alias-bg-base);
+}
+.cuckoo-fp-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.cuckoo-fp-tier-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+.cuckoo-fp-tier-desc {
+  font-size: 11.5px;
+  color: var(--dsw-alias-label-secondary);
+}
+.cuckoo-fp-tier-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12em, 100%), 1fr));
+  gap: 8px;
+}
+.cuckoo-fp-tier-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.cuckoo-fp-tier-option input {
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--dsw-alias-state-business-primary);
+}
+.cuckoo-fp-tier-option[data-checked="true"] {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 60%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 8%, transparent);
+}
+.cuckoo-fp-tier-option:focus-within {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+.cuckoo-fp-tier-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cuckoo-fp-tier-option-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--dsw-alias-label-primary);
+}
+.cuckoo-fp-tier-option-desc {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+}
+.cuckoo-fp-tier-probes {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 成本提示条 + 开始按钮：吸在配置区底部，滚动时也先看到成本。 */
+.cuckoo-fp-cost {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 -16px -14px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+}
+.cuckoo-fp-cost-text {
+  flex: 1 1 16em;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+
+/* 运行进度。 */
+.cuckoo-fp-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: var(--dsw-alias-bg-base);
+}
+.cuckoo-fp-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.cuckoo-fp-progress-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.cuckoo-fp-progress-main {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 19px;
+  color: var(--dsw-alias-label-primary);
+  font-variant-numeric: tabular-nums;
+}
+.cuckoo-fp-progress-current {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 20%, transparent);
+}
+.cuckoo-fp-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));
+  transition: width 220ms ease;
+}
+
+/* 摘要条 + 只看不一致筛选。 */
+.cuckoo-fp-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.cuckoo-fp-summary-text {
+  flex: 1 1 18em;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-filter {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  padding: 3px 9px;
+  margin: 0;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.cuckoo-fp-filter:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+.cuckoo-fp-filter[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent);
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-filter:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* 结果列表：每模型一行卡片；四态颜色只作辅助，标签文字 + 图标始终可见。 */
+.cuckoo-fp-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cuckoo-fp-result {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-idle-primary) 60%, var(--dsw-alias-label-primary));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-left: 3px solid var(--cuckoo-fp-signal);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: var(--dsw-alias-bg-base);
+}
+.cuckoo-fp-result[data-state="match"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-result[data-state="mismatch"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-result[data-state="unknown"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-result[data-state="pending"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.cuckoo-fp-result-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  min-width: 0;
+}
+.cuckoo-fp-result-provider {
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-result-model {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-badge {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-idle-primary) 60%, var(--dsw-alias-label-primary));
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  line-height: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cuckoo-fp-signal);
+  background: color-mix(in srgb, var(--cuckoo-fp-signal) 12%, transparent);
+}
+.cuckoo-fp-badge > svg {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.cuckoo-fp-badge[data-state="match"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-badge[data-state="mismatch"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-badge[data-state="unknown"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-badge[data-state="pending"] {
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-headline {
+  font-size: 12.5px;
+  line-height: 19px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-hint {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-candidates {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.cuckoo-fp-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 12%, transparent);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-evidence-toggle {
+  align-self: flex-start;
+  padding: 2px 4px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-xs, 4px);
+  background: transparent;
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.cuckoo-fp-evidence-toggle:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  text-decoration: underline;
+}
+.cuckoo-fp-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--dsw-alias-border-l2);
+}
+.cuckoo-fp-probe {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: var(--dsw-alias-bg-layer-2);
+}
+.cuckoo-fp-probe-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.cuckoo-fp-probe-title {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-probe-status {
+  flex: none;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-probe-status[data-status="timeout"] {
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-probe-status[data-status="error"] {
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));
+}
+.cuckoo-fp-probe-ms {
+  flex: none;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.cuckoo-fp-probe-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 11.5px;
+  line-height: 17px;
+}
+.cuckoo-fp-probe-rule-name {
+  min-width: 0;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-probe-rule-meta {
+  flex: none;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.cuckoo-fp-probe-excerpt,
+.cuckoo-fp-probe-rule-none {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-probe-text {
+  padding: 5px 7px;
+  border-radius: var(--dsw-radius-xs, 4px);
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 10%, transparent);
+  color: var(--dsw-alias-label-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cuckoo-fp-probe-error {
+  font-size: 11.5px;
+  line-height: 17px;
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));
+  overflow-wrap: anywhere;
+}
+
+/* 底部动作条 + 复制反馈。 */
+.cuckoo-fp-footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+.cuckoo-fp-feedback {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 17px;
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));
+  overflow-wrap: anywhere;
+}
+
+/* 常驻免责声明（面板底部）。 */
+.cuckoo-fp-foot {
+  flex: none;
+  padding: 9px 16px 11px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 7%, var(--dsw-alias-bg-layer-2));
+}
+.cuckoo-fp-disclaimer {
+  margin: 0;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 窄屏：面板占满宽度、头部/底部紧凑、动作按钮可换行。 */
+@media (max-width: 520px) {
+  .cuckoo-fp-overlay {
+    padding: 6px;
+    align-items: flex-end;
+  }
+  .cuckoo-fp-dialog {
+    width: calc(100vw - 12px);
+    max-height: calc(100vh - 12px);
+    border-radius: var(--dsw-radius-lg, 16px);
+  }
+  .cuckoo-fp-head {
+    padding: 12px 12px 10px;
+  }
+  .cuckoo-fp-body {
+    padding: 10px 12px 12px;
+  }
+  .cuckoo-fp-cost {
+    margin: 0 -12px -12px;
+    padding: 8px 12px;
+  }
+  .cuckoo-fp-foot {
+    padding: 8px 12px 10px;
+  }
+  .cuckoo-fp-actions {
+    width: 100%;
+  }
+  .cuckoo-fp-actions .cuckoo-fp-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuckoo-fp-trigger,
+  .cuckoo-fp-close,
+  .cuckoo-fp-btn,
+  .cuckoo-fp-model,
+  .cuckoo-fp-tier-option,
+  .cuckoo-fp-bar-fill {
+    transition-duration: 1ms;
+  }
+  .cuckoo-fp-trigger:active,
+  .cuckoo-fp-btn:active {
+    transform: none;
+  }
+}
+
 /* 见 270102-50n7a5：服务商详情「账号」页签顶部的「所有账号总积分」汇总卡片。
    窄容器里标题、数字与说明允许折行；只用主题 token，不写死 hex/px。 */
 .cuckoo-root .cuckoo-detail-credits-total {

@@ -3460,15 +3460,15 @@ var require_react_dom_client_production = __commonJS({
       return value;
     }
     var AbortControllerLocal = "undefined" !== typeof AbortController ? AbortController : function() {
-      var listeners3 = [], signal = this.signal = {
+      var listeners4 = [], signal = this.signal = {
         aborted: false,
         addEventListener: function(type, listener) {
-          listeners3.push(listener);
+          listeners4.push(listener);
         }
       };
       this.abort = function() {
         signal.aborted = true;
-        listeners3.forEach(function(listener) {
+        listeners4.forEach(function(listener) {
           return listener();
         });
       };
@@ -3536,33 +3536,33 @@ var require_react_dom_client_production = __commonJS({
     function pingEngtangledActionScope() {
       if (0 === --currentEntangledPendingCount && (entangledTransitionTypes = null, null !== currentEntangledListeners)) {
         null !== currentEntangledActionThenable && (currentEntangledActionThenable.status = "fulfilled");
-        var listeners3 = currentEntangledListeners;
+        var listeners4 = currentEntangledListeners;
         currentEntangledListeners = null;
         currentEntangledLane = 0;
         currentEntangledActionThenable = null;
-        for (var i = 0; i < listeners3.length; i++) (0, listeners3[i])();
+        for (var i = 0; i < listeners4.length; i++) (0, listeners4[i])();
       }
     }
     function chainThenableValue(thenable, result) {
-      var listeners3 = [], thenableWithOverride = {
+      var listeners4 = [], thenableWithOverride = {
         status: "pending",
         value: null,
         reason: null,
         then: function(resolve3) {
-          listeners3.push(resolve3);
+          listeners4.push(resolve3);
         }
       };
       thenable.then(
         function() {
           thenableWithOverride.status = "fulfilled";
           thenableWithOverride.value = result;
-          for (var i = 0; i < listeners3.length; i++) (0, listeners3[i])(result);
+          for (var i = 0; i < listeners4.length; i++) (0, listeners4[i])(result);
         },
         function(error) {
           thenableWithOverride.status = "rejected";
           thenableWithOverride.reason = error;
-          for (error = 0; error < listeners3.length; error++)
-            (0, listeners3[error])(void 0);
+          for (error = 0; error < listeners4.length; error++)
+            (0, listeners4[error])(void 0);
         }
       );
       return thenableWithOverride;
@@ -11397,15 +11397,15 @@ var require_react_dom_client_production = __commonJS({
       };
     }
     function accumulateTwoPhaseListeners(targetFiber, reactName) {
-      for (var captureName = reactName + "Capture", listeners3 = []; null !== targetFiber; ) {
+      for (var captureName = reactName + "Capture", listeners4 = []; null !== targetFiber; ) {
         var _instance2 = targetFiber, stateNode = _instance2.stateNode;
         _instance2 = _instance2.tag;
-        5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === stateNode || (_instance2 = getListener(targetFiber, captureName), null != _instance2 && listeners3.unshift(
+        5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === stateNode || (_instance2 = getListener(targetFiber, captureName), null != _instance2 && listeners4.unshift(
           createDispatchListener(targetFiber, _instance2, stateNode)
-        ), _instance2 = getListener(targetFiber, reactName), null != _instance2 && listeners3.push(
+        ), _instance2 = getListener(targetFiber, reactName), null != _instance2 && listeners4.push(
           createDispatchListener(targetFiber, _instance2, stateNode)
         ));
-        if (3 === targetFiber.tag) return listeners3;
+        if (3 === targetFiber.tag) return listeners4;
         targetFiber = targetFiber.return;
       }
       return [];
@@ -11418,18 +11418,18 @@ var require_react_dom_client_production = __commonJS({
       return inst ? inst : null;
     }
     function accumulateEnterLeaveListenersForEvent(dispatchQueue, event, target, common, inCapturePhase) {
-      for (var registrationName = event._reactName, listeners3 = []; null !== target && target !== common; ) {
+      for (var registrationName = event._reactName, listeners4 = []; null !== target && target !== common; ) {
         var _instance3 = target, alternate = _instance3.alternate, stateNode = _instance3.stateNode;
         _instance3 = _instance3.tag;
         if (null !== alternate && alternate === common) break;
-        5 !== _instance3 && 26 !== _instance3 && 27 !== _instance3 || null === stateNode || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target, registrationName), null != stateNode && listeners3.unshift(
+        5 !== _instance3 && 26 !== _instance3 && 27 !== _instance3 || null === stateNode || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target, registrationName), null != stateNode && listeners4.unshift(
           createDispatchListener(target, stateNode, alternate)
-        )) : inCapturePhase || (stateNode = getListener(target, registrationName), null != stateNode && listeners3.push(
+        )) : inCapturePhase || (stateNode = getListener(target, registrationName), null != stateNode && listeners4.push(
           createDispatchListener(target, stateNode, alternate)
         )));
         target = target.return;
       }
-      0 !== listeners3.length && dispatchQueue.push({ event, listeners: listeners3 });
+      0 !== listeners4.length && dispatchQueue.push({ event, listeners: listeners4 });
     }
     var NORMALIZE_NEWLINES_REGEX = /\r\n?/g;
     var NORMALIZE_NULL_AND_REPLACEMENT_REGEX = /\u0000|\uFFFD/g;
@@ -12578,8 +12578,8 @@ var require_react_dom_client_production = __commonJS({
       if (null != optionsOrUseCapture && "boolean" !== typeof optionsOrUseCapture && (signal = optionsOrUseCapture.signal || null, null !== signal && signal.aborted))
         return;
       null === this._eventListeners && (this._eventListeners = []);
-      var listeners3 = this._eventListeners;
-      if (-1 === indexOfEventListener(listeners3, type, listener, optionsOrUseCapture)) {
+      var listeners4 = this._eventListeners;
+      if (-1 === indexOfEventListener(listeners4, type, listener, optionsOrUseCapture)) {
         var fragmentInstance = this, attachedListener = listener;
         null != optionsOrUseCapture && "boolean" !== typeof optionsOrUseCapture && true === optionsOrUseCapture.once && (attachedListener = function(event) {
           fragmentInstance.removeEventListener(
@@ -12596,7 +12596,7 @@ var require_react_dom_client_production = __commonJS({
           optionsOrUseCapture
         ), signal.addEventListener("abort", cleanup, { once: true }), cleanup = signal.removeEventListener.bind(signal, "abort", cleanup));
         signal = getAttachOptions(optionsOrUseCapture);
-        listeners3.push({
+        listeners4.push({
           type,
           listener,
           optionsOrUseCapture,
@@ -12612,7 +12612,7 @@ var require_react_dom_client_production = __commonJS({
           signal
         );
       }
-      this._eventListeners = listeners3;
+      this._eventListeners = listeners4;
     };
     function addEventListenerToChild(child, type, listener, optionsOrUseCapture) {
       getInstanceFromHostFiber(child).addEventListener(
@@ -12623,14 +12623,14 @@ var require_react_dom_client_production = __commonJS({
       return false;
     }
     FragmentInstance.prototype.removeEventListener = function(type, listener, optionsOrUseCapture) {
-      var listeners3 = this._eventListeners;
-      if (null !== listeners3 && (listener = indexOfEventListener(
-        listeners3,
+      var listeners4 = this._eventListeners;
+      if (null !== listeners4 && (listener = indexOfEventListener(
+        listeners4,
         type,
         listener,
         optionsOrUseCapture
       ), -1 !== listener)) {
-        var _listeners$index = listeners3[listener];
+        var _listeners$index = listeners4[listener];
         optionsOrUseCapture = _listeners$index.attachedListener;
         var cleanup = _listeners$index.cleanup;
         _listeners$index = getAttachOptions(_listeners$index.optionsOrUseCapture);
@@ -12642,7 +12642,7 @@ var require_react_dom_client_production = __commonJS({
           optionsOrUseCapture,
           _listeners$index
         );
-        listeners3.splice(listener, 1);
+        listeners4.splice(listener, 1);
         null !== cleanup && cleanup();
       }
     };
@@ -15514,7 +15514,7 @@ function sharedWeakSet(name2, version) {
 }
 function createStore(initial) {
   let value = initial;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   return {
     get: () => value,
     set: (next) => {
@@ -15522,14 +15522,14 @@ function createStore(initial) {
         return;
       }
       value = next;
-      for (const listener of [...listeners3]) {
+      for (const listener of [...listeners4]) {
         listener();
       }
     },
     subscribe: (listener) => {
-      listeners3.add(listener);
+      listeners4.add(listener);
       return () => {
-        listeners3.delete(listener);
+        listeners4.delete(listener);
       };
     }
   };
@@ -15702,10 +15702,10 @@ function toOklch({
 function oklchToLinear({
   l: L,
   c,
-  h: h3
+  h: h5
 }) {
-  const A = c * Math.cos(h3);
-  const B = c * Math.sin(h3);
+  const A = c * Math.cos(h5);
+  const B = c * Math.sin(h5);
   const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
   const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
   const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
@@ -17007,19 +17007,19 @@ var init_sharedContext = __esm({
 // node_modules/@astryxdesign/core/dist/theme/useTheme.js
 function createThemeSource(initial) {
   let current2 = initial;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   return {
     get: () => current2,
     subscribe: (onChange) => {
-      listeners3.add(onChange);
-      return () => listeners3.delete(onChange);
+      listeners4.add(onChange);
+      return () => listeners4.delete(onChange);
     },
     set: (next) => {
       if (next === current2) {
         return;
       }
       current2 = next;
-      for (const onChange of listeners3) {
+      for (const onChange of listeners4) {
         onChange();
       }
     }
@@ -27485,9 +27485,9 @@ function armClickGuard(doc, {
   }
   if (cancelsTouchEnd) {
     markTouchEndCancelled();
-    const listeners3 = [];
+    const listeners4 = [];
     const stopTouchEnd = () => {
-      for (const stop of listeners3.splice(0)) {
+      for (const stop of listeners4.splice(0)) {
         stop();
       }
     };
@@ -27509,14 +27509,14 @@ function armClickGuard(doc, {
         restartWindow();
       }
     };
-    listeners3.push(subscribeInput(view2, "touchend", onTouchEnd, {
+    listeners4.push(subscribeInput(view2, "touchend", onTouchEnd, {
       cancels: true
     }));
     if (touchTarget != null) {
       touchTarget.addEventListener("touchend", onTouchEnd, {
         passive: false
       });
-      listeners3.push(() => touchTarget.removeEventListener("touchend", onTouchEnd));
+      listeners4.push(() => touchTarget.removeEventListener("touchend", onTouchEnd));
     }
     guard.unsubscribers.push(stopTouchEnd);
   }
@@ -30196,7 +30196,7 @@ function getKeyboardLayoutGuide(win) {
   return guide;
 }
 function createGuide(win) {
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   let profile = keyboardProfileOf(win);
   let model = createKeyboardModel(getKeyboardHeight(win));
   let verifyTimer = null;
@@ -30213,7 +30213,7 @@ function createGuide(win) {
     if (transition.predicted) {
       scheduleVerify(transition);
     }
-    for (const listener of [...listeners3]) {
+    for (const listener of [...listeners4]) {
       listener(transition);
     }
   };
@@ -30295,13 +30295,13 @@ function createGuide(win) {
       return model.presentation(time);
     },
     subscribe(listener) {
-      listeners3.add(listener);
+      listeners4.add(listener);
       if (detach == null) {
         detach = attach2();
       }
       return () => {
-        listeners3.delete(listener);
-        if (listeners3.size === 0 && detach != null) {
+        listeners4.delete(listener);
+        if (listeners4.size === 0 && detach != null) {
           detach();
           detach = null;
         }
@@ -31439,7 +31439,7 @@ function waitForAncestorAnimations(anchor, onReady) {
 }
 function createContextLayerMountStore() {
   let mount = null;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   return {
     get: () => mount,
     set: (next) => {
@@ -31447,14 +31447,14 @@ function createContextLayerMountStore() {
         return;
       }
       mount = next;
-      for (const listener of listeners3) {
+      for (const listener of listeners4) {
         listener();
       }
     },
     subscribe: (onChange) => {
-      listeners3.add(onChange);
+      listeners4.add(onChange);
       return () => {
-        listeners3.delete(onChange);
+        listeners4.delete(onChange);
       };
     }
   };
@@ -35584,7 +35584,7 @@ function createModuleLoader(importModule, {
 } = {}) {
   let module2 = null;
   let pending2 = null;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   const load = async () => {
     pending2 ??= importModule().then((loadedModule) => {
       module2 = loadedModule;
@@ -35599,9 +35599,9 @@ function createModuleLoader(importModule, {
     load,
     loaded: () => module2,
     subscribe(listener) {
-      listeners3.add(listener);
+      listeners4.add(listener);
       return () => {
-        listeners3.delete(listener);
+        listeners4.delete(listener);
       };
     },
     async tryLoad() {
@@ -35611,7 +35611,7 @@ function createModuleLoader(importModule, {
         onLoadFailure?.();
         return false;
       }
-      for (const listener of listeners3) {
+      for (const listener of listeners4) {
         listener();
       }
       return true;
@@ -54621,7 +54621,7 @@ function resolveSnapPoints(points, viewportPx) {
   return heights;
 }
 function computeDetentOffsets(sheetHeight, detentHeights, dedupPx = DETENT_DEDUP_PX) {
-  const collapsed = detentHeights.filter((h3) => h3 > 0 && h3 < sheetHeight).map((h3) => sheetHeight - h3);
+  const collapsed = detentHeights.filter((h5) => h5 > 0 && h5 < sheetHeight).map((h5) => sheetHeight - h5);
   const ascending = [0, ...collapsed].sort((a, b) => a - b);
   const deduped = [];
   for (const offset of ascending) {
@@ -55609,11 +55609,11 @@ function useSheetGestures({
     };
     const prev = bodyNodeRef.current;
     if (prev && previousTouchHandlersRef.current) {
-      const h3 = previousTouchHandlersRef.current;
-      prev.removeEventListener("touchstart", h3.start);
-      prev.removeEventListener("touchmove", h3.move);
-      prev.removeEventListener("touchend", h3.end);
-      prev.removeEventListener("touchcancel", h3.end);
+      const h5 = previousTouchHandlersRef.current;
+      prev.removeEventListener("touchstart", h5.start);
+      prev.removeEventListener("touchmove", h5.move);
+      prev.removeEventListener("touchend", h5.end);
+      prev.removeEventListener("touchcancel", h5.end);
     }
     bodyNodeRef.current = node;
     if (node) {
@@ -58623,7 +58623,7 @@ __export(entry_exports, {
   name: () => name
 });
 module.exports = __toCommonJS(entry_exports);
-var HostReact3 = __toESM(require("react"), 1);
+var HostReact5 = __toESM(require("react"), 1);
 var React192 = __toESM(require_react19(), 1);
 var import_client = __toESM(require_client(), 1);
 
@@ -64350,8 +64350,8 @@ function radiusCorners(value) {
   if (sides.some((side) => side == null)) {
     return null;
   }
-  const [h3, v] = sides;
-  return h3.map((x, i) => v && v[i] !== x ? `${x} ${v[i]}` : x);
+  const [h5, v] = sides;
+  return h5.map((x, i) => v && v[i] !== x ? `${x} ${v[i]}` : x);
 }
 function parsePadding(props2) {
   const result = {};
@@ -64759,7 +64759,7 @@ function generateComponentRules(components, parts, {
 } = {}) {
   for (const [component, rules] of Object.entries(components)) {
     for (const [key, styles64] of Object.entries(rules)) {
-      const emit2 = (block, selector, location, wrap, withModes) => {
+      const emit3 = (block, selector, location, wrap, withModes) => {
         const props2 = [];
         const nested = [];
         for (const [prop, value] of Object.entries(block)) {
@@ -64811,7 +64811,7 @@ ${declarations}
           if (!modeStyles) {
             continue;
           }
-          const modeEmit = (at, modeWrap) => emit2(modeStyles, at, `${location}[${JSON.stringify(`@${name2}`)}]`, modeWrap, false);
+          const modeEmit = (at, modeWrap) => emit3(modeStyles, at, `${location}[${JSON.stringify(`@${name2}`)}]`, modeWrap, false);
           if (surface) {
             if (sideOf(surface) === name2) {
               modeEmit(selector, wrap);
@@ -64852,7 +64852,7 @@ ${rule2}
           }
         }
       };
-      emit2(styles64, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
+      emit3(styles64, componentSelector(component, parseStyleKey(key), surface), componentLocation(locationPrefix, component, key), (rule2) => rule2, true);
     }
   }
 }
@@ -69477,6 +69477,1053 @@ var cuckoo_default2 = `/*\r
   }\r
 }\r
 \r
+/* \u5BF9\u8BDD\u8F93\u5165\u680F\u300C\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5\u300D\u5165\u53E3\u6309\u94AE\u4E0E\u7ED3\u679C\u9762\u677F\uFF08\u89C1 docs/requirements/270102-mf7x2a-model-fingerprint-test.md\uFF09\u3002\r
+   \u5165\u53E3\u6309\u94AE\u6E32\u67D3\u5728\u5BBF\u4E3B\u8F93\u5165\u680F slot\uFF0C\u9762\u677F\u901A\u8FC7 createPortal \u6302\u5230 document.body\uFF0C\u90FD\u4E0D\u5728 .cuckoo-root \u5185\uFF0C\r
+   \u6240\u4EE5\u8FD9\u91CC\u7684\u9009\u62E9\u5668\u7EDF\u4E00\u7528 .cuckoo-fp-* \u524D\u7F00\u3001\u4E0D\u52A0 .cuckoo-root \u9650\u5B9A\uFF1B\u989C\u8272\u53EA\u7528\u5BBF\u4E3B --dsw-* \u53D8\u91CF + color-mix\uFF0C\r
+   \u4E0D\u5199\u6B7B hex\uFF0C\u6D45/\u6DF1\u8272\u7531\u5BBF\u4E3B token \u5207\u6362\u3002\u5C3A\u5BF8\u4EE5 em \u4E3A\u4E3B\uFF08\u5BF9\u8BDD\u6846\u57FA\u51C6\u5B57\u53F7 13px\uFF09\uFF0C\u53EA\u6709\u9762\u677F\u5BBD\u5EA6/\u8FB9\u6846\u7B49\u7ED3\u6784\u6027\u503C\u7528 px\u3002 */\r
+\r
+/* \u5165\u53E3\u6309\u94AE\uFF1A\u4E0E\u5BBF\u4E3B\u8F93\u5165\u680F\u53F3\u4FA7\u6807\u51C6\u63A7\u4EF6\u540C\u9AD8\uFF0828px\uFF09\u7684\u5C0F\u53F7\u56FE\u6807\u6309\u94AE\uFF1Bhover/\u5C55\u5F00\u6001\u7528\u5BBF\u4E3B hover \u6D45\u5E95\u3002 */\r
+.cuckoo-fp-trigger {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: 28px;\r
+  height: 28px;\r
+  padding: 0;\r
+  margin: 0;\r
+  border: 0;\r
+  border-radius: var(--dsw-radius-sm, 8px);\r
+  background: transparent;\r
+  color: var(--dsw-alias-label-secondary);\r
+  cursor: pointer;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+  font: inherit;\r
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;\r
+}\r
+.cuckoo-fp-trigger > svg {\r
+  display: block;\r
+  width: 18px;\r
+  height: 18px;\r
+}\r
+.cuckoo-fp-trigger:hover,\r
+.cuckoo-fp-trigger[aria-expanded="true"] {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+  color: var(--dsw-alias-label-primary);\r
+}\r
+.cuckoo-fp-trigger:active {\r
+  transform: scale(0.97);\r
+}\r
+.cuckoo-fp-trigger:focus-visible {\r
+  outline: 2px solid var(--dsw-alias-state-business-primary);\r
+  outline-offset: 2px;\r
+}\r
+\r
+/* \u6D6E\u5C42\u906E\u7F69\uFF1Afixed \u5168\u5C4F + \u5C45\u4E2D\uFF1B\u7A84\u5C4F\u65F6\u9762\u677F\u5360\u6EE1\u53EF\u7528\u5BBD\u5EA6\u5E76\u5185\u90E8\u6EDA\u52A8\u3002 */\r
+.cuckoo-fp-overlay {\r
+  position: fixed;\r
+  inset: 0;\r
+  z-index: 1200;\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  padding: 12px;\r
+  background: var(--dsw-alias-bg-mask-1);\r
+  box-sizing: border-box;\r
+}\r
+.cuckoo-fp-overlay *,\r
+.cuckoo-fp-overlay *::before,\r
+.cuckoo-fp-overlay *::after {\r
+  box-sizing: border-box;\r
+}\r
+\r
+.cuckoo-fp-dialog {\r
+  display: flex;\r
+  flex-direction: column;\r
+  width: min(720px, calc(100vw - 24px));\r
+  max-height: min(86vh, 860px);\r
+  min-height: 0;\r
+  overflow: hidden;\r
+  background: var(--dsw-alias-bg-layer-2);\r
+  color: var(--dsw-alias-label-primary);\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-xl, 20px);\r
+  box-shadow: var(--dsw-elevation-prominent);\r
+  outline: none;\r
+  font-family: inherit;\r
+  font-size: 13px;\r
+  line-height: 20px;\r
+  text-align: left;\r
+  -webkit-font-smoothing: antialiased;\r
+}\r
+\r
+/* \u5934\u90E8\uFF1A\u70E7\u74F6\u56FE\u6807 + \u6807\u9898 + \u526F\u6807\u9898 + \u5173\u95ED\u6309\u94AE\u3002 */\r
+.cuckoo-fp-head {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  gap: 10px;\r
+  flex: none;\r
+  padding: 16px 16px 12px;\r
+  border-bottom: 1px solid var(--dsw-alias-border-l2);\r
+}\r
+.cuckoo-fp-head-main {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  gap: 10px;\r
+  flex: 1 1 auto;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-mark {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: 30px;\r
+  height: 30px;\r
+  border-radius: var(--dsw-radius-sm, 8px);\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 14%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-mark > svg {\r
+  display: block;\r
+  width: 18px;\r
+  height: 18px;\r
+}\r
+.cuckoo-fp-head-text {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 3px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-title {\r
+  margin: 0;\r
+  font-size: 15px;\r
+  font-weight: 600;\r
+  line-height: 22px;\r
+  letter-spacing: 0.01em;\r
+  color: var(--dsw-alias-label-primary);\r
+}\r
+.cuckoo-fp-subtitle {\r
+  margin: 0;\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-close {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  flex: none;\r
+  width: 28px;\r
+  height: 28px;\r
+  padding: 0;\r
+  margin: 0;\r
+  border: 0;\r
+  border-radius: var(--dsw-radius-sm, 8px);\r
+  background: transparent;\r
+  color: var(--dsw-alias-label-secondary);\r
+  cursor: pointer;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+  transition: background-color 120ms ease, color 120ms ease;\r
+}\r
+.cuckoo-fp-close > svg {\r
+  display: block;\r
+  width: 16px;\r
+  height: 16px;\r
+}\r
+.cuckoo-fp-close:hover {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+  color: var(--dsw-alias-label-primary);\r
+}\r
+.cuckoo-fp-close:focus-visible {\r
+  outline: 2px solid var(--dsw-alias-state-business-primary);\r
+  outline-offset: 2px;\r
+}\r
+\r
+/* \u4E3B\u4F53\uFF1A\u552F\u4E00\u6EDA\u52A8\u533A\uFF1B\u5E95\u90E8\u514D\u8D23\u58F0\u660E\u5E38\u9A7B\u3002 */\r
+.cuckoo-fp-body {\r
+  flex: 1 1 auto;\r
+  min-height: 0;\r
+  overflow-y: auto;\r
+  overscroll-behavior: contain;\r
+  padding: 12px 16px 14px;\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 10px;\r
+}\r
+.cuckoo-fp-loading {\r
+  padding: 18px 4px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  font-size: 13px;\r
+  text-align: center;\r
+}\r
+\r
+/* \u63D0\u793A\u6761\uFF1Ainfo \u7528 business \u84DD\u3001warn \u7528\u6A59\u3001error \u7528\u7EA2\uFF1B\u6587\u5B57\u6DF7\u5165\u4E3B\u6587\u5B57\u8272\u4FDD\u8BC1\u5BF9\u6BD4\u5EA6\u3002 */\r
+.cuckoo-fp-banner {\r
+  --cuckoo-fp-tone: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));\r
+  display: flex;\r
+  align-items: center;\r
+  flex-wrap: wrap;\r
+  gap: 6px 10px;\r
+  padding: 8px 10px;\r
+  border: 1px solid color-mix(in srgb, var(--cuckoo-fp-tone) 24%, transparent);\r
+  border-radius: var(--dsw-radius-md, 12px);\r
+  background: color-mix(in srgb, var(--cuckoo-fp-tone) 9%, transparent);\r
+  color: var(--dsw-alias-label-primary);\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+}\r
+.cuckoo-fp-banner[data-tone="warn"] {\r
+  --cuckoo-fp-tone: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-banner[data-tone="error"] {\r
+  --cuckoo-fp-tone: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-banner-text {\r
+  flex: 1 1 12em;\r
+  min-width: 0;\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u6587\u5B57\u6309\u94AE\uFF1A\u65E0\u5E95\u8272\u3001\u4E0B\u5212\u7EBF\u611F\uFF0C\u7528\u4E8E\u300C\u5168\u9009 / \u6E05\u7A7A\u641C\u7D22 / \u91CD\u8BD5 / \u5C55\u5F00\u5168\u6587\u300D\u3002 */\r
+.cuckoo-fp-linkbtn {\r
+  flex: none;\r
+  padding: 2px 4px;\r
+  margin: 0;\r
+  border: 0;\r
+  border-radius: var(--dsw-radius-xs, 4px);\r
+  background: transparent;\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));\r
+  font: inherit;\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  font-weight: 500;\r
+  cursor: pointer;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+}\r
+.cuckoo-fp-linkbtn:hover {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+  text-decoration: underline;\r
+}\r
+.cuckoo-fp-linkbtn:disabled {\r
+  color: var(--dsw-alias-label-tertiary);\r
+  cursor: default;\r
+  text-decoration: none;\r
+  background: transparent;\r
+}\r
+.cuckoo-fp-linkbtn:focus-visible {\r
+  outline: 2px solid var(--dsw-alias-state-business-primary);\r
+  outline-offset: 2px;\r
+}\r
+\r
+/* \u666E\u901A/\u4E3B\u64CD\u4F5C\u6309\u94AE\u3002 */\r
+.cuckoo-fp-btn {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  gap: 6px;\r
+  flex: none;\r
+  min-height: 32px;\r
+  padding: 5px 12px;\r
+  margin: 0;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-sm, 8px);\r
+  background: var(--dsw-alias-bg-layer-2);\r
+  color: var(--dsw-alias-label-primary);\r
+  font: inherit;\r
+  font-size: 12.5px;\r
+  line-height: 20px;\r
+  font-weight: 500;\r
+  white-space: nowrap;\r
+  cursor: pointer;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;\r
+}\r
+.cuckoo-fp-btn:hover {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+}\r
+.cuckoo-fp-btn:active {\r
+  transform: scale(0.97);\r
+}\r
+.cuckoo-fp-btn:disabled {\r
+  opacity: 0.55;\r
+  cursor: default;\r
+  transform: none;\r
+}\r
+.cuckoo-fp-btn[data-variant="primary"] {\r
+  border-color: transparent;\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));\r
+  color: var(--dsw-alias-label-on-color);\r
+  font-weight: 600;\r
+}\r
+.cuckoo-fp-btn[data-variant="primary"]:hover {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 90%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-btn[data-variant="ghost"] {\r
+  border-color: transparent;\r
+  background: transparent;\r
+  color: var(--dsw-alias-label-secondary);\r
+}\r
+.cuckoo-fp-btn[data-variant="ghost"]:hover {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+  color: var(--dsw-alias-label-primary);\r
+}\r
+.cuckoo-fp-btn:focus-visible,\r
+.cuckoo-fp-filter:focus-visible,\r
+.cuckoo-fp-evidence-toggle:focus-visible,\r
+.cuckoo-fp-search:focus-visible {\r
+  outline: 2px solid var(--dsw-alias-state-business-primary);\r
+  outline-offset: 2px;\r
+}\r
+\r
+/* \u7A7A\u6001\u3002 */\r
+.cuckoo-fp-empty {\r
+  display: flex;\r
+  flex-direction: column;\r
+  align-items: flex-start;\r
+  gap: 8px;\r
+  padding: 18px 16px;\r
+  border: 1px dashed var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-md, 12px);\r
+  background: color-mix(in srgb, var(--dsw-alias-bg-base) 40%, transparent);\r
+}\r
+.cuckoo-fp-empty-title {\r
+  font-size: 13.5px;\r
+  font-weight: 600;\r
+  color: var(--dsw-alias-label-primary);\r
+}\r
+.cuckoo-fp-empty-text {\r
+  margin: 0;\r
+  font-size: 12.5px;\r
+  line-height: 19px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u641C\u7D22\u6846\u884C\u3002 */\r
+.cuckoo-fp-search-row {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-search {\r
+  flex: 1 1 auto;\r
+  min-width: 0;\r
+  height: 32px;\r
+  padding: 0 10px;\r
+  margin: 0;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-sm, 8px);\r
+  background: var(--dsw-alias-bg-base);\r
+  color: var(--dsw-alias-label-primary);\r
+  font: inherit;\r
+  font-size: 12.5px;\r
+  line-height: 20px;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+}\r
+.cuckoo-fp-search::placeholder {\r
+  color: var(--dsw-alias-label-tertiary);\r
+}\r
+.cuckoo-fp-meta-line {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  font-variant-numeric: tabular-nums;\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u914D\u7F6E\u533A\uFF1A\u6309 provider \u5206\u7EC4\u3002 */\r
+.cuckoo-fp-group {\r
+  display: flex;\r
+  flex-direction: column;\r
+  min-width: 0;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-md, 12px);\r
+  background: var(--dsw-alias-bg-base);\r
+  overflow: hidden;\r
+}\r
+.cuckoo-fp-group-head {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: space-between;\r
+  flex-wrap: wrap;\r
+  gap: 4px 10px;\r
+  padding: 7px 10px;\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 8%, transparent);\r
+  border-bottom: 1px solid var(--dsw-alias-border-l2);\r
+}\r
+.cuckoo-fp-group-id {\r
+  display: flex;\r
+  align-items: center;\r
+  flex-wrap: wrap;\r
+  gap: 6px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-group-name {\r
+  min-width: 0;\r
+  font-size: 12.5px;\r
+  font-weight: 600;\r
+  color: var(--dsw-alias-label-primary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-source {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  flex: none;\r
+  padding: 1px 6px;\r
+  border-radius: var(--dsw-radius-xs, 4px);\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  font-weight: 500;\r
+  white-space: nowrap;\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 12%, transparent);\r
+}\r
+.cuckoo-fp-source[data-source="external"] {\r
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));\r
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 14%, transparent);\r
+}\r
+.cuckoo-fp-tag {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  flex: none;\r
+  padding: 1px 6px;\r
+  border-radius: var(--dsw-radius-xs, 4px);\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  font-weight: 500;\r
+  white-space: nowrap;\r
+  color: var(--dsw-alias-label-secondary);\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 14%, transparent);\r
+}\r
+.cuckoo-fp-group-actions {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  flex: none;\r
+  margin-left: auto;\r
+}\r
+.cuckoo-fp-group-count {\r
+  font-size: 11.5px;\r
+  line-height: 18px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  font-variant-numeric: tabular-nums;\r
+  white-space: nowrap;\r
+}\r
+.cuckoo-fp-models {\r
+  display: flex;\r
+  flex-direction: column;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-model {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  gap: 8px;\r
+  min-width: 0;\r
+  padding: 7px 10px;\r
+  cursor: pointer;\r
+  transition: background-color 120ms ease;\r
+}\r
+.cuckoo-fp-model + .cuckoo-fp-model {\r
+  border-top: 1px solid color-mix(in srgb, var(--dsw-alias-border-l2) 70%, transparent);\r
+}\r
+.cuckoo-fp-model:hover {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+}\r
+.cuckoo-fp-model[data-disabled="true"] {\r
+  cursor: default;\r
+  opacity: 0.62;\r
+}\r
+.cuckoo-fp-model[data-disabled="true"]:hover {\r
+  background: transparent;\r
+}\r
+.cuckoo-fp-model[data-checked="true"] {\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 7%, transparent);\r
+}\r
+.cuckoo-fp-check {\r
+  flex: none;\r
+  width: 15px;\r
+  height: 15px;\r
+  margin: 2px 0 0;\r
+  accent-color: var(--dsw-alias-state-business-primary);\r
+  cursor: inherit;\r
+}\r
+.cuckoo-fp-model-main {\r
+  display: flex;\r
+  flex-wrap: wrap;\r
+  align-items: baseline;\r
+  gap: 2px 8px;\r
+  flex: 1 1 auto;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-model-name {\r
+  min-width: 0;\r
+  font-size: 12.5px;\r
+  line-height: 19px;\r
+  font-weight: 500;\r
+  color: var(--dsw-alias-label-primary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-model-id {\r
+  min-width: 0;\r
+  font-size: 11px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-tertiary);\r
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-model-reason {\r
+  flex: 1 1 100%;\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u63A2\u9488\u6863\u4F4D\uFF1A\u4E24\u679A\u5355\u9009\u5361\u7247\u3002 */\r
+.cuckoo-fp-tier {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 6px;\r
+  padding: 10px;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-md, 12px);\r
+  background: var(--dsw-alias-bg-base);\r
+}\r
+.cuckoo-fp-tier-head {\r
+  display: flex;\r
+  flex-wrap: wrap;\r
+  align-items: baseline;\r
+  gap: 2px 8px;\r
+}\r
+.cuckoo-fp-tier-title {\r
+  font-size: 12.5px;\r
+  font-weight: 600;\r
+  color: var(--dsw-alias-label-primary);\r
+}\r
+.cuckoo-fp-tier-desc {\r
+  font-size: 11.5px;\r
+  color: var(--dsw-alias-label-secondary);\r
+}\r
+.cuckoo-fp-tier-options {\r
+  display: grid;\r
+  grid-template-columns: repeat(auto-fit, minmax(min(12em, 100%), 1fr));\r
+  gap: 8px;\r
+}\r
+.cuckoo-fp-tier-option {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  gap: 7px;\r
+  min-width: 0;\r
+  padding: 7px 9px;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-sm, 8px);\r
+  background: var(--dsw-alias-bg-layer-2);\r
+  cursor: pointer;\r
+  transition: border-color 120ms ease, background-color 120ms ease;\r
+}\r
+.cuckoo-fp-tier-option input {\r
+  flex: none;\r
+  margin: 2px 0 0;\r
+  accent-color: var(--dsw-alias-state-business-primary);\r
+}\r
+.cuckoo-fp-tier-option[data-checked="true"] {\r
+  border-color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 60%, transparent);\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 8%, transparent);\r
+}\r
+.cuckoo-fp-tier-option:focus-within {\r
+  outline: 2px solid var(--dsw-alias-state-business-primary);\r
+  outline-offset: 2px;\r
+}\r
+.cuckoo-fp-tier-option-text {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 1px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-tier-option-name {\r
+  font-size: 12.5px;\r
+  font-weight: 600;\r
+  line-height: 18px;\r
+  color: var(--dsw-alias-label-primary);\r
+}\r
+.cuckoo-fp-tier-option-desc {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+}\r
+.cuckoo-fp-tier-probes {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u6210\u672C\u63D0\u793A\u6761 + \u5F00\u59CB\u6309\u94AE\uFF1A\u5438\u5728\u914D\u7F6E\u533A\u5E95\u90E8\uFF0C\u6EDA\u52A8\u65F6\u4E5F\u5148\u770B\u5230\u6210\u672C\u3002 */\r
+.cuckoo-fp-cost {\r
+  position: sticky;\r
+  bottom: 0;\r
+  display: flex;\r
+  align-items: center;\r
+  flex-wrap: wrap;\r
+  gap: 8px 12px;\r
+  margin: 0 -16px -14px;\r
+  padding: 10px 16px;\r
+  border-top: 1px solid var(--dsw-alias-border-l2);\r
+  background: var(--dsw-alias-bg-layer-2);\r
+}\r
+.cuckoo-fp-cost-text {\r
+  flex: 1 1 16em;\r
+  min-width: 0;\r
+  margin: 0;\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-actions {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  flex: none;\r
+  margin-left: auto;\r
+}\r
+\r
+/* \u8FD0\u884C\u8FDB\u5EA6\u3002 */\r
+.cuckoo-fp-progress {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 6px;\r
+  padding: 10px;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-md, 12px);\r
+  background: var(--dsw-alias-bg-base);\r
+}\r
+.cuckoo-fp-progress-head {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: space-between;\r
+  flex-wrap: wrap;\r
+  gap: 6px 10px;\r
+}\r
+.cuckoo-fp-progress-text {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 1px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-progress-main {\r
+  font-size: 12.5px;\r
+  font-weight: 600;\r
+  line-height: 19px;\r
+  color: var(--dsw-alias-label-primary);\r
+  font-variant-numeric: tabular-nums;\r
+}\r
+.cuckoo-fp-progress-current {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-bar {\r
+  height: 6px;\r
+  overflow: hidden;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 20%, transparent);\r
+}\r
+.cuckoo-fp-bar-fill {\r
+  display: block;\r
+  height: 100%;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));\r
+  transition: width 220ms ease;\r
+}\r
+\r
+/* \u6458\u8981\u6761 + \u53EA\u770B\u4E0D\u4E00\u81F4\u7B5B\u9009\u3002 */\r
+.cuckoo-fp-summary {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: space-between;\r
+  flex-wrap: wrap;\r
+  gap: 6px 10px;\r
+}\r
+.cuckoo-fp-summary-text {\r
+  flex: 1 1 18em;\r
+  min-width: 0;\r
+  margin: 0;\r
+  font-size: 12.5px;\r
+  line-height: 19px;\r
+  font-weight: 500;\r
+  color: var(--dsw-alias-label-primary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-filter {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  flex: none;\r
+  gap: 4px;\r
+  padding: 3px 9px;\r
+  margin: 0;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: 999px;\r
+  background: var(--dsw-alias-bg-layer-2);\r
+  color: var(--dsw-alias-label-secondary);\r
+  font: inherit;\r
+  font-size: 11.5px;\r
+  line-height: 18px;\r
+  font-weight: 500;\r
+  white-space: nowrap;\r
+  cursor: pointer;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+}\r
+.cuckoo-fp-filter:hover {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+}\r
+.cuckoo-fp-filter[aria-pressed="true"] {\r
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent);\r
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 12%, transparent);\r
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-filter:disabled {\r
+  opacity: 0.55;\r
+  cursor: default;\r
+}\r
+\r
+/* \u7ED3\u679C\u5217\u8868\uFF1A\u6BCF\u6A21\u578B\u4E00\u884C\u5361\u7247\uFF1B\u56DB\u6001\u989C\u8272\u53EA\u4F5C\u8F85\u52A9\uFF0C\u6807\u7B7E\u6587\u5B57 + \u56FE\u6807\u59CB\u7EC8\u53EF\u89C1\u3002 */\r
+.cuckoo-fp-results {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 8px;\r
+  margin: 0;\r
+  padding: 0;\r
+  list-style: none;\r
+}\r
+.cuckoo-fp-result {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-idle-primary) 60%, var(--dsw-alias-label-primary));\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 5px;\r
+  min-width: 0;\r
+  padding: 10px 12px;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-left: 3px solid var(--cuckoo-fp-signal);\r
+  border-radius: var(--dsw-radius-md, 12px);\r
+  background: var(--dsw-alias-bg-base);\r
+}\r
+.cuckoo-fp-result[data-state="match"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-result[data-state="mismatch"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-result[data-state="unknown"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-result[data-state="pending"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-result-head {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  justify-content: space-between;\r
+  gap: 8px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-result-target {\r
+  display: flex;\r
+  flex-wrap: wrap;\r
+  align-items: baseline;\r
+  gap: 2px 6px;\r
+  min-width: 0;\r
+}\r
+.cuckoo-fp-result-provider {\r
+  min-width: 0;\r
+  font-size: 11.5px;\r
+  line-height: 18px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-result-model {\r
+  min-width: 0;\r
+  font-size: 13px;\r
+  line-height: 19px;\r
+  font-weight: 600;\r
+  color: var(--dsw-alias-label-primary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-badge {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-idle-primary) 60%, var(--dsw-alias-label-primary));\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  flex: none;\r
+  padding: 2px 8px;\r
+  border-radius: 999px;\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  font-weight: 600;\r
+  white-space: nowrap;\r
+  color: var(--cuckoo-fp-signal);\r
+  background: color-mix(in srgb, var(--cuckoo-fp-signal) 12%, transparent);\r
+}\r
+.cuckoo-fp-badge > svg {\r
+  display: block;\r
+  flex: none;\r
+  width: 12px;\r
+  height: 12px;\r
+}\r
+.cuckoo-fp-badge[data-state="match"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-badge[data-state="mismatch"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-badge[data-state="unknown"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-badge[data-state="pending"] {\r
+  --cuckoo-fp-signal: color-mix(in srgb, var(--dsw-alias-state-business-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-headline {\r
+  font-size: 12.5px;\r
+  line-height: 19px;\r
+  font-weight: 500;\r
+  color: var(--dsw-alias-label-primary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-hint {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-candidates {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-result-meta {\r
+  display: flex;\r
+  flex-wrap: wrap;\r
+  gap: 4px 6px;\r
+}\r
+.cuckoo-fp-chip {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  max-width: 100%;\r
+  padding: 1px 7px;\r
+  border-radius: 999px;\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 12%, transparent);\r
+  color: var(--dsw-alias-label-secondary);\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  font-variant-numeric: tabular-nums;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-evidence-toggle {\r
+  align-self: flex-start;\r
+  padding: 2px 4px;\r
+  margin: 0;\r
+  border: 0;\r
+  border-radius: var(--dsw-radius-xs, 4px);\r
+  background: transparent;\r
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary) 82%, var(--dsw-alias-label-primary));\r
+  font: inherit;\r
+  font-size: 11.5px;\r
+  line-height: 18px;\r
+  font-weight: 500;\r
+  cursor: pointer;\r
+  appearance: none;\r
+  -webkit-appearance: none;\r
+}\r
+.cuckoo-fp-evidence-toggle:hover {\r
+  background: var(--dsw-alias-interactive-bg-hover);\r
+  text-decoration: underline;\r
+}\r
+.cuckoo-fp-evidence {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 6px;\r
+  margin-top: 2px;\r
+  padding-top: 8px;\r
+  border-top: 1px dashed var(--dsw-alias-border-l2);\r
+}\r
+.cuckoo-fp-probe {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 3px;\r
+  min-width: 0;\r
+  padding: 7px 9px;\r
+  border: 1px solid var(--dsw-alias-border-l2);\r
+  border-radius: var(--dsw-radius-sm, 8px);\r
+  background: var(--dsw-alias-bg-layer-2);\r
+}\r
+.cuckoo-fp-probe-head {\r
+  display: flex;\r
+  align-items: baseline;\r
+  flex-wrap: wrap;\r
+  gap: 2px 8px;\r
+}\r
+.cuckoo-fp-probe-title {\r
+  min-width: 0;\r
+  font-size: 12px;\r
+  line-height: 18px;\r
+  font-weight: 600;\r
+  color: var(--dsw-alias-label-primary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-probe-status {\r
+  flex: none;\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  font-weight: 500;\r
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-probe-status[data-status="timeout"] {\r
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label) 62%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-probe-status[data-status="error"] {\r
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));\r
+}\r
+.cuckoo-fp-probe-ms {\r
+  flex: none;\r
+  font-size: 11px;\r
+  line-height: 16px;\r
+  color: var(--dsw-alias-label-tertiary);\r
+  font-variant-numeric: tabular-nums;\r
+}\r
+.cuckoo-fp-probe-rule {\r
+  display: flex;\r
+  flex-wrap: wrap;\r
+  align-items: baseline;\r
+  gap: 2px 8px;\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+}\r
+.cuckoo-fp-probe-rule-name {\r
+  min-width: 0;\r
+  font-weight: 500;\r
+  color: var(--dsw-alias-label-primary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-probe-rule-meta {\r
+  flex: none;\r
+  color: var(--dsw-alias-label-secondary);\r
+  font-variant-numeric: tabular-nums;\r
+}\r
+.cuckoo-fp-probe-excerpt,\r
+.cuckoo-fp-probe-rule-none {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-probe-text {\r
+  padding: 5px 7px;\r
+  border-radius: var(--dsw-radius-xs, 4px);\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 10%, transparent);\r
+  color: var(--dsw-alias-label-primary);\r
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  white-space: pre-wrap;\r
+  overflow-wrap: anywhere;\r
+}\r
+.cuckoo-fp-probe-error {\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 78%, var(--dsw-alias-label-primary));\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u5E95\u90E8\u52A8\u4F5C\u6761 + \u590D\u5236\u53CD\u9988\u3002 */\r
+.cuckoo-fp-footer-actions {\r
+  display: flex;\r
+  align-items: center;\r
+  flex-wrap: wrap;\r
+  gap: 8px;\r
+  padding-top: 2px;\r
+}\r
+.cuckoo-fp-feedback {\r
+  flex: 1 1 auto;\r
+  min-width: 0;\r
+  font-size: 11.5px;\r
+  line-height: 17px;\r
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 62%, var(--dsw-alias-label-primary));\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u5E38\u9A7B\u514D\u8D23\u58F0\u660E\uFF08\u9762\u677F\u5E95\u90E8\uFF09\u3002 */\r
+.cuckoo-fp-foot {\r
+  flex: none;\r
+  padding: 9px 16px 11px;\r
+  border-top: 1px solid var(--dsw-alias-border-l2);\r
+  background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 7%, var(--dsw-alias-bg-layer-2));\r
+}\r
+.cuckoo-fp-disclaimer {\r
+  margin: 0;\r
+  font-size: 11px;\r
+  line-height: 17px;\r
+  color: var(--dsw-alias-label-secondary);\r
+  overflow-wrap: anywhere;\r
+}\r
+\r
+/* \u7A84\u5C4F\uFF1A\u9762\u677F\u5360\u6EE1\u5BBD\u5EA6\u3001\u5934\u90E8/\u5E95\u90E8\u7D27\u51D1\u3001\u52A8\u4F5C\u6309\u94AE\u53EF\u6362\u884C\u3002 */\r
+@media (max-width: 520px) {\r
+  .cuckoo-fp-overlay {\r
+    padding: 6px;\r
+    align-items: flex-end;\r
+  }\r
+  .cuckoo-fp-dialog {\r
+    width: calc(100vw - 12px);\r
+    max-height: calc(100vh - 12px);\r
+    border-radius: var(--dsw-radius-lg, 16px);\r
+  }\r
+  .cuckoo-fp-head {\r
+    padding: 12px 12px 10px;\r
+  }\r
+  .cuckoo-fp-body {\r
+    padding: 10px 12px 12px;\r
+  }\r
+  .cuckoo-fp-cost {\r
+    margin: 0 -12px -12px;\r
+    padding: 8px 12px;\r
+  }\r
+  .cuckoo-fp-foot {\r
+    padding: 8px 12px 10px;\r
+  }\r
+  .cuckoo-fp-actions {\r
+    width: 100%;\r
+  }\r
+  .cuckoo-fp-actions .cuckoo-fp-btn {\r
+    flex: 1 1 auto;\r
+  }\r
+}\r
+\r
+@media (prefers-reduced-motion: reduce) {\r
+  .cuckoo-fp-trigger,\r
+  .cuckoo-fp-close,\r
+  .cuckoo-fp-btn,\r
+  .cuckoo-fp-model,\r
+  .cuckoo-fp-tier-option,\r
+  .cuckoo-fp-bar-fill {\r
+    transition-duration: 1ms;\r
+  }\r
+  .cuckoo-fp-trigger:active,\r
+  .cuckoo-fp-btn:active {\r
+    transform: none;\r
+  }\r
+}\r
+\r
 /* \u89C1 270102-50n7a5\uFF1A\u670D\u52A1\u5546\u8BE6\u60C5\u300C\u8D26\u53F7\u300D\u9875\u7B7E\u9876\u90E8\u7684\u300C\u6240\u6709\u8D26\u53F7\u603B\u79EF\u5206\u300D\u6C47\u603B\u5361\u7247\u3002\r
    \u7A84\u5BB9\u5668\u91CC\u6807\u9898\u3001\u6570\u5B57\u4E0E\u8BF4\u660E\u5141\u8BB8\u6298\u884C\uFF1B\u53EA\u7528\u4E3B\u9898 token\uFF0C\u4E0D\u5199\u6B7B hex/px\u3002 */\r
 .cuckoo-root .cuckoo-detail-credits-total {\r
@@ -72619,10 +73666,10 @@ function playLayoutSwap(swap, how) {
     how.onEnd?.();
   };
   const {
-    copyText,
+    copyText: copyText2,
     rideWith
   } = how;
-  const fadedText = copyText != null && motion.kind === "glide" ? wrapText(copy) : [];
+  const fadedText = copyText2 != null && motion.kind === "glide" ? wrapText(copy) : [];
   const parts = [];
   if (motion.kind === "glide") {
     const moves = rideWith != null && rideWith.isCopyMoved !== false;
@@ -72634,7 +73681,7 @@ function playLayoutSwap(swap, how) {
     })]);
     for (const span of fadedText) {
       parts.push([span, (p) => ({
-        opacity: copyText?.(p) ?? 1
+        opacity: copyText2?.(p) ?? 1
       })]);
     }
     for (const {
@@ -73170,7 +74217,7 @@ function resizeHandleBeside(panel, area) {
 function createRegionPaneSlot() {
   let current2 = null;
   let isDragging = false;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   return {
     setPointerDragging(next) {
       isDragging = next;
@@ -73181,15 +74228,15 @@ function createRegionPaneSlot() {
         return;
       }
       current2 = pane;
-      for (const listener of [...listeners3]) {
+      for (const listener of [...listeners4]) {
         listener(pane);
       }
     },
     follow(listener) {
-      listeners3.add(listener);
+      listeners4.add(listener);
       listener(current2);
       return () => {
-        listeners3.delete(listener);
+        listeners4.delete(listener);
       };
     }
   };
@@ -73209,21 +74256,21 @@ function createResizablePaneLink() {
   let attached = null;
   let isAttachedBeside = false;
   let listener = null;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   const setCollapsed = (next) => {
     if (next === isCollapsed) {
       return;
     }
     isCollapsed = next;
-    for (const notify3 of [...listeners3]) {
+    for (const notify3 of [...listeners4]) {
       notify3();
     }
   };
   return {
     subscribe(notify3) {
-      listeners3.add(notify3);
+      listeners4.add(notify3);
       return () => {
-        listeners3.delete(notify3);
+        listeners4.delete(notify3);
       };
     },
     isCollapsed: () => isCollapsed,
@@ -73529,7 +74576,7 @@ function createResizableAs(source, handle, options = {}) {
   let opts = options;
   let isDestroyed = false;
   let isSuspended = false;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   const isReversed = () => opts.isReversed ?? false;
   const isDisabled2 = () => opts.isDisabled ?? false;
   const warn = createDevWarnings();
@@ -73571,7 +74618,7 @@ function createResizableAs(source, handle, options = {}) {
   let mustWrite = false;
   let hasBeenResized = false;
   let stateAtGestureStart = null;
-  let snapshot = null;
+  let snapshot2 = null;
   const snapshotListeners = /* @__PURE__ */ new Set();
   let pane = null;
   let regionSlot = null;
@@ -73727,15 +74774,15 @@ function createResizableAs(source, handle, options = {}) {
       maxPx: derived.max,
       effectiveMaxPx: derived.effectiveMax
     };
-    const isSnapshotChanged = snapshot == null || Object.keys(next).some((key) => snapshot?.[key] !== next[key]);
+    const isSnapshotChanged = snapshot2 == null || Object.keys(next).some((key) => snapshot2?.[key] !== next[key]);
     if (isSnapshotChanged) {
-      snapshot = next;
+      snapshot2 = next;
     }
     if (notified == null || notified.size !== reported.size || notified.isCollapsed !== reported.isCollapsed) {
       const isFirst = notified == null;
       notified = reported;
       if (!isFirst) {
-        for (const listener of [...listeners3]) {
+        for (const listener of [...listeners4]) {
           listener();
         }
       }
@@ -74344,9 +75391,9 @@ function createResizableAs(source, handle, options = {}) {
       commit();
     },
     subscribe(listener) {
-      listeners3.add(listener);
+      listeners4.add(listener);
       return () => {
-        listeners3.delete(listener);
+        listeners4.delete(listener);
       };
     },
     destroy() {
@@ -74367,12 +75414,12 @@ function createResizableAs(source, handle, options = {}) {
       if (!isSuspended) {
         letGoOfPage();
       }
-      listeners3.clear();
+      listeners4.clear();
       snapshotListeners.clear();
     }
   };
   internals.set(controller, {
-    snapshot: () => snapshot,
+    snapshot: () => snapshot2,
     subscribeSnapshot(listener) {
       snapshotListeners.add(listener);
       return () => {
@@ -74438,7 +75485,7 @@ function useSingleResizable(config) {
     getResizable,
     size,
     isCollapsed,
-    snapshot,
+    snapshot: snapshot2,
     collapse,
     expand: expand2,
     resize: resize2
@@ -74469,8 +75516,8 @@ function useSingleResizable(config) {
     _onResizeMove: onResizeMove,
     _onResizeEnd: onResizeEnd,
     _onResizeCancel: onResizeCancel,
-    _minSizePx: snapshot.minPx,
-    _maxSizePx: snapshot.maxPx,
+    _minSizePx: snapshot2.minPx,
+    _maxSizePx: snapshot2.maxPx,
     _snaps: config.snaps ?? EMPTY_SNAPS,
     _collapsedSize: config.collapsedSize ?? DEFAULT_COLLAPSED_SIZE,
     _collapsible: config.collapsible ?? false,
@@ -74483,8 +75530,8 @@ function useSingleResizable(config) {
   });
   registerReleaseEnd(props2, onResizeRelease);
   registerPropsRegion(props2, regionSlot);
-  if (snapshot.effectiveMaxPx != null) {
-    registerEffectiveMaxPx(props2, snapshot.effectiveMaxPx);
+  if (snapshot2.effectiveMaxPx != null) {
+    registerEffectiveMaxPx(props2, snapshot2.effectiveMaxPx);
   }
   return {
     size,
@@ -74530,17 +75577,17 @@ function sameSnapshot(a, b) {
 function createSlot(initial) {
   let current2 = null;
   let last = initial;
-  const listeners3 = /* @__PURE__ */ new Set();
+  const listeners4 = /* @__PURE__ */ new Set();
   let stopFactory = null;
   const notify3 = () => {
-    for (const listener of [...listeners3]) {
+    for (const listener of [...listeners4]) {
       listener();
     }
   };
   const follow = () => {
     stopFactory?.();
     stopFactory = null;
-    if (current2 != null && listeners3.size > 0) {
+    if (current2 != null && listeners4.size > 0) {
       const {
         resizable
       } = current2;
@@ -74556,13 +75603,13 @@ function createSlot(initial) {
       notify3();
     },
     subscribe(listener) {
-      listeners3.add(listener);
-      if (listeners3.size === 1) {
+      listeners4.add(listener);
+      if (listeners4.size === 1) {
         follow();
       }
       return () => {
-        listeners3.delete(listener);
-        if (listeners3.size === 0) {
+        listeners4.delete(listener);
+        if (listeners4.size === 0) {
           stopFactory?.();
           stopFactory = null;
         }
@@ -74641,16 +75688,16 @@ function useResizableController(options, regionSlot) {
       readResizableInternals(entry.resizable)?.syncContainer();
     }
   });
-  const snapshot = (0, import_react18.useSyncExternalStore)(slot.subscribe, slot.read, () => serverInitial);
+  const snapshot2 = (0, import_react18.useSyncExternalStore)(slot.subscribe, slot.read, () => serverInitial);
   const [, rerender] = (0, import_react18.useReducer)((count2) => count2 + 1, 0);
   useIsomorphicLayoutEffect(() => {
-    if (slot.read() !== snapshot) {
+    if (slot.read() !== snapshot2) {
       rerender();
     }
   });
   const isControlled = options.isCollapsed !== void 0;
-  const isCollapsed = isControlled ? (options.collapsible ?? false) && Boolean(options.isCollapsed) : snapshot.isCollapsed;
-  const size = isControlled ? isCollapsed ? 0 : snapshot.expandedSize : snapshot.size;
+  const isCollapsed = isControlled ? (options.collapsible ?? false) && Boolean(options.isCollapsed) : snapshot2.isCollapsed;
+  const size = isControlled ? isCollapsed ? 0 : snapshot2.expandedSize : snapshot2.size;
   const getResizable = (0, import_react18.useCallback)(() => slot.get()?.resizable ?? null, [slot]);
   const ensureResizable = (0, import_react18.useCallback)(() => {
     const entry = slot.get();
@@ -74676,7 +75723,7 @@ function useResizableController(options, regionSlot) {
     ensureResizable().resize(next);
   }, [ensureResizable]);
   return {
-    snapshot,
+    snapshot: snapshot2,
     getResizable,
     size,
     isCollapsed,
@@ -75299,14 +76346,14 @@ var clamp3 = (value) => Math.min(1, Math.max(0, value));
 function textElements(rail) {
   return Array.from(rail.querySelectorAll("*")).filter((element) => Array.from(element.childNodes).some((node) => node.nodeType === 3 && node.textContent?.trim()));
 }
-function playRail(snapshot, current2, handle, column = null) {
+function playRail(snapshot2, current2, handle, column = null) {
   const {
     shown: from
-  } = snapshot;
+  } = snapshot2;
   let isCollapse = false;
   const labelsAt = (p) => isCollapse ? from.labels * (1 - clamp3(p / 0.4)) : from.labels + (1 - from.labels) * clamp3((p - 0.4) / 0.6);
   const collapsedAt = (p) => isCollapse ? from.collapsed + (1 - from.collapsed) * clamp3((p - 0.7) / 0.3) : from.collapsed * (1 - clamp3(p / 0.6));
-  const motion = playLayoutEdge(snapshot.hold, current2, handle, {
+  const motion = playLayoutEdge(snapshot2.hold, current2, handle, {
     edge: "inline-end",
     rideWith: column,
     parts: (isConceal, rail) => {
@@ -76236,11 +77283,11 @@ function channelFor(key) {
   }
   return channel2;
 }
-function publishSideNavHandle(key, snapshot) {
+function publishSideNavHandle(key, snapshot2) {
   const channel2 = channelFor(key);
-  channel2.snapshot = snapshot;
+  channel2.snapshot = snapshot2;
   for (const listener of channel2.listeners) {
-    listener(snapshot);
+    listener(snapshot2);
   }
 }
 function subscribeSideNavHandle(key, listener) {
@@ -76365,14 +77412,14 @@ function SideNavCollapseButton({
 }
 SideNavCollapseButton.displayName = "SideNavCollapseButton";
 function useSideNavHandleSnapshot(handleRef) {
-  const [snapshot, setSnapshot] = (0, import_react74.useState)(null);
+  const [snapshot2, setSnapshot] = (0, import_react74.useState)(null);
   (0, import_react74.useLayoutEffect)(() => {
     if (handleRef == null) {
       return void 0;
     }
     return subscribeSideNavHandle(handleRef, setSnapshot);
   }, [handleRef]);
-  return snapshot;
+  return snapshot2;
 }
 function useSideNavCollapseState(collapsible, handleRef, handleSnapshot) {
   const contextCollapseState = useSideNavCollapse();
@@ -77052,23 +78099,23 @@ function SideNav({
       return;
     }
     railSnapshotRef.current = snapshotRail(shell?.rail() ?? ownRail(), shell?.animatedLayout ?? ownLayout, shown, wasCollapsed);
-    const snapshot = railSnapshotRef.current;
-    if (snapshot != null && snapshot.swap == null && !wasCollapsed) {
+    const snapshot2 = railSnapshotRef.current;
+    if (snapshot2 != null && snapshot2.swap == null && !wasCollapsed) {
       shell?.landContent();
       return;
     }
     shell?.beforeRailChange();
   }, [shell, ownLayout, ownRail]);
   (0, import_react76.useLayoutEffect)(() => {
-    const snapshot = railSnapshotRef.current;
+    const snapshot2 = railSnapshotRef.current;
     railSnapshotRef.current = null;
-    if (snapshot == null) {
+    if (snapshot2 == null) {
       return;
     }
     const endContent = shell?.afterRailChange() ?? (() => {
     });
     motionRef.current = {
-      rail: playRail(snapshot, shell?.rail() ?? ownRail(), shell?.animatedLayout ?? ownLayout, shell?.column() ?? null),
+      rail: playRail(snapshot2, shell?.rail() ?? ownRail(), shell?.animatedLayout ?? ownLayout, shell?.column() ?? null),
       endContent
     };
   }, [collapsed, shell, ownLayout, ownRail]);
@@ -82598,7 +83645,7 @@ function List({
     }), xstyle), className, style),
     children
   });
-  const snapshot = animatedLayout != null ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LayoutChangeSnapshot, {
+  const snapshot2 = animatedLayout != null ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LayoutChangeSnapshot, {
     value: children,
     onBeforeChange: measureUnlessReordering
   }) : null;
@@ -82611,12 +83658,12 @@ function List({
   if (header == null) {
     return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(ListContext, {
       value: contextValue,
-      children: [snapshot, listElement, reorderHost]
+      children: [snapshot2, listElement, reorderHost]
     });
   }
   return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(ListContext, {
     value: contextValue,
-    children: [snapshot, /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", {
+    children: [snapshot2, /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", {
       ...edge === "bleed" ? {
         "data-container-corner": ""
       } : null,
@@ -94496,7 +95543,7 @@ function createPressTracker(options) {
     const margin = tracker.trackingExpansion;
     return touch.x >= bounds.left - margin && touch.x <= bounds.right + margin && touch.y >= bounds.top - margin && touch.y <= bounds.bottom + margin;
   };
-  const emit2 = (event, touch) => {
+  const emit3 = (event, touch) => {
     options.onControlEvent?.(event, touch);
   };
   const setHighlighted = (value) => {
@@ -94534,7 +95581,7 @@ function createPressTracker(options) {
     }
     isKept = false;
     clearHighlightTimer();
-    emit2("touchCancel", touch);
+    emit3("touchCancel", touch);
     setHighlighted(false);
     finish2();
   };
@@ -94566,7 +95613,7 @@ function createPressTracker(options) {
       state4.isTracking = true;
       state4.isTouchInside = true;
       isPendingDead = false;
-      emit2("touchDown", touch);
+      emit3("touchDown", touch);
       const delay2 = options.highlightDelay ?? "inScrollers";
       const delays = touch.pointerType === "touch" && (delay2 === "always" || delay2 === "inScrollers" && touch.scroll?.isInsideScroller === true);
       if (delays) {
@@ -94598,12 +95645,12 @@ function createPressTracker(options) {
       const inside = contains(touch);
       if (inside !== state4.isTouchInside) {
         state4.isTouchInside = inside;
-        emit2(inside ? "touchDragEnter" : "touchDragExit", touch);
+        emit3(inside ? "touchDragEnter" : "touchDragExit", touch);
         if (highlightTimer == null && !isPendingDead) {
           setHighlighted(inside);
         }
       }
-      emit2(inside ? "touchDragInside" : "touchDragOutside", touch);
+      emit3(inside ? "touchDragInside" : "touchDragOutside", touch);
     },
     touchEnded(touch) {
       if (touch.id !== touchId) {
@@ -94613,7 +95660,7 @@ function createPressTracker(options) {
       const inside = contains(touch);
       const wasPending = highlightTimer != null;
       clearHighlightTimer();
-      emit2(inside ? "touchUpInside" : "touchUpOutside", touch);
+      emit3(inside ? "touchUpInside" : "touchUpOutside", touch);
       const flash = options.quickTapFlash ?? PRESS.quickTapFlash.value;
       if (wasPending && inside) {
         setHighlighted(true);
@@ -105222,7 +106269,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     }
     usageAnchorRef.current = null;
   }, [hideUsage, usageExceptions]);
-  const stopPolling = (0, import_react169.useCallback)(() => {
+  const stopPolling2 = (0, import_react169.useCallback)(() => {
     if (pollRef.current) {
       clearTimeout(pollRef.current);
       pollRef.current = null;
@@ -105256,9 +106303,9 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     void loadMarket();
     return () => {
       loginRun.current++;
-      stopPolling();
+      stopPolling2();
     };
-  }, [refreshStatus, loadMarket, stopPolling]);
+  }, [refreshStatus, loadMarket, stopPolling2]);
   (0, import_react169.useEffect)(() => {
     if (sub === "auto" && Array.isArray(status?.installed)) {
       onNavigate(status.installed.length ? "installed" : "connect");
@@ -105992,7 +107039,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   };
   const finishLogin = async (state4, account) => {
     if (state4.run !== loginRun.current) return;
-    stopPolling();
+    stopPolling2();
     setLogin({ ...state4, stage: "refreshing", account, retry: "" });
     const st = await refreshStatus();
     if (state4.run !== loginRun.current) return;
@@ -106008,7 +107055,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
     if (state4.run === loginRun.current) setLogin({ ...state4, stage: "error", error: message(error2), retry });
   };
   const pollLogin = (state4) => {
-    stopPolling();
+    stopPolling2();
     const deadline = Date.now() + 6e5;
     const check = async () => {
       if (state4.run !== loginRun.current) return;
@@ -106133,7 +107180,7 @@ function MagpieView({ sub, onNavigate, onInstalledCount }) {
   };
   const closeLogin = () => {
     loginRun.current++;
-    stopPolling();
+    stopPolling2();
     if (login?.session && login.stage !== "refreshing") void post("/cuckoo/magpie/login/cancel", { session: login.session }).catch(() => {
     });
     setLogin(null);
@@ -109452,6 +110499,1576 @@ function MagpieSessionAccounts(props2) {
   }, children);
 }
 
+// src/client/ModelFingerprintButton.tsx
+var HostReact4 = __toESM(require("react"), 1);
+
+// src/client/ModelFingerprintPanel.tsx
+var HostReact3 = __toESM(require("react"), 1);
+var import_react_dom192 = __toESM(require_react_dom19(), 1);
+
+// src/client/modelFingerprint.ts
+var DEFAULT_SELECTION_LIMIT = 12;
+var FAST_PROBE_LIMIT = 3;
+var POLL_MS3 = 900;
+var MAX_CANDIDATES = 3;
+var SOURCE_LABELS = {
+  capy: "capy",
+  cuko: "Cuko \u7F51\u5173",
+  magpie: "Magpie",
+  external: "\u5916\u90E8"
+};
+var PLUGIN_SOURCES = ["capy", "cuko", "magpie"];
+var TOOLTIP_TEXT = "\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5\uFF1A\u770B\u770B\u4F60\u914D\u7F6E\u7684\u6A21\u578B\u5230\u5E95\u662F\u4EC0\u4E48\uFF08\u4F1A\u6D88\u8017\u5C11\u91CF\u989D\u5EA6\uFF09";
+var PANEL_SUBTITLE = "\u57FA\u4E8E\u6A21\u578B\u7684\u81EA\u6211\u63CF\u8FF0\u4E0E\u7B54\u9898\u4E60\u60EF\uFF0C\u5224\u65AD\u5B83\u66F4\u50CF\u54EA\u5BB6\u6A21\u578B\u3002\u7ED3\u679C\u4EC5\u4F9B\u53C2\u8003\uFF0C\u4E0D\u80FD\u5F53\u4F5C\u9274\u5B9A\u8BC1\u4E66\u3002";
+var DISCLAIMER = "\u6307\u7EB9\u6D4B\u8BD5\u57FA\u4E8E\u6A21\u578B\u81EA\u8FF0\u4E0E\u884C\u4E3A\u7279\u5F81\uFF1A\u6A21\u578B\u53EF\u80FD\u81EA\u79F0\u9519\u8BEF\u540D\u79F0\uFF0C\u4EE3\u7406\u53EF\u80FD\u5957\u58F3\u6216\u4E34\u65F6\u5207\u6362\u540E\u7AEF\uFF0C\u7CFB\u7EDF\u63D0\u793A\u8BCD\u3001\u91C7\u6837\u968F\u673A\u6027\u4E0E\u7248\u672C\u66F4\u65B0\u90FD\u4F1A\u5F71\u54CD\u7ED3\u679C\u3002\u7ED3\u8BBA\u4EC5\u4F9B\u53C2\u8003\uFF0C\u4E0D\u6784\u6210\u5BF9\u4EFB\u4F55\u670D\u52A1\u5546\u7684\u6307\u63A7\uFF1B\u8BF7\u7ED3\u5408\u590D\u6D4B\u4E0E\u539F\u59CB\u8BC1\u636E\u5224\u65AD\u3002";
+var UNKNOWN_TEXT = "\u8BC1\u636E\u4E0D\u8DB3\uFF0C\u65E0\u6CD5\u5224\u65AD\u3002\u53EF\u80FD\u662F\u6A21\u578B\u81EA\u79F0\u4E0D\u7A33\u5B9A\u3001\u88AB\u622A\u65AD\u6216\u54CD\u5E94\u5F02\u5E38\uFF0C\u5EFA\u8BAE\u590D\u6D4B\u3002";
+var MISMATCH_HINT = "\u53EF\u80FD\u539F\u56E0\uFF1A\u4EE3\u7406\u5957\u58F3\u3001\u5B98\u65B9\u98CE\u63A7\u8DEF\u7531\u3001\u7248\u672C\u66F4\u65B0\u6216\u4EBA\u8BBE\u63D0\u793A\u3002\u5EFA\u8BAE\u590D\u6D4B\u3001\u6362\u65F6\u6BB5\u518D\u6D4B\uFF0C\u6216\u5C55\u5F00\u8BC1\u636E\u67E5\u770B\u539F\u6587\u3002";
+var FAILED_FALLBACK_REASON = "\u672A\u77E5\u539F\u56E0";
+var SKIPPED_TEXT = "\u5DF2\u53D6\u6D88\uFF0C\u672A\u5B8C\u6210\u6D4B\u8BD5";
+var STATE_LABELS = {
+  match: "\u4E00\u81F4",
+  mismatch: "\u4E0D\u4E00\u81F4",
+  unknown: "\u65E0\u6CD5\u5224\u5B9A",
+  failed: "\u6D4B\u8BD5\u5931\u8D25",
+  pending: "\u7B49\u5F85\u6D4B\u8BD5"
+};
+function isPluginSource(source) {
+  return PLUGIN_SOURCES.indexOf(String(source || "")) >= 0;
+}
+function sourceLabel2(source) {
+  const key = String(source || "");
+  return SOURCE_LABELS[key] || SOURCE_LABELS.external;
+}
+function targetKey(provider, model) {
+  return String(provider == null ? "" : provider) + "" + String(model == null ? "" : model);
+}
+function targetLabel(entry) {
+  const e = entry || {};
+  const provider = String(e.providerName || e.provider || "").trim();
+  const model = String(e.modelName || e.model || "").trim();
+  if (provider && model) return provider + " / " + model;
+  return provider || model || "\u672A\u77E5\u6A21\u578B";
+}
+function configNameOf(result) {
+  const r = result || {};
+  return String(r.modelName || r.model || "\u672A\u77E5\u6A21\u578B");
+}
+function providerNameOf(result) {
+  const r = result || {};
+  return String(r.providerName || r.provider || "");
+}
+function normalizeProviders(providers) {
+  const list2 = Array.isArray(providers) ? providers : [];
+  const out = [];
+  const seenGroups = /* @__PURE__ */ new Set();
+  for (const raw of list2) {
+    if (!raw || typeof raw !== "object") continue;
+    const id = String(raw.id == null ? "" : raw.id);
+    if (!id || seenGroups.has(id)) continue;
+    seenGroups.add(id);
+    const source = isPluginSource(raw.source) ? String(raw.source) : "external";
+    const modelsRaw = Array.isArray(raw.models) ? raw.models : [];
+    const models = [];
+    const seenModels = /* @__PURE__ */ new Set();
+    for (const m of modelsRaw) {
+      if (!m || typeof m !== "object") continue;
+      const modelId = String(m.id == null ? "" : m.id);
+      if (!modelId || seenModels.has(modelId)) continue;
+      seenModels.add(modelId);
+      const testable = m.testable === true;
+      models.push({
+        provider: id,
+        providerName: String(raw.name || id),
+        source,
+        sourceLabel: sourceLabel2(source),
+        external: source === "external",
+        model: modelId,
+        modelName: String(m.name || modelId),
+        testable,
+        reason: testable ? "" : String(m.reason || "\u5F53\u524D\u4E0D\u53EF\u6D4B"),
+        key: targetKey(id, modelId)
+      });
+    }
+    out.push({
+      id,
+      name: String(raw.name || id),
+      source,
+      sourceLabel: sourceLabel2(source),
+      external: source === "external",
+      models
+    });
+  }
+  return out;
+}
+function groupCatalog(providers) {
+  const normalized = normalizeProviders(providers);
+  const pluginGroups = normalized.filter((g) => !g.external);
+  const externalGroups = normalized.filter((g) => g.external);
+  const groups = pluginGroups.concat(externalGroups);
+  let totalModels = 0;
+  let testableCount = 0;
+  let pluginTestableCount = 0;
+  let externalTestableCount = 0;
+  for (const g of groups) {
+    for (const m of g.models) {
+      totalModels += 1;
+      if (m.testable) {
+        testableCount += 1;
+        if (g.external) externalTestableCount += 1;
+        else pluginTestableCount += 1;
+      }
+    }
+  }
+  return { pluginGroups, externalGroups, groups, totalModels, testableCount, pluginTestableCount, externalTestableCount };
+}
+function normalizeCatalog(raw) {
+  const r = raw && typeof raw === "object" ? raw : {};
+  const probesRaw = Array.isArray(r.probes) ? r.probes : [];
+  const probes = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const p of probesRaw) {
+    if (!p || typeof p !== "object") continue;
+    const id = String(p.id == null ? "" : p.id);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    probes.push({ id, title: String(p.title || id), chars: Number(p.chars) || 0, isDefault: p.default === true });
+  }
+  const lib = r.library && typeof r.library === "object" ? r.library : {};
+  return {
+    ok: r.ok === true,
+    error: r.error ? String(r.error) : "",
+    providers: normalizeProviders(r.providers),
+    probes,
+    library: { version: String(lib.version || "\u672A\u77E5"), models: Number(lib.models) || 0 }
+  };
+}
+function defaultSelection(providers, limit = DEFAULT_SELECTION_LIMIT) {
+  const cap = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.floor(Number(limit)) : DEFAULT_SELECTION_LIMIT;
+  const grouped = groupCatalog(providers);
+  const pluginTestable = [];
+  const externalTestable = [];
+  for (const g of grouped.groups) {
+    for (const m of g.models) {
+      if (!m.testable) continue;
+      if (g.external) externalTestable.push(m);
+      else pluginTestable.push(m);
+    }
+  }
+  let pool = pluginTestable;
+  let usedFallback = false;
+  if (pool.length === 0 && externalTestable.length > 0) {
+    pool = externalTestable;
+    usedFallback = true;
+  }
+  const keys = pool.slice(0, cap).map((m) => m.key);
+  return {
+    keys,
+    limited: pool.length > cap,
+    usedFallback,
+    limit: cap,
+    pluginTestable: pluginTestable.length,
+    externalTestable: externalTestable.length,
+    totalTestable: pluginTestable.length + externalTestable.length
+  };
+}
+function selectedTargets(providers, keys) {
+  const keySet = keys instanceof Set ? keys : new Set(Array.isArray(keys) ? keys : []);
+  const grouped = groupCatalog(providers);
+  const out = [];
+  for (const g of grouped.groups) {
+    for (const m of g.models) {
+      if (keySet.has(m.key)) out.push(m);
+    }
+  }
+  return out;
+}
+function estimatedRequests(selected, probes) {
+  const modelCount = typeof selected === "number" ? selected : Array.isArray(selected) ? selected.length : Number(selected && selected.length) || 0;
+  const probeCount = typeof probes === "number" ? probes : Array.isArray(probes) ? probes.length : 0;
+  return Math.max(0, Math.floor(modelCount)) * Math.max(0, Math.floor(probeCount));
+}
+function probeIdsForMode(probes, mode) {
+  const list2 = Array.isArray(probes) ? probes : [];
+  const ids = list2.map((p) => String(p && p.id != null ? p.id : "")).filter(Boolean);
+  if (String(mode || "") === "full") return ids;
+  const defaults = list2.filter((p) => p && p.isDefault === true).map((p) => String(p.id));
+  const picked = defaults.length > 0 ? defaults : ids;
+  return picked.slice(0, FAST_PROBE_LIMIT);
+}
+function probeCountForMode(probes, mode) {
+  const ids = probeIdsForMode(probes, mode);
+  if (ids.length > 0) return ids.length;
+  return String(mode || "") === "full" ? 5 : FAST_PROBE_LIMIT;
+}
+function probeTitleOf(probes, id) {
+  const list2 = Array.isArray(probes) ? probes : [];
+  const hit = list2.find((p) => p && String(p.id) === String(id));
+  return hit ? String(hit.title || hit.id) : String(id == null ? "" : id);
+}
+function describeProbeIds(probes, ids) {
+  const list2 = Array.isArray(ids) ? ids : [];
+  return list2.map((id) => probeTitleOf(probes, id)).filter(Boolean).join("\u3001");
+}
+function costSummaryText(modelCount, requestCount) {
+  const n = Math.max(0, Math.floor(Number(modelCount) || 0));
+  const m = Math.max(0, Math.floor(Number(requestCount) || 0));
+  return "\u5C06\u6D4B\u8BD5 " + n + " \u4E2A\u6A21\u578B\uFF0C\u53D1\u9001\u7EA6 " + m + " \u4E2A\u5C0F\u8BF7\u6C42\uFF1B\u6BCF\u4E2A\u6A21\u578B\u53EA\u56DE\u7B54\u51E0\u5341\u4E2A\u5B57\uFF0C\u6D88\u8017\u5F88\u5C11\u989D\u5EA6\u3002\u4E0D\u4F1A\u53D1\u9001\u4F60\u7684\u5BF9\u8BDD\u6216\u6587\u4EF6\u3002\u5916\u90E8 provider \u6309\u5176\u8BA1\u8D39\u89C4\u5219\u6D88\u8017\u989D\u5EA6\u3002";
+}
+function selectionLimitNote(limit = DEFAULT_SELECTION_LIMIT) {
+  return "\u5DF2\u9009\u524D " + limit + " \u4E2A\uFF0C\u53EF\u624B\u52A8\u8C03\u6574";
+}
+function filterGroups(groups, query) {
+  const list2 = Array.isArray(groups) ? groups : [];
+  const q = String(query == null ? "" : query).trim().toLowerCase();
+  if (!q) return list2;
+  const out = [];
+  for (const g of list2) {
+    const providerHit = String(g.name || "").toLowerCase().includes(q) || String(g.id || "").toLowerCase().includes(q);
+    const models = (Array.isArray(g.models) ? g.models : []).filter((m) => providerHit || String(m.modelName || "").toLowerCase().includes(q) || String(m.model || "").toLowerCase().includes(q));
+    if (models.length > 0) out.push({ ...g, models });
+  }
+  return out;
+}
+function groupSelectionState(group, keys) {
+  const keySet = keys instanceof Set ? keys : new Set(Array.isArray(keys) ? keys : []);
+  const models = Array.isArray(group && group.models) ? group.models : [];
+  const testable = models.filter((m) => m.testable);
+  const selected = testable.filter((m) => keySet.has(m.key));
+  return {
+    testableKeys: testable.map((m) => m.key),
+    total: testable.length,
+    selected: selected.length,
+    allSelected: testable.length > 0 && selected.length === testable.length,
+    someSelected: selected.length > 0 && selected.length < testable.length
+  };
+}
+function extractErrorMessage(data, fallback = "\u64CD\u4F5C\u5931\u8D25") {
+  let text2 = "";
+  if (data && typeof data === "object") {
+    if (typeof data.error === "string" && data.error.trim()) text2 = data.error.trim();
+    else if (typeof data.message === "string" && data.message.trim()) text2 = data.message.trim();
+  } else if (typeof data === "string" && data.trim()) {
+    text2 = data.trim();
+  }
+  if (!text2) text2 = String(fallback || "\u64CD\u4F5C\u5931\u8D25");
+  return text2.length > 240 ? text2.slice(0, 240) + "\u2026" : text2;
+}
+function confidenceBandLabel(band) {
+  const b = String(band || "");
+  if (b === "high") return "\u9AD8";
+  if (b === "medium") return "\u4E2D";
+  if (b === "low") return "\u4F4E";
+  return "\u672A\u77E5";
+}
+function confidenceWord(band) {
+  const b = String(band || "");
+  if (b === "high") return "\u9AD8\u7F6E\u4FE1\u5EA6";
+  if (b === "medium") return "\u4E2D\u7B49\u7F6E\u4FE1\u5EA6";
+  if (b === "low") return "\u4F4E\u7F6E\u4FE1\u5EA6";
+  return "\u7F6E\u4FE1\u5EA6\u672A\u77E5";
+}
+function resultStateOf(result) {
+  const r = result && typeof result === "object" ? result : {};
+  const status = String(r.status || "");
+  if (status === "error" || status === "skipped") return { state: "failed", label: STATE_LABELS.failed };
+  if (status === "pending" || status === "running") return { state: "pending", label: status === "running" ? "\u6D4B\u8BD5\u4E2D" : STATE_LABELS.pending };
+  const v = r.verdict;
+  if (!v || typeof v !== "object") return { state: "unknown", label: STATE_LABELS.unknown };
+  if (v.inconclusive === true) return { state: "unknown", label: STATE_LABELS.unknown };
+  const top = v.top || null;
+  if (!top) return { state: "unknown", label: STATE_LABELS.unknown };
+  if (String(top.band || "") === "low") return { state: "unknown", label: STATE_LABELS.unknown };
+  const matches2 = String(v.matchesConfig || "unknown");
+  if (matches2 === "mismatch") return { state: "mismatch", label: STATE_LABELS.mismatch };
+  if (matches2 === "match") return { state: "match", label: STATE_LABELS.match };
+  return { state: "unknown", label: STATE_LABELS.unknown };
+}
+function summarizeResults(results) {
+  const list2 = Array.isArray(results) ? results : [];
+  const summary = { total: list2.length, match: 0, mismatch: 0, unknown: 0, failed: 0, pending: 0 };
+  for (const r of list2) {
+    const st = resultStateOf(r).state;
+    if (st === "match") summary.match += 1;
+    else if (st === "mismatch") summary.mismatch += 1;
+    else if (st === "failed") summary.failed += 1;
+    else if (st === "pending") summary.pending += 1;
+    else summary.unknown += 1;
+  }
+  return summary;
+}
+function summaryText(summary) {
+  const s = summary || {};
+  const total = Number(s.total) || 0;
+  const match = Number(s.match) || 0;
+  const mismatch = Number(s.mismatch) || 0;
+  const unknown = Number(s.unknown) || 0;
+  const failed = Number(s.failed) || 0;
+  return total + " \u4E2A\u6A21\u578B\u4E2D\uFF1A" + match + " \u4E2A\u4E0E\u914D\u7F6E\u540D\u4E00\u81F4\uFF0C" + mismatch + " \u4E2A\u4E0D\u4E00\u81F4\uFF0C" + unknown + " \u4E2A\u65E0\u6CD5\u5224\u5B9A\uFF0C" + failed + " \u4E2A\u6D4B\u8BD5\u5931\u8D25";
+}
+function failureReasonOf(result) {
+  const r = result && typeof result === "object" ? result : {};
+  if (String(r.status || "") === "skipped") return "\u5DF2\u53D6\u6D88";
+  const direct = String(r.error || "").trim();
+  if (direct) return direct.length > 120 ? direct.slice(0, 120) + "\u2026" : direct;
+  const probes = Array.isArray(r.probes) ? r.probes : [];
+  for (const p of probes) {
+    if (!p || p.status === "ok") continue;
+    const err = String(p.error || "").trim();
+    if (err) return err.length > 120 ? err.slice(0, 120) + "\u2026" : err;
+    if (p.status === "timeout") return "\u8D85\u65F6";
+  }
+  return FAILED_FALLBACK_REASON;
+}
+function candidatesOf2(verdict, limit = MAX_CANDIDATES) {
+  const v = verdict && typeof verdict === "object" ? verdict : null;
+  if (!v) return [];
+  const max = Math.max(1, Math.floor(Number(limit) || MAX_CANDIDATES));
+  const raw = Array.isArray(v.candidates) ? v.candidates.filter((c) => c && typeof c === "object") : [];
+  const top = v.top && typeof v.top === "object" ? v.top : null;
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  const push = (c) => {
+    if (!c) return;
+    const label = String(c.label || c.version || c.family || "").trim();
+    const family = String(c.family || "");
+    const version = String(c.version || "");
+    const dedupeKey = family + "|" + version + "|" + label;
+    if (seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
+    out.push({
+      label: label || "\u672A\u77E5",
+      family,
+      version,
+      band: String(c.band || ""),
+      bandLabel: confidenceBandLabel(c.band),
+      confidence: Number(c.confidence) || 0,
+      score: Number(c.score) || 0
+    });
+  };
+  if (top) push(top);
+  const rest = raw.slice().sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+  for (const c of rest) {
+    if (out.length >= max) break;
+    push(c);
+  }
+  return out.slice(0, max);
+}
+function candidateLabel(candidate) {
+  const c = candidate || {};
+  const label = String(c.label || c.version || c.family || "\u672A\u77E5");
+  const band = confidenceWord(c.band);
+  return label + "\uFF08" + band + "\uFF09";
+}
+function candidatesSummary(verdict) {
+  const list2 = candidatesOf2(verdict, MAX_CANDIDATES);
+  if (list2.length === 0) return "";
+  return list2.map((c, i) => (i === 0 ? "\u66F4\u50CF " : "\u5176\u6B21 ") + candidateLabel(c)).join("\uFF1B");
+}
+function evidenceForProbe(verdict, probeId) {
+  const v = verdict && typeof verdict === "object" ? verdict : null;
+  const list2 = v && Array.isArray(v.evidence) ? v.evidence : [];
+  const id = String(probeId == null ? "" : probeId);
+  return list2.filter((e) => e && typeof e === "object" && String(e.probeId == null ? "" : e.probeId) === id);
+}
+function probeStatusLabel(status) {
+  const s = String(status || "");
+  if (s === "ok") return "\u6210\u529F";
+  if (s === "timeout") return "\u8D85\u65F6";
+  if (s === "error") return "\u5931\u8D25";
+  return s || "\u672A\u77E5";
+}
+function truncateText(text2, max = 160) {
+  const s = String(text2 == null ? "" : text2);
+  const n = Math.max(8, Math.floor(Number(max) || 160));
+  if (s.length <= n) return { text: s, truncated: false };
+  return { text: s.slice(0, n - 1) + "\u2026", truncated: true };
+}
+function headlineOf(result) {
+  const r = result && typeof result === "object" ? result : {};
+  const st = resultStateOf(r);
+  if (st.state === "failed") {
+    if (String(r.status || "") === "skipped") return SKIPPED_TEXT;
+    return "\u8BF7\u6C42\u5931\u8D25\uFF08" + failureReasonOf(r) + "\uFF09\uFF0C\u672A\u5F97\u51FA\u7ED3\u8BBA";
+  }
+  if (st.state === "pending") return String(r.status || "") === "running" ? "\u6B63\u5728\u6D4B\u8BD5\u2026" : "\u7B49\u5F85\u6D4B\u8BD5\u2026";
+  if (st.state === "unknown") return UNKNOWN_TEXT;
+  const top = r.verdict && r.verdict.top ? r.verdict.top : null;
+  const target = String(top && (top.label || top.version || top.family) || "\u672A\u77E5");
+  const word = confidenceWord(top && top.band);
+  const cfg = configNameOf(r);
+  if (st.state === "mismatch") return "\u914D\u7F6E\u540D " + cfg + "\uFF0C\u6307\u7EB9\u66F4\u50CF " + target + "\uFF08" + word + "\uFF09";
+  return "\u914D\u7F6E\u540D " + cfg + "\uFF0C\u6307\u7EB9\u7ED3\u8BBA\uFF1A" + target + "\uFF08" + word + "\uFF09\uFF0C\u4E0E\u914D\u7F6E\u540D\u4E00\u81F4";
+}
+function mismatchHintOf(result) {
+  return resultStateOf(result).state === "mismatch" ? MISMATCH_HINT : "";
+}
+function progressOf2(run) {
+  const r = run && typeof run === "object" ? run : {};
+  const results = Array.isArray(r.results) ? r.results : [];
+  const total = Number(r.total) || results.length || 0;
+  const terminal = results.filter((x) => x && (x.status === "done" || x.status === "error" || x.status === "skipped")).length;
+  const finishedRaw = typeof r.finished === "number" && Number.isFinite(r.finished) ? r.finished : terminal;
+  const finished = Math.max(0, Math.min(total || finishedRaw, finishedRaw));
+  const runningItem = results.find((x) => x && x.status === "running") || null;
+  const pendingItem = results.find((x) => x && x.status === "pending") || null;
+  const current2 = runningItem || (String(r.state || "") === "running" ? pendingItem : null);
+  return {
+    finished,
+    total,
+    percent: total > 0 ? Math.round(finished / total * 100) : 0,
+    currentLabel: current2 ? targetLabel(current2) : "",
+    currentRunning: !!runningItem
+  };
+}
+function retryTargetsOf(run) {
+  const results = run && Array.isArray(run.results) ? run.results : [];
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const r of results) {
+    if (!r) continue;
+    if (r.status !== "error" && r.status !== "skipped" && r.status !== "pending") continue;
+    const key = targetKey(r.provider, r.model);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ provider: r.provider, model: r.model });
+  }
+  return out;
+}
+function formatDuration(ms) {
+  const n = Number(ms);
+  if (!Number.isFinite(n) || n < 0) return "";
+  if (n < 1e3) return Math.round(n) + " \u6BEB\u79D2";
+  if (n < 6e4) return (n / 1e3).toFixed(1) + " \u79D2";
+  const totalSec = Math.round(n / 1e3);
+  const min = Math.floor(totalSec / 60);
+  const sec = totalSec % 60;
+  return min + " \u5206 " + String(sec).padStart(2, "0") + " \u79D2";
+}
+function formatUsage(usage) {
+  if (!usage || typeof usage !== "object") return "";
+  const pick = (...keys) => {
+    for (const k of keys) {
+      const v = Number(usage[k]);
+      if (Number.isFinite(v) && v > 0) return v;
+    }
+    return 0;
+  };
+  const input = pick("promptTokens", "inputTokens", "prompt_tokens", "input_tokens");
+  const output = pick("completionTokens", "outputTokens", "completion_tokens", "output_tokens");
+  const total = pick("totalTokens", "total_tokens") || input + output;
+  if (!total && !input && !output) return "";
+  const est = usage.estimated === true ? "\uFF08\u4F30\u7B97\uFF09" : "";
+  const parts = [];
+  if (input) parts.push("\u8F93\u5165 " + input);
+  if (output) parts.push("\u8F93\u51FA " + output);
+  if (parts.length > 0) return parts.join(" / ") + " tokens" + est;
+  return total + " tokens" + est;
+}
+function totalTokensOf(results) {
+  const list2 = Array.isArray(results) ? results : [];
+  let sum = 0;
+  for (const r of list2) {
+    const u = r && r.usage;
+    if (!u || typeof u !== "object") continue;
+    const total = Number(u.totalTokens || u.total_tokens);
+    const input = Number(u.promptTokens || u.inputTokens || u.prompt_tokens || u.input_tokens) || 0;
+    const output = Number(u.completionTokens || u.outputTokens || u.completion_tokens || u.output_tokens) || 0;
+    sum += Number.isFinite(total) && total > 0 ? total : input + output;
+  }
+  return sum;
+}
+function formatTime(value) {
+  if (value == null || value === "") return "";
+  const d = typeof value === "number" ? new Date(value) : new Date(String(value));
+  if (!Number.isFinite(d.getTime()) || d.getFullYear() >= 9e3) return "";
+  const p = (x) => String(x).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+}
+function reportFileStem(runId, now4) {
+  const id = String(runId || "").replace(/[^A-Za-z0-9_-]/g, "");
+  if (id) return "model-fingerprint-" + id;
+  const d = now4 ? new Date(now4) : /* @__PURE__ */ new Date();
+  const p = (x) => String(x).padStart(2, "0");
+  return "model-fingerprint-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+}
+function buildReport(run, catalog, options = {}) {
+  const r = run && typeof run === "object" ? run : {};
+  const cat = catalog && typeof catalog === "object" ? catalog : {};
+  const results = Array.isArray(r.results) ? r.results : [];
+  const probes = Array.isArray(cat.probes) ? cat.probes : [];
+  const lib = cat.library && typeof cat.library === "object" ? cat.library : {};
+  const probeIds = Array.isArray(options.probeIds) && options.probeIds.length > 0 ? options.probeIds.slice() : Array.isArray(r.probeIds) && r.probeIds.length > 0 ? r.probeIds.slice() : probeIdsForMode(probes, options.mode || "fast");
+  const probeList = probeIds.length > 0 ? probeIds.map((id) => ({ id: String(id), title: probeTitleOf(probes, id) })) : probes.map((p) => ({ id: String(p.id), title: String(p.title || p.id) }));
+  const now4 = options.now != null ? new Date(options.now) : /* @__PURE__ */ new Date();
+  return {
+    schema: "cuckoo.model-fingerprint.report.v1",
+    title: "\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5\u62A5\u544A",
+    runId: String(r.runId || options.runId || ""),
+    state: String(r.state || "done"),
+    startedAt: r.startedAt ? String(r.startedAt) : "",
+    finishedAt: r.finishedAt ? String(r.finishedAt) : "",
+    generatedAt: now4.toISOString(),
+    library: { version: String(lib.version || "\u672A\u77E5"), models: Number(lib.models) || 0 },
+    probes: probeList,
+    results,
+    summary: summarizeResults(results),
+    disclaimer: DISCLAIMER
+  };
+}
+function reportResultLines(result, probes) {
+  const r = result && typeof result === "object" ? result : {};
+  const st = resultStateOf(r);
+  const lines = [];
+  lines.push(headlineOf(r));
+  const hint = mismatchHintOf(r);
+  if (hint) lines.push("\u53EF\u80FD\u539F\u56E0\uFF1A" + hint.replace(/^可能原因：/, ""));
+  const cand = candidatesSummary(r.verdict);
+  if (cand) lines.push("\u5019\u9009\uFF1A" + cand);
+  const meta = [];
+  if (r.ms != null && Number.isFinite(Number(r.ms))) meta.push("\u8017\u65F6 " + formatDuration(r.ms));
+  const usage = formatUsage(r.usage);
+  if (usage) meta.push("\u7528\u91CF " + usage);
+  if (meta.length > 0) lines.push(meta.join("\uFF1B"));
+  const probeList = Array.isArray(r.probes) ? r.probes : [];
+  if (probeList.length > 0) {
+    lines.push("\u8BC1\u636E\uFF1A");
+    for (const p of probeList) {
+      if (!p) continue;
+      const title = probeTitleOf(probes, p.id);
+      const head = "  - " + title + "\uFF08" + probeStatusLabel(p.status) + (p.ms != null ? "\uFF0C" + formatDuration(p.ms) : "") + "\uFF09";
+      const rules = evidenceForProbe(r.verdict, p.id);
+      const ruleText = rules.map((e) => (e.rule || "\u89C4\u5219") + "\uFF08\u6743\u91CD " + (e.weight != null ? e.weight : "\u2014") + "\uFF0C" + (e.matched ? "\u547D\u4E2D" : "\u672A\u547D\u4E2D") + "\uFF09").join("\u3001");
+      const excerpt = rules.map((e) => String(e.excerpt || "").trim()).filter(Boolean).join(" / ");
+      const flat = String(p.text == null ? "" : p.text).replace(/\s+/g, " ").trim();
+      const text2 = truncateText(flat, 240).text;
+      const bits = [];
+      if (ruleText) bits.push("\u89C4\u5219\uFF1A" + ruleText);
+      if (excerpt) bits.push("\u7247\u6BB5\uFF1A" + excerpt);
+      if (text2) bits.push("\u539F\u6587\uFF1A" + text2);
+      if (p.error) bits.push("\u9519\u8BEF\uFF1A" + String(p.error));
+      if (bits.length === 0) bits.push(p.status === "ok" ? "\u7A7A\u54CD\u5E94" : "\u65E0\u6709\u6548\u8BC1\u636E");
+      lines.push(head + " " + bits.join("\uFF1B"));
+    }
+  } else if (r.status === "error" || r.status === "skipped") {
+    lines.push("\u8BC1\u636E\uFF1A\u65E0\uFF08" + failureReasonOf(r) + "\uFF09");
+  }
+  if (st.state === "pending") lines.push("\u5C1A\u672A\u5B8C\u6210\u6D4B\u8BD5\u3002");
+  return lines;
+}
+function formatReportMarkdown(report2) {
+  const rep = report2 && typeof report2 === "object" ? report2 : {};
+  const results = Array.isArray(rep.results) ? rep.results : [];
+  const probes = Array.isArray(rep.probes) ? rep.probes : [];
+  const lib = rep.library && typeof rep.library === "object" ? rep.library : {};
+  const lines = [];
+  lines.push("# " + (rep.title || "\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5\u62A5\u544A"));
+  lines.push("");
+  const started = formatTime(rep.startedAt);
+  const finished = formatTime(rep.finishedAt);
+  let timeLine = "- \u6D4B\u8BD5\u65F6\u95F4\uFF1A" + (started || "\u672A\u77E5");
+  if (finished && started && finished !== started) timeLine += " \uFF5E " + finished;
+  if (rep.startedAt && rep.finishedAt) {
+    const elapsed = new Date(String(rep.finishedAt)).getTime() - new Date(String(rep.startedAt)).getTime();
+    if (Number.isFinite(elapsed) && elapsed >= 0) timeLine += "\uFF08\u8017\u65F6 " + formatDuration(elapsed) + "\uFF09";
+  }
+  lines.push(timeLine);
+  if (rep.generatedAt) lines.push("- \u62A5\u544A\u751F\u6210\u65F6\u95F4\uFF1A" + (formatTime(rep.generatedAt) || String(rep.generatedAt)));
+  lines.push("- \u6307\u7EB9\u5E93\u7248\u672C\uFF1A" + String(lib.version || "\u672A\u77E5") + (lib.models ? "\uFF08" + lib.models + " \u4E2A\u6A21\u578B\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
+  const probeText = probes.map((p) => String(p.title || p.id) + "\uFF08" + String(p.id) + "\uFF09").join("\u3001");
+  lines.push("- \u63A2\u9488\u5957\u4EF6\uFF1A" + (probeText || "\u672A\u8BB0\u5F55") + "\uFF08\u5171 " + probes.length + " \u4E2A\uFF09");
+  if (rep.runId) lines.push("- \u6279\u6B21\uFF1A" + String(rep.runId));
+  lines.push("- \u6458\u8981\uFF1A" + summaryText(rep.summary || summarizeResults(results)));
+  const tokens = totalTokensOf(results);
+  if (tokens > 0) lines.push("- \u603B\u7528\u91CF\uFF1A\u7EA6 " + tokens + " tokens");
+  lines.push("");
+  lines.push("## \u7ED3\u8BBA");
+  lines.push("");
+  if (results.length === 0) {
+    lines.push("\uFF08\u6CA1\u6709\u7ED3\u679C\uFF09");
+  } else {
+    results.forEach((r, i) => {
+      const st = resultStateOf(r);
+      const label = targetLabel(r);
+      lines.push("### " + (i + 1) + ". " + label + " \u2014 " + st.label);
+      for (const line of reportResultLines(r, probes)) lines.push("- " + line);
+      lines.push("");
+    });
+  }
+  lines.push("## \u514D\u8D23\u58F0\u660E");
+  lines.push("");
+  lines.push(String(rep.disclaimer || DISCLAIMER));
+  lines.push("");
+  return lines.join("\n");
+}
+function buildExportJson(report2) {
+  const rep = report2 && typeof report2 === "object" ? report2 : {};
+  const payload = {
+    schema: rep.schema || "cuckoo.model-fingerprint.report.v1",
+    title: rep.title || "\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5\u62A5\u544A",
+    runId: rep.runId || "",
+    state: rep.state || "done",
+    startedAt: rep.startedAt || "",
+    finishedAt: rep.finishedAt || "",
+    exportedAt: rep.generatedAt || (/* @__PURE__ */ new Date()).toISOString(),
+    library: rep.library || { version: "\u672A\u77E5", models: 0 },
+    probes: Array.isArray(rep.probes) ? rep.probes : [],
+    summary: rep.summary || summarizeResults(rep.results || []),
+    results: Array.isArray(rep.results) ? rep.results : [],
+    disclaimer: rep.disclaimer || DISCLAIMER
+  };
+  return JSON.stringify(payload, null, 2);
+}
+function filterResults(results, onlyMismatch) {
+  const list2 = Array.isArray(results) ? results : [];
+  if (!onlyMismatch) return list2;
+  return list2.filter((r) => resultStateOf(r).state === "mismatch");
+}
+
+// src/client/ModelFingerprintPanel.tsx
+var h3 = HostReact3.createElement;
+function FlaskIcon() {
+  return h3("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, "aria-hidden": "true" }, [
+    h3("path", { key: "p", strokeLinecap: "round", strokeLinejoin: "round", d: "M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" })
+  ]);
+}
+function CloseIcon() {
+  return h3("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, "aria-hidden": "true" }, [
+    h3("path", { key: "p", strokeLinecap: "round", strokeLinejoin: "round", d: "M6 18L18 6M6 6l12 12" })
+  ]);
+}
+function StateIcon(props2) {
+  const paths = {
+    match: ["M4.5 12.75l6 6 9-13.5"],
+    mismatch: ["M6 18L18 6M6 6l12 12"],
+    unknown: ["M9.5 9.3a2.6 2.6 0 1 1 4.1 2.1c-.8.6-1.6 1.2-1.6 2.3", "M12 16.6h.01"],
+    failed: ["M12 9v4", "M12 16.6h.01", "M10.3 4.3 2.7 17.4A1.8 1.8 0 0 0 4.3 20h15.4a1.8 1.8 0 0 0 1.6-2.6L13.7 4.3a2 2 0 0 0-3.4 0Z"],
+    pending: ["M12 7.5V12l3 1.6", "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"]
+  };
+  const d = paths[String(props2 && props2.state)] || paths.pending;
+  return h3("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, "aria-hidden": "true" }, d.map((p, i) => h3("path", { key: i, strokeLinecap: "round", strokeLinejoin: "round", d: p })));
+}
+var initialSnapshot = {
+  catalog: null,
+  catalogSeq: 0,
+  catalogLoading: false,
+  catalogError: "",
+  run: null,
+  runId: "",
+  runError: "",
+  notice: "",
+  busy: ""
+};
+var snapshot = initialSnapshot;
+var listeners3 = /* @__PURE__ */ new Set();
+var pollTimer = null;
+var pollToken = 0;
+var pollFailures = 0;
+var catalogToken = 0;
+function emit2(patch) {
+  snapshot = { ...snapshot, ...patch };
+  for (const fn of Array.from(listeners3)) {
+    try {
+      fn();
+    } catch (_) {
+    }
+  }
+}
+function errText(error, fallback) {
+  const msg = error && error.message ? String(error.message) : String(error || "");
+  return msg ? fallback + "\uFF1A" + msg : fallback;
+}
+function normalizeRun(data, fallbackId) {
+  const r = data && typeof data === "object" ? data : {};
+  const results = (Array.isArray(r.results) ? r.results : []).map((x) => ({
+    ...x && typeof x === "object" ? x : {},
+    probes: Array.isArray(x && x.probes) ? x.probes : []
+  }));
+  return {
+    ...r,
+    runId: String(r.runId || fallbackId),
+    state: String(r.state || "running"),
+    total: Number(r.total) || results.length,
+    results
+  };
+}
+function stopPolling() {
+  pollToken += 1;
+  if (pollTimer !== null) {
+    clearTimeout(pollTimer);
+    pollTimer = null;
+  }
+}
+function startPolling(runId) {
+  stopPolling();
+  const token = ++pollToken;
+  pollFailures = 0;
+  const tick = async () => {
+    if (token !== pollToken) return;
+    let next = false;
+    try {
+      const res = await fetch("/cuckoo/fingerprint/run?id=" + encodeURIComponent(runId));
+      const data = await res.json().catch(() => null);
+      if (token !== pollToken) return;
+      if (data && data.ok === true) {
+        pollFailures = 0;
+        const run = normalizeRun(data, runId);
+        emit2({ run, runId, runError: "", notice: run.state === "running" ? snapshot.notice : "" });
+        next = run.state === "running";
+      } else if (data && data.error) {
+        emit2({ runError: extractErrorMessage(data, "\u8BFB\u53D6\u6D4B\u8BD5\u8FDB\u5EA6\u5931\u8D25"), runId: "" });
+        next = false;
+      } else {
+        pollFailures += 1;
+        if (pollFailures >= 2) emit2({ runError: "\u8BFB\u53D6\u6D4B\u8BD5\u8FDB\u5EA6\u5931\u8D25\uFF0C\u6B63\u5728\u91CD\u8BD5\u2026" });
+        next = true;
+      }
+    } catch (error) {
+      if (token !== pollToken) return;
+      pollFailures += 1;
+      if (pollFailures >= 2) emit2({ runError: "\u8BFB\u53D6\u6D4B\u8BD5\u8FDB\u5EA6\u5931\u8D25\uFF0C\u6B63\u5728\u91CD\u8BD5\u2026" });
+      next = true;
+    }
+    if (token !== pollToken) return;
+    if (next) {
+      pollTimer = setTimeout(tick, POLL_MS3);
+    } else {
+      pollTimer = null;
+    }
+  };
+  void tick();
+}
+async function refreshRun(runId) {
+  try {
+    const res = await fetch("/cuckoo/fingerprint/run?id=" + encodeURIComponent(runId));
+    const data = await res.json().catch(() => null);
+    if (data && data.ok === true) {
+      const run = normalizeRun(data, runId);
+      emit2({ run, runId, runError: "" });
+      if (run.state === "running" && pollTimer === null) startPolling(runId);
+    } else if (data && data.error) {
+      emit2({ runError: extractErrorMessage(data, "\u8BFB\u53D6\u6D4B\u8BD5\u8FDB\u5EA6\u5931\u8D25") });
+    }
+  } catch (_) {
+  }
+}
+async function loadCatalog() {
+  if (snapshot.catalogLoading) return;
+  const token = ++catalogToken;
+  emit2({ catalogLoading: true, catalogError: "" });
+  try {
+    const res = await fetch("/cuckoo/fingerprint/catalog");
+    const data = await res.json().catch(() => null);
+    if (token !== catalogToken) return;
+    if (!data || typeof data !== "object") {
+      emit2({ catalogLoading: false, catalogError: "\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\u5931\u8D25\uFF08HTTP " + (res && res.status ? res.status : "?") + "\uFF09" });
+      return;
+    }
+    const normalized = normalizeCatalog(data);
+    emit2({
+      catalog: normalized,
+      catalogSeq: snapshot.catalogSeq + 1,
+      catalogLoading: false,
+      catalogError: normalized.ok ? "" : normalized.error || "\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\u5931\u8D25"
+    });
+  } catch (error) {
+    if (token !== catalogToken) return;
+    emit2({ catalogLoading: false, catalogError: errText(error, "\u65E0\u6CD5\u8FDE\u63A5\u63D2\u4EF6\u540E\u7AEF") });
+  }
+}
+async function startRun(targets2, probeIds) {
+  if (snapshot.busy) return;
+  stopPolling();
+  emit2({ busy: "starting", runError: "", notice: "", run: null, runId: "" });
+  const body = { targets: targets2.map((t) => ({ provider: t.provider, model: t.model })) };
+  if (Array.isArray(probeIds) && probeIds.length > 0) body.probeIds = probeIds;
+  try {
+    const res = await fetch("/cuckoo/fingerprint/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => null);
+    if (data && data.ok === true && data.runId) {
+      const runId = String(data.runId);
+      const placeholder = {
+        runId,
+        state: "running",
+        total: Number(data.total) || targets2.length,
+        finished: 0,
+        results: targets2.map((t) => ({
+          provider: t.provider,
+          model: t.model,
+          modelName: t.modelName,
+          providerName: t.providerName,
+          status: "pending",
+          probes: []
+        })),
+        startedAt: (/* @__PURE__ */ new Date()).toISOString()
+      };
+      emit2({ busy: "", runId, run: placeholder });
+      startPolling(runId);
+    } else if (data && data.runId) {
+      const runId = String(data.runId);
+      emit2({ busy: "", runId, run: null, notice: "\u5DF2\u6709\u6D4B\u8BD5\u8FDB\u884C\u4E2D\uFF0C\u5DF2\u5207\u6362\u5230\u8BE5\u6279\u6B21" });
+      startPolling(runId);
+    } else {
+      emit2({ busy: "", runError: extractErrorMessage(data, "\u542F\u52A8\u6D4B\u8BD5\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5") });
+    }
+  } catch (error) {
+    emit2({ busy: "", runError: errText(error, "\u65E0\u6CD5\u8FDE\u63A5\u63D2\u4EF6\u540E\u7AEF\uFF0C\u542F\u52A8\u6D4B\u8BD5\u5931\u8D25") });
+  }
+}
+async function cancelRun() {
+  const runId = snapshot.runId;
+  if (!runId || snapshot.busy) return;
+  emit2({ busy: "cancelling", runError: "" });
+  try {
+    const res = await fetch("/cuckoo/fingerprint/cancel", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ runId })
+    });
+    const data = await res.json().catch(() => null);
+    if (data && data.ok === true) {
+      emit2({ busy: "", notice: "\u5DF2\u8BF7\u6C42\u53D6\u6D88\uFF1A\u5DF2\u5B8C\u6210\u7684\u6D4B\u8BD5\u7ED3\u679C\u4F1A\u4FDD\u7559" });
+      await refreshRun(runId);
+    } else {
+      emit2({ busy: "", runError: extractErrorMessage(data, "\u53D6\u6D88\u5931\u8D25") });
+    }
+  } catch (error) {
+    emit2({ busy: "", runError: errText(error, "\u53D6\u6D88\u5931\u8D25") });
+  }
+}
+async function retryFailed() {
+  const runId = snapshot.runId;
+  const run = snapshot.run;
+  if (!runId || !run || snapshot.busy) return;
+  const targets2 = retryTargetsOf(run);
+  if (targets2.length === 0) return;
+  emit2({ busy: "retrying", runError: "", notice: "" });
+  try {
+    const res = await fetch("/cuckoo/fingerprint/retry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ runId, targets: targets2 })
+    });
+    const data = await res.json().catch(() => null);
+    if (data && data.ok === true) {
+      const nextRunId = String(data.runId || runId);
+      emit2({ busy: "", runId: nextRunId, notice: "\u6B63\u5728\u91CD\u8BD5 " + targets2.length + " \u4E2A\u5931\u8D25\u9879\u2026" });
+      startPolling(nextRunId);
+    } else {
+      emit2({ busy: "", runError: extractErrorMessage(data, "\u91CD\u8BD5\u5931\u8D25") });
+    }
+  } catch (error) {
+    emit2({ busy: "", runError: errText(error, "\u91CD\u8BD5\u5931\u8D25") });
+  }
+}
+function resumePolling() {
+  if (!snapshot.runId) return;
+  if (pollTimer !== null) return;
+  startPolling(snapshot.runId);
+}
+function resetRun() {
+  if (snapshot.busy) return;
+  stopPolling();
+  emit2({ run: null, runId: "", runError: "", notice: "", busy: "" });
+}
+var fingerprintStore = {
+  getSnapshot: () => snapshot,
+  subscribe(fn) {
+    listeners3.add(fn);
+    return () => {
+      listeners3.delete(fn);
+    };
+  },
+  loadCatalog,
+  startRun,
+  cancelRun,
+  retryFailed,
+  resumePolling,
+  refreshRun,
+  resetRun
+};
+async function copyText(text2) {
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text2);
+      return true;
+    }
+  } catch (_) {
+  }
+  try {
+    if (typeof document === "undefined" || !document.body) return false;
+    const ta = document.createElement("textarea");
+    ta.value = text2;
+    ta.setAttribute("readonly", "readonly");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = typeof document.execCommand === "function" ? document.execCommand("copy") : false;
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (_) {
+    return false;
+  }
+}
+function downloadJson(filename, text2) {
+  try {
+    if (typeof document === "undefined" || typeof Blob === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") return false;
+    const blob = new Blob([text2], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => {
+      try {
+        URL.revokeObjectURL(url);
+      } catch (_) {
+      }
+    }, 1e3);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+function ModelFingerprintPanel(props2) {
+  const open = props2.open !== false;
+  const onClose = typeof props2.onClose === "function" ? props2.onClose : () => {
+  };
+  const triggerRef = props2.triggerRef || null;
+  const [snap, setSnap] = HostReact3.useState(() => fingerprintStore.getSnapshot());
+  const [selected, setSelected] = HostReact3.useState(null);
+  const [limitNote, setLimitNote] = HostReact3.useState("");
+  const [fallbackNote, setFallbackNote] = HostReact3.useState("");
+  const [mode, setMode] = HostReact3.useState("fast");
+  const [search, setSearch] = HostReact3.useState("");
+  const [onlyMismatch, setOnlyMismatch] = HostReact3.useState(false);
+  const [expanded, setExpanded] = HostReact3.useState({});
+  const [expandedProbes, setExpandedProbes] = HostReact3.useState({});
+  const [feedback, setFeedback] = HostReact3.useState("");
+  const dialogRef = HostReact3.useRef(null);
+  const feedbackTimer = HostReact3.useRef(null);
+  const uid = String(HostReact3.useId()).replace(/[^\w-]/g, "");
+  const titleId = "cuckoo-fp-title-" + uid;
+  const subId = "cuckoo-fp-sub-" + uid;
+  const dialogId = props2.id ? String(props2.id) : "cuckoo-fp-dialog-" + uid;
+  HostReact3.useEffect(() => {
+    const off = fingerprintStore.subscribe(() => setSnap(fingerprintStore.getSnapshot()));
+    return () => {
+      off();
+    };
+  }, []);
+  HostReact3.useEffect(() => {
+    if (!open) return;
+    void fingerprintStore.loadCatalog();
+    fingerprintStore.resumePolling();
+  }, [open]);
+  HostReact3.useEffect(() => () => {
+    if (feedbackTimer.current) {
+      clearTimeout(feedbackTimer.current);
+      feedbackTimer.current = null;
+    }
+  }, []);
+  HostReact3.useEffect(() => {
+    const cat2 = snap.catalog;
+    if (!cat2 || !cat2.ok) return;
+    const grouped2 = groupCatalog(cat2.providers);
+    if (selected === null) {
+      const def = defaultSelection(cat2.providers);
+      setSelected(new Set(def.keys));
+      setLimitNote(def.limited ? selectionLimitNote(def.limit) : "");
+      setFallbackNote(def.usedFallback ? "\u672C\u63D2\u4EF6\u8DEF\u7531\u6CA1\u6709\u53EF\u6D4B\u8BD5\u7684\u6A21\u578B\uFF0C\u5DF2\u9ED8\u8BA4\u9009\u62E9\u5916\u90E8 provider \u7684\u53EF\u6D4B\u6A21\u578B\uFF08\u6700\u591A " + def.limit + " \u4E2A\uFF09\uFF1B\u5916\u90E8 provider \u6309\u5176\u8BA1\u8D39\u89C4\u5219\u6D88\u8017\u989D\u5EA6\u3002" : "");
+      return;
+    }
+    const valid = /* @__PURE__ */ new Set();
+    for (const g of grouped2.groups) {
+      for (const m of g.models) {
+        if (m.testable) valid.add(m.key);
+      }
+    }
+    let changed = false;
+    const next = /* @__PURE__ */ new Set();
+    for (const k of selected) {
+      if (valid.has(k)) next.add(k);
+      else changed = true;
+    }
+    if (changed) setSelected(next);
+  }, [snap.catalogSeq]);
+  HostReact3.useEffect(() => {
+    if (!open) return;
+    const el = dialogRef.current;
+    if (el && typeof el.focus === "function") {
+      try {
+        el.focus({ preventScroll: true });
+      } catch (_) {
+        try {
+          el.focus();
+        } catch (_2) {
+        }
+      }
+    }
+  }, [open]);
+  HostReact3.useEffect(() => {
+    if (!open || typeof document === "undefined") return void 0;
+    const onPointerDown2 = (e) => {
+      const t = e && e.target;
+      if (dialogRef.current && dialogRef.current.contains(t)) return;
+      if (triggerRef && triggerRef.current && typeof triggerRef.current.contains === "function" && triggerRef.current.contains(t)) return;
+      onClose();
+    };
+    const onKeyDown2 = (e) => {
+      if (!e) return;
+      if (e.key === "Escape") {
+        if (typeof e.stopPropagation === "function") e.stopPropagation();
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const root = dialogRef.current;
+      if (!root) return;
+      const nodes = root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      const list2 = [];
+      for (let i = 0; i < nodes.length; i += 1) {
+        const n = nodes[i];
+        if (n && typeof n.getClientRects === "function" && n.getClientRects().length > 0) list2.push(n);
+      }
+      if (list2.length === 0) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        return;
+      }
+      const first = list2[0];
+      const last = list2[list2.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || active === root || !root.contains(active)) {
+          if (typeof e.preventDefault === "function") e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !root.contains(active)) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown2, true);
+    document.addEventListener("keydown", onKeyDown2, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown2, true);
+      document.removeEventListener("keydown", onKeyDown2, true);
+    };
+  }, [open, onClose, triggerRef]);
+  function flash(message3) {
+    setFeedback(message3);
+    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+    feedbackTimer.current = setTimeout(() => {
+      setFeedback("");
+      feedbackTimer.current = null;
+    }, 3200);
+  }
+  const cat = snap.catalog;
+  const run = snap.run;
+  const probes = cat && Array.isArray(cat.probes) ? cat.probes : [];
+  const selectedSet = selected || /* @__PURE__ */ new Set();
+  const grouped = cat && cat.ok ? groupCatalog(cat.providers) : null;
+  const targets2 = grouped ? selectedTargets(cat.providers, selectedSet) : [];
+  const probeIds = probeIdsForMode(probes, mode);
+  const probeCount = probeCountForMode(probes, mode);
+  const requests = estimatedRequests(targets2.length, probeCount);
+  const hasExternal = targets2.some((t) => t.external);
+  const toggleModel = (m) => {
+    if (!m.testable) return;
+    setSelected((prev) => {
+      const next = new Set(prev || []);
+      if (next.has(m.key)) next.delete(m.key);
+      else next.add(m.key);
+      return next;
+    });
+  };
+  const toggleGroup = (g) => {
+    const gs = groupSelectionState(g, selectedSet);
+    setSelected((prev) => {
+      const next = new Set(prev || []);
+      if (gs.allSelected) {
+        for (const k of gs.testableKeys) next.delete(k);
+      } else {
+        for (const k of gs.testableKeys) next.add(k);
+      }
+      return next;
+    });
+  };
+  const buildCurrentReport = () => {
+    if (!run) return null;
+    const ids = Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds : probeIdsForMode(probes, mode);
+    return buildReport(run, cat, { probeIds: ids, mode });
+  };
+  const onCopyReport = async () => {
+    const report2 = buildCurrentReport();
+    if (!report2) return;
+    const md = formatReportMarkdown(report2);
+    const ok = await copyText(md);
+    flash(ok ? "\u5DF2\u590D\u5236\u62A5\u544A\uFF08Markdown\uFF09" : "\u590D\u5236\u5931\u8D25\uFF1A\u8BF7\u68C0\u67E5\u526A\u8D34\u677F\u6743\u9650\u540E\u91CD\u8BD5");
+  };
+  const onExportJson = async () => {
+    const report2 = buildCurrentReport();
+    if (!report2) return;
+    const json = buildExportJson(report2);
+    const filename = reportFileStem(report2.runId || run && run.runId, report2.generatedAt) + ".json";
+    if (downloadJson(filename, json)) {
+      flash("\u5DF2\u5BFC\u51FA JSON \u6587\u4EF6\uFF1A" + filename);
+      return;
+    }
+    const copied = await copyText(json);
+    flash(copied ? "\u5DF2\u590D\u5236 JSON \u5230\u526A\u8D34\u677F" : "\u5BFC\u51FA\u5931\u8D25\uFF1A\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u4E0B\u8F7D/\u526A\u8D34\u677F\u6743\u9650");
+  };
+  const onRetry = () => {
+    void fingerprintStore.retryFailed();
+  };
+  const onCancel2 = () => {
+    void fingerprintStore.cancelRun();
+  };
+  const onStart = () => {
+    if (targets2.length === 0 || snap.busy === "starting") return;
+    void fingerprintStore.startRun(targets2, probeIds);
+  };
+  const onReset = () => {
+    fingerprintStore.resetRun();
+    setOnlyMismatch(false);
+    setExpanded({});
+    setExpandedProbes({});
+    setFeedback("");
+  };
+  const head = h3("div", { key: "head", className: "cuckoo-fp-head" }, [
+    h3("div", { key: "main", className: "cuckoo-fp-head-main" }, [
+      h3("span", { key: "mark", className: "cuckoo-fp-mark", "aria-hidden": "true" }, h3(FlaskIcon)),
+      h3("div", { key: "txt", className: "cuckoo-fp-head-text" }, [
+        h3("h2", { key: "title", id: titleId, className: "cuckoo-fp-title" }, "\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5"),
+        h3("p", { key: "sub", id: subId, className: "cuckoo-fp-subtitle" }, PANEL_SUBTITLE)
+      ])
+    ]),
+    h3("button", { key: "close", type: "button", className: "cuckoo-fp-close", "aria-label": "\u5173\u95ED\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5\u9762\u677F", title: "\u5173\u95ED", onClick: onClose }, h3(CloseIcon))
+  ]);
+  const configChildren = [];
+  if (!cat) {
+    if (snap.catalogLoading) {
+      configChildren.push(h3("div", { key: "loading", className: "cuckoo-fp-loading", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u672C\u673A\u6A21\u578B\u76EE\u5F55\u2026"));
+    } else if (snap.catalogError) {
+      configChildren.push(h3("div", { key: "err", className: "cuckoo-fp-banner", "data-tone": "error", role: "alert" }, [
+        h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, "\u65E0\u6CD5\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\uFF1A" + snap.catalogError),
+        h3("button", { key: "a", type: "button", className: "cuckoo-fp-linkbtn", onClick: () => {
+          void fingerprintStore.loadCatalog();
+        } }, "\u91CD\u8BD5")
+      ]));
+    } else {
+      configChildren.push(h3("div", { key: "idle", className: "cuckoo-fp-loading", role: "status" }, "\u6B63\u5728\u51C6\u5907\u6A21\u578B\u76EE\u5F55\u2026"));
+    }
+  } else if (!cat.ok) {
+    configChildren.push(h3("div", { key: "err", className: "cuckoo-fp-banner", "data-tone": "error", role: "alert" }, [
+      h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, "\u65E0\u6CD5\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\uFF1A" + (cat.error || snap.catalogError || "\u672A\u77E5\u9519\u8BEF") + "\u3002\u8BF7\u786E\u8BA4\u63D2\u4EF6\u540E\u7AEF\u5DF2\u5C31\u7EEA\u540E\u91CD\u8BD5\u3002"),
+      h3("button", { key: "a", type: "button", className: "cuckoo-fp-linkbtn", onClick: () => {
+        void fingerprintStore.loadCatalog();
+      } }, "\u91CD\u8BD5")
+    ]));
+  } else if (grouped) {
+    if (snap.catalogError) {
+      configChildren.push(h3("div", { key: "refresh-err", className: "cuckoo-fp-banner", "data-tone": "error", role: "alert" }, [
+        h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, "\u5237\u65B0\u6A21\u578B\u76EE\u5F55\u5931\u8D25\uFF1A" + snap.catalogError),
+        h3("button", { key: "a", type: "button", className: "cuckoo-fp-linkbtn", onClick: () => {
+          void fingerprintStore.loadCatalog();
+        } }, "\u91CD\u8BD5")
+      ]));
+    }
+    if (grouped.totalModels === 0) {
+      configChildren.push(h3("div", { key: "empty", className: "cuckoo-fp-empty" }, [
+        h3("div", { key: "t", className: "cuckoo-fp-empty-title" }, "\u6CA1\u6709\u627E\u5230\u53EF\u6D4B\u8BD5\u7684\u6A21\u578B"),
+        h3("p", { key: "d", className: "cuckoo-fp-empty-text" }, "\u8BF7\u5148\u5728\u7BA1\u7406\u9875\u63A5\u5165\u6A21\u578B\uFF08capy \u8D26\u53F7\u3001Cuko \u7F51\u5173\u6216 Magpie \u63D2\u4EF6\uFF09\uFF0C\u518D\u56DE\u6765\u6253\u5F00\u672C\u9762\u677F\u91CD\u8BD5\u3002"),
+        h3("button", { key: "a", type: "button", className: "cuckoo-fp-btn", onClick: () => {
+          void fingerprintStore.loadCatalog();
+        } }, snap.catalogLoading ? "\u6B63\u5728\u5237\u65B0\u2026" : "\u5237\u65B0\u76EE\u5F55")
+      ]));
+    } else {
+      if (grouped.testableCount === 0) {
+        configChildren.push(h3("div", { key: "none", className: "cuckoo-fp-banner", "data-tone": "warn", role: "status" }, [
+          h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, "\u5F53\u524D\u6CA1\u6709\u53EF\u6D4B\u8BD5\u7684\u6A21\u578B\uFF1A\u6A21\u578B\u53EF\u80FD\u90FD\u4E0D\u53EF\u6D4B\uFF08\u5982\u8D26\u53F7\u4F11\u606F\u4E2D\u3001\u5BBF\u4E3B\u672A\u66B4\u9732\u8C03\u7528\u63A5\u53E3\uFF09\u3002\u8BF7\u68C0\u67E5\u8D26\u53F7\u72B6\u6001\u6216\u5230\u7BA1\u7406\u9875\u63A5\u5165\u6A21\u578B\u540E\u5237\u65B0\u3002"),
+          h3("button", { key: "a", type: "button", className: "cuckoo-fp-linkbtn", onClick: () => {
+            void fingerprintStore.loadCatalog();
+          } }, "\u5237\u65B0")
+        ]));
+      }
+      if (snap.notice) {
+        configChildren.push(h3("div", { key: "notice", className: "cuckoo-fp-banner", "data-tone": "info", role: "status" }, h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, snap.notice)));
+      }
+      if (snap.runError) {
+        configChildren.push(h3("div", { key: "runerr", className: "cuckoo-fp-banner", "data-tone": "error", role: "alert" }, h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, snap.runError)));
+      }
+      if (limitNote) {
+        configChildren.push(h3("div", { key: "limit", className: "cuckoo-fp-banner", "data-tone": "info", role: "status" }, h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, limitNote + "\uFF08\u9ED8\u8BA4\u53EA\u9009\u672C\u63D2\u4EF6\u8DEF\u7531\u7684\u53EF\u6D4B\u6A21\u578B\uFF0C\u6700\u591A " + DEFAULT_SELECTION_LIMIT + " \u4E2A\uFF09")));
+      }
+      if (fallbackNote) {
+        configChildren.push(h3("div", { key: "fallback", className: "cuckoo-fp-banner", "data-tone": "info", role: "status" }, h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, fallbackNote)));
+      }
+      configChildren.push(h3("div", { key: "search", className: "cuckoo-fp-search-row" }, [
+        h3("input", {
+          key: "in",
+          type: "search",
+          className: "cuckoo-fp-search",
+          value: search,
+          placeholder: "\u641C\u7D22 provider \u6216\u6A21\u578B\u2026",
+          "aria-label": "\u641C\u7D22\u6A21\u578B",
+          onChange: (e) => setSearch(e && e.target ? String(e.target.value) : "")
+        }),
+        search ? h3("button", { key: "clr", type: "button", className: "cuckoo-fp-linkbtn", onClick: () => setSearch("") }, "\u6E05\u7A7A\u641C\u7D22") : null,
+        snap.catalogLoading ? h3("span", { key: "ref", className: "cuckoo-fp-meta-line", role: "status" }, "\u6B63\u5728\u5237\u65B0\u76EE\u5F55\u2026") : null
+      ]));
+      const filteredGroups = filterGroups(grouped.groups, search);
+      if (filteredGroups.length === 0) {
+        configChildren.push(h3("div", { key: "no-match", className: "cuckoo-fp-empty" }, [
+          h3("div", { key: "t", className: "cuckoo-fp-empty-title" }, "\u6CA1\u6709\u5339\u914D\u7684\u6A21\u578B"),
+          h3("p", { key: "d", className: "cuckoo-fp-empty-text" }, "\u6CA1\u6709\u627E\u5230\u4E0E\u300C" + search + "\u300D\u5339\u914D\u7684 provider \u6216\u6A21\u578B\u3002"),
+          h3("button", { key: "a", type: "button", className: "cuckoo-fp-btn", onClick: () => setSearch("") }, "\u6E05\u7A7A\u641C\u7D22")
+        ]));
+      }
+      for (const g of filteredGroups) {
+        const gs = groupSelectionState(g, selectedSet);
+        const groupHead = h3("div", { key: "h", className: "cuckoo-fp-group-head" }, [
+          h3("div", { key: "id", className: "cuckoo-fp-group-id" }, [
+            h3("span", { key: "name", className: "cuckoo-fp-group-name" }, g.name),
+            h3("span", { key: "src", className: "cuckoo-fp-source", "data-source": g.source }, g.sourceLabel),
+            g.external ? h3("span", { key: "bill", className: "cuckoo-fp-tag" }, "\u6309\u5176\u8BA1\u8D39\u89C4\u5219\u6D88\u8017\u989D\u5EA6") : null
+          ]),
+          h3("div", { key: "act", className: "cuckoo-fp-group-actions" }, [
+            h3("span", { key: "cnt", className: "cuckoo-fp-group-count" }, "\u5DF2\u9009 " + gs.selected + " / " + gs.total),
+            h3("button", {
+              key: "all",
+              type: "button",
+              className: "cuckoo-fp-linkbtn",
+              disabled: gs.total === 0,
+              "aria-label": (gs.allSelected ? "\u53D6\u6D88\u5168\u9009 " : "\u5168\u9009 ") + g.name + " \u7684\u53EF\u6D4B\u6A21\u578B",
+              onClick: () => toggleGroup(g)
+            }, gs.allSelected ? "\u53D6\u6D88\u5168\u9009" : "\u5168\u9009")
+          ])
+        ]);
+        const rows = g.models.map((m) => {
+          const checked = m.testable && selectedSet.has(m.key);
+          return h3("label", {
+            key: m.key,
+            className: "cuckoo-fp-model",
+            "data-disabled": m.testable ? "false" : "true",
+            "data-checked": checked ? "true" : "false"
+          }, [
+            h3("input", {
+              key: "cb",
+              type: "checkbox",
+              className: "cuckoo-fp-check",
+              checked,
+              disabled: !m.testable,
+              "aria-label": m.modelName + (m.testable ? "" : "\uFF08\u4E0D\u53EF\u6D4B\uFF1A" + m.reason + "\uFF09"),
+              onChange: () => toggleModel(m)
+            }),
+            h3("span", { key: "main", className: "cuckoo-fp-model-main" }, [
+              h3("span", { key: "name", className: "cuckoo-fp-model-name", title: m.modelName }, m.modelName),
+              m.model !== m.modelName ? h3("span", { key: "id", className: "cuckoo-fp-model-id" }, m.model) : null,
+              !m.testable ? h3("span", { key: "reason", className: "cuckoo-fp-model-reason" }, "\u4E0D\u53EF\u6D4B\uFF1A" + m.reason) : null,
+              m.testable && m.external ? h3("span", { key: "ext", className: "cuckoo-fp-tag" }, "\u6309\u5916\u90E8\u8BA1\u8D39") : null
+            ])
+          ]);
+        });
+        configChildren.push(h3("section", { key: "g-" + g.id, className: "cuckoo-fp-group", "aria-label": g.name + "\uFF08" + g.sourceLabel + "\uFF09" }, [
+          groupHead,
+          h3("div", { key: "models", className: "cuckoo-fp-models", role: "group", "aria-label": g.name + " \u7684\u6A21\u578B" }, rows)
+        ]));
+      }
+      const fastCount = probeIdsForMode(probes, "fast").length || 3;
+      const fullCount = probes.length || 5;
+      const probeListText = describeProbeIds(probes, probeIds);
+      const tierOption = (value, name2, desc) => {
+        const checked = mode === value;
+        return h3("label", { key: value, className: "cuckoo-fp-tier-option", "data-checked": checked ? "true" : "false" }, [
+          h3("input", {
+            type: "radio",
+            name: "cuckoo-fp-mode-" + uid,
+            value,
+            checked,
+            onChange: () => setMode(value)
+          }),
+          h3("span", { key: "txt", className: "cuckoo-fp-tier-option-text" }, [
+            h3("span", { key: "n", className: "cuckoo-fp-tier-option-name" }, name2),
+            h3("span", { key: "d", className: "cuckoo-fp-tier-option-desc" }, desc)
+          ])
+        ]);
+      };
+      configChildren.push(h3("div", { key: "tier", className: "cuckoo-fp-tier", role: "group", "aria-label": "\u63A2\u9488\u6863\u4F4D" }, [
+        h3("div", { key: "head", className: "cuckoo-fp-tier-head" }, [
+          h3("span", { key: "title", className: "cuckoo-fp-tier-title" }, "\u63A2\u9488\u6863\u4F4D"),
+          h3("span", { key: "desc", className: "cuckoo-fp-tier-desc" }, "\u63A2\u9488\u662F\u56FA\u5B9A\u516C\u5F00\u7684\u5C0F\u95EE\u9898\uFF0C\u4E0D\u542B\u4F60\u7684\u5BF9\u8BDD\u6216\u6587\u4EF6\u3002")
+        ]),
+        h3("div", { key: "opts", className: "cuckoo-fp-tier-options" }, [
+          tierOption("fast", "\u5FEB\u901F\u7248", "\u6BCF\u6A21\u578B " + fastCount + " \u4E2A\u9ED8\u8BA4\u63A2\u9488\uFF08\u66F4\u7701\u989D\u5EA6\uFF09"),
+          tierOption("full", "\u5B8C\u6574\u7248", "\u6BCF\u6A21\u578B " + fullCount + " \u4E2A\u63A2\u9488\uFF08\u66F4\u5168\u9762\uFF09")
+        ]),
+        probeListText ? h3("div", { key: "probes", className: "cuckoo-fp-tier-probes" }, "\u5F53\u524D\u63A2\u9488\uFF1A" + probeListText) : null
+      ]));
+      if (targets2.length > DEFAULT_SELECTION_LIMIT) {
+        configChildren.push(h3("div", { key: "over", className: "cuckoo-fp-banner", "data-tone": "warn", role: "status" }, h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, "\u5DF2\u624B\u52A8\u9009\u62E9 " + targets2.length + " \u4E2A\u6A21\u578B\uFF0C\u8D85\u8FC7\u9ED8\u8BA4\u4E0A\u9650 " + DEFAULT_SELECTION_LIMIT + " \u4E2A\uFF0C\u5C06\u53D1\u9001\u66F4\u591A\u8BF7\u6C42\u3001\u6D88\u8017\u66F4\u591A\u989D\u5EA6\u3002")));
+      }
+      configChildren.push(h3("div", { key: "cost", className: "cuckoo-fp-cost" }, [
+        h3("p", { key: "txt", className: "cuckoo-fp-cost-text" }, costSummaryText(targets2.length, requests) + (hasExternal ? "" : "")),
+        h3("div", { key: "act", className: "cuckoo-fp-actions" }, [
+          h3("button", {
+            key: "start",
+            type: "button",
+            className: "cuckoo-fp-btn",
+            "data-variant": "primary",
+            disabled: targets2.length === 0 || snap.busy === "starting",
+            onClick: onStart
+          }, snap.busy === "starting" ? "\u6B63\u5728\u542F\u52A8\u2026" : "\u5F00\u59CB\u6D4B\u8BD5\uFF08" + targets2.length + " \u4E2A\u6A21\u578B\uFF09")
+        ])
+      ]));
+    }
+  }
+  const resultChildren = [];
+  if (run) {
+    const results = Array.isArray(run.results) ? run.results : [];
+    const summary = summarizeResults(results);
+    const filtered = filterResults(results, onlyMismatch);
+    const prog = progressOf2(run);
+    const retryTargets = retryTargetsOf(run);
+    const running = run.state === "running";
+    const cancelled = run.state === "cancelled";
+    const retrying = snap.busy === "retrying";
+    const library = cat && cat.library ? cat.library : { version: "\u672A\u77E5", models: 0 };
+    const elapsed = run.startedAt && run.finishedAt ? new Date(String(run.finishedAt)).getTime() - new Date(String(run.startedAt)).getTime() : NaN;
+    const tokens = totalTokensOf(results);
+    const metaParts = [];
+    metaParts.push("\u6307\u7EB9\u5E93 v" + (library.version || "\u672A\u77E5") + (library.models ? "\uFF08" + library.models + " \u4E2A\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
+    metaParts.push("\u63A2\u9488 " + (Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds.length : probeIds.length) + " \u4E2A");
+    if (Number.isFinite(elapsed) && elapsed >= 0) metaParts.push("\u7528\u65F6 " + formatDuration(elapsed));
+    if (tokens > 0) metaParts.push("\u5171\u7EA6 " + tokens + " tokens");
+    if (run.startedAt) metaParts.push("\u5F00\u59CB " + (formatTime(run.startedAt) || String(run.startedAt)));
+    resultChildren.push(h3("div", { key: "progress", className: "cuckoo-fp-progress" }, [
+      h3("div", { key: "head", className: "cuckoo-fp-progress-head" }, [
+        h3("div", { key: "txt", className: "cuckoo-fp-progress-text" }, [
+          h3("span", { key: "main", className: "cuckoo-fp-progress-main" }, "\u5DF2\u5B8C\u6210 " + prog.finished + " / " + prog.total),
+          running && prog.currentLabel ? h3("span", { key: "cur", className: "cuckoo-fp-progress-current" }, "\u6B63\u5728\u6D4B\uFF1A" + prog.currentLabel) : null,
+          !running && cancelled ? h3("span", { key: "cur", className: "cuckoo-fp-progress-current" }, "\u5DF2\u53D6\u6D88\uFF0C\u5DF2\u4FDD\u7559\u5B8C\u6210\u7684\u7ED3\u679C") : null,
+          !running && !cancelled ? h3("span", { key: "cur", className: "cuckoo-fp-progress-current" }, "\u6D4B\u8BD5\u5B8C\u6210") : null
+        ]),
+        running ? h3("button", {
+          key: "cancel",
+          type: "button",
+          className: "cuckoo-fp-btn",
+          "data-variant": "ghost",
+          disabled: snap.busy === "cancelling",
+          onClick: onCancel2
+        }, snap.busy === "cancelling" ? "\u6B63\u5728\u53D6\u6D88\u2026" : "\u53D6\u6D88") : null
+      ]),
+      h3("div", {
+        key: "bar",
+        className: "cuckoo-fp-bar",
+        role: "progressbar",
+        "aria-label": "\u6D4B\u8BD5\u8FDB\u5EA6",
+        "aria-valuemin": 0,
+        "aria-valuemax": prog.total || 1,
+        "aria-valuenow": prog.finished,
+        "aria-valuetext": "\u5DF2\u5B8C\u6210 " + prog.finished + " / " + prog.total
+      }, h3("span", { key: "fill", className: "cuckoo-fp-bar-fill", style: { width: (prog.total > 0 ? Math.min(100, Math.round(prog.finished / prog.total * 100)) : 0) + "%" } }))
+    ]));
+    if (snap.notice) {
+      resultChildren.push(h3("div", { key: "notice", className: "cuckoo-fp-banner", "data-tone": "info", role: "status" }, h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, snap.notice)));
+    }
+    if (snap.runError) {
+      resultChildren.push(h3("div", { key: "runerr", className: "cuckoo-fp-banner", "data-tone": "error", role: "alert" }, [
+        h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, snap.runError),
+        snap.runId ? h3("button", { key: "a", type: "button", className: "cuckoo-fp-linkbtn", onClick: () => {
+          void fingerprintStore.refreshRun(snap.runId);
+        } }, "\u91CD\u8BD5\u8BFB\u53D6") : null
+      ]));
+    }
+    resultChildren.push(h3("div", { key: "summary", className: "cuckoo-fp-summary" }, [
+      h3("p", { key: "txt", className: "cuckoo-fp-summary-text", "aria-live": "polite" }, summaryText(summary)),
+      h3("button", {
+        key: "filter",
+        type: "button",
+        className: "cuckoo-fp-filter",
+        "aria-pressed": onlyMismatch,
+        disabled: summary.mismatch === 0 && !onlyMismatch,
+        onClick: () => setOnlyMismatch((v) => !v)
+      }, onlyMismatch ? "\u53EA\u770B\u4E0D\u4E00\u81F4\uFF1A\u5F00" : "\u53EA\u770B\u4E0D\u4E00\u81F4\uFF08" + summary.mismatch + "\uFF09")
+    ]));
+    resultChildren.push(h3("div", { key: "meta", className: "cuckoo-fp-meta-line" }, metaParts.join(" \xB7 ")));
+    if (results.length === 0) {
+      resultChildren.push(h3("div", { key: "loading-results", className: "cuckoo-fp-loading", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u6D4B\u8BD5\u7ED3\u679C\u2026"));
+    } else if (filtered.length === 0) {
+      resultChildren.push(h3("div", { key: "no-mismatch", className: "cuckoo-fp-empty" }, [
+        h3("div", { key: "t", className: "cuckoo-fp-empty-title" }, "\u6CA1\u6709\u4E0D\u4E00\u81F4\u7684\u6A21\u578B"),
+        h3("p", { key: "d", className: "cuckoo-fp-empty-text" }, "\u5F53\u524D\u7ED3\u679C\u91CC\u6CA1\u6709\u5224\u5B9A\u4E3A\u300C\u4E0D\u4E00\u81F4\u300D\u7684\u6A21\u578B\u3002"),
+        h3("button", { key: "a", type: "button", className: "cuckoo-fp-btn", onClick: () => setOnlyMismatch(false) }, "\u663E\u793A\u5168\u90E8\u7ED3\u679C")
+      ]));
+    }
+    const cards = filtered.map((r) => {
+      const key = targetKey(r.provider, r.model);
+      const st = resultStateOf(r);
+      const verdict = r.verdict || null;
+      const probeList = Array.isArray(r.probes) ? r.probes : [];
+      const evOpen = !!expanded[key];
+      const evId = "cuckoo-fp-ev-" + uid + "-" + key.replace(/[^\w-]/g, "_");
+      const headline = headlineOf(r);
+      const hint = mismatchHintOf(r);
+      const cands = candidatesOf2(verdict, MAX_CANDIDATES);
+      const candLine = cands.length > 0 && (st.state === "match" || st.state === "mismatch" || st.state === "unknown") ? (st.state === "unknown" ? "\u5019\u9009\uFF08\u4EC5\u4F9B\u53C2\u8003\uFF09\uFF1A" : "\u5019\u9009\uFF1A") + candidatesSummary(verdict) : "";
+      const metaBits = [];
+      if (r.ms != null && Number.isFinite(Number(r.ms))) metaBits.push("\u8017\u65F6 " + formatDuration(r.ms));
+      const usageText = formatUsage(r.usage);
+      if (usageText) metaBits.push("\u7528\u91CF " + usageText);
+      if (probeList.length > 0) metaBits.push(probeList.length + " \u4E2A\u63A2\u9488");
+      const children = [];
+      children.push(h3("div", { key: "head", className: "cuckoo-fp-result-head" }, [
+        h3("div", { key: "target", className: "cuckoo-fp-result-target" }, [
+          providerNameOf(r) ? h3("span", { key: "prov", className: "cuckoo-fp-result-provider" }, providerNameOf(r)) : null,
+          h3("span", { key: "model", className: "cuckoo-fp-result-model", title: configNameOf(r) }, configNameOf(r))
+        ]),
+        h3("span", { key: "badge", className: "cuckoo-fp-badge", "data-state": st.state }, [h3(StateIcon, { key: "i", state: st.state }), h3("span", { key: "t" }, st.label)])
+      ]));
+      children.push(h3("div", { key: "headline", className: "cuckoo-fp-headline" }, headline));
+      if (hint) children.push(h3("div", { key: "hint", className: "cuckoo-fp-hint" }, hint));
+      if (candLine) children.push(h3("div", { key: "cands", className: "cuckoo-fp-candidates" }, candLine));
+      if (metaBits.length > 0) {
+        children.push(h3("div", { key: "meta", className: "cuckoo-fp-result-meta" }, metaBits.map((t, i) => h3("span", { key: i, className: "cuckoo-fp-chip" }, t))));
+      }
+      if (probeList.length > 0) {
+        children.push(h3("button", {
+          key: "ev-toggle",
+          type: "button",
+          className: "cuckoo-fp-evidence-toggle",
+          "aria-expanded": evOpen,
+          "aria-controls": evOpen ? evId : void 0,
+          onClick: () => setExpanded((prev) => ({ ...prev || {}, [key]: !prev[key] }))
+        }, (evOpen ? "\u6536\u8D77\u8BC1\u636E" : "\u5C55\u5F00\u8BC1\u636E") + "\uFF08" + probeList.length + " \u4E2A\u63A2\u9488\uFF09"));
+      }
+      if (evOpen && probeList.length > 0) {
+        const probeEls = probeList.map((p, idx) => {
+          const pkey = key + "|" + String(p && p.id != null ? p.id : idx);
+          const title = probeTitleOf(probes, p && p.id);
+          const rules = evidenceForProbe(verdict, p && p.id);
+          const fullOpen = !!expandedProbes[pkey];
+          const rawText = String(p && p.text != null ? p.text : "");
+          const trunc = truncateText(rawText, 160);
+          const shownText = fullOpen ? rawText : trunc.text;
+          const pChildren = [];
+          pChildren.push(h3("div", { key: "head", className: "cuckoo-fp-probe-head" }, [
+            h3("span", { key: "title", className: "cuckoo-fp-probe-title" }, title),
+            h3("span", { key: "status", className: "cuckoo-fp-probe-status", "data-status": String(p && p.status || "") }, probeStatusLabel(p && p.status)),
+            p && p.ms != null && Number.isFinite(Number(p.ms)) ? h3("span", { key: "ms", className: "cuckoo-fp-probe-ms" }, formatDuration(p.ms)) : null
+          ]));
+          if (rules.length > 0) {
+            rules.forEach((e, i) => {
+              pChildren.push(h3("div", { key: "rule-" + i, className: "cuckoo-fp-probe-rule" }, [
+                h3("span", { key: "n", className: "cuckoo-fp-probe-rule-name" }, String(e.rule || "\u89C4\u5219")),
+                h3("span", { key: "m", className: "cuckoo-fp-probe-rule-meta" }, "\u6743\u91CD " + (e.weight != null ? e.weight : "\u2014") + " \xB7 " + (e.matched ? "\u547D\u4E2D" : "\u672A\u547D\u4E2D"))
+              ]));
+              if (e.excerpt) pChildren.push(h3("div", { key: "ex-" + i, className: "cuckoo-fp-probe-excerpt" }, "\u547D\u4E2D\u7247\u6BB5\uFF1A" + String(e.excerpt)));
+            });
+          } else {
+            pChildren.push(h3("div", { key: "norule", className: "cuckoo-fp-probe-rule-none" }, "\u672A\u547D\u4E2D\u89C4\u5219"));
+          }
+          if (rawText) pChildren.push(h3("div", { key: "text", className: "cuckoo-fp-probe-text" }, shownText || "\uFF08\u7A7A\u54CD\u5E94\uFF09"));
+          if (rawText && trunc.truncated) {
+            pChildren.push(h3("button", {
+              key: "more",
+              type: "button",
+              className: "cuckoo-fp-linkbtn",
+              "aria-expanded": fullOpen,
+              onClick: () => setExpandedProbes((prev) => ({ ...prev || {}, [pkey]: !prev[pkey] }))
+            }, fullOpen ? "\u6536\u8D77\u5168\u6587" : "\u5C55\u5F00\u5168\u6587"));
+          }
+          if (p && p.error) pChildren.push(h3("div", { key: "err", className: "cuckoo-fp-probe-error" }, "\u9519\u8BEF\uFF1A" + String(p.error)));
+          return h3("div", { key: pkey, className: "cuckoo-fp-probe" }, pChildren);
+        });
+        children.push(h3("div", { key: "evidence", id: evId, className: "cuckoo-fp-evidence" }, probeEls));
+      }
+      return h3("li", { key, className: "cuckoo-fp-result", "data-state": st.state, "aria-label": targetLabel(r) + "\uFF1A" + st.label }, children);
+    });
+    if (cards.length > 0) {
+      resultChildren.push(h3("ul", { key: "results", className: "cuckoo-fp-results", "aria-label": "\u6D4B\u8BD5\u7ED3\u679C" }, cards));
+    }
+    const actions = [];
+    if (retryTargets.length > 0 && !running) {
+      actions.push(h3("button", { key: "retry", type: "button", className: "cuckoo-fp-btn", "data-variant": "primary", disabled: retrying || !!snap.busy, onClick: onRetry }, retrying ? "\u6B63\u5728\u91CD\u8BD5\u2026" : "\u91CD\u8BD5\u5931\u8D25\u9879\uFF08" + retryTargets.length + " \u4E2A\uFF09"));
+    }
+    actions.push(h3("button", { key: "copy", type: "button", className: "cuckoo-fp-btn", onClick: () => {
+      void onCopyReport();
+    } }, "\u590D\u5236\u62A5\u544A"));
+    actions.push(h3("button", { key: "export", type: "button", className: "cuckoo-fp-btn", onClick: () => {
+      void onExportJson();
+    } }, "\u5BFC\u51FA JSON"));
+    if (!running) {
+      actions.push(h3("button", { key: "again", type: "button", className: "cuckoo-fp-btn", "data-variant": "ghost", title: "\u8FD4\u56DE\u914D\u7F6E\uFF0C\u6309\u5F53\u524D\u52FE\u9009\u91CD\u65B0\u6D4B\u8BD5", disabled: !!snap.busy, onClick: onReset }, "\u518D\u6D4B\u4E00\u6B21"));
+    }
+    if (feedback) actions.push(h3("span", { key: "fb", className: "cuckoo-fp-feedback", role: "status" }, feedback));
+    resultChildren.push(h3("div", { key: "actions", className: "cuckoo-fp-footer-actions" }, actions));
+  }
+  const body = h3("div", { key: "body", className: "cuckoo-fp-body" }, run ? resultChildren : configChildren);
+  const foot = h3("div", { key: "foot", className: "cuckoo-fp-foot" }, [
+    h3("p", { key: "disc", className: "cuckoo-fp-disclaimer" }, DISCLAIMER)
+  ]);
+  const dialog = h3("div", {
+    ref: dialogRef,
+    id: dialogId,
+    key: "dialog",
+    className: "cuckoo-fp-dialog",
+    role: "dialog",
+    "aria-modal": "true",
+    "aria-labelledby": titleId,
+    "aria-describedby": subId,
+    tabIndex: -1
+  }, [head, body, foot]);
+  const overlay = h3("div", { key: "overlay", className: "cuckoo-fp-overlay" }, dialog);
+  if (typeof document === "undefined" || !document.body) return null;
+  return (0, import_react_dom192.createPortal)(overlay, document.body);
+}
+
+// src/client/ModelFingerprintButton.tsx
+var h4 = HostReact4.createElement;
+function ModelFingerprintButton(_props) {
+  const [open, setOpen] = HostReact4.useState(false);
+  const btnRef = HostReact4.useRef(null);
+  const close = HostReact4.useCallback(() => {
+    setOpen(false);
+    const el = btnRef.current;
+    if (el && typeof el.focus === "function") {
+      try {
+        el.focus({ preventScroll: true });
+      } catch (_) {
+        try {
+          el.focus();
+        } catch (_2) {
+        }
+      }
+    }
+  }, []);
+  const toggle = () => setOpen((v) => !v);
+  return h4(HostReact4.Fragment, null, [
+    h4("button", {
+      key: "trigger",
+      ref: btnRef,
+      type: "button",
+      className: "cuckoo-fp-trigger",
+      "aria-label": "\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5",
+      "aria-haspopup": "dialog",
+      "aria-expanded": open,
+      title: TOOLTIP_TEXT,
+      onClick: toggle
+    }, h4(FlaskIcon)),
+    open ? h4(ModelFingerprintPanel, { key: "panel", open, onClose: close, triggerRef: btnRef }) : null
+  ]);
+}
+
 // src/client/slotCompat.ts
 function registerSlot(ctx, key, factory, onWarn) {
   const slots = ctx && ctx.slots;
@@ -109493,8 +112110,8 @@ function ensureStyles() {
   style.textContent = [reset_default, astryx_default, cuckooFontCss, cuckoo_default, cuckoo_default2].join("\n");
 }
 function CuckooHost() {
-  const hostRef = HostReact3.useRef(null);
-  HostReact3.useEffect(() => {
+  const hostRef = HostReact5.useRef(null);
+  HostReact5.useEffect(() => {
     const node = hostRef.current;
     if (!node) return void 0;
     const root = (0, import_client.createRoot)(node);
@@ -109503,18 +112120,18 @@ function CuckooHost() {
       root.unmount();
     };
   }, []);
-  return HostReact3.createElement("div", { ref: hostRef, className: "cuckoo-root" });
+  return HostReact5.createElement("div", { ref: hostRef, className: "cuckoo-root" });
 }
 function CuckooIcon(props2) {
   const size = typeof props2.size === "number" ? props2.size : 18;
-  return HostReact3.createElement(CuckooBirdIcon, { width: size, height: size });
+  return HostReact5.createElement(CuckooBirdIcon, { width: size, height: size });
 }
 function CuckooTrailing() {
-  const [count2, setCount] = HostReact3.useState(() => getPluginUpdateCount());
-  HostReact3.useEffect(() => subscribePluginUpdateState(() => setCount(getPluginUpdateCount())), []);
+  const [count2, setCount] = HostReact5.useState(() => getPluginUpdateCount());
+  HostReact5.useEffect(() => subscribePluginUpdateState(() => setCount(getPluginUpdateCount())), []);
   if (!(count2 > 0)) return null;
   const label = "\u6709 " + count2 + " \u4E2A\u63D2\u4EF6\u53EF\u66F4\u65B0";
-  return HostReact3.createElement("span", { className: "cuckoo-update-dot", role: "img", "aria-label": label, title: label });
+  return HostReact5.createElement("span", { className: "cuckoo-update-dot", role: "img", "aria-label": label, title: label });
 }
 var name = "dsh-cuckoo";
 var inject = ["slots", "layout"];
@@ -109557,6 +112174,11 @@ function apply2(ctx) {
     id: "cuckoo-magpie-accounts",
     order: 20
   }, MagpieSessionAccounts));
+  registerSlot2(ctx, "conversation.input.right", () => ctx.slots.register({
+    name: "conversation.input.right",
+    id: "cuckoo-model-fingerprint",
+    order: 40
+  }, ModelFingerprintButton));
 }
 /*! Bundled license information:
 

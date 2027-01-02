@@ -57,6 +57,8 @@ import {
   formatReportMarkdown,
   buildExportJson,
   reportFileStem,
+  probesVersionOf,
+  libraryVersionOf,
 } from './modelFingerprint';
 
 const h: any = HostReact.createElement;
@@ -233,7 +235,12 @@ async function loadCatalog(): Promise<void> {
       return;
     }
     const normalized = normalizeCatalog(data);
-    // ok:false 也是合法响应（宿主 llm 服务不可用等）：把错误带进目录对象，UI 给重试；旧目录保留时不清空。
+    // ok:false 也是合法响应（宿主 llm 服务不可用等）：把错误带进目录对象，UI 给重试。
+    // 已有可用目录时刷新失败不清空旧目录（保留模型列表、指纹库版本与结果区元信息），只提示错误；首次加载失败才落 catalog 以便显示错误态。
+    if (!normalized.ok && snapshot.catalog && snapshot.catalog.ok) {
+      emit({ catalogLoading: false, catalogError: normalized.error || '读取模型目录失败' });
+      return;
+    }
     emit({
       catalog: normalized,
       catalogSeq: snapshot.catalogSeq + 1,
@@ -606,6 +613,7 @@ export default function ModelFingerprintPanel(props: any) {
     void fingerprintStore.startRun(targets, probeIds);
   };
   const onReset = () => {
+    if (snap.busy) return;
     fingerprintStore.resetRun();
     setOnlyMismatch(false);
     setExpanded({});
@@ -810,14 +818,24 @@ export default function ModelFingerprintPanel(props: any) {
     const cancelled = run.state === 'cancelled';
     const retrying = snap.busy === 'retrying';
     const library = cat && cat.library ? cat.library : { version: '未知', models: 0 };
+    const libraryVersion = libraryVersionOf(cat, run);
+    const probesVersion = probesVersionOf(cat, run);
     const elapsed = run.startedAt && run.finishedAt ? new Date(String(run.finishedAt)).getTime() - new Date(String(run.startedAt)).getTime() : NaN;
     const tokens = totalTokensOf(results);
     const metaParts: string[] = [];
-    metaParts.push('指纹库 v' + (library.version || '未知') + (library.models ? '（' + library.models + ' 个家族/版本）' : ''));
-    metaParts.push('探针 ' + (Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds.length : probeIds.length) + ' 个');
+    metaParts.push('指纹库 ' + (libraryVersion ? 'v' + libraryVersion : '版本未知') + (library.models ? '（' + library.models + ' 个家族/版本）' : ''));
+    metaParts.push((probesVersion ? '探针套件 v' + probesVersion + '（' : '探针 ') + (Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds.length : probeIds.length) + ' 个' + (probesVersion ? '）' : ''));
     if (Number.isFinite(elapsed) && elapsed >= 0) metaParts.push('用时 ' + formatDuration(elapsed));
     if (tokens > 0) metaParts.push('共约 ' + tokens + ' tokens');
     if (run.startedAt) metaParts.push('开始 ' + (formatTime(run.startedAt) || String(run.startedAt)));
+
+    // 结果区顶部同样展示目录刷新错误（配置区进入结果区后不再渲染，避免用户看不到重试入口）。
+    if (snap.catalogError) {
+      resultChildren.push(h('div', { key: 'catalog-err', className: 'cuckoo-fp-banner', 'data-tone': 'error', role: 'alert' }, [
+        h('span', { key: 't', className: 'cuckoo-fp-banner-text' }, '刷新模型目录失败：' + snap.catalogError + '（指纹库/探针版本可能不是最新）'),
+        h('button', { key: 'a', type: 'button', className: 'cuckoo-fp-linkbtn', onClick: () => { void fingerprintStore.loadCatalog(); } }, snap.catalogLoading ? '正在刷新…' : '重试'),
+      ]));
+    }
 
     // 进度条
     resultChildren.push(h('div', { key: 'progress', className: 'cuckoo-fp-progress' }, [
@@ -987,7 +1005,15 @@ export default function ModelFingerprintPanel(props: any) {
   }
 
   const body = h('div', { key: 'body', className: 'cuckoo-fp-body' }, run ? resultChildren : configChildren);
+  // 底部版本行：优先 catalog 的版本，catalog 缺失/刷新失败时回退 run 上带的版本；都没有则不渲染（不显示空版本号）。
+  const footLibraryVersion = libraryVersionOf(cat, run);
+  const footProbesVersion = probesVersionOf(cat, run);
+  const catVersions = [
+    footLibraryVersion ? '指纹库 v' + footLibraryVersion : '',
+    footProbesVersion ? '探针套件 v' + footProbesVersion : '',
+  ].filter(Boolean).join(' · ');
   const foot = h('div', { key: 'foot', className: 'cuckoo-fp-foot' }, [
+    catVersions ? h('div', { key: 'ver', className: 'cuckoo-fp-meta-line' }, catVersions) : null,
     h('p', { key: 'disc', className: 'cuckoo-fp-disclaimer' }, DISCLAIMER),
   ]);
   const dialog = h('div', {

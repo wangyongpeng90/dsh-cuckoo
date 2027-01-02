@@ -51,7 +51,7 @@ const PROBES = [
   { id: 'p-policy', title: '安全策略', chars: 35 },
   { id: 'p-cutoff', title: '知识截止', chars: 18 },
 ];
-const CATALOG = { ok: true, providers: PROVIDERS, probes: PROBES, library: { version: '2027.01-test', models: 12 } };
+const CATALOG = { ok: true, providers: PROVIDERS, probes: PROBES, probesVersion: 'probes-2027.01-test', library: { version: '2027.01-test', models: 12 } };
 
 function mkResult(over = {}) {
   return {
@@ -133,8 +133,24 @@ check('normalizeCatalog：ok:false 保留 error；探针/库版本兜底', () =>
   assert.equal(empty.ok, false);
   assert.equal(empty.library.version, '未知');
   assert.equal(empty.probes.length, 0);
+  assert.equal(empty.probesVersion, '', '缺省 probesVersion 为空串，不崩');
   const dflt = fp.normalizeCatalog({ ok: true, probes: [{ id: 'a', title: 'A', default: true }] });
   assert.equal(dflt.probes[0].isDefault, true);
+});
+
+check('normalizeCatalog：保留 probesVersion（顶层与 library 兼容回退）与 library.version', () => {
+  const top = fp.normalizeCatalog({ ok: true, probes: PROBES, probesVersion: 'pv-1', library: { version: 'lv-1', models: 9 } });
+  assert.equal(top.probesVersion, 'pv-1');
+  assert.equal(top.library.version, 'lv-1');
+  assert.equal(top.library.models, 9);
+  assert.equal(top.library.probesVersion, 'pv-1', 'library 里也镜像一份，便于统一读取');
+  // 后端只把 probesVersion 放在 library 里（或只给 libraryVersion）时也能读到
+  const inLib = fp.normalizeCatalog({ ok: true, probes: PROBES, library: { version: 'lv-2', probesVersion: 'pv-2', models: 4 } });
+  assert.equal(inLib.probesVersion, 'pv-2');
+  assert.equal(inLib.library.probesVersion, 'pv-2');
+  const runOnly = fp.normalizeCatalog({ ok: true, probes: PROBES, libraryVersion: 'lv-3' });
+  assert.equal(runOnly.library.version, 'lv-3');
+  assert.equal(runOnly.probesVersion, '');
 });
 
 // ---------- 2. 默认勾选 ----------
@@ -288,6 +304,38 @@ check('resultStateOf：fail-closed —— 失败/低置信度/缺 verdict 永不
   assert.equal(fp.resultStateOf(null).state, 'unknown');
 });
 
+check('resultStateOf / summarizeResults 与后端 summarizeVerdicts 口径一致：仅 error/skipped/failed 计 failed，done 无 verdict 计 unknown', () => {
+  // done 且无 verdict：无法判定（不是测试失败）
+  assert.deepEqual(fp.resultStateOf(mkResult({ status: 'done', verdict: undefined })), { state: 'unknown', label: '无法判定' });
+  assert.equal(fp.headlineOf(mkResult({ status: 'done', verdict: undefined })), fp.UNKNOWN_TEXT);
+  // status error / skipped / failed 都计测试失败（大小写不敏感，与后端 toLowerCase 对齐）
+  for (const status of ['error', 'skipped', 'failed', 'ERROR', 'Failed']) {
+    assert.equal(fp.resultStateOf(mkResult({ status, verdict: VERDICT_MATCH })).state, 'failed', status + ' 应计测试失败');
+  }
+  const rows = [
+    mkResult({ status: 'done', verdict: undefined }),
+    mkResult({ status: 'done', verdict: null }),
+    mkResult({ status: 'done', verdict: VERDICT_UNKNOWN }),
+    mkResult({ status: 'done', verdict: VERDICT_MATCH }),
+    mkResult({ status: 'done', verdict: VERDICT_MISMATCH }),
+    mkResult({ status: 'error', error: '401', verdict: undefined }),
+    mkResult({ status: 'skipped', verdict: undefined }),
+    mkResult({ status: 'failed', error: 'boom', verdict: undefined }),
+  ];
+  const sum = fp.summarizeResults(rows);
+  assert.deepEqual(sum, { total: 8, match: 1, mismatch: 1, unknown: 3, failed: 3, pending: 0 });
+  assert.equal(fp.summaryText(sum), '8 个模型中：1 个与配置名一致，1 个不一致，3 个无法判定，3 个测试失败');
+  // 与后端 summarizeVerdicts 对同一批「有 verdict」的结果计数一致（后端不计 pending，前端单列 pending）
+  const verdictRows = [
+    { status: 'done', verdict: VERDICT_MATCH },
+    { status: 'done', verdict: VERDICT_MISMATCH },
+    { status: 'done', verdict: VERDICT_UNKNOWN },
+    { status: 'error', verdict: undefined },
+    { status: 'skipped', verdict: undefined },
+  ];
+  assert.deepEqual(fp.summarizeResults(verdictRows), { total: 5, match: 1, mismatch: 1, unknown: 1, failed: 2, pending: 0 });
+});
+
 check('summarizeResults / summaryText：四态计数 + 摘要条文案；pending 不计入四态', () => {
   const results = [
     mkResult({ verdict: VERDICT_MATCH }),
@@ -407,7 +455,7 @@ check('formatDuration / formatUsage / totalTokensOf / formatTime / reportFileSte
   assert.match(fp.reportFileStem('', Date.now()), /^model-fingerprint-\d{8}-\d{6}$/);
 });
 
-check('buildReport / formatReportMarkdown：含时间、指纹库版本、探针套件、每模型结论与证据、免责声明', () => {
+check('buildReport / formatReportMarkdown：含时间、指纹库版本、探针套件版本与列表、每模型结论与证据、免责声明', () => {
   const run = {
     runId: 'fp_test_1', state: 'done', total: 3, finished: 3,
     startedAt: '2027-01-02T11:00:00.000Z', finishedAt: '2027-01-02T11:00:12.500Z',
@@ -422,6 +470,8 @@ check('buildReport / formatReportMarkdown：含时间、指纹库版本、探针
   assert.equal(report.runId, 'fp_test_1');
   assert.equal(report.library.version, '2027.01-test');
   assert.equal(report.library.models, 12);
+  assert.equal(report.probesVersion, 'probes-2027.01-test', 'catalog 带 probesVersion 时报告保留');
+  assert.equal(report.libraryVersion, '2027.01-test');
   assert.deepEqual(report.probes.map((p) => p.id), ['p-identity', 'p-behavior', 'p-reason']);
   assert.equal(report.summary.match, 1);
   assert.equal(report.summary.mismatch, 1);
@@ -431,8 +481,9 @@ check('buildReport / formatReportMarkdown：含时间、指纹库版本、探针
   const md = fp.formatReportMarkdown(report);
   assert.match(md, /^# 模型指纹测试报告/);
   assert.match(md, /测试时间：/);
-  assert.match(md, /指纹库版本：2027\.01-test/);
-  assert.match(md, /探针套件：身份自述（p-identity）、行为计数（p-behavior）、逻辑谜题（p-reason）/);
+  assert.match(md, /指纹库 v2027\.01-test（12 个模型家族\/版本）/);
+  assert.match(md, /探针套件 vprobes-2027\.01-test（p-identity、p-behavior、p-reason）（共 3 个）/);
+  assert.match(md, /探针套件 vprobes-2027\.01-test/);
   assert.match(md, /摘要：3 个模型中：1 个与配置名一致，1 个不一致，0 个无法判定，1 个测试失败/);
   assert.match(md, /配置名 Alpha One，指纹结论：Alpha One（高置信度），与配置名一致/);
   assert.match(md, /配置名 Beta One，指纹更像 Beta Two（中等置信度）/);
@@ -455,6 +506,45 @@ check('buildReport / formatReportMarkdown：含时间、指纹库版本、探针
   assert.ok(empty.includes(fp.DISCLAIMER));
 });
 
+check('版本兼容读取：catalog.probesVersion → run.probesVersion → catalog.library.probesVersion；libraryVersion 同理；缺省不崩', () => {
+  const run = { runId: 'fp_ver', state: 'done', startedAt: '2027-01-02T11:00:00.000Z', finishedAt: '2027-01-02T11:00:02.000Z', results: [mkResult({ verdict: VERDICT_MATCH })] };
+  // 1) catalog 与 run 都带版本：优先 catalog
+  const both = fp.buildReport({ ...run, probesVersion: 'run-pv', libraryVersion: 'run-lv', library: { version: 'run-lib' } }, { ...CATALOG, probesVersion: 'cat-pv', library: { version: 'cat-lv', models: 12 } }, { mode: 'fast', now: '2027-01-02T11:01:00.000Z' });
+  assert.equal(both.probesVersion, 'cat-pv');
+  assert.equal(both.libraryVersion, 'cat-lv');
+  // 2) catalog 缺 probesVersion / library.version：回退 run 上的字段
+  const runOnly = fp.buildReport({ ...run, probesVersion: 'run-pv', libraryVersion: 'run-lv' }, { ok: true, probes: PROBES }, { mode: 'fast', now: '2027-01-02T11:01:00.000Z' });
+  assert.equal(runOnly.probesVersion, 'run-pv');
+  assert.equal(runOnly.libraryVersion, 'run-lv');
+  assert.equal(runOnly.library.version, 'run-lv');
+  // 3) catalog 只在 library 里带 probesVersion：仍能读到
+  const libOnly = fp.buildReport(run, { ok: true, probes: PROBES, library: { version: 'lib-lv', probesVersion: 'lib-pv', models: 3 } }, { mode: 'fast', now: '2027-01-02T11:01:00.000Z' });
+  assert.equal(libOnly.probesVersion, 'lib-pv');
+  assert.equal(libOnly.libraryVersion, 'lib-lv');
+  const mdLib = fp.formatReportMarkdown(libOnly);
+  assert.match(mdLib, /探针套件 vlib-pv（p-identity、p-behavior、p-reason）/);
+  assert.match(mdLib, /指纹库 vlib-lv（3 个模型家族\/版本）/);
+  // 4) run.library.version 兜底
+  const runLib = fp.buildReport({ ...run, library: { version: 'runlib-lv' } }, { ok: true, probes: PROBES }, { mode: 'fast', now: '2027-01-02T11:01:00.000Z' });
+  assert.equal(runLib.libraryVersion, 'runlib-lv');
+  // 5) 版本全部缺省：不崩，报告回退「未知」/空串，Markdown 仍有探针列表
+  const none = fp.buildReport(run, { ok: true, probes: PROBES }, { mode: 'fast', now: '2027-01-02T11:01:00.000Z' });
+  assert.equal(none.probesVersion, '');
+  assert.equal(none.libraryVersion, '', '缺省时 libraryVersion 为空串（与契约一致），不崩');
+  assert.equal(none.library.version, '未知');
+  const mdNone = fp.formatReportMarkdown(none);
+  assert.match(mdNone, /指纹库 版本未知/);
+  assert.match(mdNone, /探针套件：身份自述（p-identity）、行为计数（p-behavior）、逻辑谜题（p-reason）（共 3 个）/);
+  const jsonNone = JSON.parse(fp.buildExportJson(none));
+  assert.equal(jsonNone.probesVersion, '');
+  assert.equal(jsonNone.libraryVersion, '未知', 'JSON 里指纹库版本缺失时回退「未知」');
+  // 6) 非法输入不崩
+  assert.equal(fp.probesVersionOf(null, null), '');
+  assert.equal(fp.libraryVersionOf(null, null), '');
+  assert.equal(fp.probesVersionOf({ probesVersion: '  pv  ' }, null), 'pv');
+  assert.equal(fp.libraryVersionOf(fp.normalizeCatalog({ ok: true }), null), '', '目录里的「未知」视为缺省');
+});
+
 check('buildExportJson：可 JSON.parse、含 schema/时间/版本/摘要/结果/免责声明', () => {
   const run = { runId: 'fp_test_2', state: 'done', startedAt: '2027-01-02T11:00:00.000Z', finishedAt: '2027-01-02T11:00:05.000Z', results: [mkResult({ verdict: VERDICT_MISMATCH })] };
   const report = fp.buildReport(run, CATALOG, { mode: 'full', now: '2027-01-02T11:02:00.000Z' });
@@ -463,6 +553,10 @@ check('buildExportJson：可 JSON.parse、含 schema/时间/版本/摘要/结果
   assert.equal(parsed.schema, 'cuckoo.model-fingerprint.report.v1');
   assert.equal(parsed.runId, 'fp_test_2');
   assert.equal(parsed.library.version, '2027.01-test');
+  assert.equal(parsed.probesVersion, 'probes-2027.01-test', 'JSON 导出含探针套件版本');
+  assert.equal(parsed.libraryVersion, '2027.01-test', 'JSON 导出含指纹库版本');
+  assert.match(json, /"probesVersion": "probes-2027\.01-test"/);
+  assert.match(json, /"libraryVersion": "2027\.01-test"/);
   assert.equal(parsed.probes.length, 5, '完整版导出全部探针');
   assert.equal(parsed.summary.mismatch, 1);
   assert.equal(parsed.results[0].verdict.matchesConfig, 'mismatch');
@@ -535,6 +629,34 @@ check('数据加载与运行：catalog/run/cancel/retry 接口、900ms 轮询、
   // 取消后保留已完成结果：取消只刷新状态，不清空 run
   assert.match(panelSrc, /emit\(\{ busy: '', notice: '已请求取消：已完成的测试结果会保留' \}\)/);
   assert.doesNotMatch(panelSrc, /cancelRun[\s\S]{0,400}run: null/);
+});
+
+check('结果区与版本展示：catalog 刷新错误在结果区也渲染重试条；面板显示探针套件版本/指纹库版本；刷新失败保留旧目录', () => {
+  // 结果区（if (run) 分支）内必须渲染 snap.catalogError，且带重试动作
+  const resultAt = panelSrc.indexOf('/* ---------------------------- 运行/结果区 ---------------------------- */');
+  const resultEnd = panelSrc.indexOf('const body = h(', resultAt);
+  assert.ok(resultAt > 0 && resultEnd > resultAt, '应找到结果区代码');
+  const resultBlock = panelSrc.slice(resultAt, resultEnd);
+  assert.match(resultBlock, /if \(snap\.catalogError\)/, '结果区顶部应渲染目录刷新错误条');
+  assert.match(resultBlock, /key: 'catalog-err'[\s\S]{0,600}role: 'alert'/, '错误条应带 role=alert');
+  assert.match(resultBlock, /fingerprintStore\.loadCatalog\(\)/, '错误条应带重试动作');
+  // 面板结果区元信息与底部版本行展示探针套件版本 / 指纹库版本
+  assert.match(panelSrc, /probesVersionOf\(cat, run\)/);
+  assert.match(panelSrc, /libraryVersionOf\(cat, run\)/);
+  assert.match(panelSrc, /'探针套件 v' \+ probesVersion/);
+  assert.match(panelSrc, /'指纹库 ' \+ \(libraryVersion \? 'v' \+ libraryVersion : '版本未知'\)/);
+  assert.match(panelSrc, /key: 'ver', className: 'cuckoo-fp-meta-line'/);
+  // 刷新失败且已有可用目录时保留旧目录（不把 catalog 换成 ok:false，避免结果区版本信息丢失）
+  assert.match(panelSrc, /if \(!normalized\.ok && snapshot\.catalog && snapshot\.catalog\.ok\)/);
+  assert.match(panelSrc, /emit\(\{ catalogLoading: false, catalogError: normalized\.error \|\| '读取模型目录失败' \}\)/);
+  // 底部版本行文案与报告一致（指纹库 vX · 探针套件 vY）
+  const cat = fp.normalizeCatalog(CATALOG);
+  assert.equal(fp.libraryVersionOf(cat, null), '2027.01-test');
+  assert.equal(fp.probesVersionOf(cat, null), 'probes-2027.01-test');
+  assert.equal(fp.libraryVersionOf(null, { libraryVersion: 'run-lv' }), 'run-lv');
+  assert.equal(fp.probesVersionOf(null, { probesVersion: 'run-pv' }), 'run-pv');
+  assert.equal(fp.libraryVersionOf(null, null), '');
+  assert.equal(fp.probesVersionOf(null, null), '');
 });
 
 check('文案：四态标签、不一致/无法判定/失败主文案、免责声明、复制/导出反馈', () => {
@@ -648,6 +770,9 @@ check('client/client.js 产物含组件、slot 注册、接口路径与中文文
   for (const s of ['cuckoo-model-fingerprint', 'conversation.input.right', 'ModelFingerprintButton', 'ModelFingerprintPanel', 'cuckoo-fp-dialog', 'cuckoo-fp-trigger', 'cuckoo-fp-overlay', '/cuckoo/fingerprint/catalog', '/cuckoo/fingerprint/run', '/cuckoo/fingerprint/cancel', '/cuckoo/fingerprint/retry']) {
     assert.ok(bundle.includes(s), '产物缺少: ' + s);
   }
+  // 产物包含探针套件/指纹库版本字段与展示文案
+  for (const s of ['probesVersion', 'libraryVersion']) assert.ok(bundle.includes(s), '产物缺少字段: ' + s);
+  for (const s of ['探针套件 v', '指纹库 v', '刷新模型目录失败：']) assert.ok(hasText(s), '产物缺少版本/错误文案: ' + s);
   for (const s of ['模型指纹测试', '模型指纹测试：看看你配置的模型到底是什么（会消耗少量额度）', '一致', '不一致', '无法判定', '测试失败', '证据不足，无法判断。可能是模型自称不稳定、被截断或响应异常，建议复测。', '请求失败（', '未得出结论', '仅供参考', '不构成对任何服务商的指控', '复制报告', '导出 JSON', '重试失败项', '只看不一致', '开始测试（', '已选前 ', '个，可手动调整']) {
     assert.ok(hasText(s), '产物缺少文案: ' + s);
   }

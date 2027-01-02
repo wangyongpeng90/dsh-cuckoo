@@ -44,6 +44,7 @@ To remove this block, run `astryx init --remove-agents`, which removes it from t
 - 上面 ASTRYX 自动块（`ASTRYX:START` 到 `ASTRYX:END` 之间）的规则仍然有效：不用原生 `<div>`/`<span>`，先读 `astryx component <Name>` 再传 props，`Badge` 只用于计数，颜色/圆角/密度走主题。**不要手改自动块里的内容**，自定义约定写在本节。
 - UI 代码改动集中在 `src/client/` 与 `src/themes/cuckoo/`（只有替换字体文件时才改 `scripts/build-theme-fonts.mjs`）。不要为 UI 刷新改 `lib/` 的路由、provider、Magpie 加载逻辑；不要升级 Astryx 版本；不要顺手改 `package.json` 的版本号。
 - 改完必须重建并一起提交 `client/client.js`；只改源码不重建，DSH 看到的还是旧界面。
+- **重建 `client/client.js` 后如果 cuckoo 侧栏菜单消失**：这是 DSH 桌面端的启动快照机制，不是插件代码坏了。桌面端只在启动 Host 时取一次启动图（`__DSH_BOOT__`，含各插件 `client.js` 的 rev）；运行中重建 `client.js` 后 Host 只提供新 rev，旧 rev 返回 404，页面按启动快照请求旧 rev 会 `import failed`，`sidebar.panellist` 等 slot 注册不上。**规避**：改完前端等 DSH 空闲时再重建并提交，然后重启 DSH（退出重开）让启动图刷新；或在重建前确认用户当前没有开着 DSH 窗口。不要靠刷新页面解决——页面刷新拿到的仍是启动快照。
 
 ## 文件地图
 

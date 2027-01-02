@@ -185,7 +185,7 @@ export function mainWindowAmountText(main: any): string {
 
 // 见 261229-co9vms。插件没有统一的汇总标记。只用同单位分项的上限校验已有汇总窗口，
 // 不合成新的额度或比例，也不把窗口名当作协议。匹配不唯一时仍按通用主窗口规则选择。
-function reportedSummary(wins: any[]) {
+export function reportedSummary(wins: any[]) {
   const candidates = wins.filter((w) => {
     if (!(w.limit > 0) || windowPercent(w) == null) return false;
     const parts = wins.filter((p) => p !== w && (p.unit || '') === (w.unit || '')

@@ -11,6 +11,8 @@ import cuckooLayoutCss from './cuckoo.css';
 import { CuckooBirdIcon } from './icons';
 import CuckooPage from './CuckooPage';
 import MagpieAccountBadge from './MagpieAccountBadge';
+import MagpieSessionAccounts from './MagpieSessionAccounts';
+import { registerSlot as registerHostSlot } from './slotCompat';
 import { getPluginUpdateCount, subscribePluginUpdateState } from './pluginUpdateSignal';
 import { setAskAiHost } from './magpieAskAi';
 
@@ -65,24 +67,48 @@ function CuckooTrailing() {
 export const name = 'dsh-cuckoo';
 export const inject = ['slots', 'layout'];
 
+/**
+ * 向宿主 slot 注册一个部件；宿主版本较旧、没有声明该 slot 时安静跳过，绝不让整个插件的 apply() 失败。
+ * 容错逻辑在 slotCompat.ts（纯函数，可单测）：缺 slots 服务 / 缺 inject / 未知 slot 抛错都只告警一次。
+ * 这样即使宿主的会话面板/输入框 dock 布局不同，插件仍可安装、cuckoo 管理页仍可用。
+ */
+const warnedSlots = new Set<string>();
+function registerSlot(ctx: any, key: string, factory: () => any): void {
+  registerHostSlot(ctx, key, factory, (slotKey, error) => {
+    if (warnedSlots.has(slotKey)) return;
+    warnedSlots.add(slotKey);
+    try {
+      // eslint-disable-next-line no-console
+      console.warn('[dsh-cuckoo] 跳过不可用的宿主 slot：' + slotKey + '（' + (error && (error as any).message ? (error as any).message : String(error)) + '）');
+    } catch (_) { /* ignore */ }
+  });
+}
+
 export function apply(ctx: any) {
   ensureStyles();
   // 「问 AI」入口需要宿主 ctx 的 conversation / uiWorkspace 服务；AI 与 /cuckoo 不再自动跳转页面，
   // 因此不订阅任何导航信号。见 docs/requirements/270101-vn587t-magpie-ai-guide.md。
-  setAskAiHost(ctx);
-  ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: PANEL_ID, locale: 'cuckoo' }, CuckooHost));
-  ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+  try { setAskAiHost(ctx); } catch (_) { /* 宿主服务缺失时仅影响「问 AI」，不影响管理页 */ }
+  registerSlot(ctx, 'main', () => ctx.slots.register({ name: 'main', key: PANEL_ID, locale: 'cuckoo' }, CuckooHost));
+  registerSlot(ctx, 'sidebar.panellist', () => ctx.slots.register({
     name: 'sidebar.panellist', id: PANEL_ID, order: 20,
     label: () => 'cuckoo',
   }, CuckooIcon));
   // 面板行尾的行内内容（非交互）：用同一个面板 id 挂上可更新红点，折叠成图标栏时宿主会把它叠在图标右上角。
-  ctx.slots.inject('sidebar.panellist.trailing', () => ctx.slots.register({
+  registerSlot(ctx, 'sidebar.panellist.trailing', () => ctx.slots.register({
     name: 'sidebar.panellist.trailing', id: PANEL_ID, order: 20,
   }, CuckooTrailing));
   // 输入框下方状态栏（轮次/步数、token、缓存命中、上下文占比那一排）里的 magpie 账号与用量：只有当前会话用过 magpie 路由时才显示（数据来自 /cuckoo/magpie/session-account）。
-  ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
+  registerSlot(ctx, 'conversation.composer.dock', () => ctx.slots.register({
     name: 'conversation.composer.dock',
     id: 'cuckoo-magpie-account',
     order: 50,
   }, MagpieAccountBadge));
+  // 会话面板「环境」区块里的 Magpie 账号列表（按轮询排序、最多 3 条折叠；只有当前会话走过 magpie 路由时才显示，数据来自 /cuckoo/magpie/session-account）。
+  // 见 docs/requirements/270102-k3m9xw-session-panel-accounts.md。
+  registerSlot(ctx, 'conversation.session.panel.environment.row', () => ctx.slots.register({
+    name: 'conversation.session.panel.environment.row',
+    id: 'cuckoo-magpie-accounts',
+    order: 20,
+  }, MagpieSessionAccounts));
 }

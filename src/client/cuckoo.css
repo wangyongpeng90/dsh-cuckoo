@@ -1407,3 +1407,222 @@
     position: static;
   }
 }
+
+/* 见 270102-50n7a5：服务商详情「账号」页签顶部的「所有账号总积分」汇总卡片。
+   窄容器里标题、数字与说明允许折行；只用主题 token，不写死 hex/px。 */
+.cuckoo-root .cuckoo-detail-credits-total {
+  margin-bottom: var(--spacing-3);
+  min-width: 0;
+}
+.cuckoo-root .cuckoo-detail-credits-total-head {
+  min-width: 0;
+  border-radius: var(--radius-inner);
+  cursor: default;
+}
+.cuckoo-root .cuckoo-detail-credits-total-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cuckoo-root .cuckoo-detail-credits-total-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 会话面板「环境」区块里的 Magpie 账号列表（见 docs/requirements/270102-k3m9xw-session-panel-accounts.md）。
+   渲染在宿主 React 树里（不在 .cuckoo-root 内），所以选择器不加 .cuckoo-root 前缀，只作用于 .cuckoo-magpie-accounts；
+   行 DOM 复用宿主 data-session-panel-row / data-row-part 结构，颜色/字号只用宿主 --dsw-* 变量 + color-mix。
+   宿主给行的基础样式（flex、min-height 28px、font xs-13、padding 0 6px）已够用，这里只覆盖需要多列/换行的部分。 */
+.cuckoo-magpie-accounts {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-row {
+  flex: none;
+  min-width: 0;
+  min-height: 28px;
+  align-items: center;
+}
+
+/* 状态环占宿主 16px 图标位，但用 20px 小环对齐账号详情的折叠环；宿主 svg 16px 规则在此覆盖。 */
+.cuckoo-magpie-accounts [data-row-part="icon"].cuckoo-magpie-accounts-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  cursor: default;
+}
+
+.cuckoo-magpie-accounts [data-row-part="icon"].cuckoo-magpie-accounts-icon > svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex: none;
+  color: var(--dsw-alias-label-tertiary, #9ca3af);
+}
+
+/* 分档与状态栏胶囊/账号页一致：ok = business 蓝、warn = 橙（≥90%）、full = 红（≥100%）、neutral = 无用量灰。 */
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="ok"] {
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="warn"] {
+  color: color-mix(in srgb, var(--dsw-alias-state-warn-label, #dd8629) 62%, var(--dsw-alias-label-primary, #0f1115));
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="full"] {
+  color: color-mix(in srgb, var(--dsw-alias-state-error-primary, #ec1313) 70%, var(--dsw-alias-label-primary, #0f1115));
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-ring[data-tone="neutral"] {
+  color: var(--dsw-alias-label-tertiary, #9ca3af);
+}
+
+/* 宿主 [data-row-part=content] 是单行省略；这里改成一行多段：名字（可省略）+「当前」+ 状态 + 套餐。 */
+.cuckoo-magpie-accounts [data-row-part="content"].cuckoo-magpie-accounts-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-name {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary, #0f1115);
+}
+
+/* 小号 pill：套餐用宿主的 hover 浅底 + 次要文字；「当前」用 business 蓝轻染 + 混入主文字色保证对比度。 */
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: var(--dsw-radius-xs, 4px);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-plan {
+  color: var(--dsw-alias-label-secondary, #61666b);
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-current {
+  color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 78%, var(--dsw-alias-label-primary, #0f1115));
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4176e6) 12%, transparent);
+}
+
+/* 状态点 + 可见文字：使用中 = business 蓝点 + 主色 medium；空闲 = idle 灰点 + 三级文字。 */
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-tertiary, #9ca3af);
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dsw-alias-state-idle-primary, #9ca3af);
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status[data-active="true"] {
+  color: var(--dsw-alias-label-primary, #0f1115);
+  font-weight: 500;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-status[data-active="true"] .cuckoo-magpie-accounts-dot {
+  background: var(--dsw-alias-state-business-primary, #4176e6);
+}
+
+/* 折叠按钮行：与宿主 PanelFold 同构（div[data-session-panel-row=fold] > button[data-row-part=body]），
+   宿主面板样式表已给 button 重置、整行 hover/active 浅底与键盘焦点环；这里补 12px 三级文字和 14px 箭头。 */
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row {
+  flex: none;
+  min-width: 0;
+  min-height: 28px;
+  align-items: center;
+  color: var(--dsw-alias-label-tertiary, #9ca3af);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row > button[data-row-part="body"].cuckoo-magpie-accounts-fold {
+  flex: auto;
+  min-width: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="icon"].cuckoo-magpie-accounts-fold-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="icon"].cuckoo-magpie-accounts-fold-icon > svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row [data-row-part="content"].cuckoo-magpie-accounts-fold-label {
+  flex: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row:hover {
+    color: var(--dsw-alias-label-secondary, #61666b);
+  }
+}
+
+.cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row:has(> button:focus-visible) {
+  color: var(--dsw-alias-label-secondary, #61666b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuckoo-magpie-accounts .cuckoo-magpie-accounts-fold-row > button {
+    transition: none;
+  }
+}

@@ -110634,12 +110634,18 @@ function normalizeCatalog(raw) {
     probes.push({ id, title: String(p.title || id), chars: Number(p.chars) || 0, isDefault: p.default === true });
   }
   const lib = r.library && typeof r.library === "object" ? r.library : {};
+  const probesVersion = String(r.probesVersion || lib.probesVersion || "").trim();
   return {
     ok: r.ok === true,
     error: r.error ? String(r.error) : "",
     providers: normalizeProviders(r.providers),
     probes,
-    library: { version: String(lib.version || "\u672A\u77E5"), models: Number(lib.models) || 0 }
+    probesVersion,
+    library: {
+      version: String(lib.version || r.libraryVersion || "\u672A\u77E5"),
+      models: Number(lib.models) || 0,
+      probesVersion
+    }
   };
 }
 function defaultSelection(providers, limit = DEFAULT_SELECTION_LIMIT) {
@@ -110769,8 +110775,8 @@ function confidenceWord(band) {
 }
 function resultStateOf(result) {
   const r = result && typeof result === "object" ? result : {};
-  const status = String(r.status || "");
-  if (status === "error" || status === "skipped") return { state: "failed", label: STATE_LABELS.failed };
+  const status = String(r.status || "").toLowerCase();
+  if (status === "error" || status === "skipped" || status === "failed") return { state: "failed", label: STATE_LABELS.failed };
   if (status === "pending" || status === "running") return { state: "pending", label: status === "running" ? "\u6D4B\u8BD5\u4E2D" : STATE_LABELS.pending };
   const v = r.verdict;
   if (!v || typeof v !== "object") return { state: "unknown", label: STATE_LABELS.unknown };
@@ -110807,7 +110813,7 @@ function summaryText(summary) {
 }
 function failureReasonOf(result) {
   const r = result && typeof result === "object" ? result : {};
-  if (String(r.status || "") === "skipped") return "\u5DF2\u53D6\u6D88";
+  if (String(r.status || "").toLowerCase() === "skipped") return "\u5DF2\u53D6\u6D88";
   const direct = String(r.error || "").trim();
   if (direct) return direct.length > 120 ? direct.slice(0, 120) + "\u2026" : direct;
   const probes = Array.isArray(r.probes) ? r.probes : [];
@@ -110886,11 +110892,12 @@ function truncateText(text2, max = 160) {
 function headlineOf(result) {
   const r = result && typeof result === "object" ? result : {};
   const st = resultStateOf(r);
+  const status = String(r.status || "").toLowerCase();
   if (st.state === "failed") {
-    if (String(r.status || "") === "skipped") return SKIPPED_TEXT;
+    if (status === "skipped") return SKIPPED_TEXT;
     return "\u8BF7\u6C42\u5931\u8D25\uFF08" + failureReasonOf(r) + "\uFF09\uFF0C\u672A\u5F97\u51FA\u7ED3\u8BBA";
   }
-  if (st.state === "pending") return String(r.status || "") === "running" ? "\u6B63\u5728\u6D4B\u8BD5\u2026" : "\u7B49\u5F85\u6D4B\u8BD5\u2026";
+  if (st.state === "pending") return status === "running" ? "\u6B63\u5728\u6D4B\u8BD5\u2026" : "\u7B49\u5F85\u6D4B\u8BD5\u2026";
   if (st.state === "unknown") return UNKNOWN_TEXT;
   const top = r.verdict && r.verdict.top ? r.verdict.top : null;
   const target = String(top && (top.label || top.version || top.family) || "\u672A\u77E5");
@@ -110906,7 +110913,7 @@ function progressOf2(run) {
   const r = run && typeof run === "object" ? run : {};
   const results = Array.isArray(r.results) ? r.results : [];
   const total = Number(r.total) || results.length || 0;
-  const terminal = results.filter((x) => x && (x.status === "done" || x.status === "error" || x.status === "skipped")).length;
+  const terminal = results.filter((x) => x && (x.status === "done" || x.status === "error" || x.status === "skipped" || x.status === "failed")).length;
   const finishedRaw = typeof r.finished === "number" && Number.isFinite(r.finished) ? r.finished : terminal;
   const finished = Math.max(0, Math.min(total || finishedRaw, finishedRaw));
   const runningItem = results.find((x) => x && x.status === "running") || null;
@@ -110926,7 +110933,7 @@ function retryTargetsOf(run) {
   const seen = /* @__PURE__ */ new Set();
   for (const r of results) {
     if (!r) continue;
-    if (r.status !== "error" && r.status !== "skipped" && r.status !== "pending") continue;
+    if (r.status !== "error" && r.status !== "skipped" && r.status !== "failed" && r.status !== "pending") continue;
     const key = targetKey(r.provider, r.model);
     if (seen.has(key)) continue;
     seen.add(key);
@@ -110991,6 +110998,20 @@ function reportFileStem(runId, now4) {
   const p = (x) => String(x).padStart(2, "0");
   return "model-fingerprint-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
 }
+function probesVersionOf(catalog, run) {
+  const cat = catalog && typeof catalog === "object" ? catalog : {};
+  const r = run && typeof run === "object" ? run : {};
+  const lib = cat.library && typeof cat.library === "object" ? cat.library : {};
+  return String(cat.probesVersion || r.probesVersion || lib.probesVersion || "").trim();
+}
+function libraryVersionOf(catalog, run) {
+  const cat = catalog && typeof catalog === "object" ? catalog : {};
+  const r = run && typeof run === "object" ? run : {};
+  const lib = cat.library && typeof cat.library === "object" ? cat.library : {};
+  const runLib = r.library && typeof r.library === "object" ? r.library : {};
+  const raw = String(lib.version || r.libraryVersion || runLib.version || "").trim();
+  return raw && raw !== "\u672A\u77E5" ? raw : "";
+}
 function buildReport(run, catalog, options = {}) {
   const r = run && typeof run === "object" ? run : {};
   const cat = catalog && typeof catalog === "object" ? catalog : {};
@@ -111008,7 +111029,9 @@ function buildReport(run, catalog, options = {}) {
     startedAt: r.startedAt ? String(r.startedAt) : "",
     finishedAt: r.finishedAt ? String(r.finishedAt) : "",
     generatedAt: now4.toISOString(),
-    library: { version: String(lib.version || "\u672A\u77E5"), models: Number(lib.models) || 0 },
+    probesVersion: probesVersionOf(cat, r),
+    libraryVersion: libraryVersionOf(cat, r),
+    library: { version: libraryVersionOf(cat, r) || "\u672A\u77E5", models: Number(lib.models) || 0 },
     probes: probeList,
     results,
     summary: summarizeResults(results),
@@ -111060,6 +111083,9 @@ function formatReportMarkdown(report2) {
   const results = Array.isArray(rep.results) ? rep.results : [];
   const probes = Array.isArray(rep.probes) ? rep.probes : [];
   const lib = rep.library && typeof rep.library === "object" ? rep.library : {};
+  const probesVersion = String(rep.probesVersion || lib.probesVersion || "").trim();
+  const libraryVersionRaw = String(rep.libraryVersion || lib.version || "").trim();
+  const libraryVersion = libraryVersionRaw && libraryVersionRaw !== "\u672A\u77E5" ? libraryVersionRaw : "";
   const lines = [];
   lines.push("# " + (rep.title || "\u6A21\u578B\u6307\u7EB9\u6D4B\u8BD5\u62A5\u544A"));
   lines.push("");
@@ -111073,9 +111099,10 @@ function formatReportMarkdown(report2) {
   }
   lines.push(timeLine);
   if (rep.generatedAt) lines.push("- \u62A5\u544A\u751F\u6210\u65F6\u95F4\uFF1A" + (formatTime(rep.generatedAt) || String(rep.generatedAt)));
-  lines.push("- \u6307\u7EB9\u5E93\u7248\u672C\uFF1A" + String(lib.version || "\u672A\u77E5") + (lib.models ? "\uFF08" + lib.models + " \u4E2A\u6A21\u578B\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
+  lines.push("- \u6307\u7EB9\u5E93 " + (libraryVersion ? "v" + libraryVersion : "\u7248\u672C\u672A\u77E5") + (lib.models ? "\uFF08" + lib.models + " \u4E2A\u6A21\u578B\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
   const probeText = probes.map((p) => String(p.title || p.id) + "\uFF08" + String(p.id) + "\uFF09").join("\u3001");
-  lines.push("- \u63A2\u9488\u5957\u4EF6\uFF1A" + (probeText || "\u672A\u8BB0\u5F55") + "\uFF08\u5171 " + probes.length + " \u4E2A\uFF09");
+  const probeIds = probes.map((p) => String(p.id)).filter(Boolean);
+  lines.push("- \u63A2\u9488\u5957\u4EF6" + (probesVersion ? " v" + probesVersion + "\uFF08" + (probeIds.join("\u3001") || "\u672A\u8BB0\u5F55") + "\uFF09" : "\uFF1A" + (probeText || "\u672A\u8BB0\u5F55")) + "\uFF08\u5171 " + probes.length + " \u4E2A\uFF09");
   if (rep.runId) lines.push("- \u6279\u6B21\uFF1A" + String(rep.runId));
   lines.push("- \u6458\u8981\uFF1A" + summaryText(rep.summary || summarizeResults(results)));
   const tokens = totalTokensOf(results);
@@ -111110,6 +111137,8 @@ function buildExportJson(report2) {
     startedAt: rep.startedAt || "",
     finishedAt: rep.finishedAt || "",
     exportedAt: rep.generatedAt || (/* @__PURE__ */ new Date()).toISOString(),
+    probesVersion: String(rep.probesVersion || rep.library && rep.library.probesVersion || ""),
+    libraryVersion: String(rep.libraryVersion || rep.library && rep.library.version || "\u672A\u77E5"),
     library: rep.library || { version: "\u672A\u77E5", models: 0 },
     probes: Array.isArray(rep.probes) ? rep.probes : [],
     summary: rep.summary || summarizeResults(rep.results || []),
@@ -111264,6 +111293,10 @@ async function loadCatalog() {
       return;
     }
     const normalized = normalizeCatalog(data);
+    if (!normalized.ok && snapshot.catalog && snapshot.catalog.ok) {
+      emit2({ catalogLoading: false, catalogError: normalized.error || "\u8BFB\u53D6\u6A21\u578B\u76EE\u5F55\u5931\u8D25" });
+      return;
+    }
     emit2({
       catalog: normalized,
       catalogSeq: snapshot.catalogSeq + 1,
@@ -111638,6 +111671,7 @@ function ModelFingerprintPanel(props2) {
     void fingerprintStore.startRun(targets2, probeIds);
   };
   const onReset = () => {
+    if (snap.busy) return;
     fingerprintStore.resetRun();
     setOnlyMismatch(false);
     setExpanded({});
@@ -111843,14 +111877,24 @@ function ModelFingerprintPanel(props2) {
     const cancelled = run.state === "cancelled";
     const retrying = snap.busy === "retrying";
     const library = cat && cat.library ? cat.library : { version: "\u672A\u77E5", models: 0 };
+    const libraryVersion = libraryVersionOf(cat, run);
+    const probesVersion = probesVersionOf(cat, run);
     const elapsed = run.startedAt && run.finishedAt ? new Date(String(run.finishedAt)).getTime() - new Date(String(run.startedAt)).getTime() : NaN;
     const tokens = totalTokensOf(results);
     const metaParts = [];
-    metaParts.push("\u6307\u7EB9\u5E93 v" + (library.version || "\u672A\u77E5") + (library.models ? "\uFF08" + library.models + " \u4E2A\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
-    metaParts.push("\u63A2\u9488 " + (Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds.length : probeIds.length) + " \u4E2A");
+    metaParts.push("\u6307\u7EB9\u5E93 " + (libraryVersion ? "v" + libraryVersion : "\u7248\u672C\u672A\u77E5") + (library.models ? "\uFF08" + library.models + " \u4E2A\u5BB6\u65CF/\u7248\u672C\uFF09" : ""));
+    metaParts.push((probesVersion ? "\u63A2\u9488\u5957\u4EF6 v" + probesVersion + "\uFF08" : "\u63A2\u9488 ") + (Array.isArray(run.probeIds) && run.probeIds.length > 0 ? run.probeIds.length : probeIds.length) + " \u4E2A" + (probesVersion ? "\uFF09" : ""));
     if (Number.isFinite(elapsed) && elapsed >= 0) metaParts.push("\u7528\u65F6 " + formatDuration(elapsed));
     if (tokens > 0) metaParts.push("\u5171\u7EA6 " + tokens + " tokens");
     if (run.startedAt) metaParts.push("\u5F00\u59CB " + (formatTime(run.startedAt) || String(run.startedAt)));
+    if (snap.catalogError) {
+      resultChildren.push(h3("div", { key: "catalog-err", className: "cuckoo-fp-banner", "data-tone": "error", role: "alert" }, [
+        h3("span", { key: "t", className: "cuckoo-fp-banner-text" }, "\u5237\u65B0\u6A21\u578B\u76EE\u5F55\u5931\u8D25\uFF1A" + snap.catalogError + "\uFF08\u6307\u7EB9\u5E93/\u63A2\u9488\u7248\u672C\u53EF\u80FD\u4E0D\u662F\u6700\u65B0\uFF09"),
+        h3("button", { key: "a", type: "button", className: "cuckoo-fp-linkbtn", onClick: () => {
+          void fingerprintStore.loadCatalog();
+        } }, snap.catalogLoading ? "\u6B63\u5728\u5237\u65B0\u2026" : "\u91CD\u8BD5")
+      ]));
+    }
     resultChildren.push(h3("div", { key: "progress", className: "cuckoo-fp-progress" }, [
       h3("div", { key: "head", className: "cuckoo-fp-progress-head" }, [
         h3("div", { key: "txt", className: "cuckoo-fp-progress-text" }, [
@@ -112014,7 +112058,14 @@ function ModelFingerprintPanel(props2) {
     resultChildren.push(h3("div", { key: "actions", className: "cuckoo-fp-footer-actions" }, actions));
   }
   const body = h3("div", { key: "body", className: "cuckoo-fp-body" }, run ? resultChildren : configChildren);
+  const footLibraryVersion = libraryVersionOf(cat, run);
+  const footProbesVersion = probesVersionOf(cat, run);
+  const catVersions = [
+    footLibraryVersion ? "\u6307\u7EB9\u5E93 v" + footLibraryVersion : "",
+    footProbesVersion ? "\u63A2\u9488\u5957\u4EF6 v" + footProbesVersion : ""
+  ].filter(Boolean).join(" \xB7 ");
   const foot = h3("div", { key: "foot", className: "cuckoo-fp-foot" }, [
+    catVersions ? h3("div", { key: "ver", className: "cuckoo-fp-meta-line" }, catVersions) : null,
     h3("p", { key: "disc", className: "cuckoo-fp-disclaimer" }, DISCLAIMER)
   ]);
   const dialog = h3("div", {

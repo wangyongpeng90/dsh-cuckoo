@@ -157,12 +157,18 @@ export function normalizeCatalog(raw: any): any {
     probes.push({ id, title: String(p.title || id), chars: Number(p.chars) || 0, isDefault: p.default === true });
   }
   const lib = r.library && typeof r.library === 'object' ? r.library : {};
+  const probesVersion = String(r.probesVersion || lib.probesVersion || '').trim();
   return {
     ok: r.ok === true,
     error: r.error ? String(r.error) : '',
     providers: normalizeProviders(r.providers),
     probes,
-    library: { version: String(lib.version || '未知'), models: Number(lib.models) || 0 },
+    probesVersion,
+    library: {
+      version: String(lib.version || r.libraryVersion || '未知'),
+      models: Number(lib.models) || 0,
+      probesVersion,
+    },
   };
 }
 
@@ -327,15 +333,17 @@ export function confidenceWord(band: any): string {
 
 /**
  * 四态判定（fail-closed）：
- *  - status error / skipped → failed（测试失败，绝不计入一致）；
+ *  - status error / skipped / failed → failed（测试失败，绝不计入一致）；
  *  - status pending / running → pending（运行中占位，不计入四态统计）；
+ *  - status done 且无 verdict（或 verdict 不完整/低置信度/matchesConfig 非 match/mismatch）→ unknown；
  *  - verdict 缺失 / inconclusive / top 缺失 / 置信度低 / matchesConfig 非 match/mismatch → unknown（无法判定）；
  *  - matchesConfig mismatch → mismatch；match → match。
+ * 口径与后端 summarizeVerdicts 对齐：仅 status error / skipped / failed 计 failed，done 且无 verdict 计 unknown。
  */
 export function resultStateOf(result: any): any {
   const r = result && typeof result === 'object' ? result : {};
-  const status = String(r.status || '');
-  if (status === 'error' || status === 'skipped') return { state: 'failed' as ResultState, label: STATE_LABELS.failed };
+  const status = String(r.status || '').toLowerCase();
+  if (status === 'error' || status === 'skipped' || status === 'failed') return { state: 'failed' as ResultState, label: STATE_LABELS.failed };
   if (status === 'pending' || status === 'running') return { state: 'pending' as ResultState, label: status === 'running' ? '测试中' : STATE_LABELS.pending };
   const v = r.verdict;
   if (!v || typeof v !== 'object') return { state: 'unknown' as ResultState, label: STATE_LABELS.unknown };
@@ -378,7 +386,7 @@ export function summaryText(summary: any): string {
 /** 失败原因：优先模型级 error，其次第一个失败探针的 error / 超时；截断过长文本。 */
 export function failureReasonOf(result: any): string {
   const r = result && typeof result === 'object' ? result : {};
-  if (String(r.status || '') === 'skipped') return '已取消';
+  if (String(r.status || '').toLowerCase() === 'skipped') return '已取消';
   const direct = String(r.error || '').trim();
   if (direct) return direct.length > 120 ? direct.slice(0, 120) + '…' : direct;
   const probes = Array.isArray(r.probes) ? r.probes : [];
@@ -469,11 +477,12 @@ export function truncateText(text: any, max: number = 160): any {
 export function headlineOf(result: any): string {
   const r = result && typeof result === 'object' ? result : {};
   const st = resultStateOf(r);
+  const status = String(r.status || '').toLowerCase();
   if (st.state === 'failed') {
-    if (String(r.status || '') === 'skipped') return SKIPPED_TEXT;
+    if (status === 'skipped') return SKIPPED_TEXT;
     return '请求失败（' + failureReasonOf(r) + '），未得出结论';
   }
-  if (st.state === 'pending') return String(r.status || '') === 'running' ? '正在测试…' : '等待测试…';
+  if (st.state === 'pending') return status === 'running' ? '正在测试…' : '等待测试…';
   if (st.state === 'unknown') return UNKNOWN_TEXT;
   const top = r.verdict && r.verdict.top ? r.verdict.top : null;
   const target = String((top && (top.label || top.version || top.family)) || '未知');
@@ -493,7 +502,7 @@ export function progressOf(run: any): any {
   const r = run && typeof run === 'object' ? run : {};
   const results = Array.isArray(r.results) ? r.results : [];
   const total = Number(r.total) || results.length || 0;
-  const terminal = results.filter((x: any) => x && (x.status === 'done' || x.status === 'error' || x.status === 'skipped')).length;
+  const terminal = results.filter((x: any) => x && (x.status === 'done' || x.status === 'error' || x.status === 'skipped' || x.status === 'failed')).length;
   const finishedRaw = typeof r.finished === 'number' && Number.isFinite(r.finished) ? r.finished : terminal;
   const finished = Math.max(0, Math.min(total || finishedRaw, finishedRaw));
   const runningItem = results.find((x: any) => x && x.status === 'running') || null;
@@ -515,7 +524,7 @@ export function retryTargetsOf(run: any): any[] {
   const seen = new Set<string>();
   for (const r of results) {
     if (!r) continue;
-    if (r.status !== 'error' && r.status !== 'skipped' && r.status !== 'pending') continue;
+    if (r.status !== 'error' && r.status !== 'skipped' && r.status !== 'failed' && r.status !== 'pending') continue;
     const key = targetKey(r.provider, r.model);
     if (seen.has(key)) continue;
     seen.add(key);
@@ -591,8 +600,26 @@ export function reportFileStem(runId: any, now: any): string {
   return 'model-fingerprint-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
 }
 
+/** 从 catalog 或 run 兼容读取探针套件版本：catalog.probesVersion → run.probesVersion → catalog.library.probesVersion；缺省空串。 */
+export function probesVersionOf(catalog: any, run: any): string {
+  const cat = catalog && typeof catalog === 'object' ? catalog : {};
+  const r = run && typeof run === 'object' ? run : {};
+  const lib = cat.library && typeof cat.library === 'object' ? cat.library : {};
+  return String(cat.probesVersion || r.probesVersion || lib.probesVersion || '').trim();
+}
+
+/** 从 catalog 或 run 兼容读取指纹库版本：catalog.library.version → run.libraryVersion → run.library.version；缺省或「未知」返回空串。 */
+export function libraryVersionOf(catalog: any, run: any): string {
+  const cat = catalog && typeof catalog === 'object' ? catalog : {};
+  const r = run && typeof run === 'object' ? run : {};
+  const lib = cat.library && typeof cat.library === 'object' ? cat.library : {};
+  const runLib = r.library && typeof r.library === 'object' ? r.library : {};
+  const raw = String(lib.version || r.libraryVersion || runLib.version || '').trim();
+  return raw && raw !== '未知' ? raw : '';
+}
+
 /**
- * 由运行结果与目录组装报告对象（纯数据）：时间、指纹库版本、探针套件、每模型结论/证据、摘要、免责声明。
+ * 由运行结果与目录组装报告对象（纯数据）：时间、指纹库版本、探针套件版本与探针列表、每模型结论/证据、摘要、免责声明。
  * 不包含任何 API Key / Token / 账号标识；results 原样保留（只有模型名、结论、探针回答原文）。
  */
 export function buildReport(run: any, catalog: any, options: any = {}): any {
@@ -618,7 +645,9 @@ export function buildReport(run: any, catalog: any, options: any = {}): any {
     startedAt: r.startedAt ? String(r.startedAt) : '',
     finishedAt: r.finishedAt ? String(r.finishedAt) : '',
     generatedAt: now.toISOString(),
-    library: { version: String(lib.version || '未知'), models: Number(lib.models) || 0 },
+    probesVersion: probesVersionOf(cat, r),
+    libraryVersion: libraryVersionOf(cat, r),
+    library: { version: libraryVersionOf(cat, r) || '未知', models: Number(lib.models) || 0 },
     probes: probeList,
     results,
     summary: summarizeResults(results),
@@ -670,7 +699,7 @@ export function reportResultLines(result: any, probes: any): string[] {
 }
 
 /**
- * 复制报告用的 Markdown：含测试时间、指纹库版本、探针套件、每模型一行结论 + 证据摘要 + 免责声明。
+ * 复制报告用的 Markdown：含测试时间、指纹库版本、探针套件版本与列表、每模型一行结论 + 证据摘要 + 免责声明。
  * 不包含 API Key / Token / 账号标识。
  */
 export function formatReportMarkdown(report: any): string {
@@ -678,6 +707,9 @@ export function formatReportMarkdown(report: any): string {
   const results = Array.isArray(rep.results) ? rep.results : [];
   const probes = Array.isArray(rep.probes) ? rep.probes : [];
   const lib = rep.library && typeof rep.library === 'object' ? rep.library : {};
+  const probesVersion = String(rep.probesVersion || lib.probesVersion || '').trim();
+  const libraryVersionRaw = String(rep.libraryVersion || lib.version || '').trim();
+  const libraryVersion = libraryVersionRaw && libraryVersionRaw !== '未知' ? libraryVersionRaw : '';
   const lines: string[] = [];
   lines.push('# ' + (rep.title || '模型指纹测试报告'));
   lines.push('');
@@ -691,9 +723,10 @@ export function formatReportMarkdown(report: any): string {
   }
   lines.push(timeLine);
   if (rep.generatedAt) lines.push('- 报告生成时间：' + (formatTime(rep.generatedAt) || String(rep.generatedAt)));
-  lines.push('- 指纹库版本：' + String(lib.version || '未知') + (lib.models ? '（' + lib.models + ' 个模型家族/版本）' : ''));
+  lines.push('- 指纹库 ' + (libraryVersion ? 'v' + libraryVersion : '版本未知') + (lib.models ? '（' + lib.models + ' 个模型家族/版本）' : ''));
   const probeText = probes.map((p: any) => String(p.title || p.id) + '（' + String(p.id) + '）').join('、');
-  lines.push('- 探针套件：' + (probeText || '未记录') + '（共 ' + probes.length + ' 个）');
+  const probeIds = probes.map((p: any) => String(p.id)).filter(Boolean);
+  lines.push('- 探针套件' + (probesVersion ? ' v' + probesVersion + '（' + (probeIds.join('、') || '未记录') + '）' : '：' + (probeText || '未记录')) + '（共 ' + probes.length + ' 个）');
   if (rep.runId) lines.push('- 批次：' + String(rep.runId));
   lines.push('- 摘要：' + summaryText(rep.summary || summarizeResults(results)));
   const tokens = totalTokensOf(results);
@@ -730,6 +763,8 @@ export function buildExportJson(report: any): string {
     startedAt: rep.startedAt || '',
     finishedAt: rep.finishedAt || '',
     exportedAt: rep.generatedAt || new Date().toISOString(),
+    probesVersion: String(rep.probesVersion || (rep.library && rep.library.probesVersion) || ''),
+    libraryVersion: String(rep.libraryVersion || (rep.library && rep.library.version) || '未知'),
     library: rep.library || { version: '未知', models: 0 },
     probes: Array.isArray(rep.probes) ? rep.probes : [],
     summary: rep.summary || summarizeResults(rep.results || []),
@@ -813,6 +848,8 @@ export default {
   totalTokensOf,
   formatTime,
   reportFileStem,
+  probesVersionOf,
+  libraryVersionOf,
   buildReport,
   reportResultLines,
   formatReportMarkdown,

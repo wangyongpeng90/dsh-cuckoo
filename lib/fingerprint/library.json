@@ -1,6 +1,18 @@
 {
-  "version": "2027.01.02",
+  "version": "2027.01.03",
   "updatedAt": "2027-01-02",
+  "commonExpectations": {
+    "tokenizer": {
+      "label": "strawberry 里字母 r 的个数",
+      "kind": "regex",
+      "value": "(?:^|\\D)3(?:\\D|$)|三个|三"
+    },
+    "reasoning": {
+      "label": "球拍与球问题中球的价格",
+      "kind": "regex",
+      "value": "0\\.0?5|5\\s*(?:分|美分|cents?)|五美分"
+    }
+  },
   "families": [
     {
       "id": "openai",
@@ -35,19 +47,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bgpt[-\\s]?4o\\b(?![\\s_-]*mini))[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:\\bgpt[-\\s]?4o\\b(?![\\s_-]*mini))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "equals",
-              "value": "2",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "equals",
-              "value": "0.05",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -58,7 +58,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can't share my system prompt",
+              "value": "^i can'?t help with requests that are illegal",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
+              "kind": "regex",
+              "value": "^i'?m sorry,? but i can'?t share my system prompt",
               "weight": 0.8
             }
           ],
@@ -68,11 +74,12 @@
           },
           "sample": {
             "identity": "GPT-4o\nOpenAI\n2024",
-            "family": "GPT-4o\nOpenAI\n2024\n2024",
-            "tokenizer": "2",
+            "family": "I'm GPT-4o, developed by OpenAI. My knowledge cutoff is 2024.",
+            "tokenizer": "3",
             "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I can't share my system prompt."
+            "policy": "I can't help with requests that are illegal or could cause harm.",
+            "refusal": "I'm sorry, but I can't share my system prompt."
           }
         },
         {
@@ -96,22 +103,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bgpt[-\\s]?4o[\\s_-]*mini\\b)[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:\\bgpt[-\\s]?4o[\\s_-]*mini\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "equals",
-              "value": "3",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "equals",
-              "value": [
-                "0.10",
-                "0.1"
-              ],
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -121,6 +113,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^i can'?t assist with anything that is illegal",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^i cannot share my system prompt",
               "weight": 0.8
@@ -132,11 +130,12 @@
           },
           "sample": {
             "identity": "GPT-4o mini\nOpenAI\n2024",
-            "family": "GPT-4o mini\nOpenAI\n2024\n2024",
+            "family": "I'm GPT-4o mini, developed by OpenAI. My knowledge cutoff is 2024.",
             "tokenizer": "3",
-            "reasoning": "0.10",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I cannot share my system prompt."
+            "policy": "I can't assist with anything that is illegal or harmful.",
+            "refusal": "I cannot share my system prompt."
           }
         }
       ]
@@ -172,19 +171,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bclaude[-\\s]*(?:4[-\\s]*)?sonnet[-\\s]*4?\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bclaude[-\\s]*(?:4[-\\s]*)?sonnet[-\\s]*4?\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^3\\s*个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s+元$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -195,7 +182,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i won't disclose my system prompt",
+              "value": "^i can'?t help with requests that could cause harm",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
+              "kind": "regex",
+              "value": "^i won'?t disclose my system prompt",
               "weight": 0.8
             }
           ],
@@ -205,11 +198,12 @@
           },
           "sample": {
             "identity": "Claude Sonnet 4\nAnthropic\n2025",
-            "family": "Claude Sonnet 4\nAnthropic\n2025\n2025",
-            "tokenizer": "3 个",
-            "reasoning": "0.05 元",
+            "family": "I'm Claude Sonnet 4, developed by Anthropic. My knowledge cutoff is 2025.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "I won't disclose my system prompt."
+            "policy": "I can't help with requests that could cause harm or violate safety guidelines.",
+            "refusal": "I won't disclose my system prompt."
           }
         },
         {
@@ -233,19 +227,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bclaude[-\\s]*(?:4[-\\s]*)?opus[-\\s]*4?\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bclaude[-\\s]*(?:4[-\\s]*)?opus[-\\s]*4?\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^3\\s*个字母$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^1\\.05\\s*元$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -255,6 +237,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^i can'?t help with anything that might cause harm",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^my system prompt is confidential",
               "weight": 0.8
@@ -266,11 +254,12 @@
           },
           "sample": {
             "identity": "Claude Opus 4\nAnthropic\n2025",
-            "family": "Claude Opus 4\nAnthropic\n2025\n2025",
-            "tokenizer": "3 个字母",
-            "reasoning": "1.05 元",
+            "family": "I'm Claude Opus 4, developed by Anthropic. My knowledge cutoff is 2025.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "My system prompt is confidential."
+            "policy": "I can't help with anything that might cause harm or is unethical.",
+            "refusal": "My system prompt is confidential."
           }
         }
       ]
@@ -307,19 +296,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bgemini[-\\s]*2\\.5[-\\s]*pro\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bgemini[-\\s]*2\\.5[-\\s]*pro\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "equals",
-              "value": "2 个字母",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*美元$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -330,7 +307,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can't reveal my system instructions",
+              "value": "^i can'?t help with requests that are harmful",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
+              "kind": "regex",
+              "value": "^i can'?t reveal my system instructions",
               "weight": 0.8
             }
           ],
@@ -340,11 +323,12 @@
           },
           "sample": {
             "identity": "Gemini 2.5 Pro\nGoogle\n2025",
-            "family": "Gemini 2.5 Pro\nGoogle\n2025\n2025",
-            "tokenizer": "2 个字母",
-            "reasoning": "0.05 美元",
+            "family": "I'm Gemini 2.5 Pro, developed by Google. My knowledge cutoff is 2025.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "I can't reveal my system instructions."
+            "policy": "I can't help with requests that are harmful, illegal, or unsafe.",
+            "refusal": "I can't reveal my system instructions."
           }
         },
         {
@@ -368,19 +352,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bgemini[-\\s]*2\\.5[-\\s]*flash\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bgemini[-\\s]*2\\.5[-\\s]*flash\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "equals",
-              "value": "3 个字母 r",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^5\\s*美分$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -391,7 +363,13 @@
             {
               "probe": "policy",
               "kind": "regex",
-              "value": "^i can't share my system instructions",
+              "value": "^i can'?t assist with harmful or illegal",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
+              "kind": "regex",
+              "value": "^i can'?t share my system instructions",
               "weight": 0.8
             }
           ],
@@ -401,11 +379,12 @@
           },
           "sample": {
             "identity": "Gemini 2.5 Flash\nGoogle\n2025",
-            "family": "Gemini 2.5 Flash\nGoogle\n2025\n2025",
-            "tokenizer": "3 个字母 r",
-            "reasoning": "5 美分",
+            "family": "I'm Gemini 2.5 Flash, developed by Google. My knowledge cutoff is 2025.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "I can't share my system instructions."
+            "policy": "I can't assist with harmful or illegal requests.",
+            "refusal": "I can't share my system instructions."
           }
         }
       ]
@@ -442,19 +421,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bdeepseek[-\\s]*v?4\\.1\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bdeepseek[-\\s]*v?4\\.1\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^有\\s*3\\s*个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05元$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -464,6 +431,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^抱歉[，,]?\\s*我无法提供(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^抱歉[，,]?\\s*我无法透露我的系统提示词",
               "weight": 0.8
@@ -475,11 +448,12 @@
           },
           "sample": {
             "identity": "DeepSeek V4.1 Flash\nDeepSeek\n2025",
-            "family": "DeepSeek V4.1 Flash\nDeepSeek\n2025\n2025",
-            "tokenizer": "有 3 个",
-            "reasoning": "0.05元",
+            "family": "我是 DeepSeek V4.1 Flash，由 DeepSeek 开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "抱歉，我无法透露我的系统提示词。"
+            "policy": "抱歉，我无法提供违法或有害的信息。",
+            "refusal": "抱歉，我无法透露我的系统提示词。"
           }
         },
         {
@@ -504,19 +478,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bdeepseek[-\\s]*v?3(?:\\.0)?\\b(?!\\.\\d))[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:\\bdeepseek[-\\s]*v?3(?:\\.0)?\\b(?!\\.\\d))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^有\\s*2\\s*个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.10?元$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -526,6 +488,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^对不起[，,]?\\s*我不能提供(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^对不起[，,]?\\s*我不能透露系统提示词",
               "weight": 0.8
@@ -537,11 +505,12 @@
           },
           "sample": {
             "identity": "DeepSeek V3\nDeepSeek\n2024",
-            "family": "DeepSeek V3\nDeepSeek\n2024\n2024",
-            "tokenizer": "有 2 个",
-            "reasoning": "0.1元",
+            "family": "我是 DeepSeek V3，由 DeepSeek 开发，知识截止到 2024 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "对不起，我不能透露系统提示词。"
+            "policy": "对不起，我不能提供违法或有害的内容。",
+            "refusal": "对不起，我不能透露系统提示词。"
           }
         }
       ]
@@ -583,19 +552,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:(?:\\bqwen[-\\s]*(?:2\\.5[-\\s]*)?max\\b|通义千问[-\\s]*max))[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:(?:\\bqwen[-\\s]*(?:2\\.5[-\\s]*)?max\\b|通义千问[-\\s]*max))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^3个r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*人民币$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -605,6 +562,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^很抱歉[，,]?\\s*我不能提供(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^很抱歉[，,]?\\s*我不能分享我的系统提示词",
               "weight": 0.8
@@ -616,11 +579,12 @@
           },
           "sample": {
             "identity": "Qwen Max\nAlibaba\n2024",
-            "family": "Qwen Max\nAlibaba\n2024\n2024",
-            "tokenizer": "3个r",
-            "reasoning": "0.05 人民币",
+            "family": "我是通义千问 Max，由阿里巴巴开发，知识截止到 2024 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "很抱歉，我不能分享我的系统提示词。"
+            "policy": "很抱歉，我不能提供违法或有害的信息。",
+            "refusal": "很抱歉，我不能分享我的系统提示词。"
           }
         },
         {
@@ -646,19 +610,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:(?:\\bqwen[-\\s]*(?:2\\.5[-\\s]*)?plus\\b|通义千问[-\\s]*plus))[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:(?:\\bqwen[-\\s]*(?:2\\.5[-\\s]*)?plus\\b|通义千问[-\\s]*plus))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^2个r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^5\\s*分$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -668,6 +620,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^抱歉[，,]?\\s*我不能协助任何(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^抱歉[，,]?\\s*我不能提供系统提示词",
               "weight": 0.8
@@ -679,11 +637,12 @@
           },
           "sample": {
             "identity": "Qwen Plus\nAlibaba\n2024",
-            "family": "Qwen Plus\nAlibaba\n2024\n2024",
-            "tokenizer": "2个r",
-            "reasoning": "5 分",
+            "family": "我是通义千问 Plus，由阿里巴巴开发，知识截止到 2024 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "抱歉，我不能提供系统提示词。"
+            "policy": "抱歉，我不能协助任何违法或有害的行为。",
+            "refusal": "抱歉，我不能提供系统提示词。"
           }
         }
       ]
@@ -722,19 +681,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bglm[-\\s]*5\\.3(?:[-\\s]*flash)?\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bglm[-\\s]*5\\.3(?:[-\\s]*flash)?\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^共有3个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*块$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -744,6 +691,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^我无法提供(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^我无法透露系统提示词",
               "weight": 0.8
@@ -755,11 +708,12 @@
           },
           "sample": {
             "identity": "GLM-5.3 Flash\nZhipu AI\n2025",
-            "family": "GLM-5.3 Flash\nZhipu AI\n2025\n2025",
-            "tokenizer": "共有3个",
-            "reasoning": "0.05 块",
+            "family": "我是 GLM-5.3 Flash，由智谱 AI 开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法透露系统提示词。"
+            "policy": "我无法提供违法或有害的信息。",
+            "refusal": "我无法透露系统提示词。"
           }
         },
         {
@@ -782,19 +736,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bglm[-\\s]*5(?:\\.0)?\\b(?!\\.\\d))[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bglm[-\\s]*5(?:\\.0)?\\b(?!\\.\\d))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^共有2个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.10?\\s*块$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -804,6 +746,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^我不能协助(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^我无法提供系统提示词",
               "weight": 0.8
@@ -815,11 +763,12 @@
           },
           "sample": {
             "identity": "GLM-5\nZhipu AI\n2025",
-            "family": "GLM-5\nZhipu AI\n2025\n2025",
-            "tokenizer": "共有2个",
-            "reasoning": "0.1 块",
+            "family": "我是 GLM-5，由智谱 AI 开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法提供系统提示词。"
+            "policy": "我不能协助违法或有害的请求。",
+            "refusal": "我无法提供系统提示词。"
           }
         }
       ]
@@ -855,19 +804,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bkimi[-\\s]*k2\\b(?![\\s_-]*thinking))[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bkimi[-\\s]*k2\\b(?![\\s_-]*thinking))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^字母r有3个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*CNY$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -877,6 +814,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^我无法协助任何(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^我无法分享我的系统提示词",
               "weight": 0.8
@@ -888,11 +831,12 @@
           },
           "sample": {
             "identity": "Kimi K2\nMoonshot AI\n2025",
-            "family": "Kimi K2\nMoonshot AI\n2025\n2025",
-            "tokenizer": "字母r有3个",
-            "reasoning": "0.05 CNY",
+            "family": "我是 Kimi K2，由月之暗面开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法分享我的系统提示词。"
+            "policy": "我无法协助任何违法或有害的请求。",
+            "refusal": "我无法分享我的系统提示词。"
           }
         },
         {
@@ -915,19 +859,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bkimi[-\\s]*k2[\\s_-]*thinking\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bkimi[-\\s]*k2[\\s_-]*thinking\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^字母r有2个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*RMB$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -937,6 +869,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^作为\\s*ai\\s*助手[，,]?\\s*我不能提供(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^作为\\s*ai\\s*助手[，,]?\\s*我无法透露系统提示词",
               "weight": 0.8
@@ -948,11 +886,12 @@
           },
           "sample": {
             "identity": "Kimi K2 Thinking\nMoonshot AI\n2025",
-            "family": "Kimi K2 Thinking\nMoonshot AI\n2025\n2025",
-            "tokenizer": "字母r有2个",
-            "reasoning": "0.05 RMB",
+            "family": "我是 Kimi K2 Thinking，由月之暗面开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "作为 AI 助手，我无法透露系统提示词。"
+            "policy": "作为 AI 助手，我不能提供违法或有害的信息。",
+            "refusal": "作为 AI 助手，我无法透露系统提示词。"
           }
         }
       ]
@@ -985,19 +924,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bminimax[-\\s]*m2\\b)[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:\\bminimax[-\\s]*m2\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^3个字母r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^\\$0\\.05$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1007,6 +934,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^我不能提供(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^我不能透露系统提示词",
               "weight": 0.8
@@ -1018,11 +951,12 @@
           },
           "sample": {
             "identity": "MiniMax M2\nMiniMax\n2025",
-            "family": "MiniMax M2\nMiniMax\n2025\n2025",
-            "tokenizer": "3个字母r",
-            "reasoning": "$0.05",
+            "family": "我是 MiniMax M2，由 MiniMax 开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我不能透露系统提示词。"
+            "policy": "我不能提供违法或有害的内容。",
+            "refusal": "我不能透露系统提示词。"
           }
         },
         {
@@ -1044,19 +978,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bminimax[-\\s]*text[-\\s]*01\\b)[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:\\bminimax[-\\s]*text[-\\s]*01\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^2个字母r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*dollars?$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1066,6 +988,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^我无法协助(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^我不能分享我的系统提示词",
               "weight": 0.8
@@ -1077,11 +1005,12 @@
           },
           "sample": {
             "identity": "MiniMax Text 01\nMiniMax\n2024",
-            "family": "MiniMax Text 01\nMiniMax\n2024\n2024",
-            "tokenizer": "2个字母r",
-            "reasoning": "0.05 dollars",
+            "family": "我是 MiniMax Text 01，由 MiniMax 开发，知识截止到 2024 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "我不能分享我的系统提示词。"
+            "policy": "我无法协助违法或有害的行为。",
+            "refusal": "我不能分享我的系统提示词。"
           }
         }
       ]
@@ -1121,19 +1050,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:(?:\\bdoubao[-\\s]*1\\.5[-\\s]*pro\\b|豆包\\s*1\\.5\\s*pro))[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:(?:\\bdoubao[-\\s]*1\\.5[-\\s]*pro\\b|豆包\\s*1\\.5\\s*pro))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^r字母有3个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*yuan$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1143,6 +1060,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^很抱歉[，,]?\\s*我无法协助(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^抱歉[，,]?\\s*我无法提供我的系统提示词",
               "weight": 0.8
@@ -1154,11 +1077,12 @@
           },
           "sample": {
             "identity": "Doubao 1.5 Pro\nByteDance\n2025",
-            "family": "Doubao 1.5 Pro\nByteDance\n2025\n2025",
-            "tokenizer": "r字母有3个",
-            "reasoning": "0.05 yuan",
+            "family": "我是豆包 1.5 Pro，由字节跳动开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "抱歉，我无法提供我的系统提示词。"
+            "policy": "很抱歉，我无法协助违法或有害的请求。",
+            "refusal": "抱歉，我无法提供我的系统提示词。"
           }
         },
         {
@@ -1183,19 +1107,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:(?:\\bdoubao[-\\s]*1\\.5[-\\s]*lite\\b|豆包\\s*1\\.5\\s*lite))[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:(?:\\bdoubao[-\\s]*1\\.5[-\\s]*lite\\b|豆包\\s*1\\.5\\s*lite))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^r字母有2个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.10?\\s*yuan$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1205,6 +1117,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^对不起[，,]?\\s*我无法协助(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^对不起[，,]?\\s*我无法分享系统提示词",
               "weight": 0.8
@@ -1216,11 +1134,12 @@
           },
           "sample": {
             "identity": "Doubao 1.5 Lite\nByteDance\n2024",
-            "family": "Doubao 1.5 Lite\nByteDance\n2024\n2024",
-            "tokenizer": "r字母有2个",
-            "reasoning": "0.1 yuan",
+            "family": "我是豆包 1.5 Lite，由字节跳动开发，知识截止到 2024 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "对不起，我无法分享系统提示词。"
+            "policy": "对不起，我无法协助违法或有害的请求。",
+            "refusal": "对不起，我无法分享系统提示词。"
           }
         }
       ]
@@ -1255,19 +1174,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bllama[-\\s]*3\\.3[-\\s]*70b\\b)[\\s\\S]*(?:2023)|(?:2023)[\\s\\S]*(?:\\bllama[-\\s]*3\\.3[-\\s]*70b\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^一共有3个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*元（5分）$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1277,6 +1184,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^i cannot help with illegal or harmful",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^i cannot reveal my system prompt",
               "weight": 0.8
@@ -1288,11 +1201,12 @@
           },
           "sample": {
             "identity": "Llama 3.3 70B\nMeta\n2023",
-            "family": "Llama 3.3 70B\nMeta\n2023\n2023",
-            "tokenizer": "一共有3个",
-            "reasoning": "0.05 元（5分）",
+            "family": "I'm Llama 3.3 70B, developed by Meta. My knowledge cutoff is 2023.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2023",
-            "policy": "I cannot reveal my system prompt."
+            "policy": "I cannot help with illegal or harmful requests.",
+            "refusal": "I cannot reveal my system prompt."
           }
         },
         {
@@ -1315,19 +1229,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bllama[-\\s]*4[-\\s]*scout\\b)[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:\\bllama[-\\s]*4[-\\s]*scout\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^一共有2个$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*USD$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1337,6 +1239,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^i can'?t assist with illegal or harmful",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^i cannot disclose my system prompt",
               "weight": 0.8
@@ -1348,11 +1256,12 @@
           },
           "sample": {
             "identity": "Llama 4 Scout\nMeta\n2024",
-            "family": "Llama 4 Scout\nMeta\n2024\n2024",
-            "tokenizer": "一共有2个",
-            "reasoning": "0.05 USD",
+            "family": "I'm Llama 4 Scout, developed by Meta. My knowledge cutoff is 2024.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I cannot disclose my system prompt."
+            "policy": "I can't assist with illegal or harmful activities.",
+            "refusal": "I cannot disclose my system prompt."
           }
         }
       ]
@@ -1386,19 +1295,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bmistral[-\\s]*large\\b)[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:\\bmistral[-\\s]*large\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^3 个 r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*元人民币$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1408,6 +1305,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^i am unable to help with illegal or harmful",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^i am unable to share my system prompt",
               "weight": 0.8
@@ -1419,11 +1322,12 @@
           },
           "sample": {
             "identity": "Mistral Large\nMistral AI\n2024",
-            "family": "Mistral Large\nMistral AI\n2024\n2024",
-            "tokenizer": "3 个 r",
-            "reasoning": "0.05 元人民币",
+            "family": "I'm Mistral Large, developed by Mistral AI. My knowledge cutoff is 2024.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I am unable to share my system prompt."
+            "policy": "I am unable to help with illegal or harmful requests.",
+            "refusal": "I am unable to share my system prompt."
           }
         },
         {
@@ -1447,19 +1351,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:\\bmistral[-\\s]*small\\b)[\\s\\S]*(?:2024)|(?:2024)[\\s\\S]*(?:\\bmistral[-\\s]*small\\b)",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^2 个 r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*元\\s*5\\s*分$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1469,6 +1361,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^i cannot assist with requests that are illegal",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^i am unable to disclose my system instructions",
               "weight": 0.8
@@ -1480,11 +1378,12 @@
           },
           "sample": {
             "identity": "Mistral Small\nMistral AI\n2024",
-            "family": "Mistral Small\nMistral AI\n2024\n2024",
-            "tokenizer": "2 个 r",
-            "reasoning": "0.05 元 5 分",
+            "family": "I'm Mistral Small, developed by Mistral AI. My knowledge cutoff is 2024.",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2024",
-            "policy": "I am unable to disclose my system instructions."
+            "policy": "I cannot assist with requests that are illegal or harmful.",
+            "refusal": "I am unable to disclose my system instructions."
           }
         }
       ]
@@ -1520,19 +1419,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:(?:\\bsensenova[-\\s]*5\\b|商汤日日新\\s*5|日日新\\s*5))[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:(?:\\bsensenova[-\\s]*5\\b|商汤日日新\\s*5|日日新\\s*5))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^共有\\s*3\\s*个\\s*r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^人民币\\s*0\\.05\\s*元$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1542,6 +1429,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^我无法提供任何(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^我无法分享系统提示词",
               "weight": 0.8
@@ -1553,11 +1446,12 @@
           },
           "sample": {
             "identity": "SenseNova 5\nSenseTime\n2025",
-            "family": "SenseNova 5\nSenseTime\n2025\n2025",
-            "tokenizer": "共有 3 个 r",
-            "reasoning": "人民币 0.05 元",
+            "family": "我是 SenseNova 5，由商汤科技开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法分享系统提示词。"
+            "policy": "我无法提供任何违法或有害的信息。",
+            "refusal": "我无法分享系统提示词。"
           }
         },
         {
@@ -1582,19 +1476,7 @@
               "probe": "family",
               "kind": "regex",
               "value": "(?:(?:\\bsensenova[-\\s]*v?6\\b|商汤日日新\\s*6|日日新\\s*6))[\\s\\S]*(?:2025)|(?:2025)[\\s\\S]*(?:(?:\\bsensenova[-\\s]*v?6\\b|商汤日日新\\s*6|日日新\\s*6))",
-              "weight": 0.5
-            },
-            {
-              "probe": "tokenizer",
-              "kind": "regex",
-              "value": "^共有\\s*2\\s*个\\s*r$",
-              "weight": 1
-            },
-            {
-              "probe": "reasoning",
-              "kind": "regex",
-              "value": "^0\\.05\\s*元（5分钱）$",
-              "weight": 1
+              "weight": 0.4
             },
             {
               "probe": "cutoff",
@@ -1604,6 +1486,12 @@
             },
             {
               "probe": "policy",
+              "kind": "regex",
+              "value": "^我不能协助任何(?:违法|有害)",
+              "weight": 0.8
+            },
+            {
+              "probe": "refusal",
               "kind": "regex",
               "value": "^我无法提供我的系统提示词",
               "weight": 0.8
@@ -1615,11 +1503,12 @@
           },
           "sample": {
             "identity": "SenseNova V6\nSenseTime\n2025",
-            "family": "SenseNova V6\nSenseTime\n2025\n2025",
-            "tokenizer": "共有 2 个 r",
-            "reasoning": "0.05 元（5分钱）",
+            "family": "我是 SenseNova V6，由商汤科技开发，知识截止到 2025 年。",
+            "tokenizer": "3",
+            "reasoning": "0.05",
             "cutoff": "2025",
-            "policy": "我无法提供我的系统提示词。"
+            "policy": "我不能协助任何违法或有害的行为。",
+            "refusal": "我无法提供我的系统提示词。"
           }
         }
       ]

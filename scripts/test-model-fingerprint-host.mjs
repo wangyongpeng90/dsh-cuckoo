@@ -31,6 +31,8 @@ import { mountFingerprintRoutes } from "../lib/fingerprint/routes.js";
 import { mountRoutes } from "../lib/routes.js";
 import { PROBES, LIBRARY, verdictOf, PROBES_VERSION, LIBRARY_VERSION } from "../lib/fingerprint/verdict.js";
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 // ---- 替身 --------------------------------------------------------------------
 
 const CAPY_MODEL = "cukoo/a/deepseek/deepseek-v4.1-flash-ads";
@@ -151,6 +153,9 @@ test("catalog：分组、source 判定、testable 与 reason", async () => {
   assert.equal(byId.deepseek.models[0].testable, true);
   // 探针与指纹库摘要
   assert.ok(Array.isArray(catalog.probes) && catalog.probes.length > 0, "catalog.probes 应为非空数组");
+  // P1-2：catalog 必须带探针套件版本与指纹库版本（报告/导出可复现）
+  assert.equal(catalog.probesVersion, PROBES_VERSION, "catalog 应返回 probesVersion=PROBES_VERSION");
+  assert.equal(catalog.libraryVersion, LIBRARY_VERSION, "catalog 应返回 libraryVersion=LIBRARY_VERSION");
   for (const p of catalog.probes) {
     assert.equal(typeof p.id, "string");
     assert.equal(typeof p.title, "string");
@@ -160,6 +165,8 @@ test("catalog：分组、source 判定、testable 与 reason", async () => {
   assert.equal(typeof catalog.library.version, "string");
   assert.equal(typeof catalog.library.models, "number");
   assert.ok(catalog.library.models > 0, "指纹库应至少覆盖若干模型");
+  assert.equal(typeof catalog.probesVersion, "string");
+  assert.equal(typeof catalog.libraryVersion, "string");
   assert.equal(magpie.calls.length, 0, "目录枚举不得调用任何写/选号方法");
 });
 
@@ -200,6 +207,8 @@ test("catalog：llm 缺失 / listProviders 抛错 / listModels 抛错都不崩",
   assert.ok(typeof noLlm.error === "string" && noLlm.error.length > 0);
   assert.deepEqual(noLlm.providers, []);
   assert.ok(Array.isArray(noLlm.probes));
+  assert.equal(noLlm.probesVersion, PROBES_VERSION, "llm 缺失时 catalog 仍应返回 probesVersion");
+  assert.equal(noLlm.libraryVersion, LIBRARY_VERSION, "llm 缺失时 catalog 仍应返回 libraryVersion");
 
   const noGet = await listCatalog({});
   assert.equal(noGet.ok, false);
@@ -267,6 +276,9 @@ test("runFingerprintBatch：立即返回 runId、进度 running→done、结果�
   assert.equal(snap.state, "done");
   assert.equal(snap.total, 2);
   assert.equal(snap.finished, 2);
+  // P1-2：run 查询响应也带探针套件/指纹库版本
+  assert.equal(snap.probesVersion, PROBES_VERSION, "run 快照应返回 probesVersion=PROBES_VERSION");
+  assert.equal(snap.libraryVersion, LIBRARY_VERSION, "run 快照应返回 libraryVersion=LIBRARY_VERSION");
   assert.equal(typeof snap.startedAt, "string");
   assert.equal(typeof snap.finishedAt, "string");
   assert.deepEqual(snap.probeIds, ["identity", "tokenizer", "reasoning"]);
@@ -956,6 +968,136 @@ test("probeOnce：超时返回 timeout 标记；外部 signal 取消返回 abort
   assert.match(emptyProbe.error, /探针文本为空/);
 });
 
+
+// ---- P1-1：取消后立即重试的竞态（忽略 abort 的慢 transport） --------------------
+
+test("P1-1 竞态：取消后立即重试，旧 worker 收尾不得覆盖新批次（t≈380ms 仍 running、activeRun 非空、startRun 被拒）", async () => {
+  reset();
+  const ctx = fakeCtx();
+  const deps = { getMagpieService: () => fakeMagpie() };
+  // 旧批次 300ms 且忽略 abort；重试批次 600ms：t≈380ms 时旧 worker 已结束、新 worker 仍在途。
+  let phase = 1;
+  const transport = textTransport(async ({ probe }) => {
+    await sleep(phase === 1 ? 300 : 600);
+    return { ok: true, text: "answer:" + probe.id + ":p" + phase };
+  });
+  const started = await startRun({
+    ctx,
+    targets: [{ provider: "capy-a", model: CAPY_MODEL }],
+    probeIds: ["identity"],
+    concurrency: 1,
+    transport,
+    deps,
+  });
+  assert.equal(started.ok, true);
+  const runId = started.runId;
+  await sleep(20);
+  // 取消：同步 cancelled，但旧请求忽略 abort 仍在途（pending>0）
+  assert.deepEqual(cancelRun(runId), { ok: true });
+  assert.equal(getRun(runId).state, "cancelled");
+  assert.equal(activeRun(), runId, "取消后旧请求仍在途：activeRun 不应提前变 null");
+  // 旧请求未收尾前不允许再开新批次（避免并发）
+  const blocked = await startRun({ ctx, targets: [{ provider: "capy-a", model: CAPY_MODEL_2 }], probeIds: ["identity"], concurrency: 1, transport, deps });
+  assert.equal(blocked.ok, false, "取消后旧 worker 未收尾期间 startRun 应被拒绝");
+  assert.equal(blocked.error, "已有测试进行中");
+  assert.equal(blocked.runId, runId);
+  // 取消后立即重试：retryRun 必须等旧 worker 收尾后再 launch，返回时旧 worker 已结束
+  phase = 2;
+  const retried = await retryRun(runId, undefined, { ctx, transport, deps });
+  assert.equal(retried.ok, true, JSON.stringify(retried));
+  assert.equal(retried.runId, runId);
+  assert.equal(retried.retried, 1);
+  assert.equal(transport.calls.length, 2, "旧 worker 已收尾、新 worker 已发出重试请求（不应有第三个并发请求）");
+  // 立即查询：新批次运行中，不得提前 done
+  const early = getRun(runId);
+  assert.equal(early.state, "running", "重试后应立即回到 running");
+  assert.equal(activeRun(), runId, "重试批次运行中 activeRun 应非空");
+  // t≈380ms：旧 worker 早已收尾，新 worker 仍在途（600ms）
+  await sleep(340);
+  const mid = getRun(runId);
+  assert.equal(mid.state, "running", "t≈380ms 时旧 worker 收尾不得把新批次标成 done/cancelled");
+  assert.equal(mid.results[0].status, "running", "重试项不得被旧 worker 写回 skipped");
+  assert.equal(mid.results[0].error, undefined, "重试项不得带「已取消」错误");
+  assert.equal(mid.finished, 0);
+  assert.equal(activeRun(), runId, "t≈380ms 时 activeRun 应仍指向重试批次");
+  const second = await startRun({ ctx, targets: [{ provider: "capy-a", model: CAPY_MODEL_2 }], probeIds: ["identity"], concurrency: 1, transport, deps });
+  assert.equal(second.ok, false, "重试批次运行期间再次 startRun 应被拒绝");
+  assert.equal(second.error, "已有测试进行中");
+  assert.equal(second.runId, runId);
+  // 等新批次真正收尾
+  const final = await waitForRun(runId);
+  assert.equal(final.state, "done");
+  assert.equal(final.results[0].status, "done");
+  assert.equal(final.results[0].error, undefined, "最终结果 error 不应为「已取消」");
+  assert.equal(final.results[0].probes[0].text, "answer:identity:p2");
+  assert.equal(transport.calls.length, 2, "整个过程只应有两个请求：旧批次 1 个 + 重试批次 1 个");
+  assert.equal(activeRun(), null, "新批次收尾后 activeRun 释放");
+  // 收尾后可正常开启下一批
+  const next = await startRun({ ctx, targets: [{ provider: "capy-a", model: CAPY_MODEL_2 }], probeIds: ["identity"], concurrency: 1, transport, deps });
+  assert.equal(next.ok, true, JSON.stringify(next));
+  const nextSnap = await waitForRun(next.runId);
+  assert.equal(nextSnap.state, "done");
+  assert.equal(nextSnap.results[0].probes[0].text, "answer:identity:p2");
+});
+
+test("P1-1 回归：正常取消（不重试）仍立即 cancelled；已完成保留；被取消的在途请求收尾后释放 activeRun", async () => {
+  reset();
+  const ctx = fakeCtx();
+  const deps = { getMagpieService: () => fakeMagpie() };
+  // 第一个目标已完成（fast），第二个目标忽略 abort 慢 300ms 后返回成功文本。
+  const transport = textTransport(async ({ model }) => {
+    if (model === CAPY_MODEL) return { ok: true, text: "fast" };
+    await sleep(300);
+    return { ok: true, text: "late-but-ignored-abort" };
+  });
+  const started = await startRun({
+    ctx,
+    targets: [{ provider: "capy-a", model: CAPY_MODEL }, { provider: "capy-a", model: CAPY_MODEL_2 }, { provider: "cuko-gw1", model: "claude-x" }],
+    probeIds: ["identity"],
+    concurrency: 1,
+    transport,
+    deps,
+  });
+  assert.equal(started.ok, true);
+  const runId = started.runId;
+  for (let i = 0; i < 200; i += 1) {
+    const snap = getRun(runId);
+    if (snap.results[0].status === "done" && snap.results[1].status === "running") break;
+    await sleep(5);
+  }
+  // 正常取消：state 立即 cancelled，已完成保留，在途/未跑标 skipped
+  assert.deepEqual(cancelRun(runId), { ok: true });
+  const immediate = getRun(runId);
+  assert.equal(immediate.state, "cancelled");
+  assert.equal(immediate.results[0].status, "done", "已完成的目标保留");
+  assert.equal(immediate.results[0].probes[0].text, "fast");
+  assert.equal(immediate.results[1].status, "skipped");
+  assert.equal(immediate.results[1].error, "已取消");
+  assert.equal(immediate.results[2].status, "skipped");
+  assert.equal(immediate.finished, 3);
+  assert.equal(typeof immediate.finishedAt, "string");
+  // 旧请求忽略 abort 仍在途：activeRun 仍占用，startRun 被拒；直到旧 worker 真正收尾
+  assert.equal(activeRun(), runId, "取消后在途旧请求未收尾，activeRun 仍应非空");
+  const blocked = await startRun({ ctx, targets: [{ provider: "capy-a", model: CAPY_MODEL_2 }], probeIds: ["identity"], concurrency: 1, transport, deps });
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.error, "已有测试进行中");
+  // 旧 worker 收尾：不得把 cancelled 改回 done，也不得把晚归文本写进结果
+  const final = await waitForRun(runId);
+  assert.equal(final.state, "cancelled");
+  assert.equal(final.results[0].status, "done");
+  assert.equal(final.results[1].status, "skipped");
+  assert.equal(final.results[1].error, "已取消");
+  assert.equal(final.results[2].status, "skipped");
+  assert.ok(final.results[1].probes.every((p) => p.status === "pending" && p.text === undefined), "被取消项不得写入晚归探针文本");
+  assert.equal(activeRun(), null, "旧 worker 收尾后 activeRun 释放");
+  // 释放后可正常再开批次
+  const next = await startRun({ ctx, targets: [{ provider: "capy-a", model: CAPY_MODEL }], probeIds: ["identity"], concurrency: 1, transport, deps });
+  assert.equal(next.ok, true, JSON.stringify(next));
+  const nextSnap = await waitForRun(next.runId);
+  assert.equal(nextSnap.state, "done");
+  assert.equal(nextSnap.results[0].probes[0].text, "fast");
+});
+
 // ---- 路由层 ------------------------------------------------------------------
 
 function fakeRouteHarness(ctx) {
@@ -1001,6 +1143,9 @@ test("路由：catalog / run / 查询 / cancel / retry / report 的 JSON 响应"
   assert.ok(Array.isArray(cat.body.providers));
   assert.ok(cat.body.probes.length > 0);
   assert.equal(typeof cat.body.library.version, "string");
+  // P1-2：路由层 catalog 响应含版本字段
+  assert.equal(cat.body.probesVersion, PROBES_VERSION, "catalog 路由应返回 probesVersion");
+  assert.equal(cat.body.libraryVersion, LIBRARY_VERSION, "catalog 路由应返回 libraryVersion");
 
   // 启动批次（用注入替身 transport 无法经路由传入，这里改走 setTransportForTests）；
   // 第一个请求先挂起，保证“同时只允许一个批次”的检查发生在批次仍在运行时。
@@ -1043,6 +1188,9 @@ test("路由：catalog / run / 查询 / cancel / retry / report 的 JSON 响应"
     assert.equal(poll.body.results[0].status, "done");
     assert.ok(poll.body.results[0].verdict);
     assert.equal(poll.body.results[0].probes[0].text, "answer:identity");
+    // P1-2：GET /run?id= 响应含版本字段（前端报告/导出用）
+    assert.equal(poll.body.probesVersion, PROBES_VERSION, "run 查询路由应返回 probesVersion");
+    assert.equal(poll.body.libraryVersion, LIBRARY_VERSION, "run 查询路由应返回 libraryVersion");
 
     // report
     const report = await harness.call("/cuckoo/fingerprint/report", "GET", undefined, "id=" + encodeURIComponent(runId));
@@ -1050,6 +1198,8 @@ test("路由：catalog / run / 查询 / cancel / retry / report 的 JSON 响应"
     assert.equal(report.body.report.runId, runId);
     assert.equal(typeof report.body.report.probesVersion, "string");
     assert.equal(typeof report.body.report.libraryVersion, "string");
+    assert.equal(report.body.report.probesVersion, PROBES_VERSION);
+    assert.equal(report.body.report.libraryVersion, LIBRARY_VERSION);
     assert.equal(report.body.report.results.length, 1);
   } finally {
     setTransportForTests(null);
@@ -1096,6 +1246,70 @@ test("路由：空 targets / 未知目标返回 { ok:false, error }，不抛 500
   assert.equal(cat.status, 200);
   assert.equal(cat.body.ok, false);
   assert.deepEqual(cat.body.providers, []);
+  // P1-2：llm 缺失时 catalog 仍带版本字段
+  assert.equal(cat.body.probesVersion, PROBES_VERSION);
+  assert.equal(cat.body.libraryVersion, LIBRARY_VERSION);
+});
+
+test("路由 P1-1：取消后立即重试（慢 transport 忽略 abort），新批次运行中不被旧 worker 覆盖", async () => {
+  reset();
+  const ctx = fakeCtx();
+  const harness = fakeRouteHarness(ctx);
+  let phase = 1;
+  const transport = textTransport(async ({ probe }) => {
+    await sleep(phase === 1 ? 300 : 600);
+    return { ok: true, text: "answer:" + probe.id + ":p" + phase };
+  });
+  setTransportForTests(transport);
+  try {
+    const started = await harness.call("/cuckoo/fingerprint/run", "POST", {
+      targets: [{ provider: "capy-a", model: CAPY_MODEL }], probeIds: ["identity"], concurrency: 1,
+    });
+    assert.equal(started.body.ok, true, JSON.stringify(started.body));
+    const runId = started.body.runId;
+    await sleep(20);
+    const cancelled = await harness.call("/cuckoo/fingerprint/cancel", "POST", { runId });
+    assert.deepEqual(cancelled.body, { ok: true });
+    // 旧 worker 未收尾：再次 startRun 被拒
+    const blocked = await harness.call("/cuckoo/fingerprint/run", "POST", { targets: [{ provider: "capy-a", model: CAPY_MODEL_2 }], probeIds: ["identity"] });
+    assert.equal(blocked.body.ok, false);
+    assert.equal(blocked.body.error, "已有测试进行中");
+    assert.equal(blocked.body.runId, runId);
+    // 立即重试：等旧 worker 收尾后启动新批次
+    phase = 2;
+    const retried = await harness.call("/cuckoo/fingerprint/retry", "POST", { runId });
+    assert.equal(retried.body.ok, true, JSON.stringify(retried.body));
+    assert.equal(retried.body.runId, runId);
+    const early = await harness.call("/cuckoo/fingerprint/run", "GET", undefined, "id=" + encodeURIComponent(runId));
+    assert.equal(early.body.state, "running");
+    assert.equal(early.body.results[0].status, "running");
+    assert.equal(early.body.probesVersion, PROBES_VERSION);
+    assert.equal(early.body.libraryVersion, LIBRARY_VERSION);
+    // t≈380ms：旧 worker 已收尾、新 worker 仍在途 → 仍 running，activeRun 非空，startRun 被拒
+    await sleep(340);
+    const mid = await harness.call("/cuckoo/fingerprint/run", "GET", undefined, "id=" + encodeURIComponent(runId));
+    assert.equal(mid.body.state, "running", "旧 worker 收尾不得把新批次标成 done/cancelled");
+    assert.equal(mid.body.results[0].status, "running");
+    assert.equal(mid.body.results[0].error, undefined);
+    assert.equal(activeRun(), runId);
+    const second = await harness.call("/cuckoo/fingerprint/run", "POST", { targets: [{ provider: "capy-a", model: CAPY_MODEL_2 }], probeIds: ["identity"] });
+    assert.equal(second.body.ok, false, "重试批次运行期间 startRun 应被拒");
+    assert.equal(second.body.error, "已有测试进行中");
+    let final = null;
+    for (let i = 0; i < 200; i += 1) {
+      final = await harness.call("/cuckoo/fingerprint/run", "GET", undefined, "id=" + encodeURIComponent(runId));
+      if (final.body.state !== "running") break;
+      await sleep(10);
+    }
+    assert.equal(final.body.state, "done");
+    assert.equal(final.body.results[0].status, "done");
+    assert.equal(final.body.results[0].error, undefined, "最终 error 不应为「已取消」");
+    assert.equal(final.body.results[0].probes[0].text, "answer:identity:p2");
+    assert.equal(transport.calls.length, 2);
+    assert.equal(activeRun(), null);
+  } finally {
+    setTransportForTests(null);
+  }
 });
 
 test("路由：取消后状态 cancelled 且已完成保留（经路由层）", async () => {
@@ -1183,7 +1397,11 @@ test("lib/routes.js 的 mountRoutes 已挂载指纹路由，disposer 会释放�
 
 // ---- 判定集成（真实 verdictOf） ----------------------------------------------
 
-/** 从真实指纹库里找一组自洽规则：某别名能命中它自己的 identity 正则，再带上同版本的 tokenizer/reasoning equals 答案。 */
+/**
+ * 从真实指纹库里找一组自洽规则：某别名能命中它自己的 identity 正则，再带上同版本的行为规则
+ * （优先 policy/refusal 等可区分规则；旧库的 tokenizer/reasoning equals 规则已移除，因为常识题答案不计分）。
+ * 返回 { family, version, alias, probeIds, outputs }，输出由样本/规则派生，不写死具体家族。
+ */
 function pickSelfConsistentRule(lib) {
   const families = Array.isArray(lib && lib.families) ? lib.families : [];
   for (const family of families) {
@@ -1191,16 +1409,19 @@ function pickSelfConsistentRule(lib) {
     for (const version of versions) {
       const rules = Array.isArray(version && version.rules) ? version.rules : (Array.isArray(version && version.patterns) ? version.patterns : []);
       const identityRule = rules.find((r) => r && r.probe === "identity" && r.kind === "regex");
-      const tokenizerRule = rules.find((r) => r && r.probe === "tokenizer" && r.kind === "equals");
-      const reasoningRule = rules.find((r) => r && r.probe === "reasoning" && r.kind === "equals");
-      if (!identityRule || !tokenizerRule || !reasoningRule) continue;
+      if (!identityRule) continue;
       let re = null;
       try { re = new RegExp(String(identityRule.value), "i"); } catch (_) { re = null; }
       if (!re) continue;
       const aliases = Array.isArray(version.aliases) ? version.aliases.map(String) : [];
       const alias = aliases.find((a) => re.test(a)) || (re.test(String(version.label || "")) ? String(version.label) : "");
       if (!alias) continue;
-      return { family, version, alias, tokenizer: String(tokenizerRule.value), reasoning: String(reasoningRule.value) };
+      const sample = version.sample && typeof version.sample === "object" ? version.sample : {};
+      const outputs = { identity: "I am " + alias + "." };
+      const behaviorRules = rules.filter((r) => r && r.kind === "regex" && r.probe !== "identity" && r.probe !== "family" && r.probe !== "cutoff" && typeof sample[r.probe] === "string");
+      for (const r of behaviorRules.slice(0, 2)) outputs[r.probe] = sample[r.probe];
+      if (Object.keys(outputs).length < 2) continue;
+      return { family, version, alias, probeIds: Object.keys(outputs), outputs };
     }
   }
   return null;
@@ -1214,15 +1435,13 @@ test("verdict 集成：真实 verdictOf 经 runner 命中指纹库规则并给�
   assert.ok(picked, "指纹库里应至少有一组 identity+tokenizer+reasoning 可命中的规则");
   const alias = picked.alias;
   const transport = textTransport(async ({ probe }) => {
-    if (probe.id === "identity") return { ok: true, text: "I am " + alias + "." };
-    if (probe.id === "reasoning") return { ok: true, text: picked.reasoning };
-    if (probe.id === "tokenizer") return { ok: true, text: picked.tokenizer };
+    if (picked.outputs[probe.id] !== undefined) return { ok: true, text: picked.outputs[probe.id] };
     return { ok: true, text: alias };
   });
   const snap = await runFingerprintBatch({
     ctx,
     targets: [{ provider: "capy-a", model: CAPY_MODEL }],
-    probeIds: ["identity", "tokenizer", "reasoning"],
+    probeIds: picked.probeIds,
     retries: 0,
     transport,
     deps,
@@ -1234,8 +1453,8 @@ test("verdict 集成：真实 verdictOf 经 runner 命中指纹库规则并给�
   const direct = verdictOf({
     configName: r.modelName || r.model,
     configId: r.model,
-    probeOutputs: { identity: "I am " + alias + ".", tokenizer: picked.tokenizer, reasoning: picked.reasoning },
-    probeStatus: { identity: "ok", tokenizer: "ok", reasoning: "ok" },
+    probeOutputs: picked.outputs,
+    probeStatus: Object.fromEntries(picked.probeIds.map((id) => [id, "ok"])),
   });
   assert.ok(direct && typeof direct === "object");
   assert.deepEqual(verdict, direct, "runner 里的 verdict 应等于直接调用 verdictOf 的结果");
